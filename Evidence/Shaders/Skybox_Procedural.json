@@ -1,0 +1,264 @@
+{
+ "name": "Skybox/Procedural",
+ "file": "sharedassets9.assets",
+ "pathID": 21,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_SunDisk",
+   "type": 2,
+   "desc": "Sun",
+   "def": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SunSize",
+   "type": 3,
+   "desc": "Sun Size",
+   "def": [
+    0.03999999910593033,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SunSizeConvergence",
+   "type": 3,
+   "desc": "Sun Size Convergence",
+   "def": [
+    5.0,
+    1.0,
+    10.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_AtmosphereThickness",
+   "type": 3,
+   "desc": "Atmosphere Thickness",
+   "def": [
+    1.0,
+    0.0,
+    5.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SkyTint",
+   "type": 0,
+   "desc": "Sky Tint",
+   "def": [
+    0.5,
+    0.5,
+    0.5,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GroundColor",
+   "type": 0,
+   "desc": "Ground",
+   "def": [
+    0.36899998784065247,
+    0.3490000069141388,
+    0.3409999907016754,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Exposure",
+   "type": 3,
+   "desc": "Exposure",
+   "def": [
+    1.2999999523162842,
+    0.0,
+    8.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 42598,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 112,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Exposure",
+           "offset": 64,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_GroundColor",
+           "offset": 68,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_SkyTint",
+           "offset": 96,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_AtmosphereThickness",
+           "offset": 108,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityLighting",
+         "size": 768,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceLightPos0",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityLighting",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 2,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 3,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 20612,
+   "dxbc_count": 6
+  }
+ ]
+}

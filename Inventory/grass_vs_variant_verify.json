@@ -1,0 +1,181 @@
+{
+  "cases": 200,
+  "total": 29,
+  "failed": [],
+  "rows": [
+    {
+      "variant": "Grass.p0.0",
+      "twin": "vs_twin_grass",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.1",
+      "twin": "vs_twin_grass",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.10",
+      "twin": "vs_twin_grass_instancedfog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.11",
+      "twin": "vs_twin_grass_instance_rebind_fog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.12",
+      "twin": "vs_twin_grass_instance_extralight",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.13",
+      "twin": "vs_twin_grass_instance_extralight_perinstsh",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.14",
+      "twin": "vs_twin_grass_instance_extralightfog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.15",
+      "twin": "vs_twin_grass_instance_extralight_perinstsh_fog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.2",
+      "twin": "vs_twin_grass_fog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.24",
+      "twin": "vs_twin_grass_objectmatrix_cb2",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.25",
+      "twin": "vs_twin_grass_objectmatrix_cb2_no_o4",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.26",
+      "twin": "vs_twin_grass_objectmatrix_cb2_o4w",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.27",
+      "twin": "vs_twin_grass_objectmatrix_cb2",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.28",
+      "twin": "vs_twin_grass_objectmatrix_cb2_o1zw",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.3",
+      "twin": "vs_twin_grass_fog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.34",
+      "twin": "vs_twin_grass_shint5",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.35",
+      "twin": "vs_twin_grass_shint5",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.36",
+      "twin": "vs_twin_grass_shint5",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.37",
+      "twin": "vs_twin_grass_shint5",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.38",
+      "twin": "vs_twin_grass_instanced_shswap",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.39",
+      "twin": "vs_twin_grass_instance_rebind_shswap",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.4",
+      "twin": "vs_twin_grass_extralight",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.40",
+      "twin": "vs_twin_grass_instanced_shswap",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.41",
+      "twin": "vs_twin_grass_instance_rebind_shswap",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.5",
+      "twin": "vs_twin_grass_extralight",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.6",
+      "twin": "vs_twin_grass_extralightfog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.7",
+      "twin": "vs_twin_grass_extralightfog",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.8",
+      "twin": "vs_twin_grass_instanced",
+      "status": "pass",
+      "diff": 0.0
+    },
+    {
+      "variant": "Grass.p0.9",
+      "twin": "vs_twin_grass_instance_rebind",
+      "status": "pass",
+      "diff": 0.0
+    }
+  ]
+}

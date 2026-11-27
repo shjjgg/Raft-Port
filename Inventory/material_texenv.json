@@ -1,0 +1,44 @@
+{
+  "87": {
+    "_TextureSample0": {
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "texture": 251,
+      "png": "tex/CaravanIsland_BrownGrass.png"
+    }
+  },
+  "88": {
+    "_TextureSample0": {
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "texture": 375,
+      "png": "tex/CaravanIsland_GreenGrass.png"
+    }
+  },
+  "89": {
+    "_TextureSample0": {
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "texture": 337,
+      "png": "tex/CaravanIsland_YellowGrass.png"
+    }
+  }
+}

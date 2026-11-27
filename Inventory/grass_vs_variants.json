@@ -1,0 +1,288 @@
+{
+  "shader": "Grass",
+  "vs_variants": 29,
+  "distinct_bodies": 19,
+  "covered_by": [
+    "Grass_FORWARD_VS.hlsl"
+  ],
+  "covered_hlsl": 29,
+  "covered_variants": 29,
+  "coverage": "29/29",
+  "rows": [
+    {
+      "body": "c53adfd3",
+      "variants": [
+        "Grass.p0.0.asm",
+        "Grass.p0.1.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 40,
+      "features": [],
+      "reconstructed": "Grass_FORWARD_VS.hlsl"
+    },
+    {
+      "body": "7a190a69",
+      "variants": [
+        "Grass.p0.2.asm",
+        "Grass.p0.3.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 44,
+      "features": [
+        "fog_block"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_Fog.hlsl"
+    },
+    {
+      "body": "577937ff",
+      "variants": [
+        "Grass.p0.4.asm",
+        "Grass.p0.5.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 62,
+      "features": [
+        "atten_1_over_1_plus_kd2",
+        "extra_light_cb2_row3_10"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_ExtraLight.hlsl"
+    },
+    {
+      "body": "2abdc480",
+      "variants": [
+        "Grass.p0.6.asm",
+        "Grass.p0.7.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 67,
+      "features": [
+        "atten_1_over_1_plus_kd2",
+        "extra_light_cb2_row3_10",
+        "fog_block"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_ExtraLightFog.hlsl"
+    },
+    {
+      "body": "a189c6d0",
+      "variants": [
+        "Grass.p0.8.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 44,
+      "features": [
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_Instanced.hlsl"
+    },
+    {
+      "body": "a120e499",
+      "variants": [
+        "Grass.p0.9.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 45,
+      "features": [
+        "instancing",
+        "per_instance_cb5"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedRebind.hlsl"
+    },
+    {
+      "body": "f7a24e6d",
+      "variants": [
+        "Grass.p0.10.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 48,
+      "features": [
+        "fog_block",
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedFog.hlsl"
+    },
+    {
+      "body": "5b671d25",
+      "variants": [
+        "Grass.p0.11.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 49,
+      "features": [
+        "fog_block",
+        "instancing",
+        "per_instance_cb5"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedRebindFog.hlsl"
+    },
+    {
+      "body": "53cbf106",
+      "variants": [
+        "Grass.p0.12.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 66,
+      "features": [
+        "atten_1_over_1_plus_kd2",
+        "extra_light_cb2_row3_10",
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedExtraLight.hlsl"
+    },
+    {
+      "body": "8e9a0004",
+      "variants": [
+        "Grass.p0.13.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 67,
+      "features": [
+        "atten_1_over_1_plus_kd2",
+        "extra_light_cb2_row3_10",
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedExtraLightPerInstSH.hlsl"
+    },
+    {
+      "body": "28670793",
+      "variants": [
+        "Grass.p0.14.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 71,
+      "features": [
+        "atten_1_over_1_plus_kd2",
+        "extra_light_cb2_row3_10",
+        "fog_block",
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedExtraLightFog.hlsl"
+    },
+    {
+      "body": "86529552",
+      "variants": [
+        "Grass.p0.15.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 72,
+      "features": [
+        "atten_1_over_1_plus_kd2",
+        "extra_light_cb2_row3_10",
+        "fog_block",
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedExtraLightPerInstSHFog.hlsl"
+    },
+    {
+      "body": "d8b39fcd",
+      "variants": [
+        "Grass.p0.24.asm",
+        "Grass.p0.27.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 37,
+      "features": [
+        "object_matrix_in_cb2",
+        "wind_tiling_in_cb0_row8"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_ObjectMatrixInCB2.hlsl"
+    },
+    {
+      "body": "56ca8011",
+      "variants": [
+        "Grass.p0.25.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 32,
+      "features": [
+        "object_matrix_in_cb2",
+        "sh_slot_swapped"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_ObjectMatrixInCB2NoO4.hlsl"
+    },
+    {
+      "body": "b7285146",
+      "variants": [
+        "Grass.p0.26.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 37,
+      "features": [
+        "object_matrix_in_cb2",
+        "wind_tiling_in_cb0_row8"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_ObjectMatrixInCB2O4W.hlsl"
+    },
+    {
+      "body": "f13dac1b",
+      "variants": [
+        "Grass.p0.28.asm"
+      ],
+      "variant_count": 1,
+      "instr_count": 37,
+      "features": [
+        "object_matrix_in_cb2",
+        "sh_slot_swapped",
+        "wind_tiling_in_cb0_row8"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_ObjectMatrixInCB2O1ZW.hlsl"
+    },
+    {
+      "body": "9b616073",
+      "variants": [
+        "Grass.p0.34.asm",
+        "Grass.p0.35.asm",
+        "Grass.p0.36.asm",
+        "Grass.p0.37.asm"
+      ],
+      "variant_count": 4,
+      "instr_count": 40,
+      "features": [
+        "sh_slot_swapped"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_SHInT5.hlsl"
+    },
+    {
+      "body": "b72c36a6",
+      "variants": [
+        "Grass.p0.38.asm",
+        "Grass.p0.40.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 44,
+      "features": [
+        "instancing",
+        "per_instance_cb5",
+        "reads_cb4_row0",
+        "sh_slot_swapped"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedShSwap.hlsl"
+    },
+    {
+      "body": "3d0771ba",
+      "variants": [
+        "Grass.p0.39.asm",
+        "Grass.p0.41.asm"
+      ],
+      "variant_count": 2,
+      "instr_count": 45,
+      "features": [
+        "instancing",
+        "per_instance_cb5",
+        "sh_slot_swapped"
+      ],
+      "reconstructed": "Grass_FORWARD_VS_InstancedRebindShSwap.hlsl"
+    }
+  ]
+}

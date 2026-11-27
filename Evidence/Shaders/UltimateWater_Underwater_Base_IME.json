@@ -1,0 +1,1285 @@
+{
+ "name": "UltimateWater/Underwater/Base IME",
+ "file": "resources.assets",
+ "pathID": 869,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "desc": "",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 51159,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 66289,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Color",
+           "offset": 16,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_LocalMapsCoords",
+           "offset": 192,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_SurfaceOffset",
+           "offset": 288,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": [
+          {
+           "name": "UNITY_MATRIX_VP_INVERSE",
+           "offset": 48,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceCameraPos",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ProjectionParams",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ZBufferParams",
+           "offset": 112,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "Water",
+         "size": 224,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_UnderwaterLightFadeScale",
+           "offset": 200,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "Water",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_UnderwaterMask",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_CameraDepthTexture",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_UnderwaterAbsorptionGradient",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_TotalDisplacementMap",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_SubsurfaceScattering",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 147215,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_DistortionIntensity",
+           "offset": 8,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_UnderwaterMask",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_DistortionTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 225254,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [
+        {
+         "name": "_UnderwaterMask2",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 283076,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 365920,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Color",
+           "offset": 16,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_LocalMapsCoords",
+           "offset": 192,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_SurfaceOffset",
+           "offset": 288,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": [
+          {
+           "name": "UNITY_MATRIX_VP_INVERSE",
+           "offset": 48,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceCameraPos",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ProjectionParams",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ZBufferParams",
+           "offset": 112,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "Water",
+         "size": 224,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_UnderwaterLightFadeScale",
+           "offset": 200,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "Water",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_UnderwaterMask",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_CameraDepthTexture",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_UnderwaterAbsorptionGradient",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_TotalDisplacementMap",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_SubsurfaceScattering",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 450003,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_DistortionIntensity",
+           "offset": 8,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_UnderwaterMask",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_DistortionTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 486180,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 960,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_TexelSize",
+           "offset": 0,
+           "dim": 2,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [
+        {
+         "name": "_UnderwaterMask2",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 18660,
+   "dxbc_count": 12
+  }
+ ]
+}

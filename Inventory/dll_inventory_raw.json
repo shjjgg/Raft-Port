@@ -1,0 +1,20 @@
+[
+ {
+  "path": "AndroidPort/Assets/Plugins/com.rlabrecque.steamworks.net.dll",
+  "machine": "x86",
+  "is_dll": false,
+  "clr_dir": [
+   8200,
+   72
+  ],
+  "kind": ".NET/managed",
+  "size": 489472,
+  "sections": [
+   ".text",
+   ".rsrc",
+   ".reloc"
+  ],
+  "file": "com.rlabrecque.steamworks.net.dll",
+  "dir": "AndroidPort/Assets/Plugins"
+ }
+]

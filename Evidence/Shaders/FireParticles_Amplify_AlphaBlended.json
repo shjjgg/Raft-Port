@@ -1,0 +1,376 @@
+{
+ "name": "FireParticles_Amplify_AlphaBlended",
+ "file": "sharedassets0.assets",
+ "pathID": 2442,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_TintColor",
+   "type": 0,
+   "desc": "Tint Color",
+   "def": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "desc": "Particle Texture",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_InvFade",
+   "type": 3,
+   "desc": "Soft Particles Factor",
+   "def": [
+    1.0,
+    0.009999999776482582,
+    3.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_MainTexture",
+   "type": 4,
+   "desc": "MainTexture",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_OpacityClamp",
+   "type": 3,
+   "desc": "OpacityClamp",
+   "def": [
+    0.0,
+    0.0,
+    0.20000000298023224,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Distance",
+   "type": 3,
+   "desc": "Distance",
+   "def": [
+    1.0,
+    0.0,
+    2.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Intensity",
+   "type": 2,
+   "desc": "Intensity",
+   "def": [
+    0.20000000298023224,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_TransitionDistance",
+   "type": 2,
+   "desc": "TransitionDistance",
+   "def": [
+    75.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Falloff",
+   "type": 2,
+   "desc": "Falloff",
+   "def": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UV_Slide2",
+   "type": 3,
+   "desc": "UV_Slide2",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UV_Slide1",
+   "type": 3,
+   "desc": "UV_Slide1",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_AlphaMultiplier",
+   "type": 3,
+   "desc": "AlphaMultiplier",
+   "def": [
+    2.0,
+    1.0,
+    3.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Turbulence_Tiling",
+   "type": 3,
+   "desc": "Turbulence_Tiling",
+   "def": [
+    1.0,
+    0.0,
+    4.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 39838,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_LightColor0",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Distance",
+           "offset": 100,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Turbulence_Tiling",
+           "offset": 104,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Intensity",
+           "offset": 108,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_UV_Slide1",
+           "offset": 112,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_UV_Slide2",
+           "offset": 116,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_AlphaMultiplier",
+           "offset": 120,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_TransitionDistance",
+           "offset": 124,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Falloff",
+           "offset": 128,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OpacityClamp",
+           "offset": 132,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Time",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_WorldSpaceCameraPos",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 6352,
+   "dxbc_count": 4
+  }
+ ]
+}

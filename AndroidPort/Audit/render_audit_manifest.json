@@ -1,0 +1,296 @@
+{
+  "version": "1",
+  "cases": [
+    {
+      "name": "CaravanIsland_BrownGrass",
+      "shader": "Grass",
+      "mesh": "Quad",
+      "texProps": [
+        "_TextureSample0"
+      ],
+      "texPaths": [
+        "tex/CaravanIsland_BrownGrass.png"
+      ],
+      "cb0": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.972,
+          0.83096,
+          0.5184,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "cb1": null,
+      "cb2": null,
+      "cb3": null,
+      "cb4": null,
+      "cameraPos": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "cameraEuler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lightDir": [
+        0.3,
+        -0.6,
+        0.4
+      ],
+      "lightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "lightIntensity": 1.0,
+      "size": 256,
+      "materialComplete": true,
+      "runtimeBuffers": false,
+      "blocker": "cb3/cb4 未定名缓冲无证据来源（需从 PC 运行帧 dump）",
+      "complete": false,
+      "missing": [],
+      "source": {
+        "file": "resources.assets",
+        "pathID": 87
+      }
+    },
+    {
+      "name": "CaravanIsland_GreenGrass",
+      "shader": "Grass",
+      "mesh": "Quad",
+      "texProps": [
+        "_TextureSample0"
+      ],
+      "texPaths": [
+        "tex/CaravanIsland_GreenGrass.png"
+      ],
+      "cb0": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.91197,
+          0.96226,
+          0.81248,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "cb1": null,
+      "cb2": null,
+      "cb3": null,
+      "cb4": null,
+      "cameraPos": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "cameraEuler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lightDir": [
+        0.3,
+        -0.6,
+        0.4
+      ],
+      "lightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "lightIntensity": 1.0,
+      "size": 256,
+      "materialComplete": true,
+      "runtimeBuffers": false,
+      "blocker": "cb3/cb4 未定名缓冲无证据来源（需从 PC 运行帧 dump）",
+      "complete": false,
+      "missing": [],
+      "source": {
+        "file": "resources.assets",
+        "pathID": 88
+      }
+    },
+    {
+      "name": "CaravanIsland_YellowGrass",
+      "shader": "Grass",
+      "mesh": "Quad",
+      "texProps": [
+        "_TextureSample0"
+      ],
+      "texPaths": [
+        "tex/CaravanIsland_YellowGrass.png"
+      ],
+      "cb0": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.87467,
+          0.74057,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "cb1": null,
+      "cb2": null,
+      "cb3": null,
+      "cb4": null,
+      "cameraPos": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "cameraEuler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lightDir": [
+        0.3,
+        -0.6,
+        0.4
+      ],
+      "lightColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "lightIntensity": 1.0,
+      "size": 256,
+      "materialComplete": true,
+      "runtimeBuffers": false,
+      "blocker": "cb3/cb4 未定名缓冲无证据来源（需从 PC 运行帧 dump）",
+      "complete": false,
+      "missing": [],
+      "source": {
+        "file": "resources.assets",
+        "pathID": 89
+      }
+    }
+  ]
+}

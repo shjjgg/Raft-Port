@@ -1,0 +1,16 @@
+# 原始游戏数据（7.3 GB，不入库）
+Raft/Game/
+# Unity 生成物
+Library/
+Temp/
+Logs/
+obj/
+Builds/
+*.apk
+*.aab
+*.obb
+# 重建产物
+Evidence/Shaders/bin/
+*.spv
+# 系统
+.DS_Store

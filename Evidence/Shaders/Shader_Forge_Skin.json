@@ -1,0 +1,554 @@
+{
+ "name": "Shader Forge/Skin",
+ "file": "sharedassets0.assets",
+ "pathID": 2412,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "desc": "Base Color",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_Color",
+   "type": 0,
+   "desc": "Color",
+   "def": [
+    0.501960813999176,
+    0.501960813999176,
+    0.501960813999176,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Gloss",
+   "type": 4,
+   "desc": "Gloss",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "black"
+  },
+  {
+   "name": "_BumpMap",
+   "type": 4,
+   "desc": "Normal Map",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "bump"
+  },
+  {
+   "name": "_Gloss_Multiplyer",
+   "type": 3,
+   "desc": "Gloss_Multiplyer",
+   "def": [
+    1.0,
+    0.0,
+    3.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SSS_color",
+   "type": 0,
+   "desc": "SSS_color",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SSS_Mask",
+   "type": 4,
+   "desc": "SSS_Mask",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_SSS_Amount",
+   "type": 3,
+   "desc": "SSS_Amount",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 61215,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "FORWARD",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_WorldToObject",
+           "offset": 64,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 192,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_LightColor0",
+           "offset": 32,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Color",
+           "offset": 64,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_MainTex_ST",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_BumpMap_ST",
+           "offset": 96,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Gloss_ST",
+           "offset": 112,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Gloss_Multiplyer",
+           "offset": 128,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_SSS_color",
+           "offset": 144,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_SSS_Mask_ST",
+           "offset": 160,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_SSS_Amount",
+           "offset": 176,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceCameraPos",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityLighting",
+         "size": 768,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceLightPos0",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "glstate_lightmodel_ambient",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityReflectionProbes",
+         "size": 128,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "unity_SpecCube0_BoxMax",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube0_BoxMin",
+           "offset": 16,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube0_ProbePosition",
+           "offset": 32,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube0_HDR",
+           "offset": 48,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube1_BoxMax",
+           "offset": 64,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube1_BoxMin",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube1_ProbePosition",
+           "offset": 96,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_SpecCube1_HDR",
+           "offset": 112,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityLighting",
+         "slot": 2,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 3,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityReflectionProbes",
+         "slot": 4,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 119461,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "FORWARD_DELTA",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_WorldToObject",
+           "offset": 64,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceCameraPos",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityLighting",
+         "size": 768,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceLightPos0",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityLighting",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 123884,
+   "dxbc_count": 36
+  }
+ ]
+}

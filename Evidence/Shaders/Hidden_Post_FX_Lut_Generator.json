@@ -1,0 +1,259 @@
+{
+ "name": "Hidden/Post FX/Lut Generator",
+ "file": "resources.assets",
+ "pathID": 888,
+ "platforms": [
+  4
+ ],
+ "properties": [],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 48543,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 288,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_MainTex_ST",
+           "offset": 48,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 288,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Balance",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Lift",
+           "offset": 80,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_InvGamma",
+           "offset": 96,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Gain",
+           "offset": 112,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Offset",
+           "offset": 128,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Power",
+           "offset": 144,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Slope",
+           "offset": 160,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_HueShift",
+           "offset": 172,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Saturation",
+           "offset": 176,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Contrast",
+           "offset": 180,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ChannelMixerRed",
+           "offset": 192,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ChannelMixerGreen",
+           "offset": 208,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ChannelMixerBlue",
+           "offset": 224,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_LutParams",
+           "offset": 272,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_Curves",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 25112,
+   "dxbc_count": 6
+  }
+ ]
+}

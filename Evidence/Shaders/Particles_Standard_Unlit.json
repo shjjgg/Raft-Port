@@ -1,0 +1,629 @@
+{
+ "name": "Particles/Standard Unlit",
+ "file": "sharedassets0.assets",
+ "pathID": 2403,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "desc": "Albedo",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_Color",
+   "type": 0,
+   "desc": "Color",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Cutoff",
+   "type": 3,
+   "desc": "Alpha Cutoff",
+   "def": [
+    0.5,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BumpScale",
+   "type": 2,
+   "desc": "Scale",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BumpMap",
+   "type": 4,
+   "desc": "Normal Map",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "bump"
+  },
+  {
+   "name": "_EmissionColor",
+   "type": 0,
+   "desc": "Color",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_EmissionMap",
+   "type": 4,
+   "desc": "Emission",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_DistortionStrength",
+   "type": 2,
+   "desc": "Strength",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_DistortionBlend",
+   "type": 3,
+   "desc": "Blend",
+   "def": [
+    0.5,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SoftParticlesNearFadeDistance",
+   "type": 2,
+   "desc": "Soft Particles Near Fade",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SoftParticlesFarFadeDistance",
+   "type": 2,
+   "desc": "Soft Particles Far Fade",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CameraNearFadeDistance",
+   "type": 2,
+   "desc": "Camera Near Fade",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CameraFarFadeDistance",
+   "type": 2,
+   "desc": "Camera Far Fade",
+   "def": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Mode",
+   "type": 2,
+   "desc": "__mode",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ColorMode",
+   "type": 2,
+   "desc": "__colormode",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_FlipbookMode",
+   "type": 2,
+   "desc": "__flipbookmode",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_LightingEnabled",
+   "type": 2,
+   "desc": "__lightingenabled",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_DistortionEnabled",
+   "type": 2,
+   "desc": "__distortionenabled",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_EmissionEnabled",
+   "type": 2,
+   "desc": "__emissionenabled",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BlendOp",
+   "type": 2,
+   "desc": "__blendop",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SrcBlend",
+   "type": 2,
+   "desc": "__src",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_DstBlend",
+   "type": 2,
+   "desc": "__dst",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ZWrite",
+   "type": 2,
+   "desc": "__zw",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Cull",
+   "type": 2,
+   "desc": "__cull",
+   "def": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SoftParticlesEnabled",
+   "type": 2,
+   "desc": "__softparticlesenabled",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CameraFadingEnabled",
+   "type": 2,
+   "desc": "__camerafadingenabled",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SoftParticleFadeParams",
+   "type": 1,
+   "desc": "__softparticlefadeparams",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CameraFadeParams",
+   "type": 1,
+   "desc": "__camerafadeparams",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ColorAddSubDiff",
+   "type": 1,
+   "desc": "__coloraddsubdiff",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_DistortionStrengthScaled",
+   "type": 2,
+   "desc": "__distortionstrengthscaled",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 2,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": -1,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 43792,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "ShadowCaster",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "UnityLighting",
+         "size": 768,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceLightPos0",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityShadows",
+         "size": 416,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "unity_LightShadowBias",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    },
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 253276,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 36048,
+   "dxbc_count": 28
+  }
+ ]
+}

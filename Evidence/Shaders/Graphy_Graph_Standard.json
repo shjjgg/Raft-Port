@@ -1,0 +1,304 @@
+{
+ "name": "Graphy/Graph Standard",
+ "file": "sharedassets1.assets",
+ "pathID": 727,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "desc": "Sprite Texture",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_Color",
+   "type": 0,
+   "desc": "Tint",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "PixelSnap",
+   "type": 2,
+   "desc": "Pixel snap",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GoodColor",
+   "type": 0,
+   "desc": "Good Color",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CautionColor",
+   "type": 0,
+   "desc": "Caution Color",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CriticalColor",
+   "type": 0,
+   "desc": "Critical Color",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GoodThreshold",
+   "type": 2,
+   "desc": "Good Threshold",
+   "def": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_CautionThreshold",
+   "type": 2,
+   "desc": "Caution Threshold",
+   "def": [
+    0.25,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": -1,
+      "gpuProgramID": 33495,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "Default",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 8320,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Color",
+           "offset": 32,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 8320,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_GoodColor",
+           "offset": 64,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_CautionColor",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_CriticalColor",
+           "offset": 96,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_GoodThreshold",
+           "offset": 112,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_CautionThreshold",
+           "offset": 116,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "Average",
+           "offset": 120,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "GraphValues",
+           "offset": 128,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 512
+          },
+          {
+           "name": "GraphValues_Length",
+           "offset": 8308,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 5996,
+   "dxbc_count": 4
+  }
+ ]
+}

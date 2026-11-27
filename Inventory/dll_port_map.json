@@ -1,0 +1,1700 @@
+[
+ {
+  "file": "UnityPlayer.dll",
+  "dir": "Game",
+  "kind": "native",
+  "machine": "x64",
+  "size": 29438200,
+  "category": "engine-native",
+  "action": "Android 用 libunity.so 替代，不移植"
+ },
+ {
+  "file": "MonoPosixHelper.dll",
+  "dir": "Game/MonoBleedingEdge/EmbedRuntime",
+  "kind": "native",
+  "machine": "x64",
+  "size": 609528,
+  "category": "native-plugin",
+  "action": "待定"
+ },
+ {
+  "file": "mono-2.0-bdwgc.dll",
+  "dir": "Game/MonoBleedingEdge/EmbedRuntime",
+  "kind": "native",
+  "machine": "x64",
+  "size": 7900408,
+  "category": "engine-native",
+  "action": "IL2CPP 后端不需要 Mono 运行时"
+ },
+ {
+  "file": "Assembly-CSharp.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 3211776,
+  "native_hints": [
+   "fmod",
+   "lz4",
+   "party"
+  ],
+  "category": "游戏逻辑",
+  "action": "已反编译为 2394 .cs，IL2CPP 重编译"
+ },
+ {
+  "file": "Autodesk.Fbx.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 3072,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "FMODUnity.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 219648,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "平台SDK",
+  "action": "需 FMOD Android .so，或改 AudioSource"
+ },
+ {
+  "file": "FMODUnityResonance.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 9728,
+  "native_hints": [
+   "fmod",
+   "resonanceaudio"
+  ],
+  "category": "平台SDK",
+  "action": "需 FMOD Android .so，或改 AudioSource"
+ },
+ {
+  "file": "FbxBuildTestAssets.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 3584,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "JBooth.MicroSplat.Core.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 23552,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "MeshExtension.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 6144,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "Mono.Security.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 241152,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "NavMeshComponents.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 16384,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "Newtonsoft.Json.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 691712,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "PathCreator.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 30720,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "PlayFab.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 976384,
+  "native_hints": [
+   "party",
+   "psapi"
+  ],
+  "category": "平台SDK",
+  "action": "纯托管，可随 IL2CPP 编译；联网功能需产品决策"
+ },
+ {
+  "file": "Purchasing.Common.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 12288,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "Sirenix.OdinInspector.Attributes.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 33280,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "System.ComponentModel.Composition.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 257024,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "System.Configuration.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 124928,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Core.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 1113088,
+  "native_hints": [
+   "kernel32",
+   "user32",
+   "party",
+   "advapi32",
+   "shell32",
+   "iphlpapi",
+   "ws2_32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Data.DataSetExtensions.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 29696,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Data.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 2125312,
+  "native_hints": [
+   "kernel32",
+   "user32",
+   "advapi32",
+   "shell32",
+   "iphlpapi",
+   "ws2_32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Drawing.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 489984,
+  "native_hints": [
+   "kernel32",
+   "user32",
+   "fmod",
+   "opengl",
+   "shell32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.EnterpriseServices.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 44544,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.IO.Compression.FileSystem.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18432,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.IO.Compression.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 114688,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Net.Http.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 122880,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Numerics.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 119296,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Runtime.Serialization.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 934400,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Runtime.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 12288,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Security.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 320000,
+  "native_hints": [
+   "kernel32",
+   "user32",
+   "party",
+   "advapi32",
+   "shell32",
+   "iphlpapi",
+   "ws2_32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.ServiceModel.Internals.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 215040,
+  "native_hints": [
+   "kernel32",
+   "advapi32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Transactions.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 35328,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Xml.Linq.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 136704,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.Xml.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 3160064,
+  "native_hints": [
+   "kernel32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "System.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 2639360,
+  "native_hints": [
+   "kernel32",
+   "user32",
+   "fmod",
+   "party",
+   "advapi32",
+   "winmm",
+   "shell32",
+   "iphlpapi",
+   "ws2_32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "Tayx.Graphy.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 46592,
+  "native_hints": [],
+  "category": "第三方托管",
+  "action": "纯托管，随 IL2CPP 编译"
+ },
+ {
+  "file": "Unity.Analytics.DataPrivacy.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 7680,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Analytics.StandardEvents.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 32256,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Analytics.Tracker.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18944,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Burst.Unsafe.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5632,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Burst.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 309760,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Collections.LowLevel.ILSupport.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4096,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Collections.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 346112,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Formats.Fbx.Runtime.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5632,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.InputSystem.ForUI.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 3584,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.InputSystem.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 1052672,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Mathematics.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 726528,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Netcode.Components.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 73216,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Netcode.Runtime.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 350720,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Networking.Transport.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 151040,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Recorder.Base.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4096,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Recorder.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5632,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.RemoteConfig.Editor.Core.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 6144,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Authentication.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 98816,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Analytics.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4096,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Configuration.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 11264,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Device.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5120,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Environments.Internal.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4096,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Environments.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4096,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Internal.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 57344,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Networking.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 6656,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Registration.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 17408,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Scheduler.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 10752,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Telemetry.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 6144,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.Threading.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5632,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.Core.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 11776,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.Services.RemoteConfig.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 46592,
+  "native_hints": [],
+  "category": "服务/联机",
+  "action": "纯托管可编译；Android 保留与否待决策"
+ },
+ {
+  "file": "Unity.TextMeshPro.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 370688,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "Unity.Timeline.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 115712,
+  "native_hints": [],
+  "category": "Unity包",
+  "action": "需在 AndroidPort manifest 中还原同名包"
+ },
+ {
+  "file": "UnityEngine.AIModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 55032,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ARModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19704,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.AccessibilityModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 21752,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.AndroidJNIModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 79096,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.AnimationModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 160504,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.AssetBundleModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 31992,
+  "native_hints": [
+   "lz4"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.AudioModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 69368,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ClothModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 24824,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ClusterInputModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20216,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ClusterRendererModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20728,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.CoreModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 1275640,
+  "native_hints": [
+   "opengl"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.CrashReportingModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19192,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.DSPGraphModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 27896,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.DirectorModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 23288,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.GIModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18680,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.GameCenterModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 38648,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.GridModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 23288,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.HotReloadModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18680,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.IMGUIModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 172280,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ImageConversionModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 22776,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.InputLegacyModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 36088,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.InputModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 21752,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.JSONSerializeModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20728,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.LocalizationModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19704,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.NVIDIAModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 32504,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ParticleSystemModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 153336,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.PerformanceReportingModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19192,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Physics2DModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 132856,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.PhysicsModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 113400,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ProfilerModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18680,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.AppleCore.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4608,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.AppleMacosStub.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5120,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.AppleStub.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5120,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.Codeless.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20480,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.SecurityCore.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 7168,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.SecurityStub.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 5632,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.Stores.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 170496,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.WinRTCore.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 6144,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.WinRTStub.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 3584,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.Purchasing.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 45568,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18680,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.ScreenCaptureModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19704,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.SharedInternalsModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 30968,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.SpatialTracking.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 10240,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.SpriteMaskModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19704,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.SpriteShapeModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 23800,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.StreamingModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19192,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.SubstanceModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 23288,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.SubsystemsModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 33528,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TLSModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 25336,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TerrainModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 97528,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TerrainPhysicsModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19192,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TextCoreFontEngineModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 70904,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TextCoreTextEngineModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 195832,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TextRenderingModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 37624,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.TilemapModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 41720,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UI.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 247808,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UIElementsModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 1237752,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UIElementsNativeModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 57592,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UIModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 34552,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UNETModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 88312,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UmbraModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18680,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityAnalyticsCommonModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19704,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityAnalyticsModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 42744,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityConnectModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20216,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityCurlModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20216,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityTestProtocolModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 18680,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityWebRequestAssetBundleModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 21752,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityWebRequestAudioModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 21240,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityWebRequestModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 55544,
+  "native_hints": [
+   "fmod"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityWebRequestTextureModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 20728,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.UnityWebRequestWWWModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 29944,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.VFXModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 53496,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.VRModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 25336,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.VehiclesModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 22264,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.VideoModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 38648,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.VirtualTexturingModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 33528,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.WindModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 19192,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.XR.LegacyInputHelpers.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 21504,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.XRModule.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 68856,
+  "native_hints": [],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "UnityEngine.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 111352,
+  "native_hints": [
+   "fmod",
+   "opengl"
+  ],
+  "category": "引擎模块",
+  "action": "Android 由 Unity 自带等价模块替代"
+ },
+ {
+  "file": "com.rlabrecque.steamworks.net.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 381440,
+  "native_hints": [
+   "steam_api64",
+   "party"
+  ],
+  "category": "平台SDK",
+  "action": "已替换为桩版（955 原生入口→失败默认）"
+ },
+ {
+  "file": "mscorlib.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 4631552,
+  "native_hints": [
+   "kernel32",
+   "user32",
+   "fmod",
+   "party",
+   "advapi32",
+   "shell32",
+   "iphlpapi",
+   "ws2_32"
+  ],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "netstandard.dll",
+  "dir": "Game/Raft_Data/Managed",
+  "kind": ".NET/managed",
+  "machine": "x86",
+  "size": 90112,
+  "native_hints": [],
+  "category": "BCL",
+  "action": "由 IL2CPP/Unity 提供，不移植"
+ },
+ {
+  "file": "PartyWin32.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 4002840,
+  "category": "native-plugin",
+  "action": "PlayFab Party 无 Android 原生库，需裁剪或桩"
+ },
+ {
+  "file": "PartyXboxLiveWin32.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 1035184,
+  "category": "native-plugin",
+  "action": "PlayFab Party 无 Android 原生库，需裁剪或桩"
+ },
+ {
+  "file": "fmodstudio.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 3157504,
+  "category": "native-plugin",
+  "action": "需 Android 版 libfmod/liblz4 .so 或切 Unity 内置音频（待决策）"
+ },
+ {
+  "file": "gvraudio.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 988672,
+  "category": "native-plugin",
+  "action": "GVR 已废弃，Android 需替换/移除"
+ },
+ {
+  "file": "lib_burst_generated.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 397824,
+  "category": "native-plugin",
+  "action": "Burst 由 IL2CPP 构建时重生成，不移植"
+ },
+ {
+  "file": "lz4unity.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 17920,
+  "category": "native-plugin",
+  "action": "需 ARM64 .so 或替换 LZ4 实现"
+ },
+ {
+  "file": "resonanceaudio.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 816640,
+  "category": "native-plugin",
+  "action": "需 libresonanceaudio.so（Unity 包内提供）"
+ },
+ {
+  "file": "steam_api64.dll",
+  "dir": "Game/Raft_Data/Plugins/x86_64",
+  "kind": "native",
+  "machine": "x64",
+  "size": 298856,
+  "category": "native-plugin",
+  "action": "已桩接：com.rlabrecque.steamworks.net.dll 覆盖，原生库删除"
+ }
+]

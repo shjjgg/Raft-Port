@@ -1,0 +1,347 @@
+{
+  "shaders": 20,
+  "L1_pass": 20,
+  "L2_pass": 20,
+  "rows": [
+    {
+      "shader": "Grass_FORWARD_PS.hlsl",
+      "stage": "frag",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_PS.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "cases=1000 worst_maxabs=0.000e+00 discard_mismatch=0"
+      },
+      "asm": null,
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.0.asm vs vs_twin_grass: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.0.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_ExtraLight.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_ExtraLight.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.4.asm vs vs_twin_grass_extralight: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.4.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_ExtraLightFog.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_ExtraLightFog.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.6.asm vs vs_twin_grass_extralightfog: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.6.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_Fog.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_Fog.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.2.asm vs vs_twin_grass_fog: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.2.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_Instanced.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_Instanced.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.8.asm vs vs_twin_grass_instanced: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.8.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedExtraLight.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedExtraLight.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.12.asm vs vs_twin_grass_instance_extralight: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.12.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedExtraLightFog.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedExtraLightFog.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.14.asm vs vs_twin_grass_instance_extralightfog: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.14.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedExtraLightPerInstSH.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedExtraLightPerInstSH.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.13.asm vs vs_twin_grass_instance_extralight_perinstsh: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.13.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedExtraLightPerInstSHFog.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedExtraLightPerInstSHFog.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.15.asm vs vs_twin_grass_instance_extralight_perinstsh_fog: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.15.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedFog.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedFog.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.10.asm vs vs_twin_grass_instancedfog: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.10.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedRebind.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedRebind.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.9.asm vs vs_twin_grass_instance_rebind: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.9.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedRebindFog.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedRebindFog.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.11.asm vs vs_twin_grass_instance_rebind_fog: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.11.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedRebindShSwap.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedRebindShSwap.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.41.asm vs vs_twin_grass_instance_rebind_shswap: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.41.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_InstancedShSwap.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_InstancedShSwap.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.40.asm vs vs_twin_grass_instanced_shswap: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.40.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_ObjectMatrixInCB2.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_ObjectMatrixInCB2.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.24.asm vs vs_twin_grass_objectmatrix_cb2: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.24.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_ObjectMatrixInCB2NoO4.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_ObjectMatrixInCB2NoO4.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.25.asm vs vs_twin_grass_objectmatrix_cb2_no_o4: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.25.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_ObjectMatrixInCB2O1ZW.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_ObjectMatrixInCB2O1ZW.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.28.asm vs vs_twin_grass_objectmatrix_cb2_o1zw: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.28.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_ObjectMatrixInCB2O4W.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_ObjectMatrixInCB2O4W.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.26.asm vs vs_twin_grass_objectmatrix_cb2_o4w: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.26.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    },
+    {
+      "shader": "Grass_FORWARD_VS_SHInT5.hlsl",
+      "stage": "vert",
+      "L1": {
+        "level": "pass",
+        "detail": "/home/user/Doubao/chats/38457062231019266/Raft/AndroidPort/tools/../Assets/Shaders/Reconstructed/Grass_FORWARD_VS_SHInT5.hlsl"
+      },
+      "L2": {
+        "level": "pass",
+        "detail": "Evidence/disasm/Grass/Grass.p0.34.asm vs vs_twin_grass_shint5: cases=1000 worst_maxabs=0.000e+00"
+      },
+      "asm": "Grass.p0.34.asm",
+      "L3": {
+        "level": "not-run",
+        "detail": "需 manifest 用例且未被 cb3/cb4 阻塞"
+      }
+    }
+  ]
+}

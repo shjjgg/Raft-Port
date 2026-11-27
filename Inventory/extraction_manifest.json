@@ -1,0 +1,54 @@
+{
+ "build": {
+  "unity": "2021.3.45f2",
+  "gfx_api": [
+   "D3D11"
+  ],
+  "backend": "Mono",
+  "scenes": 40,
+  "bundle_mode": "loose_assets"
+ },
+ "scripts": {
+  "monoscript_assets": 3827,
+  "mono_manager_refs": 3843,
+  "cs_files": 2394,
+  "types": 2625
+ },
+ "assets": {
+  "gameobject": 294045,
+  "mesh": 4708,
+  "texture2d": 4050,
+  "material": 1556,
+  "shader_objects": 165,
+  "sprite": 1018,
+  "monobehaviour": 76161
+ },
+ "shader_evidence": {
+  "shaders_with_metadata": 164,
+  "cbuffer_names": 30,
+  "dxbc_variants": 16722,
+  "bin_mb": 213,
+  "properties": 1679,
+  "passes": 506
+ },
+ "ui": {
+  "files": 9,
+  "sharedassets0_objects": 6518,
+  "sharedassets0_recttransform": 1948,
+  "sharedassets0_canvas": 30,
+  "sharedassets1_objects": 4095
+ },
+ "evidence_dir": {
+  "shaders": "Evidence/Shaders",
+  "materials": "Inventory/materials.json",
+  "ui": "Inventory/ui_*.json",
+  "scripts": "Inventory/scripts_index.csv",
+  "risks": "Inventory/platform_risks.json"
+ },
+ "android_port": {
+  "path": "AndroidPort",
+  "preflight": "tools/preflight.py",
+  "workflow": ".github/workflows/android.yml",
+  "status": "skeleton_static_only"
+ }
+}

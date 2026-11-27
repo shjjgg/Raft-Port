@@ -1,0 +1,442 @@
+{
+ "name": "Azure[Sky]/Vertex Sky",
+ "file": "globalgamemanagers.assets",
+ "pathID": 10,
+ "platforms": [
+  4
+ ],
+ "properties": [],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": 0,
+      "gpuProgramID": 7968,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 624,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Azure_SunsetColorMode",
+           "offset": 0,
+           "dim": 1,
+           "type": 1,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Pi316",
+           "offset": 4,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Pi14",
+           "offset": 8,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Scattering",
+           "offset": 12,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Pi",
+           "offset": 20,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_NightIntensity",
+           "offset": 28,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_LightSpeed",
+           "offset": 32,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_SunSize",
+           "offset": 36,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonSize",
+           "offset": 40,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonBrightRange",
+           "offset": 44,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonEmission",
+           "offset": 48,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Kr",
+           "offset": 60,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Km",
+           "offset": 64,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_SunDirection",
+           "offset": 68,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonDirection",
+           "offset": 80,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Br",
+           "offset": 96,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Bm",
+           "offset": 112,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MieG",
+           "offset": 128,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_RayleighColor",
+           "offset": 160,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MieColor",
+           "offset": 176,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonColor",
+           "offset": 208,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonBrightColor",
+           "offset": 224,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": [
+          {
+           "name": "_Azure_SunMatrix",
+           "offset": 240,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonMatrix",
+           "offset": 304,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_StarMatrix",
+           "offset": 368,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_NoiseMatrix",
+           "offset": 432,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_RelativeSunMatrix",
+           "offset": 496,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_UpMatrix",
+           "offset": 560,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_WorldToObject",
+           "offset": 64,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 2,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 624,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Azure_SunDiskIntensity",
+           "offset": 16,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_Exposure",
+           "offset": 24,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonSize",
+           "offset": 40,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_StarfieldIntensity",
+           "offset": 52,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MilkyWayIntensity",
+           "offset": 56,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_SunDirection",
+           "offset": 68,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonDirection",
+           "offset": 80,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_StarfieldColorBalance",
+           "offset": 144,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_SunDiskColor",
+           "offset": 192,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_Azure_MoonColor",
+           "offset": 208,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_Azure_SunTexture",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_Azure_MoonTexture",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_Azure_StarNoiseTexture",
+         "slot": null,
+         "dim": 4,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_Azure_StarfieldTexture",
+         "slot": null,
+         "dim": 4,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 8236,
+   "dxbc_count": 2
+  }
+ ]
+}

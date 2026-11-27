@@ -1,0 +1,1185 @@
+{
+ "name": "TextMeshPro/Distance Field",
+ "file": "sharedassets0.assets",
+ "pathID": 2433,
+ "platforms": [
+  4
+ ],
+ "properties": [
+  {
+   "name": "_FaceTex",
+   "type": 4,
+   "desc": "Face Texture",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_FaceUVSpeedX",
+   "type": 3,
+   "desc": "Face UV Speed X",
+   "def": [
+    0.0,
+    -5.0,
+    5.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_FaceUVSpeedY",
+   "type": 3,
+   "desc": "Face UV Speed Y",
+   "def": [
+    0.0,
+    -5.0,
+    5.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_FaceColor",
+   "type": 0,
+   "desc": "Face Color",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_FaceDilate",
+   "type": 3,
+   "desc": "Face Dilate",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_OutlineColor",
+   "type": 0,
+   "desc": "Outline Color",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_OutlineTex",
+   "type": 4,
+   "desc": "Outline Texture",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_OutlineUVSpeedX",
+   "type": 3,
+   "desc": "Outline UV Speed X",
+   "def": [
+    0.0,
+    -5.0,
+    5.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_OutlineUVSpeedY",
+   "type": 3,
+   "desc": "Outline UV Speed Y",
+   "def": [
+    0.0,
+    -5.0,
+    5.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_OutlineWidth",
+   "type": 3,
+   "desc": "Outline Thickness",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_OutlineSoftness",
+   "type": 3,
+   "desc": "Outline Softness",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Bevel",
+   "type": 3,
+   "desc": "Bevel",
+   "def": [
+    0.5,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BevelOffset",
+   "type": 3,
+   "desc": "Bevel Offset",
+   "def": [
+    0.0,
+    -0.5,
+    0.5,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BevelWidth",
+   "type": 3,
+   "desc": "Bevel Width",
+   "def": [
+    0.0,
+    -0.5,
+    0.5,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BevelClamp",
+   "type": 3,
+   "desc": "Bevel Clamp",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BevelRoundness",
+   "type": 3,
+   "desc": "Bevel Roundness",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_LightAngle",
+   "type": 3,
+   "desc": "Light Angle",
+   "def": [
+    3.1415998935699463,
+    0.0,
+    6.2831854820251465,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SpecularColor",
+   "type": 0,
+   "desc": "Specular",
+   "def": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_SpecularPower",
+   "type": 3,
+   "desc": "Specular",
+   "def": [
+    2.0,
+    0.0,
+    4.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Reflectivity",
+   "type": 3,
+   "desc": "Reflectivity",
+   "def": [
+    10.0,
+    5.0,
+    15.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Diffuse",
+   "type": 3,
+   "desc": "Diffuse",
+   "def": [
+    0.5,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Ambient",
+   "type": 3,
+   "desc": "Ambient",
+   "def": [
+    0.5,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BumpMap",
+   "type": 4,
+   "desc": "Normal map",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "bump"
+  },
+  {
+   "name": "_BumpOutline",
+   "type": 3,
+   "desc": "Bump Outline",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_BumpFace",
+   "type": 3,
+   "desc": "Bump Face",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ReflectFaceColor",
+   "type": 0,
+   "desc": "Reflection Color",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ReflectOutlineColor",
+   "type": 0,
+   "desc": "Reflection Color",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Cube",
+   "type": 4,
+   "desc": "Reflection Cubemap",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "black"
+  },
+  {
+   "name": "_EnvMatrixRotation",
+   "type": 1,
+   "desc": "Texture Rotation",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UnderlayColor",
+   "type": 0,
+   "desc": "Border Color",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UnderlayOffsetX",
+   "type": 3,
+   "desc": "Border OffsetX",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UnderlayOffsetY",
+   "type": 3,
+   "desc": "Border OffsetY",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UnderlayDilate",
+   "type": 3,
+   "desc": "Border Dilate",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_UnderlaySoftness",
+   "type": 3,
+   "desc": "Border Softness",
+   "def": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GlowColor",
+   "type": 0,
+   "desc": "Color",
+   "def": [
+    0.0,
+    1.0,
+    0.0,
+    0.5
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GlowOffset",
+   "type": 3,
+   "desc": "Offset",
+   "def": [
+    0.0,
+    -1.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GlowInner",
+   "type": 3,
+   "desc": "Inner",
+   "def": [
+    0.05000000074505806,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GlowOuter",
+   "type": 3,
+   "desc": "Outer",
+   "def": [
+    0.05000000074505806,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GlowPower",
+   "type": 3,
+   "desc": "Falloff",
+   "def": [
+    0.75,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_WeightNormal",
+   "type": 2,
+   "desc": "Weight Normal",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_WeightBold",
+   "type": 2,
+   "desc": "Weight Bold",
+   "def": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ShaderFlags",
+   "type": 2,
+   "desc": "Flags",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ScaleRatioA",
+   "type": 2,
+   "desc": "Scale RatioA",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ScaleRatioB",
+   "type": 2,
+   "desc": "Scale RatioB",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ScaleRatioC",
+   "type": 2,
+   "desc": "Scale RatioC",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "desc": "Font Atlas",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": "white"
+  },
+  {
+   "name": "_TextureWidth",
+   "type": 2,
+   "desc": "Texture Width",
+   "def": [
+    512.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_TextureHeight",
+   "type": 2,
+   "desc": "Texture Height",
+   "def": [
+    512.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_GradientScale",
+   "type": 2,
+   "desc": "Gradient Scale",
+   "def": [
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ScaleX",
+   "type": 2,
+   "desc": "Scale X",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ScaleY",
+   "type": 2,
+   "desc": "Scale Y",
+   "def": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_PerspectiveFilter",
+   "type": 3,
+   "desc": "Perspective Correction",
+   "def": [
+    0.875,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_VertexOffsetX",
+   "type": 2,
+   "desc": "Vertex OffsetX",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_VertexOffsetY",
+   "type": 2,
+   "desc": "Vertex OffsetY",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_MaskCoord",
+   "type": 1,
+   "desc": "Mask Coordinates",
+   "def": [
+    0.0,
+    0.0,
+    32767.0,
+    32767.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ClipRect",
+   "type": 1,
+   "desc": "Clip Rect",
+   "def": [
+    -32767.0,
+    -32767.0,
+    32767.0,
+    32767.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_MaskSoftnessX",
+   "type": 2,
+   "desc": "Mask SoftnessX",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_MaskSoftnessY",
+   "type": 2,
+   "desc": "Mask SoftnessY",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_StencilComp",
+   "type": 2,
+   "desc": "Stencil Comparison",
+   "def": [
+    8.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_Stencil",
+   "type": 2,
+   "desc": "Stencil ID",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_StencilOp",
+   "type": 2,
+   "desc": "Stencil Operation",
+   "def": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_StencilWriteMask",
+   "type": 2,
+   "desc": "Stencil Write Mask",
+   "def": [
+    255.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_StencilReadMask",
+   "type": 2,
+   "desc": "Stencil Read Mask",
+   "def": [
+    255.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  },
+  {
+   "name": "_ColorMask",
+   "type": 2,
+   "desc": "Color Mask",
+   "def": [
+    15.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "defTex": ""
+  }
+ ],
+ "subshaders": [
+  {
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "type": 0,
+     "tags": [],
+     "state": {
+      "fogMode": 0,
+      "gpuProgramID": 45282,
+      "lighting": false,
+      "m_LOD": 0,
+      "m_Name": "",
+      "rtSeparateBlend": false
+     },
+     "stages": {
+      "Vertex": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 496,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_FaceDilate",
+           "offset": 64,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineSoftness",
+           "offset": 68,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineWidth",
+           "offset": 96,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_WeightNormal",
+           "offset": 356,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_WeightBold",
+           "offset": 360,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ScaleRatioA",
+           "offset": 364,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_VertexOffsetX",
+           "offset": 376,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_VertexOffsetY",
+           "offset": 380,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ClipRect",
+           "offset": 416,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_MaskSoftnessX",
+           "offset": 432,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_MaskSoftnessY",
+           "offset": 436,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_GradientScale",
+           "offset": 448,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ScaleX",
+           "offset": 452,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ScaleY",
+           "offset": 456,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_PerspectiveFilter",
+           "offset": 460,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_FaceTex_ST",
+           "offset": 464,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineTex_ST",
+           "offset": 480,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": [
+          {
+           "name": "_EnvMatrix",
+           "offset": 176,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_WorldSpaceCameraPos",
+           "offset": 64,
+           "dim": 3,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ScreenParams",
+           "offset": 96,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerDraw",
+         "size": 176,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "unity_ObjectToWorld",
+           "offset": 0,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_WorldToObject",
+           "offset": 64,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        },
+        {
+         "name": "UnityPerFrame",
+         "size": 368,
+         "partial": true,
+         "vectors": [],
+         "matrices": [
+          {
+           "name": "glstate_matrix_projection",
+           "offset": 80,
+           "dim": 4,
+           "arraySize": 0
+          },
+          {
+           "name": "unity_MatrixVP",
+           "offset": 272,
+           "dim": 4,
+           "arraySize": 0
+          }
+         ]
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerDraw",
+         "slot": 2,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerFrame",
+         "slot": 3,
+         "arraySize": 1
+        }
+       ],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Fragment": {
+       "cbuffers": [
+        {
+         "name": "$Globals",
+         "size": 496,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_FaceUVSpeedX",
+           "offset": 32,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_FaceUVSpeedY",
+           "offset": 36,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_FaceColor",
+           "offset": 48,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineSoftness",
+           "offset": 68,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineUVSpeedX",
+           "offset": 72,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineUVSpeedY",
+           "offset": 76,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineColor",
+           "offset": 80,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_OutlineWidth",
+           "offset": 96,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          },
+          {
+           "name": "_ScaleRatioA",
+           "offset": 364,
+           "dim": 1,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        },
+        {
+         "name": "UnityPerCamera",
+         "size": 144,
+         "partial": true,
+         "vectors": [
+          {
+           "name": "_Time",
+           "offset": 0,
+           "dim": 4,
+           "type": 0,
+           "arraySize": 0
+          }
+         ],
+         "matrices": []
+        }
+       ],
+       "bindings": [
+        {
+         "name": "$Globals",
+         "slot": 0,
+         "arraySize": 1
+        },
+        {
+         "name": "UnityPerCamera",
+         "slot": 1,
+         "arraySize": 1
+        }
+       ],
+       "textures": [
+        {
+         "name": "_MainTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_FaceTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        },
+        {
+         "name": "_OutlineTex",
+         "slot": null,
+         "dim": 2,
+         "samplerSlot": null,
+         "multiSampled": false
+        }
+       ],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Geometry": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Hull": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      },
+      "Domain": {
+       "cbuffers": [],
+       "bindings": [],
+       "textures": [],
+       "samplers": [],
+       "vectors": [],
+       "matrices": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "binaries": [
+  {
+   "platform_idx": 0,
+   "decompressed_size": 20272,
+   "dxbc_count": 8
+  }
+ ]
+}

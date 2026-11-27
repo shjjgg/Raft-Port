@@ -1,0 +1,14 @@
+{
+ "companyName": "Redbeet Interactive",
+ "productName": "Raft",
+ "bundleVersion": "1.1.01",
+ "defaultScreenWidth": 1024,
+ "defaultScreenHeight": 768,
+ "defaultIsNativeResolution": true,
+ "runInBackground": true,
+ "useHDRDisplay": false,
+ "m_ActiveColorSpace": 1,
+ "graphicsJobs": null,
+ "m_StereoRenderingPath": 0,
+ "bundleIdentifier": null
+}
