@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ShaderVariables
 {
 	private static int _LocalDisplacementMap = -1;
@@ -239,4 +239,5 @@ public class ShaderVariables
 		value = Shader.PropertyToID(name);
 		return value;
 	}
+}
 }

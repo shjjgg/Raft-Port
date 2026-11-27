@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(Water))]
 [AddComponentMenu("Ultimate Water/Spray", 1)]
 public sealed class Spray : MonoBehaviour, IOverlaysRenderer
@@ -586,4 +586,5 @@ public sealed class Spray : MonoBehaviour, IOverlaysRenderer
 		}
 		_ResourcesReady = false;
 	}
+}
 }

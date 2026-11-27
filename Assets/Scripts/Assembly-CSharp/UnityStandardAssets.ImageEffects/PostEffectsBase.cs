@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UnityStandardAssets.ImageEffects;
-
+namespace UnityStandardAssets.ImageEffects
+{
 [ExecuteInEditMode]
 [RequireComponent(typeof(Camera))]
 public class PostEffectsBase : MonoBehaviour
@@ -218,4 +218,5 @@ public class PostEffectsBase : MonoBehaviour
 		}
 		GL.PopMatrix();
 	}
+}
 }

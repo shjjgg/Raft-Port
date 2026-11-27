@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityStandard_TextMesh : LocalizeTarget<TextMesh>
 {
 	private TextAlignment mAlignment_RTL = TextAlignment.Right;
@@ -88,4 +88,5 @@ public class LocalizeTarget_UnityStandard_TextMesh : LocalizeTarget<TextMesh>
 			mTarget.text = mainTranslation;
 		}
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class DefaultTextures : ApplicationSingleton<DefaultTextures>
 {
 	private static readonly Dictionary<Color, Texture2D> _Cache = new Dictionary<Color, Texture2D>();
@@ -45,4 +45,5 @@ public class DefaultTextures : ApplicationSingleton<DefaultTextures>
 		texture2D.Apply(updateMipmaps: false, makeNoLongerReadable: true);
 		return texture2D;
 	}
+}
 }

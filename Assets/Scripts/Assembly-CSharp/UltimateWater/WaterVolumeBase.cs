@@ -4,8 +4,8 @@ using UltimateWater.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [ExecuteInEditMode]
 public abstract class WaterVolumeBase : MonoBehaviour
 {
@@ -314,4 +314,5 @@ public abstract class WaterVolumeBase : MonoBehaviour
 		}
 		return text;
 	}
+}
 }

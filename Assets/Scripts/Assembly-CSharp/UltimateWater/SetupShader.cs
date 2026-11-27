@@ -1,8 +1,8 @@
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class SetupShader
 {
 	public const string KernelName = "Setup";
@@ -93,4 +93,5 @@ public static class SetupShader
 	{
 		Shader.Dispatch(Kernel, 1, 1, 1);
 	}
+}
 }

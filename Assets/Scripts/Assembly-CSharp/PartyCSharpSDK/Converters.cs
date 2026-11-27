@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public static class Converters
 {
 	public static IntPtr OffsetPF(this IntPtr ptr, long that)
@@ -159,4 +159,5 @@ public static class Converters
 		}
 		return array;
 	}
+}
 }

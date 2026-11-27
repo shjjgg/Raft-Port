@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public enum ePluralType
 {
 	Zero,
@@ -8,4 +8,5 @@ public enum ePluralType
 	Few,
 	Many,
 	Plural
+}
 }

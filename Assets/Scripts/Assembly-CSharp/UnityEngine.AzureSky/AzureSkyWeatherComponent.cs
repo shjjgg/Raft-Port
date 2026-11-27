@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyWeatherComponent
 {
@@ -162,4 +162,5 @@ public class AzureSkyWeatherComponent
 		weatherOutputColor2Index = fastIndexes;
 		weatherOutputColor3Index = fastIndexes;
 	}
+}
 }

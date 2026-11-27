@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyXBLCSharpSDK.Interop;
-
+namespace PartyXBLCSharpSDK.Interop
+{
 internal struct PARTY_XBL_LOGIN_TO_PLAYFAB_COMPLETED_STATE_CHANGE
 {
 	internal readonly PARTY_XBL_STATE_CHANGE stateChange;
@@ -19,4 +19,5 @@ internal struct PARTY_XBL_LOGIN_TO_PLAYFAB_COMPLETED_STATE_CHANGE
 	internal readonly IntPtr titlePlayerEntityToken;
 
 	internal readonly long expirationTime;
+}
 }

@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyLightingComponent
 {
@@ -80,4 +80,5 @@ public class AzureSkyLightingComponent
 		groundGradientColorIndex = fastIndexes;
 		reflectionIntensityCurveIndex = fastIndexes;
 	}
+}
 }

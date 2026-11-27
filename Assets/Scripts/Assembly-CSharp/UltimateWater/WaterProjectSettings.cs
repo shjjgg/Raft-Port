@@ -2,8 +2,8 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterProjectSettings : ScriptableObjectSingleton
 {
 	public enum AbsorptionEditMode
@@ -187,4 +187,5 @@ public class WaterProjectSettings : ScriptableObjectSingleton
 			_RenderInSceneView = value;
 		}
 	}
+}
 }

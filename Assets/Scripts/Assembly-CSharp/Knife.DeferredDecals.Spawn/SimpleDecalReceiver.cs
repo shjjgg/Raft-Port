@@ -1,8 +1,8 @@
 using Knife.Tools;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class SimpleDecalReceiver : MonoBehaviour, IDecalReceiver
 {
 	public DecalSpawnController SpawnController;
@@ -108,4 +108,5 @@ public class SimpleDecalReceiver : MonoBehaviour, IDecalReceiver
 	protected virtual void OnHitted(Decal decalInstance, Collision collision)
 	{
 	}
+}
 }

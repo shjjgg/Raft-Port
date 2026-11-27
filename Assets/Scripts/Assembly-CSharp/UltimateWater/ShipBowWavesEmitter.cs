@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ShipBowWavesEmitter : MonoBehaviour
 {
 	[SerializeField]
@@ -211,4 +211,5 @@ public class ShipBowWavesEmitter : MonoBehaviour
 	{
 		return new Vector2(vector3.x, vector3.z);
 	}
+}
 }

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_ENDPOINT_MESSAGE_RECEIVED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_NETWORK_HANDLE network { get; }
@@ -43,4 +43,5 @@ public class PARTY_ENDPOINT_MESSAGE_RECEIVED_STATE_CHANGE : PARTY_STATE_CHANGE
 		SDK.objectPool.Return(receiverEndpoints);
 		base.Cleanup();
 	}
+}
 }

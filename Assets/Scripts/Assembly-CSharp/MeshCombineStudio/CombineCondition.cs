@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public struct CombineCondition
 {
@@ -127,4 +127,5 @@ public struct CombineCondition
 		mr.motionVectorGenerationMode = motionVectorGenerationMode;
 		go.layer = layer;
 	}
+}
 }

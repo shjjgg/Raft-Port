@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 public struct TerrainData
 {
 	public int heightmapIndex;
@@ -11,4 +11,5 @@ public struct TerrainData
 	public Vector3 terrainSize;
 
 	public static int Size => 0 + 4 + 64 + 12;
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public abstract class LocalizeTarget<T> : ILocalizeTarget where T : Object
 {
 	public T mTarget;
@@ -22,4 +22,5 @@ public abstract class LocalizeTarget<T> : ILocalizeTarget where T : Object
 		}
 		return mTarget != null;
 	}
+}
 }

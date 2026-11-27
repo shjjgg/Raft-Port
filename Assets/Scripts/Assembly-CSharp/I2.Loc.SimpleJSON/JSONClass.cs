@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace I2.Loc.SimpleJSON;
-
+namespace I2.Loc.SimpleJSON
+{
 public class JSONClass : JSONNode, IEnumerable
 {
 	private Dictionary<string, JSONNode> m_Dict = new Dictionary<string, JSONNode>(StringComparer.Ordinal);
@@ -168,4 +168,5 @@ public class JSONClass : JSONNode, IEnumerable
 			m_Dict[key].Serialize(aWriter);
 		}
 	}
+}
 }

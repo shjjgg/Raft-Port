@@ -1,8 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public abstract class DecalSpawner : MonoBehaviour
 {
 	public abstract Decal Spawn();
@@ -23,4 +23,5 @@ public abstract class DecalSpawner : MonoBehaviour
 			decal.gameObject.SetActive(value: false);
 		}
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_SEND_MESSAGE_QUEUING_CONFIGURATION
 {
 	internal readonly sbyte priority;
@@ -14,4 +14,5 @@ internal struct PARTY_SEND_MESSAGE_QUEUING_CONFIGURATION
 		identityForCancelFilters = publicObject.IdentityForCancelFilters;
 		timeoutInMilliseconds = publicObject.TimeoutInMilliseconds;
 	}
+}
 }

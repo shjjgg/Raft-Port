@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class EyeAdaptationModel : PostProcessingModel
 {
@@ -89,4 +89,5 @@ public class EyeAdaptationModel : PostProcessingModel
 	{
 		m_Settings = Settings.defaultSettings;
 	}
+}
 }

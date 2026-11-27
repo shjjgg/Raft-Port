@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public abstract class LocalizeTargetDesc<T> : ILocalizeTargetDescriptor where T : ILocalizeTarget
 {
 	public override ILocalizeTarget CreateTarget(Localize cmp)
@@ -14,4 +14,5 @@ public abstract class LocalizeTargetDesc<T> : ILocalizeTargetDescriptor where T 
 	{
 		return typeof(T);
 	}
+}
 }

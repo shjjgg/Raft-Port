@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityUI_RawImage : LocalizeTarget<RawImage>
 {
 	static LocalizeTarget_UnityUI_RawImage()
@@ -59,4 +59,5 @@ public class LocalizeTarget_UnityUI_RawImage : LocalizeTarget<RawImage>
 			mTarget.texture = cmp.FindTranslatedObject<Texture>(mainTranslation);
 		}
 	}
+}
 }

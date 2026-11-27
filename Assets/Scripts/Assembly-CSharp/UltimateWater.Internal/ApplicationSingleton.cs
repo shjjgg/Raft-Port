@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class ApplicationSingleton<T> : MonoBehaviour where T : MonoBehaviour
 {
 	private static T _Instance;
@@ -44,4 +44,5 @@ public class ApplicationSingleton<T> : MonoBehaviour where T : MonoBehaviour
 	{
 		_Quiting = true;
 	}
+}
 }

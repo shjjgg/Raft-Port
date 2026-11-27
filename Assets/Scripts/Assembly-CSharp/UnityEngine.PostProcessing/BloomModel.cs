@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class BloomModel : PostProcessingModel
 {
@@ -99,4 +99,5 @@ public class BloomModel : PostProcessingModel
 	{
 		m_Settings = Settings.defaultSettings;
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PartyError
 {
 	public const uint Success = 0u;
@@ -17,4 +17,5 @@ public class PartyError
 	{
 		return error != 0;
 	}
+}
 }

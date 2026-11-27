@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater.Utils;
-
+namespace UltimateWater.Utils
+{
 public static class Math
 {
 	private static readonly float[] _GaussianTerms = new float[3];
@@ -78,4 +78,5 @@ public static class Math
 		float num = 2f * sigma * sigma;
 		return Mathf.Exp((float)(-x * x) / num) / (num * MathF.PI);
 	}
+}
 }

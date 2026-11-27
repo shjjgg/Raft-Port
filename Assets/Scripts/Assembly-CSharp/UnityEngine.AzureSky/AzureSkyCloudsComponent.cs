@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyCloudsComponent
 {
@@ -100,4 +100,5 @@ public class AzureSkyCloudsComponent
 		staticCloudPowerCurveIndex = fastIndexes;
 		staticCloudIntensityCurveIndex = fastIndexes;
 	}
+}
 }

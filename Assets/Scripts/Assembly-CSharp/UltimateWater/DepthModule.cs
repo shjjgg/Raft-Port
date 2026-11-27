@@ -2,8 +2,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class DepthModule : IRenderModule
 {
 	private CommandBuffer _Commands;
@@ -147,4 +147,5 @@ public class DepthModule : IRenderModule
 		cameraComponent.RemoveCommandBuffer((!singlePassStereoRendering) ? CameraEvent.AfterDepthTexture : CameraEvent.BeforeForwardOpaque, _Commands);
 		cameraComponent.RemoveCommandBuffer(CameraEvent.BeforeLighting, _Commands);
 	}
+}
 }

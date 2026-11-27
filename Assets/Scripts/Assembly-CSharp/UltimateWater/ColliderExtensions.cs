@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class ColliderExtensions
 {
 	public static float ComputeVolume(this Collider that)
@@ -350,4 +350,5 @@ public static class ColliderExtensions
 		RaycastHit hitInfo;
 		return !convex.Raycast(new Ray(point, direction), out hitInfo, magnitude);
 	}
+}
 }

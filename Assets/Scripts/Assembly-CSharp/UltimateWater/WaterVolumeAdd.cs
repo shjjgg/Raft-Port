@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 [AddComponentMenu("Ultimate Water/Water Volume Add")]
 public sealed class WaterVolumeAdd : WaterVolumeBase
@@ -22,4 +22,5 @@ public sealed class WaterVolumeAdd : WaterVolumeBase
 			water.Volume.RemoveVolume(this);
 		}
 	}
+}
 }

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public class WaterUniformGrid : WaterPrimitiveBase
 {
@@ -92,4 +92,5 @@ public class WaterUniformGrid : WaterPrimitiveBase
 		}
 		return Matrix4x4.TRS(pos, Quaternion.AngleAxis(transform.eulerAngles.y, Vector3.up), s);
 	}
+}
 }

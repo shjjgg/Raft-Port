@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water Physics")]
 public sealed class WaterPhysics : MonoBehaviour
 {
@@ -681,4 +681,5 @@ public sealed class WaterPhysics : MonoBehaviour
 			array[index] = value;
 		}
 	}
+}
 }

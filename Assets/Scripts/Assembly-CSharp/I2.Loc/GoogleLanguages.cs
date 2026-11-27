@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public static class GoogleLanguages
 {
 	public struct LanguageCodeDef
@@ -2870,4 +2870,5 @@ public static class GoogleLanguages
 		}
 		return false;
 	}
+}
 }

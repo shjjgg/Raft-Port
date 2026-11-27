@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_NETWORK_DESTROYED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_DESTROYED_REASON reason { get; }
@@ -19,4 +19,5 @@ public class PARTY_NETWORK_DESTROYED_STATE_CHANGE : PARTY_STATE_CHANGE
 		errorDetail = networkDestroyed.errorDetail;
 		network = new PARTY_NETWORK_HANDLE(networkDestroyed.network);
 	}
+}
 }

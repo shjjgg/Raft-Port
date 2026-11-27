@@ -1,8 +1,8 @@
 using System;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_REQUIRED_CHAT_PERMISSION_INFO_CHANGED_STATE_CHANGE : PARTY_XBL_STATE_CHANGE
 {
 	public PARTY_XBL_CHAT_USER_HANDLE localChatUser { get; }
@@ -16,4 +16,5 @@ public class PARTY_XBL_REQUIRED_CHAT_PERMISSION_INFO_CHANGED_STATE_CHANGE : PART
 		localChatUser = new PARTY_XBL_CHAT_USER_HANDLE(requiredChatPermissionInfoChanged.localChatUser);
 		targetChatUser = new PARTY_XBL_CHAT_USER_HANDLE(requiredChatPermissionInfoChanged.targetChatUser);
 	}
+}
 }

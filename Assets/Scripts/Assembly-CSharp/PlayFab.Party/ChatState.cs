@@ -1,5 +1,5 @@
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public enum ChatState
 {
 	NoAudioInput,
@@ -7,4 +7,5 @@ public enum ChatState
 	MutedByPlatform,
 	Silent,
 	Talking
+}
 }

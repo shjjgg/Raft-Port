@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public interface IWaterDisplacements
 {
 	float MaxVerticalDisplacement { get; }
@@ -15,4 +15,5 @@ public interface IWaterDisplacements
 	float GetHeightAt(float x, float z, float spectrumStart, float spectrumEnd, float time);
 
 	Vector4 GetForceAndHeightAt(float x, float z, float spectrumStart, float spectrumEnd, float time);
+}
 }

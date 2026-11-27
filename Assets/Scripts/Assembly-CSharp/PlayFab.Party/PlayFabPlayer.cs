@@ -1,8 +1,8 @@
 using PartyCSharpSDK;
 using PlayFab.ClientModels;
 
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public class PlayFabPlayer
 {
 	private ChatState _chatState;
@@ -90,4 +90,5 @@ public class PlayFabPlayer
 	{
 		EntityKey = entityKey;
 	}
+}
 }

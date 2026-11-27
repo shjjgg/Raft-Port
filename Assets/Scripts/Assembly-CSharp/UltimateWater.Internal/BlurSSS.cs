@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public sealed class BlurSSS : Blur
 {
@@ -43,4 +43,5 @@ public sealed class BlurSSS : Blur
 		Graphics.Blit(source, target, blurMaterial, 0);
 		source.filterMode = filterMode;
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class ColorGradingComponent : PostProcessingComponentRenderTexture<ColorGradingModel>
 {
 	private static class Uniforms
@@ -332,4 +332,5 @@ public sealed class ColorGradingComponent : PostProcessingComponentRenderTexture
 		m_GradingCurves = null;
 		base.model.bakedLut = null;
 	}
+}
 }

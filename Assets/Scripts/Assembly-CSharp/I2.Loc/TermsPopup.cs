@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class TermsPopup : PropertyAttribute
 {
 	public string Filter { get; private set; }
@@ -10,4 +10,5 @@ public class TermsPopup : PropertyAttribute
 	{
 		Filter = filter;
 	}
+}
 }

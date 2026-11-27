@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_REGION
 {
 	public string RegionName { get; }
@@ -13,4 +13,5 @@ public class PARTY_REGION
 		RegionName = interopStruct.GetRegionName();
 		RoundTripLatencyInMilliseconds = interopStruct.roundTripLatencyInMilliseconds;
 	}
+}
 }

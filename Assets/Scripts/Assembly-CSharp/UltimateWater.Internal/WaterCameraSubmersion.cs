@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public class WaterCameraSubmersion
 {
@@ -175,4 +175,5 @@ public class WaterCameraSubmersion
 	{
 		return 2f * camera.nearClipPlane * Mathf.Tan(0.5f * camera.fieldOfView * (MathF.PI / 180f));
 	}
+}
 }

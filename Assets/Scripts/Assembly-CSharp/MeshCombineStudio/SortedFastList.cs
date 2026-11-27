@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class SortedFastList<T> : FastList<T>
 {
@@ -42,4 +42,5 @@ public class SortedFastList<T> : FastList<T>
 			Array.Clear(items, _count, num);
 		}
 	}
+}
 }

@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaterShadowCastingLight : MonoBehaviour
 {
 	private CommandBuffer _CommandBuffer;
@@ -18,4 +18,5 @@ public sealed class WaterShadowCastingLight : MonoBehaviour
 		_CommandBuffer.Blit(BuiltinRenderTextureType.CurrentActive, waterShadowmap);
 		GetComponent<Light>().AddCommandBuffer(LightEvent.AfterScreenspaceMask, _CommandBuffer);
 	}
+}
 }

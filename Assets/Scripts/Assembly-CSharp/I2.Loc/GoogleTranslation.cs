@@ -7,8 +7,8 @@ using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine.Networking;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public static class GoogleTranslation
 {
 	public delegate void fnOnTranslated(string Translation, string Error);
@@ -573,4 +573,5 @@ public static class GoogleTranslation
 		}
 		return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(s);
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class GrainComponent : PostProcessingComponentRenderTexture<GrainModel>
 {
 	private static class Uniforms
@@ -59,4 +59,5 @@ public sealed class GrainComponent : PostProcessingComponentRenderTexture<GrainM
 		uberMaterial.SetVector(Uniforms._Grain_Params1, new Vector2(settings.luminanceContribution, settings.intensity * 20f));
 		uberMaterial.SetVector(Uniforms._Grain_Params2, new Vector4((float)context.width / (float)m_GrainLookupRT.width / settings.size, (float)context.height / (float)m_GrainLookupRT.height / settings.size, value, value2));
 	}
+}
 }

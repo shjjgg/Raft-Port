@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Samples;
-
+namespace UltimateWater.Samples
+{
 public class ForceMove : MonoBehaviour
 {
 	[SerializeField]
@@ -14,4 +14,5 @@ public class ForceMove : MonoBehaviour
 	{
 		_Rigidbody.AddForce(base.transform.forward * _Force);
 	}
+}
 }

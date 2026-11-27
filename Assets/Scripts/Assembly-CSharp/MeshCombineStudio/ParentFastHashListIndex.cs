@@ -1,9 +1,10 @@
 using System;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public abstract class ParentFastHashListIndex<T> : FastIndex
 {
 	[NonSerialized]
 	public T parent;
+}
 }

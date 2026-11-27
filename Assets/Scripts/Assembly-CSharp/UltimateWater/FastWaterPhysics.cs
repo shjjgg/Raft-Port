@@ -1,8 +1,8 @@
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class FastWaterPhysics : MonoBehaviour
 {
 	[SerializeField]
@@ -190,4 +190,5 @@ public class FastWaterPhysics : MonoBehaviour
 		_UseCheapFlow = _FlowIntensity > 0f;
 		_FlowPart = _FlowIntensity * _DragCoefficient * _Area * 100f;
 	}
+}
 }

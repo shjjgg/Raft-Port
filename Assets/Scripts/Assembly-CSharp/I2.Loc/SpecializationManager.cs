@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class SpecializationManager : BaseSpecializationManager
 {
 	public static SpecializationManager Singleton = new SpecializationManager();
@@ -152,4 +152,5 @@ public class SpecializationManager : BaseSpecializationManager
 			break;
 		}
 	}
+}
 }

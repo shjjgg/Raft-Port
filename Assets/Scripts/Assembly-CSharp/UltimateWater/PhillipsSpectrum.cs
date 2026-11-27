@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class PhillipsSpectrum : WaterWavesSpectrum
 {
 	private readonly float _CutoffFactor;
@@ -54,4 +54,5 @@ public class PhillipsSpectrum : WaterWavesSpectrum
 	{
 		return 0.002f * windSpeed * windSpeed * windSpeed;
 	}
+}
 }

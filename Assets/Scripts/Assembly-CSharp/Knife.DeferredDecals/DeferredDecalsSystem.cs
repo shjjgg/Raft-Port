@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 [ExecuteInEditMode]
 public class DeferredDecalsSystem : MonoBehaviour
 {
@@ -557,4 +557,5 @@ public class DeferredDecalsSystem : MonoBehaviour
 	{
 		return GeometryUtility.TestPlanesAABB(planes, bounds);
 	}
+}
 }

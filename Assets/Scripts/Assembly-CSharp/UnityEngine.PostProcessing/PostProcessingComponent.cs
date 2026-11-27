@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public abstract class PostProcessingComponent<T> : PostProcessingComponentBase where T : PostProcessingModel
 {
 	public T model { get; internal set; }
@@ -14,4 +14,5 @@ public abstract class PostProcessingComponent<T> : PostProcessingComponentBase w
 	{
 		return model;
 	}
+}
 }

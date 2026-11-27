@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class SwapCombineKey : MonoBehaviour
 {
 	public static SwapCombineKey instance;
@@ -81,4 +81,5 @@ public class SwapCombineKey : MonoBehaviour
 			GUI.Label(new Rect(10f, 45 + meshCombinerList.Count * 22, 200f, 30f), "Toggle with 'Tab' key.", textStyle);
 		}
 	}
+}
 }

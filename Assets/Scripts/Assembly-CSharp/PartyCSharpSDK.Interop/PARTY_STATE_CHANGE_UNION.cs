@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 [StructLayout(LayoutKind.Explicit)]
 internal struct PARTY_STATE_CHANGE_UNION
 {
@@ -178,4 +178,5 @@ internal struct PARTY_STATE_CHANGE_UNION
 
 	[FieldOffset(0)]
 	internal readonly PARTY_CONFIGURE_AUDIO_MANIPULATION_RENDER_STREAM_COMPLETED_STATE_CHANGE configureAudioManipulationRenderStreamCompleted;
+}
 }

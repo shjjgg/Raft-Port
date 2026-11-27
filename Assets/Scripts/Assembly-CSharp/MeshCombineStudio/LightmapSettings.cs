@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [ExecuteInEditMode]
 public class LightmapSettings : MonoBehaviour
 {
@@ -16,4 +16,5 @@ public class LightmapSettings : MonoBehaviour
 			mr.lightmapIndex = lightmapIndex;
 		}
 	}
+}
 }

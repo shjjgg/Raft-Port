@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_NETWORK_CONFIGURATION
 {
 	public uint MaxUserCount { get; set; }
@@ -29,4 +29,5 @@ public class PARTY_NETWORK_CONFIGURATION
 	public PARTY_NETWORK_CONFIGURATION()
 	{
 	}
+}
 }

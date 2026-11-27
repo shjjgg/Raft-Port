@@ -1,8 +1,8 @@
 using Knife.Tools;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class SkinnedMeshDecalReceiver : SimpleDecalReceiver
 {
 	private SkinnedMeshRenderer skinnedMeshRenderer;
@@ -52,4 +52,5 @@ public class SkinnedMeshDecalReceiver : SimpleDecalReceiver
 			decalInstance.transform.SetParent(skinnedMeshRenderer.bones[num2]);
 		}
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class SwitchMeshCombineManager : MonoBehaviour
 {
 	private MeshCombiner[] meshCombiners;
@@ -119,4 +119,5 @@ public class SwitchMeshCombineManager : MonoBehaviour
 		GUILayout.EndVertical();
 		GUILayout.EndArea();
 	}
+}
 }

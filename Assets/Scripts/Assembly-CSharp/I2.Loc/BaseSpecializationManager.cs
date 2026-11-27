@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class BaseSpecializationManager
 {
 	public string[] mSpecializations;
@@ -48,4 +48,5 @@ public class BaseSpecializationManager
 		}
 		return "Any";
 	}
+}
 }

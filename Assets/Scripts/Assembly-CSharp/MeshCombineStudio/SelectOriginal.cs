@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class SelectOriginal : MonoBehaviour
 {
 	public MeshCombiner meshCombiner;
@@ -92,4 +92,5 @@ public class SelectOriginal : MonoBehaviour
 			}
 		}
 	}
+}
 }

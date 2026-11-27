@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityStandard_Prefab : LocalizeTarget<GameObject>
 {
 	static LocalizeTarget_UnityStandard_Prefab()
@@ -105,4 +105,5 @@ public class LocalizeTarget_UnityStandard_Prefab : LocalizeTarget<GameObject>
 		transform2.position = transform3.position;
 		return transform2;
 	}
+}
 }

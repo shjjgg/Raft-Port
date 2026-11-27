@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [RequireComponent(typeof(Renderer))]
 public sealed class WaterSimpleMask : MonoBehaviour
 {
@@ -75,4 +75,5 @@ public sealed class WaterSimpleMask : MonoBehaviour
 	{
 		GetComponent<Renderer>().material.SetFloat("_WaterId", 1 << _Water.WaterId);
 	}
+}
 }

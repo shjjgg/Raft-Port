@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Samples;
-
+namespace UltimateWater.Samples
+{
 public class DemoObjects : MonoBehaviour
 {
 	private enum Type
@@ -102,4 +102,5 @@ public class DemoObjects : MonoBehaviour
 			}
 		}, _Radius);
 	}
+}
 }

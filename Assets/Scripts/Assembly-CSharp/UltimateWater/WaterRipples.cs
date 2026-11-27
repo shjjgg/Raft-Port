@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaterRipples : SceneSingleton<WaterRipples>
 {
 	private readonly List<WaterSimulationArea> _Areas = new List<WaterSimulationArea>();
@@ -62,4 +62,5 @@ public sealed class WaterRipples : SceneSingleton<WaterRipples>
 	{
 		_Areas.Clear();
 	}
+}
 }

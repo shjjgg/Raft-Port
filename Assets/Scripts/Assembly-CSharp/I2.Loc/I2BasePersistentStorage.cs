@@ -3,8 +3,8 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public abstract class I2BasePersistentStorage
 {
 	public virtual void SetSetting_String(string key, string value)
@@ -193,4 +193,5 @@ public abstract class I2BasePersistentStorage
 			return false;
 		}
 	}
+}
 }

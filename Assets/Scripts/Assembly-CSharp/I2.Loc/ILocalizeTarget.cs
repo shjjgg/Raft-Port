@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public abstract class ILocalizeTarget : ScriptableObject
 {
 	public abstract bool IsValid(Localize cmp);
@@ -19,4 +19,5 @@ public abstract class ILocalizeTarget : ScriptableObject
 	public abstract eTermType GetPrimaryTermType(Localize cmp);
 
 	public abstract eTermType GetSecondaryTermType(Localize cmp);
+}
 }

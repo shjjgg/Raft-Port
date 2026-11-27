@@ -1,7 +1,7 @@
 using PartyCSharpSDK;
 
-namespace PartyXBLCSharpSDK.Interop;
-
+namespace PartyXBLCSharpSDK.Interop
+{
 internal struct PARTY_XBL_CHAT_PERMISSION_INFO
 {
 	internal readonly PARTY_CHAT_PERMISSION_OPTIONS chatPermissionMask;
@@ -13,4 +13,5 @@ internal struct PARTY_XBL_CHAT_PERMISSION_INFO
 		chatPermissionMask = publicObject.ChatPermissionMask;
 		reason = publicObject.Reason;
 	}
+}
 }

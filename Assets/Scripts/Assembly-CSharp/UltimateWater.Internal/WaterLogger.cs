@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public static class WaterLogger
 {
 	private const string _Prefix = "[Ultimate Water System] : ";
@@ -20,4 +20,5 @@ public static class WaterLogger
 	{
 		Debug.LogError("[Ultimate Water System] : " + text);
 	}
+}
 }

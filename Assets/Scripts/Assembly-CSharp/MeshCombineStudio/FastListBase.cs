@@ -1,7 +1,7 @@
 using System;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class FastListBase
 {
 	protected const int defaultCapacity = 4;
@@ -23,4 +23,5 @@ public class FastListBase<T> : FastListBase
 		Array.Copy(items, destinationArray, _count);
 		items = destinationArray;
 	}
+}
 }

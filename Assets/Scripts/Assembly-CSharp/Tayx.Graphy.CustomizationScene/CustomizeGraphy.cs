@@ -3,8 +3,8 @@ using Tayx.Graphy.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Tayx.Graphy.CustomizationScene;
-
+namespace Tayx.Graphy.CustomizationScene
+{
 public class CustomizeGraphy : MonoBehaviour
 {
 	[SerializeField]
@@ -374,4 +374,5 @@ public class CustomizeGraphy : MonoBehaviour
 			m_sfxAudioSource.Play();
 		}
 	}
+}
 }

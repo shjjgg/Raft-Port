@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class PlayWayWaterShip : MonoBehaviour
 {
 	public class ParticleSystemData
@@ -179,4 +179,5 @@ public class PlayWayWaterShip : MonoBehaviour
 			_BowWavesEmitter.enabled = enable;
 		}
 	}
+}
 }

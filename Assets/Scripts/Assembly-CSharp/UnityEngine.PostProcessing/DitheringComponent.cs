@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class DitheringComponent : PostProcessingComponentRenderTexture<DitheringModel>
 {
 	private static class Uniforms
@@ -58,4 +58,5 @@ public sealed class DitheringComponent : PostProcessingComponentRenderTexture<Di
 		uberMaterial.SetTexture(Uniforms._DitheringTex, texture2D);
 		uberMaterial.SetVector(Uniforms._DitheringCoords, new Vector4((float)context.width / (float)texture2D.width, (float)context.height / (float)texture2D.height, value, value2));
 	}
+}
 }

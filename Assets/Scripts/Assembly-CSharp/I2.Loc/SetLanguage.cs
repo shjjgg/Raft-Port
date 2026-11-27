@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [AddComponentMenu("I2/Localization/SetLanguage Button")]
 public class SetLanguage : MonoBehaviour
 {
@@ -19,4 +19,5 @@ public class SetLanguage : MonoBehaviour
 			LocalizationManager.CurrentLanguage = _Language;
 		}
 	}
+}
 }

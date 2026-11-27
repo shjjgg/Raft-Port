@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class PlanarReflection : WaterModule
 {
 	[Serializable]
@@ -299,4 +299,5 @@ public sealed class PlanarReflection : WaterModule
 		Vector3 eulerAngles = camera.transform.eulerAngles;
 		return new Vector3(0f - eulerAngles.x, eulerAngles.y, eulerAngles.z);
 	}
+}
 }

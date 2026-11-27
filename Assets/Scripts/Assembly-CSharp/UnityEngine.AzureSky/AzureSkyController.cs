@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [ExecuteInEditMode]
 [AddComponentMenu("Azure[Sky]/Sky Controller")]
 public class AzureSkyController : MonoBehaviour
@@ -1414,4 +1414,5 @@ public class AzureSkyController : MonoBehaviour
 			snowParticle.gameObject.SetActive(active);
 		}
 	}
+}
 }

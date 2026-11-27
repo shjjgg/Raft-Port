@@ -1,8 +1,8 @@
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_HTTP_HEADER
 {
 	public string name { get; }
@@ -14,4 +14,5 @@ public class PARTY_XBL_HTTP_HEADER
 		name = Converters.PtrToStringUTF8(interopStruct.name);
 		value = Converters.PtrToStringUTF8(interopStruct.value);
 	}
+}
 }

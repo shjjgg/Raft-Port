@@ -18,7 +18,7 @@ OUT="${1:-/tmp/Assembly-CSharp.dll}"
 REFS=$(ls "$MAN"/*.dll | grep -v "Assembly-CSharp.dll" | sed 's/^/-r:/' | tr '\n' ' ')
 REFS="$REFS -r:$ROOT/Assets/Plugins/com.rlabrecque.steamworks.net.dll"
 
-"$RAFT/_tools/dotnet" "$CSC" -nologo -nostdlib -target:library -langversion:latest -unsafe+ \
+"$RAFT/_tools/dotnet" "$CSC" -nologo -nostdlib -target:library -langversion:9 -unsafe+ \
   -nowarn:1701,1702,0169,0414,0649,0067,0108,0219 \
   $REFS -out:"$OUT" $(find "$ROOT/Assets/Scripts" -name "*.cs" | tr '\n' ' ')
 for sh in "$ROOT"/Assets/Shaders/Reconstructed/*.hlsl; do

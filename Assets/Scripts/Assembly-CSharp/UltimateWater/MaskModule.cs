@@ -3,8 +3,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class MaskModule : IRenderModule
 {
 	private CommandBuffer _Commands;
@@ -171,4 +171,5 @@ public class MaskModule : IRenderModule
 		}
 		return CameraEvent.BeforeForwardOpaque;
 	}
+}
 }

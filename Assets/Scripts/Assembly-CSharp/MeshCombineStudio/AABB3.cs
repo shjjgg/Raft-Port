@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct AABB3
 {
 	public Vector3 min;
@@ -13,4 +13,5 @@ public struct AABB3
 		this.min = min;
 		this.max = max;
 	}
+}
 }

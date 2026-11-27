@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class SpritesheetAnimation : MonoBehaviour
 {
 	[SerializeField]
@@ -86,4 +86,5 @@ public sealed class SpritesheetAnimation : MonoBehaviour
 			_Material = null;
 		}
 	}
+}
 }

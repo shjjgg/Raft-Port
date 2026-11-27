@@ -3,8 +3,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_STATE_CHANGE
 {
 	protected bool useObjectPool;
@@ -135,4 +135,5 @@ public class PARTY_STATE_CHANGE
 			SDK.objectPool.Return(this);
 		}
 	}
+}
 }

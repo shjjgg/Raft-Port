@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class Dx11FFT : GpuFFT
 {
 	private readonly ComputeShader _Shader;
@@ -63,4 +63,5 @@ public sealed class Dx11FFT : GpuFFT
 			}
 		}
 	}
+}
 }

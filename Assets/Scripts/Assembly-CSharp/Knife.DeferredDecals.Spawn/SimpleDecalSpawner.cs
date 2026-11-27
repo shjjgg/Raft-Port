@@ -1,5 +1,5 @@
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class SimpleDecalSpawner : DecalSpawner
 {
 	public Decal Prefab;
@@ -30,4 +30,5 @@ public class SimpleDecalSpawner : DecalSpawner
 	{
 		decalsPool.Destroy(decal);
 	}
+}
 }

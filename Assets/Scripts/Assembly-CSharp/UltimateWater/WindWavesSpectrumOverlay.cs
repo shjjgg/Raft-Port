@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WindWavesSpectrumOverlay
 {
 	private Vector2[][] _SpectrumData;
@@ -112,4 +112,5 @@ public class WindWavesSpectrumOverlay
 		}
 		_Texture.Apply(updateMipmaps: false, makeNoLongerReadable: false);
 	}
+}
 }

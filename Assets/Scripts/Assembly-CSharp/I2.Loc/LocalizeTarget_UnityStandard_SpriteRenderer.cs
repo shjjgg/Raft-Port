@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityStandard_SpriteRenderer : LocalizeTarget<SpriteRenderer>
 {
 	static LocalizeTarget_UnityStandard_SpriteRenderer()
@@ -58,4 +58,5 @@ public class LocalizeTarget_UnityStandard_SpriteRenderer : LocalizeTarget<Sprite
 			mTarget.sprite = cmp.FindTranslatedObject<Sprite>(mainTranslation);
 		}
 	}
+}
 }

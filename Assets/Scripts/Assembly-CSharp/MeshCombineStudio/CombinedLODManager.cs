@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class CombinedLODManager : MonoBehaviour
 {
 	public enum LodMode
@@ -377,4 +377,5 @@ public class CombinedLODManager : MonoBehaviour
 			octree.DrawGizmos(lods);
 		}
 	}
+}
 }

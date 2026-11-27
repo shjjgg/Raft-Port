@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaveParticle : IPoint2D
 {
 	[FormerlySerializedAs("direction")]
@@ -428,4 +428,5 @@ public sealed class WaveParticle : IPoint2D
 	{
 		return (float)Math.Pow(Math.Tanh(Math.Pow(kh * Math.Tanh(kh), 0.75)), 0.666666);
 	}
+}
 }

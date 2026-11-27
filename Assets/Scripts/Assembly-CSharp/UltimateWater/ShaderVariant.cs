@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ShaderVariant
 {
 	private readonly Dictionary<string, bool> _UnityKeywords;
@@ -172,4 +172,5 @@ public class ShaderVariant
 		}
 		return stringBuilder.ToString();
 	}
+}
 }

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 public class Texture2DArrayComposer
 {
 	public bool alwaysGenerateOnUpdate;
@@ -143,4 +143,5 @@ public class Texture2DArrayComposer
 		ClearTexturesList();
 		NeedsToUpdateTexture = true;
 	}
+}
 }

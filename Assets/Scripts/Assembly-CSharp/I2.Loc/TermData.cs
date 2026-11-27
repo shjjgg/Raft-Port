@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [Serializable]
 public class TermData
 {
@@ -120,4 +120,5 @@ public class TermData
 		}
 		return list;
 	}
+}
 }

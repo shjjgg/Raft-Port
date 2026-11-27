@@ -11,8 +11,8 @@ using PlayFab.Internal;
 using PlayFab.Party._Internal;
 using UnityEngine;
 
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public class PlayFabMultiplayerManager : MonoBehaviour
 {
 	public delegate void OnNetworkJoinedHandler(object sender, string networkId);
@@ -2076,4 +2076,5 @@ public class PlayFabMultiplayerManager : MonoBehaviour
 		}
 		return _tasks.Count > 0;
 	}
+}
 }

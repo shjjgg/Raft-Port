@@ -1,8 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class CoroutineManager : MonoBehaviour
 {
 	private static CoroutineManager mInstance;
@@ -37,4 +37,5 @@ public class CoroutineManager : MonoBehaviour
 	{
 		return pInstance.StartCoroutine(coroutine);
 	}
+}
 }

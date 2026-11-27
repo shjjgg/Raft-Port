@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public struct SizeT
 {
 	private readonly UIntPtr value;
@@ -27,4 +27,5 @@ public struct SizeT
 	{
 		return Convert.ToInt32(value.ToUInt64());
 	}
+}
 }

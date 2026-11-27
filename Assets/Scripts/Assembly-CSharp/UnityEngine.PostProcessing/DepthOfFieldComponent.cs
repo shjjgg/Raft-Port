@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class DepthOfFieldComponent : PostProcessingComponentRenderTexture<DepthOfFieldModel>
 {
 	private static class Uniforms
@@ -152,4 +152,5 @@ public sealed class DepthOfFieldComponent : PostProcessingComponentRenderTexture
 		}
 		m_CoCHistory = null;
 	}
+}
 }

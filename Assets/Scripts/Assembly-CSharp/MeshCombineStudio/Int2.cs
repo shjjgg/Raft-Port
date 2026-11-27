@@ -1,5 +1,5 @@
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct Int2
 {
 	public int x;
@@ -11,4 +11,5 @@ public struct Int2
 		this.x = x;
 		this.y = y;
 	}
+}
 }

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
-namespace I2.Loc.SimpleJSON;
-
+namespace I2.Loc.SimpleJSON
+{
 public class JSONNode
 {
 	public virtual JSONNode this[int aIndex]
@@ -523,4 +523,5 @@ public class JSONNode
 			Position = 0L
 		});
 	}
+}
 }

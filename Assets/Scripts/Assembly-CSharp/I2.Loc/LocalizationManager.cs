@@ -7,8 +7,8 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public static class LocalizationManager
 {
 	public delegate object _GetParam(string param);
@@ -1035,4 +1035,5 @@ public static class LocalizationManager
 		source = null;
 		return null;
 	}
+}
 }

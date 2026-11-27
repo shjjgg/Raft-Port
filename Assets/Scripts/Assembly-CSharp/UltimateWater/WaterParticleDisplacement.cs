@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UltimateWater.Utils;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(ParticleSystem))]
 [AddComponentMenu("Ultimate Water/Dynamic/Water Particles")]
 public class WaterParticleDisplacement : MonoBehaviour
@@ -152,4 +152,5 @@ public class WaterParticleDisplacement : MonoBehaviour
 		}
 		return text;
 	}
+}
 }

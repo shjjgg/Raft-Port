@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public abstract class PostProcessingComponentBase
 {
 	public PostProcessingContext context;
@@ -20,4 +20,5 @@ public abstract class PostProcessingComponentBase
 	}
 
 	public abstract PostProcessingModel GetModel();
+}
 }

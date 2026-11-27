@@ -1,8 +1,8 @@
 using Knife.Tools;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public static class DecalReceiverHelper
 {
 	public static void SendPhysicsRaycastInfo(RaycastHit hitInfo)
@@ -44,4 +44,5 @@ public static class DecalReceiverHelper
 		}
 		decalReceiver?.HittedByPhysicsCollision(collision);
 	}
+}
 }

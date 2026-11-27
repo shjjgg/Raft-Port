@@ -2,8 +2,8 @@ using System;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_POPULATE_AVAILABLE_TEXT_TO_SPEECH_PROFILES_COMPLETED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_STATE_CHANGE_RESULT result { get; }
@@ -29,4 +29,5 @@ public class PARTY_POPULATE_AVAILABLE_TEXT_TO_SPEECH_PROFILES_COMPLETED_STATE_CH
 			gCHandle.Free();
 		}
 	}
+}
 }

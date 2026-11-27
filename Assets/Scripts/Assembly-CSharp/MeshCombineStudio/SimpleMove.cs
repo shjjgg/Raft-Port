@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class SimpleMove : MonoBehaviour
 {
 	public Vector3 rotDirMulti = Vector3.one;
@@ -29,4 +29,5 @@ public class SimpleMove : MonoBehaviour
 		}
 		base.transform.Rotate(Vector3.Scale(dir, rotDirMulti) * Time.deltaTime * rotMulti, Space.Self);
 	}
+}
 }

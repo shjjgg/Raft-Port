@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class OnePrefabDecalPool : IOnePrefabPool<Decal>, ISpawner<Decal>
 {
 	private Queue<Decal> pool;
@@ -44,4 +44,5 @@ public class OnePrefabDecalPool : IOnePrefabPool<Decal>, ISpawner<Decal>
 	{
 		pool.Enqueue(instance);
 	}
+}
 }

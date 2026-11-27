@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class DynamicWaterInteraction : MonoBehaviour, ILocalFoamRenderer, IDynamicWaterEffects
 {
 	private struct VertexData
@@ -258,4 +258,5 @@ public sealed class DynamicWaterInteraction : MonoBehaviour, ILocalFoamRenderer,
 		}
 		_ColliderVerticesBuffer.SetData(array);
 	}
+}
 }

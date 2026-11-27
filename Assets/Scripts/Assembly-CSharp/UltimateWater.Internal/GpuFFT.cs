@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public abstract class GpuFFT
 {
 	private Texture2D _Butterfly;
@@ -95,4 +95,5 @@ public abstract class GpuFFT
 		RetrieveRenderTexturesSet();
 		CreateTextures();
 	}
+}
 }

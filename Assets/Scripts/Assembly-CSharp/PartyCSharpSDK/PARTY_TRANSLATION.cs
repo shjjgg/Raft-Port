@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_TRANSLATION
 {
 	public PARTY_STATE_CHANGE_RESULT result { get; }
@@ -22,4 +22,5 @@ public class PARTY_TRANSLATION
 		options = interopStruct.options;
 		translation = Converters.PtrToStringUTF8(interopStruct.translation);
 	}
+}
 }

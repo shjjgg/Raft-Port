@@ -3,8 +3,8 @@ using System.Linq;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class SpectrumResolverCPU
 {
 	private WaterTileSpectrum[] _TileSpectra;
@@ -637,4 +637,5 @@ public class SpectrumResolverCPU
 			_SpectraDataList.Clear();
 		}
 	}
+}
 }

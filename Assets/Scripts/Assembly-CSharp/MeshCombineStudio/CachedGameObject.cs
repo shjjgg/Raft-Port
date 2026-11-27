@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class CachedGameObject
 {
@@ -62,4 +62,5 @@ public class CachedGameObject
 		rootInstanceId = rootT.GetInstanceID();
 		rootTLossyScale = rootT.lossyScale;
 	}
+}
 }

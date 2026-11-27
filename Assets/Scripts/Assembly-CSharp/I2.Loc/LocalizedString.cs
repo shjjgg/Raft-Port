@@ -1,7 +1,7 @@
 using System;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [Serializable]
 public struct LocalizedString
 {
@@ -43,4 +43,5 @@ public struct LocalizedString
 		LocalizationManager.ApplyLocalizationParams(ref translation, !m_DontLocalizeParameters);
 		return translation;
 	}
+}
 }

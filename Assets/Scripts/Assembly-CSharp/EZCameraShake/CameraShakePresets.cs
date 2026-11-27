@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace EZCameraShake;
-
+namespace EZCameraShake
+{
 public static class CameraShakePresets
 {
 	public static CameraShakeInstance Semih => new CameraShakeInstance(1.2f, 3.2f, 0.5f, 1.8f)
@@ -51,4 +51,5 @@ public static class CameraShakePresets
 		PositionInfluence = Vector3.zero,
 		RotationInfluence = Vector3.one
 	};
+}
 }

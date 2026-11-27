@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 
-namespace PartyXBLCSharpSDK.Interop;
-
+namespace PartyXBLCSharpSDK.Interop
+{
 [StructLayout(LayoutKind.Explicit)]
 internal struct PARTY_XBL_STATE_CHANGE_UNION
 {
@@ -25,4 +25,5 @@ internal struct PARTY_XBL_STATE_CHANGE_UNION
 
 	[FieldOffset(0)]
 	internal readonly PARTY_XBL_TOKEN_AND_SIGNATURE_REQUESTED_STATE_CHANGE tokenAndSignatureRequested;
+}
 }

@@ -1,7 +1,7 @@
 using System.IO;
 
-namespace I2.Loc.SimpleJSON;
-
+namespace I2.Loc.SimpleJSON
+{
 public class JSONData : JSONNode
 {
 	private string m_Data;
@@ -89,4 +89,5 @@ public class JSONData : JSONNode
 			aWriter.Write(m_Data);
 		}
 	}
+}
 }

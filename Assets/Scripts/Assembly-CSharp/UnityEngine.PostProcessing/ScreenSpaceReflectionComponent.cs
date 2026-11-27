@@ -1,8 +1,8 @@
 using System;
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class ScreenSpaceReflectionComponent : PostProcessingComponentCommandBuffer<ScreenSpaceReflectionModel>
 {
 	private static class Uniforms
@@ -224,4 +224,5 @@ public sealed class ScreenSpaceReflectionComponent : PostProcessingComponentComm
 		cb.Blit(tempTexture, BuiltinRenderTextureType.CameraTarget);
 		cb.ReleaseTemporaryRT(tempTexture);
 	}
+}
 }

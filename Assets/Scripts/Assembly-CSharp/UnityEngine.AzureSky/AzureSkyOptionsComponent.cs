@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyOptionsComponent
 {
@@ -50,4 +50,5 @@ public class AzureSkyOptionsComponent
 	public float reflectionProbeUpdateTime;
 
 	public bool reflectionProbeUpdateAtFirstFrame = true;
+}
 }

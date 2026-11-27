@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public struct WaterWave : IComparable<WaterWave>
 {
 	private readonly ushort _U;
@@ -111,4 +111,5 @@ public struct WaterWave : IComparable<WaterWave>
 		_Offset += _DotOffset;
 		_CPUPriority = ((_Amplitude >= 0f) ? _Amplitude : (0f - _Amplitude));
 	}
+}
 }

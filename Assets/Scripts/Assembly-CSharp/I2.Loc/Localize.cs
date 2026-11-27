@@ -5,8 +5,8 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [AddComponentMenu("I2/Localization/I2 Localize")]
 public class Localize : MonoBehaviour
 {
@@ -456,4 +456,5 @@ public class Localize : MonoBehaviour
 	{
 		LocalizationManager.CurrentLanguage = Language;
 	}
+}
 }

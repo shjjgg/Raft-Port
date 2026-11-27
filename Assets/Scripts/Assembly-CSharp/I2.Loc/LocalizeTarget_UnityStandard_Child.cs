@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityStandard_Child : LocalizeTarget<GameObject>
 {
 	static LocalizeTarget_UnityStandard_Child()
@@ -73,4 +73,5 @@ public class LocalizeTarget_UnityStandard_Child : LocalizeTarget<GameObject>
 			}
 		}
 	}
+}
 }

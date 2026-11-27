@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public abstract class WaterWavesSpectrum
 {
 	protected float _TileSize;
@@ -26,4 +26,5 @@ public abstract class WaterWavesSpectrum
 		_WindSpeed = windSpeed;
 		_Amplitude = amplitude;
 	}
+}
 }

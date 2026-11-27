@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public static class MarshalHelpers
 {
 	public delegate uint GetContextFunc<InteropHandle>(InteropHandle handle, out IntPtr context);
@@ -60,4 +60,5 @@ public static class MarshalHelpers
 		}
 		return num;
 	}
+}
 }

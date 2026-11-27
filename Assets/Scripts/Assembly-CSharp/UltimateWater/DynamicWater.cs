@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class DynamicWater : WaterModule
 {
 	[Serializable]
@@ -460,4 +460,5 @@ public sealed class DynamicWater : WaterModule
 			_RenderDiffuseBuffer.Release();
 		}
 	}
+}
 }

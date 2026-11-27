@@ -1,8 +1,8 @@
 using Knife.Tools;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public interface IDecalReceiver
 {
 	void HittedByGPURaycast(GPURaycastDecalsTargetInfo hitInfo);
@@ -12,4 +12,5 @@ public interface IDecalReceiver
 	void HittedByPhysicsCollision(Collision collision);
 
 	void HittedByParticle(ParticleCollisionEvent collisionEvent);
+}
 }

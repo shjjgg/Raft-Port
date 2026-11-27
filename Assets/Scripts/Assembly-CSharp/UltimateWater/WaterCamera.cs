@@ -7,8 +7,8 @@ using UnityEngine.Events;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water Camera", -1)]
 [ExecuteInEditMode]
 [ImageEffectAllowedInSceneView]
@@ -1275,4 +1275,5 @@ public class WaterCamera : MonoBehaviour
 		}
 		bounds.SetMinMax(a, b);
 	}
+}
 }

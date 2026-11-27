@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public struct NormalMapAnimation
 {
@@ -50,4 +50,5 @@ public struct NormalMapAnimation
 	{
 		return new NormalMapAnimation(a._Speed + b._Speed, a._Deviation + b._Deviation, a._Intensity + b._Intensity, a._Tiling + b._Tiling);
 	}
+}
 }

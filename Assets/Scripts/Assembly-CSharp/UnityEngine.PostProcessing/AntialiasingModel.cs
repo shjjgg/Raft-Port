@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class AntialiasingModel : PostProcessingModel
 {
@@ -204,4 +204,5 @@ public class AntialiasingModel : PostProcessingModel
 	{
 		m_Settings = Settings.defaultSettings;
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class BuiltinDebugViewsComponent : PostProcessingComponentCommandBuffer<BuiltinDebugViewsModel>
 {
 	private static class Uniforms
@@ -234,4 +234,5 @@ public sealed class BuiltinDebugViewsComponent : PostProcessingComponentCommandB
 		}
 		m_Arrows = null;
 	}
+}
 }

@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WindWaves : WaterModule
 {
 	[Serializable]
@@ -515,4 +515,5 @@ public sealed class WindWaves : WaterModule
 			_DynamicSmoothness.FreeResources();
 		}
 	}
+}
 }

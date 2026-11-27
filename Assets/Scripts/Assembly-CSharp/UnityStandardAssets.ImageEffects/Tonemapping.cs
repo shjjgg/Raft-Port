@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UnityStandardAssets.ImageEffects;
-
+namespace UnityStandardAssets.ImageEffects
+{
 [ExecuteInEditMode]
 [RequireComponent(typeof(Camera))]
 [AddComponentMenu("Image Effects/Color Adjustments/Tonemapping")]
@@ -223,4 +223,5 @@ public class Tonemapping : PostEffectsBase
 		}
 		RenderTexture.ReleaseTemporary(temporary);
 	}
+}
 }

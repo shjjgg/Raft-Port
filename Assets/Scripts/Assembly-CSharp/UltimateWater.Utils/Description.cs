@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Utils;
-
+namespace UltimateWater.Utils
+{
 [AddComponentMenu("Ultimate Water/Utils/Description")]
 public class Description : MonoBehaviour
 {
@@ -15,4 +15,5 @@ public class Description : MonoBehaviour
 	{
 		Editable = !Editable;
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class MeshObject
 {
@@ -38,4 +38,5 @@ public class MeshObject
 		scale = t.lossyScale;
 		lightmapScaleOffset = cachedGO.mr.lightmapScaleOffset;
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [ExecuteInEditMode]
 [RequireComponent(typeof(Camera))]
 [ImageEffectAllowedInSceneView]
@@ -107,4 +107,5 @@ public class AzureSkyFogScattering : MonoBehaviour
 		}
 		return m_tmpCam;
 	}
+}
 }

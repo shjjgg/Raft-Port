@@ -2,8 +2,8 @@ using System;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_CHAT_TEXT_RECEIVED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_CHAT_CONTROL_HANDLE senderChatControl { get; }
@@ -42,4 +42,5 @@ public class PARTY_CHAT_TEXT_RECEIVED_STATE_CHANGE : PARTY_STATE_CHANGE
 		originalChatText = Converters.PtrToStringUTF8(chatTextReceived.originalChatText);
 		errorDetail = chatTextReceived.errorDetail;
 	}
+}
 }

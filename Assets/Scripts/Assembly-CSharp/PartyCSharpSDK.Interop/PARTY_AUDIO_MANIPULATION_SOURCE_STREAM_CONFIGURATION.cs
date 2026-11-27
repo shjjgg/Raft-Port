@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_AUDIO_MANIPULATION_SOURCE_STREAM_CONFIGURATION
 {
 	internal readonly PARTY_AUDIO_FORMAT format;
@@ -11,4 +11,5 @@ internal struct PARTY_AUDIO_MANIPULATION_SOURCE_STREAM_CONFIGURATION
 		format = new PARTY_AUDIO_FORMAT(publicObject.Format);
 		maxTotalAudioBufferSizeInMilliseconds = publicObject.MaxTotalAudioBufferSizeInMilliseconds;
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace EZCameraShake;
-
+namespace EZCameraShake
+{
 [AddComponentMenu("EZ Camera Shake/Camera Shaker")]
 public class CameraShaker : MonoBehaviour
 {
@@ -110,4 +110,5 @@ public class CameraShaker : MonoBehaviour
 	{
 		instanceList.Remove(base.gameObject.name);
 	}
+}
 }

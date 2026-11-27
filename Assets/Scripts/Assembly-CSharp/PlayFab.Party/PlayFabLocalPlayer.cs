@@ -1,5 +1,5 @@
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public class PlayFabLocalPlayer : PlayFabPlayer
 {
 	internal string _preferredLanguageCode;
@@ -27,4 +27,5 @@ public class PlayFabLocalPlayer : PlayFabPlayer
 	{
 		_isLocal = true;
 	}
+}
 }

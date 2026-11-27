@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_CONFIGURATION
 {
 	internal readonly PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_OPTIONS options;
@@ -11,4 +11,5 @@ internal struct PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_CONFIGURATION
 		options = publicObject.options;
 		port = publicObject.port;
 	}
+}
 }

@@ -1,7 +1,7 @@
 using System;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class OverlayRendererOrderAttribute : Attribute
 {
 	private readonly int _Priority;
@@ -12,4 +12,5 @@ public class OverlayRendererOrderAttribute : Attribute
 	{
 		_Priority = priority;
 	}
+}
 }

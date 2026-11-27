@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct GameObjectLayer
 {
 	public GameObject go;
@@ -18,4 +18,5 @@ public struct GameObjectLayer
 	{
 		go.layer = layer;
 	}
+}
 }

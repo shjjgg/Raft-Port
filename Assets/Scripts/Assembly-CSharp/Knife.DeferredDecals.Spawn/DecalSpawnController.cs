@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 [Serializable]
 public class DecalSpawnController
 {
@@ -40,4 +40,5 @@ public class DecalSpawnController
 		decal.gameObject.SetActive(value: true);
 		return decal;
 	}
+}
 }

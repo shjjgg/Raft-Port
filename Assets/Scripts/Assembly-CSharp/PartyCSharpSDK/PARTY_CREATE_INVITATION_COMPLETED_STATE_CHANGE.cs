@@ -2,8 +2,8 @@ using System;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_CREATE_INVITATION_COMPLETED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_STATE_CHANGE_RESULT result { get; }
@@ -35,4 +35,5 @@ public class PARTY_CREATE_INVITATION_COMPLETED_STATE_CHANGE : PARTY_STATE_CHANGE
 		}
 		invitation = new PARTY_INVITATION_HANDLE(createInvitationCompleted.invitation);
 	}
+}
 }

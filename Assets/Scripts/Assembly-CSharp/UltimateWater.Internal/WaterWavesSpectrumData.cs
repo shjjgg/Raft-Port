@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class WaterWavesSpectrumData : WaterWavesSpectrumDataBase
 {
 	private readonly WaterWavesSpectrum _Spectrum;
@@ -30,4 +30,5 @@ public sealed class WaterWavesSpectrumData : WaterWavesSpectrumDataBase
 			Random.state = state;
 		}
 	}
+}
 }

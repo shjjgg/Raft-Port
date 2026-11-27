@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class DynamicWaterCameraData
 {
 	private enum TextureTypes
@@ -241,4 +241,5 @@ public class DynamicWaterCameraData
 			dest = src.Value;
 		}
 	}
+}
 }

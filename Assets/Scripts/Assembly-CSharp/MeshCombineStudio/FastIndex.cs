@@ -1,5 +1,5 @@
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class FastIndex : IFastIndex
 {
 	public IFastIndexList List { get; set; }
@@ -18,4 +18,5 @@ public class FastIndex : IFastIndex
 			List.Remove(this);
 		}
 	}
+}
 }

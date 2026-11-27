@@ -145,6 +145,23 @@ public static class PortBuild
         var ver = Application.unityVersion;
         if (ver == BaselineUnityVersion) return;
 
+        // 允许的漂移只有一种形态：显式声明 + 写明原因。缺一条就照旧判死，
+        // 因为 IL2CPP 产物、shader 编译结果、资产导入行为都按基线校准过，缺省不能说改就改。
+        var allow = Env("ALLOW_ENGINE_DRIFT", "0") == "1";
+        var reason = Env("ENGINE_DRIFT_REASON", "");
+
+        if (allow && reason.Length > 0)
+        {
+            Debug.LogWarning($"[PortBuild] 引擎漂移已放行: {ver} != {BaselineUnityVersion}；理由: {reason}");
+            Debug.LogWarning("[PortBuild] 该产物不得标 1:1 —— 漂移版本下的 shader 编译与资产导入行为未与原版对账");
+            return;
+        }
+        if (allow)
+        {
+            Debug.LogError("[PortBuild] ALLOW_ENGINE_DRIFT=1 但未提供 ENGINE_DRIFT_REASON，拒绝静默放行（退出码 2）");
+            EditorApplication.Exit(2);
+        }
+
         if (strict)
         {
             Debug.LogError($"[PortBuild] 引擎 {ver} 与基线 {BaselineUnityVersion} 不一致，严格模式拒绝构建（退出码 2）");
@@ -251,11 +268,11 @@ public static class PortBuild
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 
-        PlayerSettings.Android.minSdkVersion = ParseSdk(Env("MIN_SDK", DefaultMinSdkVersion.ToString()), DefaultMinSdkVersion);
+        PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)ParseSdk(Env("MIN_SDK", DefaultMinSdkVersion.ToString()), DefaultMinSdkVersion);
         var targetSdk = Env("TARGET_SDK", "auto");
         if (targetSdk != "auto")
         {
-            PlayerSettings.Android.targetSdkVersion = ParseSdk(targetSdk, DefaultTargetSdkVersion);
+            PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)ParseSdk(targetSdk, DefaultTargetSdkVersion);
         }
 
         // 必须先关掉"默认 API"开关，否则下面这行会被忽略

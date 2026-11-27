@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using PartyCSharpSDK;
 
-namespace PlayFab.Party._Internal;
-
+namespace PlayFab.Party._Internal
+{
 internal interface IPlayFabChatPlatformPolicyProvider
 {
 	void SignIn();
@@ -25,4 +25,5 @@ internal interface IPlayFabChatPlatformPolicyProvider
 	void ProcessStateChanges();
 
 	bool CleanUp();
+}
 }

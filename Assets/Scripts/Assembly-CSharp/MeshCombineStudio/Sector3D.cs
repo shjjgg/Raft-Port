@@ -1,10 +1,11 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class Sector3D<T> : FastIndex
 {
 	public T list;
 
 	public Bounds bounds;
+}
 }

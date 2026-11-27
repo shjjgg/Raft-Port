@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_DEVICE_HANDLE
 {
 	internal PartyCSharpSDK.Interop.PARTY_DEVICE_HANDLE InteropHandle { get; set; }
@@ -28,4 +28,5 @@ public class PARTY_DEVICE_HANDLE
 	{
 		InteropHandle = default(PartyCSharpSDK.Interop.PARTY_DEVICE_HANDLE);
 	}
+}
 }

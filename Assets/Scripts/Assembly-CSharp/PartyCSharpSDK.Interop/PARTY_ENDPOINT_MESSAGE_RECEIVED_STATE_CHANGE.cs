@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_ENDPOINT_MESSAGE_RECEIVED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -19,4 +19,5 @@ internal struct PARTY_ENDPOINT_MESSAGE_RECEIVED_STATE_CHANGE
 	internal readonly uint messageSize;
 
 	internal readonly IntPtr messageBuffer;
+}
 }

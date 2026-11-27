@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [ExecuteInEditMode]
 public sealed class WaterCameraIME : MonoBehaviour
 {
@@ -28,4 +28,5 @@ public sealed class WaterCameraIME : MonoBehaviour
 			_WaterCamera.OnRenderImageCallback(source, destination);
 		}
 	}
+}
 }

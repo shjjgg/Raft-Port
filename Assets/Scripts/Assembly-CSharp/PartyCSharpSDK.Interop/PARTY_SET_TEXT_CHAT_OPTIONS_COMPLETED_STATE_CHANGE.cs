@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_SET_TEXT_CHAT_OPTIONS_COMPLETED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -15,4 +15,5 @@ internal struct PARTY_SET_TEXT_CHAT_OPTIONS_COMPLETED_STATE_CHANGE
 	internal readonly PARTY_TEXT_CHAT_OPTIONS options;
 
 	internal readonly IntPtr asyncIdentifier;
+}
 }

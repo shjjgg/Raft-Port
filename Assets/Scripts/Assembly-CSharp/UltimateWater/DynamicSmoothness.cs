@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class DynamicSmoothness
 {
@@ -202,4 +202,5 @@ public class DynamicSmoothness
 		obj.Clear(Color.black);
 		return obj;
 	}
+}
 }

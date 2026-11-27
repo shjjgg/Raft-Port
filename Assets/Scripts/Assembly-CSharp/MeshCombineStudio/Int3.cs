@@ -1,5 +1,5 @@
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct Int3
 {
 	public int x;
@@ -23,4 +23,5 @@ public struct Int3
 		result.z = a.z + b.z;
 		return result;
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class UserLutComponent : PostProcessingComponentRenderTexture<UserLutModel>
 {
 	private static class Uniforms
@@ -35,4 +35,5 @@ public sealed class UserLutComponent : PostProcessingComponentRenderTexture<User
 		UserLutModel.Settings settings = base.model.settings;
 		GUI.DrawTexture(new Rect(context.viewport.x * (float)Screen.width + 8f, 8f, settings.lut.width, settings.lut.height), settings.lut);
 	}
+}
 }

@@ -2,8 +2,8 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_TextMeshPro_UGUI : LocalizeTarget<TextMeshProUGUI>
 {
 	public TextAlignmentOptions mAlignment_RTL = TextAlignmentOptions.Right;
@@ -114,4 +114,5 @@ public class LocalizeTarget_TextMeshPro_UGUI : LocalizeTarget<TextMeshProUGUI>
 		}
 		mTarget.text = mainTranslation;
 	}
+}
 }

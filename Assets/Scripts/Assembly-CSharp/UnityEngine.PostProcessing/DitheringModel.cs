@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class DitheringModel : PostProcessingModel
 {
@@ -32,4 +32,5 @@ public class DitheringModel : PostProcessingModel
 	{
 		m_Settings = Settings.defaultSettings;
 	}
+}
 }

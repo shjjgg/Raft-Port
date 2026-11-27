@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public interface IWaterRenderAware
 {
 	void OnWaterRender(Camera camera);
@@ -11,4 +11,5 @@ public interface IWaterRenderAware
 	void BuildShaderVariant(ShaderVariant variant, Water water, WaterQualityLevel qualityLevel);
 
 	void UpdateMaterial(Water water, WaterQualityLevel qualityLevel);
+}
 }

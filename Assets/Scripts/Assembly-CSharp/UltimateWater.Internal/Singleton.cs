@@ -1,5 +1,5 @@
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class Singleton<T> where T : new()
 {
 	private static T _Instance;
@@ -15,4 +15,5 @@ public class Singleton<T> where T : new()
 			return _Instance;
 		}
 	}
+}
 }

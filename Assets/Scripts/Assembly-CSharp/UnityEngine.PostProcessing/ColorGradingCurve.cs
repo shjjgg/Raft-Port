@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public sealed class ColorGradingCurve
 {
@@ -61,4 +61,5 @@ public sealed class ColorGradingCurve
 		}
 		return m_InternalLoopingCurve.Evaluate(t);
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class PixelShaderFFT : GpuFFT
 {
 	private TemporaryRenderTexture _RT1;
@@ -72,4 +72,5 @@ public sealed class PixelShaderFFT : GpuFFT
 		_RT1 = _RT2;
 		_RT2 = rT;
 	}
+}
 }

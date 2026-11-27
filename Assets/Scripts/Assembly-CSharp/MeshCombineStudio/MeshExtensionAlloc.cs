@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public static class MeshExtensionAlloc
 {
 	public static void ApplyVertices(Mesh mesh, Vector3[] vertices, int length)
@@ -60,4 +60,5 @@ public static class MeshExtensionAlloc
 		Array.Copy(triangles, array, length);
 		mesh.triangles = array;
 	}
+}
 }

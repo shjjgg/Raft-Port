@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 internal class TashkeelLocation
 {
 	public char tashkeel;
@@ -11,4 +11,5 @@ internal class TashkeelLocation
 		this.tashkeel = tashkeel;
 		this.position = position;
 	}
+}
 }

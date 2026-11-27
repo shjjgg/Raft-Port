@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterRipplesProfile : ScriptableObject
 {
 	[Header("Settings")]
@@ -48,4 +48,5 @@ public class WaterRipplesProfile : ScriptableObject
 			}
 		}
 	}
+}
 }

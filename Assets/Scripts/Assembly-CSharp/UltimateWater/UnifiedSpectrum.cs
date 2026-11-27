@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class UnifiedSpectrum : WaterWavesSpectrum
 {
 	private readonly float _Fetch;
@@ -116,4 +116,5 @@ public class UnifiedSpectrum : WaterWavesSpectrum
 	{
 		return Mathf.Sqrt(_Gravity / k * (1f + FastMath.Pow2(k / km)));
 	}
+}
 }

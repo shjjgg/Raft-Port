@@ -3,8 +3,8 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public abstract class WaterWavesSpectrumDataBase
 {
 	private float[][] _StandardDeviationData;
@@ -347,4 +347,5 @@ public abstract class WaterWavesSpectrumDataBase
 	}
 
 	protected abstract void GenerateContents(Vector3[][] spectrumValues);
+}
 }

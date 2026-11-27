@@ -1,11 +1,12 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class DisabledMeshRenderer : MonoBehaviour
 {
 	[HideInInspector]
 	public MeshCombiner meshCombiner;
 
 	public CachedGameObject cachedGO;
+}
 }

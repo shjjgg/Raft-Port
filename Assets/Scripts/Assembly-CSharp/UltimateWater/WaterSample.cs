@@ -2,8 +2,8 @@ using System;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaterSample
 {
 	public enum DisplacementMode
@@ -245,4 +245,5 @@ public sealed class WaterSample
 		}
 		_Finished = true;
 	}
+}
 }

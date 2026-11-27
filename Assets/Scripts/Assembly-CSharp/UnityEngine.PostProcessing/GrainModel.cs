@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class GrainModel : PostProcessingModel
 {
@@ -51,4 +51,5 @@ public class GrainModel : PostProcessingModel
 	{
 		m_Settings = Settings.defaultSettings;
 	}
+}
 }

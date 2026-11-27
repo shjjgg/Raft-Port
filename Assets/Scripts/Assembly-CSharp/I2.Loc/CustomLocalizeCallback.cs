@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [AddComponentMenu("I2/Localization/I2 Localize Callback")]
 public class CustomLocalizeCallback : MonoBehaviour
 {
@@ -23,4 +23,5 @@ public class CustomLocalizeCallback : MonoBehaviour
 	{
 		_OnLocalize.Invoke();
 	}
+}
 }

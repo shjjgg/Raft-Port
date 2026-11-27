@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public interface IRenderModule
 {
 	void OnEnable(WaterCamera camera);
@@ -13,4 +13,5 @@ public interface IRenderModule
 	void Process(WaterCamera waterCamera);
 
 	void Render(WaterCamera waterCamera, RenderTexture source, RenderTexture destination);
+}
 }

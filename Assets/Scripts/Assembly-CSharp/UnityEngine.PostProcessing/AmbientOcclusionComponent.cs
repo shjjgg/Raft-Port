@@ -1,7 +1,7 @@
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class AmbientOcclusionComponent : PostProcessingComponentCommandBuffer<AmbientOcclusionModel>
 {
 	private static class Uniforms
@@ -181,4 +181,5 @@ public sealed class AmbientOcclusionComponent : PostProcessingComponentCommandBu
 		}
 		cb.ReleaseTemporaryRT(occlusionTexture);
 	}
+}
 }

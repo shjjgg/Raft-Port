@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class RenderTexturesCache
 {
 	[ExecuteInEditMode]
@@ -169,4 +169,5 @@ public class RenderTexturesCache
 		}
 		_RenderTextures.Clear();
 	}
+}
 }

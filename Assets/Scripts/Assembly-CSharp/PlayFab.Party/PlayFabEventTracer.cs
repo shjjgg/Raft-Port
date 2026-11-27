@@ -5,8 +5,8 @@ using PlayFab.EventsModels;
 using PlayFab.Internal;
 using UnityEngine;
 
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 internal sealed class PlayFabEventTracer : SingletonMonoBehaviour<PlayFabEventTracer>
 {
 	private Guid gameSessionID;
@@ -148,4 +148,5 @@ internal sealed class PlayFabEventTracer : SingletonMonoBehaviour<PlayFabEventTr
 	public void OnDestroy()
 	{
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_LOCAL_USER_REMOVED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_NETWORK_HANDLE network { get; }
@@ -19,4 +19,5 @@ public class PARTY_LOCAL_USER_REMOVED_STATE_CHANGE : PARTY_STATE_CHANGE
 		localUser = new PARTY_LOCAL_USER_HANDLE(localUserRemoved.localUser);
 		removedReason = localUserRemoved.removedReason;
 	}
+}
 }

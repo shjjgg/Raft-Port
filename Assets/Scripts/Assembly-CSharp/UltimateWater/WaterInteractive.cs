@@ -2,8 +2,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(Renderer))]
 [AddComponentMenu("Ultimate Water/Dynamic/Water Interactive")]
 public sealed class WaterInteractive : MonoBehaviour, IWavesInteractive, IDynamicWaterEffects
@@ -64,4 +64,5 @@ public sealed class WaterInteractive : MonoBehaviour, IWavesInteractive, IDynami
 		_Material.SetFloat("_Data", Multiplier / Time.fixedDeltaTime);
 		_Previous = localToWorldMatrix;
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater.Utils;
-
+namespace UltimateWater.Utils
+{
 [Serializable]
 public class MinMaxRange
 {
@@ -14,4 +14,5 @@ public class MinMaxRange
 	{
 		return UnityEngine.Random.Range(MinValue, MaxValue);
 	}
+}
 }

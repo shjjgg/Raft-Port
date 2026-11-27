@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Dynamic/Water Force")]
 public sealed class WaterForce : MonoBehaviour
 {
@@ -38,4 +38,5 @@ public sealed class WaterForce : MonoBehaviour
 		Gizmos.DrawLine(base.transform.position + (Vector3.forward + Vector3.left), base.transform.position - (Vector3.forward + Vector3.left));
 		Gizmos.DrawLine(base.transform.position + (Vector3.forward - Vector3.left), base.transform.position - (Vector3.forward - Vector3.left));
 	}
+}
 }

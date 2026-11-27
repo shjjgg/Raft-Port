@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class CurveOutput
 {
@@ -13,4 +13,5 @@ public class CurveOutput
 		AnimationCurve.Linear(-1f, 0.5f, 1f, 0.5f),
 		AnimationCurve.Linear(-1f, 0.5f, 1f, 0.5f)
 	};
+}
 }

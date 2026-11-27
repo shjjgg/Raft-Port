@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 [ExecuteAlways]
 [RequireComponent(typeof(Renderer))]
 public class CustomDecalExclusionMaskRenderer : MonoBehaviour
@@ -43,4 +43,5 @@ public class CustomDecalExclusionMaskRenderer : MonoBehaviour
 			CustomRendererManager.instance.AddCustomRendererID(AttachedRenderer, Submeshes);
 		}
 	}
+}
 }

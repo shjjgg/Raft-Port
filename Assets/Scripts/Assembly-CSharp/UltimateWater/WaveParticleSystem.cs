@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(DynamicWater))]
 [AddComponentMenu("Water/Waves Particle System", 1)]
 public sealed class WaveParticleSystem : MonoBehaviour, IOverlaysRenderer
@@ -265,4 +265,5 @@ public sealed class WaveParticleSystem : MonoBehaviour, IOverlaysRenderer
 			_WaterWavesParticlesMaterial = null;
 		}
 	}
+}
 }

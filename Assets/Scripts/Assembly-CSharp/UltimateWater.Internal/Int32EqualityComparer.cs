@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class Int32EqualityComparer : IEqualityComparer<int>
 {
 	private static Int32EqualityComparer _DefaultInstance;
@@ -27,4 +27,5 @@ public class Int32EqualityComparer : IEqualityComparer<int>
 	{
 		return obj;
 	}
+}
 }

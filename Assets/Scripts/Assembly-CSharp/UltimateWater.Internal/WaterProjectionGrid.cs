@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public class WaterProjectionGrid : WaterPrimitiveBase
 {
@@ -99,4 +99,5 @@ public class WaterProjectionGrid : WaterPrimitiveBase
 	{
 		water.Materials.SetKeyword("_PROJECTION_GRID", enable: false);
 	}
+}
 }

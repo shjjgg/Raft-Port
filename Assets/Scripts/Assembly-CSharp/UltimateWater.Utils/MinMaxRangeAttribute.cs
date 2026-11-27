@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Utils;
-
+namespace UltimateWater.Utils
+{
 public class MinMaxRangeAttribute : PropertyAttribute
 {
 	public float MinValue;
@@ -13,4 +13,5 @@ public class MinMaxRangeAttribute : PropertyAttribute
 		MinValue = minValue;
 		MaxValue = maxValue;
 	}
+}
 }

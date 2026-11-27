@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public sealed class WaterSubsurfaceScattering : WaterModule
 {
@@ -204,4 +204,5 @@ public sealed class WaterSubsurfaceScattering : WaterModule
 		}
 		_SubsurfaceScatteringBlur.Validate("UltimateWater/Utilities/Blur (Subsurface Scattering)", "Shaders/Blurs", 6);
 	}
+}
 }

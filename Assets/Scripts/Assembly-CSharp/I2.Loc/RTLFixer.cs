@@ -1,7 +1,7 @@
 using System;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class RTLFixer
 {
 	public static string Fix(string str)
@@ -76,4 +76,5 @@ public class RTLFixer
 		}
 		return RTLFixerTool.FixLine(str);
 	}
+}
 }

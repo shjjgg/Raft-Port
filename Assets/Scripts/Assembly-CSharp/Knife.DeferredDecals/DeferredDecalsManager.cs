@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 public class DeferredDecalsManager
 {
 	private static DeferredDecalsManager m_Instance;
@@ -53,4 +53,5 @@ public class DeferredDecalsManager
 	{
 		m_Decals.Remove(d);
 	}
+}
 }

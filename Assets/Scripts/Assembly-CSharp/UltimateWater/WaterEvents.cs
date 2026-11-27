@@ -1,7 +1,7 @@
 using System;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class WaterEvents
 {
 	public enum GlobalEventType
@@ -25,4 +25,5 @@ public static class WaterEvents
 			WaterQualitySettings.Instance.Changed -= action;
 		}
 	}
+}
 }

@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaveParticlesGroup
 {
 	[FormerlySerializedAs("lastUpdateTime")]
@@ -135,4 +135,5 @@ public class WaveParticlesGroup
 			waveParticle = waveParticle.RightNeighbour;
 		}
 	}
+}
 }

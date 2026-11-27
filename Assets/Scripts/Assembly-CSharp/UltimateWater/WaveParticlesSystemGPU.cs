@@ -2,8 +2,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaveParticlesSystemGPU : MonoBehaviour, IOverlaysRenderer
 {
 	public struct ParticleData
@@ -257,4 +257,5 @@ public class WaveParticlesSystemGPU : MonoBehaviour, IOverlaysRenderer
 		_ParticlesRenderMaterial.SetTexture("_FoamAtlas", _FoamTexture);
 		_ParticlesRenderMaterial.SetTexture("_FoamOverlayTexture", _FoamOverlayTexture);
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 [ExecuteInEditMode]
 public class Decal : MonoBehaviour
 {
@@ -259,4 +259,5 @@ public class Decal : MonoBehaviour
 	{
 		DrawGizmo(selected: true);
 	}
+}
 }

@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public static class I2Utils
 {
 	public const string ValidChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
@@ -279,4 +279,5 @@ public static class I2Utils
 	{
 		www.SendWebRequest();
 	}
+}
 }

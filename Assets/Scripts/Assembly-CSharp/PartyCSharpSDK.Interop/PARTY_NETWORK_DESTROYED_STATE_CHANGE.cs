@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_NETWORK_DESTROYED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -9,4 +9,5 @@ internal struct PARTY_NETWORK_DESTROYED_STATE_CHANGE
 	internal readonly uint errorDetail;
 
 	internal readonly PARTY_NETWORK_HANDLE network;
+}
 }

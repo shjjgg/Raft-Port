@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class BaseOctree
 {
 	public class Cell
@@ -133,4 +133,5 @@ public class BaseOctree
 			cellsUsed = null;
 		}
 	}
+}
 }

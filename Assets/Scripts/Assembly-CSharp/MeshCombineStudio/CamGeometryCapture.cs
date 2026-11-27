@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class CamGeometryCapture : MonoBehaviour
 {
 	public ComputeShader computeDepthToArray;
@@ -186,4 +186,5 @@ public class CamGeometryCapture : MonoBehaviour
 		num7 = num4 - (float)num6;
 		return Mathf.Lerp(a2, b2, num7);
 	}
+}
 }

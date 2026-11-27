@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_INVITATION_CREATED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_NETWORK_HANDLE network { get; }
@@ -16,4 +16,5 @@ public class PARTY_INVITATION_CREATED_STATE_CHANGE : PARTY_STATE_CHANGE
 		network = new PARTY_NETWORK_HANDLE(invitationCreated.network);
 		invitation = new PARTY_INVITATION_HANDLE(invitationCreated.invitation);
 	}
+}
 }

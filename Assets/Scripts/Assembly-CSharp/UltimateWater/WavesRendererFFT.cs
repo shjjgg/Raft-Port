@@ -2,8 +2,8 @@ using System;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WavesRendererFFT
 {
 	[Serializable]
@@ -595,4 +595,5 @@ public sealed class WavesRendererFFT
 	{
 		Dispose(total: true);
 	}
+}
 }

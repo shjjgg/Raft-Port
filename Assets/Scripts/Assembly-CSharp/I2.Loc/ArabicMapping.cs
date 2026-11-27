@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 internal class ArabicMapping
 {
 	public int from;
@@ -11,4 +11,5 @@ internal class ArabicMapping
 		this.from = from;
 		this.to = to;
 	}
+}
 }

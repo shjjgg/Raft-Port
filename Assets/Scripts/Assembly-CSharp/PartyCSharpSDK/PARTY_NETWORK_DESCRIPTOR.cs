@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_NETWORK_DESCRIPTOR
 {
 	public string NetworkIdentifier { get; }
@@ -16,4 +16,5 @@ public class PARTY_NETWORK_DESCRIPTOR
 		RegionName = interopStruct.GetRegionName();
 		OpaqueConnectionInformation = interopStruct.GetOpaqueConnectionInformation();
 	}
+}
 }

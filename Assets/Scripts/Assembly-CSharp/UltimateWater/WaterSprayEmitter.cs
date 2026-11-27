@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaterSprayEmitter : MonoBehaviour
 {
 	[SerializeField]
@@ -72,4 +72,5 @@ public sealed class WaterSprayEmitter : MonoBehaviour
 		OnValidate();
 		_Particles = new Spray.Particle[Mathf.Max(1, (int)_EmissionRate)];
 	}
+}
 }

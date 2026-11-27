@@ -6,8 +6,8 @@ using UnityEngine.Events;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water (Base Component)", -1)]
 public sealed class Water : MonoBehaviour, ISerializationCallbackReceiver
 {
@@ -791,4 +791,5 @@ public sealed class Water : MonoBehaviour, ISerializationCallbackReceiver
 			}
 		}
 	}
+}
 }

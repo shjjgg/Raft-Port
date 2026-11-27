@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [AddComponentMenu("I2/Localization/Source")]
 [ExecuteInEditMode]
 public class LanguageSource : MonoBehaviour, ISerializationCallbackReceiver, ILanguageSource
@@ -142,4 +142,5 @@ public class LanguageSource : MonoBehaviour, ISerializationCallbackReceiver, ILa
 		version = 1;
 		this.Event_OnSourceUpdateFromGoogle = null;
 	}
+}
 }

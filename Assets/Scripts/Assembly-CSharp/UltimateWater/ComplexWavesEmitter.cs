@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ComplexWavesEmitter : MonoBehaviour, IWavesParticleSystemPlugin
 {
 	public enum WavesSource
@@ -279,4 +279,5 @@ public class ComplexWavesEmitter : MonoBehaviour, IWavesParticleSystemPlugin
 		}
 		_SpawnPoints = list.ToArray();
 	}
+}
 }

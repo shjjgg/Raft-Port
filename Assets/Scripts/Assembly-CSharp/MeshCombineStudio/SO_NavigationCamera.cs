@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class SO_NavigationCamera : ScriptableObject
 {
 	public float mouseSensitity = 1f;
@@ -17,4 +17,5 @@ public class SO_NavigationCamera : ScriptableObject
 	public float speedFast = 25f;
 
 	public float mouseScrollWheelMulti = 25f;
+}
 }

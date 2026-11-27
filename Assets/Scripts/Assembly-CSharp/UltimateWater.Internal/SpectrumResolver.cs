@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class SpectrumResolver : SpectrumResolverCPU
 {
 	public enum SpectrumType
@@ -415,4 +415,5 @@ public class SpectrumResolver : SpectrumResolverCPU
 		mesh.SetIndices(array3, MeshTopology.Quads, 0);
 		return mesh;
 	}
+}
 }

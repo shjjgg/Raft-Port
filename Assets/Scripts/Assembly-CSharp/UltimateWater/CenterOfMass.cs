@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class CenterOfMass : MonoBehaviour
 {
 	public void Apply()
@@ -17,4 +17,5 @@ public sealed class CenterOfMass : MonoBehaviour
 	{
 		Apply();
 	}
+}
 }

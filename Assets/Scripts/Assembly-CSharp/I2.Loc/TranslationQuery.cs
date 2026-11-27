@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public struct TranslationQuery
 {
 	public string OrigText;
@@ -13,4 +13,5 @@ public struct TranslationQuery
 	public string[] Results;
 
 	public string[] Tags;
+}
 }

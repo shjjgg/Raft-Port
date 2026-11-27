@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ForwardModule : IRenderModule
 {
 	public void OnEnable(WaterCamera camera)
@@ -41,4 +41,5 @@ public class ForwardModule : IRenderModule
 		waterRenderCamera.Render();
 		waterRenderCamera.targetTexture = null;
 	}
+}
 }

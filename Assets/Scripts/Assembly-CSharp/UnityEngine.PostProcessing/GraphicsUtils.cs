@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public static class GraphicsUtils
 {
 	private static Texture2D s_WhiteTexture;
@@ -123,4 +123,5 @@ public static class GraphicsUtils
 	{
 		Destroy(s_Quad);
 	}
+}
 }

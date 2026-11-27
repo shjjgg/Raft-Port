@@ -1,5 +1,5 @@
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 public struct WeightedDayProfile
 {
 	public AzureSkyProfile profile;
@@ -11,4 +11,5 @@ public struct WeightedDayProfile
 		this.profile = profile;
 		this.weight = weight;
 	}
+}
 }

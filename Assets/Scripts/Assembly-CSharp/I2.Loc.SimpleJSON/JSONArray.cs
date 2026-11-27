@@ -2,8 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 
-namespace I2.Loc.SimpleJSON;
-
+namespace I2.Loc.SimpleJSON
+{
 public class JSONArray : JSONNode, IEnumerable
 {
 	private List<JSONNode> m_List = new List<JSONNode>();
@@ -124,4 +124,5 @@ public class JSONArray : JSONNode, IEnumerable
 			m_List[i].Serialize(aWriter);
 		}
 	}
+}
 }

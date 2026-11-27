@@ -1,7 +1,8 @@
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public enum SpawnType
 {
 	Instantiate,
 	Pool
+}
 }

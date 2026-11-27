@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class LODGroupSetup : MonoBehaviour
 {
 	public MeshCombiner meshCombiner;
@@ -136,4 +136,5 @@ public class LODGroupSetup : MonoBehaviour
 		}
 		lodGroups = null;
 	}
+}
 }

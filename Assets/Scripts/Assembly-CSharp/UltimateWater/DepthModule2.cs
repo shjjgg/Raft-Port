@@ -2,8 +2,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class DepthModule2 : IRenderModule
 {
 	private CommandBuffer _CopyGbufferDepthToWaterlessDepthCommands;
@@ -131,4 +131,5 @@ public class DepthModule2 : IRenderModule
 			cameraComponent.RemoveCommandBuffer(CameraEvent.BeforeForwardAlpha, _CopyGbufferDepthToForwardDepth);
 		}
 	}
+}
 }

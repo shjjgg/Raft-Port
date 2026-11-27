@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public class PostProcessingContext
 {
 	public PostProcessingProfile profile;
@@ -36,4 +36,5 @@ public class PostProcessingContext
 		interrupted = false;
 		return this;
 	}
+}
 }

@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_AUDIO_FORMAT
 {
 	internal readonly uint samplesPerSecond;
@@ -23,4 +23,5 @@ internal struct PARTY_AUDIO_FORMAT
 		sampleType = publicObject.SampleType;
 		interleaved = publicObject.Interleaved;
 	}
+}
 }

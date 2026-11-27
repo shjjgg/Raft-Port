@@ -2,8 +2,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WeatherSystem : MonoBehaviour
 {
 	[SerializeField]
@@ -69,4 +69,5 @@ public class WeatherSystem : MonoBehaviour
 			_Water.WindWaves.SpectrumResolver.SetDirectionalSpectrumDirty();
 		}
 	}
+}
 }

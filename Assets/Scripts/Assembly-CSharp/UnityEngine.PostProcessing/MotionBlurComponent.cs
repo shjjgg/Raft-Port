@@ -1,7 +1,7 @@
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class MotionBlurComponent : PostProcessingComponentCommandBuffer<MotionBlurModel>
 {
 	private static class Uniforms
@@ -423,4 +423,5 @@ public sealed class MotionBlurComponent : PostProcessingComponentCommandBuffer<M
 			m_FrameBlendingFilter.Dispose();
 		}
 	}
+}
 }

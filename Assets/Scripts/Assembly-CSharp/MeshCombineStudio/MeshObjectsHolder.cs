@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class MeshObjectsHolder
 {
@@ -25,4 +25,5 @@ public class MeshObjectsHolder
 		this.mat = mat;
 		this.combineCondition = combineCondition;
 	}
+}
 }

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterCustomSurfaceMeshes
 {
@@ -281,4 +281,5 @@ public class WaterCustomSurfaceMeshes
 	{
 		Dispose();
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [Serializable]
 public class EventCallback
 {
@@ -26,4 +26,5 @@ public class EventCallback
 		}
 		return false;
 	}
+}
 }

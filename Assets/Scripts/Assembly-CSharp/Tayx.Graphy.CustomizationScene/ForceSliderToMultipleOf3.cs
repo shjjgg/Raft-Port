@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Tayx.Graphy.CustomizationScene;
-
+namespace Tayx.Graphy.CustomizationScene
+{
 public class ForceSliderToMultipleOf3 : MonoBehaviour
 {
 	[SerializeField]
@@ -22,4 +22,5 @@ public class ForceSliderToMultipleOf3 : MonoBehaviour
 		}
 		m_slider.value = num;
 	}
+}
 }

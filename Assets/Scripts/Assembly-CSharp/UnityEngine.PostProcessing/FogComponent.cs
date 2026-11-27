@@ -1,7 +1,7 @@
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class FogComponent : PostProcessingComponentCommandBuffer<FogModel>
 {
 	private static class Uniforms
@@ -74,4 +74,5 @@ public sealed class FogComponent : PostProcessingComponentCommandBuffer<FogModel
 		cb.Blit(Uniforms._TempRT, BuiltinRenderTextureType.CameraTarget, material, settings.excludeSkybox ? 1 : 0);
 		cb.ReleaseTemporaryRT(Uniforms._TempRT);
 	}
+}
 }

@@ -6,8 +6,8 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class TranslationJob_WEB : TranslationJob_WWW
 {
 	private Dictionary<string, TranslationQuery> _requests;
@@ -151,4 +151,5 @@ public class TranslationJob_WEB : TranslationJob_WWW
 			return string.Empty;
 		}
 	}
+}
 }

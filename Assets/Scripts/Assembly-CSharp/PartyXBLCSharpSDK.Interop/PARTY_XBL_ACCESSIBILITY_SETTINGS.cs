@@ -1,7 +1,7 @@
 using PartyCSharpSDK;
 
-namespace PartyXBLCSharpSDK.Interop;
-
+namespace PartyXBLCSharpSDK.Interop
+{
 internal struct PARTY_XBL_ACCESSIBILITY_SETTINGS
 {
 	internal readonly byte speechToTextEnabled;
@@ -30,4 +30,5 @@ internal struct PARTY_XBL_ACCESSIBILITY_SETTINGS
 		}
 		gender = publicObject.Gender;
 	}
+}
 }

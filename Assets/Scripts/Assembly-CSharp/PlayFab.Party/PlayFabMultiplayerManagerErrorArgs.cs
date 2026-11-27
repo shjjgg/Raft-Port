@@ -1,7 +1,7 @@
 using System;
 
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public class PlayFabMultiplayerManagerErrorArgs : EventArgs
 {
 	public int Code { get; protected set; }
@@ -20,4 +20,5 @@ public class PlayFabMultiplayerManagerErrorArgs : EventArgs
 		Message = message;
 		Type = type;
 	}
+}
 }

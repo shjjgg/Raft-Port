@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_NETWORK_DESCRIPTOR
 {
 	private unsafe fixed byte networkIdentifier[37];
@@ -52,4 +52,5 @@ internal struct PARTY_NETWORK_DESCRIPTOR
 			Marshal.Copy(publicObject.OpaqueConnectionInformation, 0, (IntPtr)ptr, 301);
 		}
 	}
+}
 }

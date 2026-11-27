@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterRenderer
 {
@@ -434,4 +434,5 @@ public class WaterRenderer
 		OnSharedMaskPostRender();
 		effectsCamera.targetTexture = null;
 	}
+}
 }

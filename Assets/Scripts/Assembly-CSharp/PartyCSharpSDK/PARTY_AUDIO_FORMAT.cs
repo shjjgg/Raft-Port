@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_AUDIO_FORMAT
 {
 	public uint SamplesPerSecond { get; }
@@ -25,4 +25,5 @@ public class PARTY_AUDIO_FORMAT
 		SampleType = interopStruct.sampleType;
 		Interleaved = interopStruct.interleaved;
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public abstract class PostProcessingComponentCommandBuffer<T> : PostProcessingComponent<T> where T : PostProcessingModel
 {
 	public abstract CameraEvent GetCameraEvent();
@@ -9,4 +9,5 @@ public abstract class PostProcessingComponentCommandBuffer<T> : PostProcessingCo
 	public abstract string GetName();
 
 	public abstract void PopulateCommandBuffer(CommandBuffer cb);
+}
 }

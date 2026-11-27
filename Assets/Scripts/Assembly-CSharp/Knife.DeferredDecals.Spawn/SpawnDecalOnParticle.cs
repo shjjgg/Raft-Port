@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 [RequireComponent(typeof(ParticleSystem))]
 public class SpawnDecalOnParticle : MonoBehaviour
 {
@@ -59,4 +59,5 @@ public class SpawnDecalOnParticle : MonoBehaviour
 			}
 		}
 	}
+}
 }

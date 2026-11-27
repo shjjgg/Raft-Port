@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class TranslationJob_Main : TranslationJob
 {
 	private TranslationJob_WEB mWeb;
@@ -93,4 +93,5 @@ public class TranslationJob_Main : TranslationJob
 		mPost = null;
 		mGet = null;
 	}
+}
 }

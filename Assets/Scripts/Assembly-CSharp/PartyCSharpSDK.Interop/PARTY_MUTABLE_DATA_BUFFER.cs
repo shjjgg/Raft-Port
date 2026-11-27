@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_MUTABLE_DATA_BUFFER
 {
 	internal readonly IntPtr buffer;
@@ -13,4 +13,5 @@ internal struct PARTY_MUTABLE_DATA_BUFFER
 		buffer = publicObject.Buffer;
 		bufferByteCount = publicObject.BufferByteCount;
 	}
+}
 }

@@ -3,8 +3,8 @@ using UltimateWater.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterDecal : MonoBehaviour, ILocalDisplacementRenderer, IDynamicWaterEffects, ILocalFoamRenderer, ILocalDiffuseRenderer
 {
 	[Tooltip("Used for rendering water displacements")]
@@ -202,4 +202,5 @@ public class WaterDecal : MonoBehaviour, ILocalDisplacementRenderer, IDynamicWat
 		}
 		return string.Empty;
 	}
+}
 }

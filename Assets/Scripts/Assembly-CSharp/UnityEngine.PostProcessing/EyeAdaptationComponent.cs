@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class EyeAdaptationComponent : PostProcessingComponentRenderTexture<EyeAdaptationModel>
 {
 	private static class Uniforms
@@ -174,4 +174,5 @@ public sealed class EyeAdaptationComponent : PostProcessingComponentRenderTextur
 			GUI.DrawTexture(new Rect(context.viewport.x * (float)Screen.width + 8f, 8f, m_DebugHistogram.width, m_DebugHistogram.height), m_DebugHistogram);
 		}
 	}
+}
 }

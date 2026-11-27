@@ -1,8 +1,9 @@
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public interface IWavesInteractive : IDynamicWaterEffects
 {
 	void Render(CommandBuffer commandBuffer);
+}
 }

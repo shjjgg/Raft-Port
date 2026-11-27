@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public abstract class PostProcessingModel
 {
@@ -30,4 +30,5 @@ public abstract class PostProcessingModel
 	public virtual void OnValidate()
 	{
 	}
+}
 }

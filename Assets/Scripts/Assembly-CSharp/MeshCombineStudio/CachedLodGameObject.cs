@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class CachedLodGameObject : CachedGameObject
 {
@@ -18,4 +18,5 @@ public class CachedLodGameObject : CachedGameObject
 		this.lodCount = lodCount;
 		this.lodLevel = lodLevel;
 	}
+}
 }

@@ -1,8 +1,8 @@
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class GaussianShader
 {
 	public enum KernelType
@@ -123,4 +123,5 @@ public static class GaussianShader
 			_ThreadGroupZ[(int)type] = (int)z;
 		}
 	}
+}
 }

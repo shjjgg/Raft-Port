@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityStandard_MeshRenderer : LocalizeTarget<MeshRenderer>
 {
 	static LocalizeTarget_UnityStandard_MeshRenderer()
@@ -86,4 +86,5 @@ public class LocalizeTarget_UnityStandard_MeshRenderer : LocalizeTarget<MeshRend
 			component.mesh = mesh;
 		}
 	}
+}
 }

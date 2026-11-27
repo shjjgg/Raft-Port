@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.Rendering;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [ExecuteInEditMode]
 [AddComponentMenu("Effects/Post-Processing Behaviour", -1)]
 [DisallowMultipleComponent]
@@ -408,4 +408,5 @@ public class PostProcessingBehaviour : MonoBehaviour
 		m_Components.Add(component);
 		return component;
 	}
+}
 }

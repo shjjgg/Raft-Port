@@ -1,7 +1,7 @@
 using System.Linq;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class HindiFixer
 {
 	internal static string Fix(string text)
@@ -80,4 +80,5 @@ public class HindiFixer
 		text = text2;
 		return text;
 	}
+}
 }

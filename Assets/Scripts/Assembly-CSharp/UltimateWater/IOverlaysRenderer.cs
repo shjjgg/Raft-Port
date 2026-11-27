@@ -1,10 +1,11 @@
 using UltimateWater.Internal;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public interface IOverlaysRenderer
 {
 	void RenderOverlays(DynamicWaterCameraData overlays);
 
 	void RenderFoam(DynamicWaterCameraData overlays);
+}
 }

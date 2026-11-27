@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 internal class ArabicTable
 {
 	private static List<ArabicMapping> mapList;
@@ -77,4 +77,5 @@ internal class ArabicTable
 		}
 		return toBeConverted;
 	}
+}
 }

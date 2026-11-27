@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public struct UTF8StringPtr
 {
 	private IntPtr pointer;
@@ -29,4 +29,5 @@ public struct UTF8StringPtr
 		}
 		return Converters.PtrToStringUTF8(pointer);
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public sealed class WaterUvAnimator : WaterModule
 {
@@ -124,4 +124,5 @@ public sealed class WaterUvAnimator : WaterModule
 		}
 		return false;
 	}
+}
 }

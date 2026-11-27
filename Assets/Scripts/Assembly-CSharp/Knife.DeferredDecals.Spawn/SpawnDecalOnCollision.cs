@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class SpawnDecalOnCollision : MonoBehaviour
 {
 	public SpawnControl SpawnControl;
@@ -73,4 +73,5 @@ public class SpawnDecalOnCollision : MonoBehaviour
 			}
 		}
 	}
+}
 }

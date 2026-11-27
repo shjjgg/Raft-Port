@@ -1,8 +1,8 @@
 using Knife.Tools;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class DecalReceiverRaycaster : MonoBehaviour
 {
 	public Camera RaycastCamera;
@@ -34,4 +34,5 @@ public class DecalReceiverRaycaster : MonoBehaviour
 			DecalReceiverHelper.SendPhysicsRaycastInfo(raycastHit);
 		}
 	}
+}
 }

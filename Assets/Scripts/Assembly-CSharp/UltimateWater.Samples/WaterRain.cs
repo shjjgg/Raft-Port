@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UltimateWater.Utils;
 using UnityEngine;
 
-namespace UltimateWater.Samples;
-
+namespace UltimateWater.Samples
+{
 [RequireComponent(typeof(Collider))]
 public class WaterRain : MonoBehaviour
 {
@@ -70,4 +70,5 @@ public class WaterRain : MonoBehaviour
 	{
 		Gizmos.color = Color.cyan;
 	}
+}
 }

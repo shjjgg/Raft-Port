@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class TaaComponent : PostProcessingComponentRenderTexture<AntialiasingModel>
 {
 	private static class Uniforms
@@ -181,4 +181,5 @@ public sealed class TaaComponent : PostProcessingComponentRenderTexture<Antialia
 		m_SampleIndex = 0;
 		ResetHistory();
 	}
+}
 }

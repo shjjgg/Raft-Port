@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Tayx.Graphy.CustomizationScene;
-
+namespace Tayx.Graphy.CustomizationScene
+{
 public class ForceSliderToPowerOf2 : MonoBehaviour
 {
 	[SerializeField]
@@ -32,4 +32,5 @@ public class ForceSliderToPowerOf2 : MonoBehaviour
 		}
 		m_slider.value = m_powerOf2Values[num];
 	}
+}
 }

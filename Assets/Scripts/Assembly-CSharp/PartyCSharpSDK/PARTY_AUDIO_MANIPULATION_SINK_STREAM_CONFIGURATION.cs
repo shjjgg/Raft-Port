@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_AUDIO_MANIPULATION_SINK_STREAM_CONFIGURATION
 {
 	public PARTY_AUDIO_FORMAT Format { get; }
@@ -10,4 +10,5 @@ public class PARTY_AUDIO_MANIPULATION_SINK_STREAM_CONFIGURATION
 	{
 		Format = new PARTY_AUDIO_FORMAT(interopStruct.format);
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 public class HeightmapsCollector : Texture2DArrayComposer
 {
 	public HeightmapsCollector(int sizeX, int sizeY)
@@ -9,4 +9,5 @@ public class HeightmapsCollector : Texture2DArrayComposer
 	{
 		alwaysGenerateOnUpdate = true;
 	}
+}
 }

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class WaterSystem : ApplicationSingleton<WaterSystem>
 {
 	private readonly List<Water> _Waters = new List<Water>();
@@ -160,4 +160,5 @@ public sealed class WaterSystem : ApplicationSingleton<WaterSystem>
 			water._WaterId = -1;
 		}
 	}
+}
 }

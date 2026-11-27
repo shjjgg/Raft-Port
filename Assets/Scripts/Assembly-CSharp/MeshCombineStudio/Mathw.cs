@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public static class Mathw
 {
 	public static readonly int[] bits = new int[32]
@@ -432,4 +432,5 @@ public static class Mathw
 		}
 		return true;
 	}
+}
 }

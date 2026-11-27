@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyDeepSpaceComponent
 {
@@ -72,4 +72,5 @@ public class AzureSkyDeepSpaceComponent
 		starfieldIntensityCurveIndex = fastIndexes;
 		milkyWayIntensityCurveIndex = fastIndexes;
 	}
+}
 }

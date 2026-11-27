@@ -4,8 +4,8 @@ using System.Diagnostics;
 using System.Threading;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class WaterAsynchronousTasks : MonoBehaviour
 {
 	private static WaterAsynchronousTasks _Instance;
@@ -252,4 +252,5 @@ public sealed class WaterAsynchronousTasks : MonoBehaviour
 			_ThreadException = threadException;
 		}
 	}
+}
 }

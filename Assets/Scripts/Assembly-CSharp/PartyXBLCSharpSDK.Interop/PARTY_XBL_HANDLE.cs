@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyXBLCSharpSDK.Interop;
-
+namespace PartyXBLCSharpSDK.Interop
+{
 internal struct PARTY_XBL_HANDLE
 {
 	internal readonly IntPtr handle;
@@ -10,4 +10,5 @@ internal struct PARTY_XBL_HANDLE
 	{
 		handle = new IntPtr(handleValue);
 	}
+}
 }

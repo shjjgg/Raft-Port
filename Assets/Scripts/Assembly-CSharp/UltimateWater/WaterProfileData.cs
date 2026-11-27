@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterProfileData
 {
@@ -1088,4 +1088,5 @@ public class WaterProfileData
 			break;
 		}
 	}
+}
 }

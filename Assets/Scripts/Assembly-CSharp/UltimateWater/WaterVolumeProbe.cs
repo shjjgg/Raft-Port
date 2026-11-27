@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaterVolumeProbe : MonoBehaviour
 {
 	[SerializeField]
@@ -216,4 +216,5 @@ public sealed class WaterVolumeProbe : MonoBehaviour
 			_CurrentWater = null;
 		}
 	}
+}
 }

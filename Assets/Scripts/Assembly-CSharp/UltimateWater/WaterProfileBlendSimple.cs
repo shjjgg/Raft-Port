@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water Profile Blend (simple)")]
 public class WaterProfileBlendSimple : MonoBehaviour
 {
@@ -116,4 +116,5 @@ public class WaterProfileBlendSimple : MonoBehaviour
 			Water.ProfilesManager.SetProfiles(_Profiles);
 		}
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal class PFPInterop
 {
 	private const string ThunkDllName = "PartyWin32";
@@ -1021,4 +1021,5 @@ internal class PFPInterop
 		return PartyError.UnsupportedPartyOption;
 	}
 
+}
 }

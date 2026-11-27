@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class Quadtree<T> where T : class, IPoint2D
 {
 	protected Rect _Rect;
@@ -240,4 +240,5 @@ public class Quadtree<T> where T : class, IPoint2D
 		_C = new Quadtree<T>(_Root, new Rect(_Rect.xMin, _Rect.yMin, width, height), _Elements.Length);
 		_D = new Quadtree<T>(_Root, new Rect(_Center.x, _Rect.yMin, width, height), _Elements.Length);
 	}
+}
 }

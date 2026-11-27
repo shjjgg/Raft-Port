@@ -1,8 +1,8 @@
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_HANDLE
 {
 	internal PartyXBLCSharpSDK.Interop.PARTY_XBL_HANDLE InteropHandle { get; set; }
@@ -39,4 +39,5 @@ public class PARTY_XBL_HANDLE
 	{
 		InteropHandle = default(PartyXBLCSharpSDK.Interop.PARTY_XBL_HANDLE);
 	}
+}
 }

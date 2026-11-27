@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class CpuFFT
 {
 	public class FFTBuffers
@@ -373,4 +373,5 @@ public class CpuFFT
 			pingPongB = array3;
 		}
 	}
+}
 }

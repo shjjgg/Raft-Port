@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public class WaterGeometry
 {
@@ -265,4 +265,5 @@ public class WaterGeometry
 			break;
 		}
 	}
+}
 }

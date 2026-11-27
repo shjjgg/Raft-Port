@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class FoundCombineConditions
 {
@@ -31,4 +31,5 @@ public class FoundCombineConditions
 	public int layerCount;
 
 	public int staticEditorFlagsCount;
+}
 }

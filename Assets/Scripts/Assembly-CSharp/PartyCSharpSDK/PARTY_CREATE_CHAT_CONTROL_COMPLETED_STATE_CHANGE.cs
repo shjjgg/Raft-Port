@@ -2,8 +2,8 @@ using System;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_CREATE_CHAT_CONTROL_COMPLETED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_STATE_CHANGE_RESULT result { get; }
@@ -38,4 +38,5 @@ public class PARTY_CREATE_CHAT_CONTROL_COMPLETED_STATE_CHANGE : PARTY_STATE_CHAN
 		}
 		localChatControl = new PARTY_CHAT_CONTROL_HANDLE(createChatControlCompleted.localChatControl);
 	}
+}
 }

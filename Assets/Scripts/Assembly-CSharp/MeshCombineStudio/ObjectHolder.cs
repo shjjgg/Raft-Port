@@ -1,5 +1,5 @@
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class ObjectHolder<T> : FastIndex
 {
 	public T item;
@@ -12,4 +12,5 @@ public class ObjectHolder<T> : FastIndex
 	{
 		this.item = item;
 	}
+}
 }

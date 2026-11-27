@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class RemoveGeometryBelowTerrain : MonoBehaviour
 {
 	private int totalTriangles;
@@ -274,4 +274,5 @@ public class RemoveGeometryBelowTerrain : MonoBehaviour
 			}
 		}
 	}
+}
 }

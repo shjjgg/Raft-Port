@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterVolume : WaterModule
 {
@@ -187,4 +187,5 @@ public class WaterVolume : WaterModule
 	internal override void Validate()
 	{
 	}
+}
 }

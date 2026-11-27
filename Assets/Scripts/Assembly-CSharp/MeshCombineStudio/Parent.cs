@@ -1,9 +1,10 @@
 using System;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public abstract class Parent<T>
 {
 	[NonSerialized]
 	public T parent;
+}
 }

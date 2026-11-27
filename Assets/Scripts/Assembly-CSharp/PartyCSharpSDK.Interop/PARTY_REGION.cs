@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_REGION
 {
 	private unsafe fixed byte regionName[20];
@@ -22,4 +22,5 @@ internal struct PARTY_REGION
 		}
 		roundTripLatencyInMilliseconds = publicObject.RoundTripLatencyInMilliseconds;
 	}
+}
 }

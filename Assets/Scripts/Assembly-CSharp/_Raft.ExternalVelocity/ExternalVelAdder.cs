@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace _Raft.ExternalVelocity;
-
+namespace _Raft.ExternalVelocity
+{
 public class ExternalVelAdder : MonoBehaviour
 {
 	protected enum VelocityMode
@@ -100,4 +100,5 @@ public class ExternalVelAdder : MonoBehaviour
 	{
 		return velocityClamping == ClampSetting.Clamped;
 	}
+}
 }

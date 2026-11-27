@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class BloomComponent : PostProcessingComponentRenderTexture<BloomModel>
 {
 	private static class Uniforms
@@ -113,4 +113,5 @@ public sealed class BloomComponent : PostProcessingComponentRenderTexture<BloomM
 			uberMaterial.EnableKeyword("BLOOM");
 		}
 	}
+}
 }

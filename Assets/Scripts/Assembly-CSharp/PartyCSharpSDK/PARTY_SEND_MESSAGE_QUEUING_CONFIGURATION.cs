@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_SEND_MESSAGE_QUEUING_CONFIGURATION
 {
 	public sbyte Priority { get; set; }
@@ -20,4 +20,5 @@ public class PARTY_SEND_MESSAGE_QUEUING_CONFIGURATION
 	public PARTY_SEND_MESSAGE_QUEUING_CONFIGURATION()
 	{
 	}
+}
 }

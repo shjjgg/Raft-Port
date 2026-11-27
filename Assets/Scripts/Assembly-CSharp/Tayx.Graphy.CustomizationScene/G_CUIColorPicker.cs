@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Tayx.Graphy.CustomizationScene;
-
+namespace Tayx.Graphy.CustomizationScene
+{
 public class G_CUIColorPicker : MonoBehaviour
 {
 	[SerializeField]
@@ -237,4 +237,5 @@ public class G_CUIColorPicker : MonoBehaviour
 			_update();
 		}
 	}
+}
 }

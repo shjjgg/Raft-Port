@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_REMOTE_DEVICE_JOINED_NETWORK_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -7,4 +7,5 @@ internal struct PARTY_REMOTE_DEVICE_JOINED_NETWORK_STATE_CHANGE
 	internal readonly PARTY_DEVICE_HANDLE device;
 
 	internal readonly PARTY_NETWORK_HANDLE network;
+}
 }

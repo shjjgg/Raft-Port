@@ -1,5 +1,5 @@
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public enum WaterGeometryType
 {
 	Auto,
@@ -7,4 +7,5 @@ public enum WaterGeometryType
 	ProjectionGrid,
 	UniformGrid,
 	QuadGeometry
+}
 }

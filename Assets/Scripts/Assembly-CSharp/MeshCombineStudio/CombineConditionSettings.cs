@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class CombineConditionSettings
 {
@@ -31,4 +31,5 @@ public class CombineConditionSettings
 	public Material material;
 
 	public CombineCondition combineCondition = CombineCondition.Default;
+}
 }

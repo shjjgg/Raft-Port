@@ -1,8 +1,8 @@
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterQuadGeometry : WaterPrimitiveBase
 {
 	private Mesh[] _Meshes;
@@ -39,4 +39,5 @@ public class WaterQuadGeometry : WaterPrimitiveBase
 	{
 		return new Mesh[1] { Quads.BipolarXZ };
 	}
+}
 }

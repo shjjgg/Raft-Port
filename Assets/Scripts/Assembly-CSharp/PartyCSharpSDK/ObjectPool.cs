@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class ObjectPool
 {
 	internal class Pool
@@ -114,4 +114,5 @@ public class ObjectPool
 			}
 		}
 	}
+}
 }

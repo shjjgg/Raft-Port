@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class UtilityShaderVariants
 {
 	private readonly Dictionary<int, Material> _Materials;
@@ -40,4 +40,5 @@ public class UtilityShaderVariants
 	{
 		_Materials = new Dictionary<int, Material>();
 	}
+}
 }

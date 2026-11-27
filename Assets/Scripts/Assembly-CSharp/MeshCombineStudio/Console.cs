@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class Console : MonoBehaviour
 {
 	public class LogEntry
@@ -895,4 +895,5 @@ public class Console : MonoBehaviour
 	{
 		GUI.color = Color.Lerp(col * multi, col, Mathf.Abs(Mathf.Sin(Time.time)));
 	}
+}
 }

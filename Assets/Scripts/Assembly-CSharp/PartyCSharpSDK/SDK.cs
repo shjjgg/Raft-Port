@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class SDK
 {
 	internal static ObjectPool objectPool;
@@ -1685,4 +1685,5 @@ public class SDK
 		}
 		return num;
 	}
+}
 }

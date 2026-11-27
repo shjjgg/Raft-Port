@@ -1,5 +1,5 @@
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public enum ShaderList
 {
 	DepthCopy,
@@ -31,4 +31,5 @@ public enum ShaderList
 	Noise,
 	ShadowEnforcer,
 	MergeDisplacements
+}
 }

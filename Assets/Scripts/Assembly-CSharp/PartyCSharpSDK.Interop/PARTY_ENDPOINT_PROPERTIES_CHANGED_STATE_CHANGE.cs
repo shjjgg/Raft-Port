@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_ENDPOINT_PROPERTIES_CHANGED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -11,4 +11,5 @@ internal struct PARTY_ENDPOINT_PROPERTIES_CHANGED_STATE_CHANGE
 	internal readonly uint propertyCount;
 
 	internal readonly IntPtr keys;
+}
 }

@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class Heap<T> : IEnumerable<T>, IEnumerable where T : IComparable<T>
 {
 	private T[] _Elements;
@@ -145,4 +145,5 @@ public sealed class Heap<T> : IEnumerable<T>, IEnumerable where T : IComparable<
 		}
 		return _Elements.GetEnumerator();
 	}
+}
 }

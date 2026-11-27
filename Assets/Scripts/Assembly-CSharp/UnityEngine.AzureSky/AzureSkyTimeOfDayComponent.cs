@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyTimeOfDayComponent
 {
@@ -375,4 +375,5 @@ public class AzureSkyTimeOfDayComponent
 		vector.y = Mathf.Cos(f10);
 		return vector * -1f;
 	}
+}
 }

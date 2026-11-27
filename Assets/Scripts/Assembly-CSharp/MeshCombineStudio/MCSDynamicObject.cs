@@ -1,7 +1,8 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class MCSDynamicObject : MonoBehaviour
 {
+}
 }

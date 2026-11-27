@@ -1,8 +1,8 @@
 using System;
 using System.Text;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class StringObfucator
 {
 	public static char[] StringObfuscatorPassword = "ÝúbUu\u00b8CÁÂ§*4PÚ©-á©¾@T6Dl±ÒWâuzÅm4GÐóØ$=Íg,¥Që®iKEßr¡×60Ít4öÃ~^«y:Èd1<QÛÝúbUu\u00b8CÁÂ§*4PÚ©-á©¾@T6Dl±ÒWâuzÅm4GÐóØ$=Íg,¥Që®iKEßr¡×60Ít4öÃ~^«y:Èd".ToCharArray();
@@ -61,4 +61,5 @@ public class StringObfucator
 			return null;
 		}
 	}
+}
 }

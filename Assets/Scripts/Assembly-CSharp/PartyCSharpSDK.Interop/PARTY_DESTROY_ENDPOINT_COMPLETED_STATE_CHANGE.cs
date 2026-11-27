@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_DESTROY_ENDPOINT_COMPLETED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -15,4 +15,5 @@ internal struct PARTY_DESTROY_ENDPOINT_COMPLETED_STATE_CHANGE
 	internal readonly PARTY_ENDPOINT_HANDLE localEndpoint;
 
 	internal readonly IntPtr asyncIdentifier;
+}
 }

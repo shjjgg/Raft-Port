@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UltimateWater.Utils;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class Compatibility
 {
 	static Compatibility()
@@ -74,4 +74,5 @@ public class Compatibility
 	{
 		return SystemInfo.SupportsRenderTextureFormat(format);
 	}
+}
 }

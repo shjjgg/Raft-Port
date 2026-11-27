@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public static class GraphicsUtilities
 {
 	private static CommandBuffer _CommandBuffer;
@@ -27,4 +27,5 @@ public static class GraphicsUtilities
 		GL.PopMatrix();
 		_CommandBuffer.Clear();
 	}
+}
 }

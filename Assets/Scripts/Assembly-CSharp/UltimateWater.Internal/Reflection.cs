@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class Reflection
 {
 	public static Camera CreateCamera(Camera camera)
@@ -71,4 +71,5 @@ public class Reflection
 		Vector3 rhs = worldToCameraMatrix.MultiplyVector(normal).normalized * sideSign;
 		return new Vector4(rhs.x, rhs.y, rhs.z, 0f - Vector3.Dot(lhs, rhs));
 	}
+}
 }

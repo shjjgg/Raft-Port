@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.Tools;
-
+namespace Knife.Tools
+{
 public struct GPURaycastInfo
 {
 	public Vector3 position;
@@ -11,4 +11,5 @@ public struct GPURaycastInfo
 	public Renderer hittedRenderer;
 
 	public bool IsHitted;
+}
 }

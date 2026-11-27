@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class FastMath
 {
 	public static readonly float[] Sines;
@@ -396,4 +396,5 @@ public class FastMath
 		Vector4 vector8 = b1 * fy + b3 * invFy;
 		return vector7 * (1f - t) + vector8 * t;
 	}
+}
 }

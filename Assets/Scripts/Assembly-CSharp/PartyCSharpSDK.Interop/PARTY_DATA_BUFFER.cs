@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_DATA_BUFFER
 {
 	internal readonly IntPtr buffer;
@@ -28,4 +28,5 @@ internal struct PARTY_DATA_BUFFER
 		buffer = bufferPtr;
 		bufferByteCount = bufferSize;
 	}
+}
 }

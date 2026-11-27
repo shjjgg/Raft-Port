@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityUI_Text : LocalizeTarget<Text>
 {
 	private TextAnchor mAlignment_RTL = TextAnchor.UpperRight;
@@ -153,4 +153,5 @@ public class LocalizeTarget_UnityUI_Text : LocalizeTarget<Text>
 			}
 		}
 	}
+}
 }

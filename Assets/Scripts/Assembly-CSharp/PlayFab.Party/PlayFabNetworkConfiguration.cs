@@ -1,7 +1,7 @@
 using PartyCSharpSDK;
 
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public class PlayFabNetworkConfiguration
 {
 	private uint _maxPlayerCount;
@@ -50,4 +50,5 @@ public class PlayFabNetworkConfiguration
 		_maxPlayerCount = 32u;
 		_directPeerConnectivityOptions = (PARTY_DIRECT_PEER_CONNECTIVITY_OPTIONS)15u;
 	}
+}
 }

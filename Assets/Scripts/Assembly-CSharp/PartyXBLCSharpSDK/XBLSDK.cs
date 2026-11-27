@@ -4,8 +4,8 @@ using System.Runtime.InteropServices;
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class XBLSDK
 {
 	private const uint PartyErrorXblChatUserAlreadyExists = 20481u;
@@ -299,4 +299,5 @@ public class XBLSDK
 		}
 		return num;
 	}
+}
 }

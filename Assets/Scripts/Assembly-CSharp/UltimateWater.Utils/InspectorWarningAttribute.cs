@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater.Utils;
-
+namespace UltimateWater.Utils
+{
 [AttributeUsage(AttributeTargets.Field)]
 public class InspectorWarningAttribute : PropertyAttribute
 {
@@ -22,4 +22,5 @@ public class InspectorWarningAttribute : PropertyAttribute
 		MethodName = methodName;
 		Type = type;
 	}
+}
 }

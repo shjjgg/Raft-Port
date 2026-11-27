@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(Renderer))]
 public class WaterSurfaceOverlayRenderer : MonoBehaviour, ILocalDisplacementRenderer, IDynamicWaterEffects, ILocalDisplacementMaskRenderer, ILocalFoamRenderer
 {
@@ -83,4 +83,5 @@ public class WaterSurfaceOverlayRenderer : MonoBehaviour, ILocalDisplacementRend
 		DynamicWater.RemoveRenderer((ILocalDisplacementMaskRenderer)this);
 		DynamicWater.RemoveRenderer((ILocalFoamRenderer)this);
 	}
+}
 }

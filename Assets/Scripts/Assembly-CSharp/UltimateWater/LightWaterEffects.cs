@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(Light))]
 public sealed class LightWaterEffects : MonoBehaviour
 {
@@ -416,4 +416,5 @@ public sealed class LightWaterEffects : MonoBehaviour
 	{
 		Shader.SetGlobalFloat("_CausticsMultiplier", 0f);
 	}
+}
 }

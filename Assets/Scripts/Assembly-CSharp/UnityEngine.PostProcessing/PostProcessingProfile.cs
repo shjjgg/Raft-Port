@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public class PostProcessingProfile : ScriptableObject
 {
 	public BuiltinDebugViewsModel debugViews = new BuiltinDebugViewsModel();
@@ -31,4 +31,5 @@ public class PostProcessingProfile : ScriptableObject
 	public VignetteModel vignette = new VignetteModel();
 
 	public DitheringModel dithering = new DitheringModel();
+}
 }

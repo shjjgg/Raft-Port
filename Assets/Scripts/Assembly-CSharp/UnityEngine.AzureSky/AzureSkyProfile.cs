@@ -1,5 +1,5 @@
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [CreateAssetMenu(fileName = "Day Profile", menuName = "Azure[Sky] Dynamic Skybox/New Day Profile", order = 1)]
 public class AzureSkyProfile : ScriptableObject
 {
@@ -14,4 +14,5 @@ public class AzureSkyProfile : ScriptableObject
 	public AzureSkyLightingComponent lighting = new AzureSkyLightingComponent();
 
 	public AzureSkyWeatherComponent weather = new AzureSkyWeatherComponent();
+}
 }

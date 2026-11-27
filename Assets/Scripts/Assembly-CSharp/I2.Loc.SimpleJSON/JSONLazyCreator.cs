@@ -1,5 +1,5 @@
-namespace I2.Loc.SimpleJSON;
-
+namespace I2.Loc.SimpleJSON
+{
 internal class JSONLazyCreator : JSONNode
 {
 	private JSONNode m_Node;
@@ -190,4 +190,5 @@ internal class JSONLazyCreator : JSONNode
 	{
 		return "";
 	}
+}
 }

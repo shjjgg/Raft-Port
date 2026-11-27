@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class MCS_FPSCounter : MonoBehaviour
 {
 	public enum GUIType
@@ -364,4 +364,5 @@ public class MCS_FPSCounter : MonoBehaviour
 	{
 		return gradient.Evaluate(Mathf.Clamp01((f - gradientRange.x) / (gradientRange.y - gradientRange.x)));
 	}
+}
 }

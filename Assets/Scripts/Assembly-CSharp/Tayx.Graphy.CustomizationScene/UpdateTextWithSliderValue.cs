@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Tayx.Graphy.CustomizationScene;
-
+namespace Tayx.Graphy.CustomizationScene
+{
 [RequireComponent(typeof(Text))]
 public class UpdateTextWithSliderValue : MonoBehaviour
 {
@@ -21,4 +21,5 @@ public class UpdateTextWithSliderValue : MonoBehaviour
 	{
 		m_text.text = value.ToString();
 	}
+}
 }

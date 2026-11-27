@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public struct AzureSkyThunder
 {
@@ -12,4 +12,5 @@ public struct AzureSkyThunder
 	public AnimationCurve lightingCurve;
 
 	public float lightingSpeed;
+}
 }

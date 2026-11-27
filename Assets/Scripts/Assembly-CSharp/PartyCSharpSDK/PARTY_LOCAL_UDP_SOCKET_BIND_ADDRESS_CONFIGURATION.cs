@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_CONFIGURATION
 {
 	public PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_OPTIONS options { get; set; }
@@ -17,4 +17,5 @@ public class PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_CONFIGURATION
 	public PARTY_LOCAL_UDP_SOCKET_BIND_ADDRESS_CONFIGURATION()
 	{
 	}
+}
 }

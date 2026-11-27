@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class BuiltinDebugViewsModel : PostProcessingModel
 {
@@ -123,4 +123,5 @@ public class BuiltinDebugViewsModel : PostProcessingModel
 	{
 		return m_Settings.mode == mode;
 	}
+}
 }

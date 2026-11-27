@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_VOICE_CHAT_TRANSCRIPTION_RECEIVED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_STATE_CHANGE_RESULT result { get; }
@@ -57,4 +57,5 @@ public class PARTY_VOICE_CHAT_TRANSCRIPTION_RECEIVED_STATE_CHANGE : PARTY_STATE_
 		SDK.objectPool.Return(translations);
 		base.Cleanup();
 	}
+}
 }

@@ -1,8 +1,8 @@
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class TransferShader
 {
 	public enum KernelType
@@ -180,4 +180,5 @@ public static class TransferShader
 			_ThreadGroupZ[(int)type] = (int)z;
 		}
 	}
+}
 }

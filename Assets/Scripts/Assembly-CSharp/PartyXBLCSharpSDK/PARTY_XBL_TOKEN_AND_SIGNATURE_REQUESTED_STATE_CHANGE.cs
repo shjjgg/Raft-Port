@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_TOKEN_AND_SIGNATURE_REQUESTED_STATE_CHANGE : PARTY_XBL_STATE_CHANGE
 {
 	public uint correlationId { get; }
@@ -40,4 +40,5 @@ public class PARTY_XBL_TOKEN_AND_SIGNATURE_REQUESTED_STATE_CHANGE : PARTY_XBL_ST
 		allUsers = Convert.ToBoolean(tokenAndSignatureRequested.allUsers);
 		localChatUser = new PARTY_XBL_CHAT_USER_HANDLE(tokenAndSignatureRequested.localChatUser);
 	}
+}
 }

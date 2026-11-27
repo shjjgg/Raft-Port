@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class UInt64EqualityComparer : IEqualityComparer<ulong>
 {
 	private static UInt64EqualityComparer _DefaultInstance;
@@ -27,4 +27,5 @@ public class UInt64EqualityComparer : IEqualityComparer<ulong>
 	{
 		return (int)(obj ^ (obj >> 32));
 	}
+}
 }

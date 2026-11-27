@@ -2,8 +2,8 @@ using System;
 using System.Runtime.InteropServices;
 using PartyCSharpSDK;
 
-namespace PartyXBLCSharpSDK.Interop;
-
+namespace PartyXBLCSharpSDK.Interop
+{
 internal class PartyXblInterop
 {
 	private const string ThunkDllName = "PartyXboxLiveWin32";
@@ -169,4 +169,5 @@ internal class PartyXblInterop
 		return PartyError.UnsupportedPartyOption;
 	}
 
+}
 }

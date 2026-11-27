@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_INVITATION_CONFIGURATION
 {
 	internal readonly UTF8StringPtr identifier;
@@ -24,4 +24,5 @@ internal struct PARTY_INVITATION_CONFIGURATION
 		entityIds = (UTF8StringPtr*)(void*)Converters.ClassArrayToPtr(publicObject.EntityIds, (string x, DisposableCollection d) => new UTF8StringPtr(x, d), disposableCollection, out var arrayCount);
 		entityIdCount = arrayCount.ToUInt32();
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class MonoBehaviourFastIndex : MonoBehaviour, IFastIndex
 {
 	public IFastIndexList List { get; set; }
@@ -20,4 +20,5 @@ public class MonoBehaviourFastIndex : MonoBehaviour, IFastIndex
 			List.Remove(this);
 		}
 	}
+}
 }

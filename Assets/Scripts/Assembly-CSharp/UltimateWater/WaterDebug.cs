@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class WaterDebug
 {
 	public static void WriteAllMaps(Water water)
@@ -11,4 +11,5 @@ public static class WaterDebug
 	public static void SaveTexture(Texture tex, string name)
 	{
 	}
+}
 }

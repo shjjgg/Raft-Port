@@ -1,10 +1,11 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public interface IShaderSetBuilder
 {
 	Shader BuildShaderVariant(string[] localKeywords, string[] sharedKeywords, string additionalCode, string keywordsString, bool volume, bool useForwardPasses, bool useDeferredPass);
 
 	void CleanUpUnusedShaders();
+}
 }

@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 internal enum IsolatedArabicLetters
 {
 	Hamza = 65152,
@@ -43,4 +43,5 @@ internal enum IsolatedArabicLetters
 	PersianZe = 64394,
 	PersianGaf = 64402,
 	PersianGaf2 = 64398
+}
 }

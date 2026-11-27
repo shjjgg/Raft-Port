@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class Quads
 {
 	private static Mesh _BipolarXY;
@@ -156,4 +156,5 @@ public class Quads
 		mesh2.UploadMeshData(markNoLongerReadable: true);
 		return mesh2;
 	}
+}
 }

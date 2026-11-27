@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class VignetteComponent : PostProcessingComponentRenderTexture<VignetteModel>
 {
 	private static class Uniforms
@@ -45,4 +45,5 @@ public sealed class VignetteComponent : PostProcessingComponentRenderTexture<Vig
 			uberMaterial.SetFloat(Uniforms._Vignette_Opacity, settings.opacity);
 		}
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct Sphere3
 {
 	public Vector3 center;
@@ -13,4 +13,5 @@ public struct Sphere3
 		this.center = center;
 		this.radius = radius;
 	}
+}
 }

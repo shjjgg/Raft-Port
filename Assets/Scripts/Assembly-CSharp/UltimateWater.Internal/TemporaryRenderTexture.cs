@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public struct TemporaryRenderTexture : IDisposable
 {
 	private RenderTexture _RenderTexture;
@@ -30,4 +30,5 @@ public struct TemporaryRenderTexture : IDisposable
 		_Cache = renderTexturesCache;
 		_RenderTexture = renderTexturesCache.GetTemporaryDirect();
 	}
+}
 }

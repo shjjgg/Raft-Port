@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public static class TextureUtility
 {
 	public struct RenderTextureDesc
@@ -227,4 +227,5 @@ public static class TextureUtility
 	{
 		return new RenderTextureDesc(source);
 	}
+}
 }

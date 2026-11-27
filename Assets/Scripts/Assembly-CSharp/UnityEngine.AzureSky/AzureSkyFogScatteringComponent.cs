@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyFogScatteringComponent
 {
@@ -92,4 +92,5 @@ public class AzureSkyFogScatteringComponent
 		heightFogStartCurveIndex = fastIndexes;
 		heightFogEndCurveIndex = fastIndexes;
 	}
+}
 }

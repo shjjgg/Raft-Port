@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_GET_ENTITY_IDS_FROM_XBOX_LIVE_USER_IDS_COMPLETED_STATE_CHANGE : PARTY_XBL_STATE_CHANGE
 {
 	public PARTY_XBL_STATE_CHANGE_RESULT result { get; }
@@ -36,4 +36,5 @@ public class PARTY_XBL_GET_ENTITY_IDS_FROM_XBOX_LIVE_USER_IDS_COMPLETED_STATE_CH
 		}
 		entityIdMappings = Converters.PtrToClassArray(getEntityIdsFromXboxLiveUserIdsCompleted.entityIdMappings, getEntityIdsFromXboxLiveUserIdsCompleted.entityIdMappingCount, (PartyXBLCSharpSDK.Interop.PARTY_XBL_XBOX_USER_ID_TO_PLAYFAB_ENTITY_ID_MAPPING x) => new PARTY_XBL_XBOX_USER_ID_TO_PLAYFAB_ENTITY_ID_MAPPING(x));
 	}
+}
 }

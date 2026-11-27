@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public sealed class Foam : WaterModule
 {
 	[Serializable]
@@ -343,4 +343,5 @@ public sealed class Foam : WaterModule
 	{
 		_LayerUpdateFrames.Remove(waterCamera);
 	}
+}
 }

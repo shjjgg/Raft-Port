@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class DisposableCollection : IDisposable
 {
 	private readonly List<IDisposable> disposables;
@@ -36,4 +36,5 @@ public class DisposableCollection : IDisposable
 		disposables.Add(disposable);
 		return disposable;
 	}
+}
 }

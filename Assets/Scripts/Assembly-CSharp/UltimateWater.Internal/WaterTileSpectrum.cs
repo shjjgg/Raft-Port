@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class WaterTileSpectrum
 {
 	public readonly Water Water;
@@ -174,4 +174,5 @@ public class WaterTileSpectrum
 		WindWaves = windWaves;
 		TileIndex = index;
 	}
+}
 }

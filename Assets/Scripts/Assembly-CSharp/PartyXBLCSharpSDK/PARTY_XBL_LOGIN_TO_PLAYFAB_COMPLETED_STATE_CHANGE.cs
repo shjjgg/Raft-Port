@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_LOGIN_TO_PLAYFAB_COMPLETED_STATE_CHANGE : PARTY_XBL_STATE_CHANGE
 {
 	public PARTY_XBL_STATE_CHANGE_RESULT result { get; }
@@ -39,4 +39,5 @@ public class PARTY_XBL_LOGIN_TO_PLAYFAB_COMPLETED_STATE_CHANGE : PARTY_XBL_STATE
 		titlePlayerEntityToken = Converters.PtrToStringUTF8(loginToPlayfabCompleted.titlePlayerEntityToken);
 		expirationTime = loginToPlayfabCompleted.expirationTime;
 	}
+}
 }

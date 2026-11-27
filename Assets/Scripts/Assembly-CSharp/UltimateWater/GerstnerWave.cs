@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class GerstnerWave
 {
 	public Vector2 Direction;
@@ -39,4 +39,5 @@ public class GerstnerWave
 		Frequency = frequency;
 		Speed = speed;
 	}
+}
 }

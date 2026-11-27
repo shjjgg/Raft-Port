@@ -1,8 +1,8 @@
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_ACCESSIBILITY_SETTINGS
 {
 	public byte SpeechToTextEnabled { get; }
@@ -20,4 +20,5 @@ public class PARTY_XBL_ACCESSIBILITY_SETTINGS
 		LanguageCode = interopStruct.GetLanguageCode();
 		Gender = interopStruct.gender;
 	}
+}
 }

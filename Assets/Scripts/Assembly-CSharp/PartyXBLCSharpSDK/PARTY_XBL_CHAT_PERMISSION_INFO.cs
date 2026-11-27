@@ -1,8 +1,8 @@
 using PartyCSharpSDK;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_CHAT_PERMISSION_INFO
 {
 	public PARTY_CHAT_PERMISSION_OPTIONS ChatPermissionMask { get; }
@@ -14,4 +14,5 @@ public class PARTY_XBL_CHAT_PERMISSION_INFO
 		ChatPermissionMask = interopStruct.chatPermissionMask;
 		Reason = interopStruct.reason;
 	}
+}
 }

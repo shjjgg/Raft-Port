@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public struct WaterQualityLevel
 {
@@ -61,4 +61,5 @@ public struct WaterQualityLevel
 		MaxTesselatedVertexCount = 120000;
 		AllowAlphaBlending = true;
 	}
+}
 }

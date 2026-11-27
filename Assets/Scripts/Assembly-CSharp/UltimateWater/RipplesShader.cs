@@ -1,8 +1,8 @@
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class RipplesShader
 {
 	private static int _ThreadGroupX;
@@ -146,4 +146,5 @@ public static class RipplesShader
 			break;
 		}
 	}
+}
 }

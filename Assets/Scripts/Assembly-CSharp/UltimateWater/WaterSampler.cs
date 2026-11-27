@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water Sampler")]
 public class WaterSampler : MonoBehaviour
 {
@@ -96,4 +96,5 @@ public class WaterSampler : MonoBehaviour
 		}
 		return SubmersionState.Above;
 	}
+}
 }

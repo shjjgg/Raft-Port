@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class GetSetAttribute : PropertyAttribute
 {
 	public readonly string name;
@@ -10,4 +10,5 @@ public sealed class GetSetAttribute : PropertyAttribute
 	{
 		this.name = name;
 	}
+}
 }

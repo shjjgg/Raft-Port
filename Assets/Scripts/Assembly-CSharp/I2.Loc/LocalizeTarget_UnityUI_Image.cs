@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityUI_Image : LocalizeTarget<Image>
 {
 	static LocalizeTarget_UnityUI_Image()
@@ -67,4 +67,5 @@ public class LocalizeTarget_UnityUI_Image : LocalizeTarget<Image>
 			mTarget.sprite = cmp.FindTranslatedObject<Sprite>(mainTranslation);
 		}
 	}
+}
 }

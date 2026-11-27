@@ -1,8 +1,8 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class DisposableBuffer : IDisposable
 {
 	public IntPtr IntPtr { get; private set; }
@@ -37,4 +37,5 @@ public class DisposableBuffer : IDisposable
 	{
 		Dispose(isDisposing: false);
 	}
+}
 }

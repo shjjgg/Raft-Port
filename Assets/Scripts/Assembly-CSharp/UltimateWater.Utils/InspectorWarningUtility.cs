@@ -1,5 +1,6 @@
-namespace UltimateWater.Utils;
-
+namespace UltimateWater.Utils
+{
 public static class InspectorWarningUtility
 {
+}
 }

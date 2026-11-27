@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class GradientOutput
 {
@@ -13,4 +13,5 @@ public class GradientOutput
 		new Gradient(),
 		new Gradient()
 	};
+}
 }

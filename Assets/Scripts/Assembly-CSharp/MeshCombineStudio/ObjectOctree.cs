@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class ObjectOctree
 {
 	public class LODParent
@@ -386,4 +386,5 @@ public class ObjectOctree
 			}
 		}
 	}
+}
 }

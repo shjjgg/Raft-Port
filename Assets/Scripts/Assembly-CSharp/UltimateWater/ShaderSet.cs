@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class ShaderSet : ScriptableObject
 {
@@ -385,4 +385,5 @@ public class ShaderSet : ScriptableObject
 		}
 		return windWavesRenderMode;
 	}
+}
 }

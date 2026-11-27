@@ -4,8 +4,8 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizationReader
 {
 	public static Dictionary<string, string> ReadTextAsset(TextAsset asset)
@@ -192,4 +192,5 @@ public class LocalizationReader
 		}
 		return str.Replace("<\\n>", "\r\n");
 	}
+}
 }

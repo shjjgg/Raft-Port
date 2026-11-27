@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [DefaultExecutionOrder(-94000000)]
 [ExecuteInEditMode]
 public class MeshCombineJobManager : MonoBehaviour
@@ -1238,4 +1238,5 @@ public class MeshCombineJobManager : MonoBehaviour
 		meshCombineJobThread.threadState = ThreadState.isFree;
 		abort = false;
 	}
+}
 }

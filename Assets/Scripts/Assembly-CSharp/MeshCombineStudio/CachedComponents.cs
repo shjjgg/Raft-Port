@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class CachedComponents : MonoBehaviour
 {
 	public GameObject go;
@@ -13,4 +13,5 @@ public class CachedComponents : MonoBehaviour
 	public MeshFilter mf;
 
 	public GarbageCollectMesh garbageCollectMesh;
+}
 }

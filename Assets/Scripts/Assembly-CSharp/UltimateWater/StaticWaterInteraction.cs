@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class StaticWaterInteraction : MonoBehaviour, IWaterShore, ILocalDisplacementMaskRenderer, IDynamicWaterEffects
 {
 	public enum UnderwaterAreasMode
@@ -539,4 +539,5 @@ public sealed class StaticWaterInteraction : MonoBehaviour, IWaterShore, ILocalD
 		localScale.z /= base.transform.localScale.z;
 		gameObject.transform.localScale = localScale;
 	}
+}
 }

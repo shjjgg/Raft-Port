@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class FxaaComponent : PostProcessingComponentRenderTexture<AntialiasingModel>
 {
 	private static class Uniforms
@@ -31,4 +31,5 @@ public sealed class FxaaComponent : PostProcessingComponentRenderTexture<Antiali
 		material.SetVector(Uniforms._ConsoleSettings, new Vector4(fxaaConsoleSettings.subpixelSpreadAmount, fxaaConsoleSettings.edgeSharpnessAmount, fxaaConsoleSettings.edgeDetectionThreshold, fxaaConsoleSettings.minimumRequiredLuminance));
 		Graphics.Blit(source, destination, material, 0);
 	}
+}
 }

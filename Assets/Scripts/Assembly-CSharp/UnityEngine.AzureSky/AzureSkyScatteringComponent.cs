@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkyScatteringComponent
 {
@@ -108,4 +108,5 @@ public class AzureSkyScatteringComponent
 		sunDiskIntensityCurveIndex = fastIndexes;
 		exposureCurveIndex = fastIndexes;
 	}
+}
 }

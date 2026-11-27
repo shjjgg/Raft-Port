@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class FloatEqualityComparer : IEqualityComparer<float>
 {
 	public bool Equals(float x, float y)
@@ -14,4 +14,5 @@ public class FloatEqualityComparer : IEqualityComparer<float>
 	{
 		return (int)BitConverter.DoubleToInt64Bits(obj);
 	}
+}
 }

@@ -1,7 +1,8 @@
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public enum PARTY_AUDIO_SAMPLE_TYPE : uint
 {
 	PARTY_AUDIO_SAMPLE_TYPE_INTEGER,
 	PARTY_AUDIO_SAMPLE_TYPE_FLOAT
+}
 }

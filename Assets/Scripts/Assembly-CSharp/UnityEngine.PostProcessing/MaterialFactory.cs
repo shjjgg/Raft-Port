@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class MaterialFactory : IDisposable
 {
 	private Dictionary<string, Material> m_Materials;
@@ -40,4 +40,5 @@ public sealed class MaterialFactory : IDisposable
 		}
 		m_Materials.Clear();
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace Pomp.Animation;
-
+namespace Pomp.Animation
+{
 public class AnimationParameterController : MonoBehaviour
 {
 	[Serializable]
@@ -75,4 +75,5 @@ public class AnimationParameterController : MonoBehaviour
 			animatorController.SetFloat(movementAnimationParam.DefaultParamName, value2);
 		}
 	}
+}
 }

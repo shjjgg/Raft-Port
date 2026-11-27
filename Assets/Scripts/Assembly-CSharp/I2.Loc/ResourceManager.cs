@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class ResourceManager : MonoBehaviour
 {
 	private static ResourceManager mInstance;
@@ -157,4 +157,5 @@ public class ResourceManager : MonoBehaviour
 		Resources.UnloadUnusedAssets();
 		CancelInvoke();
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class MCS_CameraController : MonoBehaviour
 {
 	public float speed = 10f;
@@ -90,4 +90,5 @@ public class MCS_CameraController : MonoBehaviour
 		zero = identity * zero;
 		cameraMountT.position += zero;
 	}
+}
 }

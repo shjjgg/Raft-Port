@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WavesRendererGerstner
 {
 	[Serializable]
@@ -166,4 +166,5 @@ public sealed class WavesRendererGerstner
 	{
 		FindMostMeaningfulWaves();
 	}
+}
 }

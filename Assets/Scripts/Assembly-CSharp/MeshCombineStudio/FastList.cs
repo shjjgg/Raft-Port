@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [Serializable]
 public class FastList<T> : FastListBase<T>
 {
@@ -391,4 +391,5 @@ public class FastList<T> : FastListBase<T>
 		Array.Copy(items, 0, array, 0, _count);
 		return array;
 	}
+}
 }

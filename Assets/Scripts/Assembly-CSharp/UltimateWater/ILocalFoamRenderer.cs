@@ -1,9 +1,10 @@
 using UltimateWater.Internal;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public interface ILocalFoamRenderer : IDynamicWaterEffects
 {
 	void RenderLocalFoam(CommandBuffer commandBuffer, DynamicWaterCameraData overlays);
+}
 }

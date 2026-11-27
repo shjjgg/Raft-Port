@@ -4,8 +4,8 @@ using UltimateWater.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(MeshFilter))]
 [AddComponentMenu("Ultimate Water/Dynamic/Water Simulation Area")]
 public class WaterSimulationArea : MonoBehaviour, ILocalDisplacementRenderer, IDynamicWaterEffects
@@ -515,4 +515,5 @@ public class WaterSimulationArea : MonoBehaviour, ILocalDisplacementRenderer, ID
 	public void Disable()
 	{
 	}
+}
 }

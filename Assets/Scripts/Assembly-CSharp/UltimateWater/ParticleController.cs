@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ParticleController : MonoBehaviour
 {
 	public enum EmissionType
@@ -98,4 +98,5 @@ public class ParticleController : MonoBehaviour
 			_Modifier.Emission = (_CurrentEmission = Emission);
 		}
 	}
+}
 }

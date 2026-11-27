@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class RenderTextureFactory : IDisposable
 {
 	private HashSet<RenderTexture> m_TemporaryRTs;
@@ -54,4 +54,5 @@ public sealed class RenderTextureFactory : IDisposable
 	{
 		ReleaseAll();
 	}
+}
 }

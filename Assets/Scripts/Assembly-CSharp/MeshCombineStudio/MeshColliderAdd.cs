@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct MeshColliderAdd
 {
 	public GameObject go;
@@ -13,4 +13,5 @@ public struct MeshColliderAdd
 		this.go = go;
 		this.mesh = mesh;
 	}
+}
 }

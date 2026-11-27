@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class VersionCompatibility
 {
 	private static int _Version;
@@ -90,4 +90,5 @@ public class VersionCompatibility
 		}
 		return string.Empty;
 	}
+}
 }

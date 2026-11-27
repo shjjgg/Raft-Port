@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_REMOTE_DEVICE_LEFT_NETWORK_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_DESTROYED_REASON reason { get; }
@@ -22,4 +22,5 @@ public class PARTY_REMOTE_DEVICE_LEFT_NETWORK_STATE_CHANGE : PARTY_STATE_CHANGE
 		device = new PARTY_DEVICE_HANDLE(remoteDeviceLeftNetwork.device);
 		network = new PARTY_NETWORK_HANDLE(remoteDeviceLeftNetwork.network);
 	}
+}
 }

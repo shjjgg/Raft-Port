@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Knife.DeferredDecals;
-
+namespace Knife.DeferredDecals
+{
 public class CustomRendererManager
 {
 	private static CustomRendererManager m_Instance;
@@ -86,4 +86,5 @@ public class CustomRendererManager
 			}
 		}
 	}
+}
 }

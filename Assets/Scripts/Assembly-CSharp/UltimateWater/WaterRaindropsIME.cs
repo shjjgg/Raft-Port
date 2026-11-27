@@ -4,8 +4,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(Camera))]
 public class WaterRaindropsIME : MonoBehaviour
 {
@@ -414,4 +414,5 @@ public class WaterRaindropsIME : MonoBehaviour
 		}
 		return false;
 	}
+}
 }

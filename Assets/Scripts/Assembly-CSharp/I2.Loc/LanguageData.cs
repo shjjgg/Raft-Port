@@ -1,7 +1,7 @@
 using System;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [Serializable]
 public class LanguageData
 {
@@ -64,4 +64,5 @@ public class LanguageData
 			Flags |= 2;
 		}
 	}
+}
 }

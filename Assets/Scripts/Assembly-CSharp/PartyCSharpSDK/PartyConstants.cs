@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PartyConstants
 {
 	public const int c_maxNetworkConfigurationMaxDeviceCount = 128;
@@ -47,4 +47,5 @@ public class PartyConstants
 	public const short c_defaultSendMessageQueuingPriority = 0;
 
 	public const short c_maxSendMessageQueuingPriority = 5;
+}
 }

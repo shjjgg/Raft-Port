@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [ExecuteInEditMode]
 public class GarbageCollectMesh : MonoBehaviour
 {
@@ -16,4 +16,5 @@ public class GarbageCollectMesh : MonoBehaviour
 			Object.Destroy(mesh);
 		}
 	}
+}
 }

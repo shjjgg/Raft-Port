@@ -3,8 +3,8 @@ using UltimateWater.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterProjector : MonoBehaviour, ILocalDiffuseRenderer, IDynamicWaterEffects, ILocalDisplacementRenderer
 {
 	public enum Type
@@ -212,4 +212,5 @@ public class WaterProjector : MonoBehaviour, ILocalDiffuseRenderer, IDynamicWate
 		}
 		return string.Empty;
 	}
+}
 }

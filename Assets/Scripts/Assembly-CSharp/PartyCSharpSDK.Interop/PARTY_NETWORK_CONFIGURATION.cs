@@ -1,5 +1,5 @@
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_NETWORK_CONFIGURATION
 {
 	internal readonly uint maxUserCount;
@@ -23,4 +23,5 @@ internal struct PARTY_NETWORK_CONFIGURATION
 		maxEndpointsPerDeviceCount = publicObject.MaxEndpointsPerDeviceCount;
 		directPeerConnectivityOptions = publicObject.DirectPeerConnectivityOptions;
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace EZCameraShake;
-
+namespace EZCameraShake
+{
 public class CameraUtilities
 {
 	public static Vector3 SmoothDampEuler(Vector3 current, Vector3 target, ref Vector3 velocity, float smoothTime)
@@ -20,4 +20,5 @@ public class CameraUtilities
 		v.z *= w.z;
 		return v;
 	}
+}
 }

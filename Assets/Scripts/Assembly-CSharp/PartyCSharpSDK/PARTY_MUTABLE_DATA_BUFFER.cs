@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_MUTABLE_DATA_BUFFER
 {
 	public IntPtr Buffer { get; }
@@ -14,4 +14,5 @@ public class PARTY_MUTABLE_DATA_BUFFER
 		Buffer = interopStruct.buffer;
 		BufferByteCount = interopStruct.bufferByteCount;
 	}
+}
 }

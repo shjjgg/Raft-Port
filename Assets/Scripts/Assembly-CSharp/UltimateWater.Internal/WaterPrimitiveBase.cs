@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public abstract class WaterPrimitiveBase
 {
@@ -154,4 +154,5 @@ public abstract class WaterPrimitiveBase
 	internal virtual void RemoveFromMaterial(Water water)
 	{
 	}
+}
 }

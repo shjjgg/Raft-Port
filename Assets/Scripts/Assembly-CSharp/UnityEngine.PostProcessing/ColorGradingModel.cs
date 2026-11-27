@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 [Serializable]
 public class ColorGradingModel : PostProcessingModel
 {
@@ -276,4 +276,5 @@ public class ColorGradingModel : PostProcessingModel
 	{
 		isDirty = true;
 	}
+}
 }

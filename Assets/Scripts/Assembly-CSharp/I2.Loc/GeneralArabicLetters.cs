@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 internal enum GeneralArabicLetters
 {
 	Hamza = 1569,
@@ -43,4 +43,5 @@ internal enum GeneralArabicLetters
 	PersianZe = 1688,
 	PersianGaf = 1711,
 	PersianGaf2 = 1705
+}
 }

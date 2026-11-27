@@ -3,8 +3,8 @@ using UltimateWater.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [ExecuteInEditMode]
 [RequireComponent(typeof(Camera))]
 [RequireComponent(typeof(WaterCamera))]
@@ -349,4 +349,5 @@ public sealed class UnderwaterIME : MonoBehaviour, IWaterImageEffect
 			}
 		}
 	}
+}
 }

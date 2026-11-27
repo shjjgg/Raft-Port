@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_REGIONS_CHANGED_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_STATE_CHANGE_RESULT result { get; }
@@ -16,4 +16,5 @@ public class PARTY_REGIONS_CHANGED_STATE_CHANGE : PARTY_STATE_CHANGE
 		result = regionsChanged.result;
 		errorDetail = regionsChanged.errorDetail;
 	}
+}
 }

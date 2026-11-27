@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_REMOTE_DEVICE_JOINED_NETWORK_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_DEVICE_HANDLE device { get; }
@@ -16,4 +16,5 @@ public class PARTY_REMOTE_DEVICE_JOINED_NETWORK_STATE_CHANGE : PARTY_STATE_CHANG
 		device = new PARTY_DEVICE_HANDLE(remoteDeviceJoinedNetwork.device);
 		network = new PARTY_NETWORK_HANDLE(remoteDeviceJoinedNetwork.network);
 	}
+}
 }

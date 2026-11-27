@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureEditorSettings
 {
@@ -26,4 +26,5 @@ public class AzureEditorSettings
 	public bool showLightingTab;
 
 	public bool showWeatherTab;
+}
 }

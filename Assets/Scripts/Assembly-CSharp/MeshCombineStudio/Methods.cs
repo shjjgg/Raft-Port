@@ -4,8 +4,8 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public static class Methods
 {
 	public static int GetFirstLayerOfLayerMask(LayerMask layerMask)
@@ -316,4 +316,5 @@ public static class Methods
 		}
 		return rootT;
 	}
+}
 }

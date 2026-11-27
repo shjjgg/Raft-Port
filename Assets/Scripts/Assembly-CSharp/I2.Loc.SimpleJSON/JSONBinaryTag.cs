@@ -1,5 +1,5 @@
-namespace I2.Loc.SimpleJSON;
-
+namespace I2.Loc.SimpleJSON
+{
 public enum JSONBinaryTag
 {
 	Array = 1,
@@ -9,4 +9,5 @@ public enum JSONBinaryTag
 	DoubleValue,
 	BoolValue,
 	FloatValue
+}
 }

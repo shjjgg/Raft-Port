@@ -4,8 +4,8 @@ using System.Diagnostics;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaveParticlesQuadtree : Quadtree<WaveParticle>
 {
 	private Mesh _Mesh;
@@ -409,4 +409,5 @@ public sealed class WaveParticlesQuadtree : Quadtree<WaveParticle>
 		};
 		_Mesh.SetIndices(array2, MeshTopology.Quads, 0);
 	}
+}
 }

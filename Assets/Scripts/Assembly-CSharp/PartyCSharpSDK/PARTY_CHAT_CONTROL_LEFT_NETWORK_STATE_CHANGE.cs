@@ -1,8 +1,8 @@
 using System;
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_CHAT_CONTROL_LEFT_NETWORK_STATE_CHANGE : PARTY_STATE_CHANGE
 {
 	public PARTY_DESTROYED_REASON reason { get; }
@@ -22,4 +22,5 @@ public class PARTY_CHAT_CONTROL_LEFT_NETWORK_STATE_CHANGE : PARTY_STATE_CHANGE
 		network = new PARTY_NETWORK_HANDLE(chatControlLeftNetwork.network);
 		chatControl = new PARTY_CHAT_CONTROL_HANDLE(chatControlLeftNetwork.chatControl);
 	}
+}
 }

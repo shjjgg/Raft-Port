@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [DefaultExecutionOrder(-99999999)]
 [ExecuteInEditMode]
 public abstract class MCS_RemoveTris : MonoBehaviour
@@ -107,4 +107,5 @@ public abstract class MCS_RemoveTris : MonoBehaviour
 		}
 		gos.Clear();
 	}
+}
 }

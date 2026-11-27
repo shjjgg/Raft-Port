@@ -1,7 +1,8 @@
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public enum WaterTransparencyMode
 {
 	Solid,
 	Refractive
+}
 }

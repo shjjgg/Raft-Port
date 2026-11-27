@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace Knife.Tools;
-
+namespace Knife.Tools
+{
 public class DecalsTarget : MonoBehaviour
 {
 	private Renderer[] myRenderers;
@@ -32,4 +32,5 @@ public class DecalsTarget : MonoBehaviour
 	{
 		GPURaycast.RemoveDecalsTarget(this);
 	}
+}
 }

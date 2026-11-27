@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public class Blur
 {
@@ -201,4 +201,5 @@ public class Blur
 		target.filterMode = filterMode;
 		RenderTexture.ReleaseTemporary(temporary);
 	}
+}
 }

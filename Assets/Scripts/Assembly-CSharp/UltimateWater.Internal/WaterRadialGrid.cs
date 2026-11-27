@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UltimateWater.Utils;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 [Serializable]
 public class WaterRadialGrid : WaterPrimitiveBase
 {
@@ -219,4 +219,5 @@ public class WaterRadialGrid : WaterPrimitiveBase
 	{
 		throw new InvalidOperationException();
 	}
+}
 }

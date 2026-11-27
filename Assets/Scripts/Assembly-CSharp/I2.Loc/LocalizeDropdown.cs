@@ -3,8 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [AddComponentMenu("I2/Localization/Localize Dropdown")]
 public class LocalizeDropdown : MonoBehaviour
 {
@@ -97,4 +97,5 @@ public class LocalizeDropdown : MonoBehaviour
 			_Terms.Add(option.text);
 		}
 	}
+}
 }

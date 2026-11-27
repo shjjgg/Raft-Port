@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UltimateWater.Internal;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterMaterials
 {
@@ -818,4 +818,5 @@ public class WaterMaterials
 			}
 		}
 	}
+}
 }

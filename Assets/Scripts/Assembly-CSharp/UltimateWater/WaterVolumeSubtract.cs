@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water Volume Subtract")]
 public sealed class WaterVolumeSubtract : WaterVolumeBase
 {
@@ -27,4 +27,5 @@ public sealed class WaterVolumeSubtract : WaterVolumeBase
 			water.Volume.RemoveSubtractor(this);
 		}
 	}
+}
 }

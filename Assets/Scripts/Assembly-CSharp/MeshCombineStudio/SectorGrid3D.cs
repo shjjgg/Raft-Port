@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class SectorGrid3D<T>
 {
 	public FastIndexList<Sector3D<T>> sectorList = new FastIndexList<Sector3D<T>>();
@@ -124,4 +124,5 @@ public class SectorGrid3D<T>
 			Gizmos.DrawWireCube(bounds.center, bounds.size);
 		}
 	}
+}
 }

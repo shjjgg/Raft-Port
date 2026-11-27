@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterRipplesData
 {
@@ -49,4 +49,5 @@ public class WaterRipplesData
 	public RenderTextureFormat GatherFormat => _GatherFormat;
 
 	public RenderTextureFormat DepthFormat => _DepthFormat;
+}
 }

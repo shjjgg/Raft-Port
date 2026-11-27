@@ -7,8 +7,8 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 [Serializable]
 [ExecuteInEditMode]
 public class LanguageSourceData
@@ -1658,4 +1658,5 @@ public class LanguageSourceData
 		}
 		Term = I2Utils.GetValidTermName(Term, allowCategory: true);
 	}
+}
 }

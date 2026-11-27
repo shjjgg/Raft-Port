@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class RegisterGlobalParameters : MonoBehaviour, ILocalizationParamsManager
 {
 	public virtual void OnEnable()
@@ -22,4 +22,5 @@ public class RegisterGlobalParameters : MonoBehaviour, ILocalizationParamsManage
 	{
 		return null;
 	}
+}
 }

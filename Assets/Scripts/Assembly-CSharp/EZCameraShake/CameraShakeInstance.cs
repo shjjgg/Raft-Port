@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace EZCameraShake;
-
+namespace EZCameraShake
+{
 public class CameraShakeInstance
 {
 	public float Magnitude;
@@ -191,4 +191,5 @@ public class CameraShakeInstance
 		fadeOutDuration = 0f;
 		sustain = true;
 	}
+}
 }

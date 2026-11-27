@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine.Networking;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class TranslationJob_GET : TranslationJob_WWW
 {
 	private Dictionary<string, TranslationQuery> _requests;
@@ -69,4 +69,5 @@ public class TranslationJob_GET : TranslationJob_WWW
 		mJobState = eJobState.Failed;
 		mErrorMessage = errorMsg;
 	}
+}
 }

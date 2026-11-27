@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class MeshCache
 {
 	public class SubMeshCache
@@ -289,4 +289,5 @@ public class MeshCache
 			subMeshCache[i].RebuildVertexBuffer(sub, resizeArrays: true);
 		}
 	}
+}
 }

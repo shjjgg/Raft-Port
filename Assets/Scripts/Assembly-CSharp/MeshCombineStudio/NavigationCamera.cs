@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class NavigationCamera : MonoBehaviour
 {
 	public static float fov;
@@ -137,4 +137,5 @@ public class NavigationCamera : MonoBehaviour
 	{
 		v = Mathf.Lerp(t: ((!(Mathf.Abs(v) < Mathf.Abs(targetV))) ? downMulti : upMulti) * deltaTime, a: v, b: targetV);
 	}
+}
 }

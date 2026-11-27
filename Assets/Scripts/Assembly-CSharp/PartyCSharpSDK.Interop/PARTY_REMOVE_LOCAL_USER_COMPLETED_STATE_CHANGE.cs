@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_REMOVE_LOCAL_USER_COMPLETED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -15,4 +15,5 @@ internal struct PARTY_REMOVE_LOCAL_USER_COMPLETED_STATE_CHANGE
 	internal readonly PARTY_LOCAL_USER_HANDLE localUser;
 
 	internal readonly IntPtr asyncIdentifier;
+}
 }

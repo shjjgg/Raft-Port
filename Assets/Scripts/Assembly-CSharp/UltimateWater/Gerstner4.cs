@@ -1,5 +1,5 @@
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class Gerstner4
 {
 	public GerstnerWave Wave0;
@@ -17,4 +17,5 @@ public class Gerstner4
 		Wave2 = wave2;
 		Wave3 = wave3;
 	}
+}
 }

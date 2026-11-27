@@ -3,8 +3,8 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class TranslationJob_POST : TranslationJob_WWW
 {
 	private Dictionary<string, TranslationQuery> _requests;
@@ -48,4 +48,5 @@ public class TranslationJob_POST : TranslationJob_WWW
 		}
 		mJobState = eJobState.Succeeded;
 	}
+}
 }

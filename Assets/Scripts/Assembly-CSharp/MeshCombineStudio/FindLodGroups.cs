@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [ExecuteInEditMode]
 public class FindLodGroups : MonoBehaviour
 {
@@ -32,4 +32,5 @@ public class FindLodGroups : MonoBehaviour
 		Debug.Log("LODGroups found " + componentsInChildren.Length);
 		Debug.Log("---------------------------------------------");
 	}
+}
 }

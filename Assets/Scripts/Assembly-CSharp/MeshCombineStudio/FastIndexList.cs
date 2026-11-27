@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class FastIndexList<T> : FastList<T>, IFastIndexList where T : IFastIndex
 {
 	public FastIndexList()
@@ -161,4 +161,5 @@ public class FastIndexList<T> : FastList<T>, IFastIndexList where T : IFastIndex
 		Count = _count;
 		return true;
 	}
+}
 }

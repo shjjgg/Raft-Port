@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public struct Triangle3
 {
 	public Vector3 a;
@@ -68,4 +68,5 @@ public struct Triangle3
 		hb = ab - ah;
 		h1 = a + dirAb * (1f / ab * ah);
 	}
+}
 }

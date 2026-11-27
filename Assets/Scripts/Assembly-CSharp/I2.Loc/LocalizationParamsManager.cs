@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizationParamsManager : MonoBehaviour, ILocalizationParamsManager
 {
 	[Serializable]
@@ -94,4 +94,5 @@ public class LocalizationParamsManager : MonoBehaviour, ILocalizationParamsManag
 	{
 		LocalizationManager.ParamManagers.Remove(this);
 	}
+}
 }

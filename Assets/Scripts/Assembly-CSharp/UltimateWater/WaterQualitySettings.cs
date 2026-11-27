@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterQualitySettings : ScriptableObjectSingleton
 {
 	public WaterRipplesData Ripples;
@@ -266,4 +266,5 @@ public class WaterQualitySettings : ScriptableObjectSingleton
 	private void SynchronizeLevelNames()
 	{
 	}
+}
 }

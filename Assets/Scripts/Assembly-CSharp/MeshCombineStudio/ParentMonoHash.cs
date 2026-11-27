@@ -1,9 +1,10 @@
 using System;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public abstract class ParentMonoHash<T> : MonoBehaviourFastIndex
 {
 	[NonSerialized]
 	public T parent;
+}
 }

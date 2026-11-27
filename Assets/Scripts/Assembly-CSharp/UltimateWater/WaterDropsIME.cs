@@ -3,8 +3,8 @@ using UltimateWater.Internal;
 using UltimateWater.Utils;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class WaterDropsIME : MonoBehaviour, IWaterImageEffect
 {
 	public enum Type
@@ -291,4 +291,5 @@ public class WaterDropsIME : MonoBehaviour, IWaterImageEffect
 		}
 		return text;
 	}
+}
 }

@@ -1,7 +1,8 @@
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public enum DeliveryOption
 {
 	BestEffort,
 	Guaranteed
+}
 }

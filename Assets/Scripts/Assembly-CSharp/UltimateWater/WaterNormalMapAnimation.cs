@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [RequireComponent(typeof(Water))]
 public sealed class WaterNormalMapAnimation : MonoBehaviour
 {
@@ -67,4 +67,5 @@ public sealed class WaterNormalMapAnimation : MonoBehaviour
 		_NormalMapMaterial.SetFloat("_Param", _Intensity);
 		Graphics.Blit(_SourceNormalMap, _NormalMap1, _NormalMapMaterial, 0);
 	}
+}
 }

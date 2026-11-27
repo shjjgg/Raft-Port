@@ -3,8 +3,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using PartyXBLCSharpSDK.Interop;
 
-namespace PartyXBLCSharpSDK;
-
+namespace PartyXBLCSharpSDK
+{
 public class PARTY_XBL_STATE_CHANGE
 {
 	public PARTY_XBL_STATE_CHANGE_TYPE StateChangeType { get; }
@@ -40,4 +40,5 @@ public class PARTY_XBL_STATE_CHANGE
 			return new PARTY_XBL_STATE_CHANGE(stateChange.stateChange.stateChangeType, stateChangePtr);
 		}
 	}
+}
 }

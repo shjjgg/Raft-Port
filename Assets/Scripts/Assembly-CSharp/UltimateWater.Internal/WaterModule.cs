@@ -1,5 +1,5 @@
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public abstract class WaterModule
 {
 	internal virtual void Start(Water water)
@@ -33,4 +33,5 @@ public abstract class WaterModule
 	internal virtual void OnWaterPostRender(WaterCamera camera)
 	{
 	}
+}
 }

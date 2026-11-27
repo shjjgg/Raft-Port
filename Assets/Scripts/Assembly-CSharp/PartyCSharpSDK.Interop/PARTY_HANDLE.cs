@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_HANDLE
 {
 	internal readonly IntPtr handle;
@@ -10,4 +10,5 @@ internal struct PARTY_HANDLE
 	{
 		handle = new IntPtr(handleValue);
 	}
+}
 }

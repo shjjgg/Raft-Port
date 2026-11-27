@@ -1,7 +1,7 @@
 using System;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public abstract class ILocalizeTargetDescriptor
 {
 	public string Name;
@@ -13,4 +13,5 @@ public abstract class ILocalizeTargetDescriptor
 	public abstract ILocalizeTarget CreateTarget(Localize cmp);
 
 	public abstract Type GetTargetType();
+}
 }

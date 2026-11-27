@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Network Synchronization", 2)]
 [RequireComponent(typeof(Water))]
 public class NetworkWater
@@ -16,4 +16,5 @@ public class NetworkWater
 	{
 		_Time = Time.time;
 	}
+}
 }

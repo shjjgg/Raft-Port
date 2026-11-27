@@ -1,7 +1,7 @@
 using PartyCSharpSDK.Interop;
 
-namespace PartyCSharpSDK;
-
+namespace PartyCSharpSDK
+{
 public class PARTY_INVITATION_CONFIGURATION
 {
 	public string Identifier { get; set; }
@@ -20,4 +20,5 @@ public class PARTY_INVITATION_CONFIGURATION
 	public PARTY_INVITATION_CONFIGURATION()
 	{
 	}
+}
 }

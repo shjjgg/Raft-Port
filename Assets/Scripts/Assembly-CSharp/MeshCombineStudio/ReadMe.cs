@@ -1,10 +1,11 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class ReadMe : MonoBehaviour
 {
 	public bool buttonEdit;
 
 	public string readme;
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WaterFloat : MonoBehaviour
 {
 	public enum DisplacementMode
@@ -65,4 +65,5 @@ public sealed class WaterFloat : MonoBehaviour
 	{
 		_Water = Utilities.GetWaterReference();
 	}
+}
 }

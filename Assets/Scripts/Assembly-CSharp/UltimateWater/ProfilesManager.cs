@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class ProfilesManager
 {
@@ -159,4 +159,5 @@ public class ProfilesManager
 			}
 		}
 	}
+}
 }

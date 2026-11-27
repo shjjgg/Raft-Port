@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class TrackballAttribute : PropertyAttribute
 {
 	public readonly string method;
@@ -8,4 +8,5 @@ public sealed class TrackballAttribute : PropertyAttribute
 	{
 		this.method = method;
 	}
+}
 }

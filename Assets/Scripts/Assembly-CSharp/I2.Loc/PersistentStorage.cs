@@ -1,5 +1,5 @@
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public static class PersistentStorage
 {
 	public enum eFileType
@@ -101,4 +101,5 @@ public static class PersistentStorage
 		}
 		return mStorage.HasFile(fileType, fileName, logExceptions);
 	}
+}
 }

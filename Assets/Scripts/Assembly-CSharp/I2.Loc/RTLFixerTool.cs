@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 internal class RTLFixerTool
 {
 	internal static bool showTashkeel = true;
@@ -401,4 +401,5 @@ internal class RTLFixerTool
 		}
 		return false;
 	}
+}
 }

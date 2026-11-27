@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ParticleModifier
 {
 	private struct InitialData
@@ -115,4 +115,5 @@ public class ParticleModifier
 		}
 		return result;
 	}
+}
 }

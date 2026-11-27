@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public class ResolutionAttribute : PropertyAttribute
 {
 	private readonly int _RecommendedResolution;
@@ -17,4 +17,5 @@ public class ResolutionAttribute : PropertyAttribute
 		_RecommendedResolution = recommendedResolution;
 		_Resolutions = resolutions;
 	}
+}
 }

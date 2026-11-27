@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class ChromaticAberrationComponent : PostProcessingComponentRenderTexture<ChromaticAberrationModel>
 {
 	private static class Uniforms
@@ -60,4 +60,5 @@ public sealed class ChromaticAberrationComponent : PostProcessingComponentRender
 		uberMaterial.SetFloat(Uniforms._ChromaticAberration_Amount, settings.intensity * 0.03f);
 		uberMaterial.SetTexture(Uniforms._ChromaticAberration_Spectrum, texture2D);
 	}
+}
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [ExecuteInEditMode]
 public class ObjectSpawner : MonoBehaviour
 {
@@ -121,4 +121,5 @@ public class ObjectSpawner : MonoBehaviour
 	{
 		Gizmos.DrawWireCube(base.transform.position + new Vector3(0f, 0f, 0f), spawnArea);
 	}
+}
 }

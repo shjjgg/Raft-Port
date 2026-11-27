@@ -1,7 +1,7 @@
 using System;
 
-namespace UnityEngine.AzureSky;
-
+namespace UnityEngine.AzureSky
+{
 [Serializable]
 public class AzureSkySoundFX : MonoBehaviour
 {
@@ -18,4 +18,5 @@ public class AzureSkySoundFX : MonoBehaviour
 	public AudioSource windHeavy;
 
 	public AudioSource thunder;
+}
 }

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Knife.Tools;
-
+namespace Knife.Tools
+{
 public static class GPURaycast
 {
 	private static RenderTexture worldPosBuffer;
@@ -771,4 +771,5 @@ public static class GPURaycast
 		UnityEngine.Object.DestroyImmediate(texture2D2, allowDestroyingAssets: true);
 		return hitsInfo.Count;
 	}
+}
 }

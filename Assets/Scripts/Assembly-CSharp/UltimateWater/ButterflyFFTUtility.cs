@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class ButterflyFFTUtility
 {
 	private static void BitReverse(int[] indices, int N, int n)
@@ -150,4 +150,5 @@ public static class ButterflyFFTUtility
 		ComputeIndices(indices, resolution, numButterflies);
 		ComputeWeights(weights, resolution, numButterflies);
 	}
+}
 }

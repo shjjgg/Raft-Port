@@ -1,7 +1,7 @@
 using System;
 
-namespace PartyCSharpSDK.Interop;
-
+namespace PartyCSharpSDK.Interop
+{
 internal struct PARTY_SET_CHAT_AUDIO_INPUT_COMPLETED_STATE_CHANGE
 {
 	internal readonly PARTY_STATE_CHANGE stateChange;
@@ -17,4 +17,5 @@ internal struct PARTY_SET_CHAT_AUDIO_INPUT_COMPLETED_STATE_CHANGE
 	internal readonly IntPtr audioDeviceSelectionContext;
 
 	internal readonly IntPtr asyncIdentifier;
+}
 }

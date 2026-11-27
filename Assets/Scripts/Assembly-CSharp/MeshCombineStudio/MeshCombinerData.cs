@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [ExecuteInEditMode]
 public class MeshCombinerData : MonoBehaviour
 {
@@ -44,4 +44,5 @@ public class MeshCombinerData : MonoBehaviour
 		colliderLookup.Clear();
 		lodGroupLookup.Clear();
 	}
+}
 }

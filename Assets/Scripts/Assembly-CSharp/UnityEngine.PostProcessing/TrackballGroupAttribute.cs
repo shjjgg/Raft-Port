@@ -1,5 +1,6 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class TrackballGroupAttribute : PropertyAttribute
 {
+}
 }

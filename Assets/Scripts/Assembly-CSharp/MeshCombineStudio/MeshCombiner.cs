@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 [ExecuteInEditMode]
 public class MeshCombiner : MonoBehaviour
 {
@@ -1568,4 +1568,5 @@ public class MeshCombiner : MonoBehaviour
 			}
 		}
 	}
+}
 }

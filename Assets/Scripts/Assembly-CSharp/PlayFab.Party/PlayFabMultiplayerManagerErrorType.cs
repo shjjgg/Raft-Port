@@ -1,5 +1,5 @@
-namespace PlayFab.Party;
-
+namespace PlayFab.Party
+{
 public enum PlayFabMultiplayerManagerErrorType
 {
 	Unknown,
@@ -7,4 +7,5 @@ public enum PlayFabMultiplayerManagerErrorType
 	NetworkCreateError,
 	NetworkJoinError,
 	NetworkLeaveError
+}
 }

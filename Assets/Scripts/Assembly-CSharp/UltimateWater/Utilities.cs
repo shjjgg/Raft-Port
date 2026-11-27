@@ -2,8 +2,8 @@ using System.Diagnostics;
 using System.Reflection;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public static class Utilities
 {
 	public static int LayerMaskToInt(LayerMask mask)
@@ -57,4 +57,5 @@ public static class Utilities
 		}
 		return array[0] as T;
 	}
+}
 }

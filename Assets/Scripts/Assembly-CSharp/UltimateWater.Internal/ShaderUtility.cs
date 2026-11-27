@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class ShaderUtility : ScriptableObjectSingleton
 {
 	private Dictionary<int, Shader> _ShaderList;
@@ -221,4 +221,5 @@ public class ShaderUtility : ScriptableObjectSingleton
 	private void AddReference(Object obj)
 	{
 	}
+}
 }

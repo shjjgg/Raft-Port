@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Knife.DeferredDecals.Spawn;
-
+namespace Knife.DeferredDecals.Spawn
+{
 public class MultiPrefabDecalPool : IMultiPrefabPool<Decal>, ISpawner<Decal>
 {
 	private List<Queue<Decal>> pools;
@@ -71,4 +71,5 @@ public class MultiPrefabDecalPool : IMultiPrefabPool<Decal>, ISpawner<Decal>
 		instance.gameObject.SetActive(value: false);
 		pools[instancies[instance]].Enqueue(instance);
 	}
+}
 }

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [Serializable]
 public class WaterProfile : ScriptableObject
 {
@@ -10,4 +10,5 @@ public class WaterProfile : ScriptableObject
 	private WaterProfileData _Data = new WaterProfileData();
 
 	public WaterProfileData Data => _Data;
+}
 }

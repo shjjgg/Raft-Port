@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 [AddComponentMenu("Ultimate Water/Water Profile Blend")]
 public class WaterProfileBlend : MonoBehaviour
 {
@@ -147,4 +147,5 @@ public class WaterProfileBlend : MonoBehaviour
 			cache.normalizedWeight.Add(item);
 		}
 	}
+}
 }

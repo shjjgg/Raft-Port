@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace I2.Loc;
-
+namespace I2.Loc
+{
 public class LocalizeTarget_UnityStandard_AudioSource : LocalizeTarget<AudioSource>
 {
 	static LocalizeTarget_UnityStandard_AudioSource()
@@ -64,4 +64,5 @@ public class LocalizeTarget_UnityStandard_AudioSource : LocalizeTarget<AudioSour
 			mTarget.Play();
 		}
 	}
+}
 }

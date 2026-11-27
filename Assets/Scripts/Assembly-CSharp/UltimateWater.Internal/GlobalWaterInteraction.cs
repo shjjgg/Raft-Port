@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
-namespace UltimateWater.Internal;
-
+namespace UltimateWater.Internal
+{
 public class GlobalWaterInteraction : MonoBehaviour, ILocalDisplacementMaskRenderer, IDynamicWaterEffects
 {
 	[SerializeField]
@@ -111,4 +111,5 @@ public class GlobalWaterInteraction : MonoBehaviour, ILocalDisplacementMaskRende
 		_InteractionMaskRenderer.enabled = false;
 		base.transform.localRotation = Quaternion.identity;
 	}
+}
 }

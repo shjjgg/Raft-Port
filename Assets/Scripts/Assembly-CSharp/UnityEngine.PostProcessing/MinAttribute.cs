@@ -1,5 +1,5 @@
-namespace UnityEngine.PostProcessing;
-
+namespace UnityEngine.PostProcessing
+{
 public sealed class MinAttribute : PropertyAttribute
 {
 	public readonly float min;
@@ -8,4 +8,5 @@ public sealed class MinAttribute : PropertyAttribute
 	{
 		this.min = min;
 	}
+}
 }

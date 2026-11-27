@@ -1,7 +1,7 @@
 using UnityEngine;
 
-namespace MeshCombineStudio;
-
+namespace MeshCombineStudio
+{
 public class DirectDraw : MonoBehaviour
 {
 	private MeshRenderer[] mrs;
@@ -47,4 +47,5 @@ public class DirectDraw : MonoBehaviour
 			Graphics.DrawMesh(meshes[i], positions[i], rotations[i], mats[i], 0);
 		}
 	}
+}
 }

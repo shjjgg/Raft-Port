@@ -3,8 +3,8 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace UltimateWater;
-
+namespace UltimateWater
+{
 public sealed class WettableSurface : MonoBehaviour
 {
 	public enum Mode
@@ -301,4 +301,5 @@ public sealed class WettableSurface : MonoBehaviour
 		}
 		return _WettingCamera;
 	}
+}
 }
