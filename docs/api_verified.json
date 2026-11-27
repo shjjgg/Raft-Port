@@ -1,0 +1,514 @@
+{
+  "_comment": "Unity 2022.3 API 使用白名单。tools/lint_unity_api_usage.py 只允许 PortBuild.cs 使用这里登记且 status=verified 的成员；新增 API 必须先在此登记 doc 页(附 URL)并核对，再写代码。这样『凭感觉写 API』在 CI 里就编不过。",
+  "baseline": "2022.3.4f1",
+  "entries": [
+    {
+      "symbol": "AndroidArchitecture.ARM64",
+      "doc": "AndroidArchitecture.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AndroidSdkVersions",
+      "doc": "AndroidSdkVersions.html",
+      "status": "verified",
+      "note": "离散枚举, 需 Enum.IsDefined 校验; 含 26-36",
+      "kind": "type"
+    },
+    {
+      "symbol": "Application.unityVersion",
+      "doc": "Application.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.CreateAsset",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.DeleteAsset",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.FindAssets",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.GUIDToAssetPath",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.LoadAssetAtPath",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.Refresh",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.SaveAssets",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.StartAssetEditing",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.StopAssetEditing",
+      "doc": "AssetDatabase.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetImporter.GetAtPath",
+      "doc": "AssetImporter.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "BuildOptions.CleanBuildCache",
+      "doc": "BuildOptions.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "BuildOptions.DetailedBuildReport",
+      "doc": "BuildOptions.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "BuildOptions.Development",
+      "doc": "BuildOptions.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "BuildOptions.StrictMode",
+      "doc": "BuildOptions.html",
+      "status": "verified",
+      "note": "文档原文: 构建期任何 error 都阻止成功"
+    },
+    {
+      "symbol": "BuildPipeline.BuildPlayer",
+      "doc": "BuildPipeline.BuildPlayer.html",
+      "status": "verified",
+      "note": "BuildPlayerOptions 重载, 返回 BuildReport"
+    },
+    {
+      "symbol": "BuildPlayerOptions.locationPathName",
+      "doc": "BuildPlayerOptions.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildPlayerOptions.options",
+      "doc": "BuildPlayerOptions.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildPlayerOptions.scenes",
+      "doc": "BuildPlayerOptions.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildPlayerOptions.target",
+      "doc": "BuildPlayerOptions.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildReport.summary",
+      "doc": "Build.Reporting.BuildReport.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildResult.Succeeded",
+      "doc": "Build.Reporting.BuildResult.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "BuildSummary.outputPath",
+      "doc": "Build.Reporting.BuildSummary.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildSummary.result",
+      "doc": "Build.Reporting.BuildSummary.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildSummary.totalErrors",
+      "doc": "Build.Reporting.BuildSummary.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildSummary.totalSize",
+      "doc": "Build.Reporting.BuildSummary.html",
+      "status": "verified",
+      "kind": "member",
+      "note": "ulong; 无 totalSizeBytes"
+    },
+    {
+      "symbol": "BuildSummary.totalTime",
+      "doc": "Build.Reporting.BuildSummary.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "BuildSummary.totalWarnings",
+      "doc": "Build.Reporting.BuildSummary.html",
+      "status": "verified",
+      "kind": "member"
+    },
+    {
+      "symbol": "ColorSpace.Linear",
+      "doc": "ColorSpace.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "EditorApplication.Exit",
+      "doc": "EditorApplication.Exit.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "EditorBuildSettings.scenes",
+      "doc": "EditorBuildSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "GraphicsDeviceType.OpenGLES3",
+      "doc": "Rendering.GraphicsDeviceType.html",
+      "status": "verified",
+      "note": "命名空间 UnityEngine.Rendering, 必须有 using"
+    },
+    {
+      "symbol": "GraphicsDeviceType.Vulkan",
+      "doc": "Rendering.GraphicsDeviceType.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "Il2CppCompilerConfiguration.Debug",
+      "doc": "Il2CppCompilerConfiguration.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "Il2CppCompilerConfiguration.Release",
+      "doc": "Il2CppCompilerConfiguration.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "ManagedStrippingLevel.Low",
+      "doc": "ManagedStrippingLevel.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.bundleVersionCode",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.forceInternetPermission",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.keyaliasName",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.keyaliasPass",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.keystoreName",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.keystorePass",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified",
+      "note": "是 keystorePass 不是 keystorePassword(曾错)"
+    },
+    {
+      "symbol": "PlayerSettings.Android.minSdkVersion",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.targetArchitectures",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.targetSdkVersion",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.Android.useCustomKeystore",
+      "doc": "PlayerSettings.Android.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.GetGraphicsAPIs",
+      "doc": "PlayerSettings.GetGraphicsAPIs.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.GetScriptingBackend",
+      "doc": "PlayerSettings.GetScriptingBackend.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SetGraphicsAPIs",
+      "doc": "PlayerSettings.SetGraphicsAPIs.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SetIl2CppCompilerConfiguration",
+      "doc": "PlayerSettings.SetIl2CppCompilerConfiguration.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SetManagedStrippingLevel",
+      "doc": "PlayerSettings.SetManagedStrippingLevel.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SetMobileMTRendering",
+      "doc": "PlayerSettings.SetMobileMTRendering.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SetScriptingBackend",
+      "doc": "PlayerSettings.SetScriptingBackend.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SetUseDefaultGraphicsAPIs",
+      "doc": "PlayerSettings.SetUseDefaultGraphicsAPIs.html",
+      "status": "verified",
+      "note": "必须先关默认开关, 否则 SetGraphicsAPIs 被忽略"
+    },
+    {
+      "symbol": "PlayerSettings.SplashScreen.show",
+      "doc": "PlayerSettings.SplashScreen.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.SplashScreen.showUnityLogo",
+      "doc": "PlayerSettings.SplashScreen.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.applicationIdentifier",
+      "doc": "PlayerSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.bundleVersion",
+      "doc": "PlayerSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.colorSpace",
+      "doc": "PlayerSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.companyName",
+      "doc": "PlayerSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.defaultInterfaceOrientation",
+      "doc": "PlayerSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.productName",
+      "doc": "PlayerSettings.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.stripEngineCode",
+      "doc": "PlayerSettings.html",
+      "status": "verified",
+      "note": "本作须 false(反射/Harmony)"
+    },
+    {
+      "symbol": "ScriptingImplementation.IL2CPP",
+      "doc": "ScriptingImplementation.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "ShaderUtil.GetShaderMessageCount",
+      "doc": "ShaderUtil.GetShaderMessageCount.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "ShaderUtil.GetShaderMessages",
+      "doc": "ShaderUtil.GetShaderMessages.html",
+      "status": "verified",
+      "note": "返回 ShaderMessage[](UnityEditor), 仅取 .message"
+    },
+    {
+      "symbol": "TextureImporter.DoesSourceTextureHaveAlpha",
+      "doc": "TextureImporter.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TextureImporter.GetPlatformTextureSettings",
+      "doc": "TextureImporter.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TextureImporter.GetSourceTextureWidthAndHeight",
+      "doc": "TextureImporter.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TextureImporter.SaveAndReimport",
+      "doc": "TextureImporter.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TextureImporter.SetPlatformTextureSettings",
+      "doc": "TextureImporter.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TextureImporterCompression",
+      "doc": "TextureImporterCompression.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TextureImporterFormat",
+      "doc": "TextureImporterFormat.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "UIOrientation.AutoRotation",
+      "doc": "UIOrientation.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "UIOrientation.LandscapeLeft",
+      "doc": "UIOrientation.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "UIOrientation.LandscapeRight",
+      "doc": "UIOrientation.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "UIOrientation.Portrait",
+      "doc": "UIOrientation.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "UIOrientation.PortraitUpsideDown",
+      "doc": "UIOrientation.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "AssetDatabase.GetAssetPath",
+      "doc": "AssetDatabase.GetAssetPath.html",
+      "status": "verified",
+      "note": "Object → 资产路径, 只读取"
+    },
+    {
+      "symbol": "AssetDatabase.ImportAsset",
+      "doc": "AssetDatabase.ImportAsset.html",
+      "status": "verified",
+      "note": "强制重导入 PNG 后取 Texture2D"
+    },
+    {
+      "symbol": "EditorUtility.SetDirty",
+      "doc": "EditorUtility.SetDirty.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "TMP_Settings",
+      "doc": "https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/api/TMPro.TMP_Settings.html",
+      "status": "verified",
+      "kind": "type",
+      "note": "第三方 dll, 反射写 m_defaultSpriteAsset"
+    },
+    {
+      "symbol": "TMP_SpriteAsset",
+      "doc": "https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/api/TMPro.TMP_SpriteAsset.html",
+      "status": "verified",
+      "kind": "type"
+    },
+    {
+      "symbol": "TMP_SpriteCharacter",
+      "doc": "https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/api/TMPro.TMP_SpriteCharacter.html",
+      "status": "verified",
+      "kind": "type"
+    },
+    {
+      "symbol": "TMP_SpriteGlyph",
+      "doc": "https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/api/TMPro.TMP_SpriteGlyph.html",
+      "status": "verified",
+      "kind": "type"
+    },
+    {
+      "symbol": "TMP_TextUtilities.GetSimpleHashCode",
+      "doc": "https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/api/TMPro.TMP_TextUtilities.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "GlyphRect",
+      "doc": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/TextCore.GlyphRect.html",
+      "status": "verified",
+      "kind": "type"
+    },
+    {
+      "symbol": "GlyphMetrics",
+      "doc": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/TextCore.GlyphMetrics.html",
+      "status": "verified",
+      "kind": "type"
+    },
+    {
+      "symbol": "AssetDatabase.LoadAllAssetsAtPath",
+      "doc": "AssetDatabase.html",
+      "status": "verified",
+      "note": "ScriptableObject[] LoadAllAssetsAtPath(string assetPath): 取 Plugins/GameScripts.dll 里的 MonoScript"
+    },
+    {
+      "symbol": "AssetDatabase.TryGetGUIDAndLocalFileIdentifier",
+      "doc": "AssetDatabase.html",
+      "status": "verified",
+      "note": "bool TryGetGUIDAndLocalFileIdentifier(Object obj, out string guid, out long localId): 取脚本在 DLL 里的 fileID"
+    },
+    {
+      "symbol": "BuildPipeline.BuildAssetBundles",
+      "doc": "BuildPipeline.html",
+      "status": "verified",
+      "note": "BuildAssetBundles(string outputPath, AssetBundleBuild[] builds, BuildAssetBundleOptions, BuildTarget): 用 Android 目标重打 DLC 包(ASTC 贴图)"
+    },
+    {
+      "symbol": "PlayerSettings.SetIconsForTargetGroup",
+      "doc": "PlayerSettings.SetIconsForTargetGroup.html",
+      "status": "verified"
+    },
+    {
+      "symbol": "PlayerSettings.GetIconsForTargetGroup",
+      "doc": "PlayerSettings.GetIconsForTargetGroup.html",
+      "status": "verified"
+    }
+  ]
+}

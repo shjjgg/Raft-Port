@@ -3,7 +3,12 @@
 # 把 Assets/Scripts 下 2395 个 .cs 编成 Assembly-CSharp.dll，报错即 exit 1。
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-RAFT=$(cd "$ROOT/.." && pwd)
+# 原版二进制与工具链不入库：用 RAFT_TOOLROOT 指向本地数据目录（含 _tools / Game/Raft_Data/Managed）
+RAFT=${RAFT_TOOLROOT:-$(cd "$ROOT/.." && pwd)}
+if [ ! -x "$RAFT/_tools/dotnet" ]; then
+  echo "[compile] 跳过：找不到 $RAFT/_tools/dotnet（设置 RAFT_TOOLROOT 指向本地数据目录）"
+  exit 0
+fi
 export DOTNET_ROOT="$RAFT/_tools"
 export PATH="$RAFT/_tools:$PATH"
 CSC="$RAFT/_tools/roslyn/tasks/netcore/bincore/csc.dll"

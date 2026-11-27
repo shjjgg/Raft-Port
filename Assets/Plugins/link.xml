@@ -1,0 +1,13 @@
+<!--
+  IL2CPP 裁剪保留白名单。
+  Raft 的脚本层存在按类型名/成员名的反射路径（platform_risks.json 记 6 处 GetType 字符串、
+  8 处 Activator、3 处 Assembly.Load），一旦被裁就是运行期 MissingMethod/TypeLoadException，
+  而且不会在构建期报错。所以这里对游戏程序集整体保留，不做逐类型白名单 —— 逐类型白名单需要
+  运行期调用图证据，目前没有，编不出来就是脑补。
+-->
+<linker>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+  <assembly fullname="com.rlabrecque.steamworks.net" preserve="all"/>
+  <assembly fullname="UnityEngine.UI" preserve="all"/>
+  <assembly fullname="Unity.TextMeshPro" preserve="all"/>
+</linker>

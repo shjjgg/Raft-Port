@@ -46,7 +46,7 @@ def main(cases=200):
             rows.append({"variant": key, "status": "no-twin", "diff": None})
             bad.append(key)
             continue
-        p = subprocess.run([sys.executable, os.path.join("_tools", "vs_diff_generic.py"), asm, twin, str(cases)],
+        p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vs_diff_generic.py"), asm, twin, str(cases)],
                            capture_output=True, text=True, cwd=ROOT)
         m = re.search(r"worst_maxabs=([0-9.e+-]+)", p.stdout)
         val = float(m.group(1)) if m else None

@@ -7,12 +7,13 @@ Raft（Unity 2021.3.45f2 / Mono / D3D11 PC 版）→ **Android IL2CPP** 的 1:1 
 ## 仓库结构
 
 ```
-AndroidPort/            Unity 工程骨架（ProjectSettings、Packages、Assets、Editor 构建脚本、CI）
+（工程根即 Unity 工程，与 Stacklands-Port 同布局，GameCI 的 projectPath 为 "."）
   Assets/Scripts/       Assembly-CSharp 反编译产物（2397 个 .cs）
   Assets/Shaders/Reconstructed/  逐条对齐重建的 HLSL
   Assets/Plugins/       Steam/Party/lz4 托管桩程序集
-  Assets/Editor/BuildScript.cs   IL2CPP + ARM64 + Vulkan/GLES3 构建入口
-  .github/workflows/android.yml  GameCI 构建流水线
+  Assets/Editor/PortBuild.cs     StrictBuild 入口：引擎/场景/link.xml/设置回读/shader 全量编译/产物 六道门
+  Assets/Plugins/link.xml        IL2CPP 裁剪保留白名单
+  .github/workflows/unity-android-il2cpp.yml  静态分析 → 前置探测 → 严格构建 → 日志/产物双审计
 tools/                  自写工具链（DXBC 反汇编/虚拟机、孪生比对、覆盖矩阵、门禁）
 Evidence/               165 个 shader 的 cbuffer 元数据、Grass 全变体反汇编
 Inventory/              资产与 DLL 盘点、材质/贴图、变体矩阵与逐变体验证结果
@@ -43,11 +44,18 @@ sh AndroidPort/tools/compile_check.sh
 python3 tools/vs_variant_matrix.py
 python3 tools/verify_all_variants.py 200
 
-# shader bench
-python3 AndroidPort/tools/shader_bench.py
+# shader bench（GLSLANG 环境变量或 PATH 里的 glslangValidator）
+python3 tools/shader_bench.py
+
+# 前置探测：当前 verdict
+python3 tools/preflight_project.py --root . --summary
 ```
 
-CI 走 GameCI，需要 `UNITY_LICENSE` / `UNITY_EMAIL` / `UNITY_PASSWORD` 三个 secret。
+CI 走 GameCI（`game-ci/unity-builder@v4`），需要 `UNITY_LICENSE`（原版 ulf XML，Personal 版只能用文件不能序列号）、
+`UNITY_EMAIL` / `UNITY_PASSWORD`，Release 另需 `KEYSTORE_*` 四件套。
+
+`PortBuild.StrictBuild` 的退出码：2=前置不满足、3=设置回读/shader 失败、4=产物不合格，CI 分开判读。
+构建任务仅在**许可就绪 + 场景资产已导入**时才启动 —— 前置探测会把 `verdict: blocked:assets_imported,license` 写进 Step Summary。
 
 ## 硬约束
 

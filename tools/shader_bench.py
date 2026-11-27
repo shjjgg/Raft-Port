@@ -15,14 +15,16 @@ import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))          # AndroidPort/tools
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))      # Raft
-GLSLANG = os.path.join(ROOT, "_tools", "glslang", "bin", "glslangValidator")
+HERE = os.path.dirname(os.path.abspath(__file__))          # <repo>/tools
+ROOT = os.path.abspath(os.path.join(HERE, ".."))           # <repo>
+GLSLANG = os.environ.get("GLSLANG") or shutil.which("glslangValidator") or \
+    os.path.join(HERE, "bin", "glslangValidator")
 RECON = os.path.join(HERE, "..", "Assets", "Shaders", "Reconstructed")
-TOOLS = os.path.join(ROOT, "_tools")
+TOOLS = HERE
 
 # HLSL -> (asm, twin 模块, 用哪个 diff 脚本)
 VARIANT_MAP = {

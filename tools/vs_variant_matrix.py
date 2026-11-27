@@ -71,7 +71,7 @@ def main():
         body = tuple(i for i in ins if not i.startswith("dcl"))
         groups[hashlib.sha1("\n".join(body).encode()).hexdigest()[:8]].append((f, ins, body))
 
-    recon = sorted(os.path.basename(p) for p in glob.glob("AndroidPort/Assets/Shaders/Reconstructed/*_VS.hlsl"))
+    recon = sorted(os.path.basename(p) for p in glob.glob("Assets/Shaders/Reconstructed/*_VS.hlsl"))
     # 已重建的变体 -> 对应 HLSL 文件（覆盖关系必须逐变体核对，不能看"有 HLSL"就算覆盖）
     covered = {
         "Grass.p0.0.asm": "Grass_FORWARD_VS.hlsl",

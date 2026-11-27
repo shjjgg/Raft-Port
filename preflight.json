@@ -1,0 +1,44 @@
+{
+  "baseline_engine": "2021.3.45f2",
+  "gates": [
+    {
+      "gate": "project_version",
+      "ok": true,
+      "detail": "engine=2021.3.45f2 baseline=2021.3.45f2"
+    },
+    {
+      "gate": "build_entry",
+      "ok": true,
+      "detail": "Assets/Editor/PortBuild.cs"
+    },
+    {
+      "gate": "manifest",
+      "ok": true,
+      "detail": "Packages/manifest.json"
+    },
+    {
+      "gate": "link_xml",
+      "ok": true,
+      "detail": "Assets/Plugins/link.xml"
+    },
+    {
+      "gate": "assets_imported",
+      "ok": false,
+      "detail": "scene_files=0（0 表示资产未导入，出的包能装但进不去）"
+    },
+    {
+      "gate": "shader_coverage",
+      "ok": true,
+      "detail": "reconstructed=20 baseline=20"
+    },
+    {
+      "gate": "license",
+      "ok": false,
+      "detail": "UNITY_LICENSE/UNITY_SERIAL absent"
+    }
+  ],
+  "project_ready": false,
+  "license_ready": false,
+  "build_ready": false,
+  "verdict": "blocked:assets_imported,license"
+}
