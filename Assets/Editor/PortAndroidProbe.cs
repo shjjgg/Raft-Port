@@ -5,8 +5,35 @@ using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;using Unit
 // 场景仍是 level2（资产 + 材质 + 脚本都在），产物落 Builds/android。
 public static class PortAndroidProbe
 {
-    // 逐 shader 真编译判决：ShaderUtil.GetShaderMessages 是编辑器侧权威口径，
-    // 不依赖场景是否引用，避免"没被引用 = 没结果"。
+    static readonly List<string> Hits = new List<string>();
+
+    // ShaderUtil 只回泛化消息时，真实错误只在 Console 出现一次；
+    // 挂 logMessageReceived 才能拿到 "Shader error in 'X' ... at line N"。
+    static void Hook()
+    {
+        Application.logMessageReceived += (cond, trace, type) =>
+        {
+            if (type == LogType.Error || type == LogType.Assert ||
+                (type == LogType.Warning && cond.Contains("Shader")))
+            {
+                var one = cond.Replace("\n", " ").Replace("\"", "'");
+                if (one.Length > 400) one = one.Substring(0, 400);
+                if (Hits.Count < 200) Hits.Add(type + "|" + one);
+            }
+        };
+    }
+
+    static string JsonArray(List<string> xs)
+    {
+        var sb = new StringBuilder("[");
+        for (int i = 0; i < xs.Count && i < 80; i++)
+        {
+            if (i > 0) sb.Append(',');
+            sb.Append('"').Append(xs[i].Replace("\\", "/").Replace("\"", "'")).Append('"');
+        }
+        return sb.Append(']').ToString();
+    }
+
     static string ScanShaders()
     {
         var sb = new StringBuilder("[");
@@ -19,6 +46,8 @@ public static class PortAndroidProbe
             foreach (var f in files)
             {
                 var path = f.FullName.Substring(f.FullName.IndexOf("Assets/"));
+                // ForceUpdate：不强制重导就拿不到新鲜错误（Unity 只把编译错误在导入时打印一次）
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
                 var sh = AssetDatabase.LoadAssetAtPath<Shader>(path);
                 int errs = 0, warns = 0;
                 string detail = "";
@@ -37,6 +66,15 @@ public static class PortAndroidProbe
                     detail = string.Join(" || ", list);
                     if (errs == 0 && ShaderUtil.ShaderHasError(sh)) { errs = 1; detail = "ShaderHasError"; }
                 }
+                if (errs > 0)
+                {
+                    // 兜底：从 Console 捕获里捞这个 shader 的报错文本
+                    var extra = new List<string>();
+                    foreach (var h in Hits)
+                        if (h.Contains(f.Name.Replace(".shader", "")) && extra.Count < 4)
+                            extra.Add(h);
+                    if (extra.Count > 0) detail = (detail + " || " + string.Join(" || ", extra)).Trim(' ', '|');
+                }
                 if (!first) sb.Append(',');
                 first = false;
                 sb.Append("{\"file\":\"").Append(f.Name).Append("\",\"errors\":").Append(errs)
@@ -53,6 +91,7 @@ public static class PortAndroidProbe
         string res;
         try
         {
+            Hook();
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/ScenesExport/level2/level2.unity", true) };
             var g = BuildTargetGroup.Android;
             PlayerSettings.SetScriptingBackend(g, ScriptingImplementation.IL2CPP);
@@ -91,7 +130,8 @@ public static class PortAndroidProbe
             res = "{\"result\":\"" + s.result + "\",\"errors\":" + s.totalErrors
                 + ",\"warnings\":" + s.totalWarnings + ",\"size\":" + (long)s.totalSize
                 + ",\"time_s\":" + (int)s.totalTime.TotalSeconds
-                + ",\"shaders\":" + ScanShaders() + "}";
+                + ",\"shaders\":" + ScanShaders()
+                + ",\"console\":" + JsonArray(Hits) + "}";
         }
         catch (Exception e) { res = "{\"exception\":\"" + e.GetType().Name + ":" + e.Message.Replace("\"", "'") + "\",\"shaders\":" + ScanShaders() + "}"; }
         Directory.CreateDirectory("Evidence");
