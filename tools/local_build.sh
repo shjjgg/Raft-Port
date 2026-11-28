@@ -9,8 +9,8 @@
 # 为什么不直接跑编辑器：Bee 后端链接 libssl 1.1，宿主机只有 3.x 时直接
 # "No usable version of libssl was found / Aborted"，表现为 "Scripts have compiler errors"，
 # 极易误判成脚本错误。
-set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+set -eu
+ROOT=${PROJECT_PATH:-$(cd "$(dirname "$0")/.." && pwd)}
 UNITY=${UNITY2021:-/home/user/unityci2021/opt/unity/Editor/Unity}
 LIBSSL=${LIBSSL11:-/home/user/libssl11}
 SDK=${ANDROID_SDK_ROOT:-/home/user/android-sdk}
