@@ -86,9 +86,12 @@ def write_meta(path, guid, kind, tx=None):
             srgb = 1 if not getattr(tx, "m_ColorSpace", 1) else 0
         except Exception:
             pass
-        wrap = int(ts.get("m_WrapU", 0) or 0)
-        filt = int(ts.get("m_FilterMode", 1) or 1)
-        aniso = int(ts.get("m_Aniso", 1) or 1)
+        # m_TextureSettings 是 UnityPy 的 GLTextureSettings 对象，不是 dict：
+        # 之前用 ts.get(...) 会抛 AttributeError，被外层 except 吞掉，
+        # 结果是 png 存下来了、meta 一个都没写 —— 整个资产的贴图引用全悬空。
+        wrap = int(getattr(ts, "m_WrapU", 0) or 0)
+        filt = int(getattr(ts, "m_FilterMode", 1) or 1)
+        aniso = int(getattr(ts, "m_Aniso", 1) or 1)
     mp.write_text(TEX_META % (guid, mip, srgb, wrap, filt, aniso), encoding="utf-8")
 
 
