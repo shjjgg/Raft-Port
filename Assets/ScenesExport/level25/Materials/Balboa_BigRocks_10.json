@@ -1,0 +1,314 @@
+{
+  "m_Name": "Balboa_BigRocks",
+  "shader": {
+    "m_FileID": 7,
+    "m_PathID": 231
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_FadeMask",
+        {
+          "m_Texture": {
+            "m_FileID": 7,
+            "m_PathID": 67
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_GrassDiffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 6,
+            "m_PathID": 555
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_GrassMetallicRSmoothnessA",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_GrassNormal",
+        {
+          "m_Texture": {
+            "m_FileID": 6,
+            "m_PathID": 599
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MainNormal",
+        {
+          "m_Texture": {
+            "m_FileID": 7,
+            "m_PathID": 86
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_RockDiffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 6,
+            "m_PathID": 552
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_RockMetallicRSmoothnessA",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_RockNormal",
+        {
+          "m_Texture": {
+            "m_FileID": 5,
+            "m_PathID": 1050
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_EdgeStrength",
+        0.07000000029802322
+      ],
+      [
+        "_FadeMaskSwitch",
+        0.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_GrassLine_Sharpness",
+        2.069999933242798
+      ],
+      [
+        "_GrassTile",
+        12.5
+      ],
+      [
+        "_Grassline_Position",
+        -0.3400000035762787
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        0.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_RockNormalStrength",
+        0.34200000762939453
+      ],
+      [
+        "_RockTile",
+        9.800000190734863
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_Smoothness_Multiplier",
+        0.6959999799728394
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Color0",
+        {
+          "r": 0.650943398475647,
+          "g": 0.5819645524024963,
+          "b": 0.43907973170280457,
+          "a": 0.0
+        }
+      ],
+      [
+        "_ColorMultiply",
+        {
+          "r": 0.5188679099082947,
+          "g": 0.4622771739959717,
+          "b": 0.3255161941051483,
+          "a": 1.0
+        }
+      ],
+      [
+        "_EdgeColor",
+        {
+          "r": 0.7547169923782349,
+          "g": 0.7208433747291565,
+          "b": 0.5660377740859985,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

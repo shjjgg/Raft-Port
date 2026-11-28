@@ -1,0 +1,2195 @@
+{
+  "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level29/level29.unity",
+  "docs": 70294,
+  "skipped": [
+    {
+      "path_id": 65522,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65523,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65524,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65525,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65526,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65527,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65528,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65529,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65530,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65531,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65532,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65533,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65534,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65535,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65536,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65537,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65538,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65539,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65540,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65541,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65542,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65543,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65544,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65545,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65546,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65547,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65548,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65549,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65550,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65551,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65552,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65553,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65554,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65555,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65556,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65557,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65558,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65559,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65560,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65561,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65562,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65563,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65564,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65565,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65566,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65567,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65568,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65569,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65570,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65571,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65572,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65573,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65574,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65575,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65576,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65577,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65578,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65579,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65580,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65581,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65582,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65583,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65584,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65585,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65586,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65587,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65588,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65589,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65590,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65591,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65592,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65593,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65594,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65595,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65596,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65597,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65598,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65599,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65600,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65601,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65602,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65603,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65604,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65605,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65606,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65607,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65608,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65609,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65610,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65611,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65612,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65613,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65614,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65615,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65616,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65617,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65618,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65619,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65620,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65621,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65622,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65625,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65626,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65628,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65629,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65630,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65631,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65634,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65635,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65636,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65637,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65638,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65639,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65640,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65641,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65642,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65643,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65644,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65645,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65646,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65647,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65649,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65650,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65651,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65652,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65653,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65654,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65655,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65656,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65659,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65660,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65661,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65662,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65663,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65664,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65666,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65667,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65668,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65669,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65670,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65671,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65672,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65673,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65676,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65677,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65678,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65679,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65680,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65681,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65682,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65683,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65684,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65685,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65686,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65688,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65689,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65690,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65691,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65692,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65693,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65694,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65695,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65696,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65697,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65698,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65699,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65700,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65701,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65702,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65703,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65704,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65705,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65706,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65707,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65709,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65710,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65711,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65712,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65713,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65714,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65718,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65719,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65721,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65722,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65723,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65724,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65725,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65726,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65727,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65728,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65729,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65730,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65731,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65732,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65733,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65734,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65735,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65736,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65737,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65738,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65739,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65741,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65742,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65743,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65744,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65745,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65746,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65747,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65748,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65749,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65750,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65751,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65752,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65753,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65754,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65755,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65756,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65758,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65759,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65760,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65761,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65762,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65763,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65764,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65765,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65767,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65768,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65769,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65770,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65772,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65773,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65774,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65775,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65776,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65777,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65778,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65779,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65781,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65782,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65783,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65784,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65785,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65786,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65787,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65788,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65791,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65792,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65793,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65795,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65796,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65797,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65798,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65799,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65800,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65801,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65802,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65803,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65804,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65805,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65806,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65807,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65808,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65809,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65810,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65812,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65813,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65817,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65818,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65819,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65820,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65821,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65822,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65823,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65824,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65825,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65826,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65827,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65828,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65829,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65830,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65831,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65832,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65833,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65834,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65836,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65837,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65838,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65839,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65840,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65841,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65842,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65843,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65845,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65846,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65847,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65848,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65849,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65850,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65851,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65852,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65853,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65854,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65857,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65858,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65859,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65860,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65861,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65865,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65866,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65867,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65868,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65869,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65870,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65872,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65873,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65874,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65875,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65877,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65878,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65882,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65883,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65884,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65886,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65887,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65888,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65889,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65890,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65891,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65892,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65893,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65894,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65895,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65896,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65897,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65898,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65899,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65900,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65901,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65904,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65905,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65906,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65907,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65908,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65909,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65910,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65911,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65912,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65913,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65914,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65915,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65916,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65917,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65922,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65923,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65924,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65925,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65926,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65927,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65928,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65929,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65933,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65934,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65935,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65936,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65937,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65938,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65939,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65940,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65941,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65942,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65943,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65944,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65945,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65946,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65947,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65948,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65950,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65951,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65952,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65953,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65954,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65955,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65956,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65957,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65958,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65960,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65961,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65962,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65963,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65965,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65966,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65969,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65970,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65971,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65972,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65975,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65976,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65978,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65979,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65983,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65984,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65985,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65986,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65987,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65988,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65989,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65990,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65991,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65992,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 65993,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66000,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66001,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66002,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66003,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66004,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66005,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66006,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66007,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66008,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66009,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66010,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66011,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66012,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66013,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66014,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66349,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 66571,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 68541,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 68545,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 68549,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 69560,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 69594,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    }
+  ],
+  "counts": {
+    "Mesh": 167,
+    "Cubemap": 1,
+    "GameObject": 15472,
+    "Transform": 15472,
+    "MeshRenderer": 11337,
+    "MeshFilter": 11337,
+    "Rigidbody": 14,
+    "MeshCollider": 877,
+    "BoxCollider": 2483,
+    "Animator": 368,
+    "RenderSettings": 1,
+    "SphereCollider": 1,
+    "CapsuleCollider": 146,
+    "SkinnedMeshRenderer": 3,
+    "TerrainCollider": 1,
+    "LightmapSettings": 1,
+    "Tree": 124,
+    "NavMeshSettings": 1,
+    "ParticleSystem": 36,
+    "ParticleSystemRenderer": 36,
+    "LODGroup": 7604,
+    "NavMeshObstacle": 36,
+    "SpriteRenderer": 2,
+    "Terrain": 1,
+    "MonoBehaviour": 4773
+  },
+  "null_refs": 25171,
+  "nan_floats": 0
+}

@@ -1,0 +1,151 @@
+{
+  "m_Name": "FirTree_Big2_Billboard_LOD3",
+  "shader": {
+    "m_FileID": 2,
+    "m_PathID": 2405
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_BumpMap",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 233
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_ExtraTex",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 404
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MainTex",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 464
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_SubsurfaceTex",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BillboardKwToggle",
+        1.0
+      ],
+      [
+        "_BillboardShadowFade",
+        0.5
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_HueVariationKwToggle",
+        1.0
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_NormalMapKwToggle",
+        1.0
+      ],
+      [
+        "_SubsurfaceIndirect",
+        0.25
+      ],
+      [
+        "_SubsurfaceKwToggle",
+        0.0
+      ],
+      [
+        "_TwoSided",
+        2.0
+      ],
+      [
+        "_WindQuality",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_HueVariationColor",
+        {
+          "r": 1.0,
+          "g": 0.501960813999176,
+          "b": 0.0,
+          "a": 0.125490203499794
+        }
+      ],
+      [
+        "_SubsurfaceColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

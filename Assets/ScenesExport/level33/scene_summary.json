@@ -1,0 +1,61 @@
+{
+  "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level33/level33.unity",
+  "docs": 22478,
+  "skipped": [
+    {
+      "path_id": 21857,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 21858,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 21859,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 21860,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 21861,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 21897,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    }
+  ],
+  "counts": {
+    "Cubemap": 1,
+    "GameObject": 4743,
+    "Transform": 4743,
+    "MeshRenderer": 4126,
+    "MeshFilter": 4126,
+    "MeshCollider": 162,
+    "BoxCollider": 197,
+    "Animator": 1,
+    "RenderSettings": 1,
+    "Light": 1,
+    "CapsuleCollider": 26,
+    "TerrainCollider": 1,
+    "LightmapSettings": 1,
+    "Tree": 29,
+    "NavMeshSettings": 1,
+    "ParticleSystem": 3,
+    "ParticleSystemRenderer": 3,
+    "LODGroup": 3689,
+    "Terrain": 1,
+    "LightingSettings": 1,
+    "MonoBehaviour": 622
+  },
+  "null_refs": 8571,
+  "nan_floats": 0
+}

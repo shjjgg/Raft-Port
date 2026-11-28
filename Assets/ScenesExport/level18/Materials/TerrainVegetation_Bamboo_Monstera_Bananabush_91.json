@@ -1,0 +1,269 @@
+{
+  "m_Name": "TerrainVegetation_Bamboo_Monstera_Bananabush",
+  "shader": {
+    "m_FileID": 2,
+    "m_PathID": 2439
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_Diffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 198
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MetallicRSmoothnessA",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 321
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Normal",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 323
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.4359999895095825
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_GreenChannelMultiply",
+        0.0
+      ],
+      [
+        "_MaskClipValue",
+        0.9200000166893005
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        1.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_RedChannelMultiply",
+        0.024000000208616257
+      ],
+      [
+        "_SSS_Amount",
+        1.0
+      ],
+      [
+        "_Shimmer",
+        0.0
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_Smoothness_Multiplyer",
+        1.0
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_TransAmbient",
+        0.20000000298023224
+      ],
+      [
+        "_TransDirect",
+        1.0
+      ],
+      [
+        "_TransNormalDistortion",
+        0.10000000149011612
+      ],
+      [
+        "_TransScattering",
+        2.0
+      ],
+      [
+        "_TransShadow",
+        0.8999999761581421
+      ],
+      [
+        "_Translucency",
+        1.0
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_UVSwitch",
+        0.0
+      ],
+      [
+        "_Waves",
+        1.8799999952316284
+      ],
+      [
+        "_WindSpeed",
+        0.32199999690055847
+      ],
+      [
+        "_XMultiplier",
+        0.5
+      ],
+      [
+        "_YMultiplier",
+        0.5
+      ],
+      [
+        "_ZMultiplier",
+        0.5
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorMultiply",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SSS_Color",
+        {
+          "r": 1.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_ShimmerColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ]
+    ]
+  }
+}

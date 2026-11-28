@@ -1,0 +1,219 @@
+{
+  "m_Name": "Log_CaveVines_Mushrooms_SilverAlgae_BerryBush",
+  "shader": {
+    "m_FileID": 2,
+    "m_PathID": 2439
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_Diffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 2,
+            "m_PathID": 1269
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MetallicRSmoothnessA",
+        {
+          "m_Texture": {
+            "m_FileID": 2,
+            "m_PathID": 652
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Normal",
+        {
+          "m_Texture": {
+            "m_FileID": 2,
+            "m_PathID": 600
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.8370000123977661
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_GreenChannelMultiply",
+        0.0
+      ],
+      [
+        "_MaskClipValue",
+        0.9200000166893005
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        1.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_RedChannelMultiply",
+        0.035999998450279236
+      ],
+      [
+        "_Shimmer",
+        1.0
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_UVSwitch",
+        0.0
+      ],
+      [
+        "_Waves",
+        4.774876117706299
+      ],
+      [
+        "_WindSpeed",
+        0.15299999713897705
+      ],
+      [
+        "_XMultiplier",
+        0.5
+      ],
+      [
+        "_YMultiplier",
+        0.5
+      ],
+      [
+        "_ZMultiplier",
+        0.5
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ShimmerColor",
+        {
+          "r": 1.0,
+          "g": 0.9803921580314636,
+          "b": 0.8392157554626465,
+          "a": 0.0
+        }
+      ]
+    ]
+  }
+}

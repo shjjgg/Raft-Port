@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Explosion
+  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledInstancing: 0
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _TopTexture0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Contrast: 1.2899999618530273
+    - _Cutoff: 0.5
+    - _Dissolve: 0.0
+    - _Emission: 2.799999952316284
+    - _Float1: 5.070000171661377
+    - _GaussianTiling: 0.38999998569488525
+    - _OffsetMultiply: 1.4500000476837158
+    - __dirty: 0.0
+    m_Colors:
+    - _Color0: {r: 0.264151, g: 0.121521, b: 0.0909576, a: 0}
+    - _Color1: {r: 0.283019, g: 0, b: 0, a: 1}
+    - _Color2: {r: 1, g: 0.486505, b: 0, a: 0}

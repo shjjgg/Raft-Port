@@ -1,0 +1,292 @@
+{
+  "levels": [
+    {
+      "level": "level0",
+      "action": "moved",
+      "files": 1419,
+      "bytes": 365617684,
+      "git_blocked": []
+    },
+    {
+      "level": "level1",
+      "action": "moved",
+      "files": 57,
+      "bytes": 27063586,
+      "git_blocked": []
+    },
+    {
+      "level": "level3",
+      "action": "moved",
+      "files": 35,
+      "bytes": 8630744,
+      "git_blocked": []
+    },
+    {
+      "level": "level4",
+      "action": "moved",
+      "files": 46,
+      "bytes": 11678861,
+      "git_blocked": []
+    },
+    {
+      "level": "level5",
+      "action": "moved",
+      "files": 41,
+      "bytes": 11531374,
+      "git_blocked": []
+    },
+    {
+      "level": "level6",
+      "action": "moved",
+      "files": 371,
+      "bytes": 101952278,
+      "git_blocked": []
+    },
+    {
+      "level": "level7",
+      "action": "moved",
+      "files": 43,
+      "bytes": 14438924,
+      "git_blocked": []
+    },
+    {
+      "level": "level8",
+      "action": "moved",
+      "files": 334,
+      "bytes": 113904879,
+      "git_blocked": []
+    },
+    {
+      "level": "level9",
+      "action": "moved",
+      "files": 341,
+      "bytes": 124910689,
+      "git_blocked": []
+    },
+    {
+      "level": "level10",
+      "action": "moved",
+      "files": 313,
+      "bytes": 120537392,
+      "git_blocked": []
+    },
+    {
+      "level": "level11",
+      "action": "moved",
+      "files": 267,
+      "bytes": 88087039,
+      "git_blocked": []
+    },
+    {
+      "level": "level12",
+      "action": "moved",
+      "files": 311,
+      "bytes": 131143696,
+      "git_blocked": []
+    },
+    {
+      "level": "level13",
+      "action": "moved",
+      "files": 231,
+      "bytes": 101955052,
+      "git_blocked": []
+    },
+    {
+      "level": "level14",
+      "action": "moved",
+      "files": 172,
+      "bytes": 56698629,
+      "git_blocked": []
+    },
+    {
+      "level": "level15",
+      "action": "moved",
+      "files": 162,
+      "bytes": 52614752,
+      "git_blocked": []
+    },
+    {
+      "level": "level16",
+      "action": "moved",
+      "files": 154,
+      "bytes": 50419333,
+      "git_blocked": []
+    },
+    {
+      "level": "level17",
+      "action": "moved",
+      "files": 169,
+      "bytes": 50081435,
+      "git_blocked": []
+    },
+    {
+      "level": "level18",
+      "action": "moved",
+      "files": 170,
+      "bytes": 52593836,
+      "git_blocked": []
+    },
+    {
+      "level": "level19",
+      "action": "moved",
+      "files": 167,
+      "bytes": 50105818,
+      "git_blocked": []
+    },
+    {
+      "level": "level20",
+      "action": "moved",
+      "files": 159,
+      "bytes": 48165948,
+      "git_blocked": []
+    },
+    {
+      "level": "level21",
+      "action": "moved",
+      "files": 172,
+      "bytes": 53913241,
+      "git_blocked": []
+    },
+    {
+      "level": "level22",
+      "action": "moved",
+      "files": 170,
+      "bytes": 53963945,
+      "git_blocked": []
+    },
+    {
+      "level": "level23",
+      "action": "moved",
+      "files": 174,
+      "bytes": 53416359,
+      "git_blocked": []
+    },
+    {
+      "level": "level24",
+      "action": "moved",
+      "files": 1049,
+      "bytes": 233940893,
+      "git_blocked": []
+    },
+    {
+      "level": "level25",
+      "action": "moved",
+      "files": 1253,
+      "bytes": 392663930,
+      "git_blocked": []
+    },
+    {
+      "level": "level26",
+      "action": "moved",
+      "files": 283,
+      "bytes": 110407589,
+      "git_blocked": []
+    },
+    {
+      "level": "level27",
+      "action": "moved",
+      "files": 326,
+      "bytes": 130953419,
+      "git_blocked": []
+    },
+    {
+      "level": "level28",
+      "action": "moved",
+      "files": 309,
+      "bytes": 122111990,
+      "git_blocked": []
+    },
+    {
+      "level": "level29",
+      "action": "moved",
+      "files": 1378,
+      "bytes": 933573797,
+      "git_blocked": [
+        {
+          "path": "ExportsHolding/level29/level29.unity",
+          "bytes": 153169427
+        }
+      ]
+    },
+    {
+      "level": "level30",
+      "action": "moved",
+      "files": 2282,
+      "bytes": 1779033435,
+      "git_blocked": [
+        {
+          "path": "ExportsHolding/level30/level30.unity",
+          "bytes": 358361883
+        }
+      ]
+    },
+    {
+      "level": "level31",
+      "action": "moved",
+      "files": 406,
+      "bytes": 138873582,
+      "git_blocked": []
+    },
+    {
+      "level": "level32",
+      "action": "moved",
+      "files": 374,
+      "bytes": 115680217,
+      "git_blocked": []
+    },
+    {
+      "level": "level33",
+      "action": "moved",
+      "files": 396,
+      "bytes": 130065129,
+      "git_blocked": []
+    },
+    {
+      "level": "level34",
+      "action": "moved",
+      "files": 1670,
+      "bytes": 1455831659,
+      "git_blocked": [
+        {
+          "path": "ExportsHolding/level34/level34.unity",
+          "bytes": 297520950
+        }
+      ]
+    },
+    {
+      "level": "level35",
+      "action": "moved",
+      "files": 1593,
+      "bytes": 437457190,
+      "git_blocked": []
+    },
+    {
+      "level": "level36",
+      "action": "moved",
+      "files": 1478,
+      "bytes": 1126034339,
+      "git_blocked": []
+    },
+    {
+      "level": "level37",
+      "action": "moved",
+      "files": 187,
+      "bytes": 84414801,
+      "git_blocked": []
+    },
+    {
+      "level": "level38",
+      "action": "moved",
+      "files": 192,
+      "bytes": 82290611,
+      "git_blocked": []
+    },
+    {
+      "level": "level39",
+      "action": "moved",
+      "files": 180,
+      "bytes": 72311564,
+      "git_blocked": []
+    }
+  ]
+}

@@ -17,6 +17,13 @@ Evidence/HLSL_all/
 ExportsHolding/
 # 持管音频（FMOD bank + haptic wav）
 AudioHolding/
+# 场景二进制资产本体：png/obj 共 7.7G，走 Release 资产包注入；.meta 留在库里保证 guid 对齐
+Assets/ScenesExport/**/Textures/*.png
+Assets/ScenesExport/**/Meshes/*.obj
+# 单文件超 GitHub 100MB 硬限的三个大场景（level29/level30/level34），走资产包
+Assets/ScenesExport/level29/level29.unity
+Assets/ScenesExport/level30/level30.unity
+Assets/ScenesExport/level34/level34.unity
 # Python 缓存
 __pycache__/
 *.pyc

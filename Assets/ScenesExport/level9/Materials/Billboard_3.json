@@ -1,0 +1,76 @@
+{
+  "m_Name": "Billboard",
+  "shader": {
+    "m_FileID": 0,
+    "m_PathID": 105
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_BumpMap",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 34
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MainTex",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 46
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_Cutoff",
+        0.33000001311302185
+      ],
+      [
+        "_WindQuality",
+        1.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_HueVariation",
+        {
+          "r": 1.0,
+          "g": 0.5,
+          "b": 0.0,
+          "a": 0.10000000149011612
+        }
+      ]
+    ]
+  }
+}

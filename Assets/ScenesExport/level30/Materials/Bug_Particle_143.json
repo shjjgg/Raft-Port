@@ -1,0 +1,298 @@
+{
+  "m_Name": "Bug_Particle",
+  "shader": {
+    "m_FileID": 0,
+    "m_PathID": 1047
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_BumpMap",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_EmissionMap",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MainTex",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 293
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MetallicGlossMap",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_AlphaMultiplier",
+        14.430000305175781
+      ],
+      [
+        "_BlendOp",
+        0.0
+      ],
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_CameraFadingEnabled",
+        0.0
+      ],
+      [
+        "_CameraFarFadeDistance",
+        2.0
+      ],
+      [
+        "_CameraNearFadeDistance",
+        1.0
+      ],
+      [
+        "_ColorMode",
+        0.0
+      ],
+      [
+        "_Cull",
+        2.0
+      ],
+      [
+        "_Cutoff",
+        0.0729999989271164
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DistortionBlend",
+        0.5
+      ],
+      [
+        "_DistortionEnabled",
+        0.0
+      ],
+      [
+        "_DistortionStrength",
+        1.0
+      ],
+      [
+        "_DistortionStrengthScaled",
+        0.0
+      ],
+      [
+        "_DstBlend",
+        10.0
+      ],
+      [
+        "_EmissionAmount",
+        0.0
+      ],
+      [
+        "_EmissionByR",
+        0.0
+      ],
+      [
+        "_EmissionEnabled",
+        0.0
+      ],
+      [
+        "_Falloff",
+        0.5
+      ],
+      [
+        "_FlipbookMode",
+        0.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.0
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_InvFade",
+        3.0
+      ],
+      [
+        "_LightingEnabled",
+        1.0
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        2.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_OpacityClamp",
+        0.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_SoftParticlesEnabled",
+        0.0
+      ],
+      [
+        "_SoftParticlesFarFadeDistance",
+        1.0
+      ],
+      [
+        "_SoftParticlesNearFadeDistance",
+        0.0
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        5.0
+      ],
+      [
+        "_TransitionDistance",
+        75.0
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_ZWrite",
+        0.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_CameraFadeParams",
+        {
+          "r": 0.0,
+          "g": Infinity,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 0.2641509175300598,
+          "g": 0.2641509175300598,
+          "b": 0.2641509175300598,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorAddSubDiff",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SoftParticleFadeParams",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_TintColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

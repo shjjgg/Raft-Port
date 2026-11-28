@@ -1,0 +1,59 @@
+{
+  "m_Name": "Default-Particle",
+  "shader": {
+    "m_FileID": 0,
+    "m_PathID": 706
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_MainTex",
+        {
+          "m_Texture": {
+            "m_FileID": 5,
+            "m_PathID": 353
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_InvFade",
+        1.0
+      ],
+      [
+        "_Shininess",
+        0.078125
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SpecColor",
+        {
+          "r": 0.5,
+          "g": 0.5,
+          "b": 0.5,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

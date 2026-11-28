@@ -1,0 +1,50 @@
+{
+  "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity",
+  "docs": 30809,
+  "skipped": [
+    {
+      "path_id": 28392,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 28393,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 28442,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    }
+  ],
+  "counts": {
+    "Cubemap": 1,
+    "GameObject": 7836,
+    "Transform": 7836,
+    "MeshRenderer": 4086,
+    "MeshFilter": 4086,
+    "Rigidbody": 15,
+    "MeshCollider": 297,
+    "BoxCollider": 534,
+    "Animator": 1,
+    "RenderSettings": 1,
+    "Light": 1,
+    "SphereCollider": 15,
+    "CapsuleCollider": 27,
+    "TerrainCollider": 1,
+    "LightmapSettings": 1,
+    "WindZone": 8,
+    "Tree": 60,
+    "NavMeshSettings": 1,
+    "ParticleSystem": 8,
+    "ParticleSystemRenderer": 8,
+    "LODGroup": 3551,
+    "Terrain": 1,
+    "BillboardRenderer": 15,
+    "LightingSettings": 1,
+    "MonoBehaviour": 2418
+  },
+  "null_refs": 9562,
+  "nan_floats": 0
+}

@@ -1,0 +1,319 @@
+{
+  "m_Name": "BigSharpRocks",
+  "shader": {
+    "m_FileID": 0,
+    "m_PathID": 575
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_MainNormal",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 213
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_SideDiffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 109
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_SideNormal",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 223
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Side_Smoothness",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_TopDiffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 116
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_TopNormal",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 101
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Top_Smoothness",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_EdgeMaskStrength",
+        0.25099998712539673
+      ],
+      [
+        "_FadeMaskSwitch",
+        0.0
+      ],
+      [
+        "_Fallof",
+        29.989999771118164
+      ],
+      [
+        "_Float3",
+        1.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_GrassLine_Sharpness",
+        3.049999952316284
+      ],
+      [
+        "_GrassTile",
+        8.800000190734863
+      ],
+      [
+        "_Grassline_Position",
+        -1.1399999856948853
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        0.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_RockNormalStrength",
+        0.0
+      ],
+      [
+        "_RockTile",
+        8.800000190734863
+      ],
+      [
+        "_SideNormalScale",
+        0.8859999775886536
+      ],
+      [
+        "_SideTile",
+        0.05000000074505806
+      ],
+      [
+        "_Smoothnes",
+        0.0
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_Smoothness_Multiplyer",
+        0.0
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_TopTile",
+        0.2800000011920929
+      ],
+      [
+        "_Top_Position",
+        -1.4900000095367432
+      ],
+      [
+        "_Top_Sharpness",
+        4.0
+      ],
+      [
+        "_TriplanarFallof",
+        12.029999732971191
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ],
+      [
+        "_test3",
+        1.0499999523162842
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_EdgeColor",
+        {
+          "r": 0.698113203048706,
+          "g": 0.6102968454360962,
+          "b": 0.4708971083164215,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

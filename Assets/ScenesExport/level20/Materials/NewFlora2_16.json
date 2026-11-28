@@ -1,0 +1,223 @@
+{
+  "m_Name": "NewFlora2",
+  "shader": {
+    "m_FileID": 2,
+    "m_PathID": 2439
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_Diffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 330
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_MetallicRSmoothnessA",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 374
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Normal",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 202
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_GreenChannelMultiply",
+        0.05900000035762787
+      ],
+      [
+        "_MaskClipValue",
+        0.4000000059604645
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        1.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_RedChannelMultiply",
+        0.09700000286102295
+      ],
+      [
+        "_Shimmer",
+        1.0
+      ],
+      [
+        "_Shimmer1On0Off",
+        1.0
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_UVSwitch",
+        1.0
+      ],
+      [
+        "_Waves",
+        2.190000057220459
+      ],
+      [
+        "_WindSpeed",
+        0.09300000220537186
+      ],
+      [
+        "_XMultiplier",
+        0.6060000061988831
+      ],
+      [
+        "_YMultiplier",
+        0.22699999809265137
+      ],
+      [
+        "_ZMultiplier",
+        0.6039999723434448
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ShimmerColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ]
+    ]
+  }
+}

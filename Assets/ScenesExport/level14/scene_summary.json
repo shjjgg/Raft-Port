@@ -1,0 +1,34 @@
+{
+  "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level14/level14.unity",
+  "docs": 20228,
+  "skipped": [
+    {
+      "path_id": 19384,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    },
+    {
+      "path_id": 19406,
+      "type": "MonoBehaviour",
+      "reason": "failed to dump nodes raw"
+    }
+  ],
+  "counts": {
+    "GameObject": 5364,
+    "Transform": 5364,
+    "MeshRenderer": 3140,
+    "MeshFilter": 3140,
+    "MeshCollider": 67,
+    "BoxCollider": 176,
+    "RenderSettings": 1,
+    "TerrainCollider": 1,
+    "LightmapSettings": 1,
+    "NavMeshSettings": 1,
+    "LODGroup": 2126,
+    "Terrain": 1,
+    "LightingSettings": 1,
+    "MonoBehaviour": 845
+  },
+  "null_refs": 6545,
+  "nan_floats": 0
+}

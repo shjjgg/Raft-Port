@@ -1,0 +1,287 @@
+{
+  "m_Name": "WaterPlane_Selene_Reactor_Radiated",
+  "shader": {
+    "m_FileID": 5,
+    "m_PathID": 2406
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_ElectricityTexture",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_FoamTexture",
+        {
+          "m_Texture": {
+            "m_FileID": 5,
+            "m_PathID": 1428
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Normal",
+        {
+          "m_Texture": {
+            "m_FileID": 5,
+            "m_PathID": 1450
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_WarpTexture",
+        {
+          "m_Texture": {
+            "m_FileID": 5,
+            "m_PathID": 1428
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_ChromaticAberration",
+        0.0
+      ],
+      [
+        "_DepthFadeDistance",
+        1.909999966621399
+      ],
+      [
+        "_DistanceFadeDistance",
+        -0.7599999904632568
+      ],
+      [
+        "_EdgeFadeDistance",
+        0.38999998569488525
+      ],
+      [
+        "_ElectricityAmount",
+        0.0
+      ],
+      [
+        "_ElectricityEmissionAmount",
+        0.0
+      ],
+      [
+        "_ElectricityMaskTiling",
+        1.0
+      ],
+      [
+        "_ElectricityTiling",
+        1.0
+      ],
+      [
+        "_EmissionAmount",
+        1.0
+      ],
+      [
+        "_Falloff",
+        0.5
+      ],
+      [
+        "_Float2",
+        0.4950000047683716
+      ],
+      [
+        "_FoamDistance",
+        6.0
+      ],
+      [
+        "_FoamHardness",
+        3.9100000858306885
+      ],
+      [
+        "_FoamStrength",
+        0.9020000100135803
+      ],
+      [
+        "_FoamTiling",
+        0.7099999785423279
+      ],
+      [
+        "_Fresnel",
+        1.0
+      ],
+      [
+        "_FresnelPower",
+        8.15999984741211
+      ],
+      [
+        "_FresnelScale",
+        3.569999933242798
+      ],
+      [
+        "_FresnelTransparencyBias",
+        0.6330000162124634
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_NormalStrength",
+        0.515999972820282
+      ],
+      [
+        "_NormalTiling",
+        0.1080000028014183
+      ],
+      [
+        "_Opacity",
+        0.9300000071525574
+      ],
+      [
+        "_OpacityMinClamp",
+        0.30000001192092896
+      ],
+      [
+        "_Refraction",
+        1.1180000305175781
+      ],
+      [
+        "_Smoothness",
+        0.0
+      ],
+      [
+        "_Tiling",
+        1.0
+      ],
+      [
+        "_TransitionDistance",
+        10.0
+      ],
+      [
+        "_Warp_Distance",
+        0.12099999934434891
+      ],
+      [
+        "_Warp_Intensity",
+        0.9369999766349792
+      ],
+      [
+        "_Warp_Tiling",
+        1.659999966621399
+      ],
+      [
+        "_WorldPosition0_UV1",
+        0.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 0.5584769248962402,
+          "g": 0.698113203048706,
+          "b": 0.2733179032802582,
+          "a": 0.0
+        }
+      ],
+      [
+        "_ColorAlpha",
+        {
+          "r": 0.4912779927253723,
+          "g": 0.7639246582984924,
+          "b": 0.9056603908538818,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ElectricityColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Emission",
+        {
+          "r": 0.913388192653656,
+          "g": 0.9245283007621765,
+          "b": 0.30962976813316345,
+          "a": 0.0
+        }
+      ],
+      [
+        "_FoamColor",
+        {
+          "r": 0.5116019248962402,
+          "g": 0.5188679099082947,
+          "b": 0.2863563597202301,
+          "a": 0.0
+        }
+      ],
+      [
+        "_FresnelColor",
+        {
+          "r": 0.885143518447876,
+          "g": 0.9339622855186462,
+          "b": 0.35684409737586975,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "m_Name": "Glow_BillboardPurple",
+  "shader": {
+    "m_FileID": 5,
+    "m_PathID": 2429
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_Diffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 5,
+            "m_PathID": 353
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DepthFade",
+        0.5540000200271606
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_EmissionMultiplier",
+        1.0
+      ],
+      [
+        "_EmissionSwitch",
+        1.0
+      ],
+      [
+        "_Float2",
+        1.0
+      ],
+      [
+        "_GlossMapScale",
+        1.0
+      ],
+      [
+        "_Glossiness",
+        0.0
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        1.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_ScaleX",
+        0.30000001192092896
+      ],
+      [
+        "_ScaleY",
+        0.30000001192092896
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_TransAmbient",
+        0.7799999713897705
+      ],
+      [
+        "_TransDirect",
+        1.0
+      ],
+      [
+        "_TransNormalDistortion",
+        0.0
+      ],
+      [
+        "_TransScattering",
+        50.0
+      ],
+      [
+        "_TransShadow",
+        0.0
+      ],
+      [
+        "_Translucency",
+        27.700000762939453
+      ],
+      [
+        "_Transparency",
+        0.10199999809265137
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_VColorIntensity",
+        1.0
+      ],
+      [
+        "_WindQuality",
+        0.0
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 0.917647123336792,
+          "g": 0.40392160415649414,
+          "b": 1.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color2",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.9528301954269409,
+          "g": 0.6296546459197998,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_HueVariation",
+        {
+          "r": 1.0,
+          "g": 0.5,
+          "b": 0.0,
+          "a": 0.10000000149011612
+        }
+      ]
+    ]
+  }
+}
