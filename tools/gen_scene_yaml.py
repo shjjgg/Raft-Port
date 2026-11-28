@@ -1,0 +1,195 @@
+"""从 typetree 生成 Unity 场景 YAML（层次结构 + 组件），以及资产 .meta。
+
+边界（重要，不越线）：
+- 只序列化 typetree 有的字段，按 Unity 的字段名输出，**不补默认值、不猜字段**。
+- 跨文件引用（Mesh/Material/Shader 等）一律写 `{fileID: 0}`，并把"本来该指哪个 guid"记到
+  `refs_intended.json`。原因：Unity 导入后给资源的 fileID（如 mesh 4300000、mat 2100000）
+  是导入器分配规则，我们没有验证过，写死就是编造。
+- 读不出 typetree 的 MonoBehaviour 直接跳过，记入 skipped，不留假组件。
+"""
+
+import argparse, hashlib, json, sys
+from pathlib import Path
+
+import UnityPy
+
+HEADER = "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"
+
+
+def guid_of(path_id):
+    return hashlib.md5(f"raft:{path_id}".encode()).hexdigest()
+
+
+def walk_pptrs(node, out):
+    if isinstance(node, dict):
+        if "m_PathID" in node and "m_FileID" in node:
+            if node.get("m_PathID"):
+                out.append((node.get("m_FileID", 0), node["m_PathID"]))
+            return
+        for v in node.values():
+            walk_pptrs(v, out)
+    elif isinstance(node, (list, tuple)):
+        for v in node:
+            walk_pptrs(v, out)
+
+
+def is_pptr(v):
+    return isinstance(v, dict) and set(v.keys()) <= {"m_FileID", "m_PathID"} and "m_PathID" in v
+
+
+def fmt_num(v):
+    if isinstance(v, bool):
+        return "1" if v else "0"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        if v == 0:
+            return "0"
+        if v == int(v) and abs(v) < 1e9:
+            return str(int(v))
+        s = f"{v:.7g}"
+        if "e" in s or "E" in s:
+            s = f"{v:.10f}".rstrip("0").rstrip(".")
+        return s
+    return str(v)
+
+
+def fmt_key(k):
+    k = str(k)
+    if k and all(c.isalnum() or c in "_.-/" for c in k) and k[0] not in "0123456789":
+        return k
+    return "'" + k.replace("'", "''") + "'"
+
+
+def fmt_scalar(v):
+    if isinstance(v, str):
+        if v == "":
+            return "''"
+        need = any(c in v for c in ":#{}[]&*!|>'\"%@`") or v.strip() != v or v.lower() in ("true", "false", "null", "yes", "no")
+        return "'" + v.replace("'", "''") + "'" if need else v
+    return fmt_num(v)
+
+
+def inline_ok(v):
+    if isinstance(v, dict):
+        return not is_pptr(v) and all(not isinstance(x, (dict, list, tuple)) for x in v.values())
+    return isinstance(v, (int, float, str, bool))
+
+
+def emit_inline(v):
+    if is_pptr(v):
+        return "{fileID: 0}"
+    if isinstance(v, dict):
+        return "{" + ", ".join(f"{fmt_key(k)}: {fmt_scalar(x)}" for k, x in v.items()) + "}"
+    return fmt_scalar(v)
+
+
+def emit(out, key, v, indent):
+    pad = " " * indent
+    if is_pptr(v):
+        out.append(f"{pad}{fmt_key(key)}: {{fileID: 0}}")
+    elif isinstance(v, dict):
+        if not v:
+            out.append(f"{pad}{fmt_key(key)}: {{}}")
+            return
+        if inline_ok(v):
+            out.append(f"{pad}{fmt_key(key)}: {emit_inline(v)}")
+            return
+        out.append(f"{pad}{fmt_key(key)}:")
+        for k2, v2 in v.items():
+            emit(out, k2, v2, indent + 2)
+    elif isinstance(v, (list, tuple)):
+        if not v:
+            out.append(f"{pad}{fmt_key(key)}: []")
+            return
+        out.append(f"{pad}{fmt_key(key)}:")
+        for item in v:
+            if is_pptr(item):
+                out.append(f"{pad}- {{fileID: 0}}")
+            elif isinstance(item, (dict, list, tuple)):
+                sub = []
+                if isinstance(item, dict):
+                    for k2, v2 in item.items():
+                        emit(sub, k2, v2, indent + 2)
+                else:
+                    sub.append(" " * (indent + 2) + "- ...")
+                first = True
+                for line in sub:
+                    if first:
+                        out.append(f"{pad}- " + line.lstrip())
+                        first = False
+                    else:
+                        out.append(line)
+            else:
+                out.append(f"{pad}- {fmt_scalar(item)}")
+    else:
+        out.append(f"{pad}{fmt_key(key)}: {fmt_scalar(v)}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="Game/Raft_Data")
+    ap.add_argument("--level", default="level2")
+    ap.add_argument("--out", default="Assets/ScenesExport")
+    a = ap.parse_args()
+    data = Path(a.data)
+    base = data / a.level
+    env0 = UnityPy.load(str(base))
+    ext = []
+    for f in env0.files.values():
+        ext = [str(e).strip("<>").replace("FileIdentifier(", "").replace(")", "") for e in getattr(f, "externals", []) or []]
+    paths = [str(base)] + [str(data / n) for n in ext if (data / n).exists()]
+    env = UnityPy.load(*paths)
+    keys = list(env.files.keys())
+    name2idx = {Path(k).name: i for i, k in enumerate(keys)}
+    base_idx = name2idx[a.level]
+    file_ext = {}
+    for i in range(len(keys)):
+        file_ext[i] = [str(e).strip("<>").replace("FileIdentifier(", "").replace(")", "")
+                       for e in (getattr(env.files[keys[i]], "externals", []) or [])]
+
+    objs = env.files[keys[base_idx]].objects
+    docs, skipped, refs_intended, counts = [], [], [], {}
+    for pid in sorted(objs.keys()):
+        o = objs[pid]
+        try:
+            tree = o.read_typetree()
+        except Exception as e:
+            skipped.append({"path_id": pid, "type": o.type.name, "reason": str(e)[:80]})
+            continue
+        counts[o.type.name] = counts.get(o.type.name, 0) + 1
+        lines = [f"--- !u!{o.class_id} &{pid}"]
+        for k, v in tree.items():
+            emit(lines, k, v, 2)
+        docs.append("\n".join(lines))
+        # 记录本该指向哪里的跨文件引用
+        refs = []
+        walk_pptrs(tree, refs)
+        for fid, rpid in refs:
+            if fid == 0:
+                continue
+            name = file_ext[base_idx][fid - 1] if fid - 1 < len(file_ext[base_idx]) else None
+            tgt = name2idx.get(name)
+            if tgt is None:
+                continue
+            try:
+                ttype = env.files[keys[tgt]].objects[rpid].type.name
+            except Exception:
+                ttype = None
+            refs_intended.append({"from": pid, "to_guid": guid_of(rpid), "type": ttype})
+
+    root = Path(a.out) / a.level
+    root.mkdir(parents=True, exist_ok=True)
+    scene = root / f"{a.level}.unity"
+    scene.write_text(HEADER + "\n".join(docs) + "\n", encoding="utf-8")
+    (root / "refs_intended.json").write_text(json.dumps(refs_intended, ensure_ascii=False, indent=2), encoding="utf-8")
+    summ = {"scene": str(scene), "docs": len(docs), "skipped": skipped, "counts": counts,
+            "null_refs": len(refs_intended)}
+    (root / "scene_summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[scene_yaml] {scene} docs={len(docs)} skipped={len(skipped)} null_refs={len(refs_intended)} size={scene.stat().st_size/1024:.0f}KB")
+    for k, v in sorted(counts.items(), key=lambda x: -x[1]):
+        print(f"   {k:18s} {v}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

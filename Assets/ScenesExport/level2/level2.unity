@@ -1,0 +1,2002 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 11
+  m_Name: SpecificLoot_CookingpotRecipe_Easy
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &2
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 11
+  m_Name: Model
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &3
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 11
+  m_Name: SpecificLoot_MysteryPackage
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &4
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 0
+  m_Name: LOD_1
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &5
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 11
+  m_Name: Pickup_Landmark_LandmarkCrateRaft
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &6
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 0
+  m_Name: '15#Landmark_Raft#Floating raft'
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &7
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 0
+  m_Name: buoy
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &8
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 0
+  m_Name: Bed_Simple
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &9
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Plank3(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &10
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Plank3(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &11
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Plank1_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &12
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Plank2(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &13
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Plank2(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &14
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation1_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &15
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation1_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &16
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation2_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &17
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Plank2_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &18
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Plank2_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &19
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &20
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &21
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &22
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &23
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Roof1_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &24
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Plank1(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &25
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Roof2(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &26
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &27
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &28
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &29
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Pillar_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &30
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 0
+  m_Name: FL_Cloth(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &31
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 0
+  m_Name: FL_Cloth(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &32
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Crate(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &33
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation1(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &34
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation1(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &35
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: PhysicsCollider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &36
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Roof1(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &37
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &38
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &39
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &40
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &41
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Roof2_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &42
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Plank3_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &43
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: Fl_Plank3_Collider
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &44
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation2(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &45
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &46
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &47
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!1 &48
+  m_Component:
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  - component: {fileID: 0}
+  m_Layer: 16
+  m_Name: FL_Foundation3(Clone)
+  m_Tag: 0
+  m_IsActive: 1
+--- !u!4 &49
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 103.9577, y: -42.68083, z: -159.9228}
+  m_LocalScale: {x: 1.75, y: 1.75, z: 1.75}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &50
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.75, y: 1.75, z: 1.75}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &51
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &52
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &53
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.038, y: 0.563, z: 1.427}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &54
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &55
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &56
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &57
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &58
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &59
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.00000181, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.296, y: 2.98, z: 1.09}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &60
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 1, z: -0.00000181, w: 0.0000029504}
+  m_LocalPosition: {x: 1.5, y: 0.26, z: -1.48}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &61
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.00000181, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.26, z: 1.52}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &62
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &63
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.4610522, y: -0.5026553, z: 0.4788108, w: 0.5527284}
+  m_LocalPosition: {x: -2.102, y: 1.067, z: 1.27}
+  m_LocalScale: {x: 1.054587, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &64
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.4829193, y: -0.4831096, z: 0.5169725, w: 0.5158815}
+  m_LocalPosition: {x: 0.761, y: 2.319, z: 1.089}
+  m_LocalScale: {x: 1.05459, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &65
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &66
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &67
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &68
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &69
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.00000181, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.204, y: 2.98, z: 1.089999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &70
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &71
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: -0.3663375, y: -0.7082478, z: 0.4339525, w: -0.4193652}
+  m_LocalPosition: {x: 0.731, y: 2.875, z: 0.5139995}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &72
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: -0.0000000041, y: -0.9953768, z: 0.0000000003, w: -0.09604698}
+  m_LocalPosition: {x: 0.106, y: 0.26, z: -0.1410005}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &73
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &74
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &75
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &76
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &77
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.5197776, y: 0.4794076, z: 0.4794058, w: 0.5197786}
+  m_LocalPosition: {x: -2.112, y: 1.516, z: 0.5879995}
+  m_LocalScale: {x: 1.245057, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &78
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &79
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &80
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &81
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &82
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.00000181, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.5, y: 0.26, z: 1.52}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &83
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.4617953, y: -0.4520644, z: 0.5407388, w: 0.538502}
+  m_LocalPosition: {x: 0.899, y: 1.408, z: 1.090999}
+  m_LocalScale: {x: 1.156674, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &84
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.3225266, y: -0.3008623, z: 0.6031709, w: 0.6645625}
+  m_LocalPosition: {x: -2.069, y: 2.069, z: 1.181999}
+  m_LocalScale: {x: 1.125808, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &85
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: -0.07603083, y: -0.03215318, z: -0.02977987, w: 0.9961419}
+  m_LocalPosition: {x: -1.996, y: 1.561, z: 1.885999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &86
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: -0.07021933, y: 0.6334371, z: -0.03170503, w: 0.7699491}
+  m_LocalPosition: {x: 0.847, y: 1.562, z: 1.868999}
+  m_LocalScale: {x: 1, y: 1.026887, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &87
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.7946771, y: -0.252864, z: -0.3268542, w: -0.4446509}
+  m_LocalPosition: {x: 0.014, y: 0.941, z: 0.2559994}
+  m_LocalScale: {x: 1, y: 1.026889, z: 0.9999999}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &88
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.961624, y: 0.006959882, z: -0.2688833, w: -0.05415474}
+  m_LocalPosition: {x: 0.814, y: 1.562, z: 0.3689995}
+  m_LocalScale: {x: 1.000001, y: 1.02689, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &89
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &90
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0.0000009686, z: 0.00000181, w: 1}
+  m_LocalPosition: {x: 1.5, y: 0.26, z: 1.52}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &91
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.0000012799, y: -0.7071058, z: 0.0000012799, w: 0.7071079}
+  m_LocalPosition: {x: -1.5, y: 0.26, z: 0.0199995}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &92
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.0000012799, y: -0.7071058, z: 0.0000012799, w: 0.7071079}
+  m_LocalPosition: {x: -1.5, y: 0.26, z: -1.48}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &93
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0, y: 0.0000009686, z: 0.00000181, w: 1}
+  m_LocalPosition: {x: 0, y: 0.26, z: -1.48}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &94
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.0000018022, y: -0.09257612, z: 0.0000001676, w: 0.9957057}
+  m_LocalPosition: {x: 1.615, y: 0.893, z: 1.020999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 0}
+  m_Father: {fileID: 0}
+--- !u!4 &95
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.0000012799, y: 0.7071068, z: 0.0000012799, w: 0.7071068}
+  m_LocalPosition: {x: -0.244, y: 1.888, z: 1.737999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!4 &96
+  m_GameObject: {fileID: 0}
+  m_LocalRotation: {x: 0.0000012799, y: 0.7071089, z: -0.0000012799, w: -0.7071047}
+  m_LocalPosition: {x: -0.918, y: 1.907, z: 0.4569995}
+  m_LocalScale: {x: 0.9741421, y: 0.9741421, z: 0.9741421}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!23 &97
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &98
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &99
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &100
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &101
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &102
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &103
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &104
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &105
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &106
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &107
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &108
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &109
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &110
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &111
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &112
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &113
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &114
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &115
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &116
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &117
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &118
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &119
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &120
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!23 &121
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 4294967295
+  m_RendererPriority: 0
+  m_LightmapIndex: 65535
+  m_LightmapIndexDynamic: 65535
+  m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+  m_EnlightenVertexStream: {fileID: 0}
+--- !u!33 &122
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &123
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &124
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &125
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &126
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &127
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &128
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &129
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &130
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &131
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &132
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &133
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &134
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &135
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &136
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &137
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &138
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &139
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &140
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &141
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &142
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &143
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &144
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &145
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!33 &146
+  m_GameObject: {fileID: 0}
+  m_Mesh: {fileID: 0}
+--- !u!65 &147
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.272894, y: 1.272897, z: 1.318796}
+  m_Center: {x: 0, y: 0, z: -0.02294976}
+--- !u!65 &148
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.507154, y: 0.7091936, z: 0.82775}
+  m_Center: {x: 0, y: 0, z: 0.029}
+--- !u!65 &149
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  m_Size: {x: 4.22, y: 2.92, z: 4.2}
+  m_Center: {x: 0, y: 1.84, z: 0.04}
+--- !u!65 &150
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.1727573, z: 1.529366}
+  m_Center: {x: -0.004065752, y: -0.09078535, z: 0.02383515}
+--- !u!65 &151
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115545, z: 1.508482}
+  m_Center: {x: -0.004065752, y: -0.260184, z: 0.007608265}
+--- !u!65 &152
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.47176, y: 0.0266335, z: 0.2470656}
+  m_Center: {x: -0.007260084, y: -0.0000000233, z: -0.002324104}
+--- !u!65 &153
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.47176, y: 0.0266335, z: 0.2470656}
+  m_Center: {x: -0.007260084, y: -0.0000000233, z: -0.002324104}
+--- !u!65 &154
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.1727572, z: 1.508482}
+  m_Center: {x: -0.004065752, y: -0.09078538, z: 0.007608265}
+--- !u!65 &155
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.37014, y: 0.6447215, z: 0.7525}
+  m_Center: {x: 0, y: 0, z: 0.029}
+--- !u!65 &156
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 2.319362, y: 0.2329893, z: 0.03669373}
+  m_Center: {x: -0.001735449, y: 0.00227632, z: -0.0000000093}
+--- !u!65 &157
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115545, z: 1.529366}
+  m_Center: {x: -0.004065752, y: -0.260184, z: 0.02383515}
+--- !u!65 &158
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115545, z: 1.529366}
+  m_Center: {x: -0.004065752, y: -0.260184, z: 0.02383515}
+--- !u!65 &159
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115545, z: 1.529366}
+  m_Center: {x: -0.004065752, y: -0.260184, z: 0.02383515}
+--- !u!65 &160
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115545, z: 1.529366}
+  m_Center: {x: -0.004065752, y: -0.260184, z: 0.02383515}
+--- !u!65 &161
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.442, y: 0.02663346, z: 0.2359613}
+  m_Center: {x: -0.004033059, y: -0.0000000168, z: -0.003543496}
+--- !u!65 &162
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.442, y: 0.02663346, z: 0.2359613}
+  m_Center: {x: -0.004033059, y: -0.0000000168, z: -0.003543496}
+--- !u!65 &163
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115576, z: 2.980218}
+  m_Center: {x: -0.004065752, y: -0.2601858, z: -0.7286813}
+--- !u!65 &164
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 1.502697, y: 0.5115576, z: 2.980218}
+  m_Center: {x: -0.004065752, y: -0.2601858, z: -0.7286813}
+--- !u!104 &165
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 1
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_AmbientProbe: {'sh[ 0]': 0, 'sh[ 1]': 0, 'sh[ 2]': 0, 'sh[ 3]': 0, 'sh[ 4]': 0, 'sh[ 5]': 0, 'sh[ 6]': 0, 'sh[ 7]': 0, 'sh[ 8]': 0, 'sh[ 9]': 0, 'sh[10]': 0, 'sh[11]': 0, 'sh[12]': 0, 'sh[13]': 0, 'sh[14]': 0, 'sh[15]': 0, 'sh[16]': 0, 'sh[17]': 0, 'sh[18]': 0, 'sh[19]': 0, 'sh[20]': 0, 'sh[21]': 0, 'sh[22]': 0, 'sh[23]': 0, 'sh[24]': 0, 'sh[25]': 0, 'sh[26]': 0}
+  m_GeneratedSkyboxReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_UseRadianceAmbientProbe: 0
+--- !u!136 &166
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.08454074
+  m_Height: 2.850621
+  m_Direction: 1
+  m_Center: {x: -0.001372248, y: 0.01490331, z: 0.007898111}
+--- !u!136 &167
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.08454074
+  m_Height: 2.850621
+  m_Direction: 1
+  m_Center: {x: -0.001372248, y: 0.01490331, z: 0.007898111}
+--- !u!136 &168
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.08454074
+  m_Height: 2.850621
+  m_Direction: 1
+  m_Center: {x: -0.001372248, y: 0.01490331, z: 0.007898111}
+--- !u!136 &169
+  m_GameObject: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.08454074
+  m_Height: 2.850621
+  m_Direction: 1
+  m_Center: {x: -0.001372248, y: 0.01490331, z: 0.007898111}
+--- !u!157 &170
+  m_EnlightenSceneMapping:
+    m_Renderers: []
+    m_Systems: []
+    m_Probesets: []
+    m_SystemAtlases: []
+    m_TerrainChunks: []
+  m_LightProbes: {fileID: 0}
+  m_Lightmaps: []
+  m_LightmapsMode: 1
+  m_GISettings: {m_BounceScale: 1, m_IndirectOutputScale: 1, m_AlbedoBoost: 1, m_EnvironmentLightingMode: 0, m_EnableBakedLightmaps: 0, m_EnableRealtimeLightmaps: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &171
+  m_NavMeshData: {fileID: 0}
+--- !u!205 &172
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.007084218
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 0}
+  m_Enabled: 1
+--- !u!205 &173
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &174
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &175
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &176
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &177
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &178
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &179
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &180
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &181
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &182
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01519835
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+--- !u!205 &183
+  m_GameObject: {fileID: 0}
+  m_LocalReferencePoint: {x: 0, y: 0, z: -0.02294976}
+  m_Size: 1.318796
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.1212156
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 0}
+  - screenRelativeHeight: 0.0170518
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 0}
+  m_Enabled: 1
+--- !u!850595691 &184
+  m_Name: Settings.lighting
+  m_GIWorkflowMode: 1
+  m_EnableBakedLightmaps: 0
+  m_EnableRealtimeLightmaps: 0
+  m_RealtimeEnvironmentLighting: 1
+  m_BounceScale: 1
+  m_AlbedoBoost: 1
+  m_IndirectOutputScale: 1
+  m_UsingShadowmask: 1
+--- !u!114 &189
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &199
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &200
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''

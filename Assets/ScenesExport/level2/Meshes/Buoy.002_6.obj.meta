@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: b305e7c4825e6ffa9f2eed76beb1fd0f
+ModelImporter:
+  serializedVersion: 23
+  internalIDToNameTable: []
+  externalObjects: {}
+  meshes:
+    materialImportMode: 2
+    importNormals: 1
+    importTangents: 1

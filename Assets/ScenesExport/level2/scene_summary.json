@@ -1,0 +1,91 @@
+{
+  "scene": "Assets/ScenesExport/level2/level2.unity",
+  "docs": 187,
+  "skipped": [
+    {
+      "path_id": 185,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 52 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 186,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 48 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 187,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 44 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 188,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 64 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 190,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 80 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 191,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 504 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 192,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 84 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 193,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 56 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 194,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 68 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 195,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 80 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 196,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 76 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 197,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 76 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 198,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 44 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 201,
+      "type": "MonoBehaviour",
+      "reason": "Expected to read 52 bytes, but only read 32 bytes"
+    }
+  ],
+  "counts": {
+    "GameObject": 48,
+    "Transform": 48,
+    "MeshRenderer": 25,
+    "MeshFilter": 25,
+    "BoxCollider": 18,
+    "RenderSettings": 1,
+    "CapsuleCollider": 4,
+    "LightmapSettings": 1,
+    "NavMeshSettings": 1,
+    "LODGroup": 12,
+    "LightingSettings": 1,
+    "MonoBehaviour": 3
+  },
+  "null_refs": 53
+}
