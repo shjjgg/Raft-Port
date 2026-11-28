@@ -35,3 +35,7 @@ logs/*.out
 
 # 资产分卷（8G，走 GitHub Release scenes-assets，不入库）
 AssetPack/
+# obj/png 的 meta 与本体一起走资产包：入库但本体不入库会让 CI 出现
+# 「meta 存在、资产缺失」的孤儿，Unity 逐个重扫会把导入线程卡死
+Assets/ScenesExport/**/*.obj.meta
+Assets/ScenesExport/**/*.png.meta

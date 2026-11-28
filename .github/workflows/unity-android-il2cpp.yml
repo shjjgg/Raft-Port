@@ -39,7 +39,7 @@ env:
   BUILD_TYPE: ${{ github.event.inputs.build_type || 'Debug' }}
 
 concurrency:
-  group: raft-android-v4-${{ github.ref }}   # v4：旧 run 僵尸占位时切组，避免排队饿死（cancel-in-progress 对挂死 job 无效）
+  group: raft-android-v5-${{ github.ref }}   # v5：旧 run 僵尸占位时切组，避免排队饿死（cancel-in-progress 对挂死 job 无效）
   cancel-in-progress: true
 
 jobs:

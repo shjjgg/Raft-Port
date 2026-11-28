@@ -1,0 +1,12 @@
+{
+  "note": "core 场景集（level0/1/2）的 png/obj，用于验证启动链路",
+  "levels": [
+    "level0",
+    "level1",
+    "level2"
+  ],
+  "files": 1268,
+  "bytes": 384634880,
+  "sha256": "b49fc6ca7bdeda8cb55527a9e04c7660f5e10c773751f4eccdc9fdb9181d6af8",
+  "name": "core-pack.tar"
+}

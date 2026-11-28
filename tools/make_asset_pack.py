@@ -29,20 +29,24 @@ BIG_SCENES = ["Assets/ScenesExport/level29/level29.unity",
               "Assets/ScenesExport/level34/level34.unity"]
 
 
-def collect() -> list[str]:
+def collect(levels=None, big=True) -> list[str]:
     files = []
     scenes = ROOT / "Assets/ScenesExport"
+    want = set(levels) if levels else None
     for level in sorted(scenes.iterdir()):
         if not level.is_dir():
+            continue
+        if want is not None and level.name not in want:
             continue
         for dirpath, _, fs in os.walk(level):
             for f in fs:
                 p = Path(dirpath) / f
                 if p.suffix.lower() in EXCLUDE_EXT:
                     files.append(str(p.relative_to(ROOT)))
-    for s in BIG_SCENES:
-        if (ROOT / s).exists():
-            files.append(s)
+    if big:
+        for s in BIG_SCENES:
+            if (ROOT / s).exists():
+                files.append(s)
     return sorted(files)
 
 
