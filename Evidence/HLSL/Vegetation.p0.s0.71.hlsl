@@ -1,13 +1,13 @@
-float _pad[12];
-float _LightColor0;
-float _Normal_ST;
-float _Diffuse_ST;
-float _ShimmerColor;
-float _MetallicRSmoothnessA_ST;
+float4 _pad_cb0[12];
+float4 _LightColor0;
+float4 _Normal_ST;
+float4 _Diffuse_ST;
+float4 _ShimmerColor;
+float4 _MetallicRSmoothnessA_ST;
 float _Cutoff;
 
 SamplerState _s0;
-Texture2D<float> $Globals;
+Texture2D<float> _t0;
 
 struct PS_IN
 {
@@ -21,6 +21,6 @@ struct PS_IN
 
 float4 main(PS_IN i) : SV_Target
 {
-	clip($Globals.Sample(_s0, i.texcoord1.xy * _pad[7].xy + _pad[7].zw).w - _pad[10].x);
+	clip(_t0.Sample(_s0, i.texcoord1.xy * _pad_cb0[7].xy + _pad_cb0[7].zw).w - _pad_cb0[10].x);
 	return 0;
 }

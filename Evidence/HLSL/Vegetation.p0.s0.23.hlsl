@@ -1,4 +1,4 @@
-float _pad[12];
+float4 _pad_cb0[12];
 float _UVSwitch;
 float _XMultiplier;
 float _YMultiplier;
@@ -8,21 +8,21 @@ float _RedChannelMultiply;
 
 cbuffer UnityPerCamera : register(b1)
 {
-	float _Time : packoffset(c0);
-	float _pad[9] : packoffset(c0);
+	float4 _Time : packoffset(c0);
+	float4 _pad_cb1[9] : packoffset(c0);
 };
 
 cbuffer UnityPerDraw : register(b2)
 {
-	float _pad[11] : packoffset(c0);
-	float unity_WorldTransformParams : packoffset(c9);
+	float4 _pad_cb2[11] : packoffset(c0);
+	float4 unity_WorldTransformParams : packoffset(c9);
 };
 
 cbuffer UnityPerFrame : register(b3)
 {
-	float _pad[23] : packoffset(c0);
-	float unity_MatrixV : packoffset(c9);
-	float unity_MatrixVP : packoffset(c17);
+	float4 _pad_cb3[23] : packoffset(c0);
+	row_major float4x4 unity_MatrixV : packoffset(c9);
+	row_major float4x4 unity_MatrixVP : packoffset(c17);
 };
 
 SamplerState _s0;
@@ -31,8 +31,8 @@ SamplerState _s2;
 SamplerState _s3;
 SamplerState _s4;
 SamplerState _s5;
-Texture2D<float> $Globals;
-Texture2D<float> UnityPerCamera;
+Texture2D<float> _t0;
+Texture2D<float> _t1;
 Texture2D<float> _t2;
 Texture2D<float> _t3;
 TextureCube<float> _t4;
@@ -55,22 +55,22 @@ struct VS_IN
 float4 main(VS_IN i) : SV_Target
 {
 	float t8 = 0.300000012 * (sin(2 * _Time.y) + 1) + 0.200000003;
-	float t9 = saturate(-0.125 * (i.texcoord4 - _pad[5].y - 6) + 1);
-	float2 t10 = i.texcoord * _pad[6].xy + _pad[6].zw;
+	float t9 = saturate(-0.125 * (i.texcoord4 - _pad_cb1[5].y - 6) + 1);
+	float2 t10 = i.texcoord * _pad_cb0[6].xy + _pad_cb0[6].zw;
 	int t11 = i.sv_instanceid + asint(_uCB7_0.x);
-	float3 t1 = _pad[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
-	float2 t0 = 2 * float2($Globals.Sample(_s3, t10).x * $Globals.Sample(_s3, t10).w, $Globals.Sample(_s3, t10).y) - 1;
+	float3 t1 = _pad_cb1[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
+	float2 t0 = 2 * float2(_t0.Sample(_s3, t10).x * _t0.Sample(_s3, t10).w, _t0.Sample(_s3, t10).y) - 1;
 	float t12 = sqrt(1 - min(dot(t0, t0), 1));
-	float3 t13 = UnityPerCamera.Sample(_s4, i.texcoord * _pad[7].xy + _pad[7].zw).xyz;
-	float2 t14 = _t2.Sample(_s5, i.texcoord * _pad[9].xy + _pad[9].zw).xw;
+	float3 t13 = _t1.Sample(_s4, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).xyz;
+	float2 t14 = _t2.Sample(_s5, i.texcoord * _pad_cb0[9].xy + _pad_cb0[9].zw).xw;
 	float t2 = 1 / length(t1);
 	float t5 = t1.x * t2;
 	float t4 = t1.y * t2;
 	float t3 = t1.z * t2;
 	float t6 = 1 - (i.texcoord1.z * t5 + i.texcoord2.z * t4 + i.texcoord3.z * t3);
 	float t7 = t6 * t6 * t6;
-	float3 t15 = t7 * (t8 * (t9 * _pad[8].xyz)) * i.color.z;
-	clip(UnityPerCamera.Sample(_s4, i.texcoord * _pad[7].xy + _pad[7].zw).w - _pad[10].x);
+	float3 t15 = t7 * (t8 * (t9 * _pad_cb0[8].xyz)) * i.color.z;
+	clip(_t1.Sample(_s4, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).w - _pad_cb0[10].x);
 	int t16 = 7 * t11;
 	float t17 = saturate(lerp(t1.x * _uCB4_9.z + t1.y * _uCB4_10.z + t1.z * _uCB4_11.z, length(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _uCB3_25.xyz), _uCB3_25.w) * _uCB3_24.z + _uCB3_24.w);
 	float4 t18;
@@ -90,7 +90,7 @@ float4 main(VS_IN i) : SV_Target
 	float3 t29 = reflect(-float3(t5, t4, t3), t22);
 	float2 t23 = i.texcoord7.xy / i.texcoord7.w;
 	float t27 = lerp(_t3.Sample(_s2, t23).x, saturate(dot(_uCB2_46, t18)), t17);
-	float3 t30 = t27 * _pad[2].xyz;
+	float3 t30 = t27 * _pad_cb0[2].xyz;
 	float3 t31;
 	if (_uCB6_0.x == 1) {
 		float3 t32 = (_uCB6_0.y == 1 ? _uCB6_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB6_2.xyz + _uCB6_3.xyz * i.texcoord3.w + _uCB6_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB6_6.xyz;
@@ -132,18 +132,18 @@ float4 main(VS_IN i) : SV_Target
 	float t53 = 1 - abs(t52);
 	float t54 = t53 * t53;
 	float t55 = t53 * (t54 * t54);
-	float t56 = saturate(dot(_pad[0].xyz, t22));
+	float t56 = saturate(dot(_pad_cb2[0].xyz, t22));
 	float t57 = 1 - t56;
 	float t58 = t57 * t57;
 	float t59 = max(t28 * t28, 0.00200000009);
 	float t60 = 1 / (t59 * t59 + 1);
 	float3 t61 = t14.x * (t13 - 0.0399999991) + 0.0399999991;
-	float3 t62 = t1 * t2 + _pad[0].xyz;
+	float3 t62 = t1 * t2 + _pad_cb2[0].xyz;
 	float3 t63 = t62 * rsqrt(max(dot(t62, t62), 0.00100000005));
 	float t64 = saturate(dot(t22, t63));
 	float t65 = (t64 * (t59 * t59) - t64) * t64 + 1;
 	float t66 = max(t56 * (3.14159274 * (0.5 / (t56 * lerp(t59, 1, abs(t52)) + abs(t52) * lerp(t59, 1, t56) + 0.00000999999975) * (0.318309873 * (t59 * t59) / (t65 * t65 + 0.000000100000001)))), 0) * (dot(t61, t61) != 0 ? 1.0 : 0);
-	float t67 = saturate(dot(_pad[0].xyz, t63));
+	float t67 = saturate(dot(_pad_cb2[0].xyz, t63));
 	float t68 = t67 * (2 * t67) * t28 - 0.5;
 	float t69 = t56 * ((t68 * t55 + 1) * (t68 * (t57 * (t58 * t58)) + 1));
 	float t70 = 1 - t67;

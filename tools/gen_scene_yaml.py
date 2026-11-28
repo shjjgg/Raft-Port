@@ -20,6 +20,36 @@ def guid_of(path_id):
     return hashlib.md5(f"raft:{path_id}".encode()).hexdigest()
 
 
+TT_GEN = None
+SCRIPT_GUID = {}
+
+
+def script_class(env, keys, name2idx, base_idx, fid, pid):
+    """把 MonoBehaviour 的 m_Script PPtr 解析成 (类名, 脚本 guid)。"""
+    name = str(env.files[keys[base_idx]].externals[fid - 1]).strip("<>").replace("FileIdentifier(", "").replace(")", "")
+    tgt = name2idx.get(name)
+    if tgt is None:
+        return None, None
+    ms = env.files[keys[tgt]].objects[pid].read()
+    cls = getattr(ms, "m_ClassName", None)
+    return cls, SCRIPT_GUID.get(cls)
+
+
+def read_mono(o, env, keys, name2idx, base_idx):
+    import struct
+    raw = o.get_raw_data()
+    fid, pid = struct.unpack_from("<iq", raw, 16)
+    cls, guid = script_class(env, keys, name2idx, base_idx, fid, pid)
+    if not cls or TT_GEN is None:
+        return None, cls, guid
+    nodes = TT_GEN.get_nodes_up("Assembly-CSharp", cls)
+    tree = o.read_typetree(nodes=nodes, check_read=False)
+    if guid:
+        tree["m_Script"] = {"__script_guid": guid}
+    tree["__class"] = cls
+    return tree, cls, guid
+
+
 def walk_pptrs(node, out):
     if isinstance(node, dict):
         if "m_PathID" in node and "m_FileID" in node:
@@ -37,6 +67,8 @@ LINKS = {}
 
 
 def pptr_txt(v):
+    if "__script_guid" in v:
+        return "{fileID: 11500000, guid: %s, type: 3}" % v["__script_guid"]
     pid = v.get("m_PathID", 0)
     if v.get("m_FileID", 0) == 0:
         return "{fileID: %d}" % pid
@@ -47,7 +79,8 @@ def pptr_txt(v):
 
 
 def is_pptr(v):
-    return isinstance(v, dict) and set(v.keys()) <= {"m_FileID", "m_PathID"} and "m_PathID" in v
+    return isinstance(v, dict) and (set(v.keys()) <= {"m_FileID", "m_PathID"} and "m_PathID" in v
+                                    or "__script_guid" in v)
 
 
 def fmt_num(v):
@@ -147,11 +180,27 @@ def main():
     ap.add_argument("--links", default="")
     ap.add_argument("--name", default="")
     ap.add_argument("--pptr-type", type=int, default=2)
+    ap.add_argument("--typetree-dir", default="", help="Managed dll 目录，用于给 MonoBehaviour 生成 typetree")
+    ap.add_argument("--scripts", default="", help="Assets/Scripts/Assembly-CSharp（含 .meta）")
     a = ap.parse_args()
     if a.links:
         raw = json.loads(Path(a.links).read_text(encoding="utf-8"))
         for k, v in raw.items():
             LINKS[str(k)] = {"fileID": v["fileID"], "guid": v["guid"], "type": v.get("type", a.pptr_type)}
+    global TT_GEN, SCRIPT_GUID
+    if a.scripts:
+        for cs in Path(a.scripts).glob("*.cs.meta"):
+            txt = cs.read_text(encoding="utf-8", errors="ignore")
+            import re as _re
+            mg = _re.search(r"guid: (\w+)", txt)
+            if mg:
+                SCRIPT_GUID[cs.name[:-8]] = mg.group(1)
+        print(f"[scene_yaml] scripts={len(SCRIPT_GUID)}")
+    if a.typetree_dir:
+        from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
+        TT_GEN = TypeTreeGenerator("2021.3.45f2")
+        TT_GEN.load_local_dll_folder(a.typetree_dir)
+        print("[scene_yaml] typetree generator ready")
     data = Path(a.data)
     base = data / a.level
     env0 = UnityPy.load(str(base))
@@ -173,13 +222,22 @@ def main():
     for pid in sorted(objs.keys()):
         o = objs[pid]
         try:
-            tree = o.read_typetree()
+            if o.type.name == "MonoBehaviour" and TT_GEN is not None:
+                tree, cls, guid = read_mono(o, env, keys, name2idx, base_idx)
+                if tree is None:
+                    skipped.append({"path_id": pid, "type": o.type.name,
+                                    "reason": f"no typetree for {cls} (guid={'ok' if guid else 'missing'})"})
+                    continue
+            else:
+                tree = o.read_typetree()
         except Exception as e:
             skipped.append({"path_id": pid, "type": o.type.name, "reason": str(e)[:80]})
             continue
         counts[o.type.name] = counts.get(o.type.name, 0) + 1
         lines = [f"--- !u!{o.class_id} &{pid}", f"{o.type.name}:"]
         for k, v in tree.items():
+            if k == "__class":
+                continue
             emit(lines, k, v, 2)
         docs.append("\n".join(lines))
         # 记录本该指向哪里的跨文件引用

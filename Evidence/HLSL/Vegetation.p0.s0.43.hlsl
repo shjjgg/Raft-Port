@@ -1,45 +1,45 @@
-float _pad[12];
-float _LightColor0;
-float _Normal_ST;
-float _Diffuse_ST;
-float _ShimmerColor;
-float _MetallicRSmoothnessA_ST;
+float4 _pad_cb0[12];
+float4 _LightColor0;
+float4 _Normal_ST;
+float4 _Diffuse_ST;
+float4 _ShimmerColor;
+float4 _MetallicRSmoothnessA_ST;
 float _Cutoff;
 
 cbuffer UnityPerCamera : register(b1)
 {
-	float _Time : packoffset(c0);
-	float _pad[9] : packoffset(c0);
-	float _WorldSpaceCameraPos : packoffset(c4);
+	float4 _Time : packoffset(c0);
+	float4 _pad_cb1[9] : packoffset(c0);
+	float3 _WorldSpaceCameraPos : packoffset(c4);
 };
 
 cbuffer UnityLighting : register(b2)
 {
-	float _WorldSpaceLightPos0 : packoffset(c0);
-	float _pad[48] : packoffset(c0);
-	float unity_OcclusionMaskSelector : packoffset(c46);
+	float4 _WorldSpaceLightPos0 : packoffset(c0);
+	float4 _pad_cb2[48] : packoffset(c0);
+	float4 unity_OcclusionMaskSelector : packoffset(c46);
 };
 
 cbuffer UnityReflectionProbes : register(b3)
 {
-	float unity_SpecCube0_BoxMax : packoffset(c0);
-	float _pad[8] : packoffset(c0);
-	float unity_SpecCube0_BoxMin : packoffset(c1);
-	float unity_SpecCube0_ProbePosition : packoffset(c2);
-	float unity_SpecCube0_HDR : packoffset(c3);
-	float unity_SpecCube1_BoxMax : packoffset(c4);
-	float unity_SpecCube1_BoxMin : packoffset(c5);
-	float unity_SpecCube1_ProbePosition : packoffset(c6);
-	float unity_SpecCube1_HDR : packoffset(c7);
+	float4 unity_SpecCube0_BoxMax : packoffset(c0);
+	float4 _pad_cb3[8] : packoffset(c0);
+	float4 unity_SpecCube0_BoxMin : packoffset(c1);
+	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
+	float4 unity_SpecCube0_HDR : packoffset(c3);
+	float4 unity_SpecCube1_BoxMax : packoffset(c4);
+	float4 unity_SpecCube1_BoxMin : packoffset(c5);
+	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
+	float4 unity_SpecCube1_HDR : packoffset(c7);
 };
 
 cbuffer UnityProbeVolume : register(b4)
 {
-	float unity_ProbeVolumeParams : packoffset(c0);
-	float _pad[7] : packoffset(c0);
-	float unity_ProbeVolumeWorldToObject : packoffset(c1);
-	float unity_ProbeVolumeSizeInv : packoffset(c5);
-	float unity_ProbeVolumeMin : packoffset(c6);
+	float4 unity_ProbeVolumeParams : packoffset(c0);
+	float4 _pad_cb4[7] : packoffset(c0);
+	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
+	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
+	float3 unity_ProbeVolumeMin : packoffset(c6);
 };
 
 SamplerState _s0;
@@ -49,9 +49,9 @@ SamplerState _s3;
 SamplerState _s4;
 SamplerState _s5;
 SamplerState _s6;
-Texture2D<float> $Globals;
-Texture2D<float> UnityPerCamera;
-Texture2D<float> UnityLighting;
+Texture2D<float> _t0;
+Texture2D<float> _t1;
+Texture2D<float> _t2;
 Texture2D<float> _t3;
 Texture2D<float> _t4;
 Texture3D<float> _t5;
@@ -76,14 +76,14 @@ float4 main(PS_IN i) : SV_Target
 	float3 t0 = _WorldSpaceLightPos0.xyz - i.texcoord4;
 	float t1 = 1 / length(t0);
 	float3 t5 = t0 * t1;
-	float3 t2 = _pad[4].xyz - i.texcoord4;
+	float3 t2 = _pad_cb1[4].xyz - i.texcoord4;
 	float3 t6 = normalize(t2);
-	float2 t3 = 2 * float2($Globals.Sample(_s4, t4).x * $Globals.Sample(_s4, t4).w, $Globals.Sample(_s4, t4).y) - 1;
+	float2 t3 = 2 * float2(_t0.Sample(_s4, t4).x * _t0.Sample(_s4, t4).w, _t0.Sample(_s4, t4).y) - 1;
 	float t7 = sqrt(1 - min(dot(t3, t3), 1));
-	float3 t8 = UnityPerCamera.Sample(_s5, i.texcoord * _uCB0_16.xy + _uCB0_16.zw).xyz;
-	float2 t9 = UnityLighting.Sample(_s6, i.texcoord * _uCB0_18.xy + _uCB0_18.zw).xw;
-	clip(UnityPerCamera.Sample(_s5, i.texcoord * _uCB0_16.xy + _uCB0_16.zw).w - _uCB0_19.x);
-	float4 t10 = _pad[7] * i.texcoord4.x + i.texcoord4.y * _pad[8] + _pad[9] * i.texcoord4.z + _pad[10];
+	float3 t8 = _t1.Sample(_s5, i.texcoord * _uCB0_16.xy + _uCB0_16.zw).xyz;
+	float2 t9 = _t2.Sample(_s6, i.texcoord * _uCB0_18.xy + _uCB0_18.zw).xw;
+	clip(_t1.Sample(_s5, i.texcoord * _uCB0_16.xy + _uCB0_16.zw).w - _uCB0_19.x);
+	float4 t10 = _pad_cb0[7] * i.texcoord4.x + i.texcoord4.y * _pad_cb0[8] + _pad_cb0[9] * i.texcoord4.z + _pad_cb0[10];
 	float t11 = saturate(lerp(t2.x * _uCB4_9.z + t2.y * _uCB4_10.z + t2.z * _uCB4_11.z, length(i.texcoord4 - _uCB3_25.xyz), _uCB3_25.w) * _uCB3_24.z + _uCB3_24.w);
 	float4 t12;
 	if (_uCB5_0.x == 1) {
@@ -93,26 +93,26 @@ float4 main(PS_IN i) : SV_Target
 	} else {
 		t12 = 1;
 	}
-	t12.x = saturate(dot(_pad[46], t12));
+	t12.x = saturate(dot(_pad_cb2[46], t12));
 	float t15;
 	if (t11 < 0.990000010) {
 		float4 t16 = _uCB3_8 * i.texcoord4.x + i.texcoord4.y * _uCB3_9 + _uCB3_10 * i.texcoord4.z + _uCB3_11;
 		float3 t17 = t16.xyz / t16.w;
-		float2 t18 = floor(t17.xy * _pad[6].zw + 0.5);
-		float2 t19 = t17.xy * _pad[6].zw - t18;
+		float2 t18 = floor(t17.xy * _pad_cb0[6].zw + 0.5);
+		float2 t19 = t17.xy * _pad_cb0[6].zw - t18;
 		float2 t20 = max(t19, 0);
 		float2 t21 = min(t19, 0);
 		float2 t22 = t19 + 0.5;
 		float2 t23 = t22 * t22;
 		float t24 = 0.444440007 * (0.5 * t23.y - t19.y);
-		float2 t25 = t18 * _pad[6].xy;
+		float2 t25 = t18 * _pad_cb0[6].xy;
 		float2 t26 = 1 - t19;
 		float4 t27 = float4(0.222220004, 0.444440007, 0.222220004, 0.444440007) * float4(t23.y, t19.y + 1 - t20.y * t20.y, t23.x, -t21.y * t21.y + t26.y);
 		float2 t28 = float2(t24, t27.y) + t27.wx;
-		float2 t29 = (t27.wx / t28 + float2(-1.5, 0.5)) * _pad[6].y;
+		float2 t29 = (t27.wx / t28 + float2(-1.5, 0.5)) * _pad_cb0[6].y;
 		float3 t30 = 0.444440007 * float3(0.5 * t23.x - t19.x, -t21.x * t21.x + t26.x, t19.x + 1 - t20.x * t20.x);
 		float2 t31 = float2(t30.y, t27.z) + t30.xz;
-		float2 t32 = (float2(t30.y, t27.z) / t31 + float2(-1.5, 0.5)) * _pad[6].x;
+		float2 t32 = (float2(t30.y, t27.z) / t31 + float2(-1.5, 0.5)) * _pad_cb0[6].x;
 		float t33 = _t6.SampleCmpLevelZero(_s1, t25 + float2(t32.x, t29.x), t17.z).x;
 		float t34 = _t6.SampleCmpLevelZero(_s1, t25 + float2(t32.x, t29.y), t17.z).x;
 		float t35 = _t6.SampleCmpLevelZero(_s1, t25 + float2(t32.y, t29.x), t17.z).x;
@@ -148,6 +148,6 @@ float4 main(PS_IN i) : SV_Target
 	float t61 = _t3.Sample(_s2, t10.xy / t10.w + 0.5).w;
 	float t62 = _t4.Sample(_s3, dot(t10.xyz, t10.xyz)).x;
 	float t63 = lerp(t15, t12.x, t11) * ((t10.z > 0 ? 1.0 : 0) * t61 * t62);
-	float3 t64 = t63 * _pad[11].xyz;
+	float3 t64 = t63 * _pad_cb0[11].xyz;
 	return float4((-0.959999979 * t9.x + 0.959999979) * t8 * (t57 * t64) + t64 * t53 * lerp(t48, 1, t60), 1);
 }

@@ -87,6 +87,10 @@ def main():
     vs_pro, vs_src = (raw_vs[:mv.start()], raw_vs[mv.start():]) if mv else (raw_vs, "")
     ps_pro, ps_src = (raw_ps[:mp.start()], raw_ps[mp.start():]) if mp else (raw_ps, "")
     # PS 前导段只补 VS 没有的声明（贴图/采样器），cbuffer 与同名全局一律跳过，避免重复定义
+    # PS 独有的 cbuffer（同名块已在 VS 里）要保留，否则 unity_ProbeVolumeParams 之类会变成未声明
+    ps_cb = {}
+    for cm in re.finditer(r"(?ms)^\s*cbuffer\s+(\w+).*?^\s*\};", ps_pro):
+        ps_cb[cm.group(1)] = cm.group(0)
     ps_pro = re.sub(r"(?ms)^\s*cbuffer .*?^\s*\};", "", ps_pro)
     extra = []
     for line in ps_pro.splitlines():
@@ -97,15 +101,36 @@ def main():
         if re.search(r"\b%s\b" % re.escape(name), vs_pro):
             continue
         extra.append(line)
+    for name, blk in ps_cb.items():
+        if not re.search(r"\bcbuffer\s+%s\b" % name, vs_pro):
+            extra.append(blk)
     for sm in re.finditer(r"(?ms)^\s*struct\s+(\w+)\s*\{.*?^\};", ps_pro):
         if not re.search(r"\bstruct\s+%s\b" % sm.group(1), vs_pro):
             extra.append(sm.group(0))
     # Unity 元数据不含 SRV 返回类型，RDEF 里被填成 float；使用处出现 .xyw 说明是 float4 采样
     prologue = vs_pro + ("\n" + "\n".join(extra) if extra else "")
     prologue = re.sub(r"(Texture[123]D|TextureCube)<float>", r"\1", prologue)
+    # Unity 的 _Time 是 float4（t/3600 等），反编译体按 .y 取；元数据里是标量，这里按内置语义复位
+    prologue = re.sub(r"(?m)^(\s*)float(\s+_Time\b)", r"\1float4\2", prologue)
     # 垫底 pad 在 cbuffer 内按元数据长度声明，但反编译体按 dword 偏移索引会越界：
     # 把 pad 从 cbuffer 里摘出来，统一声明 float4[64] 覆盖整段常量区
-    prologue = re.sub(r"(?m)^\s*(?:float[234]?) _pad(?:_cb\d+)?\[\d+\]\s*:\s*packoffset\([^)]*\);\s*$\n?", "", prologue)
+    # 不论有没有 packoffset 注释，pad 一律从 cbuffer 里摘掉，后面统一在全局声明一次
+    prologue = re.sub(r"(?m)^\s*float[234]? _pad(?:_cb\d+)?\[\d+\](?:\s*:\s*packoffset\([^)]*\))?;\s*$\n?", "", prologue)
+    # Unity 要求 SamplerState 名字与贴图配对（sampler_<tex>），否则报 "Unrecognized sampler"
+    # 配对关系只能从反编译体的采样指令反推：<tex>.Sample(_sN, ...)
+    body_all = vs_src + ps_src
+    pairs = re.findall(r"(\w+)\.Sample\w*\(\s*_s(\d+)", body_all)
+    tex_sampler = {}
+    for tex, sidx in pairs:
+        tex_sampler.setdefault(tex, set()).add(sidx)
+    def fix_sample(m):
+        tex, suffix = m.group(1), m.group(2)
+        return "%s.Sample%s(sampler_%s" % (tex, suffix, tex.lstrip("_"))
+    vs_src = re.sub(r"(\w+)\.Sample(\w*)\(\s*_s(\d+)", fix_sample, vs_src)
+    ps_src = re.sub(r"(\w+)\.Sample(\w*)\(\s*_s(\d+)", fix_sample, ps_src)
+    prologue = re.sub(r"(?m)^\s*SamplerState\s+_s\d+;\s*$\n?", "", prologue)
+    for tex in tex_sampler:
+        prologue += "\n        SamplerState sampler_%s;" % tex.lstrip("_")
     vs = re.sub(r"\bmain\s*\(", "vert(", vs_src, count=1)
     ps = re.sub(r"\bmain\s*\(", "frag(", ps_src, count=1)
     vs = clean_body(vs)

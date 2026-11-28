@@ -2169,21 +2169,240 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
+--- !u!114 &185
+MonoBehaviour:
+  m_GameObject: {fileID: 1}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 9fe60ea9c603b68e3b59e67ad4e9eb9c, type: 3}
+  m_Name: ''
+  randomDropperAsset: {fileID: 0}
+  amountOfItems: {minValue: 1, maxValue: 1}
+--- !u!114 &186
+MonoBehaviour:
+  m_GameObject: {fileID: 1}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 30253ff96ff951dbf94ad928e756c9c1, type: 3}
+  m_Name: ''
+  droppers:
+  - {fileID: 185}
+--- !u!114 &187
+MonoBehaviour:
+  m_GameObject: {fileID: 5}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: ded334c9f9bfd443e8b80a4a2470f8e9, type: 3}
+  m_Name: ''
+  yieldAsset: {fileID: 0}
+--- !u!114 &188
+MonoBehaviour:
+  m_GameObject: {fileID: 3}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4af4af912498108018d67d760934f989, type: 3}
+  m_Name: ''
+  requiredTimePlayed: 30
+  mysteryBoxItem: {fileID: 0}
+  mysteryLoot: {fileID: 0}
+  mysteryLootDropChance: 20
 --- !u!114 &189
 MonoBehaviour:
   m_GameObject: {fileID: 5}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 70d17e5e63f319c13853d98f0f4179ab, type: 3}
   m_Name: ''
+--- !u!114 &190
+MonoBehaviour:
+  m_GameObject: {fileID: 5}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: e67b4fff7d8b33564b362e11698c9459, type: 3}
+  m_Name: ''
+  spawnType: 2
+  spawner: {fileID: 0}
+  originalScene: {m_Handle: 0}
+  uniqueSpawnableIndex: 0
+  poolDuplicateIndex: 0
+  stopTrackingOnPickup: 0
+  stopTrackUseRPC: 1
+  networkBehaviour: {fileID: 0}
+--- !u!114 &191
+MonoBehaviour:
+  m_GameObject: {fileID: 5}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 18cbaa4fa0d15b237bac0f2f8964b1e5, type: 3}
+  m_Name: ''
+  pickupItemType: 0
+  pickupTerm: Item/Crate
+  lastLocalizedTerm: Crate
+  lastLocalizedPickupName: Crate
+  yieldHandler: {fileID: 187}
+  itemInstance:
+    uses: 1
+    baseItem: {fileID: 0}
+    settings_cookable:
+      cookTime: 0
+      cookingResult:
+        item: {fileID: 0}
+        amount: 0
+      cookingSlotsRequired: 0
+    settings_consumeable:
+      foodType: 0
+      foodForm: 0
+      oxygenYield: 0
+      hungerYield: 0
+      bonusHungerYield: 0
+      thirstYield: 0
+      bonusThirstYield: 0
+      isRaw: 0
+      eventRef_consumeSound: ''
+      itemAfterUse:
+        item: {fileID: 0}
+        amount: 0
+    settings_usable: {isUsable: 0, allowHoldButton: 0, useButtonName: '', useButtonCooldown: 0, animationOnSelect: 0, animationOnUse: 0, forceAnimationIndex: 0, setTriggering: 0, lockItemDuringCooldown: 0, resetTriggerOnDeselect: '', consumeUseAmount: 0, eventRef_break: ''}
+    settings_Inventory:
+      sprite: {fileID: 0}
+      localizationTerm: ''
+      displayName: ''
+      description: ''
+      stackSize: 0
+    settings_buildable:
+      blockPrefabs: []
+      mirroredVersion: {fileID: 0}
+      upgrades:
+        woodVersion: {fileID: 0}
+        thatchVersion: {fileID: 0}
+        tier3Version: {fileID: 0}
+      primaryPaintAxis: 0
+      paintMode: 0
+      decorationPaint: 0
+      reselectOnBuild: 0
+      placeable: 0
+      hideWhenOverlapSamePos: 0
+      playParticlesWhenRemoved: 0
+      returnPlaceablesWhenUpgraded: 0
+      returnItemWhenRemovedRecursively: 0
+      unstableCheckDistance: 0
+    settings_equipment: {slotType: 0}
+    settings_recipe:
+      craftingCategory: 0
+      categoryOrder: 0
+      subCategory: ''
+      subCatergoryOrder: 0
+      baseSkinItem: {fileID: 0}
+      skins: []
+      selectedSkin: {fileID: 0}
+      newCostToCraft: []
+      amountToCraft: 0
+      learned: 0
+      learnedFromBeginning: 0
+      _hiddenInResearchTable: 0
+      blueprintItem: {fileID: 0}
+      extraBlueprintItems: []
+      learnedViaBlueprint: 0
+    exclusiveString: ''
+  networkID: {fileID: 190}
+  canBePickedUp: 1
+  requiresHands: 1
+  dropper: {fileID: 201}
+  specificPickups:
+  - {fileID: 186}
+  - {fileID: 188}
+  isDropped: 0
+--- !u!114 &192
+MonoBehaviour:
+  m_GameObject: {fileID: 5}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: e60a6433a68293f22ab2c44521f3703a, type: 3}
+  m_Name: ''
+  resetOnLandmarkReset: 1
+  connectedBehaviourID: {fileID: 190}
+  localLandmarkPosition: {x: 0, y: 0, z: 0}
+  trackBehaviourIDType: {fileID: 0}
+  pickupItem: {fileID: 0}
+--- !u!114 &193
+MonoBehaviour:
+  m_GameObject: {fileID: 6}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: d045573cd7b235cffaa6ac1466d6b9f2, type: 3}
+  m_Name: ''
+  _DisplacementMode: 0
+  surfaceOffset: 0
+  waterPrecision: 1
+  lerpSpeed: 10
+  floatTowardsSurfaceInOxygenRegion: 1
+  setToSurface: 1
+--- !u!114 &194
+MonoBehaviour:
+  m_GameObject: {fileID: 6}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: ddcd104009ac5c99499b6a017d89fb8b, type: 3}
+  m_Name: ''
+  ticksPerSecond: 10
+  waterFloatScript: {fileID: 193}
+  sinkScript: {fileID: 198}
+  positionLerpSpeed: 5
+  rotationLerpSpeed: 10
+--- !u!114 &195
+MonoBehaviour:
+  m_GameObject: {fileID: 6}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: e67b4fff7d8b33564b362e11698c9459, type: 3}
+  m_Name: ''
+  spawnType: 0
+  spawner: {fileID: 0}
+  originalScene: {m_Handle: 0}
+  uniqueSpawnableIndex: 0
+  poolDuplicateIndex: 0
+  stopTrackingOnPickup: 0
+  stopTrackUseRPC: 1
+  networkBehaviour: {fileID: 194}
+--- !u!114 &196
+MonoBehaviour:
+  m_GameObject: {fileID: 6}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5b386d1b2fc1261be9f4465fb5d1d1c7, type: 3}
+  m_Name: ''
+  terrainPointGenerator: {fileID: 0}
+  treasureLootSetting: {fileID: 0}
+  uniqueLandmarkIndex: 15
+  landmarkItems: []
+  spawners: []
+  isSpawned: 0
+  containsNonResetableLandmarkItem: 0
+--- !u!114 &197
+MonoBehaviour:
+  m_GameObject: {fileID: 6}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 081678dfee98c69abbfab4aa177e4511, type: 3}
+  m_Name: ''
+  startEnabled: 0
+  particleSystems:
+  - {fileID: 0}
+  - {fileID: 0}
+  particleParent: {fileID: 0}
+--- !u!114 &198
+MonoBehaviour:
+  m_GameObject: {fileID: 6}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 672f1f1585cbb2c79b00f6665ddb24cc, type: 3}
+  m_Name: ''
+  sinkSpeed: 0.2
+  rotationSped: 2
+  sinking: 0
 --- !u!114 &199
 MonoBehaviour:
   m_GameObject: {fileID: 6}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 9d132b42d4a50f591b671f22055c6a01, type: 3}
   m_Name: ''
 --- !u!114 &200
 MonoBehaviour:
   m_GameObject: {fileID: 6}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 45d05b8abb6a4257fa1fd32fe4d4e270, type: 3}
   m_Name: ''
+--- !u!114 &201
+MonoBehaviour:
+  m_GameObject: {fileID: 5}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 9fe60ea9c603b68e3b59e67ad4e9eb9c, type: 3}
+  m_Name: ''
+  randomDropperAsset: {fileID: 0}
+  amountOfItems: {minValue: 4, maxValue: 8}

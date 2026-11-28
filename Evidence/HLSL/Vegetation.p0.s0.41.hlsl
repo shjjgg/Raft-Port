@@ -1,35 +1,35 @@
-float _pad[12];
-float _LightColor0;
-float _Normal_ST;
-float _Diffuse_ST;
-float _ShimmerColor;
-float _MetallicRSmoothnessA_ST;
+float4 _pad_cb0[12];
+float4 _LightColor0;
+float4 _Normal_ST;
+float4 _Diffuse_ST;
+float4 _ShimmerColor;
+float4 _MetallicRSmoothnessA_ST;
 float _Cutoff;
 
 cbuffer UnityPerCamera : register(b1)
 {
-	float _Time : packoffset(c0);
-	float _pad[9] : packoffset(c0);
-	float _WorldSpaceCameraPos : packoffset(c4);
+	float4 _Time : packoffset(c0);
+	float4 _pad_cb1[9] : packoffset(c0);
+	float3 _WorldSpaceCameraPos : packoffset(c4);
 };
 
 cbuffer UnityLighting : register(b2)
 {
-	float _WorldSpaceLightPos0 : packoffset(c0);
-	float _pad[48] : packoffset(c0);
-	float unity_OcclusionMaskSelector : packoffset(c46);
+	float4 _WorldSpaceLightPos0 : packoffset(c0);
+	float4 _pad_cb2[48] : packoffset(c0);
+	float4 unity_OcclusionMaskSelector : packoffset(c46);
 };
 
 cbuffer UnityReflectionProbes : register(b3)
 {
-	float unity_SpecCube0_BoxMax : packoffset(c0);
-	float _pad[8] : packoffset(c0);
-	float unity_SpecCube0_BoxMin : packoffset(c1);
-	float unity_SpecCube0_ProbePosition : packoffset(c2);
-	float unity_SpecCube0_HDR : packoffset(c3);
-	float unity_SpecCube1_BoxMax : packoffset(c4);
-	float unity_SpecCube1_BoxMin : packoffset(c5);
-	float unity_SpecCube1_ProbePosition : packoffset(c6);
+	float4 unity_SpecCube0_BoxMax : packoffset(c0);
+	float4 _pad_cb3[8] : packoffset(c0);
+	float4 unity_SpecCube0_BoxMin : packoffset(c1);
+	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
+	float4 unity_SpecCube0_HDR : packoffset(c3);
+	float4 unity_SpecCube1_BoxMax : packoffset(c4);
+	float4 unity_SpecCube1_BoxMin : packoffset(c5);
+	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
 };
 
 SamplerState _s0;
@@ -37,9 +37,9 @@ SamplerState _s1;
 SamplerState _s2;
 SamplerState _s3;
 SamplerState _s4;
-Texture2D<float> $Globals;
-Texture2D<float> UnityPerCamera;
-Texture2D<float> UnityLighting;
+Texture2D<float> _t0;
+Texture2D<float> _t1;
+Texture2D<float> _t2;
 Texture2D<float> _t3;
 Texture3D<float> _t4;
 
@@ -58,26 +58,26 @@ struct PS_IN
 
 float4 main(PS_IN i) : SV_Target
 {
-	float2 t3 = i.texcoord * _pad[10].xy + _pad[10].zw;
-	float3 t0 = _pad[4].xyz - i.texcoord4;
+	float2 t3 = i.texcoord * _pad_cb0[10].xy + _pad_cb0[10].zw;
+	float3 t0 = _pad_cb1[4].xyz - i.texcoord4;
 	float t1 = 1 / length(t0);
 	float3 t4 = t0 * t1;
-	float2 t2 = 2 * float2($Globals.Sample(_s2, t3).x * $Globals.Sample(_s2, t3).w, $Globals.Sample(_s2, t3).y) - 1;
+	float2 t2 = 2 * float2(_t0.Sample(_s2, t3).x * _t0.Sample(_s2, t3).w, _t0.Sample(_s2, t3).y) - 1;
 	float t5 = sqrt(1 - min(dot(t2, t2), 1));
-	float3 t6 = UnityPerCamera.Sample(_s3, i.texcoord * _pad[11].xy + _pad[11].zw).xyz;
-	float2 t7 = UnityLighting.Sample(_s4, i.texcoord * _uCB0_13.xy + _uCB0_13.zw).xw;
-	clip(UnityPerCamera.Sample(_s3, i.texcoord * _pad[11].xy + _pad[11].zw).w - _uCB0_14.x);
-	float2 t8 = _pad[2].xy * i.texcoord4.x + i.texcoord4.y * _pad[3].xy + _pad[4].xy * i.texcoord4.z + _pad[5].xy;
+	float3 t6 = _t1.Sample(_s3, i.texcoord * _pad_cb0[11].xy + _pad_cb0[11].zw).xyz;
+	float2 t7 = _t2.Sample(_s4, i.texcoord * _uCB0_13.xy + _uCB0_13.zw).xw;
+	clip(_t1.Sample(_s3, i.texcoord * _pad_cb0[11].xy + _pad_cb0[11].zw).w - _uCB0_14.x);
+	float2 t8 = _pad_cb0[2].xy * i.texcoord4.x + i.texcoord4.y * _pad_cb0[3].xy + _pad_cb0[4].xy * i.texcoord4.z + _pad_cb0[5].xy;
 	float4 t9;
 	if (unity_SpecCube0_BoxMax.x == 1) {
-		float3 t10 = ((unity_SpecCube0_BoxMax.y == 1 ? _pad[1].xyz * i.texcoord4.x + i.texcoord4.y * _pad[2].xyz + _pad[3].xyz * i.texcoord4.z + _pad[4].xyz : i.texcoord4) - _pad[6].xyz) * _pad[5].xyz;
+		float3 t10 = ((unity_SpecCube0_BoxMax.y == 1 ? _pad_cb3[1].xyz * i.texcoord4.x + i.texcoord4.y * _pad_cb3[2].xyz + _pad_cb3[3].xyz * i.texcoord4.z + _pad_cb3[4].xyz : i.texcoord4) - _pad_cb3[6].xyz) * _pad_cb3[5].xyz;
 		float t11 = max(0.25 * t10.x + 0.75, 0.5 * unity_SpecCube0_BoxMax.z + 0.75);
 		t9 = _t4.Sample(_s0, float3(t11, t10.yz));
 	} else {
 		t9 = 1;
 	}
-	float t12 = saturate(dot(_pad[46], t9)) * _t3.Sample(_s1, t8).w;
-	float3 t13 = t12 * _pad[6].xyz;
+	float t12 = saturate(dot(_pad_cb2[46], t9)) * _t3.Sample(_s1, t8).w;
+	float3 t13 = t12 * _pad_cb0[6].xyz;
 	float t14 = dot(i.texcoord1.xy, t2) + i.texcoord1.z * t5;
 	float t15 = dot(i.texcoord2.xy, t2) + i.texcoord2.z * t5;
 	float t16 = dot(i.texcoord3.xy, t2) + i.texcoord3.z * t5;
