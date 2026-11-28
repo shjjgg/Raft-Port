@@ -1,0 +1,1631 @@
+{
+  "source_root": "/home/user/Doubao/chats/38457062231019266/Raft/Decompiled/Assembly-CSharp",
+  "summary": {
+    "dllimport": {
+      "hits": 155,
+      "files": 3,
+      "verdicts": [
+        "managed_replace",
+        "stub_online"
+      ]
+    },
+    "marshal": {
+      "hits": 29,
+      "files": 12,
+      "verdicts": [
+        "review"
+      ]
+    },
+    "reflection": {
+      "hits": 5,
+      "files": 2,
+      "verdicts": [
+        "link_xml_preserve"
+      ]
+    },
+    "activator": {
+      "hits": 2,
+      "files": 1,
+      "verdicts": [
+        "link_xml_preserve"
+      ]
+    },
+    "dynamic": {
+      "hits": 0,
+      "files": 0,
+      "verdicts": []
+    },
+    "unsafe": {
+      "hits": 45,
+      "files": 9,
+      "verdicts": [
+        "il2cpp_supported"
+      ]
+    }
+  },
+  "entries": {
+    "dllimport": [
+      {
+        "file": "LZ4Unity.cs",
+        "line": 11,
+        "code": "[DllImport(\"lz4unity\", CallingConvention = CallingConvention.Cdecl)]",
+        "library": "lz4unity",
+        "verdict": "managed_replace"
+      },
+      {
+        "file": "LZ4Unity.cs",
+        "line": 14,
+        "code": "[DllImport(\"lz4unity\", CallingConvention = CallingConvention.Cdecl)]",
+        "library": "lz4unity",
+        "verdict": "managed_replace"
+      },
+      {
+        "file": "LZ4Unity.cs",
+        "line": 17,
+        "code": "[DllImport(\"lz4unity\", CallingConvention = CallingConvention.Cdecl)]",
+        "library": "lz4unity",
+        "verdict": "managed_replace"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 10,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 13,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 16,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 19,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 22,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 25,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 28,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 31,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 34,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 37,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 40,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 43,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 46,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 49,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 52,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 55,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 58,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 61,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 64,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 67,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 70,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 73,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 76,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 79,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 82,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 85,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 88,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 91,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 94,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 97,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 100,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 103,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 106,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 109,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 112,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 115,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 118,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 121,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 124,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 127,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 130,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 133,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 136,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 139,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 142,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 145,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 148,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 151,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 154,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 157,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 160,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 163,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 166,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 169,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 172,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 175,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 178,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 181,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 184,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 187,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 190,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 193,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 196,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 199,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 202,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 205,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 208,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 211,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 214,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 217,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 220,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 223,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 226,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 229,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 232,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 235,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 238,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 241,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 244,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 247,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 250,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 253,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 256,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 259,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 262,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 265,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 268,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 271,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 274,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 277,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 280,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 283,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 286,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 289,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 292,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 295,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 298,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 301,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 304,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 307,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 310,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 313,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 316,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 319,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 322,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 325,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 328,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 331,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 334,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 337,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 340,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 343,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 346,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 349,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 352,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 355,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 358,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 361,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 364,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 367,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 370,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 373,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 376,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 379,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 382,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 385,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 388,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 391,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 394,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 397,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 400,
+        "code": "[DllImport(\"PartyWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 11,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 14,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 17,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 20,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 23,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 26,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 29,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 32,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 35,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 38,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 41,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 44,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 47,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 50,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 53,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 56,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 59,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 62,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 65,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 68,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PartyXblInterop.cs",
+        "line": 71,
+        "code": "[DllImport(\"PartyXboxLiveWin32\", CallingConvention = CallingConvention.StdCall)]",
+        "library": "PartyXboxLiveWin32",
+        "verdict": "stub_online"
+      }
+    ],
+    "marshal": [
+      {
+        "file": "DemoScript.cs",
+        "line": 59,
+        "code": "IntPtr intPtr = Marshal.AllocHGlobal(bytes2.Length);",
+        "verdict": "review"
+      },
+      {
+        "file": "DemoScript.cs",
+        "line": 60,
+        "code": "Marshal.Copy(bytes2, 0, intPtr, bytes2.Length);",
+        "verdict": "review"
+      },
+      {
+        "file": "DemoScript.cs",
+        "line": 62,
+        "code": "Marshal.FreeHGlobal(intPtr);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 42,
+        "code": "Marshal.Copy(StringToNullTerminatedUTF8ByteArray(str, length), 0, (IntPtr)bytePointer, length);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 48,
+        "code": "Marshal.Copy((IntPtr)bytePointer, array, 0, length);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 77,
+        "code": "byte b = Marshal.ReadByte(rawPtr);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 94,
+        "code": "return ctor((InteropStructType)Marshal.PtrToStructure(rawPtr, typeof(InteropStructType)));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 107,
+        "code": "int num = Marshal.SizeOf(typeof(InteropStructType));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 110,
+        "code": "InteropStructType arg = (InteropStructType)Marshal.PtrToStructure(rawPtr.OffsetPF(i * num), typeof(InteropStructType));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 122,
+        "code": "int num = Marshal.SizeOf(typeof(InteropStructType));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 125,
+        "code": "InteropStructType val = (InteropStructType)Marshal.PtrToStructure(rawPtr.OffsetPF(i * num), typeof(InteropStructType));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 140,
+        "code": "int num = Marshal.SizeOf(isEnum ? Enum.GetUnderlyingType(typeof(InteropStructType)) : typeof(InteropStructType));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 145,
+        "code": "Marshal.StructureToPtr(isEnum ? Convert.ChangeType(converter(arg, disposableCollection), Enum.GetUnderlyingType(typeof(InteropStructType))) : ((object)converter",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/DisposableBuffer.cs",
+        "line": 18,
+        "code": "IntPtr = Marshal.AllocHGlobal(size);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/DisposableBuffer.cs",
+        "line": 31,
+        "code": "Marshal.FreeHGlobal(IntPtr);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/PARTY_CHAT_TEXT_RECEIVED_STATE_CHANGE.cs",
+        "line": 38,
+        "code": "Marshal.Copy(chatTextReceived.data, data, 0, (int)chatTextReceived.dataSize);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/PARTY_STATE_CHANGE.cs",
+        "line": 26,
+        "code": "PARTY_STATE_CHANGE_UNION pARTY_STATE_CHANGE_UNION = (PARTY_STATE_CHANGE_UNION)Marshal.PtrToStructure(stateChangePtr, typeof(PARTY_STATE_CHANGE_UNION));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK/UTF8StringPtr.cs",
+        "line": 19,
+        "code": "Marshal.Copy(array, 0, disposableBuffer.IntPtr, array.Length);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_DATA_BUFFER.cs",
+        "line": 18,
+        "code": "Marshal.Copy(publicObject, 0, buffer, publicObject.Length);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 35,
+        "code": "Marshal.Copy((IntPtr)ptr, array, 0, 301);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 52,
+        "code": "Marshal.Copy(publicObject.OpaqueConnectionInformation, 0, (IntPtr)ptr, 301);",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyXBLCSharpSDK/PARTY_XBL_STATE_CHANGE.cs",
+        "line": 23,
+        "code": "PARTY_XBL_STATE_CHANGE_UNION stateChange = (PARTY_XBL_STATE_CHANGE_UNION)Marshal.PtrToStructure(stateChangePtr, typeof(PARTY_XBL_STATE_CHANGE_UNION));",
+        "verdict": "review"
+      },
+      {
+        "file": "PartyXBLCSharpSDK/PARTY_XBL_TOKEN_AND_SIGNATURE_REQUESTED_STATE_CHANGE.cs",
+        "line": 37,
+        "code": "Marshal.Copy(tokenAndSignatureRequested.body, body, 0, (int)tokenAndSignatureRequested.bodySize);",
+        "verdict": "review"
+      },
+      {
+        "file": "PlayFab.Party/PlayFabMultiplayerManager.cs",
+        "line": 667,
+        "code": "Marshal.Copy(messageBuffer, array, 0, (int)messageSize);",
+        "verdict": "review"
+      },
+      {
+        "file": "PlayFab.Party/PlayFabMultiplayerManager.cs",
+        "line": 1339,
+        "code": "Marshal.Copy(buffer, array, 0, (int)bufferSize);",
+        "verdict": "review"
+      },
+      {
+        "file": "SoundManager.cs",
+        "line": 303,
+        "code": "PROGRAMMER_SOUND_PROPERTIES structure = (PROGRAMMER_SOUND_PROPERTIES)Marshal.PtrToStructure(parameterPtr, typeof(PROGRAMMER_SOUND_PROPERTIES));",
+        "verdict": "review"
+      },
+      {
+        "file": "SoundManager.cs",
+        "line": 310,
+        "code": "Marshal.StructureToPtr(structure, parameterPtr, fDeleteOld: false);",
+        "verdict": "review"
+      },
+      {
+        "file": "SoundManager.cs",
+        "line": 325,
+        "code": "Marshal.StructureToPtr(structure, parameterPtr, fDeleteOld: false);",
+        "verdict": "review"
+      },
+      {
+        "file": "SoundManager.cs",
+        "line": 331,
+        "code": "PROGRAMMER_SOUND_PROPERTIES pROGRAMMER_SOUND_PROPERTIES = (PROGRAMMER_SOUND_PROPERTIES)Marshal.PtrToStructure(parameterPtr, typeof(PROGRAMMER_SOUND_PROPERTIES))",
+        "verdict": "review"
+      }
+    ],
+    "reflection": [
+      {
+        "file": "Helper.cs",
+        "line": 115,
+        "code": "return (T)obj.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).GetValue(obj);",
+        "verdict": "link_xml_preserve"
+      },
+      {
+        "file": "Helper.cs",
+        "line": 120,
+        "code": "object value = orgObj.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).GetValue(orgObj);",
+        "verdict": "link_xml_preserve"
+      },
+      {
+        "file": "Helper.cs",
+        "line": 121,
+        "code": "targetObj.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).SetValue(targetObj, value);",
+        "verdict": "link_xml_preserve"
+      },
+      {
+        "file": "Helper.cs",
+        "line": 1227,
+        "code": "Type.GetType(\"UnityEditor.LogEntries, UnityEditor.dll\").GetMethod(\"Clear\", BindingFlags.Static | BindingFlags.Public).Invoke(null, null);",
+        "editor_only": true,
+        "verdict": "link_xml_preserve"
+      },
+      {
+        "file": "UltimateWater/Utilities.cs",
+        "line": 33,
+        "code": "MethodBase method = new StackTrace().GetFrame(1).GetMethod();",
+        "verdict": "link_xml_preserve"
+      }
+    ],
+    "activator": [
+      {
+        "file": "SO_Buff.cs",
+        "line": 86,
+        "code": "return Activator.CreateInstance(Type.GetType(enemyBuffScriptType.name)) as Buff;",
+        "verdict": "link_xml_preserve"
+      },
+      {
+        "file": "SO_Buff.cs",
+        "line": 91,
+        "code": "return Activator.CreateInstance(Type.GetType(playerBuffScriptType.name)) as Buff;",
+        "verdict": "link_xml_preserve"
+      }
+    ],
+    "dynamic": [],
+    "unsafe": [
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 40,
+        "code": "public unsafe static void StringToNullTerminatedUTF8FixedPointer(string str, byte* bytePointer, int length)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/Converters.cs",
+        "line": 45,
+        "code": "public unsafe static string BytePointerToString(byte* bytePointer, int length)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 57,
+        "code": "public unsafe static uint PartyCreateNewNetwork(PARTY_HANDLE handle, PARTY_LOCAL_USER_HANDLE localUser, PARTY_NETWORK_CONFIGURATION networkConfiguration, PARTY_",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 92,
+        "code": "public unsafe static uint PartyConnectToNetwork(PARTY_HANDLE handle, PARTY_NETWORK_DESCRIPTOR networkDescriptor, object asyncIdentifier, out PARTY_NETWORK_HANDL",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 114,
+        "code": "public unsafe static uint PartyStartProcessingStateChanges(PARTY_HANDLE handle, out List<PARTY_STATE_CHANGE> stateChanges)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 151,
+        "code": "public unsafe static uint PartyFinishProcessingStateChanges(PARTY_HANDLE handle, List<PARTY_STATE_CHANGE> stateChanges)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 306,
+        "code": "public unsafe static uint PartyGetOption(object contextObject, PARTY_OPTION option, out object value)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 392,
+        "code": "public unsafe static uint PartyNetworkCreateInvitation(PARTY_NETWORK_HANDLE network, PARTY_LOCAL_USER_HANDLE localUser, PARTY_INVITATION_CONFIGURATION invitatio",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 639,
+        "code": "public unsafe static uint PartySerializeNetworkDescriptor(PARTY_NETWORK_DESCRIPTOR networkDescriptor, out string serializedNetworkDescriptorString)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK/SDK.cs",
+        "line": 829,
+        "code": "public unsafe static uint PartyEndpointSendMessage(PARTY_ENDPOINT_HANDLE endpoint, PARTY_ENDPOINT_HANDLE[] targetEndpoints, PARTY_SEND_MESSAGE_OPTIONS options, ",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_INVITATION_CONFIGURATION.cs",
+        "line": 13,
+        "code": "private unsafe readonly UTF8StringPtr* entityIds;",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_INVITATION_CONFIGURATION.cs",
+        "line": 15,
+        "code": "internal unsafe T[] GetEntityIds<T>(Func<UTF8StringPtr, T> ctor)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_INVITATION_CONFIGURATION.cs",
+        "line": 20,
+        "code": "internal unsafe PARTY_INVITATION_CONFIGURATION(PartyCSharpSDK.PARTY_INVITATION_CONFIGURATION publicObject, DisposableCollection disposableCollection)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 8,
+        "code": "private unsafe fixed byte networkIdentifier[37];",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 10,
+        "code": "private unsafe fixed byte regionName[20];",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 12,
+        "code": "private unsafe fixed byte opaqueConnectionInformation[301];",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 14,
+        "code": "internal unsafe string GetNetworkIdentifier()",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 22,
+        "code": "internal unsafe string GetRegionName()",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 30,
+        "code": "internal unsafe byte[] GetOpaqueConnectionInformation()",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_NETWORK_DESCRIPTOR.cs",
+        "line": 40,
+        "code": "internal unsafe PARTY_NETWORK_DESCRIPTOR(PartyCSharpSDK.PARTY_NETWORK_DESCRIPTOR publicObject)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_REGION.cs",
+        "line": 5,
+        "code": "private unsafe fixed byte regionName[20];",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_REGION.cs",
+        "line": 9,
+        "code": "internal unsafe string GetRegionName()",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PARTY_REGION.cs",
+        "line": 17,
+        "code": "internal unsafe PARTY_REGION(PartyCSharpSDK.PARTY_REGION publicObject)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 20,
+        "code": "internal unsafe static extern uint PartyChatControlConfigureAudioManipulationCaptureStream(PARTY_CHAT_CONTROL_HANDLE chatControl, PARTY_AUDIO_MANIPULATION_SINK_",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 23,
+        "code": "internal unsafe static extern uint PartyChatControlGetSharedPropertyKeys(PARTY_CHAT_CONTROL_HANDLE chatControl, out uint propertyCount, out UTF8StringPtr* keys)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 86,
+        "code": "internal unsafe static extern uint PartyChatControlConfigureAudioManipulationVoiceStream(PARTY_CHAT_CONTROL_HANDLE chatControl, PARTY_AUDIO_MANIPULATION_SOURCE_",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 92,
+        "code": "internal unsafe static extern uint PartyChatControlGetSharedProperty(PARTY_CHAT_CONTROL_HANDLE chatControl, byte[] key, out PARTY_DATA_BUFFER* value);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 104,
+        "code": "internal unsafe static extern uint PartyChatControlConfigureAudioManipulationRenderStream(PARTY_CHAT_CONTROL_HANDLE chatControl, PARTY_AUDIO_MANIPULATION_SINK_S",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 158,
+        "code": "internal unsafe static extern uint PartyDeviceGetSharedProperty(PARTY_DEVICE_HANDLE device, byte[] key, out PARTY_DATA_BUFFER* value);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 200,
+        "code": "internal unsafe static extern uint PartyEndpointSendMessage(PARTY_ENDPOINT_HANDLE endpoint, uint targetEndpointCount, IntPtr targetEndpoints, PARTY_SEND_MESSAGE",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 206,
+        "code": "internal unsafe static extern uint PartyEndpointGetSharedPropertyKeys(PARTY_ENDPOINT_HANDLE endpoint, out uint propertyCount, out UTF8StringPtr* keys);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 215,
+        "code": "internal unsafe static extern uint PartyEndpointGetSharedProperty(PARTY_ENDPOINT_HANDLE endpoint, byte[] key, out PARTY_DATA_BUFFER* value);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 236,
+        "code": "internal unsafe static extern uint PartyNetworkCreateInvitation(PARTY_NETWORK_HANDLE network, PARTY_LOCAL_USER_HANDLE localUser, PARTY_INVITATION_CONFIGURATION*",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 242,
+        "code": "internal unsafe static extern uint PartySerializeNetworkDescriptor(PARTY_NETWORK_DESCRIPTOR* networkDescriptor, IntPtr serializedNetworkDescriptorString);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 266,
+        "code": "internal unsafe static extern uint PartyNetworkGetSharedPropertyKeys(PARTY_NETWORK_HANDLE network, out uint propertyCount, out UTF8StringPtr* keys);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 293,
+        "code": "internal unsafe static extern uint PartyNetworkGetSharedProperty(PARTY_NETWORK_HANDLE network, byte[] key, out PARTY_DATA_BUFFER* value);",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 323,
+        "code": "internal unsafe static extern uint PartyCreateNewNetwork(PARTY_HANDLE handle, PARTY_LOCAL_USER_HANDLE localUser, PARTY_NETWORK_CONFIGURATION* networkConfigurati",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyCSharpSDK.Interop/PFPInterop.cs",
+        "line": 356,
+        "code": "internal unsafe static extern uint PartyConnectToNetwork(PARTY_HANDLE handle, PARTY_NETWORK_DESCRIPTOR* networkDescriptor, IntPtr asyncIdentifier, out PARTY_NET",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyXBLCSharpSDK/XBLSDK.cs",
+        "line": 142,
+        "code": "public unsafe static uint PartyXblStartProcessingStateChanges(PARTY_XBL_HANDLE handle, out List<PARTY_XBL_STATE_CHANGE> stateChanges)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyXBLCSharpSDK/XBLSDK.cs",
+        "line": 179,
+        "code": "public unsafe static uint PartyXblFinishProcessingStateChanges(PARTY_XBL_HANDLE handle, List<PARTY_XBL_STATE_CHANGE> stateChanges)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PARTY_XBL_ACCESSIBILITY_SETTINGS.cs",
+        "line": 11,
+        "code": "private unsafe fixed byte languageCode[85];",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PARTY_XBL_ACCESSIBILITY_SETTINGS.cs",
+        "line": 15,
+        "code": "internal unsafe string GetLanguageCode()",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "PartyXBLCSharpSDK.Interop/PARTY_XBL_ACCESSIBILITY_SETTINGS.cs",
+        "line": 23,
+        "code": "internal unsafe PARTY_XBL_ACCESSIBILITY_SETTINGS(PartyXBLCSharpSDK.PARTY_XBL_ACCESSIBILITY_SETTINGS publicObject)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "Raft_Network.cs",
+        "line": 1803,
+        "code": "private unsafe void OnDataMessageReceived(object sender, PlayFabPlayer from, IntPtr ptr, uint size)",
+        "verdict": "il2cpp_supported"
+      },
+      {
+        "file": "Raft_Network.cs",
+        "line": 1843,
+        "code": "private unsafe void SendP2PInternal(Message message, IEnumerable<PlayFabPlayer> remotes, DeliveryOption deliveryOption)",
+        "verdict": "il2cpp_supported"
+      }
+    ]
+  }
+}

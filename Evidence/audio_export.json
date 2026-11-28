@@ -1,0 +1,248 @@
+{
+  "note": "二进制持管，不入库；CI 注入通道确定后回包 Assets/StreamingAssets",
+  "source_root": "/home/user/Doubao/chats/38457062231019266/Raft/Game/Raft_Data/StreamingAssets",
+  "android_gaps": [
+    "FMOD Android 原生库缺失：PC 包仅有 Plugins/x86_64/fmodstudio.dll；需补 libfmod.so / libfmodstudio.so（arm64-v8a，版本对齐 FMODUnity.dll）",
+    "HapticAudio 读 wav 字节流做手柄震动波形；Android 无对应手柄 rumble 通道时需桩接"
+  ],
+  "entries": [
+    {
+      "kind": "fmod_bank",
+      "source": "MasterBank.bank",
+      "target": "StreamingAssets/MasterBank.bank",
+      "bytes": 101600960,
+      "sha1": "7236d7f663b5172f1aee94ccc39bfe842fa695da"
+    },
+    {
+      "kind": "fmod_bank",
+      "source": "MasterBank.strings.bank",
+      "target": "StreamingAssets/MasterBank.strings.bank",
+      "bytes": 29530,
+      "sha1": "700911b1b70af9d4c62f93809fa9c8245a050892"
+    },
+    {
+      "kind": "fmod_bank",
+      "source": "VO_logs_english.bank",
+      "target": "StreamingAssets/VO_logs_english.bank",
+      "bytes": 11455008,
+      "sha1": "e72689548db27ef0645500ec3d48814ad6b71d3c"
+    },
+    {
+      "kind": "fmod_bank",
+      "source": "VO_npc_english.bank",
+      "target": "StreamingAssets/VO_npc_english.bank",
+      "bytes": 8180896,
+      "sha1": "4a4154b48990dda8d541984f93ebf61d8bce5770"
+    },
+    {
+      "kind": "fmod_bank",
+      "source": "VO_olof_english.bank",
+      "target": "StreamingAssets/VO_olof_english.bank",
+      "bytes": 2551104,
+      "sha1": "49a21f82c3caab3107057e0278cca841eaa5207f"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/AlfaLand.wav",
+      "target": "StreamingAssets/Haptics/AlfaLand.wav",
+      "bytes": 163844,
+      "sha1": "0d8a01196f725ea96c8885c1c44be0f68f9b55e0"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/AxeHit.wav",
+      "target": "StreamingAssets/Haptics/AxeHit.wav",
+      "bytes": 166192,
+      "sha1": "e522c42bb7a848d0e672055341c5500a4d56fd94"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/BalboaBridge.wav",
+      "target": "StreamingAssets/Haptics/BalboaBridge.wav",
+      "bytes": 604716,
+      "sha1": "256c7cb4e40492b90ccfa6a0461815ac3608610f"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/BossRumble.wav",
+      "target": "StreamingAssets/Haptics/BossRumble.wav",
+      "bytes": 2310712,
+      "sha1": "e5c7a2d9a0a0fd6edc2af1da6f87a3b85299facd"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/BossSmashWall.wav",
+      "target": "StreamingAssets/Haptics/BossSmashWall.wav",
+      "bytes": 421040,
+      "sha1": "d40ad162620762a2ac12a5cec309c70b37b2e566"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/Build.wav",
+      "target": "StreamingAssets/Haptics/Build.wav",
+      "bytes": 60964,
+      "sha1": "d5347ba443e5a20cd17fe677f3294927386e31a3"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/CaravanRocket.wav",
+      "target": "StreamingAssets/Haptics/CaravanRocket.wav",
+      "bytes": 2163756,
+      "sha1": "2fdcd79f4d21dfa02031c30e9e40cecdee3408aa"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/ContainerDrop.wav",
+      "target": "StreamingAssets/Haptics/ContainerDrop.wav",
+      "bytes": 113496,
+      "sha1": "0426a09487963d1a6b08ac256734b6a80805da12"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/DoorExplosion.wav",
+      "target": "StreamingAssets/Haptics/DoorExplosion.wav",
+      "bytes": 632420,
+      "sha1": "02cfde15ed454d4423ab24e39507cd88ac0f6425"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/DrowningHaptics.wav",
+      "target": "StreamingAssets/Haptics/DrowningHaptics.wav",
+      "bytes": 740164,
+      "sha1": "0586b5c439106fc5a9f22e190809e5915802c9a1"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/Dynamite.wav",
+      "target": "StreamingAssets/Haptics/Dynamite.wav",
+      "bytes": 284340,
+      "sha1": "794d64d286d3bbf7a1a8bf74f66b695997f82e38"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/FishBobHaptics.wav",
+      "target": "StreamingAssets/Haptics/FishBobHaptics.wav",
+      "bytes": 124844,
+      "sha1": "af7d258d3597b81ca73131f5a93274b32fac9977"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/Harpoon.wav",
+      "target": "StreamingAssets/Haptics/Harpoon.wav",
+      "bytes": 219680,
+      "sha1": "f097b58f475b4876a8dae8d2c160facd0a6ac77f"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/HookHit.wav",
+      "target": "StreamingAssets/Haptics/HookHit.wav",
+      "bytes": 48792,
+      "sha1": "b416bdea3efaf933a829c0b5a25926a158917d09"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/HungryHaptics.wav",
+      "target": "StreamingAssets/Haptics/HungryHaptics.wav",
+      "bytes": 389544,
+      "sha1": "7a288ea83de3a20fce9acc72bf41018de8485606"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/IceBreak.wav",
+      "target": "StreamingAssets/Haptics/IceBreak.wav",
+      "bytes": 1117880,
+      "sha1": "edc1a3a4e69e104c2fe2690f90f8a04f040c0882"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/LowAir.wav",
+      "target": "StreamingAssets/Haptics/LowAir.wav",
+      "bytes": 270304,
+      "sha1": "6ca81af6bd330feb50cfb1d29e11d4ad2450fce9"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/ReactorError.wav",
+      "target": "StreamingAssets/Haptics/ReactorError.wav",
+      "bytes": 757656,
+      "sha1": "6692bef3c9ac05010c30882308df67cbb37e7d2e"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/SeleneDoor.wav",
+      "target": "StreamingAssets/Haptics/SeleneDoor.wav",
+      "bytes": 2297672,
+      "sha1": "c90305bec0073063c823998d05a8b7c8d7be3588"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/SharkBiteRaftHaptics.wav",
+      "target": "StreamingAssets/Haptics/SharkBiteRaftHaptics.wav",
+      "bytes": 5613552,
+      "sha1": "919a3510a412d5c5a2818bcac7fef9f008244602"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/SharkStabbed.wav",
+      "target": "StreamingAssets/Haptics/SharkStabbed.wav",
+      "bytes": 205232,
+      "sha1": "a17141a3359432c48b5034d47ecf2769b28c7daf"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/Snowmobile.wav",
+      "target": "StreamingAssets/Haptics/Snowmobile.wav",
+      "bytes": 2175972,
+      "sha1": "195a0c3cb1a4069d45c744771c5f341d79f0ef78"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/Splash.wav",
+      "target": "StreamingAssets/Haptics/Splash.wav",
+      "bytes": 81684,
+      "sha1": "4397f11e69dd2d9d0e13095c374e76b01063f0a3"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/TakeDamageHaptics.wav",
+      "target": "StreamingAssets/Haptics/TakeDamageHaptics.wav",
+      "bytes": 131176,
+      "sha1": "f2319f4669e19a421ba0749a0098909f9cd2365b"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/TangaroaDoor.wav",
+      "target": "StreamingAssets/Haptics/TangaroaDoor.wav",
+      "bytes": 1435340,
+      "sha1": "bed1256e47db212b172d88c83fe0ba37393eb20b"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/TangaroaFlood.wav",
+      "target": "StreamingAssets/Haptics/TangaroaFlood.wav",
+      "bytes": 2085792,
+      "sha1": "2a80b731d9382fd72850f77ae2bc0b858681f508"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/TangaroaLaunch.wav",
+      "target": "StreamingAssets/Haptics/TangaroaLaunch.wav",
+      "bytes": 2650316,
+      "sha1": "e4815d138e5ea42257b507b7230056eaa1036f58"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/ThirstyHaptics.wav",
+      "target": "StreamingAssets/Haptics/ThirstyHaptics.wav",
+      "bytes": 745400,
+      "sha1": "63d67603fdabf2bd9fc84a3be7a254b227efbc45"
+    },
+    {
+      "kind": "haptic_wav",
+      "source": "Haptics/Zipline.wav",
+      "target": "StreamingAssets/Haptics/Zipline.wav",
+      "bytes": 4720624,
+      "sha1": "ab130d4856b22adf46bf5ed7bcf59f9d61d34778"
+    }
+  ]
+}
