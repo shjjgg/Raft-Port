@@ -1,0 +1,1038 @@
+[
+ {
+  "blob": "BlockPaint.p0.s0.0.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 90,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.1.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.10.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.11.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 100,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.12.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 91,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.13.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 106,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.14.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.15.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 109,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.16.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.17.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.18.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.19.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.2.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.20.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.21.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.22.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.23.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.24.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.25.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 90,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.26.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.27.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.28.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.29.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.3.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 97,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.30.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.31.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.32.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 95,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.33.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.34.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.35.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.36.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.37.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.38.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.39.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.4.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 90,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.40.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.41.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.42.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.43.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.44.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.45.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.46.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.47.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.48.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.49.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.5.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 100,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.50.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 88,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.51.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.52.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 88,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.53.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.54.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.55.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 95,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.56.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.57.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 95,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.58.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.59.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.6.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.60.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.61.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.62.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.63.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.64.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.65.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.66.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 84,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.67.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 83,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.68.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.69.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.7.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 103,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.70.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.71.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.72.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.73.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "BlockPaint.p0.s0.8.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 91,
+  "err": ""
+ },
+ {
+  "blob": "BlockPaint.p0.s0.9.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 97,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.0.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.1.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 96,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.10.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 98,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.11.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 103,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.12.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.13.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 108,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.14.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 98,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.15.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 112,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.16.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.17.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.18.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.19.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.2.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.20.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.21.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.22.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.23.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.24.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.25.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 87,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.26.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.27.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.28.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.29.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.3.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 100,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.30.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.31.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 91,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.32.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.33.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.34.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.35.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.36.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.37.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.38.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.39.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.4.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 89,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.40.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.41.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.42.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.43.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.44.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.45.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.46.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.47.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.48.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.49.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.5.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 102,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.50.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 87,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.51.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.52.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 87,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.53.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.54.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.55.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 97,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.56.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 92,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.57.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 97,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.58.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.59.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.6.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 93,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.60.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.61.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.62.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.63.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.64.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.65.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.66.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 88,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.67.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 87,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.68.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 102,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.69.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 101,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.7.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 106,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.70.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.71.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.72.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.73.dxbc",
+  "stage": "Fragment",
+  "ok": false,
+  "lines": 0,
+  "err": "<empty>"
+ },
+ {
+  "blob": "Vegetation.p0.s0.8.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 94,
+  "err": ""
+ },
+ {
+  "blob": "Vegetation.p0.s0.9.dxbc",
+  "stage": "Fragment",
+  "ok": true,
+  "lines": 99,
+  "err": ""
+ }
+]

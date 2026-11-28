@@ -5,8 +5,8 @@
 import struct, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OPS = {int(k): v for k, v in json.load(open(os.path.join(HERE, "ref/opcodes.json"))).items()}
-OT = {int(k): v for k, v in json.load(open(os.path.join(HERE, "ref/operands.json"))).items()}
+OPS = {int(k): v for k, v in json.load(open(os.path.join(HERE, "opcodes.json"))).items()}
+OT = {int(k): v for k, v in json.load(open(os.path.join(HERE, "operands.json"))).items()}
 SWZ = "xyzw"
 MASK = "xyzw"
 

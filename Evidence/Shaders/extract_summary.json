@@ -1,0 +1,16 @@
+[
+ {
+  "name": " BlockPaint",
+  "props": 35,
+  "dxbc": 74,
+  "platforms": 1,
+  "file": "sharedassets0.assets"
+ },
+ {
+  "name": "Vegetation",
+  "props": 16,
+  "dxbc": 74,
+  "platforms": 1,
+  "file": "sharedassets0.assets"
+ }
+]

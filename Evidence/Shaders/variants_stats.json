@@ -1,0 +1,758 @@
+{
+ "BlockPaint": {
+  "count": 74,
+  "max": 411,
+  "sum": 12519,
+  "raw_fallback_total": 0,
+  "rows": [
+   {
+    "file": "BlockPaint.p0.s0.0.dxbc",
+    "instructions": 81,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.1.dxbc",
+    "instructions": 90,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.10.dxbc",
+    "instructions": 93,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.11.dxbc",
+    "instructions": 103,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.12.dxbc",
+    "instructions": 88,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.13.dxbc",
+    "instructions": 120,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.14.dxbc",
+    "instructions": 93,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.15.dxbc",
+    "instructions": 125,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.16.dxbc",
+    "instructions": 358,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.17.dxbc",
+    "instructions": 388,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.18.dxbc",
+    "instructions": 375,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.19.dxbc",
+    "instructions": 407,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.2.dxbc",
+    "instructions": 86,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.20.dxbc",
+    "instructions": 356,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.21.dxbc",
+    "instructions": 392,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.22.dxbc",
+    "instructions": 375,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.23.dxbc",
+    "instructions": 411,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.24.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.25.dxbc",
+    "instructions": 77,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.26.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.27.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.28.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.29.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.3.dxbc",
+    "instructions": 95,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.30.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.31.dxbc",
+    "instructions": 81,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.32.dxbc",
+    "instructions": 88,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.33.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.34.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.35.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.36.dxbc",
+    "instructions": 83,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.37.dxbc",
+    "instructions": 273,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.38.dxbc",
+    "instructions": 260,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.39.dxbc",
+    "instructions": 282,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.4.dxbc",
+    "instructions": 81,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.40.dxbc",
+    "instructions": 277,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.41.dxbc",
+    "instructions": 268,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.42.dxbc",
+    "instructions": 306,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.43.dxbc",
+    "instructions": 349,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.44.dxbc",
+    "instructions": 281,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.45.dxbc",
+    "instructions": 289,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.46.dxbc",
+    "instructions": 301,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.47.dxbc",
+    "instructions": 314,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.48.dxbc",
+    "instructions": 305,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.49.dxbc",
+    "instructions": 318,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.5.dxbc",
+    "instructions": 111,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.50.dxbc",
+    "instructions": 79,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.51.dxbc",
+    "instructions": 88,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.52.dxbc",
+    "instructions": 79,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.53.dxbc",
+    "instructions": 88,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.54.dxbc",
+    "instructions": 86,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.55.dxbc",
+    "instructions": 96,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.56.dxbc",
+    "instructions": 86,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.57.dxbc",
+    "instructions": 96,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.58.dxbc",
+    "instructions": 213,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.59.dxbc",
+    "instructions": 249,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.6.dxbc",
+    "instructions": 86,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.60.dxbc",
+    "instructions": 212,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.61.dxbc",
+    "instructions": 248,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.62.dxbc",
+    "instructions": 211,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.63.dxbc",
+    "instructions": 250,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.64.dxbc",
+    "instructions": 210,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.65.dxbc",
+    "instructions": 249,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.66.dxbc",
+    "instructions": 101,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.67.dxbc",
+    "instructions": 97,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.68.dxbc",
+    "instructions": 109,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.69.dxbc",
+    "instructions": 105,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.7.dxbc",
+    "instructions": 116,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.70.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.71.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.72.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.73.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.8.dxbc",
+    "instructions": 88,
+    "raw_fallback": 0
+   },
+   {
+    "file": "BlockPaint.p0.s0.9.dxbc",
+    "instructions": 98,
+    "raw_fallback": 0
+   }
+  ]
+ },
+ "Vegetation": {
+  "count": 74,
+  "max": 280,
+  "sum": 8592,
+  "raw_fallback_total": 0,
+  "rows": [
+   {
+    "file": "Vegetation.p0.s0.0.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.1.dxbc",
+    "instructions": 89,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.10.dxbc",
+    "instructions": 92,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.11.dxbc",
+    "instructions": 102,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.12.dxbc",
+    "instructions": 87,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.13.dxbc",
+    "instructions": 119,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.14.dxbc",
+    "instructions": 92,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.15.dxbc",
+    "instructions": 124,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.16.dxbc",
+    "instructions": 224,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.17.dxbc",
+    "instructions": 256,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.18.dxbc",
+    "instructions": 243,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.19.dxbc",
+    "instructions": 275,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.2.dxbc",
+    "instructions": 85,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.20.dxbc",
+    "instructions": 227,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.21.dxbc",
+    "instructions": 261,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.22.dxbc",
+    "instructions": 246,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.23.dxbc",
+    "instructions": 280,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.24.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.25.dxbc",
+    "instructions": 74,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.26.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.27.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.28.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.29.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.3.dxbc",
+    "instructions": 94,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.30.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.31.dxbc",
+    "instructions": 78,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.32.dxbc",
+    "instructions": 85,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.33.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.34.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.35.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.36.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.37.dxbc",
+    "instructions": 139,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.38.dxbc",
+    "instructions": 126,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.39.dxbc",
+    "instructions": 148,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.4.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.40.dxbc",
+    "instructions": 143,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.41.dxbc",
+    "instructions": 134,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.42.dxbc",
+    "instructions": 172,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.43.dxbc",
+    "instructions": 215,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.44.dxbc",
+    "instructions": 145,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.45.dxbc",
+    "instructions": 153,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.46.dxbc",
+    "instructions": 167,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.47.dxbc",
+    "instructions": 180,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.48.dxbc",
+    "instructions": 171,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.49.dxbc",
+    "instructions": 184,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.5.dxbc",
+    "instructions": 110,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.50.dxbc",
+    "instructions": 78,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.51.dxbc",
+    "instructions": 87,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.52.dxbc",
+    "instructions": 78,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.53.dxbc",
+    "instructions": 87,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.54.dxbc",
+    "instructions": 85,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.55.dxbc",
+    "instructions": 95,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.56.dxbc",
+    "instructions": 85,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.57.dxbc",
+    "instructions": 95,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.58.dxbc",
+    "instructions": 78,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.59.dxbc",
+    "instructions": 117,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.6.dxbc",
+    "instructions": 85,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.60.dxbc",
+    "instructions": 77,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.61.dxbc",
+    "instructions": 116,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.62.dxbc",
+    "instructions": 81,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.63.dxbc",
+    "instructions": 121,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.64.dxbc",
+    "instructions": 80,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.65.dxbc",
+    "instructions": 120,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.66.dxbc",
+    "instructions": 97,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.67.dxbc",
+    "instructions": 93,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.68.dxbc",
+    "instructions": 105,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.69.dxbc",
+    "instructions": 101,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.7.dxbc",
+    "instructions": 115,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.70.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.71.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.72.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.73.dxbc",
+    "instructions": 13,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.8.dxbc",
+    "instructions": 87,
+    "raw_fallback": 0
+   },
+   {
+    "file": "Vegetation.p0.s0.9.dxbc",
+    "instructions": 97,
+    "raw_fallback": 0
+   }
+  ]
+ }
+}
