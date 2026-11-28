@@ -1,0 +1,26 @@
+{
+  "level": "level2",
+  "externals": [
+    "<FileIdentifier(globalgamemanagers.assets)>",
+    "<FileIdentifier(resources.assets)>",
+    "<FileIdentifier(sharedassets0.assets)>",
+    "<FileIdentifier(sharedassets2.assets)>",
+    "<FileIdentifier(Library/unity default resources)>"
+  ],
+  "closure": {
+    "GameObject": 48,
+    "Transform": 48,
+    "MonoBehaviour(unreadable)": 28,
+    "MeshFilter": 25,
+    "MeshRenderer": 25,
+    "BoxCollider": 18,
+    "MonoBehaviour": 17,
+    "Mesh": 14,
+    "LODGroup": 12,
+    "CapsuleCollider": 4,
+    "Material": 4,
+    "MonoScript": 3,
+    "LightingSettings": 1,
+    "missing": 1
+  }
+}
