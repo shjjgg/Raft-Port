@@ -241,14 +241,12 @@ public static class PortAndroidProbe
         var mapId = new Dictionary<string, long>();
         var sb = new StringBuilder("{\n");
         int n = 0;
-        foreach (string dll in Directory.GetFiles("Assets/Plugins", "*.dll", SearchOption.AllDirectories))
+        foreach (string guid in AssetDatabase.FindAssets("t:MonoScript", new[] { "Assets", "Packages" }))
         {
-            UnityEngine.Object[] objs;
-            try { objs = AssetDatabase.LoadAllAssetsAtPath(dll); }
-            catch { continue; }
-            foreach (var o in objs)
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (string.IsNullOrEmpty(path)) continue;
+            var ms = AssetDatabase.LoadAssetAtPath<MonoScript>(path);
             {
-                var ms = o as MonoScript;
                 if (ms == null) continue;
                 string g; long lid;
                 if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(ms, out g, out lid)) continue;
