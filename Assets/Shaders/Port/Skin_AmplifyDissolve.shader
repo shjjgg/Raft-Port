@@ -33,6 +33,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Skin_AmplifyDissolve.p0.0.Vertex + Skin_AmplifyDissolve.p0.16.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -43,7 +45,6 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _ProjectionParams : packoffset(c5);
         };
         
         cbuffer UnityPerDraw : register(b2)
@@ -53,7 +54,6 @@ SubShader
         
         cbuffer UnityPerFrame : register(b3)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -86,28 +86,15 @@ SubShader
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityReflectionProbes : register(b3)
         {
-        	float4 unity_SpecCube0_BoxMax : packoffset(c0);
-        	float4 unity_SpecCube0_BoxMin : packoffset(c1);
-        	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
-        	float4 unity_SpecCube0_HDR : packoffset(c3);
-        	float4 unity_SpecCube1_BoxMax : packoffset(c4);
-        	float4 unity_SpecCube1_BoxMin : packoffset(c5);
-        	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
-        	float4 unity_SpecCube1_HDR : packoffset(c7);
         };
         
         cbuffer UnityProbeVolume : register(b4)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -129,7 +116,6 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t6;
         SamplerState sampler_t4;
-        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -282,6 +268,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Skin_AmplifyDissolve.p0.20.Vertex + Skin_AmplifyDissolve.p0.37.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -318,13 +306,10 @@ SubShader
         float4 _uCB4_6;
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _ProjectionParams : packoffset(c5);
         };
         
         cbuffer UnityPerDraw : register(b2)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         	float4 unity_WorldTransformParams : packoffset(c9);
         };
         
@@ -372,16 +357,11 @@ SubShader
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityProbeVolume : register(b2)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -404,9 +384,8 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t6;
         SamplerState sampler_t4;
-        float4x4 unity_ObjectToWorld;
         
-        float4 vert(VS_IN i) : SV_Target
+        float4 vert(VS_IN i) : SV_Position
         {
         	float3 t0 = _pad_cb0[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
         	float t1 = 1 / length(t0);
@@ -604,6 +583,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Skin_AmplifyDissolve.p0.50.Vertex + Skin_AmplifyDissolve.p0.52.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -612,12 +593,10 @@ SubShader
         float4 _pad_cb4[64];
         cbuffer UnityPerCamera : register(b0)
         {
-        	float4 _ProjectionParams : packoffset(c5);
         };
         
         cbuffer UnityLighting : register(b1)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         };
         
         cbuffer UnityShadows : register(b2)
@@ -627,14 +606,11 @@ SubShader
         
         cbuffer UnityPerDraw : register(b3)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         	float4 unity_WorldTransformParams : packoffset(c9);
         };
         
         cbuffer UnityPerFrame : register(b4)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -666,7 +642,6 @@ SubShader
         	float4 texcoord5 : TEXCOORD5;
         };
         SamplerState sampler_t0;
-        float4x4 unity_ObjectToWorld;
         
         VS_OUT vert(VS_IN i)
         {

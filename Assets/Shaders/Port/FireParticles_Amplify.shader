@@ -32,6 +32,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: FireParticles_Amplify.p0.0.Vertex + FireParticles_Amplify.p0.4.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -63,8 +65,6 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _Time : packoffset(c0);
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         struct PS_IN

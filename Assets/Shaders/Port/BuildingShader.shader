@@ -22,6 +22,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.0.Vertex + BuildingShader.p0.16.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -56,33 +58,19 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityReflectionProbes : register(b3)
         {
-        	float4 unity_SpecCube0_BoxMax : packoffset(c0);
-        	float4 unity_SpecCube0_BoxMin : packoffset(c1);
-        	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
-        	float4 unity_SpecCube0_HDR : packoffset(c3);
-        	float4 unity_SpecCube1_BoxMax : packoffset(c4);
-        	float4 unity_SpecCube1_BoxMin : packoffset(c5);
-        	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
-        	float4 unity_SpecCube1_HDR : packoffset(c7);
         };
         
         cbuffer UnityProbeVolume : register(b4)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -96,7 +84,6 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t0;
         SamplerState sampler_t1;
-        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -190,6 +177,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.20.Vertex + BuildingShader.p0.37.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -219,8 +208,6 @@ SubShader
         float4 _uCB4_6;
         cbuffer UnityPerDraw : register(b0)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         };
         
         cbuffer UnityPerFrame : register(b1)
@@ -237,21 +224,15 @@ SubShader
         };
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityProbeVolume : register(b2)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -265,9 +246,8 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t0;
         SamplerState sampler_t1;
-        float4x4 unity_ObjectToWorld;
         
-        float4 vert(VS_IN i) : SV_Target
+        float4 vert(VS_IN i) : SV_Position
         {
         	float3 t0 = _pad_cb1[4].xyz - i.texcoord1;
         	float t1 = 1 / length(t0);
@@ -379,6 +359,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.50.Vertex + BuildingShader.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -407,7 +389,6 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         
@@ -471,12 +452,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.62.Vertex + BuildingShader.p0.68.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         cbuffer UnityLighting : register(b0)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         };
         
         cbuffer UnityShadows : register(b1)

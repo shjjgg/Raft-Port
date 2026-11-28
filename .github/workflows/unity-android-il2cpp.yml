@@ -84,6 +84,21 @@ jobs:
         with:
           fetch-depth: 0
 
+      # 场景二进制注入：png(4.1G)/obj(3.6G) 与 level29/30/34 三个 >100MB 场景
+      # 单文件超 GitHub 100MB 硬限，只能走 Release 分卷。未注入则材质缺纹理、MeshRenderer 缺网格。
+      - name: 注入场景二进制资产（Release 分卷）
+        if: vars.ASSET_PACK_TAG != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ vars.ASSET_PACK_TAG }}
+        run: |
+          mkdir -p AssetPack
+          gh release download "$TAG" --repo "${{ github.repository }}" \
+            --pattern 'scenes-pack.tar.part*' --dir AssetPack
+          cat AssetPack/scenes-pack.tar.part* | tar -xf - -C .
+          echo "注入文件数: $(find Assets/ScenesExport -name '*.png' -o -name '*.obj' | wc -l)"
+          echo "大场景: $(ls Assets/ScenesExport/level30/*.unity Assets/ScenesExport/level34/*.unity 2>/dev/null | wc -l)"
+
       - name: 许可注入自检（只打印形态，不打印内容）
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}

@@ -41,6 +41,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.0.Vertex + GlobalVertexAnimation.p0.16.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -61,7 +63,6 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _Time : packoffset(c0);
         };
         
         cbuffer UnityPerDraw : register(b2)
@@ -71,8 +72,6 @@ SubShader
         
         cbuffer UnityPerFrame : register(b3)
         {
-        	row_major float4x4 unity_MatrixV : packoffset(c9);
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -106,28 +105,15 @@ SubShader
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityReflectionProbes : register(b3)
         {
-        	float4 unity_SpecCube0_BoxMax : packoffset(c0);
-        	float4 unity_SpecCube0_BoxMin : packoffset(c1);
-        	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
-        	float4 unity_SpecCube0_HDR : packoffset(c3);
-        	float4 unity_SpecCube1_BoxMax : packoffset(c4);
-        	float4 unity_SpecCube1_BoxMin : packoffset(c5);
-        	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
-        	float4 unity_SpecCube1_HDR : packoffset(c7);
         };
         
         cbuffer UnityProbeVolume : register(b4)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -149,8 +135,6 @@ SubShader
         SamplerState sampler_t6;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
-        float4 unity_ProbeVolumeParams;
-        float4 _Time;
         
         VS_OUT vert(VS_IN i)
         {
@@ -280,6 +264,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.20.Vertex + GlobalVertexAnimation.p0.37.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -316,13 +302,10 @@ SubShader
         float4 _uCB6_1[64];
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _Time : packoffset(c0);
         };
         
         cbuffer UnityPerDraw : register(b2)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         	float4 unity_WorldTransformParams : packoffset(c9);
         };
         
@@ -357,16 +340,11 @@ SubShader
         };
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityProbeVolume : register(b2)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -394,13 +372,8 @@ SubShader
         float _GlobalWindspeed;
         float _Global_Waves;
         float _Waves;
-        float4x4 unity_ObjectToWorld;
-        float4 _Time;
-        float _GlobalWindspeed;
-        float _Global_Waves;
-        float _Waves;
         
-        float4 vert(VS_IN i) : SV_Target
+        float4 vert(VS_IN i) : SV_Position
         {
         	float t9 = 0.300000012 * (sin(2 * _Time.y) + 1) + 0.200000003;
         	float t10 = saturate(-0.125 * (i.texcoord4 - _pad_cb0[5].y - 6) + 1);
@@ -549,6 +522,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.50.Vertex + GlobalVertexAnimation.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -568,7 +543,6 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _Time : packoffset(c0);
         };
         
         cbuffer UnityPerDraw : register(b2)
@@ -578,8 +552,6 @@ SubShader
         
         cbuffer UnityPerFrame : register(b3)
         {
-        	row_major float4x4 unity_MatrixV : packoffset(c9);
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -630,7 +602,6 @@ SubShader
         SamplerState sampler_t0;
         SamplerState sampler_t2;
         SamplerState sampler_t3;
-        float4 _Time;
         
         VS_OUT vert(VS_IN i)
         {
@@ -702,6 +673,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.62.Vertex + GlobalVertexAnimation.p0.70.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -717,12 +690,10 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _Time : packoffset(c0);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         };
         
         cbuffer UnityShadows : register(b3)
@@ -764,7 +735,6 @@ SubShader
         SamplerState sampler_t0;
         SamplerState sampler_t2;
         SamplerState sampler_t3;
-        float4 _Time;
         
         VS_OUT vert(VS_IN i)
         {

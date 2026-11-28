@@ -23,6 +23,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Particle.p0.0.Vertex + Particle.p0.6.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -64,10 +66,6 @@ SubShader
         
         cbuffer UnityProbeVolume : register(b2)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -81,7 +79,6 @@ SubShader
         };
         SamplerState sampler_t1;
         SamplerState sampler_t0;
-        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -127,6 +124,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Particle.p0.8.Vertex + Particle.p0.15.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -137,8 +136,6 @@ SubShader
         float4 _uCB1_46;
         cbuffer UnityPerDraw : register(b1)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         };
         
         cbuffer UnityPerFrame : register(b2)
@@ -162,10 +159,6 @@ SubShader
         
         cbuffer UnityProbeVolume : register(b2)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -180,9 +173,8 @@ SubShader
         SamplerState sampler_t1;
         SamplerState sampler_t0;
         SamplerState sampler_t2;
-        float4 unity_ProbeVolumeParams;
         
-        float4 vert(VS_IN i) : SV_Target
+        float4 vert(VS_IN i) : SV_Position
         {
         	float4 t0;
         	if (_pad_cb1[0].x == 1) {

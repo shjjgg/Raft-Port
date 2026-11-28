@@ -31,6 +31,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlassWater.p0.0.Vertex + GlassWater.p0.6.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -46,7 +48,6 @@ SubShader
         
         cbuffer UnityPerFrame : register(b2)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -75,33 +76,19 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityReflectionProbes : register(b3)
         {
-        	float4 unity_SpecCube0_BoxMax : packoffset(c0);
-        	float4 unity_SpecCube0_BoxMin : packoffset(c1);
-        	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
-        	float4 unity_SpecCube0_HDR : packoffset(c3);
-        	float4 unity_SpecCube1_BoxMax : packoffset(c4);
-        	float4 unity_SpecCube1_BoxMin : packoffset(c5);
-        	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
-        	float4 unity_SpecCube1_HDR : packoffset(c7);
         };
         
         cbuffer UnityProbeVolume : register(b4)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -119,7 +106,6 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -230,6 +216,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlassWater.p0.8.Vertex + GlassWater.p0.15.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -265,13 +253,10 @@ SubShader
         float4 _uCB4_6;
         cbuffer UnityPerDraw : register(b1)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         };
         
         cbuffer UnityPerFrame : register(b2)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         Texture2D _t0;
         Texture2D _t1;
@@ -289,21 +274,15 @@ SubShader
         };
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         	float4 unity_OcclusionMaskSelector : packoffset(c46);
         };
         
         cbuffer UnityProbeVolume : register(b3)
         {
-        	float4 unity_ProbeVolumeParams : packoffset(c0);
-        	row_major float4x4 unity_ProbeVolumeWorldToObject : packoffset(c1);
-        	float3 unity_ProbeVolumeSizeInv : packoffset(c5);
-        	float3 unity_ProbeVolumeMin : packoffset(c6);
         };
         
         struct PS_IN
@@ -322,9 +301,8 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float4 unity_ProbeVolumeParams;
         
-        float4 vert(VS_IN i) : SV_Target
+        float4 vert(VS_IN i) : SV_Position
         {
         	float2 t3 = i.texcoord * _uCB0_5.xy + _uCB0_5.zw;
         	float2 t4 = i.texcoord * _uCB0_8.xy + _uCB0_8.zw;
@@ -466,6 +444,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: GlassWater.p0.20.Vertex + GlassWater.p0.22.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -473,7 +453,6 @@ SubShader
         float4 _pad_cb3[64];
         cbuffer UnityLighting : register(b0)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         };
         
         cbuffer UnityShadows : register(b1)
@@ -483,14 +462,11 @@ SubShader
         
         cbuffer UnityPerDraw : register(b2)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         	float4 unity_WorldTransformParams : packoffset(c9);
         };
         
         cbuffer UnityPerFrame : register(b3)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -515,7 +491,6 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         struct PS_IN
@@ -529,7 +504,6 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t0;
         SamplerState sampler_t1;
-        float4x4 unity_ObjectToWorld;
         
         VS_OUT vert(VS_IN i)
         {

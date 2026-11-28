@@ -1,0 +1,33 @@
+{
+  "note": "png/obj 本体与 level29/30/34 大场景；CI 下载分卷 cat 合并后 tar -x 到仓库根",
+  "files": 12175,
+  "raw_bytes": 8563742720,
+  "volumes": [
+    {
+      "name": "scenes-pack.tar.part00",
+      "bytes": 1992294400,
+      "sha256": "dbed0e9408907a6a976c4da5bf6719b4f97f82ced51d94b595b9eac97f1f4d14"
+    },
+    {
+      "name": "scenes-pack.tar.part01",
+      "bytes": 1992294400,
+      "sha256": "b7399c9de76cdc0c78d786948a89aa8adee3e13ad7b58f7b3a1d6a78c8254694"
+    },
+    {
+      "name": "scenes-pack.tar.part02",
+      "bytes": 1992294400,
+      "sha256": "cc8225676e0b4db296b3b65dac6d5d144b96cb19eca4fd145348d2b4cebc758b"
+    },
+    {
+      "name": "scenes-pack.tar.part03",
+      "bytes": 1992294400,
+      "sha256": "c3cb7549b4b6314d7cbecc2c2c0076a8f7e39437d9c6ab0e4bf00d4ff2443d7a"
+    },
+    {
+      "name": "scenes-pack.tar.part04",
+      "bytes": 594565120,
+      "sha256": "2e981a9b0240e720ca181c81700af1ed5ea4dd2c5d2f0de35d7b6f7fd4c65814"
+    }
+  ],
+  "restore_hint": "cat AssetPack/scenes-pack.tar.part* | tar -xf - -C ."
+}

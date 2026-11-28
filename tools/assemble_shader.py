@@ -45,6 +45,45 @@ def tags_list(t):
     return [(k, v) for k, v in t]
 
 
+UNITY_BUILTIN = [
+    "unity_ObjectToWorld", "unity_WorldToObject", "unity_MatrixVP", "unity_MatrixV",
+    "unity_MatrixInvV", "unity_MatrixP", "unity_MatrixInvP", "unity_MatrixITMV",
+    "unity_ProbeVolumeParams", "unity_ProbeVolumeWorldToObject", "unity_ProbeVolumeSizeInv",
+    "unity_ProbeVolumeMin", "unity_LightmapST", "unity_DynamicLightmapST",
+    "unity_SHAr", "unity_SHAg", "unity_SHAb", "unity_SHBr", "unity_SHBg", "unity_SHBb",
+    "unity_SHC", "unity_SpecCube0_HDR", "unity_SpecCube1_HDR", "unity_SpecCube0_BoxMin",
+    "unity_SpecCube0_BoxMax", "unity_SpecCube0_ProbePosition", "unity_SpecCube1_BoxMin",
+    "unity_SpecCube1_BoxMax", "unity_SpecCube1_ProbePosition",
+    "glstate_matrix_projection", "glstate_matrix_modelview0", "glstate_lightmodel_ambient",
+    "_LightColor0", "_LightMatrix0", "_WorldSpaceCameraPos", "_WorldSpaceLightPos0",
+    "_ProjectionParams", "_ScreenParams", "_ZBufferParams", "_Time", "_SpecColor",
+]
+_BUILTIN_RE = "|".join(re.escape(n) for n in UNITY_BUILTIN)
+_DECL_RE = re.compile(
+    r"(?m)^[ \t]*(?:row_major[ \t]+|column_major[ \t]+)?(?:float|half|int|uint|fixed)"
+    r"(?:[1-4](?:x[1-4])?)?[ \t]+(?P<name>" + _BUILTIN_RE + r")[ \t]*(?::[ \t]*[^;\n]+)?;[ \t]*\n?"
+)
+
+
+def strip_builtin_decls(text):
+    """剥离反编译产物自带的 Unity 内置 uniform 声明。
+
+    这些值由 UnityCG.cginc / UnityShaderVariables.cginc 在 UnityPerDraw/PerCamera 等
+    常量缓冲里提供，Vulkan 后端会正确填充；重复声明会直接 redefinition 报错。
+    """
+    text = _DECL_RE.sub("", text)
+    # 剥空 cbuffer 块（成员全被剥掉后留着 `cbuffer X { }` 同样报错）
+    return re.sub(r"(?ms)^[ \t]*cbuffer[ \t]+\w+[ \t]*\{\s*\}\s*;?[ \t]*\n?", "", text)
+
+
+def fix_vertex_semantics(vs):
+    """顶点入口的返回语义必须是 SV_Position；反编译把 VS 的 SV_Position 原样写成 SV_Target。"""
+    m = re.search(r"(?m)^[ \t]*([\w<>]+)[ \t]+vert[ \t]*\([^)]*\)[ \t]*:[ \t]*SV_Target\d*", vs)
+    if m:
+        vs = vs[:m.start()] + re.sub(r"SV_Target\d*", "SV_Position", vs[m.start():m.end()]) + vs[m.end():]
+    return vs
+
+
 def prepare(raw_vs, raw_ps, props=None):
     """返回 (prologue, vs_body, ps_body)。逻辑与 hlsl_to_shaderlab 保持一致。"""
     pat = r"(?m)^\s*(?:[\w<>]+|[^\s]+)\s+main\s*\("
@@ -164,32 +203,13 @@ def prepare(raw_vs, raw_ps, props=None):
             continue
         prologue += f"\nfloat {nm};"
     # Unity 内置变量（引擎每帧提供，类型按 Unity 文档固定），缺声明时补
-    UNITY_BI = {"unity_ObjectToWorld": "float4x4", "unity_WorldToObject": "float4x4",
-                "unity_MatrixVP": "float4x4", "unity_MatrixV": "float4x4",
-                "unity_ProbeVolumeWorldToObject": "float4x4",
-                "unity_ProbeVolumeParams": "float4", "_LightColor0": "float4",
-                "glstate_lightmodel_ambient": "float4", "_Time": "float4"}
-    for nm, ty in UNITY_BI.items():
-        if re.search(rf"\b{nm}\b", vs + ps) and not re.search(rf"(?m)^\s*{ty}\s+{nm}\s*;", prologue):
-            prologue += f"\n{ty} {nm};"
-    # m_PropInfo 里没有、但反编译体在用的 `_Xxx`：可能是 cginc 里的全局开关，先按标量声明（不赋常量值）
-    for nm in sorted(set(re.findall(r"\b_[A-Za-z]\w*\b", vs + ps))):
-        if re.match(r"_(pad|uCB|t\d|s\d)", nm) or nm in declared:
-            continue
-        if re.search(rf"(?m)^\s*[^/]\b{nm}\s*;", prologue) or re.search(rf"sampler_{nm.lstrip('_')}", prologue):
-            continue
-        prologue += f"\nfloat {nm};"
-    # Unity 内置变量（引擎每帧提供，类型按 Unity 文档固定），缺声明时补
-    UNITY_BI = {"unity_ObjectToWorld": "float4x4", "unity_WorldToObject": "float4x4",
-                "unity_MatrixVP": "float4x4", "unity_MatrixV": "float4x4",
-                "unity_ProbeVolumeWorldToObject": "float4x4",
-                "unity_ProbeVolumeParams": "float4", "_LightColor0": "float4",
-                "glstate_lightmodel_ambient": "float4"}
-    for nm, ty in UNITY_BI.items():
-        if re.search(rf"\b{nm}\b", vs + ps) and not re.search(rf"(?m)^\s*{ty}\s+{nm}\s*;", prologue):
-            prologue += f"\n{ty} {nm};"
+    # Unity 内置 uniform（unity_ObjectToWorld / unity_ProbeVolumeParams / _Time ...）
+    # 由 UnityCG.cginc 在 UnityPerDraw 等常量缓冲里提供，Vulkan 后端会正确填充；
+    # 反编译产物自带同名声明，必须剥离，否则 redefinition 直接编译失败。
+    prologue = strip_builtin_decls(prologue)
     vs = H.clean_body(re.sub(r"\bmain\s*\(", "vert(", vs, count=1))
     ps = H.clean_body(re.sub(r"\bmain\s*\(", "frag(", ps, count=1))
+    vs = fix_vertex_semantics(vs)
     return prologue, vs, ps
 
 
@@ -317,9 +337,9 @@ def main():
             for line in pass_state_lines(pa.get("state") or {}):
                 body.append(line)
             body += ["        HLSLPROGRAM", "        #pragma vertex vert", "        #pragma fragment frag",
+                     "        #pragma target 3.0",
+                     '        #include "UnityCG.cginc"',
                      f"        // 变体来源: {vs_f.stem} + {ps_f.stem}"]
-            if re.search(r"\bglstate_lightmodel_ambient\b", vs + ps):
-                body.append("        float4 glstate_lightmodel_ambient;")
             pads = sorted(set(re.findall(r"_pad(?:_cb\d+)?", vs + ps)))
             for pad in pads:
                 body.append(f"        float4 {pad}[64];")

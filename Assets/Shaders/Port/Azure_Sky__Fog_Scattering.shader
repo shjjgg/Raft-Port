@@ -19,6 +19,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Azure_Sky__Fog_Scattering.p0.0.Vertex + Azure_Sky__Fog_Scattering.p0.2.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -46,12 +48,10 @@ SubShader
         float4 _uCB0_9;
         cbuffer UnityPerDraw : register(b1)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
         };
         
         cbuffer UnityPerFrame : register(b2)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -71,9 +71,6 @@ SubShader
         Texture2D _t1;
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
-        	float4 _ProjectionParams : packoffset(c5);
-        	float4 _ZBufferParams : packoffset(c7);
         };
         
         struct PS_IN
@@ -85,7 +82,6 @@ SubShader
         };
         SamplerState sampler_t1;
         SamplerState sampler_t0;
-        float4x4 unity_ObjectToWorld;
         
         VS_OUT vert(VS_IN i)
         {

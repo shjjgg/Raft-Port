@@ -18,6 +18,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Azure_Sky__Pixel_Dynamic_Cloud.p0.0.Vertex + Azure_Sky__Pixel_Dynamic_Cloud.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
@@ -36,18 +38,14 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float4 _Time : packoffset(c0);
         };
         
         cbuffer UnityPerDraw : register(b2)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         };
         
         cbuffer UnityPerFrame : register(b3)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_OUT
@@ -83,11 +81,6 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float _Azure_Pi14;
-        float _Azure_Pi316;
-        float _Azure_Scattering;
-        float _Azure_SunsetColorMode;
-        float4x4 unity_ObjectToWorld;
         float _Azure_Pi14;
         float _Azure_Pi316;
         float _Azure_Scattering;

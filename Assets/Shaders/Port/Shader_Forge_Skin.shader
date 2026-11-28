@@ -26,20 +26,18 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_Skin.p0.0.Vertex + Shader_Forge_Skin.p0.8.Fragment
-        float4 glstate_lightmodel_ambient;
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb4[64];
         cbuffer UnityPerDraw : register(b0)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         };
         
         cbuffer UnityPerFrame : register(b1)
         {
-        	row_major float4x4 unity_MatrixVP : packoffset(c17);
         };
         
         struct VS_IN
@@ -68,24 +66,14 @@ SubShader
         
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         };
         
         cbuffer UnityReflectionProbes : register(b4)
         {
-        	float4 unity_SpecCube0_BoxMax : packoffset(c0);
-        	float4 unity_SpecCube0_BoxMin : packoffset(c1);
-        	float4 unity_SpecCube0_ProbePosition : packoffset(c2);
-        	float4 unity_SpecCube0_HDR : packoffset(c3);
-        	float4 unity_SpecCube1_BoxMax : packoffset(c4);
-        	float4 unity_SpecCube1_BoxMin : packoffset(c5);
-        	float4 unity_SpecCube1_ProbePosition : packoffset(c6);
-        	float4 unity_SpecCube1_HDR : packoffset(c7);
         };
         
         struct PS_IN
@@ -103,8 +91,6 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t2;
         SamplerState sampler_t3;
-        float4x4 unity_ObjectToWorld;
-        float4 glstate_lightmodel_ambient;
         
         VS_OUT vert(VS_IN i)
         {
@@ -201,6 +187,8 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_Skin.p0.12.Vertex + Shader_Forge_Skin.p0.23.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
@@ -219,8 +207,6 @@ SubShader
         float4 _uCB2_20;
         cbuffer UnityPerDraw : register(b0)
         {
-        	row_major float4x4 unity_ObjectToWorld : packoffset(c0);
-        	row_major float4x4 unity_WorldToObject : packoffset(c4);
         };
         
         cbuffer UnityPerFrame : register(b1)
@@ -252,12 +238,10 @@ SubShader
         Texture2D _t4;
         cbuffer UnityPerCamera : register(b1)
         {
-        	float3 _WorldSpaceCameraPos : packoffset(c4);
         };
         
         cbuffer UnityLighting : register(b2)
         {
-        	float4 _WorldSpaceLightPos0 : packoffset(c0);
         };
         
         struct PS_IN
@@ -275,7 +259,6 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float4x4 unity_ObjectToWorld;
         
         VS_OUT vert(VS_IN i)
         {
