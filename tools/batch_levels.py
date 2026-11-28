@@ -39,15 +39,13 @@ def one(level):
                      "--typetree-dir", "../Raft/Game/Raft_Data/Managed",
                      "--scripts", "Assets/Scripts/Assembly-CSharp"], log)
     steps["yaml"] = {"code": code, "s": sec}
-    # 生成器把场景写进 <out>/<level>/，搬到 <out>/
-    nested = d / level
-    if nested.is_dir():
-        for f in ("refs_intended.json", "scene_summary.json"):
-            if (nested / f).exists():
-                shutil.copy2(nested / f, d / f)
-        if (nested / level).exists():
-            shutil.copy2(nested / level, d / f"{level}.unity")
-        shutil.rmtree(nested, ignore_errors=True)
+    # 生成器直接写 <out>/<level>/<name>.unity；老版本遗留的嵌套目录与无扩展名文件在此清掉
+    stray = d / level
+    if stray.is_dir():
+        shutil.rmtree(stray, ignore_errors=True)
+    noext = d / level
+    if noext.is_file() and not (d / f"{level}.unity").exists():
+        noext.rename(d / f"{level}.unity")
     code, sec = run([sys.executable, "tools/gen_materials.py", "--dir", str(d)], log)
     steps["materials"] = {"code": code, "s": sec}
     code, sec = run([sys.executable, "tools/patch_scene_materials.py",

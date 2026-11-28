@@ -159,5 +159,741 @@
    "s": 0.1
   },
   "done": false
+ },
+ "level8": {
+  "closure": {
+   "code": 0,
+   "s": 4.8
+  },
+  "export": {
+   "code": 0,
+   "s": 51.5
+  },
+  "yaml": {
+   "code": 0,
+   "s": 10.3
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.5
+  },
+  "patch": {
+   "code": 1,
+   "s": 0.2
+  },
+  "done": false
+ },
+ "level9": {
+  "closure": {
+   "code": 0,
+   "s": 7.1
+  },
+  "export": {
+   "code": 0,
+   "s": 61.9
+  },
+  "yaml": {
+   "code": 0,
+   "s": 9.1
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.5
+  },
+  "patch": {
+   "code": 1,
+   "s": 0.1
+  },
+  "done": false
+ },
+ "level10": {
+  "closure": {
+   "code": 0,
+   "s": 5.2
+  },
+  "export": {
+   "code": 0,
+   "s": 43.1
+  },
+  "yaml": {
+   "code": 0,
+   "s": 9.1
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.5
+  },
+  "patch": {
+   "code": 1,
+   "s": 0.1
+  },
+  "done": false
+ },
+ "level11": {
+  "closure": {
+   "code": 0,
+   "s": 4.9
+  },
+  "export": {
+   "code": 0,
+   "s": 37.1
+  },
+  "yaml": {
+   "code": 0,
+   "s": 8.0
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 1,
+   "s": 0.2
+  },
+  "done": false
+ },
+ "level12": {
+  "closure": {
+   "code": 0,
+   "s": 6.3
+  },
+  "export": {
+   "code": 0,
+   "s": 44.7
+  },
+  "yaml": {
+   "code": 0,
+   "s": 12.3
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.5
+  },
+  "patch": {
+   "code": 1,
+   "s": 0.2
+  },
+  "done": false
+ },
+ "level13": {
+  "closure": {
+   "code": 0,
+   "s": 3.0
+  },
+  "export": {
+   "code": 0,
+   "s": 38.3
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.3
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level14": {
+  "closure": {
+   "code": 0,
+   "s": 2.9
+  },
+  "export": {
+   "code": 0,
+   "s": 20.9
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.4
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.3
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level15": {
+  "closure": {
+   "code": 0,
+   "s": 2.8
+  },
+  "export": {
+   "code": 0,
+   "s": 19.2
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.7
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level16": {
+  "closure": {
+   "code": 0,
+   "s": 3.2
+  },
+  "export": {
+   "code": 0,
+   "s": 18.4
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.2
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.3
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level17": {
+  "closure": {
+   "code": 0,
+   "s": 2.7
+  },
+  "export": {
+   "code": 0,
+   "s": 20.0
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.8
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.3
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level18": {
+  "closure": {
+   "code": 0,
+   "s": 2.6
+  },
+  "export": {
+   "code": 0,
+   "s": 21.3
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.9
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.3
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level19": {
+  "closure": {
+   "code": 0,
+   "s": 2.6
+  },
+  "export": {
+   "code": 0,
+   "s": 20.2
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.1
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level20": {
+  "closure": {
+   "code": 0,
+   "s": 3.2
+  },
+  "export": {
+   "code": 0,
+   "s": 20.4
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.5
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level21": {
+  "closure": {
+   "code": 0,
+   "s": 3.2
+  },
+  "export": {
+   "code": 0,
+   "s": 25.2
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.7
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.3
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level22": {
+  "closure": {
+   "code": 0,
+   "s": 3.5
+  },
+  "export": {
+   "code": 0,
+   "s": 21.7
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.0
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level23": {
+  "closure": {
+   "code": 0,
+   "s": 3.1
+  },
+  "export": {
+   "code": 0,
+   "s": 21.0
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.4
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level24": {
+  "closure": {
+   "code": 0,
+   "s": 3.1
+  },
+  "export": {
+   "code": 0,
+   "s": 78.6
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.1
+  },
+  "materials": {
+   "code": 0,
+   "s": 1.7
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level25": {
+  "closure": {
+   "code": 0,
+   "s": 5.4
+  },
+  "export": {
+   "code": 0,
+   "s": 129.5
+  },
+  "yaml": {
+   "code": 0,
+   "s": 11.3
+  },
+  "materials": {
+   "code": 0,
+   "s": 1.6
+  },
+  "patch": {
+   "code": 0,
+   "s": 1.2
+  },
+  "done": true
+ },
+ "level26": {
+  "closure": {
+   "code": 0,
+   "s": 3.3
+  },
+  "export": {
+   "code": 0,
+   "s": 41.1
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.4
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.6
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level27": {
+  "closure": {
+   "code": 0,
+   "s": 3.3
+  },
+  "export": {
+   "code": 0,
+   "s": 48.3
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.7
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.5
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level28": {
+  "closure": {
+   "code": 0,
+   "s": 2.7
+  },
+  "export": {
+   "code": 0,
+   "s": 43.5
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.7
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.5
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.2
+  },
+  "done": true
+ },
+ "level29": {
+  "closure": {
+   "code": 0,
+   "s": 7.2
+  },
+  "export": {
+   "code": 0,
+   "s": 133.6
+  },
+  "yaml": {
+   "code": 0,
+   "s": 21.7
+  },
+  "materials": {
+   "code": 0,
+   "s": 1.5
+  },
+  "patch": {
+   "code": 0,
+   "s": 3.4
+  },
+  "done": true
+ },
+ "level30": {
+  "closure": {
+   "code": 0,
+   "s": 17.7
+  },
+  "export": {
+   "code": 0,
+   "s": 220.6
+  },
+  "yaml": {
+   "code": 0,
+   "s": 48.4
+  },
+  "materials": {
+   "code": 0,
+   "s": 2.1
+  },
+  "patch": {
+   "code": 0,
+   "s": 11.3
+  },
+  "done": true
+ },
+ "level31": {
+  "closure": {
+   "code": 0,
+   "s": 3.4
+  },
+  "export": {
+   "code": 0,
+   "s": 45.2
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.8
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.6
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level32": {
+  "closure": {
+   "code": 0,
+   "s": 2.5
+  },
+  "export": {
+   "code": 0,
+   "s": 38.6
+  },
+  "yaml": {
+   "code": 0,
+   "s": 5.8
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.7
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.3
+  },
+  "done": true
+ },
+ "level33": {
+  "closure": {
+   "code": 0,
+   "s": 3.4
+  },
+  "export": {
+   "code": 0,
+   "s": 42.1
+  },
+  "yaml": {
+   "code": 0,
+   "s": 6.1
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.6
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.4
+  },
+  "done": true
+ },
+ "level34": {
+  "closure": {
+   "code": 0,
+   "s": 11.6
+  },
+  "export": {
+   "code": 0,
+   "s": 157.0
+  },
+  "yaml": {
+   "code": 0,
+   "s": 36.7
+  },
+  "materials": {
+   "code": 0,
+   "s": 1.5
+  },
+  "patch": {
+   "code": 0,
+   "s": 8.1
+  },
+  "done": true
+ },
+ "level35": {
+  "closure": {
+   "code": 0,
+   "s": 4.1
+  },
+  "export": {
+   "code": 0,
+   "s": 146.9
+  },
+  "yaml": {
+   "code": 0,
+   "s": 9.5
+  },
+  "materials": {
+   "code": 0,
+   "s": 2.8
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.8
+  },
+  "done": true
+ },
+ "level36": {
+  "closure": {
+   "code": 0,
+   "s": 4.4
+  },
+  "export": {
+   "code": 0,
+   "s": 164.9
+  },
+  "yaml": {
+   "code": 0,
+   "s": 11.4
+  },
+  "materials": {
+   "code": 0,
+   "s": 2.6
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.9
+  },
+  "done": true
+ },
+ "level37": {
+  "closure": {
+   "code": 0,
+   "s": 2.3
+  },
+  "export": {
+   "code": 0,
+   "s": 30.6
+  },
+  "yaml": {
+   "code": 0,
+   "s": 4.5
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.1
+  },
+  "done": true
+ },
+ "level38": {
+  "closure": {
+   "code": 0,
+   "s": 2.2
+  },
+  "export": {
+   "code": 0,
+   "s": 30.5
+  },
+  "yaml": {
+   "code": 0,
+   "s": 4.6
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.2
+  },
+  "done": true
+ },
+ "level39": {
+  "closure": {
+   "code": 0,
+   "s": 2.4
+  },
+  "export": {
+   "code": 0,
+   "s": 27.3
+  },
+  "yaml": {
+   "code": 0,
+   "s": 4.5
+  },
+  "materials": {
+   "code": 0,
+   "s": 0.4
+  },
+  "patch": {
+   "code": 0,
+   "s": 0.1
+  },
+  "done": true
  }
 }

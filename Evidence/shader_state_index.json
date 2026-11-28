@@ -1,0 +1,1352 @@
+[
+ {
+  "name": "Azure[Sky]/Pixel Sky",
+  "stem": "Azure_Sky__Pixel_Sky",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/BuiltIn/Particles/Alpha Blended",
+  "stem": "Azure_Sky__BuiltIn_Particles_Alpha_Blended",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/Vertex Sky",
+  "stem": "Azure_Sky__Vertex_Sky",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/Vertex Dynamic Cloud",
+  "stem": "Azure_Sky__Vertex_Dynamic_Cloud",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/Fog Scattering",
+  "stem": "Azure_Sky__Fog_Scattering",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utilities/Blur (Subsurface Scattering)",
+  "stem": "UltimateWater_Utilities_Blur__Subsurface_Scattering_",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/BuiltIn/Legacy Shaders/Transparent/Diffuse",
+  "stem": "Azure_Sky__BuiltIn_Legacy_Shaders_Transparent_Diffuse",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/Pixel Dynamic Cloud",
+  "stem": "Azure_Sky__Pixel_Dynamic_Cloud",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/Pixel Static Cloud",
+  "stem": "Azure_Sky__Pixel_Static_Cloud",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitAdd",
+  "stem": "Hidden_BlitAdd",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/Vertex Static Cloud",
+  "stem": "Azure_Sky__Vertex_Static_Cloud",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Azure[Sky]/BuiltIn/Unlit/Transparent",
+  "stem": "Azure_Sky__BuiltIn_Unlit_Transparent",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Refraction/Collect Light",
+  "stem": "UltimateWater_Refraction_Collect_Light",
+  "passes": 4,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/BilateralBlur",
+  "stem": "Hidden_BilateralBlur",
+  "passes": 13,
+  "subs": 1
+ },
+ {
+  "name": "Sandbox/VolumetricLight",
+  "stem": "Sandbox_VolumetricLight",
+  "passes": 5,
+  "subs": 1
+ },
+ {
+  "name": "Unlit/Transparent",
+  "stem": "Unlit_Transparent",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Dynamic/Velocity",
+  "stem": "UltimateWater_Dynamic_Velocity",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Grass",
+  "stem": "Grass",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Water/Overlay/Foam",
+  "stem": "Water_Overlay_Foam",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Grain Generator",
+  "stem": "Hidden_Post_FX_Grain_Generator",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Volumes/Front Simple",
+  "stem": "UltimateWater_Volumes_Front_Simple",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Bitmap",
+  "stem": "TextMeshPro_Bitmap",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utility/Noise",
+  "stem": "UltimateWater_Utility_Noise",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Dynamic/Translate",
+  "stem": "UltimateWater_Dynamic_Translate",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Mobile/Bitmap",
+  "stem": "TextMeshPro_Mobile_Bitmap",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "UltimateWater/Depth/Water Depth",
+  "stem": "UltimateWater_Depth_Water_Depth",
+  "passes": 3,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Post FX/FXAA",
+  "stem": "Hidden_Post_FX_FXAA",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Fog",
+  "stem": "Hidden_Post_FX_Fog",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Water/Overlay/Displacements",
+  "stem": "Water_Overlay_Displacements",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Knife/GPURaycastPackedInfoShader",
+  "stem": "Hidden_Knife_GPURaycastPackedInfoShader",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Bitmap Custom Atlas",
+  "stem": "TextMeshPro_Bitmap_Custom_Atlas",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Bloom",
+  "stem": "Hidden_Post_FX_Bloom",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Underwater/Base IME",
+  "stem": "UltimateWater_Underwater_Base_IME",
+  "passes": 8,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Knife/GPURaycastInfoShader",
+  "stem": "Hidden_Knife_GPURaycastInfoShader",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Screen Space Reflection",
+  "stem": "Hidden_Post_FX_Screen_Space_Reflection",
+  "passes": 9,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Volumes/Front",
+  "stem": "UltimateWater_Volumes_Front",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Motion Blur",
+  "stem": "Hidden_Post_FX_Motion_Blur",
+  "passes": 9,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Knife/SpecSmoothnessBlitter",
+  "stem": "Hidden_Knife_SpecSmoothnessBlitter",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Builtin Debug Views",
+  "stem": "Hidden_Post_FX_Builtin_Debug_Views",
+  "passes": 5,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Blit",
+  "stem": "Hidden_Post_FX_Blit",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Eye Adaptation",
+  "stem": "Hidden_Post_FX_Eye_Adaptation",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Mobile/Distance Field (Surface)",
+  "stem": "TextMeshPro_Mobile_Distance_Field__Surface_",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Uber Shader",
+  "stem": "Hidden_Post_FX_Uber_Shader",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Mobile/Distance Field Overlay",
+  "stem": "TextMeshPro_Mobile_Distance_Field_Overlay",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/IME/Water Drops Mask",
+  "stem": "UltimateWater_IME_Water_Drops_Mask",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/IME/Water Drops Normal",
+  "stem": "UltimateWater_IME_Water_Drops_Normal",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Depth Of Field",
+  "stem": "Hidden_Post_FX_Depth_Of_Field",
+  "passes": 16,
+  "subs": 2
+ },
+ {
+  "name": "UltimateWater/Dynamic/Simulation",
+  "stem": "UltimateWater_Dynamic_Simulation",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Mobile/Distance Field - Masking",
+  "stem": "TextMeshPro_Mobile_Distance_Field_-_Masking",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Sprite",
+  "stem": "TextMeshPro_Sprite",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Water/Overlay/Diffuse",
+  "stem": "Water_Overlay_Diffuse",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Lut Generator",
+  "stem": "Hidden_Post_FX_Lut_Generator",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Distance Field Overlay",
+  "stem": "TextMeshPro_Distance_Field_Overlay",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Knife/Decals/PBR",
+  "stem": "Knife_Decals_PBR",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/DepthToTarget",
+  "stem": "Hidden_DepthToTarget",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Underwater/Compose Underwater Mask",
+  "stem": "UltimateWater_Underwater_Compose_Underwater_Mask",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Underwater/Screen-Space Mask",
+  "stem": "UltimateWater_Underwater_Screen-Space_Mask",
+  "passes": 3,
+  "subs": 3
+ },
+ {
+  "name": "Hidden/Post FX/Ambient Occlusion",
+  "stem": "Hidden_Post_FX_Ambient_Occlusion",
+  "passes": 9,
+  "subs": 1
+ },
+ {
+  "name": "GlobalVertexAnimation",
+  "stem": "GlobalVertexAnimation",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Post FX/Temporal Anti-aliasing",
+  "stem": "Hidden_Post_FX_Temporal_Anti-aliasing",
+  "passes": 6,
+  "subs": 2
+ },
+ {
+  "name": "UltimateWater/Dynamic/Depth",
+  "stem": "UltimateWater_Dynamic_Depth",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Volumes/Back",
+  "stem": "UltimateWater_Volumes_Back",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Standard",
+  "stem": "Standard",
+  "passes": 7,
+  "subs": 2
+ },
+ {
+  "name": "Legacy Shaders/Transparent/Cutout/VertexLit",
+  "stem": "Legacy_Shaders_Transparent_Cutout_VertexLit",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Legacy Shaders/Particles/Additive",
+  "stem": "Legacy_Shaders_Particles_Additive",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Legacy Shaders/Particles/Additive (Soft)",
+  "stem": "Legacy_Shaders_Particles_Additive__Soft_",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Legacy Shaders/Particles/Alpha Blended",
+  "stem": "Legacy_Shaders_Particles_Alpha_Blended",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Particles/Standard Unlit",
+  "stem": "Particles_Standard_Unlit",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Sprites/Diffuse",
+  "stem": "Sprites_Diffuse",
+  "passes": 5,
+  "subs": 1
+ },
+ {
+  "name": "Nature/SpeedTree8",
+  "stem": "Nature_SpeedTree8",
+  "passes": 8,
+  "subs": 2
+ },
+ {
+  "name": "AirPocket_WaterPlane",
+  "stem": "AirPocket_WaterPlane",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Depth/Depth Copy",
+  "stem": "UltimateWater_Depth_Depth_Copy",
+  "passes": 9,
+  "subs": 2
+ },
+ {
+  "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+  "stem": "UltimateWater_Variations_Water__ALPHABLEND_ON__PLANAR_REFLECTIONS__WATER_REFRACTION__WATER_OVERLAYS__WAVES_FFT__PROJECTION_GRID",
+  "passes": 7,
+  "subs": 3
+ },
+ {
+  "name": "MetalDetector",
+  "stem": "MetalDetector",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Terrain_Boulders",
+  "stem": "Terrain_Boulders",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "GrassPlot",
+  "stem": "GrassPlot",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Shader Forge/Skin",
+  "stem": "Shader_Forge_Skin",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utility/MergeDisplacements",
+  "stem": "UltimateWater_Utility_MergeDisplacements",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Tri-Planar",
+  "stem": "Tri-Planar",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Shark",
+  "stem": "Shark",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Skin_Amplify",
+  "stem": "Skin_Amplify",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "ParticleShader_Additive",
+  "stem": "ParticleShader_Additive",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utility/Map Local Displacements",
+  "stem": "UltimateWater_Utility_Map_Local_Displacements",
+  "passes": 3,
+  "subs": 3
+ },
+ {
+  "name": "UltimateWater/Base/FFT",
+  "stem": "UltimateWater_Base_FFT",
+  "passes": 6,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Foam/Global",
+  "stem": "UltimateWater_Foam_Global",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "UT_WaterPuzzle",
+  "stem": "UT_WaterPuzzle",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "SailPaint",
+  "stem": "SailPaint",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Foam/Local",
+  "stem": "UltimateWater_Foam_Local",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": " BlockPaint",
+  "stem": "_BlockPaint",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utilities/Blur (Underwater)",
+  "stem": "UltimateWater_Utilities_Blur__Underwater_",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "ParticleShader",
+  "stem": "ParticleShader",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "BuildingShader",
+  "stem": "BuildingShader",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Variations/Water Volume _ALPHABLEND_ON _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+  "stem": "UltimateWater_Variations_Water_Volume__ALPHABLEND_ON__WATER_REFRACTION__WATER_OVERLAYS__WAVES_FFT__PROJECTION_GRID",
+  "passes": 6,
+  "subs": 1
+ },
+ {
+  "name": "BillboardFade",
+  "stem": "BillboardFade",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "DrinkingGlass",
+  "stem": "DrinkingGlass",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Deferred/GBuffer0Mix",
+  "stem": "UltimateWater_Deferred_GBuffer0Mix",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Spectrum/Water Spectrum",
+  "stem": "UltimateWater_Spectrum_Water_Spectrum",
+  "passes": 7,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Distance Field",
+  "stem": "TextMeshPro_Distance_Field",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "GlassWater",
+  "stem": "GlassWater",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Deferred/GBuffer123Mix",
+  "stem": "UltimateWater_Deferred_GBuffer123Mix",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/UltimateWater-Internal-DeferredShading",
+  "stem": "Hidden_UltimateWater-Internal-DeferredShading",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utility/ShorelineMaskRender",
+  "stem": "UltimateWater_Utility_ShorelineMaskRender",
+  "passes": 3,
+  "subs": 3
+ },
+ {
+  "name": "StandardAmplify",
+  "stem": "StandardAmplify",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Vegetation",
+  "stem": "Vegetation",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "FireParticles_Amplify",
+  "stem": "FireParticles_Amplify",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Rope_Amplify",
+  "stem": "Rope_Amplify",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "FireParticles_Amplify_AlphaBlended",
+  "stem": "FireParticles_Amplify_AlphaBlended",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "HyenaBoss",
+  "stem": "HyenaBoss",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "DirtPile",
+  "stem": "DirtPile",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Shimmer",
+  "stem": "Shimmer",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Deferred/FinalColorMix",
+  "stem": "UltimateWater_Deferred_FinalColorMix",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "UltimateWater/Utilities/FFT Utilities",
+  "stem": "UltimateWater_Utilities_FFT_Utilities",
+  "passes": 7,
+  "subs": 1
+ },
+ {
+  "name": "Hair_Amplify",
+  "stem": "Hair_Amplify",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utility/ShadowEnforcer",
+  "stem": "UltimateWater_Utility_ShadowEnforcer",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Utilities/PlanarReflection - Utilities",
+  "stem": "UltimateWater_Utilities_PlanarReflection_-_Utilities",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "AnimalDissolve",
+  "stem": "AnimalDissolve",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Shader Forge/ParticleShader",
+  "stem": "Shader_Forge_ParticleShader",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/UltimateWater-Internal-DeferredReflections",
+  "stem": "Hidden_UltimateWater-Internal-DeferredReflections",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Distance Field (Surface)",
+  "stem": "TextMeshPro_Distance_Field__Surface_",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "TextMeshPro/Mobile/Distance Field",
+  "stem": "TextMeshPro_Mobile_Distance_Field",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Legacy Shaders/Particles/Alpha Blended Premultiply",
+  "stem": "Legacy_Shaders_Particles_Alpha_Blended_Premultiply",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Nature/Tree Soft Occlusion Bark Rendertex",
+  "stem": "Hidden_Nature_Tree_Soft_Occlusion_Bark_Rendertex",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Nature/Tree Soft Occlusion Leaves Rendertex",
+  "stem": "Hidden_Nature_Tree_Soft_Occlusion_Leaves_Rendertex",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/CameraFacingBillboardTree",
+  "stem": "Hidden_TerrainEngine_CameraFacingBillboardTree",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Nature/Tree Creator Albedo Rendertex",
+  "stem": "Hidden_Nature_Tree_Creator_Albedo_Rendertex",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Nature/Tree Creator Normal Rendertex",
+  "stem": "Hidden_Nature_Tree_Creator_Normal_Rendertex",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/Splatmap/Standard-BaseGen",
+  "stem": "Hidden_TerrainEngine_Splatmap_Standard-BaseGen",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/PaintHeight",
+  "stem": "Hidden_TerrainEngine_PaintHeight",
+  "passes": 6,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/HeightBlitCopy",
+  "stem": "Hidden_TerrainEngine_HeightBlitCopy",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/GenerateNormalmap",
+  "stem": "Hidden_TerrainEngine_GenerateNormalmap",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/TerrainLayerUtils",
+  "stem": "Hidden_TerrainEngine_TerrainLayerUtils",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/CrossBlendNeighbors",
+  "stem": "Hidden_TerrainEngine_CrossBlendNeighbors",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "MicroSplat/Terrain",
+  "stem": "MicroSplat_Terrain",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "TextureOffset",
+  "stem": "TextureOffset",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Graph/GLlineZOff",
+  "stem": "Graph_GLlineZOff",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "JellyFish",
+  "stem": "JellyFish",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Shader Forge/Fatique2",
+  "stem": "Shader_Forge_Fatique2",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/MicroSplat/Terrain_Base1461473431",
+  "stem": "Hidden_MicroSplat_Terrain_Base1461473431",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "MicroSplat/Terrain (1)",
+  "stem": "MicroSplat_Terrain__1_",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Graphy/Graph Mobile",
+  "stem": "Graphy_Graph_Mobile",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Graph/Clear",
+  "stem": "Graph_Clear",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Graphy/Graph Standard",
+  "stem": "Graphy_Graph_Standard",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/MicroSplat/Terrain (1)_Base834624635",
+  "stem": "Hidden_MicroSplat_Terrain__1__Base834624635",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "ParticleShader_Fresnel",
+  "stem": "ParticleShader_Fresnel",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "NormalOverlay",
+  "stem": "NormalOverlay",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _PLANAR_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT",
+  "stem": "UltimateWater_Variations_Water__ALPHABLEND_ON__CUBEMAP_REFLECTIONS__PLANAR_REFLECTIONS__WATER_REFRACTION__TRIANGLES__WAVES_FFT",
+  "passes": 7,
+  "subs": 3
+ },
+ {
+  "name": "UltimateWater/Variations/Water Volume _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT",
+  "stem": "UltimateWater_Variations_Water_Volume__ALPHABLEND_ON__CUBEMAP_REFLECTIONS__WATER_REFRACTION__TRIANGLES__WAVES_FFT",
+  "passes": 6,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/MicroSplat/Terrain_Base-455847255",
+  "stem": "Hidden_MicroSplat_Terrain_Base-455847255",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Explosion",
+  "stem": "Explosion",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "CaravanIslandRocks",
+  "stem": "CaravanIslandRocks",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "MicroSplat/Terrain",
+  "stem": "MicroSplat_Terrain",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Particles/Standard Surface",
+  "stem": "Particles_Standard_Surface",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Particle",
+  "stem": "Particle",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "IglooExtGlass",
+  "stem": "IglooExtGlass",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "MicroSplat/Terrain",
+  "stem": "MicroSplat_Terrain",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/MicroSplat/Terrain_Base-835193902",
+  "stem": "Hidden_MicroSplat_Terrain_Base-835193902",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Tri-Planar_VertexColorSmoothness",
+  "stem": "Tri-Planar_VertexColorSmoothness",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "StandardVColor",
+  "stem": "StandardVColor",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Skin_AmplifyDissolve",
+  "stem": "Skin_AmplifyDissolve",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "ScaleTiling",
+  "stem": "ScaleTiling",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Mountains",
+  "stem": "Mountains",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Nature/SpeedTree",
+  "stem": "Nature_SpeedTree",
+  "passes": 14,
+  "subs": 2
+ },
+ {
+  "name": "Nature/SpeedTree Billboard",
+  "stem": "Nature_SpeedTree_Billboard",
+  "passes": 13,
+  "subs": 2
+ },
+ {
+  "name": "CutoutVColor",
+  "stem": "CutoutVColor",
+  "passes": 4,
+  "subs": 1
+ },
+ {
+  "name": "Skybox/Procedural",
+  "stem": "Skybox_Procedural",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/InternalErrorShader",
+  "stem": "Hidden_InternalErrorShader",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/InternalClear",
+  "stem": "Hidden_InternalClear",
+  "passes": 8,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-Colored",
+  "stem": "Hidden_Internal-Colored",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-Loading",
+  "stem": "Hidden_Internal-Loading",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "GUI/Text Shader",
+  "stem": "GUI_Text_Shader",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/FrameDebuggerRenderTargetDisplay",
+  "stem": "Hidden_FrameDebuggerRenderTargetDisplay",
+  "passes": 3,
+  "subs": 2
+ },
+ {
+  "name": "Legacy Shaders/VertexLit",
+  "stem": "Legacy_Shaders_VertexLit",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Legacy Shaders/Diffuse",
+  "stem": "Legacy_Shaders_Diffuse",
+  "passes": 5,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-StencilWrite",
+  "stem": "Hidden_Internal-StencilWrite",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Legacy Shaders/Transparent/VertexLit",
+  "stem": "Legacy_Shaders_Transparent_VertexLit",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-DepthNormalsTexture",
+  "stem": "Hidden_Internal-DepthNormalsTexture",
+  "passes": 10,
+  "subs": 9
+ },
+ {
+  "name": "Hidden/Internal-PrePassLighting",
+  "stem": "Hidden_Internal-PrePassLighting",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-ScreenSpaceShadows",
+  "stem": "Hidden_Internal-ScreenSpaceShadows",
+  "passes": 4,
+  "subs": 4
+ },
+ {
+  "name": "Hidden/Internal-CombineDepthNormals",
+  "stem": "Hidden_Internal-CombineDepthNormals",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitCopy",
+  "stem": "Hidden_BlitCopy",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitCopyDepth",
+  "stem": "Hidden_BlitCopyDepth",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/ConvertTexture",
+  "stem": "Hidden_ConvertTexture",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-DeferredShading",
+  "stem": "Hidden_Internal-DeferredShading",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-DeferredReflections",
+  "stem": "Hidden_Internal-DeferredReflections",
+  "passes": 2,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-MotionVectors",
+  "stem": "Hidden_Internal-MotionVectors",
+  "passes": 3,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-Flare",
+  "stem": "Hidden_Internal-Flare",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-Halo",
+  "stem": "Hidden_Internal-Halo",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitCopyWithDepth",
+  "stem": "Hidden_BlitCopyWithDepth",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitToDepth",
+  "stem": "Hidden_BlitToDepth",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitToDepth_MSAA",
+  "stem": "Hidden_BlitToDepth_MSAA",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/BlitCopyHDRTonemap",
+  "stem": "Hidden_BlitCopyHDRTonemap",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-GUITextureClip",
+  "stem": "Hidden_Internal-GUITextureClip",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-GUITextureClipText",
+  "stem": "Hidden_Internal-GUITextureClipText",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-GUITexture",
+  "stem": "Hidden_Internal-GUITexture",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-GUITextureBlit",
+  "stem": "Hidden_Internal-GUITextureBlit",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-GUIRoundedRect",
+  "stem": "Hidden_Internal-GUIRoundedRect",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-GUIRoundedRectWithColorPerBorder",
+  "stem": "Hidden_Internal-GUIRoundedRectWithColorPerBorder",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-UIRDefault",
+  "stem": "Hidden_Internal-UIRDefault",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Internal-UIRAtlasBlitCopy",
+  "stem": "Hidden_Internal-UIRAtlasBlitCopy",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-UIRDefaultWorld",
+  "stem": "Hidden_Internal-UIRDefaultWorld",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/Nature/Terrain/Utilities",
+  "stem": "Hidden_Nature_Terrain_Utilities",
+  "passes": 0,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/Details/Vertexlit",
+  "stem": "Hidden_TerrainEngine_Details_Vertexlit",
+  "passes": 7,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/TerrainEngine/Details/WavingDoublePass",
+  "stem": "Hidden_TerrainEngine_Details_WavingDoublePass",
+  "passes": 7,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/TerrainEngine/Details/BillboardWavingDoublePass",
+  "stem": "Hidden_TerrainEngine_Details_BillboardWavingDoublePass",
+  "passes": 5,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/Splatmap/Diffuse-AddPass",
+  "stem": "Hidden_TerrainEngine_Splatmap_Diffuse-AddPass",
+  "passes": 10,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/TerrainEngine/Splatmap/Diffuse-Base",
+  "stem": "Hidden_TerrainEngine_Splatmap_Diffuse-Base",
+  "passes": 6,
+  "subs": 1
+ },
+ {
+  "name": "Nature/Terrain/Diffuse",
+  "stem": "Nature_Terrain_Diffuse",
+  "passes": 12,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/TerrainEngine/Splatmap/Diffuse-BaseGen",
+  "stem": "Hidden_TerrainEngine_Splatmap_Diffuse-BaseGen",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TerrainEngine/BillboardTree",
+  "stem": "Hidden_TerrainEngine_BillboardTree",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Sprites/Default",
+  "stem": "Sprites_Default",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Sprites/Mask",
+  "stem": "Sprites_Mask",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UI/Default",
+  "stem": "UI_Default",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UI/Default Font",
+  "stem": "UI_Default_Font",
+  "passes": 0,
+  "subs": 0
+ },
+ {
+  "name": "Hidden/CubeBlur",
+  "stem": "Hidden_CubeBlur",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/CubeCopy",
+  "stem": "Hidden_CubeCopy",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/CubeBlend",
+  "stem": "Hidden_CubeBlend",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/VR/BlitTexArraySlice",
+  "stem": "Hidden_VR_BlitTexArraySlice",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Internal-ODSWorldTexture",
+  "stem": "Hidden_Internal-ODSWorldTexture",
+  "passes": 10,
+  "subs": 9
+ },
+ {
+  "name": "Hidden/Internal-CubemapToEquirect",
+  "stem": "Hidden_Internal-CubemapToEquirect",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/VR/BlitFromTex2DToTexArraySlice",
+  "stem": "Hidden_VR_BlitFromTex2DToTexArraySlice",
+  "passes": 2,
+  "subs": 2
+ },
+ {
+  "name": "Hidden/VideoComposite",
+  "stem": "Hidden_VideoComposite",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/VideoDecode",
+  "stem": "Hidden_VideoDecode",
+  "passes": 8,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/Compositing",
+  "stem": "Hidden_Compositing",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "Hidden/TextCore/Distance Field SSD",
+  "stem": "Hidden_TextCore_Distance_Field_SSD",
+  "passes": 1,
+  "subs": 1
+ },
+ {
+  "name": "UltimateWater/Refraction/Collect Light",
+  "stem": "UltimateWater_Refraction_Collect_Light",
+  "passes": 4,
+  "subs": 2
+ }
+]

@@ -1,0 +1,162 @@
+{
+ "Azure_Sky__Fog_Scattering": {
+  "rc": 0,
+  "blobs": 4,
+  "full": 4,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Azure_Sky__Fog_Scattering.shader bytes=6243 subs=1",
+   "// subshader 0 tags: []",
+   "// subshader 0: 装配 1/1 个 pass"
+  ]
+ },
+ "Azure_Sky__Pixel_Dynamic_Cloud": {
+  "rc": 0,
+  "blobs": 2,
+  "full": 2,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Azure_Sky__Pixel_Dynamic_Cloud.shader bytes=9255 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Skybox'), ('QUEUE', 'Background'), ('RenderType', 'Background')]",
+   "// subshader 0: 装配 1/1 个 pass"
+  ]
+ },
+ "BillboardFade": {
+  "rc": 0,
+  "blobs": 20,
+  "full": 20,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/BillboardFade.shader bytes=17469 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('IsEmissive', 'true'), ('QUEUE', 'Transparent+0'), ('RenderType', 'Transparent')]",
+   "// subshader 0: 装配 2/2 个 pass"
+  ]
+ },
+ "BuildingShader": {
+  "rc": 0,
+  "blobs": 70,
+  "full": 70,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/BuildingShader.shader bytes=18604 subs=1",
+   "// subshader 0 tags: [('IsEmissive', 'true'), ('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]",
+   "// subshader 0: 装配 4/4 个 pass"
+  ]
+ },
+ "FireParticles_Amplify": {
+  "rc": 0,
+  "blobs": 8,
+  "full": 8,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/FireParticles_Amplify.shader bytes=3459 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Plane'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]",
+   "// subshader 0: 装配 1/1 个 pass"
+  ]
+ },
+ "FireParticles_Amplify_AlphaBlended": {
+  "rc": 0,
+  "blobs": 4,
+  "full": 4,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/FireParticles_Amplify_AlphaBlended.shader bytes=3573 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Plane'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]",
+   "// subshader 0: 装配 1/1 个 pass"
+  ]
+ },
+ "GlassWater": {
+  "rc": 0,
+  "blobs": 24,
+  "full": 24,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/GlassWater.shader bytes=29385 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('QUEUE', 'Transparent+0'), ('RenderType', 'Transparent')]",
+   "// subshader 0: 装配 3/3 个 pass"
+  ]
+ },
+ "GrassPlot": {
+  "rc": 0,
+  "blobs": 74,
+  "full": 74,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/GrassPlot.shader bytes=30813 subs=1",
+   "// subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]",
+   "// subshader 0: 装配 4/4 个 pass"
+  ]
+ },
+ "ParticleShader": {
+  "rc": 0,
+  "blobs": 8,
+  "full": 8,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/ParticleShader.shader bytes=3366 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Plane'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]",
+   "// subshader 0: 装配 1/1 个 pass"
+  ]
+ },
+ "ParticleShader_Additive": {
+  "rc": 0,
+  "blobs": 4,
+  "full": 4,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/ParticleShader_Additive.shader bytes=2890 subs=1",
+   "// subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Plane'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]",
+   "// subshader 0: 装配 1/1 个 pass"
+  ]
+ },
+ "SailPaint": {
+  "rc": 0,
+  "blobs": 74,
+  "full": 74,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/SailPaint.shader bytes=37950 subs=1",
+   "// subshader 0 tags: [('DisableBatching', 'true'), ('IsEmissive', 'true'), ('QUEUE', 'Geometry+0'), ('RenderType', 'TransparentCutout')]",
+   "// subshader 0: 装配 4/4 个 pass"
+  ]
+ },
+ "Shader_Forge_Skin": {
+  "rc": 0,
+  "blobs": 36,
+  "full": 36,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Shader_Forge_Skin.shader bytes=13386 subs=1",
+   "// subshader 0 tags: [('RenderType', 'Opaque')]",
+   "// subshader 0: 装配 2/2 个 pass"
+  ]
+ },
+ "Shimmer": {
+  "rc": 0,
+  "blobs": 74,
+  "full": 74,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Shimmer.shader bytes=32832 subs=1",
+   "// subshader 0 tags: [('DisableBatching', 'true'), ('IsEmissive', 'true'), ('QUEUE', 'Geometry+0'), ('RenderType', 'TransparentCutout')]",
+   "// subshader 0: 装配 4/4 个 pass"
+  ]
+ },
+ "Skin_Amplify": {
+  "rc": 0,
+  "blobs": 54,
+  "full": 54,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Skin_Amplify.shader bytes=29099 subs=1",
+   "// subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]",
+   "// subshader 0: 装配 3/3 个 pass"
+  ]
+ },
+ "Skin_AmplifyDissolve": {
+  "rc": 0,
+  "blobs": 54,
+  "full": 54,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Skin_AmplifyDissolve.shader bytes=745177 subs=1",
+   "// subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'TransparentCutout')]",
+   "// subshader 0: 装配 3/3 个 pass"
+  ]
+ },
+ "Terrain_Boulders": {
+  "rc": 0,
+  "blobs": 74,
+  "full": 74,
+  "notes": [
+   "[assemble] Assets/Shaders/Port/Terrain_Boulders.shader bytes=30692 subs=1",
+   "// subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]",
+   "// subshader 0: 装配 4/4 个 pass"
+  ]
+ }
+}

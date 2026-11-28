@@ -1,0 +1,670 @@
+{
+ "name": "TextMeshPro/Mobile/Distance Field Overlay",
+ "pathID": 880,
+ "subshaders": [
+  {
+   "tags": {
+    "tags": [
+     [
+      "IGNOREPROJECTOR",
+      "true"
+     ],
+     [
+      "QUEUE",
+      "Overlay"
+     ],
+     [
+      "RenderType",
+      "Transparent"
+     ]
+    ]
+   },
+   "lod": 0,
+   "passes": [
+    {
+     "name": "",
+     "tags": {
+      "tags": []
+     },
+     "lod": 0,
+     "state": {
+      "m_Name": "",
+      "rtBlend0": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 10.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 10.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 0.0,
+        "name": "_ColorMask"
+       }
+      },
+      "rtBlend1": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtBlend2": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtBlend3": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtBlend4": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtBlend5": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtBlend6": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtBlend7": {
+       "srcBlend": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlend": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "srcBlendAlpha": {
+        "val": 1.0,
+        "name": "<noninit>"
+       },
+       "destBlendAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOp": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "blendOpAlpha": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "colMask": {
+        "val": 15.0,
+        "name": "<noninit>"
+       }
+      },
+      "rtSeparateBlend": false,
+      "zClip": {
+       "val": 1.0,
+       "name": "<noninit>"
+      },
+      "zTest": {
+       "val": 8.0,
+       "name": "<noninit>"
+      },
+      "zWrite": {
+       "val": 0.0,
+       "name": "<noninit>"
+      },
+      "culling": {
+       "val": 0.0,
+       "name": "_CullMode"
+      },
+      "conservative": {
+       "val": 0.0,
+       "name": "<noninit>"
+      },
+      "offsetFactor": {
+       "val": 0.0,
+       "name": "<noninit>"
+      },
+      "offsetUnits": {
+       "val": 0.0,
+       "name": "<noninit>"
+      },
+      "alphaToMask": {
+       "val": 0.0,
+       "name": "<noninit>"
+      },
+      "stencilOp": {
+       "pass": {
+        "val": 0.0,
+        "name": "_StencilOp"
+       },
+       "fail": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "zFail": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "comp": {
+        "val": 0.0,
+        "name": "_StencilComp"
+       }
+      },
+      "stencilOpFront": {
+       "pass": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "fail": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "zFail": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "comp": {
+        "val": 8.0,
+        "name": "<noninit>"
+       }
+      },
+      "stencilOpBack": {
+       "pass": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "fail": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "zFail": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "comp": {
+        "val": 8.0,
+        "name": "<noninit>"
+       }
+      },
+      "stencilReadMask": {
+       "val": 0.0,
+       "name": "_StencilReadMask"
+      },
+      "stencilWriteMask": {
+       "val": 0.0,
+       "name": "_StencilWriteMask"
+      },
+      "stencilRef": {
+       "val": 0.0,
+       "name": "_Stencil"
+      },
+      "fogStart": {
+       "val": 0.0,
+       "name": "unity_FogStart"
+      },
+      "fogEnd": {
+       "val": 0.0,
+       "name": "unity_FogEnd"
+      },
+      "fogDensity": {
+       "val": 0.0,
+       "name": "unity_FogDensity"
+      },
+      "fogColor": {
+       "x": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "y": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "z": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "w": {
+        "val": 0.0,
+        "name": "<noninit>"
+       },
+       "name": "unity_FogColor"
+      },
+      "fogMode": 0,
+      "gpuProgramID": 62710,
+      "m_Tags": {
+       "tags": [
+        [
+         "IGNOREPROJECTOR",
+         "true"
+        ],
+        [
+         "QUEUE",
+         "Overlay"
+        ],
+        [
+         "RenderType",
+         "Transparent"
+        ]
+       ]
+      },
+      "m_LOD": 0,
+      "lighting": false
+     },
+     "stage_flags": {
+      "vs": true
+     }
+    }
+   ]
+  }
+ ],
+ "properties": [
+  {
+   "name": "_FaceColor",
+   "type": 0,
+   "flags": 0,
+   "def": null,
+   "desc": "Face Color"
+  },
+  {
+   "name": "_FaceDilate",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Face Dilate"
+  },
+  {
+   "name": "_OutlineColor",
+   "type": 0,
+   "flags": 0,
+   "def": null,
+   "desc": "Outline Color"
+  },
+  {
+   "name": "_OutlineWidth",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Outline Thickness"
+  },
+  {
+   "name": "_OutlineSoftness",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Outline Softness"
+  },
+  {
+   "name": "_UnderlayColor",
+   "type": 0,
+   "flags": 0,
+   "def": null,
+   "desc": "Border Color"
+  },
+  {
+   "name": "_UnderlayOffsetX",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Border OffsetX"
+  },
+  {
+   "name": "_UnderlayOffsetY",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Border OffsetY"
+  },
+  {
+   "name": "_UnderlayDilate",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Border Dilate"
+  },
+  {
+   "name": "_UnderlaySoftness",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Border Softness"
+  },
+  {
+   "name": "_WeightNormal",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Weight Normal"
+  },
+  {
+   "name": "_WeightBold",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Weight Bold"
+  },
+  {
+   "name": "_ShaderFlags",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Flags"
+  },
+  {
+   "name": "_ScaleRatioA",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Scale RatioA"
+  },
+  {
+   "name": "_ScaleRatioB",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Scale RatioB"
+  },
+  {
+   "name": "_ScaleRatioC",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Scale RatioC"
+  },
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "flags": 0,
+   "def": null,
+   "desc": "Font Atlas"
+  },
+  {
+   "name": "_TextureWidth",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Texture Width"
+  },
+  {
+   "name": "_TextureHeight",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Texture Height"
+  },
+  {
+   "name": "_GradientScale",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Gradient Scale"
+  },
+  {
+   "name": "_ScaleX",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Scale X"
+  },
+  {
+   "name": "_ScaleY",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Scale Y"
+  },
+  {
+   "name": "_PerspectiveFilter",
+   "type": 3,
+   "flags": 0,
+   "def": null,
+   "desc": "Perspective Correction"
+  },
+  {
+   "name": "_VertexOffsetX",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Vertex OffsetX"
+  },
+  {
+   "name": "_VertexOffsetY",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Vertex OffsetY"
+  },
+  {
+   "name": "_ClipRect",
+   "type": 1,
+   "flags": 0,
+   "def": null,
+   "desc": "Clip Rect"
+  },
+  {
+   "name": "_MaskSoftnessX",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Mask SoftnessX"
+  },
+  {
+   "name": "_MaskSoftnessY",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Mask SoftnessY"
+  },
+  {
+   "name": "_StencilComp",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Comparison"
+  },
+  {
+   "name": "_Stencil",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil ID"
+  },
+  {
+   "name": "_StencilOp",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Operation"
+  },
+  {
+   "name": "_StencilWriteMask",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Write Mask"
+  },
+  {
+   "name": "_StencilReadMask",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Read Mask"
+  },
+  {
+   "name": "_ColorMask",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Color Mask"
+  }
+ ]
+}

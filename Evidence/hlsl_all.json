@@ -1,0 +1,82 @@
+{
+ "Skin_AmplifyDissolve": {
+  "rows": 54,
+  "ok": 54,
+  "fail": 0
+ },
+ "Shimmer": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "GlassWater": {
+  "rows": 24,
+  "ok": 24,
+  "fail": 0
+ },
+ "Azure_Sky__Fog_Scattering": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "FireParticles_Amplify": {
+  "rows": 8,
+  "ok": 8,
+  "fail": 0
+ },
+ "BuildingShader": {
+  "rows": 70,
+  "ok": 70,
+  "fail": 0
+ },
+ "GrassPlot": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "Hair_Amplify": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "Rope_Amplify": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "DirtPile": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "Shark": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "Tri-Planar": {
+  "rows": 70,
+  "ok": 70,
+  "fail": 0
+ },
+ "StandardAmplify": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "UT_WaterPuzzle": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "AirPocket_WaterPlane": {
+  "rows": 60,
+  "ok": 60,
+  "fail": 0
+ },
+ "AnimalDissolve": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ }
+}

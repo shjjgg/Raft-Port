@@ -12,6 +12,12 @@ from pathlib import Path
 SHADERS = {"BlockPaint": "BlockPaint", "Vegetation": "Vegetation"}
 
 
+def scan_port_shaders():
+    """Assets/Shaders/Port 下已装配的 shader：stem -> stem（按最长前缀匹配原始 shader 名）。"""
+    d = Path(__file__).resolve().parent.parent / "Assets/Shaders/Port"
+    return {p.stem: p.stem for p in d.glob("*.shader")}
+
+
 def guid_of(key: str) -> str:
     return hashlib.md5(key.encode()).hexdigest()
 
@@ -48,7 +54,13 @@ def main():
         pid = int(re.search(r"_(\d+)\.json$", jf.name).group(1))
         mat = json.loads(jf.read_text(encoding="utf-8"))
         shader = shader_map.get(pid) or shader_map.get(("name", mat["m_Name"]))
-        key = next((k for k in SHADERS if shader and k in shader), None)
+        pool = {**SHADERS, **scan_port_shaders()}
+        key = None
+        if shader:
+            if shader in pool:
+                key = shader
+            else:
+                key = max((k for k in pool if k in shader), key=lambda k: len(k), default=None)
         if shader == "Standard":
             key = "Standard"
         if not key:

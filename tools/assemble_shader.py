@@ -1,0 +1,350 @@
+"""把反编译出的 HLSL 按「原始 SubShader/Pass 结构 + 原始渲染状态」装配成 ShaderLab。
+
+与 hlsl_to_shaderlab.py（v1，单 pass、状态默认）的区别：
+1. pass 数量、顺序、pass 名、pass tag、SubShader tag 全部取 Evidence/Shaders_STATE/<stem>.json；
+2. Blend/ZWrite/ZTest/Cull/Offset/ZClip/AlphaToMask 逐项按序列化数值映射，映射表外的值不猜，
+   写注释并保留 Unity 默认；
+3. 每个 pass 取该 pass 的第一个 VS/PS 变体（基变体），keyword 组合写在注释里，不虚构 multi_compile。
+
+用法：python3 tools/assemble_shader.py --stem GlassWater --name GlassWater
+"""
+import argparse, json, re, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import decompile_batch as db
+import hlsl_to_shaderlab as H
+
+ROOT = Path(__file__).resolve().parent.parent
+HLSL = ROOT / "Evidence/HLSL_all"
+STATE = ROOT / "Evidence/Shaders_STATE"
+META = ROOT.parent / "Raft/Evidence/Shaders"
+
+BLEND = {0: "Zero", 1: "One", 2: "DstColor", 3: "SrcColor", 4: "OneMinusDstColor", 5: "SrcAlpha",
+         6: "OneMinusSrcColor", 7: "DstAlpha", 8: "OneMinusDstAlpha", 9: "SrcAlphaSaturate",
+         10: "OneMinusSrcAlpha"}
+BLENDOP = {0: "Add", 1: "Sub", 2: "RevSub", 3: "Min", 4: "Max"}
+ZTEST = {1: "Never", 2: "Less", 3: "Equal", 4: "LEqual", 5: "Greater", 6: "NotEqual", 7: "GEqual", 8: "Always"}
+CULL = {0: "Off", 1: "Front", 2: "Back"}
+
+
+def val(x, default=0):
+    if isinstance(x, dict):
+        return int(round(x.get("val", default)))
+    if isinstance(x, (int, float)):
+        return int(round(x))
+    return default
+
+
+def tags_list(t):
+    """Unity 序列化 tag 结构 -> [(k, v)]"""
+    if not t:
+        return []
+    if isinstance(t, dict):
+        t = t.get("tags", [])
+    return [(k, v) for k, v in t]
+
+
+def prepare(raw_vs, raw_ps, props=None):
+    """返回 (prologue, vs_body, ps_body)。逻辑与 hlsl_to_shaderlab 保持一致。"""
+    pat = r"(?m)^\s*(?:[\w<>]+|[^\s]+)\s+main\s*\("
+    mv = re.search(pat, raw_vs)
+    mp = re.search(pat, raw_ps)
+    vs_pro, vs_src = (raw_vs[:mv.start()], raw_vs[mv.start():]) if mv else (raw_vs, "")
+    ps_pro, ps_src = (raw_ps[:mp.start()], raw_ps[mp.start():]) if mp else (raw_ps, "")
+    ps_cb = {}
+    for cm in re.finditer(r"(?ms)^\s*cbuffer\s+(\w+).*?^\s*\};", ps_pro):
+        ps_cb[cm.group(1)] = cm.group(0)
+    ps_pro = re.sub(r"(?ms)^\s*cbuffer .*?^\s*\};", "", ps_pro)
+    extra = []
+    for line in ps_pro.splitlines():
+        mm = re.match(r"\s*(?:Texture[123]D|TextureCube|Texture2DMS|SamplerState|SamplerComparisonState|Buffer)\s*<?[\w,]*>?\s*(\w+)", line)
+        if not mm:
+            continue
+        if re.search(r"\b%s\b" % re.escape(mm.group(1)), vs_pro):
+            continue
+        extra.append(line)
+    for name, blk in ps_cb.items():
+        if not re.search(r"\bcbuffer\s+%s\b" % name, vs_pro):
+            extra.append(blk)
+    for sm in re.finditer(r"(?ms)^\s*struct\s+(\w+)\s*\{.*?^\};", ps_pro):
+        if not re.search(r"\bstruct\s+%s\b" % sm.group(1), vs_pro):
+            extra.append(sm.group(0))
+    prologue = vs_pro + ("\n" + "\n".join(extra) if extra else "")
+    prologue = re.sub(r"(Texture[123]D|TextureCube)<float>", r"\1", prologue)
+    prologue = re.sub(r"(?m)^(\s*)float(\s+_Time\b)", r"\1float4\2", prologue)
+    prologue = re.sub(r"(?m)^(\s*)float(\s+_Time\b)", r"\1float4\2", prologue)
+    prologue = re.sub(r"(?m)^\s*float[234]? _pad(?:_cb\d+)?\[\d+\](?:\s*:\s*packoffset\([^)]*\))?;\s*$\n?", "", prologue)
+    pairs = re.findall(r"(\w+)\.Sample\w*\(\s*_s(\d+)", vs_src + ps_src)
+    tex_sampler = {}
+    for tex, sidx in pairs:
+        tex_sampler.setdefault(tex, set()).add(sidx)
+    prologue = re.sub(r"(?m)^\s*SamplerState\s+_s\d+;\s*$\n?", "", prologue)
+    for tex in tex_sampler:
+        prologue += "\nSamplerState sampler_%s;" % tex.lstrip("_")
+
+    def fix_sample(m):
+        tex, suffix = m.group(1), m.group(2)
+        return "%s.Sample%s(sampler_%s" % (tex, suffix, tex.lstrip("_"))
+
+    vs = re.sub(r"(\w+)\.Sample(\w*)\(\s*_s(\d+)", fix_sample, vs_src)
+    ps = re.sub(r"(\w+)\.Sample(\w*)\(\s*_s(\d+)", fix_sample, ps_src)
+    # cube/3D 采样入口只接受 3 分量坐标；按调用点把第 2 个参数包成 (...)​.xyz，不改别的语义
+    dims = {}
+    for tm in re.finditer(r"(?m)^\s*(Texture(2D|Cube|3D))(?:<[^>]*>)?\s*(\w+)\s*;", prologue):
+        dims[tm.group(3)] = tm.group(2)
+
+    def split_args(s_, i0, i1):
+        depth, parts, cur = 0, [], i0
+        for j in range(i0, i1):
+            ch = s_[j]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            elif ch == "," and depth == 0:
+                parts.append((cur, j)); cur = j + 1
+        parts.append((cur, i1))
+        return parts
+
+    def fix_cube3d(body):
+        out, pos = [], 0
+        for m2 in re.finditer(r"(\w+)\.(Sample(?:Lod|Level|Grad)?)\(\s*sampler_\1", body):
+            tex = m2.group(1)
+            if dims.get(tex) not in ("Cube", "3D"):
+                continue
+            lp = body.index("(", m2.start())
+            depth, j = 0, lp
+            while j < len(body):
+                if body[j] == "(":
+                    depth += 1
+                elif body[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            parts = split_args(body, lp + 1, j)
+            if len(parts) < 2:
+                continue
+            a, b = parts[1]
+            out.append(body[pos:b])
+            out.append("(")
+            pos = b
+            out.append(body[b:j])
+            out.append(").xyz")
+            pos = j
+        out.append(body[pos:])
+        return "".join(out)
+
+    vs = fix_cube3d(vs)
+    ps = fix_cube3d(ps)
+
+    # 材质属性表里有、但反编译前导段没声明的：按属性类型补全局声明（类型取 shader 自己的 m_PropInfo）
+    PTYPE = {4: "Texture2D", 5: "Texture3D", 6: "TextureCube"}
+    declared = set(re.findall(r"(?m)^\s*(?:float[1-4](?:x[1-4])?|half[1-4]?|Texture[123]D(?:<[^>]*>)?|TextureCube(?:<[^>]*>)?|SamplerState|int|uint)\s+(\w+)", prologue))
+    for pr in (props or []):
+        nm, ty = pr.get("name"), int(pr.get("type", 0) or 0)
+        if not nm or nm in declared:
+            continue
+        if not re.search(rf"\b{re.escape(nm)}\b", vs + ps):
+            continue
+        if ty in PTYPE:
+            prologue += f"\n{PTYPE[ty]} {nm};"
+            if f"sampler_{nm.lstrip('_')}" not in prologue:
+                prologue += f"\nSamplerState sampler_{nm.lstrip('_')};"
+        elif ty == 3:
+            prologue += f"\nfloat4 {nm};"
+        else:
+            prologue += f"\nfloat {nm};"
+    # m_PropInfo 里没有、但反编译体在用的 `_Xxx`：可能是 cginc 里的全局开关，先按标量声明（不赋常量值）
+    for nm in sorted(set(re.findall(r"\b_[A-Za-z]\w*\b", vs + ps))):
+        if re.match(r"_(pad|uCB|t\d|s\d)", nm) or nm in declared:
+            continue
+        if re.search(rf"(?m)^\s*[^/]\b{nm}\s*;", prologue) or re.search(rf"sampler_{nm.lstrip('_')}", prologue):
+            continue
+        prologue += f"\nfloat {nm};"
+    # Unity 内置变量（引擎每帧提供，类型按 Unity 文档固定），缺声明时补
+    UNITY_BI = {"unity_ObjectToWorld": "float4x4", "unity_WorldToObject": "float4x4",
+                "unity_MatrixVP": "float4x4", "unity_MatrixV": "float4x4",
+                "unity_ProbeVolumeWorldToObject": "float4x4",
+                "unity_ProbeVolumeParams": "float4", "_LightColor0": "float4",
+                "glstate_lightmodel_ambient": "float4", "_Time": "float4"}
+    for nm, ty in UNITY_BI.items():
+        if re.search(rf"\b{nm}\b", vs + ps) and not re.search(rf"(?m)^\s*{ty}\s+{nm}\s*;", prologue):
+            prologue += f"\n{ty} {nm};"
+    # m_PropInfo 里没有、但反编译体在用的 `_Xxx`：可能是 cginc 里的全局开关，先按标量声明（不赋常量值）
+    for nm in sorted(set(re.findall(r"\b_[A-Za-z]\w*\b", vs + ps))):
+        if re.match(r"_(pad|uCB|t\d|s\d)", nm) or nm in declared:
+            continue
+        if re.search(rf"(?m)^\s*[^/]\b{nm}\s*;", prologue) or re.search(rf"sampler_{nm.lstrip('_')}", prologue):
+            continue
+        prologue += f"\nfloat {nm};"
+    # Unity 内置变量（引擎每帧提供，类型按 Unity 文档固定），缺声明时补
+    UNITY_BI = {"unity_ObjectToWorld": "float4x4", "unity_WorldToObject": "float4x4",
+                "unity_MatrixVP": "float4x4", "unity_MatrixV": "float4x4",
+                "unity_ProbeVolumeWorldToObject": "float4x4",
+                "unity_ProbeVolumeParams": "float4", "_LightColor0": "float4",
+                "glstate_lightmodel_ambient": "float4"}
+    for nm, ty in UNITY_BI.items():
+        if re.search(rf"\b{nm}\b", vs + ps) and not re.search(rf"(?m)^\s*{ty}\s+{nm}\s*;", prologue):
+            prologue += f"\n{ty} {nm};"
+    vs = H.clean_body(re.sub(r"\bmain\s*\(", "vert(", vs, count=1))
+    ps = H.clean_body(re.sub(r"\bmain\s*\(", "frag(", ps, count=1))
+    return prologue, vs, ps
+
+
+def plan(files):
+    out, cp, prev = [], 0, None
+    for f in files:
+        st = db.stage_of(f)
+        if prev == "Fragment" and st == "Vertex":
+            cp += 1
+        out.append((f, st, cp))
+        prev = st
+    return out
+
+
+def pass_state_lines(st):
+    """把序列化 state 映射成 ShaderLab 状态行；映射表外的值不猜。"""
+    notes, lines = [], []
+    zw = val(st.get("zWrite", {"val": 1}), 1)
+    lines.append("        ZWrite %s" % ("On" if zw else "Off"))
+    zt = val(st.get("zTest", {"val": 4}), 4)
+    if zt in ZTEST:
+        if ZTEST[zt] != "LEqual":
+            lines.append("        ZTest %s" % ZTEST[zt])
+    else:
+        notes.append(f"// zTest={zt} 未在映射表内，保留默认 LEqual")
+    cu = val(st.get("culling", {"val": 2}), 2)
+    if cu in CULL:
+        if CULL[cu] != "Back":
+            lines.append("        Cull %s" % CULL[cu])
+    else:
+        notes.append(f"// culling={cu} 未在映射表内，保留默认 Back")
+    zc = val(st.get("zClip", {"val": 1}), 1)
+    if not zc:
+        lines.append("        ZClip Off")
+    off_f = val(st.get("offsetFactor", {"val": 0}), 0)
+    off_u = val(st.get("offsetUnits", {"val": 0}), 0)
+    if off_f or off_u:
+        lines.append(f"        Offset {off_f}, {off_u}")
+    a2m = val(st.get("alphaToMask", {"val": 0}), 0)
+    if a2m:
+        lines.append("        AlphaToMask On")
+    rb = st.get("rtBlend0") or {}
+    src = val(rb.get("srcBlend", {"val": 1}), 1)
+    dst = val(rb.get("destBlend", {"val": 0}), 0)
+    bop = val(rb.get("blendOp", {"val": 0}), 0)
+    sa = val(rb.get("srcBlendAlpha", {"val": src}), src)
+    da = val(rb.get("destBlendAlpha", {"val": dst}), dst)
+    bopa = val(rb.get("blendOpAlpha", {"val": bop}), bop)
+    if (src, dst) != (1, 0) or (sa, da) != (1, 0):
+        if src in BLEND and dst in BLEND and bop in BLENDOP and sa in BLEND and da in BLEND and bopa in BLENDOP:
+            if bop == 0 and bopa == 0 and (src, dst) == (sa, da):
+                lines.append(f"        Blend {BLEND[src]} {BLEND[dst]}")
+            elif bop == 0 and bopa == 0:
+                lines.append(f"        Blend {BLEND[src]} {BLEND[dst]}, {BLEND[sa]} {BLEND[da]}")
+            else:
+                lines.append(f"        Blend {BLEND[src]} {BLEND[dst]}, {BLEND[sa]} {BLEND[da]}")
+                lines.append(f"        BlendOp {BLENDOP[bop]}, {BLENDOP[bopa]}")
+        else:
+            notes.append(f"// blend src={src} dst={dst} op={bop} alpha=({sa},{da},{bopa}) 未在映射表内，保留默认")
+    sep = st.get("rtSeparateBlend")
+    if sep in (True, "true"):
+        notes.append("// rtSeparateBlend=true：本 pass 各 RT 状态不同，仅使用 rtBlend0")
+    return notes + lines
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stem", required=True)
+    ap.add_argument("--name", required=True, help="ShaderLab 名（Raft/Port/<name>）")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    state = json.loads((STATE / f"{a.stem}.json").read_text(encoding="utf-8"))
+    meta = None
+    for p in META.glob("*.json"):
+        if p.stem == a.stem:
+            meta = json.loads(p.read_text(encoding="utf-8"))
+            break
+    props = (meta or {}).get("properties", [])
+    bin_dir = ROOT.parent / "Raft/Evidence/Shaders/bin"
+    blobs = sorted(bin_dir.glob(f"{a.stem}.p*.dxbc"), key=lambda p: int(p.stem.split(".")[-1]))
+    order = plan(blobs)  # [(blob_path, stage, pass_idx)]
+    by_key = {}
+    for b, st, pi in order:
+        hf = HLSL / f"{b.stem}.{st}.hlsl"
+        if hf.exists():
+            by_key.setdefault((pi, st), hf)
+
+    body = [f'Shader "Raft/Port/{a.name}"', "{", H.properties_block(props)]
+    uniq = []
+    for si, sub in enumerate(state["subshaders"]):
+        tg = tags_list(sub.get("tags"))
+        ren = dict(tg).get("RenderType")
+        qq = dict(tg).get("QUEUE")
+        uniq.append(f"// subshader {si} tags: {tg}")
+        body += ["SubShader", "{"]
+        tag_parts = []
+        if ren:
+            tag_parts.append(f'"RenderType"="{ren}"')
+        if qq:
+            tag_parts.append(f'"Queue"="{qq}"')
+        if tag_parts:
+            body.append("    Tags { " + " ".join(tag_parts) + " }")
+        body.append(f"    LOD {sub.get('lod', 0) or 0}")
+        produced = 0
+        off = sum(len(x.get("passes", [])) for x in state["subshaders"][:si])
+        for pi, pa in enumerate(sub.get("passes", [])):
+            gi = off + pi
+            vs_f = by_key.get((gi, "Vertex"))
+            ps_f = by_key.get((gi, "Fragment"))
+            if not vs_f or not ps_f:
+                uniq.append(f"// subshader {si} pass {pi} ({pa.get('name')}) 缺 VS/PS 反编译产物，跳过")
+                continue
+            pro, vs, ps = prepare(vs_f.read_text(encoding="utf-8"), ps_f.read_text(encoding="utf-8"), props)
+            body += ["    Pass", "    {"]
+            pname = pa.get("name")
+            ptag = tags_list(pa.get("tags"))
+            tparts = []
+            if pname:
+                tparts.append(f'Name "{pname}"')
+            keep = [(k, v) for k, v in ptag if k in ("RenderType", "LightMode", "LIGHTMODE", "BlendOp", "AlphaTest")]
+            if keep:
+                tparts.append("Tags { " + " ".join(f'"{k}"="{v}"' for k, v in keep) + " }")
+            if tparts:
+                body.append("        " + " ".join(tparts))
+            for line in pass_state_lines(pa.get("state") or {}):
+                body.append(line)
+            body += ["        HLSLPROGRAM", "        #pragma vertex vert", "        #pragma fragment frag",
+                     f"        // 变体来源: {vs_f.stem} + {ps_f.stem}"]
+            if re.search(r"\bglstate_lightmodel_ambient\b", vs + ps):
+                body.append("        float4 glstate_lightmodel_ambient;")
+            pads = sorted(set(re.findall(r"_pad(?:_cb\d+)?", vs + ps)))
+            for pad in pads:
+                body.append(f"        float4 {pad}[64];")
+            ph = sorted(set(re.findall(r"_uCB(\d+)_(\d+)", vs + ps)))
+            for x, y in ph:
+                v = f"_uCB{x}_{y}"
+                if re.search(rf"{v}\s*[\[]", vs + ps):
+                    body.append(f"        float4 {v}[64];")
+                else:
+                    body.append(f"        float4 {v};")
+            body.append("        " + pro.replace("\n", "\n        "))
+            body.append("        " + vs.replace("\n", "\n        "))
+            body.append("        " + ps.replace("\n", "\n        "))
+            body += ["        ENDHLSL", "    }"]
+            produced += 1
+        body.append("}")
+        uniq.append(f"// subshader {si}: 装配 {produced}/{len(sub.get('passes', []))} 个 pass")
+    body.append("}")
+    text = "\n".join(uniq) + "\n" + "\n".join(body) + "\n"
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(text, encoding="utf-8")
+    print(f"[assemble] {a.out} bytes={len(text)} subs={len(state['subshaders'])}")
+    for u in uniq:
+        print(u)
+
+
+if __name__ == "__main__":
+    main()

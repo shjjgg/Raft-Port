@@ -11,6 +11,15 @@ Builds/
 *.obb
 # 重建产物
 Evidence/Shaders/bin/
+Evidence/HLSL_all/
 *.spv
+# 持管资产（8.6G，静默期外再回包）
+ExportsHolding/
+# Python 缓存
+__pycache__/
+*.pyc
+# 运行日志（JSON 台账保留）
+logs/*.log
+logs/*.out
 # 系统
 .DS_Store

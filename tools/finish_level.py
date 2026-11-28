@@ -1,0 +1,61 @@
+"""续跑单级后续步骤：gen_scene_yaml → gen_materials → patch_scene_materials。
+用于 closure/export 已完成、但场景 YAML 阶段失败过的 level。
+用法：python3 tools/finish_level.py level0 level3 ...
+"""
+import json, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = "../Raft/Game/Raft_Data"
+OUT = ROOT / "Assets/ScenesExport"
+LOGS = ROOT / "logs"
+SP = LOGS / "finish_level.json"
+
+
+def run(args, log):
+    t0 = time.time()
+    with open(log, "a", encoding="utf-8") as f:
+        f.write("\n$ " + " ".join(str(a) for a in args) + "\n")
+        r = subprocess.run(args, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, text=True)
+    return r.returncode, round(time.time() - t0, 1)
+
+
+def one(level):
+    d = OUT / level
+    log = LOGS / f"{level}.log"
+    # 清掉早期错误留下的嵌套目录（<out>/<level>/<level>/）
+    stray = d / level
+    if stray.is_dir():
+        import shutil
+        shutil.rmtree(stray, ignore_errors=True)
+    steps = {}
+    code, sec = run([sys.executable, "tools/gen_scene_yaml.py", "--data", DATA, "--level", level,
+                     "--out", str(OUT), "--name", level, "--pptr-type", "3",
+                     "--typetree-dir", "../Raft/Game/Raft_Data/Managed",
+                     "--scripts", "Assets/Scripts/Assembly-CSharp"], log)
+    steps["yaml"] = {"code": code, "s": sec}
+    # 兼容无扩展名产物
+    noext = d / level
+    if noext.is_file() and not (d / f"{level}.unity").exists():
+        noext.rename(d / f"{level}.unity")
+    code, sec = run([sys.executable, "tools/gen_materials.py", "--dir", str(d)], log)
+    steps["materials"] = {"code": code, "s": sec}
+    code, sec = run([sys.executable, "tools/patch_scene_materials.py",
+                     "--scene", str(d / f"{level}.unity"), "--refs", str(d / "refs_intended.json")], log)
+    steps["patch"] = {"code": code, "s": sec}
+    steps["done"] = all(v.get("code") == 0 for v in steps.values())
+    return steps
+
+
+def main():
+    levels = sys.argv[1:]
+    summary = json.loads(SP.read_text(encoding="utf-8")) if SP.exists() else {}
+    for lv in levels:
+        print(f"[finish] {lv} start", flush=True)
+        summary[lv] = one(lv)
+        SP.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[finish] {lv} -> {summary[lv]}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

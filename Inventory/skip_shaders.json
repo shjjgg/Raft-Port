@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Skin_Amplify",
+  "mats": 48,
+  "stem": "Skin_Amplify",
+  "blobs": 54
+ },
+ {
+  "name": "Legacy Shaders/Particles/Additive",
+  "mats": 33,
+  "stem": "Legacy_Shaders_Particles_Additive",
+  "blobs": 4
+ },
+ {
+  "name": "Azure[Sky]/Pixel Dynamic Cloud",
+  "mats": 24,
+  "stem": "Azure_Sky__Pixel_Dynamic_Cloud",
+  "blobs": 2
+ },
+ {
+  "name": "SailPaint",
+  "mats": 21,
+  "stem": "SailPaint",
+  "blobs": 74
+ },
+ {
+  "name": "Particles/Standard Unlit",
+  "mats": 21,
+  "stem": "Particles_Standard_Unlit",
+  "blobs": 28
+ },
+ {
+  "name": "BillboardFade",
+  "mats": 20,
+  "stem": "BillboardFade",
+  "blobs": 20
+ },
+ {
+  "name": "Terrain_Boulders",
+  "mats": 19,
+  "stem": "Terrain_Boulders",
+  "blobs": 74
+ },
+ {
+  "name": "Shimmer",
+  "mats": 14,
+  "stem": "Shimmer",
+  "blobs": 74
+ },
+ {
+  "name": "GlassWater",
+  "mats": 12,
+  "stem": "GlassWater",
+  "blobs": 24
+ },
+ {
+  "name": "Legacy Shaders/Particles/Additive (Soft)",
+  "mats": 11,
+  "stem": "Legacy_Shaders_Particles_Additive__Soft_",
+  "blobs": 4
+ },
+ {
+  "name": "Azure[Sky]/Fog Scattering",
+  "mats": 11,
+  "stem": "Azure_Sky__Fog_Scattering",
+  "blobs": 4
+ },
+ {
+  "name": "FireParticles_Amplify",
+  "mats": 10,
+  "stem": "FireParticles_Amplify",
+  "blobs": 8
+ },
+ {
+  "name": "Legacy Shaders/Particles/Alpha Blended",
+  "mats": 10,
+  "stem": "Legacy_Shaders_Particles_Alpha_Blended",
+  "blobs": 4
+ },
+ {
+  "name": "BuildingShader",
+  "mats": 6,
+  "stem": "BuildingShader",
+  "blobs": 70
+ },
+ {
+  "name": "ParticleShader_Additive",
+  "mats": 4,
+  "stem": "ParticleShader_Additive",
+  "blobs": 4
+ },
+ {
+  "name": "GrassPlot",
+  "mats": 4,
+  "stem": "GrassPlot",
+  "blobs": 74
+ },
+ {
+  "name": "Hair_Amplify",
+  "mats": 4,
+  "stem": "Hair_Amplify",
+  "blobs": 74
+ },
+ {
+  "name": "Rope_Amplify",
+  "mats": 4,
+  "stem": "Rope_Amplify",
+  "blobs": 74
+ },
+ {
+  "name": "TextMeshPro/Distance Field (Surface)",
+  "mats": 2,
+  "stem": "TextMeshPro_Distance_Field__Surface_",
+  "blobs": 19
+ },
+ {
+  "name": "DirtPile",
+  "mats": 2,
+  "stem": "DirtPile",
+  "blobs": 74
+ },
+ {
+  "name": "Shader Forge/Skin",
+  "mats": 2,
+  "stem": "Shader_Forge_Skin",
+  "blobs": 36
+ },
+ {
+  "name": "FireParticles_Amplify_AlphaBlended",
+  "mats": 2,
+  "stem": "FireParticles_Amplify_AlphaBlended",
+  "blobs": 4
+ },
+ {
+  "name": "Shark",
+  "mats": 2,
+  "stem": "Shark",
+  "blobs": 74
+ },
+ {
+  "name": "ParticleShader",
+  "mats": 2,
+  "stem": "ParticleShader",
+  "blobs": 8
+ },
+ {
+  "name": "Sprites/Diffuse",
+  "mats": 2,
+  "stem": "Sprites_Diffuse",
+  "blobs": 160
+ }
+]

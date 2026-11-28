@@ -1,0 +1,70 @@
+{
+ "name": "UI/Default Font",
+ "pathID": 10782,
+ "subshaders": [],
+ "properties": [
+  {
+   "name": "_MainTex",
+   "type": 4,
+   "flags": 2,
+   "def": null,
+   "desc": "Font Texture"
+  },
+  {
+   "name": "_Color",
+   "type": 0,
+   "flags": 0,
+   "def": null,
+   "desc": "Tint"
+  },
+  {
+   "name": "_StencilComp",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Comparison"
+  },
+  {
+   "name": "_Stencil",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil ID"
+  },
+  {
+   "name": "_StencilOp",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Operation"
+  },
+  {
+   "name": "_StencilWriteMask",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Write Mask"
+  },
+  {
+   "name": "_StencilReadMask",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Stencil Read Mask"
+  },
+  {
+   "name": "_ColorMask",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Color Mask"
+  },
+  {
+   "name": "_UseUIAlphaClip",
+   "type": 2,
+   "flags": 0,
+   "def": null,
+   "desc": "Use Alpha Clip"
+  }
+ ]
+}

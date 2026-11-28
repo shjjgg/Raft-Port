@@ -14,6 +14,7 @@ from pathlib import Path
 import UnityPy
 
 HEADER = "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"
+NAN_COUNT = [0]  # float NaN/Inf 落地为 0 的次数
 
 
 def guid_of(path_id):
@@ -89,6 +90,10 @@ def fmt_num(v):
     if isinstance(v, int):
         return str(v)
     if isinstance(v, float):
+        if v != v or v in (float("inf"), float("-inf")):
+            # Unity 的 YAML 浮点不接受 NaN/Inf；这类值只在未使用的序列化字段出现，按 0 落地并计数
+            NAN_COUNT[0] += 1
+            return "0"
         if v == 0:
             return "0"
         if v == int(v) and abs(v) < 1e9:
@@ -258,11 +263,14 @@ def main():
 
     root = Path(a.out) / a.level
     root.mkdir(parents=True, exist_ok=True)
-    scene = root / (a.name or f"{a.level}.unity")
+    name = a.name or f"{a.level}.unity"
+    if not name.endswith(".unity"):
+        name += ".unity"
+    scene = root / name
     scene.write_text(HEADER + "\n".join(docs) + "\n", encoding="utf-8")
     (root / "refs_intended.json").write_text(json.dumps(refs_intended, ensure_ascii=False, indent=2), encoding="utf-8")
     summ = {"scene": str(scene), "docs": len(docs), "skipped": skipped, "counts": counts,
-            "null_refs": len(refs_intended)}
+            "null_refs": len(refs_intended), "nan_floats": NAN_COUNT[0]}
     (root / "scene_summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[scene_yaml] {scene} docs={len(docs)} skipped={len(skipped)} null_refs={len(refs_intended)} size={scene.stat().st_size/1024:.0f}KB")
     for k, v in sorted(counts.items(), key=lambda x: -x[1]):

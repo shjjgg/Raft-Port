@@ -83,6 +83,7 @@ def main():
                 queue.append((tgt_idx, p2))
 
     manifest = {"level": a.level, "objects": [], "counts": {}}
+    skipped_meshes = []
     counts = collections.Counter()
     for o in closure:
         t = o.type.name
@@ -93,7 +94,17 @@ def main():
             m = o.read()
             name = (m.m_Name or f"mesh_{pid}").replace("/", "_")
             fn = f"{name}_{pid}.obj"
-            (root / "Meshes" / fn).write_text(m.export(), encoding="utf-8")
+            try:
+                obj_text = m.export()
+            except Exception as e:
+                obj_text = None
+                print(f"  [mesh-skip] {fn} export raised {e}", flush=True)
+            if not isinstance(obj_text, str):
+                # UnityPy 对部分压缩布局的网格导不出 obj（返回 False）；按证据不足跳过，不编造顶点
+                print(f"  [mesh-skip] {fn} export unsupported", flush=True)
+                skipped_meshes.append(fn)
+                continue
+            (root / "Meshes" / fn).write_text(obj_text, encoding="utf-8")
             rec.update(name=name, file=fn, verts=len(m.m_VertexData.m_VertexCount and [0] * m.m_VertexData.m_VertexCount) if hasattr(m, "m_VertexData") else None)
         elif t == "Texture2D":
             tx = o.read()
@@ -115,7 +126,10 @@ def main():
         manifest["objects"].append(rec)
 
     manifest["counts"] = dict(counts)
+    manifest["skipped_meshes"] = skipped_meshes
     (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    if skipped_meshes:
+        print(f"[export_closure] 无法导出网格 {len(skipped_meshes)} 个（已记录到 manifest）", flush=True)
     sz = sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
     print(f"[export] {a.level}: {len(closure)} 对象 -> {root}  ({sz/1e6:.1f} MB)")
     for k, v in counts.most_common(12):
