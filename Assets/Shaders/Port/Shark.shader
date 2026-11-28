@@ -1,6 +1,6 @@
 // subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'TransparentCutout')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/Shark"
+Shader "Shark"
 {
 Properties
 {

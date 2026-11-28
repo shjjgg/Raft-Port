@@ -1,6 +1,6 @@
 // subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/Terrain_Boulders"
+Shader "Terrain_Boulders"
 {
 Properties
 {

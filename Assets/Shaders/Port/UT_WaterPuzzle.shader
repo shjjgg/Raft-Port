@@ -1,6 +1,6 @@
 // subshader 0 tags: [('QUEUE', 'AlphaTest+0'), ('RenderType', 'TransparentCutout')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/UT_WaterPuzzle"
+Shader "UT_WaterPuzzle"
 {
 Properties
 {

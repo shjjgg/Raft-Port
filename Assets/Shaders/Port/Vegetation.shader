@@ -4,7 +4,7 @@
 // subshader 0 pass 2 (DEFERRED) 缺 VS/PS 反编译产物，跳过
 // subshader 0 pass 3 (ShadowCaster) 缺 VS/PS 反编译产物，跳过
 // subshader 0: 装配 0/4 个 pass
-Shader "Raft/Port/Vegetation"
+Shader "Vegetation"
 {
 Properties
 {

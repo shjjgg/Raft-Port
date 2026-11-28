@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'False'), ('QUEUE', 'Geometry+100'), ('RenderType', 'Opaque'), ('SplatCount', '8'), ('TerrainCompatible', 'true')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/MicroSplat_Terrain__1_"
+Shader "MicroSplat_Terrain__1_"
 {
 Properties
 {

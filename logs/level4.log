@@ -155,3 +155,72 @@ $ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/cha
 [materials] mat_blocks=38 mat_refs=38 mesh_blocks=38 mesh_refs=38
 
 $ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/refs_intended.json
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity docs=283 skipped=0 null_refs=80 size=85KB
+   GameObject         69
+   Transform          69
+   MeshRenderer       38
+   MeshFilter         38
+   BoxCollider        25
+   MonoBehaviour      17
+   LODGroup           16
+   CapsuleCollider    7
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level4 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level4 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 0 fellback 0
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4
+[materials] mat_blocks=38 mat_refs=38 mesh_blocks=38 mesh_refs=38
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/refs_intended.json
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity docs=283 skipped=0 null_refs=80 size=85KB
+   GameObject         69
+   Transform          69
+   MeshRenderer       38
+   MeshFilter         38
+   BoxCollider        25
+   MonoBehaviour      17
+   LODGroup           16
+   CapsuleCollider    7
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level4 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level4 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 0 fellback 0
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4
+[materials] mat_blocks=38 mat_refs=38 mesh_blocks=38 mesh_refs=38
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/refs_intended.json
+[scene_yaml] scripts=2310
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity docs=283 skipped=0 null_refs=80 size=85KB
+   GameObject         69
+   Transform          69
+   MeshRenderer       38
+   MeshFilter         38
+   BoxCollider        25
+   MonoBehaviour      17
+   LODGroup           16
+   CapsuleCollider    7
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level4 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level4 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 0 fellback 0
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4
+[materials] mat_blocks=38 mat_refs=38 mesh_blocks=38 mesh_refs=38
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/level4.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level4/refs_intended.json

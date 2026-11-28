@@ -1,4 +1,4 @@
-Shader "Raft/Port/BlockPaint"
+Shader "BlockPaint"
 {
 Properties
 {

@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Skybox'), ('QUEUE', 'Background'), ('RenderType', 'Background')]
 // subshader 0: 装配 1/1 个 pass
-Shader "Raft/Port/Azure_Sky__Pixel_Dynamic_Cloud"
+Shader "Azure[Sky]/Pixel Dynamic Cloud"
 {
 Properties
 {

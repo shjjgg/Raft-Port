@@ -1,6 +1,6 @@
 // subshader 0 tags: [('PreviewType', 'Plane')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/Knife_Decals_PBR"
+Shader "Knife_Decals_PBR"
 {
 Properties
 {

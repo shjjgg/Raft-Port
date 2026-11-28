@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('IsEmissive', 'true'), ('QUEUE', 'Transparent'), ('RenderType', 'Opaque')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/AirPocket_WaterPlane"
+Shader "AirPocket_WaterPlane"
 {
 Properties
 {

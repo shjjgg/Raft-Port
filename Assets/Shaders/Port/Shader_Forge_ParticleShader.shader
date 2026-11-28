@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]
 // subshader 0: 装配 2/2 个 pass
-Shader "Raft/Port/Shader_Forge_ParticleShader"
+Shader "Shader_Forge_ParticleShader"
 {
 Properties
 {

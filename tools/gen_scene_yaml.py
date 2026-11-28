@@ -219,7 +219,7 @@ def main():
             LINKS[str(k)] = {"fileID": v["fileID"], "guid": v["guid"], "type": v.get("type", a.pptr_type)}
     global TT_GEN, SCRIPT_GUID
     if a.scripts:
-        for cs in Path(a.scripts).glob("*.cs.meta"):
+        for cs in Path(a.scripts).rglob("*.cs.meta"):
             txt = cs.read_text(encoding="utf-8", errors="ignore")
             import re as _re
             mg = _re.search(r"guid: (\w+)", txt)

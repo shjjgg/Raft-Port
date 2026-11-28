@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Plane'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]
 // subshader 0: 装配 1/1 个 pass
-Shader "Raft/Port/ParticleShader_Additive"
+Shader "ParticleShader_Additive"
 {
 Properties
 {

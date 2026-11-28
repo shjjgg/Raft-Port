@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('IsEmissive', 'true'), ('QUEUE', 'Transparent+0'), ('RenderType', 'Transparent')]
 // subshader 0: 装配 2/2 个 pass
-Shader "Raft/Port/BillboardFade"
+Shader "BillboardFade"
 {
 Properties
 {

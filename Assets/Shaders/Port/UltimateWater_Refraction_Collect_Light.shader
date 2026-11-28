@@ -2,7 +2,7 @@
 // subshader 0: 装配 2/2 个 pass
 // subshader 1 tags: [('CustomType', 'Water'), ('QUEUE', 'Geometry'), ('RenderType', 'Opaque')]
 // subshader 1: 装配 2/2 个 pass
-Shader "Raft/Port/UltimateWater_Refraction_Collect_Light"
+Shader "UltimateWater/Refraction/Collect Light"
 {
 Properties
 {

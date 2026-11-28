@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IGNOREPROJECTOR', 'true'), ('QUEUE', 'Transparent+0'), ('RenderType', 'Transparent')]
 // subshader 0: 装配 3/3 个 pass
-Shader "Raft/Port/GlassWater"
+Shader "GlassWater"
 {
 Properties
 {

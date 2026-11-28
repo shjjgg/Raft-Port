@@ -2,7 +2,7 @@
 // subshader 0 pass 3 () 缺 VS/PS 反编译产物，跳过
 // subshader 0 pass 4 () 缺 VS/PS 反编译产物，跳过
 // subshader 0: 装配 3/5 个 pass
-Shader "Raft/Port/Sandbox_VolumetricLight"
+Shader "Sandbox/VolumetricLight"
 {
 Properties
 {

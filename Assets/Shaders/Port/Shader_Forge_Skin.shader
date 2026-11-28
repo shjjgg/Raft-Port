@@ -1,6 +1,6 @@
 // subshader 0 tags: [('RenderType', 'Opaque')]
 // subshader 0: 装配 2/2 个 pass
-Shader "Raft/Port/Shader_Forge_Skin"
+Shader "Shader_Forge_Skin"
 {
 Properties
 {

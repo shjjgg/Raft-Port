@@ -1,6 +1,6 @@
 // subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]
 // subshader 0: 装配 4/4 个 pass
-Shader "Raft/Port/Tri-Planar_VertexColorSmoothness"
+Shader "Tri-Planar_VertexColorSmoothness"
 {
 Properties
 {

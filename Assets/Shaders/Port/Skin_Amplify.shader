@@ -1,6 +1,6 @@
 // subshader 0 tags: [('QUEUE', 'Geometry+0'), ('RenderType', 'Opaque')]
 // subshader 0: 装配 3/3 个 pass
-Shader "Raft/Port/Skin_Amplify"
+Shader "Skin_Amplify"
 {
 Properties
 {

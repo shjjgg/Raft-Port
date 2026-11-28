@@ -1,6 +1,6 @@
 // subshader 0 tags: [('IsEmissive', 'true'), ('QUEUE', 'Transparent+0'), ('RenderType', 'TransparentCutout')]
 // subshader 0: 装配 3/3 个 pass
-Shader "Raft/Port/Explosion"
+Shader "Explosion"
 {
 Properties
 {
