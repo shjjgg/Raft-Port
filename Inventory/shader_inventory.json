@@ -1,0 +1,1578 @@
+{
+ "all": [
+  {
+   "name": " BlockPaint",
+   "props": 35,
+   "file": "sharedassets0.assets",
+   "path_id": 2424
+  },
+  {
+   "name": "AirPocket_WaterPlane",
+   "props": 28,
+   "file": "sharedassets0.assets",
+   "path_id": 2406
+  },
+  {
+   "name": "AnimalDissolve",
+   "props": 17,
+   "file": "sharedassets0.assets",
+   "path_id": 2451
+  },
+  {
+   "name": "Azure[Sky]/BuiltIn/Legacy Shaders/Transparent/Diffuse",
+   "props": 2,
+   "file": "globalgamemanagers.assets",
+   "path_id": 14
+  },
+  {
+   "name": "Azure[Sky]/BuiltIn/Particles/Alpha Blended",
+   "props": 3,
+   "file": "globalgamemanagers.assets",
+   "path_id": 9
+  },
+  {
+   "name": "Azure[Sky]/BuiltIn/Unlit/Transparent",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 19
+  },
+  {
+   "name": "Azure[Sky]/Fog Scattering",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 12
+  },
+  {
+   "name": "Azure[Sky]/Pixel Dynamic Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 15
+  },
+  {
+   "name": "Azure[Sky]/Pixel Sky",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 8
+  },
+  {
+   "name": "Azure[Sky]/Pixel Static Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 16
+  },
+  {
+   "name": "Azure[Sky]/Vertex Dynamic Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 11
+  },
+  {
+   "name": "Azure[Sky]/Vertex Sky",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 10
+  },
+  {
+   "name": "Azure[Sky]/Vertex Static Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 18
+  },
+  {
+   "name": "BillboardFade",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2429
+  },
+  {
+   "name": "BuildingShader",
+   "props": 4,
+   "file": "sharedassets0.assets",
+   "path_id": 2427
+  },
+  {
+   "name": "CaravanIslandRocks",
+   "props": 15,
+   "file": "sharedassets29.assets",
+   "path_id": 575
+  },
+  {
+   "name": "CutoutVColor",
+   "props": 14,
+   "file": "sharedassets8.assets",
+   "path_id": 106
+  },
+  {
+   "name": "DirtPile",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2444
+  },
+  {
+   "name": "DrinkingGlass",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2430
+  },
+  {
+   "name": "Explosion",
+   "props": 8,
+   "file": "sharedassets29.assets",
+   "path_id": 574
+  },
+  {
+   "name": "FireParticles_Amplify",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2440
+  },
+  {
+   "name": "FireParticles_Amplify_AlphaBlended",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2442
+  },
+  {
+   "name": "GlassWater",
+   "props": 12,
+   "file": "sharedassets0.assets",
+   "path_id": 2434
+  },
+  {
+   "name": "GlobalVertexAnimation",
+   "props": 23,
+   "file": "resources.assets",
+   "path_id": 895
+  },
+  {
+   "name": "Graph/Clear",
+   "props": 0,
+   "file": "sharedassets1.assets",
+   "path_id": 726
+  },
+  {
+   "name": "Graph/GLlineZOff",
+   "props": 0,
+   "file": "sharedassets1.assets",
+   "path_id": 720
+  },
+  {
+   "name": "Graphy/Graph Mobile",
+   "props": 8,
+   "file": "sharedassets1.assets",
+   "path_id": 725
+  },
+  {
+   "name": "Graphy/Graph Standard",
+   "props": 8,
+   "file": "sharedassets1.assets",
+   "path_id": 727
+  },
+  {
+   "name": "Grass",
+   "props": 9,
+   "file": "resources.assets",
+   "path_id": 854
+  },
+  {
+   "name": "GrassPlot",
+   "props": 8,
+   "file": "sharedassets0.assets",
+   "path_id": 2411
+  },
+  {
+   "name": "Hair_Amplify",
+   "props": 7,
+   "file": "sharedassets0.assets",
+   "path_id": 2448
+  },
+  {
+   "name": "Hidden/BilateralBlur",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 21
+  },
+  {
+   "name": "Hidden/BlitAdd",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 17
+  },
+  {
+   "name": "Hidden/DepthToTarget",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 891
+  },
+  {
+   "name": "Hidden/Knife/GPURaycastInfoShader",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 870
+  },
+  {
+   "name": "Hidden/Knife/GPURaycastPackedInfoShader",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 866
+  },
+  {
+   "name": "Hidden/Knife/SpecSmoothnessBlitter",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 874
+  },
+  {
+   "name": "Hidden/MicroSplat/Terrain (1)_Base834624635",
+   "props": 14,
+   "file": "sharedassets1.assets",
+   "path_id": 728
+  },
+  {
+   "name": "Hidden/MicroSplat/Terrain_Base-455847255",
+   "props": 14,
+   "file": "sharedassets29.assets",
+   "path_id": 573
+  },
+  {
+   "name": "Hidden/MicroSplat/Terrain_Base-835193902",
+   "props": 15,
+   "file": "sharedassets35.assets",
+   "path_id": 940
+  },
+  {
+   "name": "Hidden/MicroSplat/Terrain_Base1461473431",
+   "props": 15,
+   "file": "sharedassets1.assets",
+   "path_id": 723
+  },
+  {
+   "name": "Hidden/Nature/Tree Creator Albedo Rendertex",
+   "props": 7,
+   "file": "sharedassets1.assets",
+   "path_id": 710
+  },
+  {
+   "name": "Hidden/Nature/Tree Creator Normal Rendertex",
+   "props": 7,
+   "file": "sharedassets1.assets",
+   "path_id": 711
+  },
+  {
+   "name": "Hidden/Nature/Tree Soft Occlusion Bark Rendertex",
+   "props": 7,
+   "file": "sharedassets1.assets",
+   "path_id": 707
+  },
+  {
+   "name": "Hidden/Nature/Tree Soft Occlusion Leaves Rendertex",
+   "props": 10,
+   "file": "sharedassets1.assets",
+   "path_id": 708
+  },
+  {
+   "name": "Hidden/Post FX/Ambient Occlusion",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 894
+  },
+  {
+   "name": "Hidden/Post FX/Blit",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 876
+  },
+  {
+   "name": "Hidden/Post FX/Bloom",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 868
+  },
+  {
+   "name": "Hidden/Post FX/Builtin Debug Views",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 875
+  },
+  {
+   "name": "Hidden/Post FX/Depth Of Field",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 883
+  },
+  {
+   "name": "Hidden/Post FX/Eye Adaptation",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 877
+  },
+  {
+   "name": "Hidden/Post FX/FXAA",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 863
+  },
+  {
+   "name": "Hidden/Post FX/Fog",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 864
+  },
+  {
+   "name": "Hidden/Post FX/Grain Generator",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 856
+  },
+  {
+   "name": "Hidden/Post FX/Lut Generator",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 888
+  },
+  {
+   "name": "Hidden/Post FX/Motion Blur",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 873
+  },
+  {
+   "name": "Hidden/Post FX/Screen Space Reflection",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 871
+  },
+  {
+   "name": "Hidden/Post FX/Temporal Anti-aliasing",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 896
+  },
+  {
+   "name": "Hidden/Post FX/Uber Shader",
+   "props": 10,
+   "file": "resources.assets",
+   "path_id": 879
+  },
+  {
+   "name": "Hidden/TerrainEngine/CameraFacingBillboardTree",
+   "props": 5,
+   "file": "sharedassets1.assets",
+   "path_id": 709
+  },
+  {
+   "name": "Hidden/TerrainEngine/CrossBlendNeighbors",
+   "props": 4,
+   "file": "sharedassets1.assets",
+   "path_id": 717
+  },
+  {
+   "name": "Hidden/TerrainEngine/GenerateNormalmap",
+   "props": 1,
+   "file": "sharedassets1.assets",
+   "path_id": 715
+  },
+  {
+   "name": "Hidden/TerrainEngine/HeightBlitCopy",
+   "props": 1,
+   "file": "sharedassets1.assets",
+   "path_id": 714
+  },
+  {
+   "name": "Hidden/TerrainEngine/PaintHeight",
+   "props": 1,
+   "file": "sharedassets1.assets",
+   "path_id": 713
+  },
+  {
+   "name": "Hidden/TerrainEngine/Splatmap/Standard-BaseGen",
+   "props": 1,
+   "file": "sharedassets1.assets",
+   "path_id": 712
+  },
+  {
+   "name": "Hidden/TerrainEngine/TerrainLayerUtils",
+   "props": 1,
+   "file": "sharedassets1.assets",
+   "path_id": 716
+  },
+  {
+   "name": "Hidden/UltimateWater-Internal-DeferredReflections",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2453
+  },
+  {
+   "name": "Hidden/UltimateWater-Internal-DeferredShading",
+   "props": 5,
+   "file": "sharedassets0.assets",
+   "path_id": 2436
+  },
+  {
+   "name": "HyenaBoss",
+   "props": 21,
+   "file": "sharedassets0.assets",
+   "path_id": 2443
+  },
+  {
+   "name": "IglooExtGlass",
+   "props": 12,
+   "file": "sharedassets35.assets",
+   "path_id": 938
+  },
+  {
+   "name": "JellyFish",
+   "props": 15,
+   "file": "sharedassets1.assets",
+   "path_id": 721
+  },
+  {
+   "name": "Knife/Decals/PBR",
+   "props": 19,
+   "file": "resources.assets",
+   "path_id": 890
+  },
+  {
+   "name": "Legacy Shaders/Particles/Additive",
+   "props": 3,
+   "file": "sharedassets0.assets",
+   "path_id": 2400
+  },
+  {
+   "name": "Legacy Shaders/Particles/Additive (Soft)",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2401
+  },
+  {
+   "name": "Legacy Shaders/Particles/Alpha Blended",
+   "props": 3,
+   "file": "sharedassets0.assets",
+   "path_id": 2402
+  },
+  {
+   "name": "Legacy Shaders/Particles/Alpha Blended Premultiply",
+   "props": 2,
+   "file": "sharedassets1.assets",
+   "path_id": 706
+  },
+  {
+   "name": "Legacy Shaders/Transparent/Cutout/VertexLit",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2399
+  },
+  {
+   "name": "MetalDetector",
+   "props": 8,
+   "file": "sharedassets0.assets",
+   "path_id": 2409
+  },
+  {
+   "name": "MicroSplat/Terrain",
+   "props": 15,
+   "file": "sharedassets1.assets",
+   "path_id": 718
+  },
+  {
+   "name": "MicroSplat/Terrain (1)",
+   "props": 14,
+   "file": "sharedassets1.assets",
+   "path_id": 724
+  },
+  {
+   "name": "Mountains",
+   "props": 16,
+   "file": "sharedassets6.assets",
+   "path_id": 231
+  },
+  {
+   "name": "Nature/SpeedTree",
+   "props": 8,
+   "file": "sharedassets8.assets",
+   "path_id": 104
+  },
+  {
+   "name": "Nature/SpeedTree Billboard",
+   "props": 6,
+   "file": "sharedassets8.assets",
+   "path_id": 105
+  },
+  {
+   "name": "Nature/SpeedTree8",
+   "props": 17,
+   "file": "sharedassets0.assets",
+   "path_id": 2405
+  },
+  {
+   "name": "NormalOverlay",
+   "props": 9,
+   "file": "sharedassets24.assets",
+   "path_id": 660
+  },
+  {
+   "name": "Particle",
+   "props": 4,
+   "file": "sharedassets34.assets",
+   "path_id": 695
+  },
+  {
+   "name": "ParticleShader",
+   "props": 12,
+   "file": "sharedassets0.assets",
+   "path_id": 2426
+  },
+  {
+   "name": "ParticleShader_Additive",
+   "props": 7,
+   "file": "sharedassets0.assets",
+   "path_id": 2417
+  },
+  {
+   "name": "ParticleShader_Fresnel",
+   "props": 6,
+   "file": "sharedassets1.assets",
+   "path_id": 729
+  },
+  {
+   "name": "Particles/Standard Surface",
+   "props": 31,
+   "file": "sharedassets30.assets",
+   "path_id": 1047
+  },
+  {
+   "name": "Particles/Standard Unlit",
+   "props": 30,
+   "file": "sharedassets0.assets",
+   "path_id": 2403
+  },
+  {
+   "name": "Rope_Amplify",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2441
+  },
+  {
+   "name": "SailPaint",
+   "props": 20,
+   "file": "sharedassets0.assets",
+   "path_id": 2422
+  },
+  {
+   "name": "Sandbox/VolumetricLight",
+   "props": 3,
+   "file": "globalgamemanagers.assets",
+   "path_id": 22
+  },
+  {
+   "name": "ScaleTiling",
+   "props": 9,
+   "file": "sharedassets6.assets",
+   "path_id": 230
+  },
+  {
+   "name": "Shader Forge/Fatique2",
+   "props": 6,
+   "file": "sharedassets1.assets",
+   "path_id": 722
+  },
+  {
+   "name": "Shader Forge/ParticleShader",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2452
+  },
+  {
+   "name": "Shader Forge/Skin",
+   "props": 8,
+   "file": "sharedassets0.assets",
+   "path_id": 2412
+  },
+  {
+   "name": "Shark",
+   "props": 11,
+   "file": "sharedassets0.assets",
+   "path_id": 2415
+  },
+  {
+   "name": "Shimmer",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2445
+  },
+  {
+   "name": "Skin_Amplify",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2416
+  },
+  {
+   "name": "Skin_AmplifyDissolve",
+   "props": 15,
+   "file": "sharedassets6.assets",
+   "path_id": 229
+  },
+  {
+   "name": "Skybox/Procedural",
+   "props": 7,
+   "file": "sharedassets9.assets",
+   "path_id": 21
+  },
+  {
+   "name": "Sprites/Diffuse",
+   "props": 7,
+   "file": "sharedassets0.assets",
+   "path_id": 2404
+  },
+  {
+   "name": "Standard",
+   "props": 27,
+   "file": "sharedassets0.assets",
+   "path_id": 2398
+  },
+  {
+   "name": "StandardAmplify",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2438
+  },
+  {
+   "name": "StandardVColor",
+   "props": 15,
+   "file": "sharedassets36.assets",
+   "path_id": 880
+  },
+  {
+   "name": "Terrain_Boulders",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2410
+  },
+  {
+   "name": "TextMeshPro/Bitmap",
+   "props": 14,
+   "file": "resources.assets",
+   "path_id": 858
+  },
+  {
+   "name": "TextMeshPro/Bitmap Custom Atlas",
+   "props": 15,
+   "file": "resources.assets",
+   "path_id": 867
+  },
+  {
+   "name": "TextMeshPro/Distance Field",
+   "props": 64,
+   "file": "sharedassets0.assets",
+   "path_id": 2433
+  },
+  {
+   "name": "TextMeshPro/Distance Field (Surface)",
+   "props": 46,
+   "file": "sharedassets0.assets",
+   "path_id": 2454
+  },
+  {
+   "name": "TextMeshPro/Distance Field Overlay",
+   "props": 64,
+   "file": "resources.assets",
+   "path_id": 889
+  },
+  {
+   "name": "TextMeshPro/Mobile/Bitmap",
+   "props": 14,
+   "file": "resources.assets",
+   "path_id": 861
+  },
+  {
+   "name": "TextMeshPro/Mobile/Distance Field",
+   "props": 34,
+   "file": "sharedassets0.assets",
+   "path_id": 2455
+  },
+  {
+   "name": "TextMeshPro/Mobile/Distance Field (Surface)",
+   "props": 27,
+   "file": "resources.assets",
+   "path_id": 878
+  },
+  {
+   "name": "TextMeshPro/Mobile/Distance Field - Masking",
+   "props": 39,
+   "file": "resources.assets",
+   "path_id": 885
+  },
+  {
+   "name": "TextMeshPro/Mobile/Distance Field Overlay",
+   "props": 34,
+   "file": "resources.assets",
+   "path_id": 880
+  },
+  {
+   "name": "TextMeshPro/Sprite",
+   "props": 10,
+   "file": "resources.assets",
+   "path_id": 886
+  },
+  {
+   "name": "TextureOffset",
+   "props": 8,
+   "file": "sharedassets1.assets",
+   "path_id": 719
+  },
+  {
+   "name": "Tri-Planar",
+   "props": 16,
+   "file": "sharedassets0.assets",
+   "path_id": 2414
+  },
+  {
+   "name": "Tri-Planar_VertexColorSmoothness",
+   "props": 19,
+   "file": "sharedassets36.assets",
+   "path_id": 879
+  },
+  {
+   "name": "UT_WaterPuzzle",
+   "props": 11,
+   "file": "sharedassets0.assets",
+   "path_id": 2421
+  },
+  {
+   "name": "UltimateWater/Base/FFT",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2419
+  },
+  {
+   "name": "UltimateWater/Deferred/FinalColorMix",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2446
+  },
+  {
+   "name": "UltimateWater/Deferred/GBuffer0Mix",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2431
+  },
+  {
+   "name": "UltimateWater/Deferred/GBuffer123Mix",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2435
+  },
+  {
+   "name": "UltimateWater/Depth/Depth Copy",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2407
+  },
+  {
+   "name": "UltimateWater/Depth/Water Depth",
+   "props": 4,
+   "file": "resources.assets",
+   "path_id": 862
+  },
+  {
+   "name": "UltimateWater/Dynamic/Depth",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 897
+  },
+  {
+   "name": "UltimateWater/Dynamic/Simulation",
+   "props": 10,
+   "file": "resources.assets",
+   "path_id": 884
+  },
+  {
+   "name": "UltimateWater/Dynamic/Translate",
+   "props": 2,
+   "file": "resources.assets",
+   "path_id": 860
+  },
+  {
+   "name": "UltimateWater/Dynamic/Velocity",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 853
+  },
+  {
+   "name": "UltimateWater/Foam/Global",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2420
+  },
+  {
+   "name": "UltimateWater/Foam/Local",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2423
+  },
+  {
+   "name": "UltimateWater/IME/Water Drops Mask",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 881
+  },
+  {
+   "name": "UltimateWater/IME/Water Drops Normal",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 882
+  },
+  {
+   "name": "UltimateWater/Refraction/Collect Light",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 20
+  },
+  {
+   "name": "UltimateWater/Spectrum/Water Spectrum",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2432
+  },
+  {
+   "name": "UltimateWater/Underwater/Base IME",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 869
+  },
+  {
+   "name": "UltimateWater/Underwater/Compose Underwater Mask",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 892
+  },
+  {
+   "name": "UltimateWater/Underwater/Screen-Space Mask",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 893
+  },
+  {
+   "name": "UltimateWater/Utilities/Blur (Subsurface Scattering)",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 13
+  },
+  {
+   "name": "UltimateWater/Utilities/Blur (Underwater)",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2425
+  },
+  {
+   "name": "UltimateWater/Utilities/FFT Utilities",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2447
+  },
+  {
+   "name": "UltimateWater/Utilities/PlanarReflection - Utilities",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2450
+  },
+  {
+   "name": "UltimateWater/Utility/Map Local Displacements",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2418
+  },
+  {
+   "name": "UltimateWater/Utility/MergeDisplacements",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2413
+  },
+  {
+   "name": "UltimateWater/Utility/Noise",
+   "props": 2,
+   "file": "resources.assets",
+   "path_id": 859
+  },
+  {
+   "name": "UltimateWater/Utility/ShadowEnforcer",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2449
+  },
+  {
+   "name": "UltimateWater/Utility/ShorelineMaskRender",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2437
+  },
+  {
+   "name": "UltimateWater/Variations/Water Volume _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT",
+   "props": 63,
+   "file": "sharedassets25.assets",
+   "path_id": 455
+  },
+  {
+   "name": "UltimateWater/Variations/Water Volume _ALPHABLEND_ON _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+   "props": 63,
+   "file": "sharedassets0.assets",
+   "path_id": 2428
+  },
+  {
+   "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _PLANAR_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT",
+   "props": 91,
+   "file": "sharedassets25.assets",
+   "path_id": 454
+  },
+  {
+   "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+   "props": 91,
+   "file": "sharedassets0.assets",
+   "path_id": 2408
+  },
+  {
+   "name": "UltimateWater/Volumes/Back",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 898
+  },
+  {
+   "name": "UltimateWater/Volumes/Front",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 872
+  },
+  {
+   "name": "UltimateWater/Volumes/Front Simple",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 857
+  },
+  {
+   "name": "Unlit/Transparent",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 852
+  },
+  {
+   "name": "Vegetation",
+   "props": 16,
+   "file": "sharedassets0.assets",
+   "path_id": 2439
+  },
+  {
+   "name": "Water/Overlay/Diffuse",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 887
+  },
+  {
+   "name": "Water/Overlay/Displacements",
+   "props": 6,
+   "file": "resources.assets",
+   "path_id": 865
+  },
+  {
+   "name": "Water/Overlay/Foam",
+   "props": 2,
+   "file": "resources.assets",
+   "path_id": 855
+  }
+ ],
+ "custom": [
+  {
+   "name": " BlockPaint",
+   "props": 35,
+   "file": "sharedassets0.assets",
+   "path_id": 2424
+  },
+  {
+   "name": "AirPocket_WaterPlane",
+   "props": 28,
+   "file": "sharedassets0.assets",
+   "path_id": 2406
+  },
+  {
+   "name": "AnimalDissolve",
+   "props": 17,
+   "file": "sharedassets0.assets",
+   "path_id": 2451
+  },
+  {
+   "name": "Azure[Sky]/BuiltIn/Legacy Shaders/Transparent/Diffuse",
+   "props": 2,
+   "file": "globalgamemanagers.assets",
+   "path_id": 14
+  },
+  {
+   "name": "Azure[Sky]/BuiltIn/Particles/Alpha Blended",
+   "props": 3,
+   "file": "globalgamemanagers.assets",
+   "path_id": 9
+  },
+  {
+   "name": "Azure[Sky]/BuiltIn/Unlit/Transparent",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 19
+  },
+  {
+   "name": "Azure[Sky]/Fog Scattering",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 12
+  },
+  {
+   "name": "Azure[Sky]/Pixel Dynamic Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 15
+  },
+  {
+   "name": "Azure[Sky]/Pixel Sky",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 8
+  },
+  {
+   "name": "Azure[Sky]/Pixel Static Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 16
+  },
+  {
+   "name": "Azure[Sky]/Vertex Dynamic Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 11
+  },
+  {
+   "name": "Azure[Sky]/Vertex Sky",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 10
+  },
+  {
+   "name": "Azure[Sky]/Vertex Static Cloud",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 18
+  },
+  {
+   "name": "BillboardFade",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2429
+  },
+  {
+   "name": "BuildingShader",
+   "props": 4,
+   "file": "sharedassets0.assets",
+   "path_id": 2427
+  },
+  {
+   "name": "CaravanIslandRocks",
+   "props": 15,
+   "file": "sharedassets29.assets",
+   "path_id": 575
+  },
+  {
+   "name": "CutoutVColor",
+   "props": 14,
+   "file": "sharedassets8.assets",
+   "path_id": 106
+  },
+  {
+   "name": "DirtPile",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2444
+  },
+  {
+   "name": "DrinkingGlass",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2430
+  },
+  {
+   "name": "Explosion",
+   "props": 8,
+   "file": "sharedassets29.assets",
+   "path_id": 574
+  },
+  {
+   "name": "FireParticles_Amplify",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2440
+  },
+  {
+   "name": "FireParticles_Amplify_AlphaBlended",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2442
+  },
+  {
+   "name": "GlassWater",
+   "props": 12,
+   "file": "sharedassets0.assets",
+   "path_id": 2434
+  },
+  {
+   "name": "GlobalVertexAnimation",
+   "props": 23,
+   "file": "resources.assets",
+   "path_id": 895
+  },
+  {
+   "name": "Graph/Clear",
+   "props": 0,
+   "file": "sharedassets1.assets",
+   "path_id": 726
+  },
+  {
+   "name": "Graph/GLlineZOff",
+   "props": 0,
+   "file": "sharedassets1.assets",
+   "path_id": 720
+  },
+  {
+   "name": "Graphy/Graph Mobile",
+   "props": 8,
+   "file": "sharedassets1.assets",
+   "path_id": 725
+  },
+  {
+   "name": "Graphy/Graph Standard",
+   "props": 8,
+   "file": "sharedassets1.assets",
+   "path_id": 727
+  },
+  {
+   "name": "Grass",
+   "props": 9,
+   "file": "resources.assets",
+   "path_id": 854
+  },
+  {
+   "name": "GrassPlot",
+   "props": 8,
+   "file": "sharedassets0.assets",
+   "path_id": 2411
+  },
+  {
+   "name": "Hair_Amplify",
+   "props": 7,
+   "file": "sharedassets0.assets",
+   "path_id": 2448
+  },
+  {
+   "name": "HyenaBoss",
+   "props": 21,
+   "file": "sharedassets0.assets",
+   "path_id": 2443
+  },
+  {
+   "name": "IglooExtGlass",
+   "props": 12,
+   "file": "sharedassets35.assets",
+   "path_id": 938
+  },
+  {
+   "name": "JellyFish",
+   "props": 15,
+   "file": "sharedassets1.assets",
+   "path_id": 721
+  },
+  {
+   "name": "Knife/Decals/PBR",
+   "props": 19,
+   "file": "resources.assets",
+   "path_id": 890
+  },
+  {
+   "name": "MetalDetector",
+   "props": 8,
+   "file": "sharedassets0.assets",
+   "path_id": 2409
+  },
+  {
+   "name": "MicroSplat/Terrain",
+   "props": 15,
+   "file": "sharedassets1.assets",
+   "path_id": 718
+  },
+  {
+   "name": "MicroSplat/Terrain (1)",
+   "props": 14,
+   "file": "sharedassets1.assets",
+   "path_id": 724
+  },
+  {
+   "name": "Mountains",
+   "props": 16,
+   "file": "sharedassets6.assets",
+   "path_id": 231
+  },
+  {
+   "name": "NormalOverlay",
+   "props": 9,
+   "file": "sharedassets24.assets",
+   "path_id": 660
+  },
+  {
+   "name": "Particle",
+   "props": 4,
+   "file": "sharedassets34.assets",
+   "path_id": 695
+  },
+  {
+   "name": "ParticleShader",
+   "props": 12,
+   "file": "sharedassets0.assets",
+   "path_id": 2426
+  },
+  {
+   "name": "ParticleShader_Additive",
+   "props": 7,
+   "file": "sharedassets0.assets",
+   "path_id": 2417
+  },
+  {
+   "name": "ParticleShader_Fresnel",
+   "props": 6,
+   "file": "sharedassets1.assets",
+   "path_id": 729
+  },
+  {
+   "name": "Rope_Amplify",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2441
+  },
+  {
+   "name": "SailPaint",
+   "props": 20,
+   "file": "sharedassets0.assets",
+   "path_id": 2422
+  },
+  {
+   "name": "Sandbox/VolumetricLight",
+   "props": 3,
+   "file": "globalgamemanagers.assets",
+   "path_id": 22
+  },
+  {
+   "name": "ScaleTiling",
+   "props": 9,
+   "file": "sharedassets6.assets",
+   "path_id": 230
+  },
+  {
+   "name": "Shader Forge/Fatique2",
+   "props": 6,
+   "file": "sharedassets1.assets",
+   "path_id": 722
+  },
+  {
+   "name": "Shader Forge/ParticleShader",
+   "props": 9,
+   "file": "sharedassets0.assets",
+   "path_id": 2452
+  },
+  {
+   "name": "Shader Forge/Skin",
+   "props": 8,
+   "file": "sharedassets0.assets",
+   "path_id": 2412
+  },
+  {
+   "name": "Shark",
+   "props": 11,
+   "file": "sharedassets0.assets",
+   "path_id": 2415
+  },
+  {
+   "name": "Shimmer",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2445
+  },
+  {
+   "name": "Skin_Amplify",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2416
+  },
+  {
+   "name": "Skin_AmplifyDissolve",
+   "props": 15,
+   "file": "sharedassets6.assets",
+   "path_id": 229
+  },
+  {
+   "name": "Terrain_Boulders",
+   "props": 13,
+   "file": "sharedassets0.assets",
+   "path_id": 2410
+  },
+  {
+   "name": "TextureOffset",
+   "props": 8,
+   "file": "sharedassets1.assets",
+   "path_id": 719
+  },
+  {
+   "name": "Tri-Planar",
+   "props": 16,
+   "file": "sharedassets0.assets",
+   "path_id": 2414
+  },
+  {
+   "name": "Tri-Planar_VertexColorSmoothness",
+   "props": 19,
+   "file": "sharedassets36.assets",
+   "path_id": 879
+  },
+  {
+   "name": "UT_WaterPuzzle",
+   "props": 11,
+   "file": "sharedassets0.assets",
+   "path_id": 2421
+  },
+  {
+   "name": "UltimateWater/Base/FFT",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2419
+  },
+  {
+   "name": "UltimateWater/Deferred/FinalColorMix",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2446
+  },
+  {
+   "name": "UltimateWater/Deferred/GBuffer0Mix",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2431
+  },
+  {
+   "name": "UltimateWater/Deferred/GBuffer123Mix",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2435
+  },
+  {
+   "name": "UltimateWater/Depth/Depth Copy",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2407
+  },
+  {
+   "name": "UltimateWater/Depth/Water Depth",
+   "props": 4,
+   "file": "resources.assets",
+   "path_id": 862
+  },
+  {
+   "name": "UltimateWater/Dynamic/Depth",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 897
+  },
+  {
+   "name": "UltimateWater/Dynamic/Simulation",
+   "props": 10,
+   "file": "resources.assets",
+   "path_id": 884
+  },
+  {
+   "name": "UltimateWater/Dynamic/Translate",
+   "props": 2,
+   "file": "resources.assets",
+   "path_id": 860
+  },
+  {
+   "name": "UltimateWater/Dynamic/Velocity",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 853
+  },
+  {
+   "name": "UltimateWater/Foam/Global",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2420
+  },
+  {
+   "name": "UltimateWater/Foam/Local",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2423
+  },
+  {
+   "name": "UltimateWater/IME/Water Drops Mask",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 881
+  },
+  {
+   "name": "UltimateWater/IME/Water Drops Normal",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 882
+  },
+  {
+   "name": "UltimateWater/Refraction/Collect Light",
+   "props": 0,
+   "file": "globalgamemanagers.assets",
+   "path_id": 20
+  },
+  {
+   "name": "UltimateWater/Spectrum/Water Spectrum",
+   "props": 6,
+   "file": "sharedassets0.assets",
+   "path_id": 2432
+  },
+  {
+   "name": "UltimateWater/Underwater/Base IME",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 869
+  },
+  {
+   "name": "UltimateWater/Underwater/Compose Underwater Mask",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 892
+  },
+  {
+   "name": "UltimateWater/Underwater/Screen-Space Mask",
+   "props": 0,
+   "file": "resources.assets",
+   "path_id": 893
+  },
+  {
+   "name": "UltimateWater/Utilities/Blur (Subsurface Scattering)",
+   "props": 1,
+   "file": "globalgamemanagers.assets",
+   "path_id": 13
+  },
+  {
+   "name": "UltimateWater/Utilities/Blur (Underwater)",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2425
+  },
+  {
+   "name": "UltimateWater/Utilities/FFT Utilities",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2447
+  },
+  {
+   "name": "UltimateWater/Utilities/PlanarReflection - Utilities",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2450
+  },
+  {
+   "name": "UltimateWater/Utility/Map Local Displacements",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2418
+  },
+  {
+   "name": "UltimateWater/Utility/MergeDisplacements",
+   "props": 0,
+   "file": "sharedassets0.assets",
+   "path_id": 2413
+  },
+  {
+   "name": "UltimateWater/Utility/Noise",
+   "props": 2,
+   "file": "resources.assets",
+   "path_id": 859
+  },
+  {
+   "name": "UltimateWater/Utility/ShadowEnforcer",
+   "props": 1,
+   "file": "sharedassets0.assets",
+   "path_id": 2449
+  },
+  {
+   "name": "UltimateWater/Utility/ShorelineMaskRender",
+   "props": 2,
+   "file": "sharedassets0.assets",
+   "path_id": 2437
+  },
+  {
+   "name": "UltimateWater/Variations/Water Volume _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT",
+   "props": 63,
+   "file": "sharedassets25.assets",
+   "path_id": 455
+  },
+  {
+   "name": "UltimateWater/Variations/Water Volume _ALPHABLEND_ON _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+   "props": 63,
+   "file": "sharedassets0.assets",
+   "path_id": 2428
+  },
+  {
+   "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _PLANAR_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT",
+   "props": 91,
+   "file": "sharedassets25.assets",
+   "path_id": 454
+  },
+  {
+   "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+   "props": 91,
+   "file": "sharedassets0.assets",
+   "path_id": 2408
+  },
+  {
+   "name": "UltimateWater/Volumes/Back",
+   "props": 1,
+   "file": "resources.assets",
+   "path_id": 898
+  },
+  {
+   "name": "UltimateWater/Volumes/Front",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 872
+  },
+  {
+   "name": "UltimateWater/Volumes/Front Simple",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 857
+  },
+  {
+   "name": "Vegetation",
+   "props": 16,
+   "file": "sharedassets0.assets",
+   "path_id": 2439
+  },
+  {
+   "name": "Water/Overlay/Diffuse",
+   "props": 3,
+   "file": "resources.assets",
+   "path_id": 887
+  },
+  {
+   "name": "Water/Overlay/Displacements",
+   "props": 6,
+   "file": "resources.assets",
+   "path_id": 865
+  },
+  {
+   "name": "Water/Overlay/Foam",
+   "props": 2,
+   "file": "resources.assets",
+   "path_id": 855
+  }
+ ]
+}
