@@ -1,0 +1,23 @@
+{
+  "task": "Cities/Spirits DLC bundle 在 Raft 包内的存在性",
+  "findings": [
+    {
+      "method": "全盘按文件头扫 UnityFS/Unity 魔数（/home/user/Doubao/chats/38457062231019266，排除 Evidence/Library/Decompiled）",
+      "result": "命中 0"
+    },
+    {
+      "method": "Raft_Data/StreamingAssets 目录清单",
+      "result": "仅 MasterBank*.bank / VO_*_english.bank / Haptics/*.wav / Data.rgd / UnityServicesProjectConfiguration.json，无 AssetBundles 目录"
+    },
+    {
+      "method": "反编译源码关键字扫描 Decompiled/Assembly-CSharp + SteamStubSrc",
+      "result": "Cities / Spirits 命中 0 处；AssetBundleManager 仅定义运行时加载路径 StreamingAssets/AssetBundles，包内该目录不存在"
+    },
+    {
+      "method": "官方 DLC 归属核对",
+      "result": "Cities/Spirits 实为 Stacklands 的 DLC（Stacklands 2000 / Cursed Worlds）；Raft 无付费 DLC，1.1.01 版本内容即完整本体"
+    }
+  ],
+  "conclusion": "Raft 移植不存在 DLC bundle 缺口；原任务项源自 Stacklands 项目基线，对本项目不适用",
+  "impact": "地标场景（Caravan Island / Tangaroa 等）已在 level0-39 场景内，不依赖 bundle 下载通道"
+}
