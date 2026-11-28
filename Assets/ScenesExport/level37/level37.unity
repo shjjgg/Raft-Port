@@ -31274,6 +31274,18 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
+--- !u!114 &2444
+MonoBehaviour:
+  m_GameObject: {fileID: 560}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &2445
+MonoBehaviour:
+  m_GameObject: {fileID: 13}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &2446
 MonoBehaviour:
   m_GameObject: {fileID: 2}
@@ -31399,6 +31411,12 @@ MonoBehaviour:
     textureIndex: 2
     interval: {x: 0.7908403, y: 1}
   alphaTextureIndex: 0
+--- !u!114 &2457
+MonoBehaviour:
+  m_GameObject: {fileID: 15}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &2458
 MonoBehaviour:
   m_GameObject: {fileID: 15}

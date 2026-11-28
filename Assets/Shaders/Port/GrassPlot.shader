@@ -26,7 +26,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GrassPlot.p0.0.Vertex + GrassPlot.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -34,14 +34,11 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB5_0;
-        float4 unity_ProbeVolumeParams;
+        float2 _uCB5_0;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -151,7 +148,7 @@ SubShader
         	t0.x = reflect(-t19, t24).x;
         	float2 t30 = reflect(-t19, t24).yz;
         	float3 t31 = t28 * _pad_cb0[2].xyz;
-        	float3 t32;
+        	float t32;
         	if (_pad_cb3[2].w > 0) {
         		float3 t33 = normalize(float3(t0.x, t30));
         		float t34 = min(t33.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t33.z : (_pad_cb3[1].z - i.texcoord3.w) / t33.z, min(t33.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t33.y : (_pad_cb3[1].y - i.texcoord2.w) / t33.y, t33.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t33.x : (_pad_cb3[1].x - i.texcoord1.w) / t33.x));
@@ -210,7 +207,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GrassPlot.p0.20.Vertex + GrassPlot.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -234,11 +231,11 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+
+
+
         float4 _pad_cb4;
         
         Texture2D _t0;
@@ -279,9 +276,8 @@ SubShader
         SamplerState sampler_t4;
         float _UVRotation;
         float4 _Dry;
-        float _Dry;
-        float _UVRotation;
-        
+
+
         float4 vert(VS_IN i) : SV_Position
         {
         	int t3 = i.sv_instanceid + asint(_uCB5_0.x);
@@ -305,7 +301,7 @@ SubShader
         	float t19 = sqrt(1 - min(dot(t0, t0), 1));
         	float t2 = 1 / length(t1);
         	float3 t20 = t1 * t2;
-        	float4 t21;
+        	float t21;
         	if (_uCB4_0.x == 1) {
         		float3 t22 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t23 = max(0.25 * t22.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -323,7 +319,7 @@ SubShader
         	float3 t29 = reflect(-t20, float3(t0, t19));
         	float3 t30 = t28 * unity_ObjectToWorld[2].xyz;
         	float t31 = 1 - t17;
-        	float3 t32;
+
         	if (_uCB3_2.w > 0) {
         		float3 t33 = normalize(t29);
         		float t34 = min(t33.z > 0 ? (_uCB3_0.z - i.texcoord3.w) / t33.z : (_uCB3_1.z - i.texcoord3.w) / t33.z, min(t33.y > 0 ? (_uCB3_0.y - i.texcoord2.w) / t33.y : (_uCB3_1.y - i.texcoord2.w) / t33.y, t33.x > 0 ? (_uCB3_0.x - i.texcoord1.w) / t33.x : (_uCB3_1.x - i.texcoord1.w) / t33.x));
@@ -395,7 +391,7 @@ SubShader
         	float2 t2 = 2 * float2(_t0.Sample(sampler_t0, t5).x * _t0.Sample(sampler_t0, t5).w, _t0.Sample(sampler_t0, t5).y) - 1;
         	float t19 = sqrt(1 - min(dot(t2, t2), 1));
         	float3 t20 = t15 * (t12 * (saturate(abs(6 * frac(abs(t13) + float3(1, 0.666666687, 0.333333343)) - 3) - 1) - 1) + 1);
-        	float4 t21;
+
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t22 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb3[1].xyz * i.texcoord4.x + i.texcoord4.y * _pad_cb3[2].xyz + _pad_cb3[3].xyz * i.texcoord4.z + _pad_cb3[4].xyz : i.texcoord4) - _pad_cb3[6].xyz) * _pad_cb3[5].xyz;
         		float t23 = max(0.25 * t22.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -441,17 +437,14 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GrassPlot.p0.50.Vertex + GrassPlot.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _uCB1_0;
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -555,7 +548,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GrassPlot.p0.62.Vertex + GrassPlot.p0.70.Fragment
         float4 _pad_cb0[64];

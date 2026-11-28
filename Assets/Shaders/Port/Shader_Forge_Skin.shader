@@ -26,7 +26,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_Skin.p0.0.Vertex + Shader_Forge_Skin.p0.8.Fragment
         float4 _pad_cb0[64];
@@ -172,7 +172,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_Skin.p0.12.Vertex + Shader_Forge_Skin.p0.23.Fragment
         float4 _pad_cb0[64];

@@ -34,7 +34,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Mountains.p0.0.Vertex + Mountains.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -43,20 +43,17 @@ SubShader
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
         float4 _uCB4_7;
-        float4 _uCB5_0;
+        float _uCB5_0;
         float4 _uCB5_1;
         float4 _uCB5_2;
         float4 _uCB5_3;
         float4 _uCB5_4;
         float4 _uCB5_5;
         float4 _uCB5_6;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -234,7 +231,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Mountains.p0.20.Vertex + Mountains.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -265,12 +262,11 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
         float4 _uCB6_2[64];
-        float4 unity_ProbeVolumeParams;
-        
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -342,7 +338,7 @@ SubShader
         	float3 t0 = _pad_cb1[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
         	float t1 = 1 / length(t0);
         	float3 t22 = t0 * t1;
-        	float4 t23;
+        	float t23;
         	if (_uCB4_0.x == 1) {
         		float3 t24 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t25 = max(0.25 * t24.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -435,7 +431,7 @@ SubShader
         	float3 t20 = lerp(_t4.Sample(sampler_t4, t8.xy).xyz, _t5.Sample(sampler_t5, t8.zw).xyz, t10);
         	float2 t21 = lerp(_t6.Sample(sampler_t6, t8.xy).xw, _t7.Sample(sampler_t7, t8.zw).xw, t10);
         	float3 t22 = _uCB0_2.xyz * i.texcoord4.x + i.texcoord4.y * _uCB0_3.xyz + _uCB0_4.xyz * i.texcoord4.z + _uCB0_5.xyz;
-        	float4 t23;
+
         	if (_uCB4_0.x == 1) {
         		float3 t24 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord4.x + i.texcoord4.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord4.z + _uCB4_4.xyz : i.texcoord4) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t25 = max(0.25 * t24.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -482,7 +478,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Mountains.p0.50.Vertex + Mountains.p0.58.Fragment
         float4 _pad_cb0[64];
@@ -491,10 +487,7 @@ SubShader
         float4 _uCB1_0;
         float4 _uCB1_1;
         float4 _uCB1_2;
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -610,7 +603,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Mountains.p0.62.Vertex + Mountains.p0.70.Fragment
         float4 _pad_cb0[64];

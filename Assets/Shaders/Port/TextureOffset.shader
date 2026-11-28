@@ -27,7 +27,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: TextureOffset.p0.0.Vertex + TextureOffset.p0.6.Fragment
         float4 _pad_cb0[64];
@@ -39,7 +39,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
@@ -111,7 +111,7 @@ SubShader
         	float t1 = 1 / length(t0);
         	float3 t2 = t0 * t1;
         	float3 t3 = _t0.Sample(sampler_t0, float2(_pad_cb0[4].x * _Time.y, _Time.y * _pad_cb0[4].z + _pad_cb0[4].y) + i.texcoord).xyz;
-        	float4 t4;
+        	float t4;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t5 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t6 = max(0.25 * t5.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -123,7 +123,7 @@ SubShader
         	float3 t8 = reflect(-t2, i.texcoord1);
         	float3 t9 = t7 * _pad_cb0[2].xyz;
         	float t10 = 1 - _pad_cb0[5].x;
-        	float3 t11;
+        	float t11;
         	if (_pad_cb3[2].w > 0) {
         		float3 t12 = normalize(t8);
         		float3 t13 = t12 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord2) / t12 : (_pad_cb3[1].xyz - i.texcoord2) / t12;
@@ -185,7 +185,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: TextureOffset.p0.8.Vertex + TextureOffset.p0.15.Fragment
         float4 _pad_cb0[64];
@@ -211,10 +211,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         TextureCube _t1;
         TextureCube _t2;
@@ -250,7 +249,7 @@ SubShader
         	float t1 = 1 / length(t0);
         	float3 t2 = t0 * t1;
         	float3 t3 = _t0.Sample(sampler_t0, float2(_uCB0_4.x * unity_ObjectToWorld[0].y, unity_ObjectToWorld[0].y * _uCB0_4.z + _uCB0_4.y) + i.texcoord).xyz;
-        	float4 t4;
+
         	if (_uCB4_0.x == 1) {
         		float3 t5 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord2.x + i.texcoord2.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord2.z + _uCB4_4.xyz : i.texcoord2) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t6 = max(0.25 * t5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -262,7 +261,7 @@ SubShader
         	float3 t8 = reflect(-t2, i.texcoord1);
         	float3 t9 = t7 * _uCB0_2.xyz;
         	float t10 = 1 - _uCB0_5.x;
-        	float3 t11;
+
         	if (_uCB3_2.w > 0) {
         		float3 t12 = normalize(t8);
         		float3 t13 = t12 > 0 ? (_uCB3_0.xyz - i.texcoord2) / t12 : (_uCB3_1.xyz - i.texcoord2) / t12;

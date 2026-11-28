@@ -166086,6 +166086,12 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
+--- !u!114 &13332
+MonoBehaviour:
+  m_GameObject: {fileID: 534}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &13333
 MonoBehaviour:
   m_GameObject: {fileID: 942}
@@ -180714,6 +180720,12 @@ MonoBehaviour:
   m_Name: ''
   data: {fileID: 0}
   terrain: {fileID: 13330}
+--- !u!114 &13878
+MonoBehaviour:
+  m_GameObject: {fileID: 552}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &13879
 MonoBehaviour:
   m_GameObject: {fileID: 552}

@@ -1,23 +1,7 @@
 {
   "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level38/level38.unity",
-  "docs": 1551,
-  "skipped": [
-    {
-      "path_id": 1353,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 1354,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 1362,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    }
-  ],
+  "docs": 1554,
+  "skipped": [],
   "counts": {
     "Cubemap": 1,
     "GameObject": 324,
@@ -36,8 +20,8 @@
     "LODGroup": 90,
     "Terrain": 1,
     "LightingSettings": 1,
-    "MonoBehaviour": 199
+    "MonoBehaviour": 202
   },
-  "null_refs": 605,
+  "null_refs": 608,
   "nan_floats": 0
 }

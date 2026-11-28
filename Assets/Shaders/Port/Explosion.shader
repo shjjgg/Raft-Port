@@ -27,7 +27,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Explosion.p0.0.Vertex + Explosion.p0.4.Fragment
         float4 _pad_cb0[64];
@@ -35,13 +35,11 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float _OffsetMultiply;
         float _GaussianTiling;
-        
-        
         Texture2D _t0;
         
         struct VS_IN
@@ -193,7 +191,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Explosion.p0.6.Vertex + Explosion.p0.11.Fragment
         float4 _pad_cb0[64];
@@ -205,10 +203,9 @@ SubShader
         float4 _uCB0_6;
         float4 _uCB0_7;
         float4 _uCB0_8;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         
         struct VS_IN
@@ -336,16 +333,14 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Explosion.p0.16.Vertex + Explosion.p0.20.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float _OffsetMultiply;
-        float _GaussianTiling;
-        
-        
+
+
         Texture2D _t0;
         
         struct VS_IN

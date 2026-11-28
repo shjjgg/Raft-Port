@@ -1,18 +1,7 @@
 {
   "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level20/level20.unity",
-  "docs": 11850,
-  "skipped": [
-    {
-      "path_id": 10790,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 10801,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    }
-  ],
+  "docs": 11852,
+  "skipped": [],
   "counts": {
     "Cubemap": 1,
     "GameObject": 2977,
@@ -31,8 +20,8 @@
     "LODGroup": 1222,
     "Terrain": 1,
     "LightingSettings": 1,
-    "MonoBehaviour": 1061
+    "MonoBehaviour": 1063
   },
-  "null_refs": 3669,
+  "null_refs": 3671,
   "nan_floats": 0
 }

@@ -1224,7 +1224,7 @@ MeshRenderer:
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 11a0e21f0b99c2f6be4a70db2f60ac71, type: 2}
+  - {fileID: 2100000, guid: d4f5ca8d9af9b91e8a05815dae765d03, type: 2}
   m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
@@ -1254,7 +1254,7 @@ MeshRenderer:
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 11a0e21f0b99c2f6be4a70db2f60ac71, type: 2}
+  - {fileID: 2100000, guid: d4f5ca8d9af9b91e8a05815dae765d03, type: 2}
   m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
@@ -1284,7 +1284,7 @@ MeshRenderer:
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 11a0e21f0b99c2f6be4a70db2f60ac71, type: 2}
+  - {fileID: 2100000, guid: d4f5ca8d9af9b91e8a05815dae765d03, type: 2}
   m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
@@ -1314,7 +1314,7 @@ MeshRenderer:
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 11a0e21f0b99c2f6be4a70db2f60ac71, type: 2}
+  - {fileID: 2100000, guid: d4f5ca8d9af9b91e8a05815dae765d03, type: 2}
   m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
@@ -1344,7 +1344,7 @@ MeshRenderer:
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 11a0e21f0b99c2f6be4a70db2f60ac71, type: 2}
+  - {fileID: 2100000, guid: d4f5ca8d9af9b91e8a05815dae765d03, type: 2}
   m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}
@@ -1374,7 +1374,7 @@ MeshRenderer:
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_LightmapTilingOffsetDynamic: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 11a0e21f0b99c2f6be4a70db2f60ac71, type: 2}
+  - {fileID: 2100000, guid: 7ee4d9cb97b14987665c77dfa621c9e8, type: 2}
   m_StaticBatchInfo: {firstSubMesh: 0, subMeshCount: 0}
   m_StaticBatchRoot: {fileID: 0}
   m_ProbeAnchor: {fileID: 0}

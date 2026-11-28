@@ -33,7 +33,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: JellyFish.p0.0.Vertex + JellyFish.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -41,17 +41,14 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB4_0;
-        float4 _uCB5_0;
-        float4 unity_ProbeVolumeParams;
+        float _uCB4_0;
+        float _uCB5_0;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _MetallicRSmoothnessA_ST;
         float _TentacleStrength;
         float4 _texcoord_ST;
-        
-        
-        
         Texture2D _t0;
         
         struct VS_IN
@@ -154,7 +151,7 @@ SubShader
         	float t5 = pow(1 - dot(t3, t4), _pad_cb0[8].z) * _pad_cb0[8].y;
         	float3 t23 = saturate(t2 * t5 + t20) * _pad_cb0[10].x;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).w - _pad_cb0[10].y);
-        	float4 t24;
+        	float t24;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t25 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t26 = max(0.25 * t25.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -172,7 +169,7 @@ SubShader
         	t3.y = normalize(float3(t32, t3.yz)).y;
         	t3.z = normalize(float3(t32, t33, t3.z)).z;
         	float3 t29 = reflect(-t4, t3);
-        	float3 t34;
+        	float t34;
         	if (_pad_cb3[2].w > 0) {
         		float3 t35 = normalize(t29);
         		float t36 = min(t35.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t35.z : (_pad_cb3[1].z - i.texcoord3.w) / t35.z, min(t35.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t35.y : (_pad_cb3[1].y - i.texcoord2.w) / t35.y, t35.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t35.x : (_pad_cb3[1].x - i.texcoord1.w) / t35.x));
@@ -231,7 +228,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: JellyFish.p0.20.Vertex + JellyFish.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -257,22 +254,19 @@ SubShader
         float4 _uCB3_4;
         float4 _uCB3_5;
         float4 _uCB3_6;
-        float4 _uCB4_0;
+
         float4 _uCB4_1;
         float4 _uCB4_2;
         float4 _uCB4_3;
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
         float4 _pad_cb3;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -309,13 +303,12 @@ SubShader
         SamplerState sampler_t6;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
-        float4 _TentacleSpeed;
-        float4 _TentacleWaves;
-        float _TimeOffset;
         float _TentacleSpeed;
         float _TentacleWaves;
         float _TimeOffset;
-        
+
+
+
         float4 vert(VS_IN i) : SV_Position
         {
         	float2 t6 = i.texcoord * _uCB0_7.xy + _uCB0_7.zw;
@@ -343,7 +336,7 @@ SubShader
         	float t5 = pow(1 - dot(t3, t4), _uCB0_8.z) * _uCB0_8.y;
         	float3 t23 = saturate(t2 * t5 + t20) * _uCB0_10.x;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _uCB0_7.xy + _uCB0_7.zw).w - _uCB0_10.y);
-        	float4 t24;
+
         	if (_TentacleWaves == 1) {
         		float3 t25 = (_TentacleSpeed == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t26 = max(0.25 * t25.x * _uCB4_5.x + 0.75, 0.5 * _TimeOffset + 0.75);
@@ -361,7 +354,7 @@ SubShader
         	t3.y = normalize(float3(t32, t3.yz)).y;
         	t3.z = normalize(float3(t32, t33, t3.z)).z;
         	float3 t29 = reflect(-t4, t3);
-        	float3 t34;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t35 = normalize(t29);
         		float t36 = min(t35.z > 0 ? (_pad_cb2[0].z - i.texcoord3.w) / t35.z : (_pad_cb2[1].z - i.texcoord3.w) / t35.z, min(t35.y > 0 ? (_pad_cb2[0].y - i.texcoord2.w) / t35.y : (_pad_cb2[1].y - i.texcoord2.w) / t35.y, t35.x > 0 ? (_pad_cb2[0].x - i.texcoord1.w) / t35.x : (_pad_cb2[1].x - i.texcoord1.w) / t35.x));
@@ -479,7 +472,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: JellyFish.p0.50.Vertex + JellyFish.p0.58.Fragment
         float4 _pad_cb0[64];
@@ -487,13 +480,10 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _uCB2_0;
-        float4 _uCB4_0;
-        float4 _MetallicRSmoothnessA_ST;
-        float _TentacleStrength;
-        float4 _texcoord_ST;
-        
-        
-        
+
+
+
+
         Texture2D _t0;
         
         struct VS_IN
@@ -613,17 +603,14 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: JellyFish.p0.62.Vertex + JellyFish.p0.70.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float4 _MetallicRSmoothnessA_ST;
-        float _TentacleStrength;
-        
-        
-        
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

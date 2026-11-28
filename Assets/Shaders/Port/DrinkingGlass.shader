@@ -27,7 +27,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DrinkingGlass.p0.0.Vertex + DrinkingGlass.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -35,13 +35,10 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -126,7 +123,7 @@ SubShader
         	float t12 = saturate(t5 + _t2.Sample(sampler_t2, t7).w);
         	float t13 = saturate(t4 * t4 + _t2.Sample(sampler_t2, t7).x);
         	float3 t14 = lerp(t11, _pad_cb0[6].xyz, t5);
-        	float4 t15;
+        	float t15;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t16 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t17 = max(0.25 * t16.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -140,7 +137,7 @@ SubShader
         	float t21 = 1 - t12;
         	t0 = reflect(-t1, t19);
         	float3 t22 = t20 * _pad_cb0[2].xyz;
-        	float3 t23;
+        	float t23;
         	if (_pad_cb3[2].w > 0) {
         		float3 t24 = normalize(t0);
         		float t25 = min(t24.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t24.z : (_pad_cb3[1].z - i.texcoord3.w) / t24.z, min(t24.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t24.y : (_pad_cb3[1].y - i.texcoord2.w) / t24.y, t24.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t24.x : (_pad_cb3[1].x - i.texcoord1.w) / t24.x));
@@ -200,7 +197,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DrinkingGlass.p0.20.Vertex + DrinkingGlass.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -232,10 +229,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -288,7 +284,7 @@ SubShader
         	float t12 = saturate(t5 + _t2.Sample(sampler_t2, t7).w);
         	float t13 = saturate(t4 * t4 + _t2.Sample(sampler_t2, t7).x);
         	float3 t14 = lerp(t11, _pad_cb0[6].xyz, t5);
-        	float4 t15;
+
         	if (_uCB4_0.x == 1) {
         		float3 t16 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t17 = max(0.25 * t16.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -302,7 +298,7 @@ SubShader
         	float t21 = 1 - t12;
         	t0 = reflect(-t1, t19);
         	float3 t22 = t20 * unity_ObjectToWorld[2].xyz;
-        	float3 t23;
+
         	if (_uCB3_2.w > 0) {
         		float3 t24 = normalize(t0);
         		float t25 = min(t24.z > 0 ? (_uCB3_0.z - i.texcoord3.w) / t24.z : (_uCB3_1.z - i.texcoord3.w) / t24.z, min(t24.y > 0 ? (_uCB3_0.y - i.texcoord2.w) / t24.y : (_uCB3_1.y - i.texcoord2.w) / t24.y, t24.x > 0 ? (_uCB3_0.x - i.texcoord1.w) / t24.x : (_uCB3_1.x - i.texcoord1.w) / t24.x));
@@ -417,16 +413,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DrinkingGlass.p0.50.Vertex + DrinkingGlass.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -528,7 +521,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DrinkingGlass.p0.62.Vertex + DrinkingGlass.p0.68.Fragment
         float4 _pad_cb0[64];

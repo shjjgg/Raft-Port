@@ -24,7 +24,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DirtPile.p0.0.Vertex + DirtPile.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -32,14 +32,11 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB5_0;
-        float4 unity_ProbeVolumeParams;
+        float _uCB5_0;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -199,7 +196,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DirtPile.p0.20.Vertex + DirtPile.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -223,11 +220,11 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+
+
+
         float4 _pad_cb4;
         
         Texture2D _t0;
@@ -269,8 +266,7 @@ SubShader
         SamplerState sampler_t3;
         SamplerState sampler_t4;
         float4 _Wet;
-        float _Wet;
-        
+
         float4 vert(VS_IN i) : SV_Position
         {
         	float2 t3 = i.texcoord * _pad_cb0[4].xy + _pad_cb0[4].zw;
@@ -411,17 +407,14 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DirtPile.p0.50.Vertex + DirtPile.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _uCB1_0;
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -519,7 +512,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: DirtPile.p0.62.Vertex + DirtPile.p0.70.Fragment
         float4 _pad_cb0[64];

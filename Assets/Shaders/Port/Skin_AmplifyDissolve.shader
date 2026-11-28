@@ -33,7 +33,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Skin_AmplifyDissolve.p0.0.Vertex + Skin_AmplifyDissolve.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -41,7 +41,7 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
@@ -148,7 +148,7 @@ SubShader
         	float3 t0 = _pad_cb1[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
         	float t1 = 1 / length(t0);
         	float3 t2 = t0 * t1;
-        	float4 t3;
+        	float3 t3;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t4 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t5 = max(0.25 * t4.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -194,7 +194,7 @@ SubShader
         	float2 t41 = float2((2 * _pad_cb0[4].y + saturate(130 * (t36.x * (t34.x * t17.x + t17.y * t35.x) + t36.y * (t34.y * t24.x + t24.y * t35.y) + t36.z * (t34.z * t18.x + t18.y * t35.z))) - 1) >= (0.0625 * icb[t37.x + t37.y * 4].x), -t7 * _pad_cb0[9].x + 1);
         	float3 t42 = reflect(-t2, t8);
         	bool t43 = _pad_cb0[2].w == 0;
-        	float3 t44;
+        	float t44;
         	if (_pad_cb3[2].w > 0) {
         		float3 t45 = normalize(t42);
         		float t46 = min(t45.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t45.z : (_pad_cb3[1].z - i.texcoord3.w) / t45.z, min(t45.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t45.y : (_pad_cb3[1].y - i.texcoord2.w) / t45.y, t45.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t45.x : (_pad_cb3[1].x - i.texcoord1.w) / t45.x));
@@ -270,7 +270,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Skin_AmplifyDissolve.p0.20.Vertex + Skin_AmplifyDissolve.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -306,12 +306,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
-        
+
+
+
         static const float4 icb[16] =
         {
         	float4(1, 0, 0, 0),
@@ -378,7 +375,7 @@ SubShader
         	float3 t0 = _pad_cb0[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
         	float t1 = 1 / length(t0);
         	float3 t2 = t0 * t1;
-        	float4 t3;
+
         	if (_uCB4_0.x == 1) {
         		float3 t4 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t5 = max(0.25 * t4.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -424,7 +421,7 @@ SubShader
         	float2 t41 = float2((2 * _uCB0_4.y + saturate(130 * (t36.x * (t34.x * t17.x + t17.y * t35.x) + t36.y * (t34.y * t24.x + t24.y * t35.y) + t36.z * (t34.z * t18.x + t18.y * t35.z))) - 1) >= (0.0625 * icb[t37.x + t37.y * 4].x), -t7 * _uCB0_9.x + 1);
         	float3 t42 = reflect(-t2, t8);
         	bool t43 = _uCB0_2.w == 0;
-        	float3 t44;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t45 = normalize(t42);
         		float t46 = min(t45.z > 0 ? (_pad_cb2[0].z - i.texcoord3.w) / t45.z : (_pad_cb2[1].z - i.texcoord3.w) / t45.z, min(t45.y > 0 ? (_pad_cb2[0].y - i.texcoord2.w) / t45.y : (_pad_cb2[1].y - i.texcoord2.w) / t45.y, t45.x > 0 ? (_pad_cb2[0].x - i.texcoord1.w) / t45.x : (_pad_cb2[1].x - i.texcoord1.w) / t45.x));
@@ -571,7 +568,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Skin_AmplifyDissolve.p0.50.Vertex + Skin_AmplifyDissolve.p0.52.Fragment
         float4 _pad_cb0[64];

@@ -41,7 +41,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.0.Vertex + GlobalVertexAnimation.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -49,9 +49,9 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB4_0;
+        float _uCB4_0;
         float4 _uCB5_1;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float _ObjectScaleTimeAddition;
@@ -63,10 +63,6 @@ SubShader
         float _YMultiplier;
         float _ZMultiplier;
         float4 _texcoord_ST;
-        
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -170,7 +166,7 @@ SubShader
         	float t8 = t7 * (t7 * t7);
         	float3 t16 = t8 * (t9 * (t10 * _pad_cb0[9].xyz)) * i.color.z * _uCB5_1.x + t12 * _pad_cb0[11].x;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).w - _pad_cb0[13].x);
-        	float4 t17;
+        	float t17;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t18 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t19 = max(0.25 * t18.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -188,7 +184,7 @@ SubShader
         	float3 t25 = reflect(-float3(t6, t5, t4), float3(t0, t13));
         	float3 t26 = t24 * _pad_cb0[2].xyz;
         	float t27 = 1 - t15.y;
-        	float3 t28;
+        	float t28;
         	if (_pad_cb3[2].w > 0) {
         		float3 t29 = normalize(t25);
         		float t30 = min(t29.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t29.z : (_pad_cb3[1].z - i.texcoord3.w) / t29.z, min(t29.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t29.y : (_pad_cb3[1].y - i.texcoord2.w) / t29.y, t29.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t29.x : (_pad_cb3[1].x - i.texcoord1.w) / t29.x));
@@ -247,7 +243,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.20.Vertex + GlobalVertexAnimation.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -284,12 +280,9 @@ SubShader
         float4 _uCB5_0;
         float4 _uCB6_1[64];
         float4 _WindSpeed;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -330,12 +323,11 @@ SubShader
         SamplerState sampler_t4;
         SamplerState sampler_t5;
         float4 _Waves;
-        float4 _Global_Waves;
-        float4 _GlobalWindspeed;
-        float _GlobalWindspeed;
         float _Global_Waves;
-        float _Waves;
-        
+        float _GlobalWindspeed;
+
+
+
         float4 vert(VS_IN i) : SV_Position
         {
         	float t9 = 0.300000012 * (sin(2 * _Time.y) + 1) + 0.200000003;
@@ -356,7 +348,7 @@ SubShader
         	float t8 = t7 * (t7 * t7);
         	float3 t16 = t8 * (t9 * (t10 * _uCB0_9.xyz)) * i.color.z * _uCB6_1[(i.sv_instanceid + asint(_uCB5_0.x)) * 2].x + t12 * _uCB0_11.x;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _uCB0_7.xy + _uCB0_7.zw).w - _uCB0_13.x);
-        	float4 t17;
+
         	if (_Global_Waves == 1) {
         		float3 t18 = (_GlobalWindspeed == 1 ? _pad_cb3[1].xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t19 = max(0.25 * t18.x * _uCB4_5.x + 0.75, 0.5 * _Waves + 0.75);
@@ -374,7 +366,7 @@ SubShader
         	float3 t25 = reflect(-float3(t6, t5, t4), float3(t0, t13));
         	float3 t26 = t24 * _uCB0_2.xyz;
         	float t27 = 1 - t15.y;
-        	float3 t28;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t29 = normalize(t25);
         		float t30 = min(t29.z > 0 ? (_pad_cb2[0].z - i.texcoord3.w) / t29.z : (_pad_cb2[1].z - i.texcoord3.w) / t29.z, min(t29.y > 0 ? (_pad_cb2[0].y - i.texcoord2.w) / t29.y : (_pad_cb2[1].y - i.texcoord2.w) / t29.y, t29.x > 0 ? (_pad_cb2[0].x - i.texcoord1.w) / t29.x : (_pad_cb2[1].x - i.texcoord1.w) / t29.x));
@@ -485,7 +477,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.50.Vertex + GlobalVertexAnimation.p0.58.Fragment
         float4 _pad_cb0[64];
@@ -493,20 +485,16 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _uCB2_1;
-        float4 _uCB4_0;
-        float _ObjectScaleTimeAddition;
-        float _GlobalXMultiplier;
-        float _GlobalYMultiplier;
-        float _GlobalZMultiplier;
-        float _UVSwitch;
-        float _XMultiplier;
-        float _YMultiplier;
-        float _ZMultiplier;
-        float4 _texcoord_ST;
-        
-        
-        
-        
+
+
+
+
+
+
+
+
+
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -626,23 +614,20 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: GlobalVertexAnimation.p0.62.Vertex + GlobalVertexAnimation.p0.70.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float _ObjectScaleTimeAddition;
-        float _GlobalXMultiplier;
-        float _GlobalYMultiplier;
-        float _GlobalZMultiplier;
-        float _UVSwitch;
-        float _XMultiplier;
-        float _YMultiplier;
-        float _ZMultiplier;
-        
-        
-        
+
+
+
+
+
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

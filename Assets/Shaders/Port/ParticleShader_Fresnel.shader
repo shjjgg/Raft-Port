@@ -25,7 +25,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: ParticleShader_Fresnel.p0.0.Vertex + ParticleShader_Fresnel.p0.6.Fragment
         float4 _pad_cb0[64];
@@ -37,7 +37,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
@@ -109,7 +109,7 @@ SubShader
         	float t1 = 1 / length(t0);
         	float3 t2 = t0 * t1;
         	float3 t3 = _t0.Sample(sampler_t0, i.texcoord * _pad_cb0[4].xy + _pad_cb0[4].zw).xyz;
-        	float4 t4;
+        	float t4;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t5 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t6 = max(0.25 * t5.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -120,7 +120,7 @@ SubShader
         	float t7 = saturate(dot(_pad_cb2[46], t4));
         	float3 t8 = reflect(-t2, i.texcoord1);
         	float3 t9 = t7 * _pad_cb0[2].xyz;
-        	float3 t10;
+        	float t10;
         	if (_pad_cb3[2].w > 0) {
         		float3 t11 = normalize(t8);
         		float3 t12 = t11 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord2) / t11 : (_pad_cb3[1].xyz - i.texcoord2) / t11;
@@ -169,7 +169,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: ParticleShader_Fresnel.p0.8.Vertex + ParticleShader_Fresnel.p0.15.Fragment
         float4 _pad_cb0[64];
@@ -198,10 +198,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         TextureCube _t1;
         TextureCube _t2;
@@ -237,7 +236,7 @@ SubShader
         	float t1 = 1 / length(t0);
         	float3 t2 = t0 * t1;
         	float3 t3 = _t0.Sample(sampler_t0, i.texcoord * _uCB0_4.xy + _uCB0_4.zw).xyz;
-        	float4 t4;
+
         	if (_uCB4_0.x == 1) {
         		float3 t5 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord2.x + i.texcoord2.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord2.z + _uCB4_4.xyz : i.texcoord2) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t6 = max(0.25 * t5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -248,7 +247,7 @@ SubShader
         	float t7 = saturate(dot(_uCB2_46, t4));
         	float3 t8 = reflect(-t2, i.texcoord1);
         	float3 t9 = t7 * _uCB0_2.xyz;
-        	float3 t10;
+
         	if (_uCB3_2.w > 0) {
         		float3 t11 = normalize(t8);
         		float3 t12 = t11 > 0 ? (_uCB3_0.xyz - i.texcoord2) / t11 : (_uCB3_1.xyz - i.texcoord2) / t11;
@@ -325,7 +324,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: ParticleShader_Fresnel.p0.20.Vertex + ParticleShader_Fresnel.p0.22.Fragment
         float4 _pad_cb0[64];

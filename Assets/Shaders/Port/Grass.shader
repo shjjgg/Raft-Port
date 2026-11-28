@@ -27,7 +27,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Grass.p0.0.Vertex + Grass.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -35,30 +35,28 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB2_42;
-        float4 _uCB2_43;
-        float4 _uCB2_44;
-        float4 _uCB2_45;
-        float4 _uCB3_0;
-        float4 _uCB3_1;
-        float4 _uCB3_2;
-        float4 _uCB3_3;
-        float4 _uCB3_4;
-        float4 _uCB3_5;
-        float4 _uCB3_6;
+        float _uCB2_42;
+        float _uCB2_43;
+        float _uCB2_44;
+        float3 _uCB2_45;
+        float2 _uCB3_0;
+        float2 _uCB3_1;
+        float2 _uCB3_2;
+        float2 _uCB3_3;
+        float3 _uCB3_4;
+        float3 _uCB3_5;
+        float3 _uCB3_6;
         float4 _uCB4_17;
         float4 _uCB4_18;
         float4 _uCB4_19;
         float4 _uCB4_20;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float _WindTiling;
         float _TimeScale;
         float _WindAmount;
         float4 _texcoord_ST;
-        
-        
         Texture2D _t0;
         
         struct VS_IN
@@ -135,7 +133,7 @@ SubShader
         	float3 t3 = t0 * t1;
         	float3 t4 = t2 * _pad_cb0[6].xyz;
         	clip(_t0.Sample(sampler_t0, i.texcoord * _pad_cb0[5].xy + _pad_cb0[5].zw).w - _pad_cb0[7].x);
-        	float4 t5;
+        	float t5;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t6 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t7 = max(0.25 * t6.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -146,7 +144,7 @@ SubShader
         	float t8 = saturate(dot(_pad_cb2[46], t5));
         	float3 t9 = reflect(-t3, i.texcoord1);
         	float3 t10 = t8 * _pad_cb0[2].xyz;
-        	float3 t11;
+        	float t11;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t12 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t13 = clamp(0.25 * t12.x, 0.5 * unity_ProbeVolumeParams.z, -0.5 * unity_ProbeVolumeParams.z + 0.25);
@@ -159,7 +157,7 @@ SubShader
         		t11 = float3(dot(_pad_cb2[39], float4(i.texcoord1, 1)), dot(_pad_cb2[40], float4(i.texcoord1, 1)), dot(_pad_cb2[41], float4(i.texcoord1, 1)));
         	}
         	float3 t18 = max(t11 + i.texcoord3, 0);
-        	float3 t19;
+        	float t19;
         	if (_pad_cb3[2].w > 0) {
         		float3 t20 = normalize(t9);
         		float3 t21 = t20 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord2) / t20 : (_pad_cb3[1].xyz - i.texcoord2) / t20;
@@ -212,7 +210,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Grass.p0.20.Vertex + Grass.p0.29.Fragment
         float4 _pad_cb0[64];
@@ -234,11 +232,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
+
+
+
         Texture2D _t0;
         TextureCube _t1;
         TextureCube _t2;
@@ -275,7 +271,7 @@ SubShader
         	float3 t3 = t0 * t1;
         	float3 t4 = t2 * _uCB0_6.xyz;
         	clip(_t0.Sample(sampler_t0, i.texcoord * _uCB0_5.xy + _uCB0_5.zw).w - _uCB0_7.x);
-        	float4 t5;
+
         	if (_uCB4_0.x == 1) {
         		float3 t6 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord2.x + i.texcoord2.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord2.z + _uCB4_4.xyz : i.texcoord2) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t7 = max(0.25 * t6.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -286,7 +282,7 @@ SubShader
         	float t8 = saturate(dot(_uCB2_46, t5));
         	float3 t9 = reflect(-t3, i.texcoord1);
         	float3 t10 = t8 * _uCB0_2.xyz;
-        	float3 t11;
+
         	if (_uCB4_0.x == 1) {
         		float3 t12 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord2.x + i.texcoord2.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord2.z + _uCB4_4.xyz : i.texcoord2) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t13 = clamp(0.25 * t12.x, 0.5 * _uCB4_0.z, -0.5 * _uCB4_0.z + 0.25);
@@ -299,7 +295,7 @@ SubShader
         		t11 = float3(dot(_uCB2_39, float4(i.texcoord1, 1)), dot(_uCB2_40, float4(i.texcoord1, 1)), dot(_uCB2_41, float4(i.texcoord1, 1)));
         	}
         	float3 t18 = max(t11 + i.texcoord3, 0);
-        	float3 t19;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t20 = normalize(t9);
         		float3 t21 = t20 > 0 ? (_pad_cb2[0].xyz - i.texcoord2) / t20 : (_pad_cb2[1].xyz - i.texcoord2) / t20;
@@ -390,7 +386,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Grass.p0.34.Vertex + Grass.p0.42.Fragment
         float4 _pad_cb0[64];
@@ -402,32 +398,30 @@ SubShader
         float4 _uCB2_2;
         float4 _uCB2_3;
         float4 _uCB2_4;
-        float4 _uCB2_42;
-        float4 _uCB2_43;
-        float4 _uCB2_44;
-        float4 _uCB2_45;
+
+
+
+
         float4 _uCB2_5;
         float4 _uCB2_6;
-        float4 _uCB3_0;
-        float4 _uCB3_1;
-        float4 _uCB3_2;
-        float4 _uCB3_3;
-        float4 _uCB3_4;
-        float4 _uCB3_5;
-        float4 _uCB3_6;
-        float4 _uCB4_17;
-        float4 _uCB4_18;
-        float4 _uCB4_19;
-        float4 _uCB4_20;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        float _WindTiling;
-        float _TimeScale;
-        float _WindAmount;
-        float4 _texcoord_ST;
-        
-        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         Texture2D _t0;
         
         struct VS_IN

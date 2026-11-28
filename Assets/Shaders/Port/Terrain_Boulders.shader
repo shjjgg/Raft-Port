@@ -31,7 +31,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Terrain_Boulders.p0.0.Vertex + Terrain_Boulders.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -40,20 +40,17 @@ SubShader
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
         float4 _uCB4_7;
-        float4 _uCB5_0;
+        float _uCB5_0;
         float4 _uCB5_1;
         float4 _uCB5_2;
         float4 _uCB5_3;
         float4 _uCB5_4;
         float4 _uCB5_5;
         float4 _uCB5_6;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -222,7 +219,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Terrain_Boulders.p0.20.Vertex + Terrain_Boulders.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -246,14 +243,13 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
         float4 _uCB6_2[64];
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -454,7 +450,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Terrain_Boulders.p0.50.Vertex + Terrain_Boulders.p0.58.Fragment
         float4 _pad_cb0[64];
@@ -463,10 +459,7 @@ SubShader
         float4 _uCB1_0;
         float4 _uCB1_1;
         float4 _uCB1_2;
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -574,7 +567,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Terrain_Boulders.p0.62.Vertex + Terrain_Boulders.p0.70.Fragment
         float4 _pad_cb0[64];

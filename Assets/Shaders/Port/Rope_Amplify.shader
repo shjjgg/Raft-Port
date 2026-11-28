@@ -27,7 +27,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Rope_Amplify.p0.0.Vertex + Rope_Amplify.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -35,13 +35,10 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -126,7 +123,7 @@ SubShader
         	float3 t15 = t10 * (t12 * (saturate(abs(6 * frac(t13 + float3(1, 0.666666687, 0.333333343)) - 3) - 1) - 1) + 1) * _pad_cb0[7].xyz;
         	float t2 = 1 / length(t1);
         	float3 t16 = t1 * t2;
-        	float4 t17;
+        	float t17;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t18 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t19 = max(0.25 * t18.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -144,7 +141,7 @@ SubShader
         	float3 t25 = reflect(-t16, float3(t0, t14));
         	float3 t26 = t24 * _pad_cb0[2].xyz;
         	float t27 = 1 - _pad_cb0[8].x;
-        	float3 t28;
+        	float t28;
         	if (_pad_cb3[2].w > 0) {
         		float3 t29 = normalize(t25);
         		float t30 = min(t29.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t29.z : (_pad_cb3[1].z - i.texcoord3.w) / t29.z, min(t29.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t29.y : (_pad_cb3[1].y - i.texcoord2.w) / t29.y, t29.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t29.x : (_pad_cb3[1].x - i.texcoord1.w) / t29.x));
@@ -202,7 +199,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Rope_Amplify.p0.20.Vertex + Rope_Amplify.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -226,10 +223,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         TextureCube _t2;
@@ -282,7 +278,7 @@ SubShader
         	float3 t15 = t10 * (t12 * (saturate(abs(6 * frac(t13 + float3(1, 0.666666687, 0.333333343)) - 3) - 1) - 1) + 1) * _pad_cb0[7].xyz;
         	float t2 = 1 / length(t1);
         	float3 t16 = t1 * t2;
-        	float4 t17;
+
         	if (_uCB4_0.x == 1) {
         		float3 t18 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t19 = max(0.25 * t18.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -300,7 +296,7 @@ SubShader
         	float3 t25 = reflect(-t16, float3(t0, t14));
         	float3 t26 = t24 * unity_ObjectToWorld[2].xyz;
         	float t27 = 1 - _pad_cb0[8].x;
-        	float3 t28;
+
         	if (_uCB3_2.w > 0) {
         		float3 t29 = normalize(t25);
         		float t30 = min(t29.z > 0 ? (_uCB3_0.z - i.texcoord3.w) / t29.z : (_uCB3_1.z - i.texcoord3.w) / t29.z, min(t29.y > 0 ? (_uCB3_0.y - i.texcoord2.w) / t29.y : (_uCB3_1.y - i.texcoord2.w) / t29.y, t29.x > 0 ? (_uCB3_0.x - i.texcoord1.w) / t29.x : (_uCB3_1.x - i.texcoord1.w) / t29.x));
@@ -417,16 +413,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Rope_Amplify.p0.50.Vertex + Rope_Amplify.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -526,7 +519,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Rope_Amplify.p0.62.Vertex + Rope_Amplify.p0.70.Fragment
         float4 _pad_cb0[64];

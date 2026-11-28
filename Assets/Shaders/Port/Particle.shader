@@ -23,7 +23,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Particle.p0.0.Vertex + Particle.p0.6.Fragment
         float4 _pad_cb0[64];
@@ -33,7 +33,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
@@ -95,7 +95,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t0;
+        	float3 t0;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t1 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb2[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb2[2].xyz + _pad_cb2[3].xyz * i.texcoord2.z + _pad_cb2[4].xyz : i.texcoord2) - _pad_cb2[6].xyz) * _pad_cb2[5].xyz;
         		float t2 = max(0.25 * t1.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -117,7 +117,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Particle.p0.8.Vertex + Particle.p0.15.Fragment
         float4 _pad_cb0[64];
@@ -127,10 +127,9 @@ SubShader
         float4 _uCB0_4;
         float4 _uCB0_5;
         float4 _uCB1_46;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture3D _t1;
         
@@ -159,7 +158,7 @@ SubShader
         
         float4 vert(VS_IN i) : SV_Position
         {
-        	float4 t0;
+
         	if (_pad_cb1[0].x == 1) {
         		float3 t1 = ((_pad_cb1[0].y == 1 ? _pad_cb1[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb1[2].xyz + _pad_cb1[3].xyz * i.texcoord2.z + _pad_cb1[4].xyz : i.texcoord2) - _pad_cb1[6].xyz) * _pad_cb1[5].xyz;
         		float t2 = max(0.25 * t1.x + 0.75, 0.5 * _pad_cb1[0].z + 0.75);

@@ -39,7 +39,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: HyenaBoss.p0.0.Vertex + HyenaBoss.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -48,7 +48,7 @@ SubShader
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
         float4 _uCB4_7;
-        float4 _uCB5_0;
+        float _uCB5_0;
         float4 _uCB5_1;
         float4 _uCB5_2;
         float4 _uCB5_3;
@@ -56,14 +56,10 @@ SubShader
         float4 _uCB5_5;
         float4 _uCB5_6;
         float4 _uCB6_0;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -269,21 +265,21 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: HyenaBoss.p0.20.Vertex + HyenaBoss.p0.37.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _uCB0_10;
-        float4 _uCB0_11;
-        float4 _uCB0_12;
-        float4 _uCB0_13;
-        float4 _uCB0_14;
-        float4 _uCB0_15;
-        float4 _uCB0_16;
-        float4 _uCB0_17;
+        float2 _uCB0_10;
+        float2 _uCB0_11;
+        float _uCB0_12;
+        float3 _uCB0_13;
+        float3 _uCB0_14;
+        float _uCB0_15;
+        float2 _uCB0_16;
+        float _uCB0_17;
         float4 _uCB0_2;
         float4 _uCB0_20;
         float4 _uCB0_21;
@@ -293,7 +289,7 @@ SubShader
         float4 _uCB0_6;
         float4 _uCB0_7;
         float4 _uCB0_8;
-        float4 _uCB0_9;
+        float3 _uCB0_9;
         float4 _uCB2_46;
         float4 _uCB3_1;
         float4 _uCB3_2;
@@ -308,15 +304,15 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_4[64];
         float4 _uCB6_5[64];
         float4 _uCB6_6[64];
         float4 _uCB6_7[64];
         float4 _uCB7_0[64];
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+
+
+
         float4 _pad_cb3;
         
         
@@ -389,9 +385,8 @@ SubShader
         SamplerState sampler_t10;
         SamplerState sampler_t8;
         SamplerState sampler_t9;
-        float4 _Damaged_HP;
         float _Damaged_HP;
-        
+
         float4 vert(VS_IN i) : SV_Position
         {
         	int t7 = i.sv_instanceid + asint(_uCB5_0.x);
@@ -561,7 +556,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: HyenaBoss.p0.50.Vertex + HyenaBoss.p0.58.Fragment
         float4 _pad_cb0[64];
@@ -573,11 +568,7 @@ SubShader
         float4 _uCB2_6;
         float4 _uCB2_7;
         float4 _uCB3_0;
-        float4 _texcoord_ST;
-        
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -725,7 +716,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: HyenaBoss.p0.62.Vertex + HyenaBoss.p0.70.Fragment
         float4 _pad_cb0[64];
@@ -733,20 +724,15 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB0_10;
-        float4 _uCB0_11;
-        float4 _uCB0_12;
-        float4 _uCB0_13;
-        float4 _uCB0_14;
-        float4 _uCB0_15;
-        float4 _uCB0_16;
-        float4 _uCB0_17;
-        float4 _uCB0_9;
-        
-        
-        
-        
-        
+
+
+
+
+
+
+
+
+
         static const float4 icb[16] =
         {
         	float4(1, 0, 0, 0),

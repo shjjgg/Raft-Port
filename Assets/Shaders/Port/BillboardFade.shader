@@ -25,7 +25,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: BillboardFade.p0.0.Vertex + BillboardFade.p0.6.Fragment
         float4 _pad_cb0[64];
@@ -40,7 +40,7 @@ SubShader
         float4 _uCB3_19;
         float4 _uCB3_20;
         float4 _uCB3_9;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
@@ -128,7 +128,7 @@ SubShader
         	float3 t0 = _pad_cb1[4].xyz - i.texcoord2;
         	float t1 = 1 / length(t0);
         	float4 t5 = float4(t1 * t0, min(abs((1 / (_pad_cb1[7].z * t4 + _pad_cb1[7].w) - 1 / (_pad_cb1[7].z * (t2.z / t2.w) + _pad_cb1[7].w)) / _pad_cb0[7].x), 1) * t3);
-        	float4 t6;
+        	float t6;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t7 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t8 = max(0.25 * t7.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -139,7 +139,7 @@ SubShader
         	float t9 = saturate(dot(_pad_cb2[46], t6));
         	float3 t10 = t9 * _pad_cb0[2].xyz;
         	float3 t11 = reflect(-t5.xyz, i.texcoord1);
-        	float3 t12;
+        	float t12;
         	if (_pad_cb3[2].w > 0) {
         		float3 t13 = normalize(t11);
         		float3 t14 = t13 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord2) / t13 : (_pad_cb3[1].xyz - i.texcoord2) / t13;
@@ -193,7 +193,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: BillboardFade.p0.8.Vertex + BillboardFade.p0.15.Fragment
         float4 _pad_cb0[64];
@@ -212,11 +212,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         TextureCube _t2;
@@ -255,7 +253,7 @@ SubShader
         	float3 t0 = _pad_cb0[4].xyz - i.texcoord2;
         	float t1 = 1 / length(t0);
         	float4 t5 = float4(t1 * t0, min(abs((1 / (_pad_cb0[7].z * t4 + _pad_cb0[7].w) - 1 / (_pad_cb0[7].z * (t2.z / t2.w) + _pad_cb0[7].w)) / _uCB0_7.x), 1) * t3);
-        	float4 t6;
+
         	if (_uCB4_0.x == 1) {
         		float3 t7 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord2.x + i.texcoord2.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord2.z + _uCB4_4.xyz : i.texcoord2) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t8 = max(0.25 * t7.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -266,7 +264,7 @@ SubShader
         	float t9 = saturate(dot(_uCB2_46, t6));
         	float3 t10 = t9 * _uCB0_2.xyz;
         	float3 t11 = reflect(-t5.xyz, i.texcoord1);
-        	float3 t12;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t13 = normalize(t11);
         		float3 t14 = t13 > 0 ? (_pad_cb2[0].xyz - i.texcoord2) / t13 : (_pad_cb2[1].xyz - i.texcoord2) / t13;

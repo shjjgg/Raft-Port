@@ -32,7 +32,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: CutoutVColor.p0.0.Vertex + CutoutVColor.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -40,14 +40,11 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB5_0;
-        float4 unity_ProbeVolumeParams;
+        float _uCB5_0;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -138,7 +135,7 @@ SubShader
         	float t2 = 1 / length(t1);
         	float3 t13 = t1 * t2;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _pad_cb0[6].xy + _pad_cb0[6].zw).w - _pad_cb0[11].z);
-        	float4 t14;
+        	float t14;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t15 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t16 = max(0.25 * t15.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -216,7 +213,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: CutoutVColor.p0.20.Vertex + CutoutVColor.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -241,12 +238,11 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -391,7 +387,7 @@ SubShader
         	float2 t12 = (1 - _pad_cb0[15].xy) * (-i.color.x * t6 + t6) + t6 * i.color.x;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _pad_cb0[10].xy + _pad_cb0[10].zw).w - _pad_cb0[15].z);
         	float3 t13 = _pad_cb0[4].xyz * i.texcoord4.x + i.texcoord4.y * _pad_cb0[5].xyz + _pad_cb0[6].xyz * i.texcoord4.z + _pad_cb0[7].xyz;
-        	float4 t14;
+
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t15 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb3[1].xyz * i.texcoord4.x + i.texcoord4.y * _pad_cb3[2].xyz + _pad_cb3[3].xyz * i.texcoord4.z + _pad_cb3[4].xyz : i.texcoord4) - _pad_cb3[6].xyz) * _pad_cb3[5].xyz;
         		float t16 = max(0.25 * t15.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -438,17 +434,14 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: CutoutVColor.p0.50.Vertex + CutoutVColor.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _uCB1_0;
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -557,7 +550,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: CutoutVColor.p0.62.Vertex + CutoutVColor.p0.70.Fragment
         float4 _pad_cb0[64];

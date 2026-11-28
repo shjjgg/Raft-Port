@@ -1,48 +1,7 @@
 {
   "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level28/level28.unity",
-  "docs": 8332,
-  "skipped": [
-    {
-      "path_id": 7445,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7446,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7447,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7448,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7449,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7450,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7451,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 7471,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    }
-  ],
+  "docs": 8340,
+  "skipped": [],
   "counts": {
     "Cubemap": 1,
     "GameObject": 1748,
@@ -64,8 +23,8 @@
     "LODGroup": 687,
     "Terrain": 1,
     "LightingSettings": 1,
-    "MonoBehaviour": 888
+    "MonoBehaviour": 896
   },
-  "null_refs": 3137,
+  "null_refs": 3145,
   "nan_floats": 0
 }

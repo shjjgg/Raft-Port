@@ -3906,11 +3906,32 @@
     "type": "TerrainData"
   },
   {
+    "from": 1353,
+    "to_guid": "1b85c2a1f4bb91e68bc9d6757a86f08a",
+    "to_file_id": 1,
+    "to_path_id": 2318,
+    "type": "MonoScript"
+  },
+  {
+    "from": 1354,
+    "to_guid": "64481eef20d68d674a9fbc974d4fb893",
+    "to_file_id": 1,
+    "to_path_id": 1835,
+    "type": "MonoScript"
+  },
+  {
     "from": 1360,
     "to_guid": "6700ce071004d6f113dde262f1fdad31",
     "to_file_id": 4,
     "to_path_id": 1149,
     "type": "MonoBehaviour"
+  },
+  {
+    "from": 1362,
+    "to_guid": "43d5ed7694bbbbc8318e457b908dff93",
+    "to_file_id": 1,
+    "to_path_id": 1488,
+    "type": "MonoScript"
   },
   {
     "from": 1363,

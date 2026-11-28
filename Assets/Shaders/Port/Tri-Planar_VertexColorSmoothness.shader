@@ -37,7 +37,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Tri-Planar_VertexColorSmoothness.p0.0.Vertex + Tri-Planar_VertexColorSmoothness.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -45,13 +45,10 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -159,7 +156,7 @@ SubShader
         	float3 t30 = (1 - _pad_cb0[8].z) * (-t4 * t27 + t26) + t4 * t27;
         	float t2 = 1 / length(t1);
         	float4 t31 = float4(t2 * t1, (1 - _pad_cb0[9].z) * (-i.color.x * t23 + t23) + t23 * i.color.x);
-        	float4 t32;
+        	float t32;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t33 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t34 = max(0.25 * t33.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -176,7 +173,7 @@ SubShader
         	float t40 = 1 - t31.w;
         	float3 t41 = t39 * _pad_cb0[2].xyz;
         	float3 t42 = reflect(-t31.xyz, t29);
-        	float3 t43;
+        	float t43;
         	if (_pad_cb3[2].w > 0) {
         		float3 t44 = normalize(t42);
         		float t45 = min(t44.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t44.z : (_pad_cb3[1].z - i.texcoord3.w) / t44.z, min(t44.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t44.y : (_pad_cb3[1].y - i.texcoord2.w) / t44.y, t44.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t44.x : (_pad_cb3[1].x - i.texcoord1.w) / t44.x));
@@ -235,7 +232,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Tri-Planar_VertexColorSmoothness.p0.20.Vertex + Tri-Planar_VertexColorSmoothness.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -268,10 +265,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -345,7 +341,7 @@ SubShader
         	float3 t30 = (1 - _pad_cb0[8].z) * (-t4 * t27 + t26) + t4 * t27;
         	float t2 = 1 / length(t1);
         	float4 t31 = float4(t2 * t1, (1 - _pad_cb0[9].z) * (-i.color.x * t23 + t23) + t23 * i.color.x);
-        	float4 t32;
+
         	if (_uCB4_0.x == 1) {
         		float3 t33 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t34 = max(0.25 * t33.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -362,7 +358,7 @@ SubShader
         	float t40 = 1 - t31.w;
         	float3 t41 = t39 * unity_ObjectToWorld[2].xyz;
         	float3 t42 = reflect(-t31.xyz, t29);
-        	float3 t43;
+
         	if (_uCB3_2.w > 0) {
         		float3 t44 = normalize(t42);
         		float t45 = min(t44.z > 0 ? (_uCB3_0.z - i.texcoord3.w) / t44.z : (_uCB3_1.z - i.texcoord3.w) / t44.z, min(t44.y > 0 ? (_uCB3_0.y - i.texcoord2.w) / t44.y : (_uCB3_1.y - i.texcoord2.w) / t44.y, t44.x > 0 ? (_uCB3_0.x - i.texcoord1.w) / t44.x : (_uCB3_1.x - i.texcoord1.w) / t44.x));
@@ -494,16 +490,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Tri-Planar_VertexColorSmoothness.p0.50.Vertex + Tri-Planar_VertexColorSmoothness.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _texcoord_ST;
-        
-        
-        
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -630,7 +623,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Tri-Planar_VertexColorSmoothness.p0.62.Vertex + Tri-Planar_VertexColorSmoothness.p0.68.Fragment
         float4 _pad_cb0[64];

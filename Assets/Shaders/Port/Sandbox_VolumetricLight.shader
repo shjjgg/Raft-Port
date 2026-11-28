@@ -25,7 +25,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Sandbox_VolumetricLight.p0.0.Vertex + Sandbox_VolumetricLight.p0.32.Fragment
         float4 _pad_cb0[64];
@@ -78,7 +78,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Sandbox_VolumetricLight.p0.64.Vertex + Sandbox_VolumetricLight.p0.76.Fragment
         float4 _pad_cb0[64];
@@ -88,13 +88,13 @@ SubShader
         float4 _uCB0_21;
         float4 _uCB0_22;
         float4 _uCB0_27;
-        float4 _uCB0_28;
+        float _uCB0_28;
         float4 _uCB0_29;
         float4 _uCB0_33;
         float4 _uCB0_4;
         float4 _uCB0_5;
         float4 _uCB1_4;
-        float4 _uCB1_7;
+        float _uCB1_7;
         row_major float4x4 _WorldViewProj;
         
         
@@ -172,13 +172,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Sandbox_VolumetricLight.p0.120.Vertex + Sandbox_VolumetricLight.p0.152.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        float4 _uCB0_28;
-        float4 _uCB1_7;
+
+
         float4 _uCB2_17;
         float4 _uCB2_18;
         float4 _uCB2_19;

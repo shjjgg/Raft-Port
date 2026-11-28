@@ -20,7 +20,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Refraction_Collect_Light.p0.0.Vertex + UltimateWater_Refraction_Collect_Light.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -84,7 +84,7 @@ SubShader
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
         	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
-        	float3 t10;
+        	float t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
         		t10 = t1.x * t11;
@@ -143,23 +143,23 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Refraction_Collect_Light.p0.24.Vertex + UltimateWater_Refraction_Collect_Light.p0.50.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb4[64];
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
+
+
+
+
         float4 _FoamSpecularColor;
         float4 _LightSmoothnessMul;
-        float4 _LocalMapsCoords;
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+
+
+
+
         row_major float4x4 _WaterProjectorVP;
         
         
@@ -213,7 +213,7 @@ SubShader
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
         	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
-        	float3 t10;
+
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
         		t10 = t1.x * t11;
@@ -278,21 +278,21 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Refraction_Collect_Light.p0.76.Vertex + UltimateWater_Refraction_Collect_Light.p0.92.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
-        float4 _LocalMapsCoords;
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+
+
+
+
+
+
+
+
         row_major float4x4 _WaterProjectorVP;
         
         
@@ -342,7 +342,7 @@ SubShader
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
         	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
-        	float3 t10;
+
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
         		t10 = t1.x * t11;
@@ -400,23 +400,23 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Refraction_Collect_Light.p0.100.Vertex + UltimateWater_Refraction_Collect_Light.p0.126.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb4[64];
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
-        float4 _FoamSpecularColor;
-        float4 _LightSmoothnessMul;
-        float4 _LocalMapsCoords;
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+
+
+
+
+
+
+
+
+
+
         row_major float4x4 _WaterProjectorVP;
         
         
@@ -470,7 +470,7 @@ SubShader
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
         	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
-        	float3 t10;
+
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
         		t10 = t1.x * t11;

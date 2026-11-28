@@ -79219,6 +79219,20 @@
     "type": "BillboardAsset"
   },
   {
+    "from": 37081,
+    "to_guid": "15b3ec30e6625c5104f1344efe038ecd",
+    "to_file_id": 1,
+    "to_path_id": 2318,
+    "type": "MonoScript"
+  },
+  {
+    "from": 37082,
+    "to_guid": "5bb18bf4cc95708ac4bd96bf0804926d",
+    "to_file_id": 1,
+    "to_path_id": 1835,
+    "type": "MonoScript"
+  },
+  {
     "from": 37083,
     "to_guid": "2ac7060ecbd99adc74a81d51b53bc5a1",
     "to_file_id": 4,
@@ -79252,6 +79266,13 @@
     "to_file_id": 4,
     "to_path_id": 24245,
     "type": "MonoBehaviour"
+  },
+  {
+    "from": 37097,
+    "to_guid": "a3bc452aae2a9968dd1a12b986cc71f8",
+    "to_file_id": 1,
+    "to_path_id": 1488,
+    "type": "MonoScript"
   },
   {
     "from": 37098,

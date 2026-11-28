@@ -36,7 +36,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Knife_Decals_PBR.p0.0.Vertex + Knife_Decals_PBR.p0.512.Fragment
         float4 _pad_cb0[64];
@@ -44,16 +44,16 @@ SubShader
         float4 _uCB1_1;
         float4 _uCB1_2;
         float4 _uCB1_3;
-        float4 _uCB1_5;
-        float4 _uCB1_7;
+        float _uCB1_5;
+        float _uCB1_7;
         float4 _uCB2_10;
         float4 _uCB2_11;
         float4 _uCB2_12;
         float4 _uCB2_17;
-        float4 _uCB2_18;
-        float4 _uCB2_19;
-        float4 _uCB2_20;
-        float4 _uCB2_21;
+        float3 _uCB2_18;
+        float3 _uCB2_19;
+        float _uCB2_20;
+        float3 _uCB2_21;
         float4 _uCB2_9;
         float4 _uCB3_39;
         float4 _uCB3_40;
@@ -61,14 +61,13 @@ SubShader
         float4 _uCB3_42;
         float4 _uCB3_43;
         float4 _uCB3_44;
-        float4 _uCB3_45;
-        float4 _uCB4_4;
-        float4 _uCB4_5;
-        float4 _uCB4_6;
-        float4 _uCB4_7;
-        float4 _uCB5_0;
-        float4 _uCB5_1;
-        
+        float _uCB3_45;
+        float2 _uCB4_4;
+        float2 _uCB4_5;
+        float2 _uCB4_6;
+        float2 _uCB4_7;
+        float _uCB5_0;
+        float2 _uCB5_1;
         struct VS_OUT
         {
         	float4 sv_position : SV_Position;
@@ -170,20 +169,20 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Knife_Decals_PBR.p0.513.Vertex + Knife_Decals_PBR.p0.514.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _uCB3_39;
-        float4 _uCB3_40;
-        float4 _uCB3_41;
-        float4 _uCB3_42;
-        float4 _uCB3_43;
-        float4 _uCB3_44;
-        float4 _uCB3_45;
-        float4 _uCB4_0;
+
+
+
+
+
+
+
+        float _uCB4_0;
         float4 _uCB5_4[64];
         float4 _uCB5_5[64];
         float4 _uCB5_6[64];
@@ -279,26 +278,26 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Knife_Decals_PBR.p0.515.Vertex + Knife_Decals_PBR.p0.516.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _uCB0_7;
-        float4 _uCB3_39;
-        float4 _uCB3_40;
-        float4 _uCB3_41;
-        float4 _uCB3_42;
-        float4 _uCB3_43;
-        float4 _uCB3_44;
-        float4 _uCB3_45;
-        float4 _uCB4_4;
-        float4 _uCB4_5;
-        float4 _uCB4_6;
-        float4 _uCB4_7;
-        float4 _uCB5_0;
-        float4 _uCB5_1;
+
+
+
+
+
+
+
+
+
+
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -377,24 +376,24 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Knife_Decals_PBR.p0.517.Vertex + Knife_Decals_PBR.p0.518.Fragment
         float4 _pad_cb0[64];
-        float4 _uCB1_5;
-        float4 _uCB1_7;
-        float4 _uCB2_18;
-        float4 _uCB2_19;
-        float4 _uCB2_20;
-        float4 _uCB2_21;
-        float4 _uCB3_39;
-        float4 _uCB3_40;
-        float4 _uCB3_41;
-        float4 _uCB3_42;
-        float4 _uCB3_43;
-        float4 _uCB3_44;
-        float4 _uCB3_45;
-        float4 _uCB4_0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         float4 _uCB5_4[64];
         float4 _uCB5_5[64];
         float4 _uCB5_6[64];

@@ -46,7 +46,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: AirPocket_WaterPlane.p0.0.Vertex + AirPocket_WaterPlane.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -54,7 +54,7 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
@@ -177,7 +177,7 @@ SubShader
         	float t34 = saturate(t31 + t8);
         	float3 t35 = lerp(lerp(_pad_cb0[6].xyz, _pad_cb0[7].xyz, t8), _pad_cb0[9].xyz, t32);
         	float3 t36 = t33 * (_pad_cb0[12].xyz * _pad_cb0[13].x) * t7 + t34 * (_pad_cb0[14].xyz * _pad_cb0[15].x);
-        	float4 t37;
+        	float t37;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t38 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t39 = max(0.25 * t38.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -195,7 +195,7 @@ SubShader
         	t2.y = normalize(float3(t45, t2.yz)).y;
         	t2.z = normalize(float3(t45, t46, t2.z)).z;
         	float3 t42 = reflect(-t3, t2);
-        	float3 t47;
+        	float t47;
         	if (_pad_cb3[2].w > 0) {
         		float3 t48 = normalize(t42);
         		float t49 = min(t48.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t48.z : (_pad_cb3[1].z - i.texcoord3.w) / t48.z, min(t48.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t48.y : (_pad_cb3[1].y - i.texcoord2.w) / t48.y, t48.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t48.x : (_pad_cb3[1].x - i.texcoord1.w) / t48.x));
@@ -253,7 +253,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: AirPocket_WaterPlane.p0.20.Vertex + AirPocket_WaterPlane.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -289,11 +289,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -374,7 +372,7 @@ SubShader
         	float t34 = saturate(t31 + t8);
         	float3 t35 = lerp(lerp(_uCB0_6.xyz, _uCB0_7.xyz, t8), _uCB0_9.xyz, t32);
         	float3 t36 = t33 * (_uCB0_12.xyz * _uCB0_13.x) * t7 + t34 * (_uCB0_14.xyz * _uCB0_15.x);
-        	float4 t37;
+
         	if (_uCB4_0.x == 1) {
         		float3 t38 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t39 = max(0.25 * t38.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -392,7 +390,7 @@ SubShader
         	t2.y = normalize(float3(t45, t2.yz)).y;
         	t2.z = normalize(float3(t45, t46, t2.z)).z;
         	float3 t42 = reflect(-t3, t2);
-        	float3 t47;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t48 = normalize(t42);
         		float t49 = min(t48.z > 0 ? (_pad_cb2[0].z - i.texcoord3.w) / t48.z : (_pad_cb2[1].z - i.texcoord3.w) / t48.z, min(t48.y > 0 ? (_pad_cb2[0].y - i.texcoord2.w) / t48.y : (_pad_cb2[1].y - i.texcoord2.w) / t48.y, t48.x > 0 ? (_pad_cb2[0].x - i.texcoord1.w) / t48.x : (_pad_cb2[1].x - i.texcoord1.w) / t48.x));
@@ -515,7 +513,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: AirPocket_WaterPlane.p0.50.Vertex + AirPocket_WaterPlane.p0.51.Fragment
         float4 _pad_cb1[64];
@@ -565,7 +563,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: AirPocket_WaterPlane.p0.52.Vertex + AirPocket_WaterPlane.p0.56.Fragment
         float4 _pad_cb0[64];

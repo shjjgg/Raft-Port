@@ -228572,6 +228572,12 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
+--- !u!114 &18320
+MonoBehaviour:
+  m_GameObject: {fileID: 478}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &18321
 MonoBehaviour:
   m_GameObject: {fileID: 535}
@@ -234284,6 +234290,12 @@ MonoBehaviour:
   m_Name: ''
   randomDropperAsset: {fileID: 0}
   amountOfItems: {minValue: 1, maxValue: 1}
+--- !u!114 &18732
+MonoBehaviour:
+  m_GameObject: {fileID: 464}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &18733
 MonoBehaviour:
   m_GameObject: {fileID: 464}

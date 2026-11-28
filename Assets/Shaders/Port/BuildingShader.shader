@@ -22,7 +22,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.0.Vertex + BuildingShader.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -34,10 +34,9 @@ SubShader
         float4 _uCB1_18;
         float4 _uCB1_19;
         float4 _uCB1_20;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -100,7 +99,7 @@ SubShader
         	float t4 = t3 * t3;
         	float t5 = t3 * (t4 * t4);
         	float3 t6 = lerp(_pad_cb0[4].xyz, _pad_cb0[5].xyz, t5);
-        	float4 t7;
+        	float t7;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t8 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.x + i.texcoord1.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord1.z + _pad_cb4[4].xyz : i.texcoord1) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t9 = max(0.25 * t8.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -111,7 +110,7 @@ SubShader
         	float t10 = saturate(dot(_pad_cb2[46], t7));
         	float3 t11 = reflect(-t2, i.texcoord);
         	float3 t12 = t10 * _pad_cb0[2].xyz;
-        	float3 t13;
+        	float t13;
         	if (_pad_cb3[2].w > 0) {
         		float3 t14 = normalize(t11);
         		float3 t15 = t14 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord1) / t14 : (_pad_cb3[1].xyz - i.texcoord1) / t14;
@@ -164,7 +163,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.20.Vertex + BuildingShader.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -193,10 +192,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         TextureCube _t0;
         TextureCube _t1;
         Texture3D _t2;
@@ -230,7 +228,7 @@ SubShader
         	float t4 = t3 * t3;
         	float t5 = t3 * (t4 * t4);
         	float3 t6 = lerp(_pad_cb0[4].xyz, _pad_cb0[5].xyz, t5);
-        	float4 t7;
+
         	if (_uCB4_0.x == 1) {
         		float3 t8 = ((_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.x + i.texcoord1.y * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord1.z + _uCB4_4.xyz : i.texcoord1) - _uCB4_6.xyz) * _uCB4_5.xyz;
         		float t9 = max(0.25 * t8.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
@@ -241,7 +239,7 @@ SubShader
         	float t10 = saturate(dot(_uCB2_46, t7));
         	float3 t11 = reflect(-t2, i.texcoord);
         	float3 t12 = t10 * unity_ObjectToWorld[2].xyz;
-        	float3 t13;
+
         	if (_uCB3_2.w > 0) {
         		float3 t14 = normalize(t11);
         		float3 t15 = t14 > 0 ? (_uCB3_0.xyz - i.texcoord1) / t14 : (_uCB3_1.xyz - i.texcoord1) / t14;
@@ -333,16 +331,15 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.50.Vertex + BuildingShader.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        float4 _uCB1_17;
-        float4 _uCB1_18;
-        float4 _uCB1_19;
-        float4 _uCB1_20;
-        
+
+
+
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -420,7 +417,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: BuildingShader.p0.62.Vertex + BuildingShader.p0.68.Fragment
         float4 _pad_cb0[64];

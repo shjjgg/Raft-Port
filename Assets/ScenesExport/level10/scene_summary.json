@@ -1,23 +1,7 @@
 {
   "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level10/level10.unity",
-  "docs": 44323,
-  "skipped": [
-    {
-      "path_id": 41422,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 41423,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 41436,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    }
-  ],
+  "docs": 44326,
+  "skipped": [],
   "counts": {
     "GameObject": 11457,
     "Transform": 11457,
@@ -42,8 +26,8 @@
     "Terrain": 1,
     "BillboardRenderer": 17,
     "LightingSettings": 1,
-    "MonoBehaviour": 2902
+    "MonoBehaviour": 2905
   },
-  "null_refs": 13861,
+  "null_refs": 13864,
   "nan_floats": 0
 }

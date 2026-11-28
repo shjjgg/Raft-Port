@@ -31,7 +31,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Shimmer.p0.0.Vertex + Shimmer.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -39,14 +39,11 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB5_0;
-        float4 unity_ProbeVolumeParams;
+        float _uCB5_0;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -220,7 +217,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Shimmer.p0.20.Vertex + Shimmer.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -235,7 +232,7 @@ SubShader
         float4 _uCB0_6;
         float4 _uCB0_8;
         float4 _uCB0_9;
-        float4 _uCB2_0;
+        float3 _uCB2_0;
         float4 _uCB2_46;
         float4 _uCB3_0;
         float4 _uCB3_1;
@@ -252,12 +249,11 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -447,17 +443,14 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Shimmer.p0.50.Vertex + Shimmer.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _uCB2_0;
-        float4 _texcoord_ST;
-        
-        
-        
+
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -571,7 +564,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: Shimmer.p0.62.Vertex + Shimmer.p0.70.Fragment
         float4 _pad_cb0[64];

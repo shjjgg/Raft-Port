@@ -296795,6 +296795,36 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
+--- !u!114 &21857
+MonoBehaviour:
+  m_GameObject: {fileID: 3020}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &21858
+MonoBehaviour:
+  m_GameObject: {fileID: 3019}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &21859
+MonoBehaviour:
+  m_GameObject: {fileID: 3018}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &21860
+MonoBehaviour:
+  m_GameObject: {fileID: 3021}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
+--- !u!114 &21861
+MonoBehaviour:
+  m_GameObject: {fileID: 67}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &21862
 MonoBehaviour:
   m_GameObject: {fileID: 4}
@@ -297314,6 +297344,12 @@ MonoBehaviour:
   subregions:
   - {fileID: 22481}
   initialIntensity: 1
+--- !u!114 &21897
+MonoBehaviour:
+  m_GameObject: {fileID: 2735}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &21898
 MonoBehaviour:
   m_GameObject: {fileID: 2735}

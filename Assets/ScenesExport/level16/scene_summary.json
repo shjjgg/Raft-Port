@@ -1,18 +1,7 @@
 {
   "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level16/level16.unity",
-  "docs": 16494,
-  "skipped": [
-    {
-      "path_id": 15080,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 15095,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    }
-  ],
+  "docs": 16496,
+  "skipped": [],
   "counts": {
     "GameObject": 4167,
     "Transform": 4167,
@@ -27,8 +16,8 @@
     "LODGroup": 1729,
     "Terrain": 1,
     "LightingSettings": 1,
-    "MonoBehaviour": 1415
+    "MonoBehaviour": 1417
   },
-  "null_refs": 5030,
+  "null_refs": 5032,
   "nan_floats": 0
 }

@@ -38,7 +38,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: SailPaint.p0.0.Vertex + SailPaint.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -46,10 +46,10 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB4_1;
-        float4 _uCB5_0;
+        float _uCB4_1;
+        float _uCB5_0;
         float4 _uCB5_1;
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float _UVSwitch;
@@ -59,10 +59,6 @@ SubShader
         float _GreenChannelMultiply;
         float _RedChannelMultiply;
         float4 _texcoord_ST;
-        
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -248,7 +244,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: SailPaint.p0.20.Vertex + SailPaint.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -274,23 +270,20 @@ SubShader
         float4 _uCB3_5;
         float4 _uCB3_6;
         float4 _uCB4_0;
-        float4 _uCB4_1;
+
         float4 _uCB4_2;
         float4 _uCB4_3;
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 _uCB5_0;
+
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
         float4 _Waves;
         float4 _WindSpeed;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -328,11 +321,10 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float4 _Value;
-        float _PaintSwitch;
-        float _PaintSwitch;
         float _Value;
-        
+        float _PaintSwitch;
+
+
         float4 vert(VS_IN i) : SV_Position
         {
         	float t9 = 0.300000012 * (sin(2 * _Time.y) + 1) + 0.200000003;
@@ -504,7 +496,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: SailPaint.p0.50.Vertex + SailPaint.p0.58.Fragment
         float4 _pad_cb0[64];
@@ -513,18 +505,14 @@ SubShader
         float4 _pad_cb3[64];
         float4 _uCB2_0;
         float4 _uCB2_1;
-        float4 _uCB4_1;
-        float _UVSwitch;
-        float _XMultiplier;
-        float _YMultiplier;
-        float _ZMultiplier;
-        float _GreenChannelMultiply;
-        float _RedChannelMultiply;
-        float4 _texcoord_ST;
-        
-        
-        
-        
+
+
+
+
+
+
+
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -648,21 +636,18 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: SailPaint.p0.62.Vertex + SailPaint.p0.70.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float _UVSwitch;
-        float _XMultiplier;
-        float _YMultiplier;
-        float _ZMultiplier;
-        float _GreenChannelMultiply;
-        float _RedChannelMultiply;
-        
-        
-        
+
+
+
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

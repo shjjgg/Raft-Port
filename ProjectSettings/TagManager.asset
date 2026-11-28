@@ -3,7 +3,23 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - BlockFence
+  - Cropplot
+  - Foundation
+  - IgnoreRemovePlaceables
+  - Interest
+  - MacheteInteract
+  - NotPickupable
+  - OccupyingComponentExclude
+  - PickupHook
+  - Pickup_Shovel
+  - Player
+  - Resource
+  - Tree
+  - InventoryParent
+  - RespawnPointBed
+
   layers:
   - Default
   - TransparentFX

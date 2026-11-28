@@ -29,7 +29,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UT_WaterPuzzle.p0.0.Vertex + UT_WaterPuzzle.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -37,17 +37,13 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _uCB4_0;
-        float4 unity_ProbeVolumeParams;
+        float _uCB4_0;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
         float _UVSwitch;
         float _VertexOffsetMultiplier;
         float4 _texcoord_ST;
-        
-        
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -128,7 +124,7 @@ SubShader
         	float t2 = 1 / length(t1);
         	float3 t7 = t1 * t2;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _pad_cb0[6].xy + _pad_cb0[6].zw).w - _pad_cb0[8].x);
-        	float4 t8;
+        	float t8;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t9 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t10 = max(0.25 * t9.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -146,7 +142,7 @@ SubShader
         	float3 t16 = reflect(-t7, float3(t0, t4));
         	float3 t17 = t15 * _pad_cb0[2].xyz;
         	float t18 = 1 - t6.y;
-        	float3 t19;
+        	float t19;
         	if (_pad_cb3[2].w > 0) {
         		float3 t20 = normalize(t16);
         		float t21 = min(t20.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t20.z : (_pad_cb3[1].z - i.texcoord3.w) / t20.z, min(t20.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t20.y : (_pad_cb3[1].y - i.texcoord2.w) / t20.y, t20.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t20.x : (_pad_cb3[1].x - i.texcoord1.w) / t20.x));
@@ -206,7 +202,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UT_WaterPuzzle.p0.20.Vertex + UT_WaterPuzzle.p0.37.Fragment
         float4 _pad_cb0[64];
@@ -226,12 +222,9 @@ SubShader
         float4 _uCB4_5;
         float4 _uCB4_6;
         float4 _pad_cb3;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
-        
-        
+
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -265,13 +258,12 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float4 _WaveSpeed;
-        float4 _Waves;
-        float4 _WaveDirection;
-        float _WaveDirection;
         float _WaveSpeed;
         float _Waves;
-        
+        float4 _WaveDirection;
+
+
+
         float4 vert(VS_IN i) : SV_Position
         {
         	float2 t3 = i.texcoord * _uCB0_5.xy + _uCB0_5.zw;
@@ -283,7 +275,7 @@ SubShader
         	float t2 = 1 / length(t1);
         	float3 t7 = t1 * t2;
         	clip(_t1.Sample(sampler_t1, i.texcoord * _uCB0_6.xy + _uCB0_6.zw).w - _uCB0_8.x);
-        	float4 t8;
+
         	if (_Waves == 1) {
         		float3 t9 = (_WaveSpeed == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
         		float t10 = max(0.25 * t9.x * _uCB4_5.x + 0.75, 0.5 * _WaveDirection + 0.75);
@@ -301,7 +293,7 @@ SubShader
         	float3 t16 = reflect(-t7, float3(t0, t4));
         	float3 t17 = t15 * _uCB0_2.xyz;
         	float t18 = 1 - t6.y;
-        	float3 t19;
+
         	if (_pad_cb2[2].w > 0) {
         		float3 t20 = normalize(t16);
         		float t21 = min(t20.z > 0 ? (_pad_cb2[0].z - i.texcoord3.w) / t20.z : (_pad_cb2[1].z - i.texcoord3.w) / t20.z, min(t20.y > 0 ? (_pad_cb2[0].y - i.texcoord2.w) / t20.y : (_pad_cb2[1].y - i.texcoord2.w) / t20.y, t20.x > 0 ? (_pad_cb2[0].x - i.texcoord1.w) / t20.x : (_pad_cb2[1].x - i.texcoord1.w) / t20.x));
@@ -412,20 +404,16 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UT_WaterPuzzle.p0.50.Vertex + UT_WaterPuzzle.p0.58.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _uCB4_0;
-        float _UVSwitch;
-        float _VertexOffsetMultiplier;
-        float4 _texcoord_ST;
-        
-        
-        
-        
+
+
+
+
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -525,12 +513,12 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: UT_WaterPuzzle.p0.62.Vertex + UT_WaterPuzzle.p0.70.Fragment
         float4 _pad_cb0[64];
-        float _UVSwitch;
-        float _VertexOffsetMultiplier;
+
+
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

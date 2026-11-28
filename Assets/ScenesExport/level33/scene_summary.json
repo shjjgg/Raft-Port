@@ -1,38 +1,7 @@
 {
   "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level33/level33.unity",
-  "docs": 22478,
-  "skipped": [
-    {
-      "path_id": 21857,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 21858,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 21859,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 21860,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 21861,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    },
-    {
-      "path_id": 21897,
-      "type": "MonoBehaviour",
-      "reason": "failed to dump nodes raw"
-    }
-  ],
+  "docs": 22484,
+  "skipped": [],
   "counts": {
     "Cubemap": 1,
     "GameObject": 4743,
@@ -54,8 +23,8 @@
     "LODGroup": 3689,
     "Terrain": 1,
     "LightingSettings": 1,
-    "MonoBehaviour": 622
+    "MonoBehaviour": 628
   },
-  "null_refs": 8571,
+  "null_refs": 8577,
   "nan_floats": 0
 }

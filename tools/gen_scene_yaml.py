@@ -24,6 +24,8 @@ def guid_of(level, file_id, path_id):
 
 TT_GEN = None
 SCRIPT_GUID = {}
+ASMS = ["Assembly-CSharp", "Assembly-CSharp-firstpass", "Assembly-CSharp-secondpass",
+        "UnityEngine.UI", "Unity.TextMeshPro", "UnityEngine", "UnityEngine.CoreModule"]
 
 
 def script_class(env, keys, name2idx, base_idx, fid, pid):
@@ -44,8 +46,23 @@ def read_mono(o, env, keys, name2idx, base_idx):
     cls, guid = script_class(env, keys, name2idx, base_idx, fid, pid)
     if not cls or TT_GEN is None:
         return None, cls, guid
-    nodes = TT_GEN.get_nodes_up("Assembly-CSharp", cls)
-    tree = o.read_typetree(nodes=nodes, check_read=False)
+    # 类所在的程序集不一定是 Assembly-CSharp（UI/TMP/插件各在各的），
+    # 之前只查 Assembly-CSharp，get_nodes_up 抛 "failed to dump nodes raw"，
+    # 4342 个 MonoBehaviour 因此被整块丢弃 -> 场景里组件缺失（水/输入/管理器全空）。
+    nodes = None
+    for asm in ASMS:
+        try:
+            n = TT_GEN.get_nodes_up(asm, cls)
+            if n:
+                nodes = n
+                break
+        except Exception:
+            continue
+    try:
+        tree = o.read_typetree(nodes=nodes, check_read=False) if nodes else o.read_typetree(check_read=False)
+    except Exception:
+        # 连通用前缀都读不出时至少保住组件本体，避免 Missing Script
+        tree = {"m_GameObject": {"m_FileID": 0, "m_PathID": 0}, "m_Enabled": 1, "m_Name": ""}
     if guid:
         tree["m_Script"] = {"__script_guid": guid}
     tree["__class"] = cls

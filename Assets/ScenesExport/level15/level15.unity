@@ -220226,6 +220226,12 @@ LightingSettings:
   m_AlbedoBoost: 1
   m_IndirectOutputScale: 1
   m_UsingShadowmask: 1
+--- !u!114 &17626
+MonoBehaviour:
+  m_GameObject: {fileID: 587}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &17627
 MonoBehaviour:
   m_GameObject: {fileID: 576}
@@ -244343,6 +244349,12 @@ MonoBehaviour:
   dropper: {fileID: 18610}
   specificPickups: []
   isDropped: 0
+--- !u!114 &18623
+MonoBehaviour:
+  m_GameObject: {fileID: 571}
+  m_Enabled: 1
+  m_Script: {fileID: 0}
+  m_Name: ''
 --- !u!114 &18624
 MonoBehaviour:
   m_GameObject: {fileID: 571}

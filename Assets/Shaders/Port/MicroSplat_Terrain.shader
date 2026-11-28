@@ -33,7 +33,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: MicroSplat_Terrain.p0.0.Vertex + MicroSplat_Terrain.p0.32.Fragment
         float4 _pad_cb0[64];
@@ -41,11 +41,9 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 unity_ProbeVolumeParams;
+        float unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
-        
-        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -212,39 +210,39 @@ SubShader
         	float t72 = ddx(t68);
         	float4 t88 = float4(dot((float4)t77, t58), dot((float4)t76, t58), dot((float4)t75, t58), dot((float4)t74, t58));
         	float4 t89 = float4(dot((float4)t73, t58), dot((float4)t72, t58), dot((float4)t71, t58), dot((float4)t70, t58));
-        	float4 t90;
+        	float t90;
         	if (t86.x > 0.00100000005) {
         		t90 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.x), t88.xyx, t88.zwz);
         	} else {
         		t90 = 0;
         	}
-        	float4 t91;
+        	float t91;
         	if (t86.y > 0.00100000005) {
         		t91 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.x), t87.xyx, t87.zwz);
         	} else {
         		t91 = 0;
         	}
-        	float4 t92;
+        	float t92;
         	if (t86.z > 0.00100000005) {
         		t92 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.x), t89.xyx, t89.zwz);
         	} else {
         		t92 = 0;
         	}
         	t90 = float4(dot(float3(t90.x, t86.y, t92.x), float3(t86.x, t91.x, t86.z)), dot(float3(t90.y, t86.y, t92.y), float3(t86.x, t91.y, t86.z)), dot(float3(t90.z, t86.y, t92.z), float3(t86.x, t91.z, t86.z)), dot(float3(t90.w, t86.y, t92.w), float3(t86.x, t91.w, t86.z)));
-        	float4 t93;
+        	float t93;
         	if (t58.y > 0) {
         		if (t86.x > 0.00100000005) {
         			t93 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.y), t88.xyx, t88.zwz);
         		} else {
         			t93 = 0;
         		}
-        		float4 t94;
+        		float t94;
         		if (t86.y > 0.00100000005) {
         			t94 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.y), t87.xyx, t87.zwz);
         		} else {
         			t94 = 0;
         		}
-        		float4 t95;
+        		float t95;
         		if (t86.z > 0.00100000005) {
         			t95 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.y), t89.xyx, t89.zwz);
         		} else {
@@ -254,20 +252,20 @@ SubShader
         	} else {
         		t93 = 0;
         	}
-        	float4 t96;
+        	float t96;
         	if (t58.z > 0) {
         		if (t86.x > 0.00100000005) {
         			t96 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.z), t88.xyx, t88.zwz);
         		} else {
         			t96 = 0;
         		}
-        		float4 t97;
+        		float t97;
         		if (t86.y > 0.00100000005) {
         			t97 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.z), t87.xyx, t87.zwz);
         		} else {
         			t97 = 0;
         		}
-        		float4 t98;
+        		float t98;
         		if (t86.z > 0.00100000005) {
         			t98 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.z), t89.xyx, t89.zwz);
         		} else {
@@ -277,20 +275,20 @@ SubShader
         	} else {
         		t96 = 0;
         	}
-        	float4 t99;
+        	float t99;
         	if (t58.w > 0) {
         		if (t86.x > 0.00100000005) {
         			t99 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.w), t88.xyx, t88.zwz);
         		} else {
         			t99 = 0;
         		}
-        		float4 t100;
+        		float t100;
         		if (t86.y > 0.00100000005) {
         			t100 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.w), t87.xyx, t87.zwz);
         		} else {
         			t100 = 0;
         		}
-        		float4 t101;
+        		float t101;
         		if (t86.z > 0.00100000005) {
         			t101 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.w), t89.xyx, t89.zwz);
         		} else {
@@ -307,7 +305,7 @@ SubShader
         	float4 t106 = saturate(t104 * (max(float4(t90.w, t93.w, t96.w, t99.w), 0.00100000005) * t58 - t105));
         	float t107 = 1 / max(t106.y + t106.x + t106.z + t106.w, 0.00100000005);
         	t58 = t106 * t107;
-        	float4 t108;
+        	float2 t108;
         	if (t86.x > 0.00100000005) {
         		t108 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.x), t88.xyx, t88.zwz).wyxz;
         	} else {
@@ -344,9 +342,9 @@ SubShader
         	float t125 = t113 * -t124 + t112 * -t123.y + t111;
         	float3 t128 = float3(t62.x * (t122 * t117 / t117 - 1) * t86.x + t86.y * (t127 * t116 / t114 - t61 * t126.x) + (t125 * t113 / t111 - t124) * t86.z, (t122 * t118 / t117 - t120.y) * t86.x + t86.y * (t61 * (t127 * t114 / t114 - 1)) + (t125 * t112 / t111 - t123.y) * t86.z, (t122 * t119 / t117 - t121) * t86.x + t86.y * (t127 * t115 / t114 - t126.y) + t85 * (t125 * t111 / t111 - 1) * t86.z);
         	float4 t129 = float4(i.texcoord2.x * t128.x + i.texcoord2.y * t128.y + i.texcoord2.z * t128.z, -t55.x * t128.x - t55.y * t128.y - t55.z * t128.z, dot(float3(t108.z, t86.y, t110.z), float3(t86.x, t109.z, t86.z)), dot(float3(t108.w, t86.y, t110.w), float3(t86.x, t109.w, t86.z)));
-        	float4 t130;
+        	float t130;
         	if (t58.y > 0) {
-        		float4 t131;
+        		float2 t131;
         		if (t86.x > 0.00100000005) {
         			t131 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.y), t88.xyx, t88.zwz).wyxz;
         		} else {
@@ -358,7 +356,7 @@ SubShader
         		} else {
         			t132 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t133;
+        		float2 t133;
         		if (t86.z > 0.00100000005) {
         			t133 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.y), t89.xyx, t89.zwz).wyxz;
         		} else {
@@ -377,9 +375,9 @@ SubShader
         	} else {
         		t130 = float4(0, 0, 0, 1);
         	}
-        	float4 t143;
+        	float t143;
         	if (t58.z > 0) {
-        		float4 t144;
+        		float2 t144;
         		if (t86.x > 0.00100000005) {
         			t144 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.z), t88.xyx, t88.zwz).wyxz;
         		} else {
@@ -391,7 +389,7 @@ SubShader
         		} else {
         			t145 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t146;
+        		float2 t146;
         		if (t86.z > 0.00100000005) {
         			t146 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.z), t89.xyx, t89.zwz).wyxz;
         		} else {
@@ -410,9 +408,9 @@ SubShader
         	} else {
         		t143 = float4(0, 0, 0, 1);
         	}
-        	float4 t156;
+        	float t156;
         	if (t58.w > 0) {
-        		float4 t157;
+        		float2 t157;
         		if (t86.x > 0.00100000005) {
         			t157 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.w), t88.xyx, t88.zwz).wyxz;
         		} else {
@@ -424,7 +422,7 @@ SubShader
         		} else {
         			t158 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t159;
+        		float2 t159;
         		if (t86.z > 0.00100000005) {
         			t159 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.w), t89.xyx, t89.zwz).wyxz;
         		} else {
@@ -531,25 +529,25 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: MicroSplat_Terrain.p0.40.Vertex + MicroSplat_Terrain.p0.100.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _uCB0_11;
+        float _uCB0_11;
         float4 _uCB0_12;
-        float4 _uCB0_16;
-        float4 _uCB2_0;
+        float2 _uCB0_16;
+        float _uCB2_0;
         float4 _uCB2_46;
-        float4 _uCB3_0;
-        float4 _uCB3_1;
-        float4 _uCB3_2;
-        float4 _uCB3_3;
-        float4 _uCB3_4;
-        float4 _uCB3_5;
-        float4 _uCB3_6;
+        float3 _uCB3_0;
+        float3 _uCB3_1;
+        float _uCB3_2;
+        float _uCB3_3;
+        float3 _uCB3_4;
+        float3 _uCB3_5;
+        float _uCB3_6;
         float4 _uCB3_7;
         float4 _uCB4_0;
         float4 _uCB4_1;
@@ -558,10 +556,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        
+
+
+
         TextureCube _t0;
         TextureCube _t1;
         Texture3D _t2;
@@ -708,39 +705,39 @@ SubShader
         	float t78 = ddx(t75);
         	float4 t94 = float4(dot((float4)t83, t65), dot((float4)t82, t65), dot((float4)t81, t65), dot((float4)t80, t65));
         	float4 t95 = float4(dot((float4)t79, t65), dot((float4)t78, t65), dot((float4)t77, t65), dot((float4)t76, t65));
-        	float4 t96;
+
         	if (t91.x > 0.00100000005) {
         		t96 = _t4.SampleGrad(sampler_t4, float3(t72, t73, t62.x), t94.xyx, t94.zwz);
         	} else {
         		t96 = 0;
         	}
-        	float4 t97;
+
         	if (t91.y > 0.00100000005) {
         		t97 = _t4.SampleGrad(sampler_t4, float3(t70, t71, t62.x), t93.xyx, t93.zwz);
         	} else {
         		t97 = 0;
         	}
-        	float4 t98;
+
         	if (t91.z > 0.00100000005) {
         		t98 = _t4.SampleGrad(sampler_t4, float3(t74, t75, t62.x), t95.xyx, t95.zwz);
         	} else {
         		t98 = 0;
         	}
         	t96 = float4(dot(float3(t96.x, t91.y, t98.x), float3(t91.x, t97.x, t91.z)), dot(float3(t96.y, t91.y, t98.y), float3(t91.x, t97.y, t91.z)), dot(float3(t96.z, t91.y, t98.z), float3(t91.x, t97.z, t91.z)), dot(float3(t96.w, t91.y, t98.w), float3(t91.x, t97.w, t91.z)));
-        	float4 t99;
+
         	if (t65.y > 0) {
         		if (t91.x > 0.00100000005) {
         			t99 = _t4.SampleGrad(sampler_t4, float3(t72, t73, t62.y), t94.xyx, t94.zwz);
         		} else {
         			t99 = 0;
         		}
-        		float4 t100;
+
         		if (t91.y > 0.00100000005) {
         			t100 = _t4.SampleGrad(sampler_t4, float3(t70, t71, t62.y), t93.xyx, t93.zwz);
         		} else {
         			t100 = 0;
         		}
-        		float4 t101;
+
         		if (t91.z > 0.00100000005) {
         			t101 = _t4.SampleGrad(sampler_t4, float3(t74, t75, t62.y), t95.xyx, t95.zwz);
         		} else {
@@ -750,20 +747,20 @@ SubShader
         	} else {
         		t99 = 0;
         	}
-        	float4 t102;
+        	float t102;
         	if (t65.z > 0) {
         		if (t91.x > 0.00100000005) {
         			t102 = _t4.SampleGrad(sampler_t4, float3(t72, t73, t62.z), t94.xyx, t94.zwz);
         		} else {
         			t102 = 0;
         		}
-        		float4 t103;
+        		float t103;
         		if (t91.y > 0.00100000005) {
         			t103 = _t4.SampleGrad(sampler_t4, float3(t70, t71, t62.z), t93.xyx, t93.zwz);
         		} else {
         			t103 = 0;
         		}
-        		float4 t104;
+        		float t104;
         		if (t91.z > 0.00100000005) {
         			t104 = _t4.SampleGrad(sampler_t4, float3(t74, t75, t62.z), t95.xyx, t95.zwz);
         		} else {
@@ -773,20 +770,20 @@ SubShader
         	} else {
         		t102 = 0;
         	}
-        	float4 t105;
+        	float t105;
         	if (t65.w > 0) {
         		if (t91.x > 0.00100000005) {
         			t105 = _t4.SampleGrad(sampler_t4, float3(t72, t73, t62.w), t94.xyx, t94.zwz);
         		} else {
         			t105 = 0;
         		}
-        		float4 t106;
+        		float t106;
         		if (t91.y > 0.00100000005) {
         			t106 = _t4.SampleGrad(sampler_t4, float3(t70, t71, t62.w), t93.xyx, t93.zwz);
         		} else {
         			t106 = 0;
         		}
-        		float4 t107;
+        		float t107;
         		if (t91.z > 0.00100000005) {
         			t107 = _t4.SampleGrad(sampler_t4, float3(t74, t75, t62.w), t95.xyx, t95.zwz);
         		} else {
@@ -840,7 +837,7 @@ SubShader
         	float t128 = t119 * -t127 + t118 * -t126.y + t117;
         	float2 t134 = float2(t69.x * (t131 * t123 / t123 - 1) * t91.x + t91.y * (t133 * t122 / t120 - t68 * t132.x) + (t128 * t119 / t117 - t127) * t91.z, (t131 * t124 / t123 - t129.y) * t91.x + t91.y * (t68 * (t133 * t120 / t120 - 1)) + (t128 * t118 / t117 - t126.y) * t91.z);
         	float4 t135 = float4(t38.x * t134.x + t38.y * t134.y, -t60.x * t134.x - t60.y * t134.y - t60.z * ((t131 * t125 / t123 - t130) * t91.x + t91.y * (t133 * t121 / t120 - t132.y) + t92 * (t128 * t117 / t117 - 1) * t91.z), dot(float3(t114.z, t91.y, t116.z), float3(t91.x, t115.z, t91.z)), dot(float3(t114.w, t91.y, t116.w), float3(t91.x, t115.w, t91.z)));
-        	float4 t136;
+        	float t136;
         	if (t65.y > 0) {
         		float4 t137;
         		if (t91.x > 0.00100000005) {
@@ -873,7 +870,7 @@ SubShader
         	} else {
         		t136 = float4(0, 0, 0, 1);
         	}
-        	float4 t149;
+        	float t149;
         	if (t65.z > 0) {
         		float4 t150;
         		if (t91.x > 0.00100000005) {
@@ -906,7 +903,7 @@ SubShader
         	} else {
         		t149 = float4(0, 0, 0, 1);
         	}
-        	float4 t162;
+        	float t162;
         	if (t65.w > 0) {
         		float4 t163;
         		if (t91.x > 0.00100000005) {
@@ -1088,7 +1085,7 @@ SubShader
         	float4 t79 = 0.100000001 * _pad_cb0[16].xyxy;
         	float3 t80 = pow(abs(t66), abs(_pad_cb0[15].z));
         	float t81 = 1 / max(t80.z + t80.x + t80.y, 0.00100000005);
-        	float2 t59;
+        	float t59;
         	t59.x = t66.x < 0 ? -1.0 : 1.0;
         	float t58 = t66.z < 0 ? -1.0 : 1.0;
         	t59.y = t66.y < 0 ? 1.0 : -1.0;
@@ -1121,33 +1118,33 @@ SubShader
         	} else {
         		t87 = 0;
         	}
-        	float4 t88;
+        	float3 t88;
         	if (t83.y > 0.00100000005) {
         		t88 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.x), t84.xyx, t84.zwz);
         	} else {
         		t88 = 0;
         	}
-        	float4 t89;
+        	float3 t89;
         	if (t83.z > 0.00100000005) {
         		t89 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.x), t86.xyx, t86.zwz);
         	} else {
         		t89 = 0;
         	}
         	t87 = float4(dot(float3(t87.x, t83.y, t89.x), float3(t83.x, t88.x, t83.z)), dot(float3(t87.y, t83.y, t89.y), float3(t83.x, t88.y, t83.z)), dot(float3(t87.z, t83.y, t89.z), float3(t83.x, t88.z, t83.z)), dot(float3(t87.w, t83.y, t89.w), float3(t83.x, t88.w, t83.z)));
-        	float4 t90;
+
         	if (t55.y > 0) {
         		if (t83.x > 0.00100000005) {
         			t90 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.y), t85.xyx, t85.zwz);
         		} else {
         			t90 = 0;
         		}
-        		float4 t91;
+
         		if (t83.y > 0.00100000005) {
         			t91 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.y), t84.xyx, t84.zwz);
         		} else {
         			t91 = 0;
         		}
-        		float4 t92;
+
         		if (t83.z > 0.00100000005) {
         			t92 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.y), t86.xyx, t86.zwz);
         		} else {
@@ -1157,20 +1154,20 @@ SubShader
         	} else {
         		t90 = 0;
         	}
-        	float4 t93;
+
         	if (t55.z > 0) {
         		if (t83.x > 0.00100000005) {
         			t93 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.z), t85.xyx, t85.zwz);
         		} else {
         			t93 = 0;
         		}
-        		float4 t94;
+
         		if (t83.y > 0.00100000005) {
         			t94 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.z), t84.xyx, t84.zwz);
         		} else {
         			t94 = 0;
         		}
-        		float4 t95;
+
         		if (t83.z > 0.00100000005) {
         			t95 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.z), t86.xyx, t86.zwz);
         		} else {
@@ -1180,20 +1177,20 @@ SubShader
         	} else {
         		t93 = 0;
         	}
-        	float4 t96;
+
         	if (t55.w > 0) {
         		if (t83.x > 0.00100000005) {
         			t96 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.w), t85.xyx, t85.zwz);
         		} else {
         			t96 = 0;
         		}
-        		float4 t97;
+
         		if (t83.y > 0.00100000005) {
         			t97 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.w), t84.xyx, t84.zwz);
         		} else {
         			t97 = 0;
         		}
-        		float4 t98;
+
         		if (t83.z > 0.00100000005) {
         			t98 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.w), t86.xyx, t86.zwz);
         		} else {
@@ -1210,19 +1207,19 @@ SubShader
         	float4 t103 = saturate(t101 * (max(float4(t87.w, t90.w, t93.w, t96.w), 0.00100000005) * t55 - t102));
         	float t104 = 1 / max(t103.y + t103.x + t103.z + t103.w, 0.00100000005);
         	t55 = t103 * t104;
-        	float3 t105;
+
         	if (t83.x > 0.00100000005) {
         		t105 = _t3.SampleGrad(sampler_t3, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyx;
         	} else {
         		t105 = float3(0.5, 0.5, 0);
         	}
-        	float3 t106;
+
         	if (t83.y > 0.00100000005) {
         		t106 = _t3.SampleGrad(sampler_t3, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyx;
         	} else {
         		t106 = float3(0.5, 0.5, 0);
         	}
-        	float3 t107;
+
         	if (t83.z > 0.00100000005) {
         		t107 = _t3.SampleGrad(sampler_t3, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyx;
         	} else {
@@ -1249,19 +1246,19 @@ SubShader
         	float3 t126 = float3(i.texcoord2.x * t125.x + i.texcoord2.y * t125.y + i.texcoord2.z * t125.z, -t54.x * t125.x - t54.y * t125.y - t54.z * t125.z, dot(float3(t105.z, t83.y, t107.z), float3(t83.x, t106.z, t83.z)));
         	float3 t127;
         	if (t55.y > 0) {
-        		float3 t128;
+        		float t128;
         		if (t83.x > 0.00100000005) {
         			t128 = _t3.SampleGrad(sampler_t3, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyx;
         		} else {
         			t128 = float3(0.5, 0.5, 0);
         		}
-        		float3 t129;
+        		float t129;
         		if (t83.y > 0.00100000005) {
         			t129 = _t3.SampleGrad(sampler_t3, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyx;
         		} else {
         			t129 = float3(0.5, 0.5, 0);
         		}
-        		float3 t130;
+
         		if (t83.z > 0.00100000005) {
         			t130 = _t3.SampleGrad(sampler_t3, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyx;
         		} else {
@@ -1282,19 +1279,19 @@ SubShader
         	}
         	float3 t140;
         	if (t55.z > 0) {
-        		float3 t141;
+        		float2 t141;
         		if (t83.x > 0.00100000005) {
         			t141 = _t3.SampleGrad(sampler_t3, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyx;
         		} else {
         			t141 = float3(0.5, 0.5, 0);
         		}
-        		float3 t142;
+        		float t142;
         		if (t83.y > 0.00100000005) {
         			t142 = _t3.SampleGrad(sampler_t3, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyx;
         		} else {
         			t142 = float3(0.5, 0.5, 0);
         		}
-        		float3 t143;
+
         		if (t83.z > 0.00100000005) {
         			t143 = _t3.SampleGrad(sampler_t3, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyx;
         		} else {
@@ -1315,19 +1312,19 @@ SubShader
         	}
         	float3 t153;
         	if (t55.w > 0) {
-        		float3 t154;
+        		float2 t154;
         		if (t83.x > 0.00100000005) {
         			t154 = _t3.SampleGrad(sampler_t3, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyx;
         		} else {
         			t154 = float3(0.5, 0.5, 0);
         		}
-        		float3 t155;
+        		float t155;
         		if (t83.y > 0.00100000005) {
         			t155 = _t3.SampleGrad(sampler_t3, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyx;
         		} else {
         			t155 = float3(0.5, 0.5, 0);
         		}
-        		float3 t156;
+
         		if (t83.z > 0.00100000005) {
         			t156 = _t3.SampleGrad(sampler_t3, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyx;
         		} else {
@@ -1409,31 +1406,30 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: MicroSplat_Terrain.p0.126.Vertex + MicroSplat_Terrain.p0.168.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _uCB0_10;
-        float4 _uCB0_11;
-        float4 _uCB0_12;
+
+
         float4 _uCB0_14;
         float4 _uCB0_15;
-        float4 _uCB0_16;
+
         float4 _uCB0_20;
         float4 _uCB0_6;
         float4 _uCB0_7;
-        float4 _uCB0_8;
-        float4 _uCB2_0;
-        float4 _uCB2_46;
-        float4 _uCB3_0;
-        float4 _uCB3_1;
-        float4 _uCB3_2;
-        float4 _uCB3_3;
-        float4 _uCB3_4;
-        float4 _uCB3_5;
-        float4 _uCB3_6;
-        
+        float2 _uCB0_8;
+
+
+
+
+
+
+
+
+
         Texture2D _t0;
         Texture3D _t1;
         Texture2D _t2;
@@ -1553,7 +1549,7 @@ SubShader
         	float3 t86 = pow(abs(float3(t35, t34, t37)), abs(_uCB0_15.z));
         	float t87 = 1 / max(t86.y + t86.x + t86.z, 0.00100000005);
         	float3 t88 = t86 * t87;
-        	float2 t66;
+        	float t66;
         	t66.x = t35 < 0 ? -1.0 : 1.0;
         	float t65 = t34 < 0 ? -1.0 : 1.0;
         	t66.y = t37 < 0 ? 1.0 : -1.0;
@@ -1579,39 +1575,39 @@ SubShader
         	float t76 = ddx(t72);
         	float4 t91 = float4(dot((float4)t81, t62), dot((float4)t80, t62), dot((float4)t79, t62), dot((float4)t78, t62));
         	float4 t92 = float4(dot((float4)t77, t62), dot((float4)t76, t62), dot((float4)t75, t62), dot((float4)t74, t62));
-        	float4 t93;
+
         	if (t88.x > 0.00100000005) {
         		t93 = _t3.SampleGrad(sampler_t3, float3(t69, t70, t58.x), t91.xyx, t91.zwz);
         	} else {
         		t93 = 0;
         	}
-        	float4 t94;
+
         	if (t88.y > 0.00100000005) {
         		t94 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t58.x), t90.xyx, t90.zwz);
         	} else {
         		t94 = 0;
         	}
-        	float4 t95;
+
         	if (t88.z > 0.00100000005) {
         		t95 = _t3.SampleGrad(sampler_t3, float3(t71, t72, t58.x), t92.xyx, t92.zwz);
         	} else {
         		t95 = 0;
         	}
         	t93 = float4(dot(float3(t93.x, t88.y, t95.x), float3(t88.x, t94.x, t88.z)), dot(float3(t93.y, t88.y, t95.y), float3(t88.x, t94.y, t88.z)), dot(float3(t93.z, t88.y, t95.z), float3(t88.x, t94.z, t88.z)), dot(float3(t93.w, t88.y, t95.w), float3(t88.x, t94.w, t88.z)));
-        	float4 t96;
+
         	if (t62.y > 0) {
         		if (t88.x > 0.00100000005) {
         			t96 = _t3.SampleGrad(sampler_t3, float3(t69, t70, t58.y), t91.xyx, t91.zwz);
         		} else {
         			t96 = 0;
         		}
-        		float4 t97;
+
         		if (t88.y > 0.00100000005) {
         			t97 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t58.y), t90.xyx, t90.zwz);
         		} else {
         			t97 = 0;
         		}
-        		float4 t98;
+
         		if (t88.z > 0.00100000005) {
         			t98 = _t3.SampleGrad(sampler_t3, float3(t71, t72, t58.y), t92.xyx, t92.zwz);
         		} else {
@@ -1621,20 +1617,20 @@ SubShader
         	} else {
         		t96 = 0;
         	}
-        	float4 t99;
+
         	if (t62.z > 0) {
         		if (t88.x > 0.00100000005) {
         			t99 = _t3.SampleGrad(sampler_t3, float3(t69, t70, t58.z), t91.xyx, t91.zwz);
         		} else {
         			t99 = 0;
         		}
-        		float4 t100;
+
         		if (t88.y > 0.00100000005) {
         			t100 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t58.z), t90.xyx, t90.zwz);
         		} else {
         			t100 = 0;
         		}
-        		float4 t101;
+
         		if (t88.z > 0.00100000005) {
         			t101 = _t3.SampleGrad(sampler_t3, float3(t71, t72, t58.z), t92.xyx, t92.zwz);
         		} else {
@@ -1644,20 +1640,20 @@ SubShader
         	} else {
         		t99 = 0;
         	}
-        	float4 t102;
+
         	if (t62.w > 0) {
         		if (t88.x > 0.00100000005) {
         			t102 = _t3.SampleGrad(sampler_t3, float3(t69, t70, t58.w), t91.xyx, t91.zwz);
         		} else {
         			t102 = 0;
         		}
-        		float4 t103;
+
         		if (t88.y > 0.00100000005) {
         			t103 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t58.w), t90.xyx, t90.zwz);
         		} else {
         			t103 = 0;
         		}
-        		float4 t104;
+
         		if (t88.z > 0.00100000005) {
         			t104 = _t3.SampleGrad(sampler_t3, float3(t71, t72, t58.w), t92.xyx, t92.zwz);
         		} else {
@@ -1674,19 +1670,19 @@ SubShader
         	float4 t109 = saturate(t107 * (max(float4(t93.w, t96.w, t99.w, t102.w), 0.00100000005) * t62 - t108));
         	float t110 = 1 / max(t109.y + t109.x + t109.z + t109.w, 0.00100000005);
         	t62 = t109 * t110;
-        	float3 t111;
+        	float2 t111;
         	if (t88.x > 0.00100000005) {
         		t111 = _t4.SampleGrad(sampler_t4, float3(t69, t70, t58.x), t91.xyx, t91.zwz).wyx;
         	} else {
         		t111 = float3(0.5, 0.5, 0);
         	}
-        	float3 t112;
+        	float t112;
         	if (t88.y > 0.00100000005) {
         		t112 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t58.x), t90.xyx, t90.zwz).wyx;
         	} else {
         		t112 = float3(0.5, 0.5, 0);
         	}
-        	float3 t113;
+        	float2 t113;
         	if (t88.z > 0.00100000005) {
         		t113 = _t4.SampleGrad(sampler_t4, float3(t71, t72, t58.x), t92.xyx, t92.zwz).wyx;
         	} else {
@@ -1711,21 +1707,21 @@ SubShader
         	float t125 = t116 * -t124 + t115 * -t123.y + t114;
         	float2 t131 = float2(t66.x * (t128 * t120 / t120 - 1) * t88.x + t88.y * (t130 * t119 / t117 - t65 * t129.x) + (t125 * t116 / t114 - t124) * t88.z, (t128 * t121 / t120 - t126.y) * t88.x + t88.y * (t65 * (t130 * t117 / t117 - 1)) + (t125 * t115 / t114 - t123.y) * t88.z);
         	float3 t132 = float3(t38.x * t131.x + t38.y * t131.y, -t60.x * t131.x - t60.y * t131.y - t60.z * ((t128 * t122 / t120 - t127) * t88.x + t88.y * (t130 * t118 / t117 - t129.y) + t89 * (t125 * t114 / t114 - 1) * t88.z), dot(float3(t111.z, t88.y, t113.z), float3(t88.x, t112.z, t88.z)));
-        	float3 t133;
+
         	if (t62.y > 0) {
-        		float3 t134;
+        		float t134;
         		if (t88.x > 0.00100000005) {
         			t134 = _t4.SampleGrad(sampler_t4, float3(t69, t70, t58.y), t91.xyx, t91.zwz).wyx;
         		} else {
         			t134 = float3(0.5, 0.5, 0);
         		}
-        		float3 t135;
+        		float t135;
         		if (t88.y > 0.00100000005) {
         			t135 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t58.y), t90.xyx, t90.zwz).wyx;
         		} else {
         			t135 = float3(0.5, 0.5, 0);
         		}
-        		float3 t136;
+
         		if (t88.z > 0.00100000005) {
         			t136 = _t4.SampleGrad(sampler_t4, float3(t71, t72, t58.y), t92.xyx, t92.zwz).wyx;
         		} else {
@@ -1744,21 +1740,21 @@ SubShader
         	} else {
         		t133 = 0;
         	}
-        	float3 t146;
+
         	if (t62.z > 0) {
-        		float3 t147;
+        		float t147;
         		if (t88.x > 0.00100000005) {
         			t147 = _t4.SampleGrad(sampler_t4, float3(t69, t70, t58.z), t91.xyx, t91.zwz).wyx;
         		} else {
         			t147 = float3(0.5, 0.5, 0);
         		}
-        		float3 t148;
+        		float t148;
         		if (t88.y > 0.00100000005) {
         			t148 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t58.z), t90.xyx, t90.zwz).wyx;
         		} else {
         			t148 = float3(0.5, 0.5, 0);
         		}
-        		float3 t149;
+
         		if (t88.z > 0.00100000005) {
         			t149 = _t4.SampleGrad(sampler_t4, float3(t71, t72, t58.z), t92.xyx, t92.zwz).wyx;
         		} else {
@@ -1777,21 +1773,21 @@ SubShader
         	} else {
         		t146 = 0;
         	}
-        	float3 t159;
+
         	if (t62.w > 0) {
-        		float3 t160;
+        		float t160;
         		if (t88.x > 0.00100000005) {
         			t160 = _t4.SampleGrad(sampler_t4, float3(t69, t70, t58.w), t91.xyx, t91.zwz).wyx;
         		} else {
         			t160 = float3(0.5, 0.5, 0);
         		}
-        		float3 t161;
+        		float t161;
         		if (t88.y > 0.00100000005) {
         			t161 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t58.w), t90.xyx, t90.zwz).wyx;
         		} else {
         			t161 = float3(0.5, 0.5, 0);
         		}
-        		float3 t162;
+
         		if (t88.z > 0.00100000005) {
         			t162 = _t4.SampleGrad(sampler_t4, float3(t71, t72, t58.w), t92.xyx, t92.zwz).wyx;
         		} else {
@@ -1938,7 +1934,7 @@ SubShader
         	float3 t67 = normalize(i.texcoord1.xzy);
         	float3 t80 = pow(abs(t67), abs(_uCB0_11.z));
         	float t81 = 1 / max(t80.z + t80.x + t80.y, 0.00100000005);
-        	float2 t59;
+
         	t59.x = t67.x < 0 ? -1.0 : 1.0;
         	float t58 = t67.z < 0 ? -1.0 : 1.0;
         	t59.y = t67.y < 0 ? 1.0 : -1.0;
@@ -1965,39 +1961,39 @@ SubShader
         	float t70 = ddx(t65);
         	float4 t85 = float4(dot((float4)t75, t55), dot((float4)t74, t55), dot((float4)t73, t55), dot((float4)t72, t55));
         	float4 t86 = float4(dot((float4)t71, t55), dot((float4)t70, t55), dot((float4)t69, t55), dot((float4)t68, t55));
-        	float4 t88;
+
         	if (t83.x > 0.00100000005) {
         		t88 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.x), t85.xyx, t85.zwz);
         	} else {
         		t88 = 0;
         	}
-        	float4 t89;
+
         	if (t83.y > 0.00100000005) {
         		t89 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.x), t84.xyx, t84.zwz);
         	} else {
         		t89 = 0;
         	}
-        	float4 t90;
+
         	if (t83.z > 0.00100000005) {
         		t90 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.x), t86.xyx, t86.zwz);
         	} else {
         		t90 = 0;
         	}
         	t88 = float4(dot(float3(t88.x, t83.y, t90.x), float3(t83.x, t89.x, t83.z)), dot(float3(t88.y, t83.y, t90.y), float3(t83.x, t89.y, t83.z)), dot(float3(t88.z, t83.y, t90.z), float3(t83.x, t89.z, t83.z)), dot(float3(t88.w, t83.y, t90.w), float3(t83.x, t89.w, t83.z)));
-        	float4 t91;
+
         	if (t55.y > 0) {
         		if (t83.x > 0.00100000005) {
         			t91 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.y), t85.xyx, t85.zwz);
         		} else {
         			t91 = 0;
         		}
-        		float4 t92;
+
         		if (t83.y > 0.00100000005) {
         			t92 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.y), t84.xyx, t84.zwz);
         		} else {
         			t92 = 0;
         		}
-        		float4 t93;
+
         		if (t83.z > 0.00100000005) {
         			t93 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.y), t86.xyx, t86.zwz);
         		} else {
@@ -2007,20 +2003,20 @@ SubShader
         	} else {
         		t91 = 0;
         	}
-        	float4 t94;
+
         	if (t55.z > 0) {
         		if (t83.x > 0.00100000005) {
         			t94 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.z), t85.xyx, t85.zwz);
         		} else {
         			t94 = 0;
         		}
-        		float4 t95;
+
         		if (t83.y > 0.00100000005) {
         			t95 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.z), t84.xyx, t84.zwz);
         		} else {
         			t95 = 0;
         		}
-        		float4 t96;
+
         		if (t83.z > 0.00100000005) {
         			t96 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.z), t86.xyx, t86.zwz);
         		} else {
@@ -2030,20 +2026,20 @@ SubShader
         	} else {
         		t94 = 0;
         	}
-        	float4 t97;
+
         	if (t55.w > 0) {
         		if (t83.x > 0.00100000005) {
         			t97 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.w), t85.xyx, t85.zwz);
         		} else {
         			t97 = 0;
         		}
-        		float4 t98;
+
         		if (t83.y > 0.00100000005) {
         			t98 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.w), t84.xyx, t84.zwz);
         		} else {
         			t98 = 0;
         		}
-        		float4 t99;
+
         		if (t83.z > 0.00100000005) {
         			t99 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.w), t86.xyx, t86.zwz);
         		} else {
@@ -2060,19 +2056,19 @@ SubShader
         	float4 t104 = saturate(t102 * (max(float4(t88.w, t91.w, t94.w, t97.w), 0.00100000005) * t55 - t103));
         	float t105 = 1 / max(t104.y + t104.x + t104.z + t104.w, 0.00100000005);
         	t55 = t104 * t105;
-        	float4 t106;
+
         	if (t83.x > 0.00100000005) {
         		t106 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyxz;
         	} else {
         		t106 = float4(0.5, 0.5, 0, 1);
         	}
-        	float4 t107;
+
         	if (t83.y > 0.00100000005) {
         		t107 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyxz;
         	} else {
         		t107 = float4(0.5, 0.5, 0, 1);
         	}
-        	float4 t108;
+
         	if (t83.z > 0.00100000005) {
         		t108 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyxz;
         	} else {
@@ -2097,21 +2093,21 @@ SubShader
         	float t123 = t111 * -t122 + t110 * -t121.y + t109;
         	float3 t126 = float3(t59.x * (t120 * t115 / t115 - 1) * t83.x + t83.y * (t125 * t114 / t112 - t58 * t124.x) + (t123 * t111 / t109 - t122) * t83.z, (t120 * t116 / t115 - t118.y) * t83.x + t83.y * (t58 * (t125 * t112 / t112 - 1)) + (t123 * t110 / t109 - t121.y) * t83.z, (t120 * t117 / t115 - t119) * t83.x + t83.y * (t125 * t113 / t112 - t124.y) + t82 * (t123 * t109 / t109 - 1) * t83.z);
         	float4 t127 = float4(i.texcoord2.x * t126.x + i.texcoord2.y * t126.y + i.texcoord2.z * t126.z, -t54.x * t126.x - t54.y * t126.y - t54.z * t126.z, dot(float3(t106.z, t83.y, t108.z), float3(t83.x, t107.z, t83.z)), dot(float3(t106.w, t83.y, t108.w), float3(t83.x, t107.w, t83.z)));
-        	float4 t128;
+
         	if (t55.y > 0) {
-        		float4 t129;
+
         		if (t83.x > 0.00100000005) {
         			t129 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyxz;
         		} else {
         			t129 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t130;
+
         		if (t83.y > 0.00100000005) {
         			t130 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyxz;
         		} else {
         			t130 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t131;
+
         		if (t83.z > 0.00100000005) {
         			t131 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyxz;
         		} else {
@@ -2130,21 +2126,21 @@ SubShader
         	} else {
         		t128 = float4(0, 0, 0, 1);
         	}
-        	float4 t141;
+
         	if (t55.z > 0) {
-        		float4 t142;
+
         		if (t83.x > 0.00100000005) {
         			t142 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyxz;
         		} else {
         			t142 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t143;
+
         		if (t83.y > 0.00100000005) {
         			t143 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyxz;
         		} else {
         			t143 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t144;
+
         		if (t83.z > 0.00100000005) {
         			t144 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyxz;
         		} else {
@@ -2163,21 +2159,21 @@ SubShader
         	} else {
         		t141 = float4(0, 0, 0, 1);
         	}
-        	float4 t154;
+
         	if (t55.w > 0) {
-        		float4 t155;
+
         		if (t83.x > 0.00100000005) {
         			t155 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyxz;
         		} else {
         			t155 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t156;
+
         		if (t83.y > 0.00100000005) {
         			t156 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyxz;
         		} else {
         			t156 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t157;
+
         		if (t83.z > 0.00100000005) {
         			t157 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyxz;
         		} else {
@@ -2224,12 +2220,12 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 3.0
+        #pragma target 5.0
         #include "UnityCG.cginc"
         // 变体来源: MicroSplat_Terrain.p0.176.Vertex + MicroSplat_Terrain.p0.192.Fragment
         float4 _pad_cb0[64];
-        float4 _uCB0_11;
-        float4 _uCB0_8;
+
+
         Texture2D _t0;
         Texture2DArray<float> _t1;
         Texture2DArray<float> _t2;
@@ -2343,7 +2339,7 @@ SubShader
         	float3 t86 = pow(abs(float3(t35, t34, t37)), abs(_pad_cb0[11].z));
         	float t87 = 1 / max(t86.y + t86.x + t86.z, 0.00100000005);
         	float3 t88 = t86 * t87;
-        	float2 t66;
+
         	t66.x = t35 < 0 ? -1.0 : 1.0;
         	float t65 = t34 < 0 ? -1.0 : 1.0;
         	t66.y = t37 < 0 ? 1.0 : -1.0;
@@ -2369,39 +2365,39 @@ SubShader
         	float t75 = ddx(t72);
         	float4 t91 = float4(dot((float4)t80, t62), dot((float4)t79, t62), dot((float4)t78, t62), dot((float4)t77, t62));
         	float4 t92 = float4(dot((float4)t76, t62), dot((float4)t75, t62), dot((float4)t74, t62), dot((float4)t73, t62));
-        	float4 t93;
+
         	if (t88.x > 0.00100000005) {
         		t93 = _t1.SampleGrad(sampler_t1, float3(t69, t70, t58.x), t91.xyx, t91.zwz);
         	} else {
         		t93 = 0;
         	}
-        	float4 t94;
+
         	if (t88.y > 0.00100000005) {
         		t94 = _t1.SampleGrad(sampler_t1, float3(t67, t68, t58.x), t90.xyx, t90.zwz);
         	} else {
         		t94 = 0;
         	}
-        	float4 t95;
+
         	if (t88.z > 0.00100000005) {
         		t95 = _t1.SampleGrad(sampler_t1, float3(t71, t72, t58.x), t92.xyx, t92.zwz);
         	} else {
         		t95 = 0;
         	}
         	t93 = float4(dot(float3(t93.x, t88.y, t95.x), float3(t88.x, t94.x, t88.z)), dot(float3(t93.y, t88.y, t95.y), float3(t88.x, t94.y, t88.z)), dot(float3(t93.z, t88.y, t95.z), float3(t88.x, t94.z, t88.z)), dot(float3(t93.w, t88.y, t95.w), float3(t88.x, t94.w, t88.z)));
-        	float4 t96;
+
         	if (t62.y > 0) {
         		if (t88.x > 0.00100000005) {
         			t96 = _t1.SampleGrad(sampler_t1, float3(t69, t70, t58.y), t91.xyx, t91.zwz);
         		} else {
         			t96 = 0;
         		}
-        		float4 t97;
+
         		if (t88.y > 0.00100000005) {
         			t97 = _t1.SampleGrad(sampler_t1, float3(t67, t68, t58.y), t90.xyx, t90.zwz);
         		} else {
         			t97 = 0;
         		}
-        		float4 t98;
+
         		if (t88.z > 0.00100000005) {
         			t98 = _t1.SampleGrad(sampler_t1, float3(t71, t72, t58.y), t92.xyx, t92.zwz);
         		} else {
@@ -2411,20 +2407,20 @@ SubShader
         	} else {
         		t96 = 0;
         	}
-        	float4 t99;
+
         	if (t62.z > 0) {
         		if (t88.x > 0.00100000005) {
         			t99 = _t1.SampleGrad(sampler_t1, float3(t69, t70, t58.z), t91.xyx, t91.zwz);
         		} else {
         			t99 = 0;
         		}
-        		float4 t100;
+
         		if (t88.y > 0.00100000005) {
         			t100 = _t1.SampleGrad(sampler_t1, float3(t67, t68, t58.z), t90.xyx, t90.zwz);
         		} else {
         			t100 = 0;
         		}
-        		float4 t101;
+
         		if (t88.z > 0.00100000005) {
         			t101 = _t1.SampleGrad(sampler_t1, float3(t71, t72, t58.z), t92.xyx, t92.zwz);
         		} else {
@@ -2434,20 +2430,20 @@ SubShader
         	} else {
         		t99 = 0;
         	}
-        	float4 t102;
+
         	if (t62.w > 0) {
         		if (t88.x > 0.00100000005) {
         			t102 = _t1.SampleGrad(sampler_t1, float3(t69, t70, t58.w), t91.xyx, t91.zwz);
         		} else {
         			t102 = 0;
         		}
-        		float4 t103;
+
         		if (t88.y > 0.00100000005) {
         			t103 = _t1.SampleGrad(sampler_t1, float3(t67, t68, t58.w), t90.xyx, t90.zwz);
         		} else {
         			t103 = 0;
         		}
-        		float4 t104;
+
         		if (t88.z > 0.00100000005) {
         			t104 = _t1.SampleGrad(sampler_t1, float3(t71, t72, t58.w), t92.xyx, t92.zwz);
         		} else {
@@ -2464,19 +2460,19 @@ SubShader
         	float4 t109 = saturate(t107 * (max(float4(t93.w, t96.w, t99.w, t102.w), 0.00100000005) * t62 - t108));
         	float t110 = 1 / max(t109.y + t109.x + t109.z + t109.w, 0.00100000005);
         	t62 = t109 * t110;
-        	float4 t111;
+
         	if (t88.x > 0.00100000005) {
         		t111 = _t2.SampleGrad(sampler_t2, float3(t69, t70, t58.x), t91.xyx, t91.zwz).wyxz;
         	} else {
         		t111 = float4(0.5, 0.5, 0, 1);
         	}
-        	float4 t112;
+
         	if (t88.y > 0.00100000005) {
         		t112 = _t2.SampleGrad(sampler_t2, float3(t67, t68, t58.x), t90.xyx, t90.zwz).wyxz;
         	} else {
         		t112 = float4(0.5, 0.5, 0, 1);
         	}
-        	float4 t113;
+
         	if (t88.z > 0.00100000005) {
         		t113 = _t2.SampleGrad(sampler_t2, float3(t71, t72, t58.x), t92.xyx, t92.zwz).wyxz;
         	} else {
@@ -2501,21 +2497,21 @@ SubShader
         	float t125 = t116 * -t124 + t115 * -t123.y + t114;
         	float2 t131 = float2(t66.x * (t128 * t120 / t120 - 1) * t88.x + t88.y * (t130 * t119 / t117 - t65 * t129.x) + (t125 * t116 / t114 - t124) * t88.z, (t128 * t121 / t120 - t126.y) * t88.x + t88.y * (t65 * (t130 * t117 / t117 - 1)) + (t125 * t115 / t114 - t123.y) * t88.z);
         	float4 t132 = float4(t38.x * t131.x + t38.y * t131.y, -t60.x * t131.x - t60.y * t131.y - t60.z * ((t128 * t122 / t120 - t127) * t88.x + t88.y * (t130 * t118 / t117 - t129.y) + t89 * (t125 * t114 / t114 - 1) * t88.z), dot(float3(t111.z, t88.y, t113.z), float3(t88.x, t112.z, t88.z)), dot(float3(t111.w, t88.y, t113.w), float3(t88.x, t112.w, t88.z)));
-        	float4 t133;
+
         	if (t62.y > 0) {
-        		float4 t134;
+
         		if (t88.x > 0.00100000005) {
         			t134 = _t2.SampleGrad(sampler_t2, float3(t69, t70, t58.y), t91.xyx, t91.zwz).wyxz;
         		} else {
         			t134 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t135;
+
         		if (t88.y > 0.00100000005) {
         			t135 = _t2.SampleGrad(sampler_t2, float3(t67, t68, t58.y), t90.xyx, t90.zwz).wyxz;
         		} else {
         			t135 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t136;
+
         		if (t88.z > 0.00100000005) {
         			t136 = _t2.SampleGrad(sampler_t2, float3(t71, t72, t58.y), t92.xyx, t92.zwz).wyxz;
         		} else {
@@ -2534,21 +2530,21 @@ SubShader
         	} else {
         		t133 = float4(0, 0, 0, 1);
         	}
-        	float4 t146;
+
         	if (t62.z > 0) {
-        		float4 t147;
+
         		if (t88.x > 0.00100000005) {
         			t147 = _t2.SampleGrad(sampler_t2, float3(t69, t70, t58.z), t91.xyx, t91.zwz).wyxz;
         		} else {
         			t147 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t148;
+
         		if (t88.y > 0.00100000005) {
         			t148 = _t2.SampleGrad(sampler_t2, float3(t67, t68, t58.z), t90.xyx, t90.zwz).wyxz;
         		} else {
         			t148 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t149;
+
         		if (t88.z > 0.00100000005) {
         			t149 = _t2.SampleGrad(sampler_t2, float3(t71, t72, t58.z), t92.xyx, t92.zwz).wyxz;
         		} else {
@@ -2567,21 +2563,21 @@ SubShader
         	} else {
         		t146 = float4(0, 0, 0, 1);
         	}
-        	float4 t159;
+
         	if (t62.w > 0) {
-        		float4 t160;
+
         		if (t88.x > 0.00100000005) {
         			t160 = _t2.SampleGrad(sampler_t2, float3(t69, t70, t58.w), t91.xyx, t91.zwz).wyxz;
         		} else {
         			t160 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t161;
+
         		if (t88.y > 0.00100000005) {
         			t161 = _t2.SampleGrad(sampler_t2, float3(t67, t68, t58.w), t90.xyx, t90.zwz).wyxz;
         		} else {
         			t161 = float4(0.5, 0.5, 0, 1);
         		}
-        		float4 t162;
+
         		if (t88.z > 0.00100000005) {
         			t162 = _t2.SampleGrad(sampler_t2, float3(t71, t72, t58.w), t92.xyx, t92.zwz).wyxz;
         		} else {
