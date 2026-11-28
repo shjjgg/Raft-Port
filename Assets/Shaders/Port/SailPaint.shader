@@ -57,18 +57,8 @@ SubShader
         float _RedChannelMultiply;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
         struct VS_IN
         {
@@ -98,18 +88,8 @@ SubShader
         TextureCube _t4;
         Texture3D _t5;
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -300,24 +280,11 @@ SubShader
         float4 _uCB5_0;
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
-        cbuffer SailPaint : register(b4)
-        {
-        	float _Waves : packoffset(c1);
-        	float _WindSpeed : packoffset(c1.y);
-        };
+        float4 _Waves;
+        float4 _WindSpeed;
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -335,14 +302,7 @@ SubShader
         	float4 color : COLOR;
         	nointerpolation uint sv_instanceid : SV_InstanceID;
         };
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b2)
-        {
-        };
         
         struct PS_IN
         {
@@ -556,18 +516,8 @@ SubShader
         float _RedChannelMultiply;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
         struct VS_IN
         {
@@ -705,17 +655,8 @@ SubShader
         float _GreenChannelMultiply;
         float _RedChannelMultiply;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        };
         
-        cbuffer UnityShadows : register(b3)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

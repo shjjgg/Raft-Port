@@ -35,14 +35,7 @@ SubShader
         float4 _pad_cb4[64];
         float4 _texcoord_ST;
         
-        cbuffer UnityPerDraw : register(b1)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         
         struct VS_IN
         {
@@ -69,22 +62,9 @@ SubShader
         TextureCube _t4;
         Texture3D _t5;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -235,13 +215,7 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -256,18 +230,8 @@ SubShader
         	float4 texcoord2 : TEXCOORD2;
         	float4 texcoord3 : TEXCOORD3;
         };
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b3)
-        {
-        };
         
         struct PS_IN
         {
@@ -433,14 +397,7 @@ SubShader
         float4 _pad_cb2[64];
         float4 _texcoord_ST;
         
-        cbuffer UnityPerDraw : register(b1)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         
         struct VS_IN
         {
@@ -539,9 +496,6 @@ SubShader
         #include "UnityCG.cginc"
         // 变体来源: Hair_Amplify.p0.62.Vertex + Hair_Amplify.p0.70.Fragment
         float4 _pad_cb0[64];
-        cbuffer UnityLighting : register(b0)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

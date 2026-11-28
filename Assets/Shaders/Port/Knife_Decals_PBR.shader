@@ -68,9 +68,6 @@ SubShader
         float4 _uCB4_7;
         float4 _uCB5_0;
         float4 _uCB5_1;
-        cbuffer UnityPerFrame : register(b0)
-        {
-        };
         
         struct VS_OUT
         {
@@ -193,17 +190,8 @@ SubShader
         float4 _uCB5_7[64];
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
-        cbuffer UnityPerCamera : register(b0)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b1)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -311,19 +299,12 @@ SubShader
         float4 _uCB4_7;
         float4 _uCB5_0;
         float4 _uCB5_1;
-        cbuffer UnityPerCamera : register(b0)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
         Texture2D _t3;
         Texture2D _t4;
         
-        cbuffer UnityPerCameraRare : register(b2)
-        {
-        	row_major float4x4 unity_CameraToWorld : packoffset(c18);
-        };
         
         struct PS_IN
         {
@@ -420,9 +401,6 @@ SubShader
         float4 _uCB5_7[64];
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
-        cbuffer UnityPerFrame : register(b0)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

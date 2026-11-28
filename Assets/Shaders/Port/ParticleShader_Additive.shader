@@ -31,13 +31,7 @@ SubShader
         // 变体来源: ParticleShader_Additive.p0.0.Vertex + ParticleShader_Additive.p0.2.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         
         struct VS_IN
         {
@@ -55,9 +49,6 @@ SubShader
         };
         Texture2D _t0;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
         struct PS_IN
         {

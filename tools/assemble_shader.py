@@ -55,10 +55,22 @@ UNITY_BUILTIN = [
     "unity_SpecCube0_BoxMax", "unity_SpecCube0_ProbePosition", "unity_SpecCube1_BoxMin",
     "unity_SpecCube1_BoxMax", "unity_SpecCube1_ProbePosition",
     "glstate_matrix_projection", "glstate_matrix_modelview0", "glstate_lightmodel_ambient",
-    "_LightColor0", "_LightMatrix0", "_WorldSpaceCameraPos", "_WorldSpaceLightPos0",
+    "_LightMatrix0", "_WorldSpaceCameraPos", "_WorldSpaceLightPos0",
     "_ProjectionParams", "_ScreenParams", "_ZBufferParams", "_Time", "_SpecColor",
+    # 缺这组会直接报 "redefinition of 'unity_XXX' at line N"：它们在
+    # UnityShaderVariables.cginc 里已有定义，反编译产物又按 packoffset 声明一次
+    "unity_WorldTransformParams", "unity_OcclusionMaskSelector", "unity_LightShadowBias",
+    "unity_CameraToWorld", "unity_CameraInvProjection", "unity_WorldToCamera",
+    "unity_CameraProjection", "unity_CameraWorldClipPlanes", "unity_SpecCube0", "unity_SpecCube1",
+    "unity_AmbientSky", "unity_AmbientEquator", "unity_AmbientGround", "unity_LODFade",
+    "unity_ShadowFadeCenterAndType", "unity_ShadowParams", "unity_ShadowSplitSpheres",
+    "unity_ShadowSplitSqRadii", "unity_ShadowmapTexture", "unity_LightPosition",
+    "unity_LightColor", "unity_LightAtten", "unity_SpotDirection", "unity_FogParams",
+    "unity_FogColor", "unity_4LightPosX0", "unity_4LightPosY0", "unity_4LightPosZ0",
+    "unity_4LightAtten0", "unity_LightIndices", "unity_StereoMatrixVP",
 ]
 _BUILTIN_RE = "|".join(re.escape(n) for n in UNITY_BUILTIN)
+_CB_RE = re.compile(r"(?ms)^[ \t]*cbuffer[ \t]+(\w+)(?:[ \t]*:[ \t]*register\([^)]*\))?[ \t]*\n?[ \t]*\{\n?(.*?)^[ \t]*\};[ \t]*\n?")
 _DECL_RE = re.compile(
     r"(?m)^[ \t]*(?:row_major[ \t]+|column_major[ \t]+)?(?:float|half|int|uint|fixed)"
     r"(?:[1-4](?:x[1-4])?)?[ \t]+(?P<name>" + _BUILTIN_RE + r")[ \t]*(?::[ \t]*[^;\n]+)?;[ \t]*\n?"
@@ -71,9 +83,17 @@ def strip_builtin_decls(text):
     这些值由 UnityCG.cginc / UnityShaderVariables.cginc 在 UnityPerDraw/PerCamera 等
     常量缓冲里提供，Vulkan 后端会正确填充；重复声明会直接 redefinition 报错。
     """
-    text = _DECL_RE.sub("", text)
-    # 剥空 cbuffer 块（成员全被剥掉后留着 `cbuffer X { }` 同样报错）
-    return re.sub(r"(?ms)^[ \t]*cbuffer[ \t]+\w+[ \t]*\{\s*\}\s*;?[ \t]*\n?", "", text)
+    def _cb(m):
+        # 块内先剥内置成员，剩下的自定义成员提升为全局 float4：
+        # 塞进 UnityPerDraw/UnityPerCamera 这类内置 UBO 会撞布局，而材质属性
+        # （含 _XXX_ST 的 tiling/offset）由 Unity 按名字自动绑定，全局声明即可。
+        body = _DECL_RE.sub("", m.group(2))
+        lifts = ["float4 %s;" % mm.group(1) for mm in re.finditer(
+            r"(?m)^[ \t]*(?:float|half|int|uint|fixed)[1-4]?(?:x[1-4])?[ \t]+(\w+)[^;\n]*;", body)]
+        return "\n".join(lifts) + ("\n" if lifts else "")
+
+    text = _CB_RE.sub(_cb, text)
+    return _DECL_RE.sub("", text)
 
 
 def fix_vertex_semantics(vs):

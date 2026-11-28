@@ -58,18 +58,8 @@ SubShader
         float4 _uCB6_0;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
         struct VS_IN
         {
@@ -102,18 +92,8 @@ SubShader
         TextureCube _t9;
         Texture3D _t10;
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -312,18 +292,8 @@ SubShader
         float4 _uCB6_6[64];
         float4 _uCB6_7[64];
         float4 _uCB7_0[64];
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
         static const float4 icb[16] =
         {
@@ -367,20 +337,10 @@ SubShader
         };
         
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b2)
-        {
-        };
         
-        cbuffer HyenaBoss : register(b3)
-        {
-        	float _Damaged_HP : packoffset(c0);
-        	float4 _pad_cb3 : packoffset(c0);
-        };
+        float4 _Damaged_HP;
+        float4 _pad_cb3;
         
         struct PS_IN
         {
@@ -591,18 +551,8 @@ SubShader
         float4 _uCB3_0;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
         struct VS_IN
         {
@@ -749,26 +699,10 @@ SubShader
         float4 _uCB0_16;
         float4 _uCB0_17;
         float4 _uCB0_9;
-        cbuffer UnityPerCamera : register(b0)
-        {
-        };
         
-        cbuffer UnityLighting : register(b1)
-        {
-        };
         
-        cbuffer UnityShadows : register(b2)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b3)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b4)
-        {
-        };
         
         static const float4 icb[16] =
         {

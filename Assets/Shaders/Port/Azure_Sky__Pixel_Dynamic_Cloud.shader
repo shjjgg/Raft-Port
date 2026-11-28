@@ -36,17 +36,8 @@ SubShader
         row_major float4x4 _Azure_RelativeSunMatrix;
         row_major float4x4 _Azure_UpMatrix;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         
         struct VS_OUT
         {

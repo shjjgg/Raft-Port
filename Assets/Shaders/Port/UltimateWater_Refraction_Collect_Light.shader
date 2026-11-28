@@ -33,17 +33,8 @@ SubShader
         float4 _SurfaceOffset;
         row_major float4x4 _WaterProjectorVP;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -58,17 +49,11 @@ SubShader
         	float4 texcoord3 : TEXCOORD3;
         	float3 texcoord4 : TEXCOORD4;
         };
-        cbuffer UnityLighting : register(b1)
-        {
-        };
         
-        cbuffer Water : register(b2)
-        {
-        	float4 _FoamParameters : packoffset(c7);
-        	float _FoamShoreIntensity : packoffset(c8);
-        	float2 _FoamTiling : packoffset(c8.y);
-        	float _FoamNormalScale : packoffset(c9.w);
-        };
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
         
         struct PS_IN
         {
@@ -171,21 +156,9 @@ SubShader
         float4 _SurfaceOffset;
         row_major float4x4 _WaterProjectorVP;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b3)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b4)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -202,15 +175,12 @@ SubShader
         	float3 texcoord5 : TEXCOORD5;
         	float3 texcoord6 : TEXCOORD6;
         };
-        cbuffer Water : register(b2)
-        {
-        	float4 _FoamParameters : packoffset(c7);
-        	float _FoamShoreIntensity : packoffset(c8);
-        	float2 _FoamTiling : packoffset(c8.y);
-        	float _FoamNormalScale : packoffset(c9.w);
-        	float4 _FoamSpecularColor : packoffset(c11);
-        	float _LightSmoothnessMul : packoffset(c12.y);
-        };
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
+        float4 _FoamSpecularColor;
+        float4 _LightSmoothnessMul;
         
         struct PS_IN
         {
@@ -321,17 +291,8 @@ SubShader
         float4 _SurfaceOffset;
         row_major float4x4 _WaterProjectorVP;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -346,17 +307,11 @@ SubShader
         	float4 texcoord3 : TEXCOORD3;
         	float3 texcoord4 : TEXCOORD4;
         };
-        cbuffer UnityLighting : register(b1)
-        {
-        };
         
-        cbuffer Water : register(b2)
-        {
-        	float4 _FoamParameters : packoffset(c7);
-        	float _FoamShoreIntensity : packoffset(c8);
-        	float2 _FoamTiling : packoffset(c8.y);
-        	float _FoamNormalScale : packoffset(c9.w);
-        };
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
         
         struct PS_IN
         {
@@ -458,21 +413,9 @@ SubShader
         float4 _SurfaceOffset;
         row_major float4x4 _WaterProjectorVP;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b3)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b4)
-        {
-        };
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;
@@ -489,15 +432,12 @@ SubShader
         	float3 texcoord5 : TEXCOORD5;
         	float3 texcoord6 : TEXCOORD6;
         };
-        cbuffer Water : register(b2)
-        {
-        	float4 _FoamParameters : packoffset(c7);
-        	float _FoamShoreIntensity : packoffset(c8);
-        	float2 _FoamTiling : packoffset(c8.y);
-        	float _FoamNormalScale : packoffset(c9.w);
-        	float4 _FoamSpecularColor : packoffset(c11);
-        	float _LightSmoothnessMul : packoffset(c12.y);
-        };
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
+        float4 _FoamSpecularColor;
+        float4 _LightSmoothnessMul;
         
         struct PS_IN
         {

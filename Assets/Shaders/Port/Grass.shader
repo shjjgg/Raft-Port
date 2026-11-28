@@ -55,13 +55,7 @@ SubShader
         float _WindAmount;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         
         struct VS_IN
@@ -85,18 +79,8 @@ SubShader
         TextureCube _t2;
         Texture3D _t3;
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -247,17 +231,8 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b3)
-        {
-        };
         Texture2D _t0;
         TextureCube _t1;
         TextureCube _t2;
@@ -270,14 +245,7 @@ SubShader
         	float3 texcoord2 : TEXCOORD2;
         	float3 texcoord3 : TEXCOORD3;
         };
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b3)
-        {
-        };
         
         struct PS_IN
         {
@@ -450,13 +418,7 @@ SubShader
         float _WindAmount;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         
         struct VS_IN
@@ -478,9 +440,6 @@ SubShader
         };
         Texture3D _t1;
         
-        cbuffer UnityProbeVolume : register(b1)
-        {
-        };
         
         struct PS_IN
         {

@@ -32,13 +32,7 @@ SubShader
         float4 _pad_cb1[64];
         row_major float4x4 _WorldViewProj;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
         struct VS_OUT
         {
@@ -103,13 +97,7 @@ SubShader
         float4 _uCB1_7;
         row_major float4x4 _WorldViewProj;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
         struct VS_OUT
         {
@@ -195,13 +183,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityPerDraw : register(b2)
-        {
-        };
         
         struct VS_IN
         {

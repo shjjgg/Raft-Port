@@ -38,14 +38,7 @@ SubShader
         float _OffsetMultiply;
         float _GaussianTiling;
         
-        cbuffer UnityPerDraw : register(b1)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         
         struct VS_IN
@@ -69,22 +62,9 @@ SubShader
         TextureCube _t2;
         Texture3D _t3;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -222,14 +202,7 @@ SubShader
         float4 _uCB0_6;
         float4 _uCB0_7;
         float4 _uCB0_8;
-        cbuffer UnityPerDraw : register(b1)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         
         struct VS_IN
@@ -253,18 +226,8 @@ SubShader
         Texture2D _t1;
         Texture3D _t2;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b3)
-        {
-        };
         
         struct PS_IN
         {
@@ -376,14 +339,7 @@ SubShader
         float _OffsetMultiply;
         float _GaussianTiling;
         
-        cbuffer UnityPerDraw : register(b1)
-        {
-        	float4 unity_WorldTransformParams : packoffset(c9);
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         
         struct VS_IN

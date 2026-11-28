@@ -35,9 +35,6 @@ SubShader
         float4 _uCB2_20;
         float4 _texcoord_ST;
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         
         struct VS_IN
         {
@@ -59,14 +56,7 @@ SubShader
         Texture2D _t0;
         Texture3D _t1;
         
-        cbuffer UnityLighting : register(b1)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b2)
-        {
-        };
         
         struct PS_IN
         {
@@ -134,13 +124,7 @@ SubShader
         float4 _uCB0_4;
         float4 _uCB0_5;
         float4 _uCB1_46;
-        cbuffer UnityPerDraw : register(b1)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b2)
-        {
-        };
         Texture2D _t0;
         Texture3D _t1;
         
@@ -152,14 +136,7 @@ SubShader
         };
         Texture3D _t2;
         
-        cbuffer UnityLighting : register(b1)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b2)
-        {
-        };
         
         struct PS_IN
         {

@@ -32,13 +32,7 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb4[64];
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         
         struct VS_IN
         {
@@ -64,17 +58,8 @@ SubShader
         TextureCube _t4;
         TextureCube _t5;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        };
         
-        cbuffer UnityReflectionProbes : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -205,13 +190,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         
         struct VS_IN
         {
@@ -236,13 +215,7 @@ SubShader
         Texture2D _t2;
         Texture2D _t3;
         Texture2D _t4;
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        };
         
         struct PS_IN
         {

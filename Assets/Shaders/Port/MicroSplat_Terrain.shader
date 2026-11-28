@@ -41,13 +41,7 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         
         struct VS_IN
         {
@@ -75,22 +69,9 @@ SubShader
         Texture2D _t6;
         Texture2D _t7;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -574,13 +555,7 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         TextureCube _t0;
         TextureCube _t1;
         Texture3D _t2;
@@ -599,18 +574,8 @@ SubShader
         Texture2DArray<float> _t2;
         Texture2DArray<float> _t3;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b3)
-        {
-        };
         
         struct PS_IN
         {
@@ -1462,13 +1427,7 @@ SubShader
         float4 _uCB3_4;
         float4 _uCB3_5;
         float4 _uCB3_6;
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         Texture2D _t0;
         Texture3D _t1;
         Texture2D _t2;
@@ -2265,9 +2224,6 @@ SubShader
         float4 _pad_cb0[64];
         float4 _uCB0_11;
         float4 _uCB0_8;
-        cbuffer UnityLighting : register(b0)
-        {
-        };
         Texture2D _t0;
         Texture2DArray<float> _t1;
         Texture2DArray<float> _t2;

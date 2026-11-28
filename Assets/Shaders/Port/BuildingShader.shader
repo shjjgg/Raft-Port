@@ -34,9 +34,6 @@ SubShader
         float4 _uCB1_18;
         float4 _uCB1_19;
         float4 _uCB1_20;
-        cbuffer UnityPerFrame : register(b0)
-        {
-        };
         
         struct VS_IN
         {
@@ -56,22 +53,9 @@ SubShader
         TextureCube _t1;
         Texture3D _t2;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityReflectionProbes : register(b3)
-        {
-        };
         
-        cbuffer UnityProbeVolume : register(b4)
-        {
-        };
         
         struct PS_IN
         {
@@ -206,13 +190,7 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        cbuffer UnityPerDraw : register(b0)
-        {
-        };
         
-        cbuffer UnityPerFrame : register(b1)
-        {
-        };
         TextureCube _t0;
         TextureCube _t1;
         Texture3D _t2;
@@ -222,18 +200,8 @@ SubShader
         	float3 texcoord : TEXCOORD;
         	float3 texcoord1 : TEXCOORD1;
         };
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
-        cbuffer UnityLighting : register(b2)
-        {
-        	float4 unity_OcclusionMaskSelector : packoffset(c46);
-        };
         
-        cbuffer UnityProbeVolume : register(b2)
-        {
-        };
         
         struct PS_IN
         {
@@ -368,9 +336,6 @@ SubShader
         float4 _uCB1_18;
         float4 _uCB1_19;
         float4 _uCB1_20;
-        cbuffer UnityPerFrame : register(b0)
-        {
-        };
         
         struct VS_IN
         {
@@ -387,9 +352,6 @@ SubShader
         };
         
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
         
         struct PS_IN
@@ -457,13 +419,7 @@ SubShader
         // 变体来源: BuildingShader.p0.62.Vertex + BuildingShader.p0.68.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        cbuffer UnityLighting : register(b0)
-        {
-        };
         
-        cbuffer UnityShadows : register(b1)
-        {
-        };
         
         struct VS_IN
         {

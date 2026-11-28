@@ -42,9 +42,6 @@ SubShader
         float4 _uCB1_19;
         float4 _uCB1_20;
         float4 _uCB2_0;
-        cbuffer UnityPerFrame : register(b0)
-        {
-        };
         
         struct VS_IN
         {
@@ -63,9 +60,6 @@ SubShader
         Texture2D _t0;
         Texture2D _t1;
         
-        cbuffer UnityPerCamera : register(b1)
-        {
-        };
         
         struct PS_IN
         {
