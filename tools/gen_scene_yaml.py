@@ -33,6 +33,19 @@ def walk_pptrs(node, out):
             walk_pptrs(v, out)
 
 
+LINKS = {}
+
+
+def pptr_txt(v):
+    pid = v.get("m_PathID", 0)
+    if v.get("m_FileID", 0) == 0:
+        return "{fileID: %d}" % pid
+    lk = LINKS.get(str(pid))
+    if not lk:
+        return "{fileID: 0}"
+    return "{fileID: %d, guid: %s, type: %d}" % (lk["fileID"], lk["guid"], lk.get("type", 2))
+
+
 def is_pptr(v):
     return isinstance(v, dict) and set(v.keys()) <= {"m_FileID", "m_PathID"} and "m_PathID" in v
 
@@ -78,7 +91,7 @@ def inline_ok(v):
 
 def emit_inline(v):
     if is_pptr(v):
-        return "{fileID: 0}"
+        return pptr_txt(v)
     if isinstance(v, dict):
         return "{" + ", ".join(f"{fmt_key(k)}: {fmt_scalar(x)}" for k, x in v.items()) + "}"
     return fmt_scalar(v)
@@ -87,7 +100,7 @@ def emit_inline(v):
 def emit(out, key, v, indent):
     pad = " " * indent
     if is_pptr(v):
-        out.append(f"{pad}{fmt_key(key)}: {{fileID: 0}}")
+        out.append(f"{pad}{fmt_key(key)}: {pptr_txt(v)}")
     elif isinstance(v, dict):
         if not v:
             out.append(f"{pad}{fmt_key(key)}: {{}}")
@@ -105,7 +118,7 @@ def emit(out, key, v, indent):
         out.append(f"{pad}{fmt_key(key)}:")
         for item in v:
             if is_pptr(item):
-                out.append(f"{pad}- {{fileID: 0}}")
+                out.append(f"{pad}- {pptr_txt(item)}")
             elif isinstance(item, (dict, list, tuple)):
                 sub = []
                 if isinstance(item, dict):
@@ -131,7 +144,14 @@ def main():
     ap.add_argument("--data", default="Game/Raft_Data")
     ap.add_argument("--level", default="level2")
     ap.add_argument("--out", default="Assets/ScenesExport")
+    ap.add_argument("--links", default="")
+    ap.add_argument("--name", default="")
+    ap.add_argument("--pptr-type", type=int, default=2)
     a = ap.parse_args()
+    if a.links:
+        raw = json.loads(Path(a.links).read_text(encoding="utf-8"))
+        for k, v in raw.items():
+            LINKS[str(k)] = {"fileID": v["fileID"], "guid": v["guid"], "type": v.get("type", a.pptr_type)}
     data = Path(a.data)
     base = data / a.level
     env0 = UnityPy.load(str(base))
@@ -158,7 +178,7 @@ def main():
             skipped.append({"path_id": pid, "type": o.type.name, "reason": str(e)[:80]})
             continue
         counts[o.type.name] = counts.get(o.type.name, 0) + 1
-        lines = [f"--- !u!{o.class_id} &{pid}"]
+        lines = [f"--- !u!{o.class_id} &{pid}", f"{o.type.name}:"]
         for k, v in tree.items():
             emit(lines, k, v, 2)
         docs.append("\n".join(lines))
@@ -180,7 +200,7 @@ def main():
 
     root = Path(a.out) / a.level
     root.mkdir(parents=True, exist_ok=True)
-    scene = root / f"{a.level}.unity"
+    scene = root / (a.name or f"{a.level}.unity")
     scene.write_text(HEADER + "\n".join(docs) + "\n", encoding="utf-8")
     (root / "refs_intended.json").write_text(json.dumps(refs_intended, ensure_ascii=False, indent=2), encoding="utf-8")
     summ = {"scene": str(scene), "docs": len(docs), "skipped": skipped, "counts": counts,
