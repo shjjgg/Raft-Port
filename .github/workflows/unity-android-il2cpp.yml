@@ -137,6 +137,12 @@ jobs:
       # 只用版本号做 key 会命中"过期资产库"，Unity 仍会重导，等于没缓存。
       # 刻意不 hash *.png/*.obj：4092MB 纹理做 content hash 要读全盘，是纯浪费；
       # 二进制内容由 ASSET_PACK_TAG 代表（同一 Release tag = 同一份字节）。
+      # GameCI 不透传 step env 到 Unity 进程，场景集只能用仓库文件传进去
+      - name: 选择场景集
+        run: |
+          echo "${{ vars.PROBE_SCENES || 'core' }}" > probe_scenes.txt
+          echo "probe_scenes.txt = $(cat probe_scenes.txt)"
+
       - name: Cache Unity Library
         uses: actions/cache@v4
         with:

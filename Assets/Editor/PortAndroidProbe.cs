@@ -99,7 +99,14 @@ public static class PortAndroidProbe
     //   其他/缺省 —— 全量 40 个。
     static string[] LevelScenes()
     {
-        string mode = System.Environment.GetEnvironmentVariable("PROBE_SCENES") ?? "all";
+        // GameCI 的 unity-builder 不会把 step env 透传进 Unity 进程（实测 scene_count 仍是 37），
+        // 所以场景集以仓库里的 probe_scenes.txt 为准，env 只作为兜底。
+        string mode = null;
+        if (System.IO.File.Exists("probe_scenes.txt"))
+            mode = System.IO.File.ReadAllText("probe_scenes.txt").Trim();
+        if (string.IsNullOrEmpty(mode))
+            mode = System.Environment.GetEnvironmentVariable("PROBE_SCENES");
+        if (string.IsNullOrEmpty(mode)) mode = "all";
         var idx = new System.Collections.Generic.List<int>();
         var pth = new System.Collections.Generic.List<string>();
         string root = "Assets/ScenesExport";
