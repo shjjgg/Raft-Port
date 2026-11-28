@@ -21,23 +21,23 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _DamageMask:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: fbef923baca6c5c4ad1a85f78e75001e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Diffuse:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 4f11652b27b3dd2e1c6ad23790dbdf42, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DiffuseDamaged:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 3bd3c8738ccaa54ba1c20d3b9e3cdc52, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Normal:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 929edc47e3ab45297db91c3b548bdfa9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalDamaged:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 2063ac905665fe48e2a83850e2bb1d38, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _texcoord:

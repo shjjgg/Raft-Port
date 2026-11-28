@@ -37,12 +37,19 @@ def main():
     d = Path(a.dir)
     texidx = {}
     for png in (d / "Textures").glob("*.png"):
-        m = re.search(r"_(\d+)_(\d+)\.png$", png.name) or re.search(r"_(\d+)\.png$", png.name)
+        # 文件名是 {name}_{fid}_{pid}.png，材质里 m_Texture 的 m_PathID 是 pid，不是 fid。
+        # 旧代码取 group(1)（fid），所有贴图都被同一个 fid 覆盖，材质按 pid 一律查不到
+        # -> 生成的 .mat 里 m_Texture 全是 {fileID: 0}，纹理一个都不进包（APK 内 Texture2D 只有内置资源）。
+        m2 = re.search(r"_(\d+)_(\d+)\.png$", png.name)
+        m1 = re.search(r"_(\d+)\.png$", png.name)
         meta = Path(str(png) + ".meta")
-        if not m or not meta.exists():
+        if not meta.exists():
+            continue
+        key = int(m2.group(2)) if m2 else (int(m1.group(1)) if m1 else None)
+        if key is None:
             continue
         g = re.search(r"guid: (\w+)", meta.read_text(encoding="utf-8"))
-        texidx[int(m.group(1))] = (png.name, g.group(1) if g else None)
+        texidx[key] = (png.name, g.group(1) if g else None)
 
     shader_map = {}
     mp = Path(a.map)

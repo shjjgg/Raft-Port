@@ -21,15 +21,15 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _DiffuseGrass:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 16b66c9b4f0e832d699e364cf5c05eea, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicRSmoothnessA:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: cb16c6830ec07b75976ee3d32340db17, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalGrass:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: bd3131e5c2c1977ab16edba8d6c4d93e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _texcoord:
