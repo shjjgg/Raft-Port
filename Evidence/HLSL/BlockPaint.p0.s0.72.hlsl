@@ -1,4 +1,4 @@
-float _pad[13];
+float4 _pad_cb0[13];
 float _UV_VertexPos_Switch;
 float _UVSwitch;
 float _XMultiplier;
@@ -8,10 +8,10 @@ float _GreenChannelMultiply;
 float _RedChannelMultiply;
 
 SamplerState _s0;
-Texture2D<float> $Globals;
+Texture2D<float> _t0;
 
 float4 main(float2 texcoord1 : TEXCOORD1) : SV_Target
 {
-	clip($Globals.Sample(_s0, texcoord1 * _pad[7].xy + _pad[7].zw).w - _pad[11].y);
+	clip(_t0.Sample(_s0, texcoord1 * _pad_cb0[7].xy + _pad_cb0[7].zw).w - _pad_cb0[11].y);
 	return 0;
 }

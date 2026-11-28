@@ -1,16 +1,16 @@
-float _pad[13];
-float _LightColor0;
-float _Normal_ST;
-float _Diffuse_ST;
-float _MetallicRPaintMaskGSmoothnessA_ST;
+float4 _pad_cb0[13];
+float4 _LightColor0;
+float4 _Normal_ST;
+float4 _Diffuse_ST;
+float4 _MetallicRPaintMaskGSmoothnessA_ST;
 float _TriplanarFalloff;
 float _PaintMaskOverride;
-float _Emission_ST;
+float4 _Emission_ST;
 float _EmissionMultiplier;
 float _Cutoff;
 
 SamplerState _s0;
-Texture2D<float> $Globals;
+Texture2D<float> _t0;
 
 struct PS_IN
 {
@@ -23,6 +23,6 @@ struct PS_IN
 
 float4 main(PS_IN i) : SV_Target
 {
-	clip($Globals.Sample(_s0, i.texcoord1 * _pad[7].xy + _pad[7].zw).w - _pad[11].y);
+	clip(_t0.Sample(_s0, i.texcoord1 * _pad_cb0[7].xy + _pad_cb0[7].zw).w - _pad_cb0[11].y);
 	return 0;
 }

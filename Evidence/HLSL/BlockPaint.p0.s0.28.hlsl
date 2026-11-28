@@ -1,4 +1,4 @@
-float _pad[13];
+float4 _pad_cb0[13];
 float _UV_VertexPos_Switch;
 float _UVSwitch;
 float _XMultiplier;
@@ -6,24 +6,24 @@ float _YMultiplier;
 float _ZMultiplier;
 float _GreenChannelMultiply;
 float _RedChannelMultiply;
-float _texcoord_ST;
+float4 _texcoord_ST;
 
 cbuffer UnityPerCamera : register(b1)
 {
-	float _Time : packoffset(c0);
-	float _pad[9] : packoffset(c0);
+	float4 _Time : packoffset(c0);
+	float4 _pad_cb1[9] : packoffset(c0);
 };
 
 cbuffer UnityPerDraw : register(b2)
 {
-	float _pad[11] : packoffset(c0);
-	float unity_WorldTransformParams : packoffset(c9);
+	float4 _pad_cb2[11] : packoffset(c0);
+	float4 unity_WorldTransformParams : packoffset(c9);
 };
 
 cbuffer UnityPerFrame : register(b3)
 {
-	float _pad[23] : packoffset(c0);
-	float unity_MatrixVP : packoffset(c17);
+	float4 _pad_cb3[23] : packoffset(c0);
+	row_major float4x4 unity_MatrixVP : packoffset(c17);
 };
 
 struct VS_IN
@@ -51,22 +51,22 @@ VS_OUT main(VS_IN i)
 {
 	VS_OUT o;
 
-	float t0 = 2 * sin(6.28318548 * ((_Time.y * _uCB4_7.y + lerp(lerp(i.texcoord.x, i.texcoord.y, _pad[8].y), i.position.y, _pad[8].x) + 1000 * length(float3(_pad[0].x, _pad[1].x, _pad[2].x))) * _uCB4_6.y)) - 1;
-	float3 t1 = t0 * float3(_pad[9].x, _pad[8].zw);
-	float3 t2 = (t1.yzx * i.color.y * _pad[9].y + t1.yzx * i.color.x * _pad[9].z) + i.position.xyz;
-	float4 t3 = _pad[0] * t2.x + t2.y * _pad[1] + _pad[2] * t2.z;
-	float4 t4 = t3 + _pad[3];
-	float4 t5 = _pad[3] * i.position.w + t3;
-	float3 t6 = _pad[0].xyz * i.tangent.x + i.tangent.y * _pad[1].xyz + _pad[2].xyz * i.tangent.z;
-	float t7 = i.tangent.w * _pad[9].w;
-	float3 t8 = float3(dot(_pad[5].xyz, i.normal), dot(_pad[6].xyz, i.normal), dot(_pad[4].xyz, i.normal));
-	o.sv_position = _pad[17] * t4.x + t4.y * _pad[18] + _pad[19] * t4.z + _pad[20] * t4.w;
+	float t0 = 2 * sin(6.28318548 * ((_Time.y * _uCB4_7.y + lerp(lerp(i.texcoord.x, i.texcoord.y, _pad_cb0[8].y), i.position.y, _pad_cb0[8].x) + 1000 * length(float3(_pad_cb2[0].x, _pad_cb2[1].x, _pad_cb2[2].x))) * _uCB4_6.y)) - 1;
+	float3 t1 = t0 * float3(_pad_cb0[9].x, _pad_cb0[8].zw);
+	float3 t2 = (t1.yzx * i.color.y * _pad_cb0[9].y + t1.yzx * i.color.x * _pad_cb0[9].z) + i.position.xyz;
+	float4 t3 = _pad_cb2[0] * t2.x + t2.y * _pad_cb2[1] + _pad_cb2[2] * t2.z;
+	float4 t4 = t3 + _pad_cb2[3];
+	float4 t5 = _pad_cb2[3] * i.position.w + t3;
+	float3 t6 = _pad_cb2[0].xyz * i.tangent.x + i.tangent.y * _pad_cb2[1].xyz + _pad_cb2[2].xyz * i.tangent.z;
+	float t7 = i.tangent.w * _pad_cb2[9].w;
+	float3 t8 = float3(dot(_pad_cb2[5].xyz, i.normal), dot(_pad_cb2[6].xyz, i.normal), dot(_pad_cb2[4].xyz, i.normal));
+	o.sv_position = _pad_cb3[17] * t4.x + t4.y * _pad_cb3[18] + _pad_cb3[19] * t4.z + _pad_cb3[20] * t4.w;
 	o.texcoord = i.texcoord.xy * _uCB0_16.xy + _uCB0_16.zw;
-	o.texcoord5 = _pad[2].xy * t5.x + t5.y * _pad[3].xy + _pad[4].xy * t5.z + _pad[5].xy * t5.w;
+	o.texcoord5 = _pad_cb0[2].xy * t5.x + t5.y * _pad_cb0[3].xy + _pad_cb0[4].xy * t5.z + _pad_cb0[5].xy * t5.w;
 	o.texcoord1 = float3(normalize(t6.xzy).x, t7 * (normalize(t8).x * normalize(t6.xzy).y - normalize(t8).y * normalize(t6.xzy).z), normalize(t8).z);
 	o.texcoord2 = float3(normalize(t6.xzy).z, t7 * (normalize(t8).y * normalize(t6.xzy).x - normalize(t8).z * normalize(t6.xzy).y), normalize(t8).x);
 	o.texcoord3 = float3(normalize(t6.xzy).y, t7 * (normalize(t8).z * normalize(t6.xzy).z - normalize(t8).x * normalize(t6.xzy).x), normalize(t8).y);
-	o.texcoord4 = _pad[3].xyz * i.position.w + t3.xyz;
+	o.texcoord4 = _pad_cb2[3].xyz * i.position.w + t3.xyz;
 	o.texcoord6 = 0;
 
 	return o;

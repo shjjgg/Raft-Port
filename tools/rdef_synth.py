@@ -14,7 +14,7 @@ CB_DESC = 24
 VAR_DESC = 24
 BIND_DESC = 32
 TYPE_DESC = 16
-INPUT_CBUF = 2  # D3DShaderInputType.CBuffer
+INPUT_CBUF = 0  # D3DShaderInputType.CBuffer（注意 Texture=2，写错会让 cbuffer 被当成贴图）
 
 
 class Payload:
@@ -37,12 +37,13 @@ class Payload:
         self._str_off[s] = off
         return off
 
-    def add_type(self, type_code, dim, array_size, key):
+    def add_type(self, type_code, dim, array_size, key, rows=1):
         if key in self.type_off:
             return self.type_off[key]
         self.align()
         off = len(self.buf)
-        self.buf += struct.pack("<6HI", 0, type_code, 1, dim, array_size or 0, 0, 0)
+        self.buf += struct.pack("<6HI", 2 if rows > 1 else (1 if (dim or 1) > 1 else 0),
+                                type_code, rows, dim, array_size or 0, 0, 0)
         self.type_off[key] = off
         return off
 
@@ -88,18 +89,18 @@ def synth(stage_meta, path_id, shader_type):
         for m in mats:
             mstart = int(m.get("offset", 0)) * unit
             mn = p.add_string(m["name"])
-            tn = p.add_type(3, 4, 0, (m["name"], 4, "m"))
+            tn = p.add_type(3, 4, 0, (m["name"], 4, "m"), rows=4)
             struct.pack_into("<6I", p.buf, var_off + j * VAR_DESC, mn, mstart, 64, 0, tn, 0)
             j += 1
         # 垫底变量：覆盖整个 buffer，避免相对寻址读出「未声明偏移」时崩在 FindConstant
-        pad = p.add_string("_pad")
-        tn = p.add_type(3, 4, max(1, total // 16), ("_pad", total))
+        pad = p.add_string(f"_pad_cb{i}")
+        tn = p.add_type(3, 4, max(1, total // 16), (f"_pad{i}", total))
         struct.pack_into("<6I", p.buf, var_off + j * VAR_DESC, pad, 0, total, 0, tn, 0)
         var_blocks.append((p.buf[var_off:var_off + VAR_DESC * nvars], var_off))
 
     extra = []
     for i in range(16):
-        extra.append((f"_s{i}", 3, 0, 2))   # Sampler
+        extra.append((f"_s{i}", 3, 0, 3))   # Sampler
         extra.append((f"_t{i}", 2, 0, 2))   # Texture2D
     for i, b in enumerate(bindings):
         name_off = p.add_string(b["name"])
