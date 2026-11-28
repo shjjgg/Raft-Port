@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 53637b763a9ca2b46431b13198e14361
+ModelImporter:
+  serializedVersion: 26
+  fileIDToRecycleName: {}
+  globalScale: 1
+  meshCompression: 0
+  isReadable: 0
+  importNormals: 1
+  importTangents: 0
+  swapUVChannels: 0
+  generateSecondaryUV: 0
+  useFileUnits: 1
+  optimizeMesh: 1
+  bakeAxisConversion: 0
+  keepQuads: 0
+  importBlendShapes: 0
+  animations: []
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 0

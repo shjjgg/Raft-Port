@@ -11,8 +11,85 @@ from pathlib import Path
 import UnityPy
 
 
-def guid_of(path_id):
-    return hashlib.md5(f"raft:{path_id}".encode()).hexdigest()
+def guid_of(level, file_id, path_id):
+    """资产身份 = (关卡, 源文件索引, pathID)。
+
+    pathID 只在单个 SerializedFile 内唯一；材质不仅来自 level 本身，还来自
+    sharedassets0/2/... 多个外部文件，只用 pathID 会让不同材质拿到同一 guid
+    （实测 1898 个材质只有 210 个唯一 guid，Unity 导入时逐组重分配 → 构建卡死）。
+    """
+    return hashlib.md5(f"raft:{level}:{file_id}:{path_id}".encode()).hexdigest()
+
+
+MESH_META = """fileFormatVersion: 2
+guid: %s
+ModelImporter:
+  serializedVersion: 26
+  fileIDToRecycleName: {}
+  globalScale: 1
+  meshCompression: 0
+  isReadable: 0
+  importNormals: 1
+  importTangents: 0
+  swapUVChannels: 0
+  generateSecondaryUV: 0
+  useFileUnits: 1
+  optimizeMesh: 1
+  bakeAxisConversion: 0
+  keepQuads: 0
+  importBlendShapes: 0
+  animations: []
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 0
+"""
+
+TEX_META = """fileFormatVersion: 2
+guid: %s
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: %d
+    sRGBTexture: %d
+  isReadable: 0
+  streamingMipmaps: 0
+  alphaTest: 0
+  textureType: 0
+  textureShape: 1
+  compressionQuality: 50
+  wrapMode: %d
+  filterMode: %d
+  aniso: %d
+  maxTextureSize: 2048
+  spriteMode: 0
+"""
+
+
+def write_meta(path, guid, kind, tx=None):
+    """给 obj/png 补 .meta。缺 meta 时 Unity 会自建随机 guid，场景引用直接悬空。"""
+    mp = Path(str(path) + ".meta")
+    if kind == "mesh":
+        mp.write_text(MESH_META % guid, encoding="utf-8")
+        return
+    mip, srgb, wrap, filt, aniso = 1, 1, 0, 1, 1
+    if tx is not None:
+        ts = getattr(tx, "m_TextureSettings", None) or {}
+        try:
+            mip = int(bool(getattr(tx, "m_MipMap", True)))
+        except Exception:
+            pass
+        try:
+            srgb = 1 if not getattr(tx, "m_ColorSpace", 1) else 0
+        except Exception:
+            pass
+        wrap = int(ts.get("m_WrapU", 0) or 0)
+        filt = int(ts.get("m_FilterMode", 1) or 1)
+        aniso = int(ts.get("m_Aniso", 1) or 1)
+    mp.write_text(TEX_META % (guid, mip, srgb, wrap, filt, aniso), encoding="utf-8")
 
 
 def walk_pptrs(node, out):
@@ -64,7 +141,7 @@ def main():
             o = env.files[keys[fid]].objects[pid]
         except Exception:
             continue
-        closure.append(o)
+        closure.append((fid, pid, o))
         try:
             tree = o.read_typetree()
         except Exception:
@@ -85,15 +162,14 @@ def main():
     manifest = {"level": a.level, "objects": [], "counts": {}}
     skipped_meshes = []
     counts = collections.Counter()
-    for o in closure:
+    for fid, pid, o in closure:
         t = o.type.name
         counts[t] += 1
-        pid = o.path_id
-        rec = {"path_id": pid, "type": t, "guid": guid_of(pid)}
+        rec = {"path_id": pid, "file_id": fid, "type": t, "guid": guid_of(a.level, fid, pid)}
         if t == "Mesh":
             m = o.read()
             name = (m.m_Name or f"mesh_{pid}").replace("/", "_")
-            fn = f"{name}_{pid}.obj"
+            fn = f"{name}_{fid}_{pid}.obj"
             try:
                 obj_text = m.export()
             except Exception as e:
@@ -105,20 +181,22 @@ def main():
                 skipped_meshes.append(fn)
                 continue
             (root / "Meshes" / fn).write_text(obj_text, encoding="utf-8")
+            write_meta(root / "Meshes" / fn, rec["guid"], "mesh")
             rec.update(name=name, file=fn, verts=len(m.m_VertexData.m_VertexCount and [0] * m.m_VertexData.m_VertexCount) if hasattr(m, "m_VertexData") else None)
         elif t == "Texture2D":
             tx = o.read()
             name = (tx.m_Name or f"tex_{pid}").replace("/", "_")
-            fn = f"{name}_{pid}.png"
+            fn = f"{name}_{fid}_{pid}.png"
             try:
                 (tx.image if hasattr(tx, "image") else tx.get_image()).save(root / "Textures" / fn)
+                write_meta(root / "Textures" / fn, rec["guid"], "texture", tx)
                 rec.update(name=name, file=fn, w=tx.m_Width, h=tx.m_Height)
             except Exception as e:
                 rec["error"] = str(e)
         elif t == "Material":
             tree = o.read_typetree()
             name = (tree.get("m_Name") or f"mat_{pid}").replace("/", "_")
-            fn = f"{name}_{pid}.json"
+            fn = f"{name}_{fid}_{pid}.json"
             rec.update(name=name, file=fn, shader_pid=tree.get("m_Shader", {}).get("m_PathID"))
             (root / "Materials" / fn).write_text(json.dumps(
                 {"m_Name": name, "shader": tree.get("m_Shader"), "props": tree.get("m_SavedProperties")},

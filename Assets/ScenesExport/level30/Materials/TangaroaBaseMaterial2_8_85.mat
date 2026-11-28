@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TangaroaBaseMaterial2
+  m_Shader: {fileID: 4800000, guid: 6d2323038a6634a92ee4a38a90df291a, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledInstancing: 0
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Diffuse:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicSmoothness:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalBase:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _texcoord:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1.0
+    - _Cutoff: 0.5
+    - _DetailNormalMapScale: 1.0
+    - _DstBlend: 0.0
+    - _GlossMapScale: 1.0
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1.0
+    - _Metallic: 0.0
+    - _Mode: 0.0
+    - _NormalStrength: 1.0
+    - _OcclusionStrength: 1.0
+    - _Parallax: 0.019999999552965164
+    - _SmoothnessTextureChannel: 0.0
+    - _Smoothness_Add: 0.0
+    - _SpecularHighlights: 1.0
+    - _SquareGradient: 0.0
+    - _SquareGradient_Depth: 3.0
+    - _SrcBlend: 1.0
+    - _Tiling: 0.07500000298023224
+    - _TintSwitch: 0.0
+    - _TriplanarFalloff: 13.979999542236328
+    - _UVSec: 0.0
+    - _ZWrite: 1.0
+    - __dirty: 0.0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SquareGradient_Color: {r: 1, g: 1, b: 1, a: 0}
+    - _TintR: {r: 0, g: 0, b: 0, a: 0}

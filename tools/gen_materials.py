@@ -9,7 +9,14 @@
 import argparse, hashlib, json, re
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 SHADERS = {"BlockPaint": "BlockPaint", "Vegetation": "Vegetation"}
+
+_fb = ROOT / "Inventory/shader_fallback.json"
+FALLBACK = {}
+if _fb.exists():
+    FALLBACK = {k: v for k, v in json.loads(_fb.read_text(encoding="utf-8")).items()
+                if not k.startswith("_")}
 
 
 def scan_port_shaders():
@@ -30,7 +37,7 @@ def main():
     d = Path(a.dir)
     texidx = {}
     for png in (d / "Textures").glob("*.png"):
-        m = re.search(r"_(\d+)\.png$", png.name)
+        m = re.search(r"_(\d+)_(\d+)\.png$", png.name) or re.search(r"_(\d+)\.png$", png.name)
         meta = Path(str(png) + ".meta")
         if not m or not meta.exists():
             continue
@@ -47,11 +54,17 @@ def main():
                 shader_map[("name", e.get("material"))] = sh
 
     out_dir = d / "Materials"
-    made, skipped = [], []
+    made, skipped, fellback = [], [], []
     for jf in sorted(out_dir.glob("*.json")):
         if jf.name.endswith(".meta"):
             continue
-        pid = int(re.search(r"_(\d+)\.json$", jf.name).group(1))
+        mm = re.search(r"_(\d+)_(\d+)\.json$", jf.name)
+        if mm:
+            fid, pid = int(mm.group(1)), int(mm.group(2))
+        else:
+            # 旧命名 name_pid.json 没有来源维度，只能退化为 fid=0
+            fid, pid = 0, int(re.search(r"_(\d+)\.json$", jf.name).group(1))
+        level = d.name
         mat = json.loads(jf.read_text(encoding="utf-8"))
         shader = shader_map.get(pid) or shader_map.get(("name", mat["m_Name"]))
         pool = {**SHADERS, **scan_port_shaders()}
@@ -63,6 +76,17 @@ def main():
                 key = max((k for k in pool if k in shader), key=lambda k: len(k), default=None)
         if shader == "Standard":
             key = "Standard"
+        if not key and shader:
+            # 未装配的 shader（引擎内置 / 第三方插件 / 反编译失败）按语义降级，
+            # 目的是引用闭合：材质必须存在，否则 MeshRenderer 悬空、场景里就是紫块
+            fb = FALLBACK.get(shader)
+            if fb == "Standard":
+                key = "Standard"
+            elif fb and fb in pool:
+                key = fb
+            else:
+                key = "Standard"
+            fellback.append((jf.name, shader, key))
         if not key:
             skipped.append((jf.name, shader))
             continue
@@ -103,17 +127,17 @@ def main():
         L.append("    m_Colors:" + (" []" if not props.get("m_Colors") else ""))
         for name, c in props.get("m_Colors", []):
             L.append("    - %s: {r: %g, g: %g, b: %g, a: %g}" % (name, c["r"], c["g"], c["b"], c["a"]))
-        np = out_dir / f"{mat['m_Name']}.mat"
+        np = out_dir / f"{mat['m_Name']}_{fid}_{pid}.mat"
         np.write_text("\n".join(L) + "\n", encoding="utf-8")
         meta = Path(str(np) + ".meta")
-        if not meta.exists():
-            meta.write_text(f"fileFormatVersion: 2\nguid: {guid_of('raft:' + str(pid))}\nNativeFormatImporter:\n  externalObjects: {{}}\n  mainObjectFileID: 2100000\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n", encoding="utf-8")
+        # 始终重写：旧 meta 带着旧 guid 会与新场景引用对不上
+        meta.write_text(f"fileFormatVersion: 2\nguid: {guid_of(f'raft:{level}:{fid}:{pid}')}\nNativeFormatImporter:\n  externalObjects: {{}}\n  mainObjectFileID: 2100000\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n", encoding="utf-8")
         made.append((np.name, key, len(props.get("m_TexEnvs", []))))
-    print("[materials] made", len(made), "skipped", len(skipped))
-    for m in made:
-        print("  ", m)
+    print("[materials] made", len(made), "skipped", len(skipped), "fellback", len(fellback))
     for s in skipped:
         print("  skip", s)
+    for f in fellback:
+        print("  fallback", f)
 
 
 if __name__ == "__main__":

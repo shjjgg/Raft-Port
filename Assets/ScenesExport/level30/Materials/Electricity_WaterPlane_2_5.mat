@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Electricity_WaterPlane
+  m_Shader: {fileID: 4800000, guid: 6b7665fea2606b1a9d99503b40c393a0, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledInstancing: 0
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ElectricityTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FoamTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WarpTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _texcoord:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ChromaticAberration: 0.0
+    - _DepthFadeDistance: 1.909999966621399
+    - _DistanceFadeDistance: -0.7599999904632568
+    - _EdgeFadeDistance: 0.38999998569488525
+    - _ElectricityAmount: 0.0
+    - _ElectricityEmissionAmount: 3.0
+    - _ElectricityMaskTiling: 1.0
+    - _ElectricityTiling: 0.15000000596046448
+    - _EmissionAmount: 3.2100000381469727
+    - _Falloff: 0.5
+    - _Float2: 0.4950000047683716
+    - _FoamDistance: 0.5099999904632568
+    - _FoamHardness: 2.25
+    - _FoamStrength: 0.9020000100135803
+    - _FoamTiling: 0.7099999785423279
+    - _Fresnel: 1.0
+    - _FresnelPower: 3.1700000762939453
+    - _FresnelScale: 1.1100000143051147
+    - _FresnelTransparencyBias: 0.6330000162124634
+    - _Metallic: 0.0
+    - _NormalStrength: 0.27900001406669617
+    - _NormalTiling: 0.1080000028014183
+    - _Opacity: 0.9300000071525574
+    - _OpacityMinClamp: 0.30000001192092896
+    - _Refraction: 1.1180000305175781
+    - _Smoothness: 0.8960000276565552
+    - _Tiling: 1.0
+    - _TransitionDistance: 10.0
+    - _Warp_Distance: 0.12099999934434891
+    - _Warp_Intensity: 0.11400000005960464
+    - _Warp_Tiling: 0.5899999737739563
+    - _WorldPosition0_UV1: 0.0
+    - __dirty: 0.0
+    m_Colors:
+    - _Color: {r: 0.0943395, g: 0.292717, b: 0.377358, a: 0}
+    - _ColorAlpha: {r: 0.491278, g: 0.763925, b: 0.90566, a: 1}
+    - _ElectricityColor: {r: 0.610004, g: 0.867925, b: 0.865399, a: 0}
+    - _Emission: {r: 0, g: 0, b: 0, a: 0}
+    - _FoamColor: {r: 1, g: 0.941238, b: 0.834906, a: 0}
+    - _FresnelColor: {r: 0.32476, g: 0.681518, b: 0.773585, a: 0}

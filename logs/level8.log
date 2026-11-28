@@ -15,3 +15,326 @@
    CapsuleCollider          27
 
 $ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level8
+[export] level8: 31121 对象 -> /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8  (90.9 MB)
+   GameObject           7836
+   Transform            7836
+   MeshFilter           4086
+   MeshRenderer         4086
+   LODGroup             3551
+   MonoBehaviour        2421
+   BoxCollider          534
+   MeshCollider         297
+   Mesh                 113
+   Texture2D            106
+   Tree                 60
+   Material             46
+
+$ /opt/python3.12/bin/python3 tools/export_closure.py --data ../Raft/Game/Raft_Data --level level8 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8 docs=30809 skipped=3 null_refs=9562 size=10613KB
+   GameObject         7836
+   Transform          7836
+   MeshRenderer       4086
+   MeshFilter         4086
+   LODGroup           3551
+   MonoBehaviour      2418
+   BoxCollider        534
+   MeshCollider       297
+   Tree               60
+   CapsuleCollider    27
+   Rigidbody          15
+   SphereCollider     15
+   BillboardRenderer  15
+   WindZone           8
+   ParticleSystem     8
+   ParticleSystemRenderer 8
+   Cubemap            1
+   Animator           1
+   RenderSettings     1
+   Light              1
+   TerrainCollider    1
+   LightmapSettings   1
+   NavMeshSettings    1
+   Terrain            1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level8 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level8 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 31 skipped 15
+   ('Billboard.mat', 'Standard', 2)
+   ('Billboard.mat', 'BlockPaint', 2)
+   ('Billboard.mat', 'Standard', 2)
+   ('Box_PickUp_RT.mat', 'BlockPaint', 5)
+   ('Branches_0.mat', 'Standard', 3)
+   ('Branches_0.mat', 'Standard', 3)
+   ('Branches_1.mat', 'BlockPaint', 3)
+   ('DirtPickup.mat', 'Standard', 5)
+   ('FloatingLandmarks.mat', 'Vegetation', 4)
+   ('Flora3.mat', 'Standard', 4)
+   ('Flora.mat', 'Vegetation', 4)
+   ('Glow_BillboardPurple.mat', 'Standard', 2)
+   ('Glow_BillboardRed.mat', 'Standard', 2)
+   ('Leaves_3.mat', 'Standard', 3)
+   ('Leaves_3.mat', 'Standard', 3)
+   ('Log_CaveVines_Mushrooms_SilverAlgae_BerryBush.mat', 'Standard', 4)
+   ('NewFlora2.mat', 'BlockPaint', 4)
+   ('NewFlora.mat', 'Standard', 5)
+   ('Palmtree.mat', 'Vegetation', 4)
+   ('PlasticScrapThatchBarrels.mat', 'Standard', 5)
+   ('ReefHuts.mat', 'BlockPaint', 4)
+   ('RopeFence.mat', 'Standard', 9)
+   ('SchoolFish.mat', 'BlockPaint', 9)
+   ('SeavineTongue_Clay_Sand.mat', 'Vegetation', 4)
+   ('SmallBoulders.mat', 'Standard', 9)
+   ('TerrainVegetation_Bamboo_Monstera_Bananabush.mat', 'Standard', 4)
+   ('TradingPost01.mat', 'Vegetation', 5)
+   ('TradingPost01_Snowy.mat', 'Standard', 5)
+   ('TradingPost02.mat', 'BlockPaint', 5)
+   ('Vegetation.mat', 'Vegetation', 4)
+   ('parabol.mat', 'Standard', 9)
+  skip ('AzureSkyMaterial_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Balboa_BigRocks_Sand_26.json', 'Particles/Standard Unlit')
+  skip ('BigBoulders_77.json', 'Terrain_Boulders')
+  skip ('Billboard_17.json', 'Shimmer')
+  skip ('Branches_0_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Branches_1_5.json', 'Legacy Shaders/Particles/Additive')
+  skip ('Branches_1_9.json', 'Legacy Shaders/Particles/Additive')
+  skip ('Default-Material_5.json', 'Legacy Shaders/Particles/Additive')
+  skip ('Fronds_2_10.json', 'Legacy Shaders/Particles/Alpha Blended')
+  skip ('Fronds_2_6.json', 'Legacy Shaders/Particles/Additive (Soft)')
+  skip ('Glow_BillboardBlue_301.json', 'BillboardFade')
+  skip ('Glow_BillboardYellow_302.json', 'BillboardFade')
+  skip ('Leaves_3_7.json', 'Azure[Sky]/Fog Scattering')
+  skip ('PineAppleMangoMelonMediumCropplot_Shimmer_178.json', 'SailPaint')
+  skip ('TradingPost_Radio_23.json', 'GlassWater')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8
+Traceback (most recent call last):
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/patch_scene_materials.py", line 36, in <module>
+    main()
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/patch_scene_materials.py", line 18, in main
+    text = Path(a.scene).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity'
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/refs_intended.json
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity docs=30809 skipped=3 null_refs=9562 size=10613KB
+   GameObject         7836
+   Transform          7836
+   MeshRenderer       4086
+   MeshFilter         4086
+   LODGroup           3551
+   MonoBehaviour      2418
+   BoxCollider        534
+   MeshCollider       297
+   Tree               60
+   CapsuleCollider    27
+   Rigidbody          15
+   SphereCollider     15
+   BillboardRenderer  15
+   WindZone           8
+   ParticleSystem     8
+   ParticleSystemRenderer 8
+   Cubemap            1
+   Animator           1
+   RenderSettings     1
+   Light              1
+   TerrainCollider    1
+   LightmapSettings   1
+   NavMeshSettings    1
+   Terrain            1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level8 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level8 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 31 skipped 15
+   ('Billboard.mat', 'Standard', 2)
+   ('Billboard.mat', 'BlockPaint', 2)
+   ('Billboard.mat', 'Standard', 2)
+   ('Box_PickUp_RT.mat', 'BlockPaint', 5)
+   ('Branches_0.mat', 'Standard', 3)
+   ('Branches_0.mat', 'Standard', 3)
+   ('Branches_1.mat', 'BlockPaint', 3)
+   ('DirtPickup.mat', 'Standard', 5)
+   ('FloatingLandmarks.mat', 'Vegetation', 4)
+   ('Flora3.mat', 'Standard', 4)
+   ('Flora.mat', 'Vegetation', 4)
+   ('Glow_BillboardPurple.mat', 'Standard', 2)
+   ('Glow_BillboardRed.mat', 'Standard', 2)
+   ('Leaves_3.mat', 'Standard', 3)
+   ('Leaves_3.mat', 'Standard', 3)
+   ('Log_CaveVines_Mushrooms_SilverAlgae_BerryBush.mat', 'Standard', 4)
+   ('NewFlora2.mat', 'BlockPaint', 4)
+   ('NewFlora.mat', 'Standard', 5)
+   ('Palmtree.mat', 'Vegetation', 4)
+   ('PlasticScrapThatchBarrels.mat', 'Standard', 5)
+   ('ReefHuts.mat', 'BlockPaint', 4)
+   ('RopeFence.mat', 'Standard', 9)
+   ('SchoolFish.mat', 'BlockPaint', 9)
+   ('SeavineTongue_Clay_Sand.mat', 'Vegetation', 4)
+   ('SmallBoulders.mat', 'Standard', 9)
+   ('TerrainVegetation_Bamboo_Monstera_Bananabush.mat', 'Standard', 4)
+   ('TradingPost01.mat', 'Vegetation', 5)
+   ('TradingPost01_Snowy.mat', 'Standard', 5)
+   ('TradingPost02.mat', 'BlockPaint', 5)
+   ('Vegetation.mat', 'Vegetation', 4)
+   ('parabol.mat', 'Standard', 9)
+  skip ('AzureSkyMaterial_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Balboa_BigRocks_Sand_26.json', 'Particles/Standard Unlit')
+  skip ('BigBoulders_77.json', 'Terrain_Boulders')
+  skip ('Billboard_17.json', 'Shimmer')
+  skip ('Branches_0_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Branches_1_5.json', 'Legacy Shaders/Particles/Additive')
+  skip ('Branches_1_9.json', 'Legacy Shaders/Particles/Additive')
+  skip ('Default-Material_5.json', 'Legacy Shaders/Particles/Additive')
+  skip ('Fronds_2_10.json', 'Legacy Shaders/Particles/Alpha Blended')
+  skip ('Fronds_2_6.json', 'Legacy Shaders/Particles/Additive (Soft)')
+  skip ('Glow_BillboardBlue_301.json', 'BillboardFade')
+  skip ('Glow_BillboardYellow_302.json', 'BillboardFade')
+  skip ('Leaves_3_7.json', 'Azure[Sky]/Fog Scattering')
+  skip ('PineAppleMangoMelonMediumCropplot_Shimmer_178.json', 'SailPaint')
+  skip ('TradingPost_Radio_23.json', 'GlassWater')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8
+[materials] blocks=4086 refs=4103
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/refs_intended.json
+[closure] level8: externals=9 闭包对象 34864
+   GameObject               7836
+   Transform                7836
+   MeshRenderer             4086
+   MeshFilter               4086
+   MonoBehaviour(unreadable) 3890
+   LODGroup                 3551
+   MonoBehaviour            2421
+   BoxCollider              534
+   MeshCollider             297
+   Mesh                     109
+   Tree                     60
+   Material                 42
+   missing                  30
+   CapsuleCollider          27
+
+$ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level8
+[export] level8: 31121 对象 -> /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8  (103.4 MB)
+   GameObject           7836
+   Transform            7836
+   MeshFilter           4086
+   MeshRenderer         4086
+   LODGroup             3551
+   MonoBehaviour        2421
+   BoxCollider          534
+   MeshCollider         297
+   Mesh                 113
+   Texture2D            106
+   Tree                 60
+   Material             46
+
+$ /opt/python3.12/bin/python3 tools/export_closure.py --data ../Raft/Game/Raft_Data --level level8 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity docs=30809 skipped=3 null_refs=9562 size=10613KB
+   GameObject         7836
+   Transform          7836
+   MeshRenderer       4086
+   MeshFilter         4086
+   LODGroup           3551
+   MonoBehaviour      2418
+   BoxCollider        534
+   MeshCollider       297
+   Tree               60
+   CapsuleCollider    27
+   Rigidbody          15
+   SphereCollider     15
+   BillboardRenderer  15
+   WindZone           8
+   ParticleSystem     8
+   ParticleSystemRenderer 8
+   Cubemap            1
+   Animator           1
+   RenderSettings     1
+   Light              1
+   TerrainCollider    1
+   LightmapSettings   1
+   NavMeshSettings    1
+   Terrain            1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level8 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level8 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 43 skipped 3
+   ('Balboa_BigRocks_Sand_6_26.mat', 'Particle', 9)
+   ('BigBoulders_5_77.mat', 'Terrain_Boulders', 6)
+   ('Billboard_2_15.mat', 'Standard', 2)
+   ('Billboard_2_16.mat', 'BlockPaint', 2)
+   ('Billboard_2_17.mat', 'Shimmer', 2)
+   ('Billboard_2_3.mat', 'Standard', 2)
+   ('Box_PickUp_RT_6_13.mat', 'BlockPaint', 5)
+   ('Branches_0_2_12.mat', 'Standard', 3)
+   ('Branches_0_2_4.mat', 'Standard', 3)
+   ('Branches_1_2_13.mat', 'BlockPaint', 3)
+   ('Branches_1_2_5.mat', 'Particle', 3)
+   ('Branches_1_2_9.mat', 'Particle', 3)
+   ('Default-Material_3_5.mat', 'Particle', 9)
+   ('DirtPickup_4_107.mat', 'Standard', 5)
+   ('FloatingLandmarks_5_100.mat', 'Vegetation', 4)
+   ('Flora3_4_14.mat', 'Standard', 4)
+   ('Flora_5_20.mat', 'Vegetation', 4)
+   ('Fronds_2_2_10.mat', 'Particle', 3)
+   ('Fronds_2_2_6.mat', 'Particle', 3)
+   ('Glow_BillboardBlue_5_301.mat', 'BillboardFade', 2)
+   ('Glow_BillboardPurple_2_24.mat', 'Standard', 2)
+   ('Glow_BillboardRed_2_25.mat', 'Standard', 2)
+   ('Glow_BillboardYellow_5_302.mat', 'BillboardFade', 2)
+   ('Leaves_3_2_11.mat', 'Standard', 3)
+   ('Leaves_3_2_14.mat', 'Standard', 3)
+   ('Log_CaveVines_Mushrooms_SilverAlgae_BerryBush_4_90.mat', 'Standard', 4)
+   ('NewFlora2_4_16.mat', 'BlockPaint', 4)
+   ('NewFlora_4_15.mat', 'Standard', 5)
+   ('Palmtree_5_102.mat', 'Vegetation', 4)
+   ('PineAppleMangoMelonMediumCropplot_Shimmer_5_178.mat', 'SailPaint', 4)
+   ('PlasticScrapThatchBarrels_4_18.mat', 'Standard', 5)
+   ('ReefHuts_2_19.mat', 'BlockPaint', 4)
+   ('RopeFence_2_2.mat', 'Standard', 9)
+   ('SchoolFish_3_161.mat', 'BlockPaint', 9)
+   ('SeavineTongue_Clay_Sand_5_35.mat', 'Vegetation', 4)
+   ('SmallBoulders_5_78.mat', 'Standard', 9)
+   ('TerrainVegetation_Bamboo_Monstera_Bananabush_4_91.mat', 'Standard', 4)
+   ('TradingPost01_2_20.mat', 'Vegetation', 5)
+   ('TradingPost01_Snowy_2_21.mat', 'Standard', 5)
+   ('TradingPost02_2_22.mat', 'BlockPaint', 5)
+   ('TradingPost_Radio_2_23.mat', 'GlassWater', 9)
+   ('Vegetation_5_38.mat', 'Vegetation', 4)
+   ('parabol_2_18.mat', 'Standard', 9)
+  skip ('AzureSkyMaterial_5_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Branches_0_2_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Leaves_3_2_7.json', 'Azure[Sky]/Fog Scattering')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8
+[materials] mat_blocks=4086 mat_refs=4103 mesh_blocks=4086 mesh_refs=4383
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/refs_intended.json

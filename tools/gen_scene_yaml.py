@@ -17,8 +17,9 @@ HEADER = "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"
 NAN_COUNT = [0]  # float NaN/Inf 落地为 0 的次数
 
 
-def guid_of(path_id):
-    return hashlib.md5(f"raft:{path_id}".encode()).hexdigest()
+def guid_of(level, file_id, path_id):
+    # 与 export_closure.ExportClosure 保持一致：身份 = (关卡, 源文件索引, pathID)
+    return hashlib.md5(f"raft:{level}:{file_id}:{path_id}".encode()).hexdigest()
 
 
 TT_GEN = None
@@ -259,7 +260,8 @@ def main():
                 ttype = env.files[keys[tgt]].objects[rpid].type.name
             except Exception:
                 ttype = None
-            refs_intended.append({"from": pid, "to_guid": guid_of(rpid), "type": ttype})
+            refs_intended.append({"from": pid, "to_guid": guid_of(a.level, tgt, rpid),
+                                  "to_file_id": tgt, "to_path_id": rpid, "type": ttype})
 
     root = Path(a.out) / a.level
     root.mkdir(parents=True, exist_ok=True)

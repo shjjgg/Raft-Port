@@ -7,7 +7,17 @@ name: unity-android-il2cpp
 on:
   push:
     branches: [ main ]
+    # 文档/台账/分卷包改动不触发构建：一次全量构建 40 分钟，不能被 Markdown 提交白白吃掉
+    paths-ignore:
+      - '**.md'
+      - 'Evidence/**'
+      - 'AssetPack/**'
+      - 'Inventory/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'Evidence/**'
+      - 'AssetPack/**'
   workflow_dispatch:
     inputs:
       build_type:
@@ -70,6 +80,12 @@ jobs:
               print("shaders:", len(d.get("all", [])))
           PY
 
+      # guid 唯一性门：Unity 遇到重复 guid 会逐组重扫描全库分配新 guid，
+      # 实测能让一次构建卡死 35 分钟，且材质错绑。必须在构建前拦住。
+      - name: GUID 唯一性（仅 meta，资产未注入）
+        run: |
+          python3 tools/verify_guid_closure.py --strict --skip-dangling --out Evidence/guid_dup.json | tail -45
+
   build:
     name: Android IL2CPP (Vulkan)
     needs: static-analysis
@@ -82,7 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       # 场景二进制注入：png(4.1G)/obj(3.6G) 与 level29/30/34 三个 >100MB 场景
       # 单文件超 GitHub 100MB 硬限，只能走 Release 分卷。未注入则材质缺纹理、MeshRenderer 缺网格。
@@ -98,6 +114,7 @@ jobs:
           cat AssetPack/scenes-pack.tar.part* | tar -xf - -C .
           echo "注入文件数: $(find Assets/ScenesExport -name '*.png' -o -name '*.obj' | wc -l)"
           echo "大场景: $(ls Assets/ScenesExport/level30/*.unity Assets/ScenesExport/level34/*.unity 2>/dev/null | wc -l)"
+          python3 tools/verify_guid_closure.py --strict | tail -45
 
       - name: 许可注入自检（只打印形态，不打印内容）
         env:
@@ -110,14 +127,18 @@ jobs:
             *) echo "形态: 非原始 XML（注意不要 base64）" ;;
           esac
 
-      # Library 缓存：Assets 的 meta/cs/shader/png + packages-lock + ProjectSettings 一起做 key，
+      # Library 缓存：Assets 的 meta/cs/shader + packages-lock + ProjectSettings 一起做 key，
       # 只用版本号做 key 会命中"过期资产库"，Unity 仍会重导，等于没缓存。
+      # 刻意不 hash *.png/*.obj：4092MB 纹理做 content hash 要读全盘，是纯浪费；
+      # 二进制内容由 ASSET_PACK_TAG 代表（同一 Release tag = 同一份字节）。
       - name: Cache Unity Library
         uses: actions/cache@v4
         with:
           path: Library
-          key: unity-library-${{ hashFiles('Assets/**/*.meta','Assets/**/*.cs','Assets/**/*.shader','Assets/**/*.png','Packages/packages-lock.json','ProjectSettings/**') }}
+          key: unity-library-v2-${{ vars.ASSET_PACK_TAG || 'noassets' }}-${{ hashFiles('Assets/**/*.meta','Assets/**/*.cs','Assets/**/*.shader','Packages/packages-lock.json','ProjectSettings/**') }}
           restore-keys: |
+            unity-library-v2-${{ vars.ASSET_PACK_TAG || 'noassets' }}-
+            unity-library-v2-
             unity-library-
 
       - name: Build Android (GameCI unity-builder)

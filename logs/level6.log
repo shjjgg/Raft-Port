@@ -486,3 +486,923 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/level6.unity'
 
 $ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/level6.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/refs_intended.json
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/level6.unity docs=22152 skipped=183 null_refs=8665 size=7641KB
+   GameObject         5029
+   Transform          5029
+   MeshRenderer       4018
+   MeshFilter         4018
+   LODGroup           2110
+   BoxCollider        1380
+   MonoBehaviour      514
+   Animator           12
+   MeshCollider       9
+   Light              7
+   SkinnedMeshRenderer 4
+   ParticleSystem     4
+   ParticleSystemRenderer 4
+   WindZone           3
+   CapsuleCollider    2
+   SpriteRenderer     2
+   Cubemap            1
+   RenderSettings     1
+   TerrainCollider    1
+   LightmapSettings   1
+   NavMeshSettings    1
+   Terrain            1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level6 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level6 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 30 skipped 14
+   ('Blueprint_ExclamationMark_Shimmering.mat', 'Standard', 5)
+   ('Box_PickUp_RT.mat', 'BlockPaint', 5)
+   ('Counter_Cupboard_Boxes_Locker_Trash_Fire.mat', 'Standard', 9)
+   ('Disc_Windmill_Spot_Comp_Lamp.mat', 'Standard', 9)
+   ('FloatingLandmarks.mat', 'Vegetation', 4)
+   ('Flora3.mat', 'Standard', 4)
+   ('Flora.mat', 'Vegetation', 4)
+   ('MechanicGirl_Body_Dissolve.mat', 'Standard', 6)
+   ('MechanicGirl_Eyes_Dissolve.mat', 'BlockPaint', 6)
+   ('MechanicGirl_Hair_Dissolve.mat', 'Vegetation', 6)
+   ('MechanicGirl_Head_Dissolve.mat', 'Standard', 6)
+   ('MechanicGirl_MouthShared.mat', 'BlockPaint', 6)
+   ('NewFlora2.mat', 'BlockPaint', 4)
+   ('PlasticScrapThatchBarrels.mat', 'Standard', 5)
+   ('PostIts.mat', 'Standard', 5)
+   ('RT_Concrete.mat', 'Standard', 4)
+   ('RT_MetalFloor.mat', 'Standard', 4)
+   ('RT_NewDeco2.mat', 'Vegetation', 9)
+   ('RT_NewDeco3.mat', 'Standard', 5)
+   ('RT_PainterRustyMetal.mat', 'Standard', 4)
+   ('Radiotower_Glass.mat', 'BlockPaint', 4)
+   ('Radiotower_Glass_Opaque.mat', 'Vegetation', 9)
+   ('SchoolFish.mat', 'BlockPaint', 9)
+   ('SeavineTongue_Clay_Sand.mat', 'Vegetation', 4)
+   ('SpearThatchPotatoCrop_AlbedoTransparency.mat', 'BlockPaint', 9)
+   ('Sprites-Default.mat', 'Standard', 2)
+   ('UnlockCylinder01.mat', 'Standard', 2)
+   ('UnlockCylinder02.mat', 'Standard', 2)
+   ('WhiteBoard.mat', 'BlockPaint', 5)
+   ('overgrowth_Ivy_mat.mat', 'BlockPaint', 4)
+  skip ('AzureSkyMaterial_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Balboa_BigRocks_Sand_26.json', 'Particles/Standard Unlit')
+  skip ('Glow_Candle_291.json', 'ParticleShader_Additive')
+  skip ('MechanicGirl_Body_64.json', 'Skin_Amplify')
+  skip ('MechanicGirl_Eyes_65.json', 'Skin_Amplify')
+  skip ('MechanicGirl_Hair_66.json', 'Skin_Amplify')
+  skip ('MechanicGirl_Head_67.json', 'Skin_Amplify')
+  skip ('MechanicGirl_MouthShared_Dissolve_23.json', 'GlassWater')
+  skip ('RT_Doors_29.json', 'BuildingShader')
+  skip ('RT_Metal_Blue_30.json', 'BuildingShader')
+  skip ('RT_Metal_Red_31.json', 'Rope_Amplify')
+  skip ('RT_NewDeco1_37.json', 'Sprites/Diffuse')
+  skip ('Table_Chair_Shelves_Lamp_Phone_Vent_17.json', 'Shimmer')
+  skip ('WhiteBoard_Pictures_41.json', 'BuildingShader')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6
+[materials] blocks=4018 refs=4032
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/level6.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/refs_intended.json
+[closure] level6: externals=8 闭包对象 23699
+   GameObject               5029
+   Transform                5029
+   MeshFilter               4018
+   MeshRenderer             4018
+   LODGroup                 2110
+   BoxCollider              1380
+   MonoBehaviour(unreadable) 1188
+   MonoBehaviour            697
+   Mesh                     121
+   Material                 43
+   Animator                 12
+   MeshCollider             9
+   Light                    7
+   MonoScript               6
+
+$ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level6
+[export] level6: 22671 对象 -> /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6  (94.3 MB)
+   GameObject           5029
+   Transform            5029
+   MeshRenderer         4018
+   MeshFilter           4018
+   LODGroup             2110
+   BoxCollider          1380
+   MonoBehaviour        697
+   Mesh                 122
+   Texture2D            120
+   Material             44
+   Shader               21
+   Animator             12
+
+$ /opt/python3.12/bin/python3 tools/export_closure.py --data ../Raft/Game/Raft_Data --level level6 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/level6.unity docs=22152 skipped=183 null_refs=8665 size=7641KB
+   GameObject         5029
+   Transform          5029
+   MeshRenderer       4018
+   MeshFilter         4018
+   LODGroup           2110
+   BoxCollider        1380
+   MonoBehaviour      514
+   Animator           12
+   MeshCollider       9
+   Light              7
+   SkinnedMeshRenderer 4
+   ParticleSystem     4
+   ParticleSystemRenderer 4
+   WindZone           3
+   CapsuleCollider    2
+   SpriteRenderer     2
+   Cubemap            1
+   RenderSettings     1
+   TerrainCollider    1
+   LightmapSettings   1
+   NavMeshSettings    1
+   Terrain            1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level6 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level6 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 42 skipped 2
+   ('Balboa_BigRocks_Sand_2_26.mat', 'Particle', 9)
+   ('Blueprint_ExclamationMark_Shimmering_2_42.mat', 'Standard', 5)
+   ('Box_PickUp_RT_2_13.mat', 'BlockPaint', 5)
+   ('Counter_Cupboard_Boxes_Locker_Trash_Fire_2_14.mat', 'Standard', 9)
+   ('Disc_Windmill_Spot_Comp_Lamp_2_15.mat', 'Standard', 9)
+   ('FloatingLandmarks_4_100.mat', 'Vegetation', 4)
+   ('Flora3_3_14.mat', 'Standard', 4)
+   ('Flora_4_20.mat', 'Vegetation', 4)
+   ('Glow_Candle_4_291.mat', 'ParticleShader_Additive', 2)
+   ('MechanicGirl_Body_4_64.mat', 'Skin_Amplify', 6)
+   ('MechanicGirl_Body_Dissolve_2_18.mat', 'Standard', 6)
+   ('MechanicGirl_Eyes_4_65.mat', 'Skin_Amplify', 6)
+   ('MechanicGirl_Eyes_Dissolve_2_19.mat', 'BlockPaint', 6)
+   ('MechanicGirl_Hair_4_66.mat', 'Skin_Amplify', 6)
+   ('MechanicGirl_Hair_Dissolve_2_20.mat', 'Vegetation', 6)
+   ('MechanicGirl_Head_4_67.mat', 'Skin_Amplify', 6)
+   ('MechanicGirl_Head_Dissolve_2_21.mat', 'Standard', 6)
+   ('MechanicGirl_MouthShared_2_22.mat', 'BlockPaint', 6)
+   ('MechanicGirl_MouthShared_Dissolve_2_23.mat', 'GlassWater', 6)
+   ('NewFlora2_3_16.mat', 'BlockPaint', 4)
+   ('PlasticScrapThatchBarrels_3_18.mat', 'Standard', 5)
+   ('PostIts_2_27.mat', 'Standard', 5)
+   ('RT_Concrete_2_28.mat', 'Standard', 4)
+   ('RT_Doors_2_29.mat', 'BuildingShader', 9)
+   ('RT_MetalFloor_2_32.mat', 'Standard', 4)
+   ('RT_Metal_Blue_2_30.mat', 'BuildingShader', 4)
+   ('RT_Metal_Red_2_31.mat', 'Rope_Amplify', 4)
+   ('RT_NewDeco2_2_38.mat', 'Vegetation', 9)
+   ('RT_NewDeco3_2_39.mat', 'Standard', 5)
+   ('RT_PainterRustyMetal_2_33.mat', 'Standard', 4)
+   ('Radiotower_Glass_2_34.mat', 'BlockPaint', 4)
+   ('Radiotower_Glass_Opaque_2_35.mat', 'Vegetation', 9)
+   ('SchoolFish_7_161.mat', 'BlockPaint', 9)
+   ('SeavineTongue_Clay_Sand_4_35.mat', 'Vegetation', 4)
+   ('SpearThatchPotatoCrop_AlbedoTransparency_2_16.mat', 'BlockPaint', 9)
+   ('Sprites-Default_1_2.mat', 'Standard', 2)
+   ('Table_Chair_Shelves_Lamp_Phone_Vent_2_17.mat', 'Shimmer', 9)
+   ('UnlockCylinder01_2_24.mat', 'Standard', 2)
+   ('UnlockCylinder02_2_25.mat', 'Standard', 2)
+   ('WhiteBoard_2_40.mat', 'BlockPaint', 5)
+   ('WhiteBoard_Pictures_2_41.mat', 'BuildingShader', 9)
+   ('overgrowth_Ivy_mat_2_36.mat', 'BlockPaint', 4)
+  skip ('AzureSkyMaterial_4_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('RT_NewDeco1_2_37.json', 'Sprites/Diffuse')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6
+[materials] mat_blocks=4018 mat_refs=4032 mesh_blocks=4018 mesh_refs=4037
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/level6.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level6/refs_intended.json

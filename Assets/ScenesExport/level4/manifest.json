@@ -3,1724 +3,2010 @@
   "objects": [
     {
       "path_id": 283,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "4f56069272da7481760f9dc2ce764423"
+      "guid": "476ef57b6a6d1480b62d62c72211c741"
     },
     {
       "path_id": 282,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "a07422ebed173823ff039cae6e45f190"
+      "guid": "306bd5a21f67e264a2708541c116e529"
     },
     {
       "path_id": 281,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "10a802e426105a34d909e6867f4749bf"
+      "guid": "a87bee1d10e7f5ddb637951d1677fb06"
     },
     {
       "path_id": 280,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "6f6edb254ecbd5a9dd734bff2e13fca7"
+      "guid": "b1c03acb471ee79dc61e624e00edb759"
     },
     {
       "path_id": 279,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "0406526d9988b6c36c2da606f827f7e5"
+      "guid": "94050e3cd199e2b6ee45c34ae010cfc7"
     },
     {
       "path_id": 278,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "77b233fe442a9b9fdd1c672faf926a4f"
+      "guid": "867638dbda5049f7f2520ba978ed1e26"
     },
     {
       "path_id": 277,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "056acaba6d59f6730665c86b8fdcd9ee"
+      "guid": "884d7c92de965ebe7f2b407505c2e742"
     },
     {
       "path_id": 276,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "5ab774aae9a7bf39e47a07e38aadedf5"
+      "guid": "86469c4dba27e9d74cf2b194122a003d"
     },
     {
       "path_id": 2454,
+      "file_id": 1,
       "type": "MonoScript",
-      "guid": "6219abe159c187fdbe5e102fea86f728"
+      "guid": "69d7de7e8889bcb0812b909f7524840e"
     },
     {
       "path_id": 65,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "6678025409009ca8e470834bb4832dc1"
+      "guid": "9240484796d6533061db63ac92010c4f"
     },
     {
       "path_id": 267,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "247b24025f3965daf4c59dd1391897ee"
+      "guid": "12fb1c30bc2cff499478c2265baf2bd9"
     },
     {
       "path_id": 265,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "46a14e88145badf82c2008db557dbc0c"
+      "guid": "162bd8501c687f34071049029806354c"
     },
     {
       "path_id": 175,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "16a90f11bd8a25dabca218cb0abbb6ae"
+      "guid": "b5a56d9d021e29e1828218670bd77b6a"
     },
     {
       "path_id": 18,
+      "file_id": 3,
       "type": "Material",
-      "guid": "f14894ef18112d40e9086984241dffb9",
+      "guid": "8c5a9023810caa8df9e0002c800bbdaf",
       "name": "PlasticScrapThatchBarrels",
-      "file": "PlasticScrapThatchBarrels_18.json",
+      "file": "PlasticScrapThatchBarrels_3_18.json",
       "shader_pid": 2445
     },
     {
       "path_id": 257,
+      "file_id": 3,
       "type": "Texture2D",
-      "guid": "0d044c7656849bb6b9ed34689299e800",
-      "name": "PlasticScrapThatchBarrels_DefaultMaterial_Normal",
-      "file": "PlasticScrapThatchBarrels_DefaultMaterial_Normal_257.png",
-      "w": 2048,
-      "h": 2048
+      "guid": "52521b26820086a53af860564eadfc4e",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 445,
+      "file_id": 3,
       "type": "Texture2D",
-      "guid": "feb813d29a16cbe418faecf12953b5a9",
-      "name": "PlasticScrapThatchBarrels_DefaultMaterial_MetallicSmoothness",
-      "file": "PlasticScrapThatchBarrels_DefaultMaterial_MetallicSmoothness_445.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "26be7ba3e6e4ec1ae54c4dbed9a4b1f6",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 1384,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "b3809d76c1fe4c02ca9f90a57b4bc480",
-      "name": "PlasticScrapThatchBarrels_DefaultMaterial_AlbedoTransparency",
-      "file": "PlasticScrapThatchBarrels_DefaultMaterial_AlbedoTransparency_1384.png",
-      "w": 2048,
-      "h": 2048
+      "guid": "9318a1ddd99337224845d161970d73b1",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 2445,
+      "file_id": 2,
       "type": "Shader",
-      "guid": "6ddbc9ffda96f33df37e993a46cc50f8"
+      "guid": "fbafb2c85f92c11dd0906303686a31c7"
     },
     {
       "path_id": 69,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "03fdea98347278f328f1781fea5130c2"
+      "guid": "b84c625129e647eb30da3fa9317f3392"
     },
     {
       "path_id": 214,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "90142603ac16f4adab9e89bec294cb5c"
+      "guid": "593785a8665a688236484bf6cbeaa2d6"
     },
     {
       "path_id": 5,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "979387e5705bc27286b1ab020f0232d7",
+      "guid": "bd2a8e1cb2b55fbdcce3f630506a91d5",
       "name": "Crate",
-      "file": "Crate_5.obj",
+      "file": "Crate_4_5.obj",
       "verts": 300
     },
     {
       "path_id": 138,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "690a648a3a2b8aa585cb657e3004b1d4"
+      "guid": "fdfe9862487ee777f4b6582fc3366be6"
     },
     {
       "path_id": 135,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "bf98fa7d6d0f43502fa6aa2a180e7b5f"
+      "guid": "31be3231e1ae623c4ab31493598f9388"
     },
     {
       "path_id": 105,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "24e874016299096cd0ed4612b0b203eb"
+      "guid": "7a11ff1ca17125d846ff909dd3cf96d9"
     },
     {
       "path_id": 115,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "7023d2c2a6b5ea1561919f637dbc1232"
+      "guid": "9a1f489896988d1d0c82d2cdd136ffe6"
     },
     {
       "path_id": 82,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "85c0a25ee578aca4229677bd845d6415"
+      "guid": "d59edde5e180c9cef86ec3f68f30d883"
     },
     {
       "path_id": 13,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "dc4b018704601822c3cea0888ec48721"
+      "guid": "20826c3ef0d2eca6c1ba11437558dea2"
     },
     {
       "path_id": 230,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "db1111f410407d7fffcff50bc6e53530"
+      "guid": "f4fc9c34207de355a0a78fb671e28def"
     },
     {
       "path_id": 36,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b1ecbd9c13979a31c200dd78fbd363cc"
+      "guid": "fb8755cdcb8991acd39385504a166a09"
     },
     {
       "path_id": 151,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "f5ec3c8c6ff33044d2f4b330cf27d452"
+      "guid": "7a48a41782b66e9b8e0dac8c47361ae0"
     },
     {
       "path_id": 100,
+      "file_id": 2,
       "type": "Material",
-      "guid": "813b00a7f3411f927555b64ee6f6a036",
+      "guid": "4d98f4f6722c1529104942e097daf5ad",
       "name": "FloatingLandmarks",
-      "file": "FloatingLandmarks_100.json",
+      "file": "FloatingLandmarks_2_100.json",
       "shader_pid": 2439
     },
     {
       "path_id": 1003,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "191f26713aafe9a768e6f1c2e8110d48",
-      "name": "FloatingLandmarks_DefaultMaterial_Normal",
-      "file": "FloatingLandmarks_DefaultMaterial_Normal_1003.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "02642006300e586360a3e347c176bf09",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 391,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "3ae0de6f55f875ff219a32530619916e",
-      "name": "FloatingLandmarks_DefaultMaterial_MetallicSmoothness",
-      "file": "FloatingLandmarks_DefaultMaterial_MetallicSmoothness_391.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "96f6e90fae3cb6e57b3f7fb9ffdc726f",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 1452,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "007584a14a8a304235e1c192527fb23e",
-      "name": "FloatingLandmarks_DefaultMaterial_AlbedoTransparency",
-      "file": "FloatingLandmarks_DefaultMaterial_AlbedoTransparency_1452.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "bfb4b4c1b53d68c1dfbacd7c0420c4b3",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 2439,
+      "file_id": 2,
       "type": "Shader",
-      "guid": "ec7bfbc4791b2ae5b738b1ce349abbce"
+      "guid": "c667ff405d8d4218f43538c32acabb0a"
     },
     {
       "path_id": 181,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "cc6c4c86b80dea4b4ea062cc787f6867"
+      "guid": "da36ddb72c3e6160088fad7534fb7e3e"
     },
     {
       "path_id": 10,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "382efbfda2079ffc0e32badbdaa72060",
+      "guid": "04e6b4d3862046aca2f94505db947273",
       "name": "FL_Roof2",
-      "file": "FL_Roof2_10.obj",
+      "file": "FL_Roof2_4_10.obj",
       "verts": 360
     },
     {
       "path_id": 114,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "369a20e0d9b42fc4a97c134cf551d147"
+      "guid": "74072baeda1be0ff86eee244da624d58"
     },
     {
       "path_id": 81,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "63ae7f00bd8a49c8b9a921a0db83a1c6"
+      "guid": "f8dde1d39a2c3c9b9b932752ab7a830a"
     },
     {
       "path_id": 14,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "9198dc926ae542ffbde59966175d1162"
+      "guid": "433b584eaa8a3a690678a215ffb8183f"
     },
     {
       "path_id": 231,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "130a0aface1e49ad730df33b0cb8ba7b"
+      "guid": "d0895e773d9294562adab47bf0549892"
     },
     {
       "path_id": 37,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "d47f1ab04e30538d4de6cc9c1dfafa7f"
+      "guid": "1a8e1e10a8e65c7838b8b11d3ffc7291"
     },
     {
       "path_id": 150,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "9c90fe357f42033f079f8dcac9b259e6"
+      "guid": "31f81b5041cf9f421aadd5a7c68e5d89"
     },
     {
       "path_id": 182,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "1530a09bae503c5846b3829c0e0ffd0d"
+      "guid": "1ffff211055c924f54b27b153cf2d87b"
     },
     {
       "path_id": 123,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "96e0ecb5db7e82f4b31d9aaa027f438b"
+      "guid": "6d98ac156f708d7454276afd9d22f7cd"
     },
     {
       "path_id": 83,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "7c4acf2c0fa44507503f04d97dcec6d3"
+      "guid": "728b9275f6d1fa67e7ce0458e10b5650"
     },
     {
       "path_id": 55,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "5e5ed85cc7566de1b581bf7071372950"
+      "guid": "341b166cb298b13ccffb183182292a1e"
     },
     {
       "path_id": 226,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "e35a278fc51e05711067a5b7c3f7e15b"
+      "guid": "057e38bd916fc9a41180e35e883726a6"
     },
     {
       "path_id": 22,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "1ecee4a11a98398e44fb81096578a0e6"
+      "guid": "1b3c40dc9a92ab0bb02bbb2d1b101e8e"
     },
     {
       "path_id": 256,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "4c5c15dbd19e7b102045aa5b3f688f7f"
+      "guid": "583c030bf5d08c4720ee89283342d920"
     },
     {
       "path_id": 169,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "575a7f0c93b3c77b644ad281ed7a7ebc"
+      "guid": "e59b845b570909b0850e5b1b6f486d6c"
     },
     {
       "path_id": 197,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "df892004de5da0e48fdf05576b7d4379"
+      "guid": "61c4b416ed640dd7d959d37de53e6ced"
     },
     {
       "path_id": 11,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "c93c2199a24b39387049fbfa3145ca3f",
+      "guid": "6e103b9313c11ac045152e361989c38f",
       "name": "FL_Roof1",
-      "file": "FL_Roof1_11.obj",
+      "file": "FL_Roof1_4_11.obj",
       "verts": 308
     },
     {
       "path_id": 124,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "3c339031d8771b4cdbac89b7ccf7a855"
+      "guid": "bdf16a555d05c7ca5a67e6456bdeccd2"
     },
     {
       "path_id": 84,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "8a798a8a04417956479921565ca75de4"
+      "guid": "098e14d15a5bd4c79ea4e26a8359ff4e"
     },
     {
       "path_id": 56,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "0de7513102b9d74bc4f4afd04b06d94f"
+      "guid": "0cc6ba099cd5baa9944a6f68bb6c5f9e"
     },
     {
       "path_id": 228,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "1358c22f4079e4468124451c4c1c5d41"
+      "guid": "102bc175ffb406dffa18e344307fe0c6"
     },
     {
       "path_id": 24,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "e70ae02cf699b8dcbe7123399c479c43"
+      "guid": "ae5252496307df56bfd39b32f0bc1f4e"
     },
     {
       "path_id": 255,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "ad25568eec5fbcee6cd3df56848b49dc"
+      "guid": "294cd3b9d5b8c08ee98720275f605532"
     },
     {
       "path_id": 167,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "8eb8b6437a92ba4c0fbafca36037af6a"
+      "guid": "f907277e971a00e48f2cb86b7b9d4c2b"
     },
     {
       "path_id": 198,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "ee7300e7e1d46efbde364c7ab8b65e11"
+      "guid": "aad8eecd4119d613e172cce2cacc1bdb"
     },
     {
       "path_id": 125,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "0b7c1e5ac25097bdf3c855697cc117d7"
+      "guid": "ab20b0ccad3453bcccda878f7cb3fa7d"
     },
     {
       "path_id": 85,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "7da942c29757b2fb04cfb955baa67b92"
+      "guid": "7a4914af476d42a43b217fb8ed582de4"
     },
     {
       "path_id": 57,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "782f307a02db3c63a5a1dedfbdfb24cc"
+      "guid": "c9c2de846d02b36b00c6049c74731e93"
     },
     {
       "path_id": 227,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "2d846c2e8ee379e6ad5d5784bf1fc55a"
+      "guid": "66d98fda4dc83196d778bc4bd4aa6edc"
     },
     {
       "path_id": 23,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "59a72dd543b7bb383428a7021d3feef2"
+      "guid": "aa90add1471936181ab31509af06ed2a"
     },
     {
       "path_id": 254,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "bea99572629a8577cc4d601665f44ada"
+      "guid": "8dc109efe88e29c2a2af37948294eb87"
     },
     {
       "path_id": 168,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "1109d957481315b39db31959708e5d65"
+      "guid": "e7dc7a1198ebbc70f015946c2369c2df"
     },
     {
       "path_id": 199,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "3f27a22da78498717e0c147c18f2704f"
+      "guid": "a890e8eb27a7fc4d2581013393f09046"
     },
     {
       "path_id": 127,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "a05e0bb0b7b4d43db583a354b690eed7"
+      "guid": "3d8e75606b125075c2aa2b0e4386ad65"
     },
     {
       "path_id": 16,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "602641fb163753f6b95f1c4ebd6fd450"
+      "guid": "0f62faa90db722c4ca3df1c6a82a0157"
     },
     {
       "path_id": 239,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "72f33e60c371aaed9e130ff277b83b6c"
+      "guid": "1985a68e8b68e2d08cff3a1ed51a8478"
     },
     {
       "path_id": 149,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "31149fcc796e6095cbde244964c9ccf7"
+      "guid": "d6f281edd9127c2cefc9c5ee146cf9b4"
     },
     {
       "path_id": 179,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "2e5f9d5a5bdc123b16734024bda61142"
+      "guid": "cb2ccd8fdca8fefdfa0ad154cc38309c"
     },
     {
       "path_id": 2,
+      "file_id": 5,
       "type": "Mesh",
-      "guid": "ae99bfe79387770705e7f192735646c5",
+      "guid": "d239d0a8df87b48c9a93b91346f034c2",
       "name": "FL_Plywood",
-      "file": "FL_Plywood_2.obj",
+      "file": "FL_Plywood_5_2.obj",
       "verts": 66
     },
     {
       "path_id": 126,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "924329c807f35df8cf07c855d8d91262"
+      "guid": "0c38301114d9dc5add468e808137aa07"
     },
     {
       "path_id": 15,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b7631a1cdce10793be36310af292079a"
+      "guid": "3e71cb51e341fee6cf1b5babd7eba259"
     },
     {
       "path_id": 238,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "db4be471e4337592713509a9b7601b1a"
+      "guid": "3a5bf05fb9673c3dbf4f0a17a1021ded"
     },
     {
       "path_id": 148,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "c311c02264d6bed29c9d70b1200237a5"
+      "guid": "1864a721cc23028fb96ab4ba8544db0a"
     },
     {
       "path_id": 180,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "31aede03274b43e344bd1d43f408cd02"
+      "guid": "9c8ecd704bf4b96114766e61053aa01f"
     },
     {
       "path_id": 128,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "dd0743d96a61a77ade8c4b8b825f0356"
+      "guid": "2a15f43ddfadae493c3a795bcdd849e9"
     },
     {
       "path_id": 86,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "3dc0e0e7e7817ad093ab825e27c5cbc6"
+      "guid": "d9f76cb46474ef003447d42f92613fa6"
     },
     {
       "path_id": 11,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "c93c2199a24b39387049fbfa3145ca3f"
+      "guid": "8b134dd118395693aaefdae47aa6fd61"
     },
     {
       "path_id": 220,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "da63741ebcdeec16371558d4b1f69f44"
+      "guid": "3c37fb2ef56d73b5d9df1c5a81662baa"
     },
     {
       "path_id": 58,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "62c6cc3b0c9722e5bd0c0021be8e60ba"
+      "guid": "44b95cde9b01b461de9784ae4d84d5bf"
     },
     {
       "path_id": 253,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "28b169cbe9d214b91e7efe86db20bf93"
+      "guid": "386144b57cd6dd31056f147b831cd946"
     },
     {
       "path_id": 142,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "2c1e78c63ff236b9d355c68c81adcd36"
+      "guid": "734962025f0616d00856f155daf38160"
     },
     {
       "path_id": 187,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "773ba4b20636db8f69c158b90112044f"
+      "guid": "83bd0d172008ebf1654fe992d7ff7080"
     },
     {
       "path_id": 7,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "0ab684e00c7dd4cb5d7be837ec939dd0",
+      "guid": "e00fab171e065c3def080d96193198df",
       "name": "FL_Plank3",
-      "file": "FL_Plank3_7.obj",
+      "file": "FL_Plank3_4_7.obj",
       "verts": 46
     },
     {
       "path_id": 80,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "a5c4ca6c59ee679946e0836de31d931c"
+      "guid": "f6c124287e6c2254a5eca229e2be7962"
     },
     {
       "path_id": 71,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "2e6922f78d041a95af31d6271cfa2f3e"
+      "guid": "a1cfaef98e2b721f12decb7592bda4ec"
     },
     {
       "path_id": 45,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "6ca22bb1c9d1f5e049415e3f0b0f5ac7"
+      "guid": "7554f10706d4c7c6c12adbc4fd968c83"
     },
     {
       "path_id": 234,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "777261d45e5d95d641c762fd3310d357"
+      "guid": "fd8a1035c517f7652fcf1be9ebd8a47d"
     },
     {
       "path_id": 27,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "91b2fc276b0bca1a9d57521a2f11d397"
+      "guid": "a835014533beff501b42275acccbb587"
     },
     {
       "path_id": 252,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "2573cbe98374bf4cafda58bbcc99f1e6"
+      "guid": "3d84dad11854cc8d269674bc8d92862f"
     },
     {
       "path_id": 141,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "07c53ba0a44afb97c0aba5363ff17007"
+      "guid": "72bfd65f947a26773178e29f662fca78"
     },
     {
       "path_id": 189,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "8071a512cf6280e546d778810b0cd666"
+      "guid": "69399e19bb59361e396fc967bbda5296"
     },
     {
       "path_id": 3,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "5437f41fd0765179fdd205074461fdf5",
+      "guid": "6bb3f3f60f439750052d4fc84d4e4aaf",
       "name": "FL_Plank2",
-      "file": "FL_Plank2_3.obj",
+      "file": "FL_Plank2_4_3.obj",
       "verts": 52
     },
     {
       "path_id": 79,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "cac5c2b787a6fdd0042b47a76f19483d"
+      "guid": "1528f08840c375a7fe5fedce832cfc34"
     },
     {
       "path_id": 73,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "0aff67973635204c0a276b62ab760cd2"
+      "guid": "a1376eb353d623212f2f795adad89ecc"
     },
     {
       "path_id": 46,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "18bd4934ffd13ba746700901e99d522a"
+      "guid": "7d730fac784a99e54657dc12290bc22d"
     },
     {
       "path_id": 232,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "aca09f61a8a3dd0715a2d1dbe40cb705"
+      "guid": "ec96d64ae9c2cb9f9acd6993d220bd42"
     },
     {
       "path_id": 28,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "6cfaa8e5d2eda06e3a7f39f701c413b8"
+      "guid": "e269eef9ee5f051a070d5fc6d9b6b019"
     },
     {
       "path_id": 251,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "89541fa632193afb9b4ea1364b7a3f5e"
+      "guid": "3b9e7660903fdb9e382b615427addd78"
     },
     {
       "path_id": 139,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "d8b51b0f7ff925e0068791f388d3a2f5"
+      "guid": "ab68181782391221142bf39168249d88"
     },
     {
       "path_id": 190,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "2e98c3348c83f99ae60d20d3908610b5"
+      "guid": "e429d831c023b6b3ad3b28bbd0490439"
     },
     {
       "path_id": 78,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "1f1b93607f99e20ab9ac3769c62d1bc2"
+      "guid": "38bc0d4dc5937b313585eb31d91dd876"
     },
     {
       "path_id": 72,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "7db57c188462371eb543dd4217a5650b"
+      "guid": "4b025556b1454e4a1a99f977bbdedce8"
     },
     {
       "path_id": 47,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "d0b9fc4e03a743b7fdbbf260ead10fad"
+      "guid": "10dcf968a016be231e730d7057f1d41f"
     },
     {
       "path_id": 233,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "ddacb067c6ccccb6d7ce9a75fd70a9fe"
+      "guid": "1e0ecc926bafe4da09aeec5decf7f8bc"
     },
     {
       "path_id": 29,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "da227ffe086b94f34f442190479a100b"
+      "guid": "afd03e8cd0b4eb38fa721d30210a5ead"
     },
     {
       "path_id": 250,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "c21360466cc4ee65af9cd864092dfc61"
+      "guid": "d5e288db766da3aac4e4b571cf37488b"
     },
     {
       "path_id": 140,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "5b0a33bda8018c6c5ea38b72d9ac95ae"
+      "guid": "710c5855af874e5e386168a2c165b20a"
     },
     {
       "path_id": 191,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "18dd829b799edfe7924b8caf2a2c2a9b"
+      "guid": "894a2f891056b15c108a346f2b9d7770"
     },
     {
       "path_id": 98,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "8daaaebc0f85cecab92aa936c4405122"
+      "guid": "a6d292237157f56a6cb273172c0a2542"
     },
     {
       "path_id": 122,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "c8e9f10528fdb17a1a6e6e3b2a5018e2"
+      "guid": "9f86ca9ee5ee62a82e401577c4a55d5b"
     },
     {
       "path_id": 41,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "c69405b82be63422340a7358a9b88aaf"
+      "guid": "fea3cd2b4d45742c929b91a87e7595c6"
     },
     {
       "path_id": 243,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "e61cba650282032719c04b4e1d40ee07"
+      "guid": "9681255bf5d8ee430d09b784af49561c"
     },
     {
       "path_id": 48,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "dd3617df530f5bad795ca2ef034d9953"
+      "guid": "fd78636f42bc56fe07fb078862545f05"
     },
     {
       "path_id": 257,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "0d044c7656849bb6b9ed34689299e800"
+      "guid": "f4add79732a777161889a944a643d4d2"
     },
     {
       "path_id": 156,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "520005fee46a34f89245aa98b7b8739e"
+      "guid": "c6bc5ab3257b617bca1bb1c45e230e22"
     },
     {
       "path_id": 206,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "087102d9e0b97df65012a59036755600"
+      "guid": "5fc6181e3fa70003a7e744e54eef9487"
     },
     {
       "path_id": 4,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "6c23205af40157297a5eeb82aab62c40",
+      "guid": "d11361b6fb6043b2c12c6e16c97bdb7e",
       "name": "FL_Pillar",
-      "file": "FL_Pillar_4.obj",
+      "file": "FL_Pillar_4_4.obj",
       "verts": 61
     },
     {
       "path_id": 97,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "a913f9db5d2c176fe0533761cfa0222a"
+      "guid": "5c899b90bf3abfa0b7e51f676a75b09c"
     },
     {
       "path_id": 119,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "a3ffd83907da2b13ccc97a0c45969b9b"
+      "guid": "9d649306a674382e5bf76d7f9652a8f5"
     },
     {
       "path_id": 43,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "1330d71096152f0b1a97b0da50a6345b"
+      "guid": "b7a5f336b68d5e17357fdf555c0d4416"
     },
     {
       "path_id": 242,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "379bcace3cb4f6cf567d86c1a4cd531d"
+      "guid": "c1c355a0a4e242075ad1c31aa2bc590f"
     },
     {
       "path_id": 50,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "3cdd4e5fe8de902ca786bd198a5a4997"
+      "guid": "a1e656df75e0016d39410facf3e8cb0d"
     },
     {
       "path_id": 259,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "bb736ec96e7970d521996288850bc046"
+      "guid": "8aae7f140204a3275c0767637cd92bd9"
     },
     {
       "path_id": 153,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "53bcc8dc83642921f38f1c3770dcb197"
+      "guid": "f088a9b87d5091cb7fcddf39a6f9b0bc"
     },
     {
       "path_id": 204,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "23f6cdd621aea33f0f2100c14926a1df"
+      "guid": "03b8ced64f6137f17e70032551f6693d"
     },
     {
       "path_id": 102,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "5d51b3fa63ddc2afec55beb94ec9531f"
+      "guid": "2927db95bca97bb6c07b87ee3e4c02a8"
     },
     {
       "path_id": 118,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "22e549af411617b3a5a758d184b0e055"
+      "guid": "85e07617f2b3c4e8ce00c61b880bbc58"
     },
     {
       "path_id": 38,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "1c5616cc709a0f6059d6b2b78a23010b"
+      "guid": "831543c6aeb60f8a970fa4358105eff9"
     },
     {
       "path_id": 247,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "0590ba2893791da5071ef27f49234e51"
+      "guid": "f16ca08591cfd11d739214792ad65f5f"
     },
     {
       "path_id": 52,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "608c0cc66b82c8a4d627594955c91692"
+      "guid": "016ffa2b7ea8518217429d782f634c69"
     },
     {
       "path_id": 261,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "c45917c8ed1ac46255db979ae9a737ec"
+      "guid": "617c76625f06fe4e7b8d749977a0264b"
     },
     {
       "path_id": 159,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "0565a8d1921e110fa98eee30afae83f1"
+      "guid": "43b784c8a8702da6c1935d31428a2fe1"
     },
     {
       "path_id": 202,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "e88f3cd6aabbc7b317aa5f7fe2122465"
+      "guid": "db64b1dcd2d9bd31e1eca8f541273c1a"
     },
     {
       "path_id": 99,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "cce629fd7b1a4c13884737bbb64316dd"
+      "guid": "82b837dfb964b475306a59aae051e448"
     },
     {
       "path_id": 121,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "19c3d54fdd8b77609df905fb398beeb6"
+      "guid": "763f4034a8b8d38e5ef9f4bf59a1daa5"
     },
     {
       "path_id": 42,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "a9a57668a9e212af00921da2620993fb"
+      "guid": "371bee2c5ceb23d3796ae37c8381fe04"
     },
     {
       "path_id": 244,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "a7a0a0b9c08d5a6c3509ed409b44e32c"
+      "guid": "9de2ebdc22fb4eed68618b5cffa990e0"
     },
     {
       "path_id": 49,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "f2fb4b9d076ea6e6f5a5e44c54810752"
+      "guid": "a85fb4521ad4b8f6f17087c60cb45e02"
     },
     {
       "path_id": 258,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "a3d0bb22ee754de026b56392b74540f0"
+      "guid": "a8960abea7a8c7b175adcde6e6854f06"
     },
     {
       "path_id": 155,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "031f7aac9f60d9568de01ab01908f3f9"
+      "guid": "218c61c531b5d0246b15bda74c23872c"
     },
     {
       "path_id": 205,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "21fc750bd1b7a03fa84cef9cdba6796b"
+      "guid": "e5378be0a2428d6f60aa734a44024cf8"
     },
     {
       "path_id": 101,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "74b397077ed858186c518c994e03bb9d"
+      "guid": "2d352b9bad0b88ffae324ba22520b4ec"
     },
     {
       "path_id": 116,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "38953b59322daa10b9370e8676d3deda"
+      "guid": "f5f2c973ece76a37a998ff96e23de7d1"
     },
     {
       "path_id": 40,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "d7a75552f7b341e93473c07dd2f39011"
+      "guid": "d75e06d86e6f97c7a2d00ffdb9f0da92"
     },
     {
       "path_id": 246,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "c0525c73c20e17845b36cb06509fc2ba"
+      "guid": "3e81e131ce9d0af0117510cbe2d356f7"
     },
     {
       "path_id": 54,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "97fa54ef19190d159f0b156cb7b6e915"
+      "guid": "675932e2228d647e9615ff41a91ce79d"
     },
     {
       "path_id": 263,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "815020006642ac779030789b7a5108c8"
+      "guid": "311d5ae373dcdcf62aea34c974b496e8"
     },
     {
       "path_id": 157,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "0a9334c5a3abf0189f170b6fe80bd975"
+      "guid": "6b7b06e40abeacd720b91415783ebf98"
     },
     {
       "path_id": 200,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "0bb83e70a8f451a71e1f04fee6afef4b"
+      "guid": "5adf2cb4bcaa698e84661615cc9d74c1"
     },
     {
       "path_id": 96,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "eb05d20d62cc040294f71437fda60745"
+      "guid": "120dfa1a578e343767104d299b1bd7a6"
     },
     {
       "path_id": 120,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "fd092003b3141e62cbff04573afb18c3"
+      "guid": "5554c5a906d28195984f1f2945fdc073"
     },
     {
       "path_id": 44,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "4477fc75f5068541e17d35cfe3caf09b"
+      "guid": "b01583b954214c9dee5088419a8f0686"
     },
     {
       "path_id": 241,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "9b6fea669ad6602516d75b631ea4aac0"
+      "guid": "8d961e088edb7b3b804cc3799380c415"
     },
     {
       "path_id": 51,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "99ad5ca94f5f2ffbfc69d6b1ecd6f06b"
+      "guid": "790169445c9c3f364c2004828e80f477"
     },
     {
       "path_id": 260,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "a33c76baf19382b1f861862ea22d5c8c"
+      "guid": "bf3ee11eabe57fd2e9ab77ab9d582ef7"
     },
     {
       "path_id": 154,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "4407cd5bb7b7af95423ab000c422c610"
+      "guid": "144dae1aaa90a7f2df16a8cad9034af1"
     },
     {
       "path_id": 203,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "438501778d399b5bda5292c2d2698314"
+      "guid": "247720e29b33b5fe0810368d174a5647"
     },
     {
       "path_id": 100,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "813b00a7f3411f927555b64ee6f6a036"
+      "guid": "d05f76db55f9ecaa974cc2295c3b69a3"
     },
     {
       "path_id": 117,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "19e5bb00348a97121494d30ba40bb9bb"
+      "guid": "e5c0c5bd794aaaaf94880bfb5f20e049"
     },
     {
       "path_id": 39,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b415b073544673eec7d02c594d7a0601"
+      "guid": "3300ffeff5915ffcbe49aaedd989574a"
     },
     {
       "path_id": 245,
+      "file_id": 0,
       "type": "CapsuleCollider",
-      "guid": "82b93777fdb83a4cf0bad5141312e406"
+      "guid": "7cec68ee5d0228fb3100bf26ae3b1784"
     },
     {
       "path_id": 53,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "27d76f5896832e75aeceb9ae885eb344"
+      "guid": "9bf6180584cc1db486ac28c2846384f5"
     },
     {
       "path_id": 262,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "2047d99c4223d6a4a213d341eb6fcef3"
+      "guid": "a637bdf36297dbdfd6b8dbaf0bda6185"
     },
     {
       "path_id": 158,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "097c0ea7421b9d93f6164bf9442b7fc4"
+      "guid": "2e489e2a2f1f38ae1b34b8be58779f18"
     },
     {
       "path_id": 201,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "ed1110167a77a75131c169520a35f55c"
+      "guid": "793e2c49e63352885bfb3152d0ce2358"
     },
     {
       "path_id": 90,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "6935290aea36b231cae520eb9d62a4cf"
+      "guid": "0798da01d848055842128c5b55ae4cb6"
     },
     {
       "path_id": 129,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "ec5d60ae0cfa40096122054d0e71b611"
+      "guid": "e29f229db3bdc85e7011263235e5d106"
     },
     {
       "path_id": 18,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "f14894ef18112d40e9086984241dffb9"
+      "guid": "ab35d5c0dff4274f65dcce66c2600079"
     },
     {
       "path_id": 221,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "10325a3dc74e7b5c587707641ce21485"
+      "guid": "f168cbf230c3ec11fa75c29e715021c6"
     },
     {
       "path_id": 9,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "6794154a2c78a7004a11c5c6debd44af"
+      "guid": "fa969f2d529a5d7bef5a82cd10ac31e0"
     },
     {
       "path_id": 144,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "93c6245cfb55b5b0f34954f800254040"
+      "guid": "e71d54d4468f73457b852a8f6c4c6eee"
     },
     {
       "path_id": 196,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "1ade0a391aa94967d9cec441b9aa631b"
+      "guid": "16c1558b2ee2dd1157838149ce5d2c14"
     },
     {
       "path_id": 9,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "6794154a2c78a7004a11c5c6debd44af",
+      "guid": "2da5dc078ac3123afdd93b9d13585ad3",
       "name": "FL_Foundation3",
-      "file": "FL_Foundation3_9.obj",
+      "file": "FL_Foundation3_4_9.obj",
       "verts": 524
     },
     {
       "path_id": 92,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "7d6c70b9f0d7f810a3c2f107764a8c1b"
+      "guid": "2b1e70f2a77e30e1dd1fd8c0e0cdbae5"
     },
     {
       "path_id": 132,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "0ef2d55434aa86a8469aca7660ea7eae"
+      "guid": "b0c10a998d71d2ba209f2cce2426b430"
     },
     {
       "path_id": 20,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "4b2976b50d2cd194200efc9a63d5f8e5"
+      "guid": "be8cd7fa175b654b94d3b8d0825ffaa9"
     },
     {
       "path_id": 225,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "05b82b542ebf1d0af4ef7bf5457ebb2f"
+      "guid": "35f7b42813f7ce0e124ef1e2757f19e4"
     },
     {
       "path_id": 8,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b62581478532a802b76f8a6b81654300"
+      "guid": "1963597903614f8cab5477e89bdb5203"
     },
     {
       "path_id": 147,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "b0c34e4dd7d7c12a985bd0633d9ffda0"
+      "guid": "2aeb0d847cf41da7eced84d5cc4b147b"
     },
     {
       "path_id": 193,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "48b8b6f5f48b304e3b7807162f63587d"
+      "guid": "ec94d13078d46a350ca5e2d61187ad81"
     },
     {
       "path_id": 93,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "643fc1a4dcf0aace3492823036a905f0"
+      "guid": "51749efc433f4d077efce537bc855e55"
     },
     {
       "path_id": 131,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "c019bfc488133a206c14adb3968e66ec"
+      "guid": "326397ef90b683acecb3f3aa38ce9939"
     },
     {
       "path_id": 21,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "2441dd2daa2b97facc3cc6b04dc94255"
+      "guid": "dc252ea627d6df49c66f2a333fa0984c"
     },
     {
       "path_id": 223,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "669931e7c731e463beb436c900f6e7ca"
+      "guid": "f298956210a99069cf1b85d9932352ef"
     },
     {
       "path_id": 6,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b305e7c4825e6ffa9f2eed76beb1fd0f"
+      "guid": "ec1cfbe300c688aecf6fc813d61eb7e4"
     },
     {
       "path_id": 145,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "dcb887898eb8f6993ee328b716851abd"
+      "guid": "f0a7bb386385769274ad3d55b37488ff"
     },
     {
       "path_id": 192,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "204d24c96e3b3a6b2f6c105e3b368460"
+      "guid": "ba8d2e7f8b41d11542424a7f8606ba09"
     },
     {
       "path_id": 89,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "8af3cdc6e31580d727e2334ad3d34b1b"
+      "guid": "d7764890280b0361f42d71b6caf0085b"
     },
     {
       "path_id": 130,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "15e236df2d995c1882e207906377ce3c"
+      "guid": "6f69d3b03d9e1485ccc853eda825080e"
     },
     {
       "path_id": 17,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "cb26923936820dff08b21c250f2d18b0"
+      "guid": "5fdb2c4b35ff545b632b7ad648f9cfbc"
     },
     {
       "path_id": 222,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "1e4cdd8cf48801ad7c19c547a4b7a08b"
+      "guid": "00949d8a3af438c3072938ef2be3d92d"
     },
     {
       "path_id": 10,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "382efbfda2079ffc0e32badbdaa72060"
+      "guid": "8a24e3e095581b3835aa2b8b3688d28d"
     },
     {
       "path_id": 143,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "550a471e4fef16c4bcc075c691efab86"
+      "guid": "28a8874e3f40af7c599cabd929add67e"
     },
     {
       "path_id": 195,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "ff239573d27d555eb1085c958e91a920"
+      "guid": "6d5e905fdedb5040e23692dc9e22b50c"
     },
     {
       "path_id": 91,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "858ac4ce0bf287f94e925a765ffff377"
+      "guid": "accac1a36d4b45a698a6650b87194dec"
     },
     {
       "path_id": 133,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "48e99020e046e3decad9f2291168f32c"
+      "guid": "a1b665878251d655e92bf8d8e39f92b5"
     },
     {
       "path_id": 19,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "02bb225c84e41478f5599686a19abcda"
+      "guid": "7450481b27c35fb3af2c7263bae59ea9"
     },
     {
       "path_id": 224,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "d1d6ebda6c1157c48fb58572ce5430e9"
+      "guid": "64820e738152fae1b0193ed7c43cbbf9"
     },
     {
       "path_id": 7,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "0ab684e00c7dd4cb5d7be837ec939dd0"
+      "guid": "035466ca9dcec0613e3ea400a37dc61c"
     },
     {
       "path_id": 146,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "464497873e73224dbb5385ca0864b100"
+      "guid": "eb73881942a0ca949fe31e541399af1a"
     },
     {
       "path_id": 194,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "26ec05cac4d1aa8ce0b1fa0c6c78426e"
+      "guid": "678c939a80c912eea7c9fa29c8cbd3e7"
     },
     {
       "path_id": 70,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "00f69491b637d8148b1117a3c3a0472b"
+      "guid": "af27e028da191672fe47157ed7d895d4"
     },
     {
       "path_id": 113,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "685dfdd965bb0d2abe22b50af36446c7"
+      "guid": "67f7f51da724450d3daa9364b09ba2fa"
     },
     {
       "path_id": 26,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b6ead4776eeea4ecdcd59fcef06bd908"
+      "guid": "68907f7bdfd517bd59aba2b04dc47011"
     },
     {
       "path_id": 229,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "b2ebe1100580e1e1b2096ea1c6161ad2"
+      "guid": "2d4cd353d8f89447071f13b6c4db818a"
     },
     {
       "path_id": 12,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "be97025b549538a82bce06883a49e3f6"
+      "guid": "fb430b7d38dd3bbf54be84a700e541a6"
     },
     {
       "path_id": 162,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "fe9c91d1547feed9883b7a8ab7fb8338"
+      "guid": "4543522f87ae9a3ff81ac65c89078dab"
     },
     {
       "path_id": 188,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "9eb720a382a5a424585de6e4fdf03c67"
+      "guid": "211d527dc3c9fad3ca73d451d9a7d603"
     },
     {
       "path_id": 8,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "b62581478532a802b76f8a6b81654300",
+      "guid": "a077131bae83cb0d9cf18f0f202cdd56",
       "name": "FL_Foundation2",
-      "file": "FL_Foundation2_8.obj",
+      "file": "FL_Foundation2_4_8.obj",
       "verts": 472
     },
     {
       "path_id": 112,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "408e46b9ac086e3f9ee5867ac4a9f0d4"
+      "guid": "14536aaf8de5196fa0384dc620c9a11d"
     },
     {
       "path_id": 75,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "bf42f8e1d7720d2455b8f471a0f98494"
+      "guid": "779ab06b066e438db3d23acdcd686e9c"
     },
     {
       "path_id": 33,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "5217de9f4790f3a5b1b12ae4a92f7d9f"
+      "guid": "e37e912491b1678eac1a8c1aef75a3e1"
     },
     {
       "path_id": 216,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "45c7d9595de716f3f063bc18eccd1b47"
+      "guid": "28bfeaaf4c1bb72e983d5e8d762d5915"
     },
     {
       "path_id": 4,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "6c23205af40157297a5eeb82aab62c40"
+      "guid": "adcd1dd9bb446f8466f2b4f55bfa641b"
     },
     {
       "path_id": 165,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "15e5cc3ccb3826f6fc27e34b548d1661"
+      "guid": "1ed227c469e2d307ce5b262ca252d203"
     },
     {
       "path_id": 186,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "41bb9b3db4c165c2707393a187b33f9d"
+      "guid": "1bcea99feb2e763e0fdb913f60ed8184"
     },
     {
       "path_id": 13,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "dc4b018704601822c3cea0888ec48721",
+      "guid": "02827d57327168c3d630c45c322dc5b7",
       "name": "FL_Foundation1",
-      "file": "FL_Foundation1_13.obj",
+      "file": "FL_Foundation1_4_13.obj",
       "verts": 752
     },
     {
       "path_id": 109,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "d68c7ad2376c2e03cda2a74e652ef08f"
+      "guid": "d27a980c652f5be74deb0e0cf23c3f2d"
     },
     {
       "path_id": 76,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "48a5c2d2d2b6001a85116ff79f52ad17"
+      "guid": "075d8db303381594dc36f8d4563e64d6"
     },
     {
       "path_id": 31,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "a7d593d1c7c7f952b91301fe99087ff2"
+      "guid": "46969c3c448c50b50d88f33f3092121d"
     },
     {
       "path_id": 218,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "29ad8c0512d91d127a84b866444cd358"
+      "guid": "601a36c123458a2909c4a9a7654bab6b"
     },
     {
       "path_id": 3,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "5437f41fd0765179fdd205074461fdf5"
+      "guid": "3e2b84f0a8e6e45f80ec7fdccbbdec24"
     },
     {
       "path_id": 163,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "fd470299e39e67618bdfdf6be3b2e747"
+      "guid": "3b59fee05588900a04851f49623e721e"
     },
     {
       "path_id": 184,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "ae8bffd8ff5e899faef14a1c8af19b70"
+      "guid": "21732721ea45a0c0bd421fb51a9e926f"
     },
     {
       "path_id": 110,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "411c904b1a70dd09f5b9fc0a3ecb5cac"
+      "guid": "1f311c2e30677fb38175faeccb138813"
     },
     {
       "path_id": 77,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "dc6ff982dfc3b31d3c777d31bf9009a8"
+      "guid": "13bf4196964c103fedb860414c02889f"
     },
     {
       "path_id": 30,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "f7c8267b876b2589d110cd1c6ef74272"
+      "guid": "6de80178c7f8bbb2494b723bf2eff630"
     },
     {
       "path_id": 217,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "7fc0ceb1cd238e8e0d86dd329baac8c9"
+      "guid": "e124a42e1e955faf9dc4c69a5c50c469"
     },
     {
       "path_id": 2,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "ae99bfe79387770705e7f192735646c5"
+      "guid": "1640e9ff4aacfd090fbcf92e6e684d54"
     },
     {
       "path_id": 164,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "056a19863b7e51b4c14b89a27541093c"
+      "guid": "34112574cae8cc7f38fe148b4b5dc965"
     },
     {
       "path_id": 183,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "ffefbc359e5778ed0bd14fff262bda5b"
+      "guid": "1d6ae5920aac4dd6d40577da7bdd11ab"
     },
     {
       "path_id": 111,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "a643c0c21143470cdf38d4b9e1d7d4dc"
+      "guid": "fd0e38b2ee1ff66e0272733890e02452"
     },
     {
       "path_id": 74,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "359424d866c1b14fa4b163cab8aa6b61"
+      "guid": "aaf0e0a7e170b30b399a7ae7530187ee"
     },
     {
       "path_id": 32,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "fd5ae93b1b40671331c62e16d609c3f0"
+      "guid": "2eeb3811264931eee6e83e9865418d20"
     },
     {
       "path_id": 215,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "84f03d83ca3041ec0d752bef013b673e"
+      "guid": "850a2df35708c15cb0523afff6986743"
     },
     {
       "path_id": 5,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "979387e5705bc27286b1ab020f0232d7"
+      "guid": "74860c8586462a377f15e2c62492d10f"
     },
     {
       "path_id": 166,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "6cfb0e123d5a7fbd9005dadc72bb1d06"
+      "guid": "ed574fea0136b8787de60b453a7a24e1"
     },
     {
       "path_id": 185,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "bb788ab855615e268036807329044630"
+      "guid": "9bf8d808b5a8b72eb65bcd3e58e0d6c9"
     },
     {
       "path_id": 94,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "d429cc6a8d9e0ba3318af02b83c6e1a2"
+      "guid": "3e14a95ec59dad139668b9c23004b1f7"
     },
     {
       "path_id": 134,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "972b6a24d1847785a4bca61ec320f3bd"
+      "guid": "d1a85e10dead90e9150e6c07fbb8802e"
     },
     {
       "path_id": 67,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "6945a7ea918cefdc269b3e3e02d3c6ea"
+      "guid": "10ab231754cb38a08bb5f5144d9f7fb1"
     },
     {
       "path_id": 176,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "feedc858eca6d9dedc0c39a0fc94dccf"
+      "guid": "f3c2f55186e534bc4e955f8294a8d338"
     },
     {
       "path_id": 213,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "52beb4c34d7b87a0ded61ba8dc95c43e"
+      "guid": "960c8ee0b23b05ead4f5f0d6dcd48edd"
     },
     {
       "path_id": 12,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "be97025b549538a82bce06883a49e3f6",
+      "guid": "5887622e63c9d317e3e3021ccb4236db",
       "name": "FL_Crate",
-      "file": "FL_Crate_12.obj",
+      "file": "FL_Crate_4_12.obj",
       "verts": 120
     },
     {
       "path_id": 1,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "013b8f5466c6e793b3eaa2b129cad4a5"
+      "guid": "246415a3cd84327f8456892c1f05abc6"
     },
     {
       "path_id": 264,
+      "file_id": 0,
       "type": "LODGroup",
-      "guid": "9fbe4b7c1c2746a8bb4778ed7c95166b"
+      "guid": "1191daee519bb736816f41928975204a"
     },
     {
       "path_id": 152,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "c3e92ee6428b0c29be5fd8d43f712c78"
+      "guid": "e7f814dd52dbb669864cd09267b154c4"
     },
     {
       "path_id": 237,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "365d2a59e47b5f7b6c0fe97d127dfc03"
+      "guid": "a891f0ff4c0d556baa8f19ce10a13131"
     },
     {
       "path_id": 207,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "c8c3c90b46b1ebd3c14dbb7c67efa23b"
+      "guid": "aa86b2545784a4c23c2f8a5f83fc158b"
     },
     {
       "path_id": 88,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "f5e362841da4e0bc6e55fbbd6cd67275"
+      "guid": "893d044c435f37d2fdfcd1fb4ca70eb2"
     },
     {
       "path_id": 34,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "9f52fd85ac38ca50c1792363c2a8c364"
+      "guid": "2a2cf40434c3a7613c2e6eb74fa62fee"
     },
     {
       "path_id": 160,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "3a2b7287b5a947e5e43fb82c0847adfa"
+      "guid": "c22e34fc614b8bb31ad279b04f7ec86f"
     },
     {
       "path_id": 178,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "fd37b2552e9d99d16cb61fecf5340640"
+      "guid": "24a9cf2d61479abcaca7368d7a323725"
     },
     {
       "path_id": 2,
+      "file_id": 4,
       "type": "Mesh",
-      "guid": "ae99bfe79387770705e7f192735646c5",
+      "guid": "a88d7a52d437f28f9f13b8a6e8d64474",
       "name": "FL_CLoth",
-      "file": "FL_CLoth_2.obj",
+      "file": "FL_CLoth_4_2.obj",
       "verts": 120
     },
     {
       "path_id": 87,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "2fae64ca725583c4d22b66b8bb4cfda8"
+      "guid": "91bfadbb433c4a44febff3e4c430c858"
     },
     {
       "path_id": 35,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "9dae9988eed03e9e38e96042a913fd50"
+      "guid": "bc14531dcc4660fa42c9ca580d1ff3e5"
     },
     {
       "path_id": 161,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "65eeaff95b258f8bdd7ad41bf65845a1"
+      "guid": "929414c4637e33a60dcb3385ecda4368"
     },
     {
       "path_id": 177,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "4e1a34deda8bdbd1a8ba087686c1b140"
+      "guid": "6b8ff3759c95b8660ba5df22f8a5bc1c"
     },
     {
       "path_id": 104,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "7ab36a77a68570cb2e4c15624c8e1e94"
+      "guid": "48c466885a34f1b8565a2c502d077b6c"
     },
     {
       "path_id": 107,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "933e9ef075056b28a249113b3bf1584b"
+      "guid": "97c8aa7ce4bf6f5d888c79013e061277"
     },
     {
       "path_id": 63,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "d8ef8047e37ee8bc09fa0d92ead468dc"
+      "guid": "2c8e7584bd85a08752f9abeb4b4dfc4e"
     },
     {
       "path_id": 173,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "5cb79a906fc7692b006520e779fb05a8"
+      "guid": "fbd73c495542f8a00ba9cb900fc24c63"
     },
     {
       "path_id": 199,
+      "file_id": 2,
       "type": "Material",
-      "guid": "3f27a22da78498717e0c147c18f2704f",
+      "guid": "bc879cc5e2f147af764845d563b13975",
       "name": "ScareCrow_Nest",
-      "file": "ScareCrow_Nest_199.json",
+      "file": "ScareCrow_Nest_2_199.json",
       "shader_pid": 2424
     },
     {
       "path_id": 1417,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "77dc0303fd5e84c3b225e4bc8a5125c6",
-      "name": "Scarecrow_Nest_Normal",
-      "file": "Scarecrow_Nest_Normal_1417.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "7bf24b9c3377b79cea7d13f823af9d47",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 1014,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "a247fc38102774fde3d037618859ddcf",
-      "name": "Scarecrow_Nest_MetallicSmoothness",
-      "file": "Scarecrow_Nest_MetallicSmoothness_1014.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "3789eccef146fb406a303465c1c47bee",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 1445,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "94909f2f60ca1b246da963166f4719e7",
-      "name": "Scarecrow_Nest_AlbedoTransparency",
-      "file": "Scarecrow_Nest_AlbedoTransparency_1445.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "6be0ff5d3c84618dab16491b27f79117",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 2424,
+      "file_id": 2,
       "type": "Shader",
-      "guid": "289011c862a5b3250c207548c4a4b0ea"
+      "guid": "f8cc2c1366d9caefea926252fb017f77"
     },
     {
       "path_id": 211,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "b77cd410d7303c68f48e4b8455b447f9"
+      "guid": "521500e8535fc5742a7d2bd7fa6ccf40"
     },
     {
       "path_id": 2060,
+      "file_id": 2,
       "type": "Mesh",
-      "guid": "32676acb4ae3cc8d001f0397ee3e3895",
+      "guid": "4c8abbfd5e89a80a49405ccae49c4435",
       "name": "Scarecrow_RightArm",
-      "file": "Scarecrow_RightArm_2060.obj",
+      "file": "Scarecrow_RightArm_2_2060.obj",
       "verts": 405
     },
     {
       "path_id": 108,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "5a9d8970cf48e90f3c3c81f01598075b"
+      "guid": "13c6956d8b11b2a93622a1b0f0b6fa16"
     },
     {
       "path_id": 64,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "dbd8c5a9e10007c0220592c2c81700ca"
+      "guid": "7a430912dd56566020c67cb04c0ed3fe"
     },
     {
       "path_id": 174,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "443f5f5356d5a74d7ce96c984923f792"
+      "guid": "2cc87bfc62bea162c7b80286d513a489"
     },
     {
       "path_id": 212,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "a5823efe86a58897b7efe40d0053cb5c"
+      "guid": "18db37d8da0e0678380eaea8e9b65afb"
     },
     {
       "path_id": 2052,
+      "file_id": 2,
       "type": "Mesh",
-      "guid": "7ec329bef8c93b7e239675db8db9f035",
+      "guid": "e2619acd9d6791cf01e45e21ed2e885c",
       "name": "Scarecrow_LeftArm",
-      "file": "Scarecrow_LeftArm_2052.obj",
+      "file": "Scarecrow_LeftArm_2_2052.obj",
       "verts": 40
     },
     {
       "path_id": 103,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "bd58f33262a5c12483657d4d57e464c3"
+      "guid": "986e4d480deda2b98bffbc56dec94397"
     },
     {
       "path_id": 59,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "833dd53faf4458be6e2b9123dcb0e81e"
+      "guid": "007564528a185a0d154e3eb97a8465fc"
     },
     {
       "path_id": 170,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "5f1de44a0d2db7c1ed4364c4ca4b9b03"
+      "guid": "45da22138142b1f2ad69ea8f78bae392"
     },
     {
       "path_id": 208,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "a7ae7d709043a1f4e2b067f9f542444e"
+      "guid": "abb482394004f0612459984774718fc8"
     },
     {
       "path_id": 2039,
+      "file_id": 2,
       "type": "Mesh",
-      "guid": "46076bd828eedda7f86bd89a3837c7a5",
+      "guid": "ac6e4f70e0c0ea4840396bdefde5de89",
       "name": "Scarecrow_Head",
-      "file": "Scarecrow_Head_2039.obj",
+      "file": "Scarecrow_Head_2_2039.obj",
       "verts": 348
     },
     {
       "path_id": 60,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "7d793e1cdbb3b5800d8fdc9f59cfcff4"
+      "guid": "240e070e2d56b332828f8c79936c1488"
     },
     {
       "path_id": 171,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "13ef6e45f77afec4824e231895a975ae"
+      "guid": "d1c233e999cfaf23b7d123766680334c"
     },
     {
       "path_id": 209,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "394ab5cfd6e968363eca956f796f3099"
+      "guid": "b7cc0744e212a705c65d35f36489d499"
     },
     {
       "path_id": 2005,
+      "file_id": 2,
       "type": "Mesh",
-      "guid": "c3826f892ab15cb2724cbe481f2e056f",
+      "guid": "18ca4814a40c334b6c972aee95356398",
       "name": "Scarecrow_Separate",
-      "file": "Scarecrow_Separate_2005.obj",
+      "file": "Scarecrow_Separate_2_2005.obj",
       "verts": 1651
     },
     {
       "path_id": 106,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "bf64d95733ce89665c89c91295031c1d"
+      "guid": "f5397caa4dd416c300c7665146a56cf9"
     },
     {
       "path_id": 62,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "ac02eecfd0040784685378fbecd8ca1f"
+      "guid": "294443f9a82f6506a70f5268d0aaaf1f"
     },
     {
       "path_id": 172,
+      "file_id": 0,
       "type": "MeshRenderer",
-      "guid": "c1ac4aeedf5dab400a5e0407ba4fd9ce"
+      "guid": "d3eb4141f22648c75cdc1f8c4b677b3b"
     },
     {
       "path_id": 182,
+      "file_id": 2,
       "type": "Material",
-      "guid": "1530a09bae503c5846b3829c0e0ffd0d",
+      "guid": "342f5880a82091ee8b5a02c8864e4e2f",
       "name": "Campfire1+2",
-      "file": "Campfire1+2_182.json",
+      "file": "Campfire1+2_2_182.json",
       "shader_pid": 2424
     },
     {
       "path_id": 1282,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "f3b73fcce1093e44cffe15c9a891b6aa",
-      "name": "Campfires_Normal",
-      "file": "Campfires_Normal_1282.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "b81fee9f49001a51b00f111dde97c373",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 777,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "14cbcabfe3f60c2b8248fa3be47a6f38",
-      "name": "Campfires_MetallicSmoothness",
-      "file": "Campfires_MetallicSmoothness_777.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "c66d90a9151922f4ca9b33b0ff6db82b",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 1089,
+      "file_id": 2,
       "type": "Texture2D",
-      "guid": "1db85e7ed6b52df4b1406fda3373d7b1",
-      "name": "Campfires_AlbedoTransparency",
-      "file": "Campfires_AlbedoTransparency_1089.png",
-      "w": 1024,
-      "h": 1024
+      "guid": "10e74c32b63adabc9399200402a12df8",
+      "error": "'GLTextureSettings' object has no attribute 'get'"
     },
     {
       "path_id": 210,
+      "file_id": 0,
       "type": "MeshFilter",
-      "guid": "58bf7e4b01eb7643889714d369a63a77"
+      "guid": "69731b4a41ac3184d3eac5913ed8f60b"
     },
     {
       "path_id": 1938,
+      "file_id": 2,
       "type": "Mesh",
-      "guid": "3dba5dd57cd98f69d09e186cfb6d5c4f",
+      "guid": "53cf36f988cf666d1f52f68989b93fee",
       "name": "campfire 1",
-      "file": "campfire 1_1938.obj",
+      "file": "campfire 1_2_1938.obj",
       "verts": 825
     },
     {
       "path_id": 61,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "b66bb4af9b124a1ee32ac5778c33cc61"
+      "guid": "cad0ae906bc46bbddc2c2ff91081060f"
     },
     {
       "path_id": 275,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "c552dc7ecc28400319c5c707156d872d"
+      "guid": "7644bcc3054d159aa52945d13412db61"
     },
     {
       "path_id": 3579,
+      "file_id": 1,
       "type": "MonoScript",
-      "guid": "410fb0336fd9dc484a6d3ee361780941"
+      "guid": "c7091edc52764bab22fbea400448cc52"
     },
     {
       "path_id": 268,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "382769468f250c612313cc6f84e3a671"
+      "guid": "5d739fcf7ca8d54d076ebc733f6168ea"
     },
     {
       "path_id": 1202,
+      "file_id": 1,
       "type": "MonoScript",
-      "guid": "5f57d0529e84cba3e92aebe6bc5b5498"
+      "guid": "040f5e95e1ada138a213ac2dd40d8bb4"
     },
     {
       "path_id": 271,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "05ef810f014e988a92603ad450e5e04c"
+      "guid": "7c6aa654a167cb8ecd53575e5ae5489f"
     },
     {
       "path_id": 235,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "d06e4076221481ecf5d235a45f0af8d0"
+      "guid": "f465967bcf65fba0eda919baa645fc9a"
     },
     {
       "path_id": 270,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "5a87dfa724aeeba7d784d13543d80901"
+      "guid": "6682779b6e0cda229bd169af3d1d7e31"
     },
     {
       "path_id": 269,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "1355c42929c5f022c75c9cc637cb6ab2"
+      "guid": "bdc9ff369bca64f784b60137a9b4a230"
     },
     {
       "path_id": 274,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "2f786bf8e647f9784ae3b192ff276010"
+      "guid": "953bfdb50cce327351bea0933d75b798"
     },
     {
       "path_id": 273,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "2fa79beeadef8394a84bd61a0a4527a1"
+      "guid": "54c1979379e2e017b8a9644958cb0bc9"
     },
     {
       "path_id": 272,
+      "file_id": 0,
       "type": "MonoBehaviour",
-      "guid": "0ff87a9af2bcdb7391343c47a3bcfb2b"
+      "guid": "99ae28ef212a21e55762aa9696943e4b"
     },
     {
       "path_id": 136,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "6418285a9b9bc0f2cfa339068a20f660"
+      "guid": "b6ad0784d79df79496b7c5ea29f9df8f"
     },
     {
       "path_id": 66,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "0d1ac98d3762bff7d6d6a267926cd967"
+      "guid": "736e3bc9726c258279ea6532100a4f33"
     },
     {
       "path_id": 137,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "405c2d073eba01eb991b6a63ed26ef76"
+      "guid": "677277aea8b02a101c60242f4d111c36"
     },
     {
       "path_id": 68,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "63fb882c5f8638691cce11e977a93f14"
+      "guid": "2eea4d69e5828b54677f4925ff703027"
     },
     {
       "path_id": 95,
+      "file_id": 0,
       "type": "Transform",
-      "guid": "b0f36acf581abf8f49b100648411f5c3"
+      "guid": "6b23834358a68db96eb71f9c5e39d2dd"
     },
     {
       "path_id": 25,
+      "file_id": 0,
       "type": "GameObject",
-      "guid": "398616141f67e5e00bbb0bd5510bdc2b"
+      "guid": "cee0a1bb9d94b0209ba8ea990cd96b0c"
     },
     {
       "path_id": 219,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "363f81b01eff257834b7194af00c5ae5"
+      "guid": "c85ff9ffe0e282470b91767328eb7e7e"
     },
     {
       "path_id": 236,
+      "file_id": 0,
       "type": "BoxCollider",
-      "guid": "04c4d94c1e9f10d00d5e05a028ca1ea5"
+      "guid": "6c4e8f2b5c753c015c6460edea3e7b82"
     },
     {
       "path_id": 266,
+      "file_id": 0,
       "type": "LightingSettings",
-      "guid": "896ffee4f07eb575bc45e5967c101364"
+      "guid": "a32f17dfc5788614a3b024de7afae591"
     },
     {
       "path_id": 249,
+      "file_id": 0,
       "type": "NavMeshSettings",
-      "guid": "a3e053ae33002fee31b1247afe0c2dec"
+      "guid": "b59d087ab0bc36c7b2859156427c793d"
     },
     {
       "path_id": 248,
+      "file_id": 0,
       "type": "LightmapSettings",
-      "guid": "8ca874c29f820dfccf3eb131075d8be0"
+      "guid": "54b36855361cb40697043306b8f37598"
     },
     {
       "path_id": 240,
+      "file_id": 0,
       "type": "RenderSettings",
-      "guid": "2d35952b77ed6a49d204856940b75491"
+      "guid": "2a0e94539de951f878b66ae12511a6a6"
     }
   ],
   "counts": {
@@ -1741,5 +2027,6 @@
     "NavMeshSettings": 1,
     "LightmapSettings": 1,
     "RenderSettings": 1
-  }
+  },
+  "skipped_meshes": []
 }

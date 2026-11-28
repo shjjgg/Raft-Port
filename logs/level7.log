@@ -69,3 +69,89 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/level7.unity'
 
 $ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/level7.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/refs_intended.json
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/level7.unity docs=361 skipped=0 null_refs=98 size=107KB
+   GameObject         90
+   Transform          90
+   MeshRenderer       47
+   MeshFilter         47
+   BoxCollider        30
+   LODGroup           25
+   MonoBehaviour      17
+   CapsuleCollider    11
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level7 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level7 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 0
+   ('BigAnchor_WaterPress.mat', 'BlockPaint', 6)
+   ('Campfire1+2.mat', 'BlockPaint', 6)
+   ('FloatingLandmarks.mat', 'Vegetation', 4)
+   ('PlasticScrapThatchBarrels.mat', 'Standard', 5)
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7
+[materials] blocks=47 refs=47
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/level7.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/refs_intended.json
+[closure] level7: externals=6 闭包对象 407
+   GameObject               90
+   Transform                90
+   MeshFilter               47
+   MeshRenderer             47
+   BoxCollider              30
+   MonoBehaviour(unreadable) 28
+   LODGroup                 25
+   MonoBehaviour            17
+   Mesh                     14
+   CapsuleCollider          11
+   Material                 4
+   MonoScript               3
+   LightingSettings         1
+   missing                  1
+
+$ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level7
+[export] level7: 397 对象 -> /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7  (14.3 MB)
+   GameObject           90
+   Transform            90
+   MeshRenderer         47
+   MeshFilter           47
+   BoxCollider          30
+   LODGroup             25
+   MonoBehaviour        17
+   Mesh                 14
+   Texture2D            12
+   CapsuleCollider      11
+   Material             4
+   MonoScript           3
+
+$ /opt/python3.12/bin/python3 tools/export_closure.py --data ../Raft/Game/Raft_Data --level level7 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/level7.unity docs=361 skipped=0 null_refs=98 size=107KB
+   GameObject         90
+   Transform          90
+   MeshRenderer       47
+   MeshFilter         47
+   BoxCollider        30
+   LODGroup           25
+   MonoBehaviour      17
+   CapsuleCollider    11
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level7 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level7 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 0
+   ('BigAnchor_WaterPress_2_157.mat', 'BlockPaint', 6)
+   ('Campfire1+2_2_182.mat', 'BlockPaint', 6)
+   ('FloatingLandmarks_2_100.mat', 'Vegetation', 4)
+   ('PlasticScrapThatchBarrels_3_18.mat', 'Standard', 5)
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7
+[materials] mat_blocks=47 mat_refs=47 mesh_blocks=47 mesh_refs=47
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/level7.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level7/refs_intended.json

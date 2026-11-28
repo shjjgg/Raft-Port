@@ -1,5 +1,5 @@
 {
-  "scene": "Assets/ScenesExport/level2/level2/level2",
+  "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level2/level2.unity",
   "docs": 201,
   "skipped": [],
   "counts": {
@@ -16,5 +16,6 @@
     "LightingSettings": 1,
     "MonoBehaviour": 17
   },
-  "null_refs": 54
+  "null_refs": 54,
+  "nan_floats": 0
 }

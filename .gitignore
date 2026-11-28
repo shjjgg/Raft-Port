@@ -32,3 +32,6 @@ logs/*.log
 logs/*.out
 # 系统
 .DS_Store
+
+# 资产分卷（8G，走 GitHub Release scenes-assets，不入库）
+AssetPack/
