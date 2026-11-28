@@ -238,6 +238,7 @@ public static class PortAndroidProbe
     static string DumpScriptGuids()
     {
         var map = new Dictionary<string, string>();
+        var mapId = new Dictionary<string, long>();
         var sb = new StringBuilder("{\n");
         int n = 0;
         foreach (string dll in Directory.GetFiles("Assets/Plugins", "*.dll", SearchOption.AllDirectories))
@@ -255,9 +256,10 @@ public static class PortAndroidProbe
                 try { var c = ms.GetClass(); if (c != null) name = c.Name; } catch { }
                 if (string.IsNullOrEmpty(name) || map.ContainsKey(name)) continue;
                 map[name] = g;
+                mapId[name] = lid;
             }
         }
-        foreach (var kv in map) { sb.Append("  \"" + kv.Key + "\": \"" + kv.Value + "\",\n"); n++; }
+        foreach (var kv in map) { sb.Append("  \"" + kv.Key + "\": {\"g\": \"" + kv.Value + "\", \"i\": " + mapId[kv.Key] + "},\n"); n++; }
         sb.Append("  \"_count\": " + n + "\n}\n");
         Directory.CreateDirectory("Evidence");
         File.WriteAllText("Evidence/script_guids.json", sb.ToString(), new UTF8Encoding(false));

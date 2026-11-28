@@ -65,9 +65,15 @@ def fix_scripts(txt, mp):
         if blk.startswith("--- !u!114 "):
             cls = re.search(r"(?m)^  m_EditorClassIdentifier: *(\S+)\s*$", blk)
             if cls and cls.group(1) in mp:
-                g = mp[cls.group(1)]
+                ent = mp[cls.group(1)]
+                if isinstance(ent, dict):
+                    g, lid = ent.get("g", ""), int(ent.get("i", 11500000) or 11500000)
+                else:
+                    g, lid = ent, 11500000
+                if not g:
+                    continue
                 nb, cnt = re.subn(r"(?m)^  m_Script: \{fileID: 0\}$|(?m)^  m_Script: \{fileID: \d+\}$",
-                                  "  m_Script: {fileID: 11500000, guid: %s, type: 3}" % g, blk, count=1)
+                                  "  m_Script: {fileID: %d, guid: %s, type: 3}" % (lid, g), blk, count=1)
                 if cnt:
                     n += 1
                     blk = nb
@@ -77,7 +83,7 @@ def fix_scripts(txt, mp):
 
 def main():
     lmap = load(LOCAL)
-    smap = load(SCRIPTS)
+    smap = {k: v for k, v in load(SCRIPTS).items() if not k.startswith("_")}
     if not lmap and not smap:
         print("no mapping, skip")
         return 0
