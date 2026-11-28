@@ -1046484,414 +1046484,483 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71666
 MonoBehaviour:
   m_GameObject: {fileID: 15626}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71667
 MonoBehaviour:
   m_GameObject: {fileID: 2596}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71668
 MonoBehaviour:
   m_GameObject: {fileID: 5571}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71669
 MonoBehaviour:
   m_GameObject: {fileID: 1766}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71670
 MonoBehaviour:
   m_GameObject: {fileID: 7119}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71671
 MonoBehaviour:
   m_GameObject: {fileID: 14600}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71672
 MonoBehaviour:
   m_GameObject: {fileID: 11877}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71673
 MonoBehaviour:
   m_GameObject: {fileID: 2224}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71674
 MonoBehaviour:
   m_GameObject: {fileID: 10517}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71675
 MonoBehaviour:
   m_GameObject: {fileID: 2545}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71676
 MonoBehaviour:
   m_GameObject: {fileID: 7246}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71677
 MonoBehaviour:
   m_GameObject: {fileID: 1834}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71678
 MonoBehaviour:
   m_GameObject: {fileID: 12531}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71679
 MonoBehaviour:
   m_GameObject: {fileID: 10730}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71680
 MonoBehaviour:
   m_GameObject: {fileID: 990}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71681
 MonoBehaviour:
   m_GameObject: {fileID: 2705}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71682
 MonoBehaviour:
   m_GameObject: {fileID: 435}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71683
 MonoBehaviour:
   m_GameObject: {fileID: 7597}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71684
 MonoBehaviour:
   m_GameObject: {fileID: 13170}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71685
 MonoBehaviour:
   m_GameObject: {fileID: 1028}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71686
 MonoBehaviour:
   m_GameObject: {fileID: 375}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71687
 MonoBehaviour:
   m_GameObject: {fileID: 7592}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71688
 MonoBehaviour:
   m_GameObject: {fileID: 1511}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71689
 MonoBehaviour:
   m_GameObject: {fileID: 15628}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71690
 MonoBehaviour:
   m_GameObject: {fileID: 15267}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71691
 MonoBehaviour:
   m_GameObject: {fileID: 15004}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71692
 MonoBehaviour:
   m_GameObject: {fileID: 5051}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71693
 MonoBehaviour:
   m_GameObject: {fileID: 547}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71694
 MonoBehaviour:
   m_GameObject: {fileID: 14857}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71695
 MonoBehaviour:
   m_GameObject: {fileID: 14599}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71696
 MonoBehaviour:
   m_GameObject: {fileID: 1092}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71697
 MonoBehaviour:
   m_GameObject: {fileID: 14037}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71698
 MonoBehaviour:
   m_GameObject: {fileID: 14313}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71699
 MonoBehaviour:
   m_GameObject: {fileID: 12245}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71700
 MonoBehaviour:
   m_GameObject: {fileID: 118}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71701
 MonoBehaviour:
   m_GameObject: {fileID: 9345}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71702
 MonoBehaviour:
   m_GameObject: {fileID: 5920}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71703
 MonoBehaviour:
   m_GameObject: {fileID: 10815}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71704
 MonoBehaviour:
   m_GameObject: {fileID: 12686}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71705
 MonoBehaviour:
   m_GameObject: {fileID: 12228}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71706
 MonoBehaviour:
   m_GameObject: {fileID: 12227}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71707
 MonoBehaviour:
   m_GameObject: {fileID: 12226}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71708
 MonoBehaviour:
   m_GameObject: {fileID: 12224}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71709
 MonoBehaviour:
   m_GameObject: {fileID: 12223}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71710
 MonoBehaviour:
   m_GameObject: {fileID: 12225}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71711
 MonoBehaviour:
   m_GameObject: {fileID: 11765}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71712
 MonoBehaviour:
   m_GameObject: {fileID: 12465}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71713
 MonoBehaviour:
   m_GameObject: {fileID: 449}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71714
 MonoBehaviour:
   m_GameObject: {fileID: 7059}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71715
 MonoBehaviour:
   m_GameObject: {fileID: 16005}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71716
 MonoBehaviour:
   m_GameObject: {fileID: 14498}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71717
 MonoBehaviour:
   m_GameObject: {fileID: 8479}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71718
 MonoBehaviour:
   m_GameObject: {fileID: 7941}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71719
 MonoBehaviour:
   m_GameObject: {fileID: 7759}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &71720
 MonoBehaviour:
   m_GameObject: {fileID: 2744}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: TextMeshPro
 --- !u!114 &71721
 MonoBehaviour:
   m_GameObject: {fileID: 2745}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: TextMeshPro
 --- !u!114 &71722
 MonoBehaviour:
   m_GameObject: {fileID: 2746}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: TextMeshPro
 --- !u!114 &71723
 MonoBehaviour:
   m_GameObject: {fileID: 12599}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: TextMeshPro
 --- !u!114 &71724
 MonoBehaviour:
   m_GameObject: {fileID: 12600}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: TextMeshPro
 --- !u!114 &71725
 MonoBehaviour:
   m_GameObject: {fileID: 12601}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: TextMeshPro
 --- !u!114 &71726
 MonoBehaviour:
   m_GameObject: {fileID: 36}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshSurface
 --- !u!114 &71727
 MonoBehaviour:
   m_GameObject: {fileID: 6580}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshLink
 --- !u!114 &71728
 MonoBehaviour:
   m_GameObject: {fileID: 12373}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshLink
 --- !u!114 &71729
 MonoBehaviour:
   m_GameObject: {fileID: 9596}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshLink
 --- !u!114 &71730
 MonoBehaviour:
   m_GameObject: {fileID: 14748}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshLink
 --- !u!114 &71731
 MonoBehaviour:
   m_GameObject: {fileID: 15684}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshLink
 --- !u!114 &71732
 MonoBehaviour:
   m_GameObject: {fileID: 14011}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshLink
 --- !u!114 &71733
 MonoBehaviour:
   m_GameObject: {fileID: 11874}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Water
 --- !u!114 &71734
 MonoBehaviour:
   m_GameObject: {fileID: 13297}
@@ -1048018,6 +1048087,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &71773
 MonoBehaviour:
   m_GameObject: {fileID: 2263}
@@ -1049046,6 +1049116,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &71856
 MonoBehaviour:
   m_GameObject: {fileID: 12041}
@@ -1049365,6 +1049436,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &71880
 MonoBehaviour:
   m_GameObject: {fileID: 10407}
@@ -1052234,6 +1052306,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &72076
 MonoBehaviour:
   m_GameObject: {fileID: 2822}
@@ -1054855,6 +1054928,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &72338
 MonoBehaviour:
   m_GameObject: {fileID: 2263}
@@ -1075128,6 +1075202,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &72966
 MonoBehaviour:
   m_GameObject: {fileID: 15914}
@@ -1075198,6 +1075273,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &72973
 MonoBehaviour:
   m_GameObject: {fileID: 7765}
@@ -1077350,18 +1077426,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Localize
 --- !u!114 &73013
 MonoBehaviour:
   m_GameObject: {fileID: 2746}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Localize
 --- !u!114 &73014
 MonoBehaviour:
   m_GameObject: {fileID: 2744}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Localize
 --- !u!114 &73015
 MonoBehaviour:
   m_GameObject: {fileID: 13299}
@@ -1077415,6 +1077494,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73019
 MonoBehaviour:
   m_GameObject: {fileID: 7765}
@@ -1077767,6 +1077847,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73048
 MonoBehaviour:
   m_GameObject: {fileID: 5990}
@@ -1083466,6 +1083547,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73294
 MonoBehaviour:
   m_GameObject: {fileID: 5264}
@@ -1085169,12 +1085251,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73379
 MonoBehaviour:
   m_GameObject: {fileID: 3144}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73380
 MonoBehaviour:
   m_GameObject: {fileID: 14059}
@@ -1085314,6 +1085398,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73386
 MonoBehaviour:
   m_GameObject: {fileID: 9242}
@@ -1089408,6 +1089493,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: MicroSplatTerrain
 --- !u!114 &73695
 MonoBehaviour:
   m_GameObject: {fileID: 16116}
@@ -1089979,6 +1090065,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: Decal
 --- !u!114 &73738
 MonoBehaviour:
   m_GameObject: {fileID: 1115}

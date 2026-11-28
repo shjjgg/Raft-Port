@@ -136299,6 +136299,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshSurface
 --- !u!114 &10791
 MonoBehaviour:
   m_GameObject: {fileID: 3}
@@ -136429,6 +136430,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: MicroSplatTerrain
 --- !u!114 &10802
 MonoBehaviour:
   m_GameObject: {fileID: 32}

@@ -28791,13 +28791,6 @@
     "type": "TerrainData"
   },
   {
-    "from": 12626,
-    "to_guid": "331afebd461ef2b5e3e25804314e1dff",
-    "to_file_id": 1,
-    "to_path_id": 1835,
-    "type": "MonoScript"
-  },
-  {
     "from": 12628,
     "to_guid": "16a8ba4a41f6f54c53a6481359be5d33",
     "to_file_id": 3,
@@ -28817,13 +28810,6 @@
     "to_file_id": 4,
     "to_path_id": 7321,
     "type": "MonoBehaviour"
-  },
-  {
-    "from": 12637,
-    "to_guid": "22c1cc5262216626c62317aab9b505fd",
-    "to_file_id": 1,
-    "to_path_id": 1488,
-    "type": "MonoScript"
   },
   {
     "from": 12638,

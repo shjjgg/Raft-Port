@@ -231,6 +231,39 @@ public static class PortAndroidProbe
         return "{\"mapped\":" + map.Count + ",\"rewritten\":" + n + ",\"reimported\":" + touched.Count + "}";
     }
 
+    // 外部 dll（PlayerInput/TMP/MicroSplat…）里的组件，其 MonoScript guid 由 Unity 导入
+    // dll 时分配，仓库里无从预知；导出阶段只能把类名写进 m_EditorClassIdentifier 占位。
+    // 这里在编辑器里把「类名 -> MonoScript guid」导出来，交给下一轮构建前的
+    // tools/prebuild_fix_refs.py 在 Unity 启动前回填。
+    static string DumpScriptGuids()
+    {
+        var map = new Dictionary<string, string>();
+        var sb = new StringBuilder("{\n");
+        int n = 0;
+        foreach (string dll in Directory.GetFiles("Assets/Plugins", "*.dll", SearchOption.AllDirectories))
+        {
+            UnityEngine.Object[] objs;
+            try { objs = AssetDatabase.LoadAllAssetsAtPath(dll); }
+            catch { continue; }
+            foreach (var o in objs)
+            {
+                var ms = o as MonoScript;
+                if (ms == null) continue;
+                string g; long lid;
+                if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(ms, out g, out lid)) continue;
+                string name = ms.name;
+                try { var c = ms.GetClass(); if (c != null) name = c.Name; } catch { }
+                if (string.IsNullOrEmpty(name) || map.ContainsKey(name)) continue;
+                map[name] = g;
+            }
+        }
+        foreach (var kv in map) { sb.Append("  \"" + kv.Key + "\": \"" + kv.Value + "\",\n"); n++; }
+        sb.Append("  \"_count\": " + n + "\n}\n");
+        Directory.CreateDirectory("Evidence");
+        File.WriteAllText("Evidence/script_guids.json", sb.ToString(), new UTF8Encoding(false));
+        return "{\"dll_scripts\":" + n + "}";
+    }
+
     public static void Run()
     {
         string res;
@@ -241,6 +274,8 @@ public static class PortAndroidProbe
             AssetDatabase.Refresh();
             string audit = AuditAssets(scenes);
             string fix = FixRefLocalIds(scenes);
+            string scripts = DumpScriptGuids();
+            fix = fix.Substring(0, fix.Length - 1) + ",\"scripts\":" + scripts + "}";
             AssetDatabase.Refresh();
             EditorBuildSettings.scenes = System.Array.ConvertAll(scenes,
                 p => new EditorBuildSettingsScene(p, true));

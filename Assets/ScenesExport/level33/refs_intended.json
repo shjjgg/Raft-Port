@@ -59059,41 +59059,6 @@
     "type": "TerrainData"
   },
   {
-    "from": 21857,
-    "to_guid": "30678c00f131ccf2803bc64deceb289e",
-    "to_file_id": 1,
-    "to_path_id": 2318,
-    "type": "MonoScript"
-  },
-  {
-    "from": 21858,
-    "to_guid": "30678c00f131ccf2803bc64deceb289e",
-    "to_file_id": 1,
-    "to_path_id": 2318,
-    "type": "MonoScript"
-  },
-  {
-    "from": 21859,
-    "to_guid": "30678c00f131ccf2803bc64deceb289e",
-    "to_file_id": 1,
-    "to_path_id": 2318,
-    "type": "MonoScript"
-  },
-  {
-    "from": 21860,
-    "to_guid": "30678c00f131ccf2803bc64deceb289e",
-    "to_file_id": 1,
-    "to_path_id": 2318,
-    "type": "MonoScript"
-  },
-  {
-    "from": 21861,
-    "to_guid": "f39ecc96caf28d94df48ae7a6839a59b",
-    "to_file_id": 1,
-    "to_path_id": 1835,
-    "type": "MonoScript"
-  },
-  {
     "from": 21868,
     "to_guid": "ca29af77933090882c27f9e7dba4a637",
     "to_file_id": 7,
@@ -59183,13 +59148,6 @@
     "to_file_id": 7,
     "to_path_id": 24241,
     "type": "MonoBehaviour"
-  },
-  {
-    "from": 21897,
-    "to_guid": "5e42698b26c278f399f50c8b80149950",
-    "to_file_id": 1,
-    "to_path_id": 1488,
-    "type": "MonoScript"
   },
   {
     "from": 21899,

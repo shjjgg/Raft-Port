@@ -283438,30 +283438,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &20809
 MonoBehaviour:
   m_GameObject: {fileID: 2807}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &20810
 MonoBehaviour:
   m_GameObject: {fileID: 2809}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &20811
 MonoBehaviour:
   m_GameObject: {fileID: 2810}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &20812
 MonoBehaviour:
   m_GameObject: {fileID: 80}
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: NavMeshSurface
 --- !u!114 &20813
 MonoBehaviour:
   m_GameObject: {fileID: 8}
@@ -284124,6 +284129,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 0}
   m_Name: ''
+  m_EditorClassIdentifier: MicroSplatTerrain
 --- !u!114 &20857
 MonoBehaviour:
   m_GameObject: {fileID: 2480}

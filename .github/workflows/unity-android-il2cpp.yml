@@ -124,6 +124,15 @@ jobs:
           # 只注入部分关卡时其余关卡引用必然悬空，用 --skip-dangling 只校验 meta 唯一性
           python3 tools/verify_guid_closure.py --strict --skip-dangling | tail -20
 
+      # 必须在 Unity 启动前回填：ModelImporter 的 localId 与 dll 内 MonoScript 的 guid
+      # 都只能从上一轮 CI 的 Evidence 里取，而"在 Build 方法里改源文件 + ImportAsset"
+      # 实测无效（大场景重导异步，Build 仍读 Library 旧序列化）。
+      - name: 构建前回填引用（Unity 启动前）
+        run: |
+          python3 tools/prebuild_fix_refs.py
+          echo "level0 MeshFilter 已固化: $(grep -ac 'm_Mesh: {fileID: -' Assets/ScenesExport/level0/level0.unity || echo 0)"
+          echo "level0 m_Script 带 guid: $(grep -ac 'm_Script: {fileID: 11500000, guid:' Assets/ScenesExport/level0/level0.unity || echo 0)"
+
       - name: 许可注入自检（只打印形态，不打印内容）
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}

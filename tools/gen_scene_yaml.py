@@ -65,6 +65,13 @@ def read_mono(o, env, keys, name2idx, base_idx):
         tree = {"m_GameObject": {"m_FileID": 0, "m_PathID": 0}, "m_Enabled": 1, "m_Name": ""}
     if guid:
         tree["m_Script"] = {"__script_guid": guid}
+    else:
+        # 外部 dll 里的组件（PlayerInput/TMP/MicroSplat 等）其 MonoScript guid
+        # 由 Unity 导入 dll 时分配，我们预先无法得知。这里把 m_Script 置零，
+        # 并把类名写进 m_EditorClassIdentifier 作为占位，供构建前脚本按
+        # Evidence/script_guids.json 回填。
+        tree["m_Script"] = {"m_FileID": 0, "m_PathID": 0}
+        tree["m_EditorClassIdentifier"] = cls if cls else ""
     tree["__class"] = cls
     return tree, cls, guid
 

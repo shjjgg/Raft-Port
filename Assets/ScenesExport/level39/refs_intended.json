@@ -4291,32 +4291,11 @@
     "type": "TerrainData"
   },
   {
-    "from": 1481,
-    "to_guid": "70fc0dee48e2f76dbfd5eadf3622c71e",
-    "to_file_id": 1,
-    "to_path_id": 2318,
-    "type": "MonoScript"
-  },
-  {
-    "from": 1482,
-    "to_guid": "f5ae15f8283a1bb046526c6cc7b32e87",
-    "to_file_id": 1,
-    "to_path_id": 1835,
-    "type": "MonoScript"
-  },
-  {
     "from": 1487,
     "to_guid": "cbdafed6d1d2bb54eb7e176950820a35",
     "to_file_id": 4,
     "to_path_id": 1149,
     "type": "MonoBehaviour"
-  },
-  {
-    "from": 1489,
-    "to_guid": "720feb41c8951d209513a8a0ac1f98a9",
-    "to_file_id": 1,
-    "to_path_id": 1488,
-    "type": "MonoScript"
   },
   {
     "from": 1490,
