@@ -107,7 +107,6 @@ jobs:
 
       - name: Build Android (GameCI unity-builder)
         id: build
-        continue-on-error: true
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -124,7 +123,6 @@ jobs:
           androidExportType: androidPackage
           androidSymbolType: none
           androidTargetSdkVersion: ${{ env.TARGET_SDK }}
-          androidMinSdkVersion: ${{ env.MIN_SDK }}
 
       - name: 产物与日志
         if: always()

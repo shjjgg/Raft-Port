@@ -40,7 +40,9 @@ public static class PortAndroidProbe
                 scenes = new[] { "Assets/ScenesExport/level2/level2.unity" },
                 locationPathName = "Builds/android/raft.apk",
                 target = BuildTarget.Android,
-                options = BuildOptions.Development | BuildOptions.AllowDebugging | BuildOptions.DetailedBuildReport,
+                // 不用 Development/AllowDebugging：调试态会带 debugger 与空引用/越界检查，
+                // 撑大 il2cpp 代码段，触发 aarch64 CALL26 分支溢出（#16 链接失败）。
+                options = BuildOptions.DetailedBuildReport,
             });
             var s = rep.summary;
             res = "{\"result\":\"" + s.result + "\",\"errors\":" + s.totalErrors
