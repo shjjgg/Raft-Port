@@ -147,11 +147,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Library
-          key: unity-library-v2-${{ vars.ASSET_PACK_TAG || 'noassets' }}-${{ hashFiles('Assets/**/*.meta','Assets/**/*.cs','Assets/**/*.shader','Packages/packages-lock.json','ProjectSettings/**') }}
+          # v3：v2 的 restore-key 把任何旧 Library 都恢复了，导致注入进来的 png/obj
+          # 被"已导入"的旧 ArtifactDatabase 判定跳过导入 —— 资产在、导入产物不在，
+          # 打包时引用全被序列化成 {fileID:0, guid:全0}（实测 3765 个 MeshFilter 全空）。
+          key: unity-library-v3-${{ vars.ASSET_PACK_TAG || 'noassets' }}-${{ hashFiles('Assets/**/*.meta','Assets/**/*.cs','Assets/**/*.shader','Packages/packages-lock.json','ProjectSettings/**') }}
           restore-keys: |
-            unity-library-v2-${{ vars.ASSET_PACK_TAG || 'noassets' }}-
-            unity-library-v2-
-            unity-library-
+            unity-library-v3-${{ vars.ASSET_PACK_TAG || 'noassets' }}-
 
       - name: Build Android (GameCI unity-builder)
         id: build
