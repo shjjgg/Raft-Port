@@ -39,3 +39,4 @@ AssetPack/
 # 「meta 存在、资产缺失」的孤儿，Unity 逐个重扫会把导入线程卡死
 Assets/ScenesExport/**/*.obj.meta
 Assets/ScenesExport/**/*.png.meta
+Assets/StreamingAssets/**

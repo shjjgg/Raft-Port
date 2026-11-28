@@ -116,8 +116,10 @@ jobs:
           if ls AssetPack/*.part* >/dev/null 2>&1; then
             cat AssetPack/*.part* | tar -xf - -C .
           else
-            cat AssetPack/*.tar | tar -xf - -C .
+            # 同 tag 下可能有多个独立 tar（core 资产 / StreamingAssets 音频），不能拼成一个流
+            for f in AssetPack/*.tar; do echo "解包 $f"; tar -xf "$f" -C .; done
           fi
+          echo "StreamingAssets: $(ls Assets/StreamingAssets 2>/dev/null | wc -l) 项, $(du -sh Assets/StreamingAssets 2>/dev/null | cut -f1)"
           echo "注入本体: $(find Assets/ScenesExport -name '*.png' -o -name '*.obj' | wc -l)  注入 meta: $(find Assets/ScenesExport -name '*.png.meta' -o -name '*.obj.meta' | wc -l)  场景: $(ls Assets/ScenesExport/level*/*.unity 2>/dev/null | wc -l)"
           # 只注入部分关卡时其余关卡引用必然悬空，用 --skip-dangling 只校验 meta 唯一性
           python3 tools/verify_guid_closure.py --strict --skip-dangling | tail -20
