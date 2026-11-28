@@ -201,6 +201,7 @@ public static class PortAndroidProbe
         sb.Append("  \"_count\": " + map.Count + "\n}\n");
         Directory.CreateDirectory("Evidence");
         File.WriteAllText("Evidence/asset_localids.json", sb.ToString(), new UTF8Encoding(false));
+        var touched = new List<string>();
         var files = new List<string>(scenes);
         files.AddRange(Directory.GetFiles("Assets/ScenesExport", "*.mat", SearchOption.AllDirectories));
         int n = 0;
@@ -216,9 +217,18 @@ public static class PortAndroidProbe
                 n++;
                 return "{fileID: " + lid + ", guid: " + m.Groups[2].Value + ", type: 3}";
             });
-            if (nb != txt) File.WriteAllText(f, nb);
+            if (nb != txt) { File.WriteAllText(f, nb); touched.Add(f); }
         }
-        return "{\"mapped\":" + map.Count + ",\"rewritten\":" + n + "}";
+        // 只调用 Refresh 不够：大场景（level0 11.6MB）重导是异步的，Build 读到的还是
+        // Library 里的旧序列化（fileID 4300000）。逐个 ImportAsset 强制同步重导后再 Build。
+        foreach (string f in touched)
+        {
+            string rel = f.Replace("\\", "/");
+            AssetDatabase.ImportAsset(rel, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+        }
+        AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+        AssetDatabase.SaveAssets();
+        return "{\"mapped\":" + map.Count + ",\"rewritten\":" + n + ",\"reimported\":" + touched.Count + "}";
     }
 
     public static void Run()

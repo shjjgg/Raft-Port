@@ -185,6 +185,6 @@ jobs:
           name: raft-android-${{ github.run_number }}
           path: |
             Builds/android/**
-            Evidence/android_probe.json
+            Evidence/*.json
             logs/**
           if-no-files-found: warn
