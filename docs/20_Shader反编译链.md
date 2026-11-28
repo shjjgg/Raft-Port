@@ -38,3 +38,25 @@ cbuffer UnityPerCamera : register(b1) { float _Time : packoffset(c0); };
 - 148 个 DXBC 容器里，`ISGN` 全部一致（都是 `POSITION/TANGENT/NORMAL/TEXCOORD×4/COLOR`），说明
   **我抽到的 74 个容器属于同一段 stage 流**，不是"VS+PS 各 74"。要按 `compressedLengths` 的第二层正确切分
   stage 流，否则批量反编译会把 VS 当 PS 解。这是当前批次 82/148 这个数字不可信的原因，暂时只看两个样本。
+
+## 批量结果（修正后）
+
+第一次批量得到的「82/148」不成立，原因是阶段判定写错：我按指令形态猜 VS/PS，结果 148 个容器全判成 Fragment。
+判定必须用**输入签名的语义名**：
+
+```
+POSITION/TANGENT/NORMAL/TEXCOORD…  → Vertex（51 个）
+SV_Position + TEXCOORD…            → Fragment（23 个）
+```
+
+改对之后又暴露第二个卡点：PS 里的 `sample` 指令让反编译器 `CreateTextureLoadOutputNode` 抛空引用，
+因为 RDEF 里只有 cbuffer、没有 sampler/texture 绑定。补上 16 组 `_s{i}` / `_t{i}` 绑定后：
+
+**148/148 全部反编译成功**，产出 `Evidence/HLSL/`（150 个文件，824 KB）。
+
+## 输出里已知的脏东西（下一步要清洗）
+
+- `Texture2D<float> $Globals;` 这类行：cbuffer 名字被同时当成贴图声明，是合成 RDEF 的副作用。
+- 贴图名是占位 `_t3` / `_t4`，不是真名 —— Unity 的 `m_TextureParams` 我这边读出来是空的，
+  真名要从 Shader 的 `m_PropInfo` + 材质属性表反推，暂不编造。
+- `_pad` 垫底变量会出现在 cbuffer 里，汇编成 ShaderLab 前必须删掉（它只是为了让反编译器不崩）。

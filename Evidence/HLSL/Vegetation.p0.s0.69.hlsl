@@ -1,5 +1,10 @@
 float _pad[12];
-float _LightColor0;
+float _UVSwitch;
+float _XMultiplier;
+float _YMultiplier;
+float _ZMultiplier;
+float _GreenChannelMultiply;
+float _RedChannelMultiply;
 
 cbuffer UnityPerCamera : register(b1)
 {
@@ -7,46 +12,27 @@ cbuffer UnityPerCamera : register(b1)
 	float _pad[9] : packoffset(c0);
 };
 
-cbuffer UnityLighting : register(b2)
+cbuffer UnityPerDraw : register(b2)
 {
-	float _WorldSpaceLightPos0 : packoffset(c0);
-	float _pad[48] : packoffset(c0);
+	float _pad[11];
 };
 
-cbuffer UnityReflectionProbes : register(b3)
+cbuffer UnityPerFrame : register(b3)
 {
-	float unity_SpecCube0_BoxMax : packoffset(c0);
-	float _pad[8] : packoffset(c0);
-	float unity_SpecCube0_BoxMin : packoffset(c1);
-	float unity_SpecCube0_ProbePosition : packoffset(c2);
-	float unity_SpecCube0_HDR : packoffset(c3);
-	float unity_SpecCube1_BoxMax : packoffset(c4);
-	float unity_SpecCube1_BoxMin : packoffset(c5);
+	float _pad[23];
 };
 
-cbuffer UnityProbeVolume : register(b4)
-{
-	float unity_ProbeVolumeParams : packoffset(c0);
-	float _pad[7] : packoffset(c0);
-	float unity_ProbeVolumeWorldToObject : packoffset(c1);
-	float unity_ProbeVolumeSizeInv : packoffset(c5);
-	float unity_ProbeVolumeMin : packoffset(c6);
-};
-
-struct PS_IN
+struct VS_IN
 {
 	float4 position : POSITION;
 	float4 tangent : TANGENT;
 	float3 normal : NORMAL;
 	float4 texcoord : TEXCOORD;
-	float4 texcoord1 : TEXCOORD1;
-	float4 texcoord2 : TEXCOORD2;
-	float4 texcoord3 : TEXCOORD3;
 	float4 color : COLOR;
 	uint sv_instanceid : SV_InstanceID;
 };
 
-struct PS_OUT
+struct VS_OUT
 {
 	float4 sv_position : SV_Position;
 	float3 texcoord1 : TEXCOORD1;
@@ -57,9 +43,9 @@ struct PS_OUT
 	uint sv_instanceid : SV_InstanceID;
 };
 
-PS_OUT main(PS_IN i)
+VS_OUT main(VS_IN i)
 {
-	PS_OUT o;
+	VS_OUT o;
 
 	int t2 = i.sv_instanceid + asint(_uCB6_0.x);
 	int t18 = t2 * 8;
@@ -82,7 +68,7 @@ PS_OUT main(PS_IN i)
 	float t16 = _uCB7_3[t6].w * i.position.w + t17.w;
 	o.texcoord1.z = -(_uCB5_9.z * (t11.x + _uCB7_3[t18].x) + (t11.y + _uCB7_3[t18].y) * _uCB5_10.z + _uCB5_11.z * (t11.z + _uCB7_3[t18].z) + _uCB5_12.z * (t17.w + _uCB7_3[t18].w));
 	if (_pad[5].z != 0) {
-		float3 t19 = normalize(-t13 * _WorldSpaceLightPos0.w + _WorldSpaceLightPos0.xyz);
+		float3 t19 = normalize(-t13 * _pad[0].w + _pad[0].xyz);
 		float t20 = dot(t0, t19);
 		float t21 = sqrt(-t20 * t20 + 1) * _pad[5].z;
 		t13 = t13 - t0 * t21;

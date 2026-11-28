@@ -43,7 +43,7 @@ def input_semantics(data):
 def stage_of(dxbc):
     data = Path(dxbc).read_bytes()
     sem = input_semantics(data)
-    sysnames = {n for n, v in sem if v}
+    sysnames = {n for n, _ in sem}
     if sysnames & {"SV_VertexID", "SV_InstanceID"}:
         return "Vertex"
     if "SV_Position" in sysnames:

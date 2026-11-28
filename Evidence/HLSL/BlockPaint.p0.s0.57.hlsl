@@ -1,58 +1,42 @@
 float _pad[13];
-float _LightColor0;
-float _Normal_ST;
-float _Diffuse_ST;
-float _MetallicRPaintMaskGSmoothnessA_ST;
-float _TriplanarFalloff;
-float _PaintMaskOverride;
-float _Emission_ST;
-float _EmissionMultiplier;
-float _Cutoff;
+float _UV_VertexPos_Switch;
+float _UVSwitch;
+float _XMultiplier;
+float _YMultiplier;
+float _ZMultiplier;
+float _GreenChannelMultiply;
+float _RedChannelMultiply;
+float _texcoord_ST;
 
 cbuffer UnityPerCamera : register(b1)
 {
-	float _pad[9];
+	float _Time : packoffset(c0);
+	float _pad[9] : packoffset(c0);
 };
 
-cbuffer UnityLighting : register(b2)
+cbuffer UnityPerDraw : register(b2)
 {
-	float _WorldSpaceLightPos0 : packoffset(c0);
-	float _pad[48] : packoffset(c0);
+	float _pad[11] : packoffset(c0);
+	float unity_WorldTransformParams : packoffset(c9);
 };
 
-cbuffer UnityReflectionProbes : register(b3)
+cbuffer UnityPerFrame : register(b3)
 {
-	float unity_SpecCube0_BoxMax : packoffset(c0);
-	float _pad[8] : packoffset(c0);
-	float unity_SpecCube0_BoxMin : packoffset(c1);
-	float unity_SpecCube0_ProbePosition : packoffset(c2);
-	float unity_SpecCube0_HDR : packoffset(c3);
-	float unity_SpecCube1_BoxMax : packoffset(c4);
-	float unity_SpecCube1_BoxMin : packoffset(c5);
-	float unity_SpecCube1_ProbePosition : packoffset(c6);
-	float unity_SpecCube1_HDR : packoffset(c7);
+	float _pad[23] : packoffset(c0);
+	float unity_MatrixVP : packoffset(c17);
 };
 
-cbuffer UnityProbeVolume : register(b4)
-{
-	float unity_ProbeVolumeParams : packoffset(c0);
-	float _pad[7] : packoffset(c0);
-};
-
-struct PS_IN
+struct VS_IN
 {
 	float4 position : POSITION;
 	float4 tangent : TANGENT;
 	float3 normal : NORMAL;
 	float4 texcoord : TEXCOORD;
-	float4 texcoord1 : TEXCOORD1;
-	float4 texcoord2 : TEXCOORD2;
-	float4 texcoord3 : TEXCOORD3;
 	float4 color : COLOR;
 	uint sv_instanceid : SV_InstanceID;
 };
 
-struct PS_OUT
+struct VS_OUT
 {
 	float4 sv_position : SV_Position;
 	float2 texcoord : TEXCOORD;
@@ -64,14 +48,14 @@ struct PS_OUT
 	uint sv_instanceid : SV_InstanceID;
 };
 
-PS_OUT main(PS_IN i)
+VS_OUT main(VS_IN i)
 {
-	PS_OUT o;
+	VS_OUT o;
 
-	int t0 = i.sv_instanceid + asint(unity_ProbeVolumeParams.x);
+	int t0 = i.sv_instanceid + asint(_uCB4_0.x);
 	int t1 = t0 * 8;
 	float3 t2 = _uCB5_0[t1].xyz * i.tangent.x + i.tangent.y * _uCB5_1[t1].xyz + _uCB5_2[t1].xyz * i.tangent.z;
-	float t3 = 2 * sin(6.28318548 * ((_pad[0].y * _uCB7_7[t1].y + lerp(lerp(i.texcoord.x, i.texcoord.y, _pad[4].y), i.position.y, _pad[4].x) + 1000 * length(float3(_uCB5_0[t1].x, _uCB5_1[t1].x, _uCB5_2[t1].x))) * _uCB7_6[t1].y)) - 1;
+	float t3 = 2 * sin(6.28318548 * ((_Time.y * _uCB7_7[t1].y + lerp(lerp(i.texcoord.x, i.texcoord.y, _pad[4].y), i.position.y, _pad[4].x) + 1000 * length(float3(_uCB5_0[t1].x, _uCB5_1[t1].x, _uCB5_2[t1].x))) * _uCB7_6[t1].y)) - 1;
 	float3 t4 = t3 * float3(_pad[5].x, _pad[4].zw);
 	float3 t5 = (t4.yzx * i.color.y * _pad[5].y + t4.yzx * i.color.x * _pad[5].z) + i.position.xyz;
 	int t6 = 7 * t0;
@@ -82,7 +66,7 @@ PS_OUT main(PS_IN i)
 	float3 t11 = float3(dot(i.normal, _uCB5_5[t1].xyz), dot(i.normal, _uCB5_6[t1].xyz), dot(i.normal, _uCB5_4[t1].xyz));
 	float t12 = normalize(t11).z * normalize(t11).z - normalize(t11).x * normalize(t11).x;
 	float4 t13 = normalize(t11).xyzz * normalize(t11).zxzy;
-	o.sv_position = _uCB3_17 * t10.x + t10.y * _uCB3_18 + _uCB3_19 * t10.z + _uCB3_20 * t10.w;
+	o.sv_position = _pad[17] * t10.x + t10.y * _pad[18] + _pad[19] * t10.z + _pad[20] * t10.w;
 	o.texcoord = i.texcoord.xy * _pad[12].xy + _pad[12].zw;
 	o.texcoord1 = float4(normalize(t2.xzy).x, (normalize(t11).x * normalize(t2.xzy).y - normalize(t2.xzy).z * normalize(t11).y) * t7, normalize(t11).z, _uCB5_3[t1].x * i.position.w + t9.x);
 	o.texcoord2 = float4(normalize(t2.xzy).z, (normalize(t11).y * normalize(t2.xzy).x - normalize(t2.xzy).y * normalize(t11).z) * t7, normalize(t11).x, _uCB5_3[t1].y * i.position.w + t9.y);

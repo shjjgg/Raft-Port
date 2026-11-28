@@ -1,0 +1,124 @@
+float _pad[12];
+float _LightColor0;
+float _Normal_ST;
+float _Diffuse_ST;
+float _ShimmerColor;
+float _MetallicRSmoothnessA_ST;
+float _Cutoff;
+
+cbuffer UnityPerCamera : register(b1)
+{
+	float _Time : packoffset(c0);
+	float _pad[9] : packoffset(c0);
+	float _WorldSpaceCameraPos : packoffset(c4);
+};
+
+cbuffer UnityLighting : register(b2)
+{
+	float _WorldSpaceLightPos0 : packoffset(c0);
+	float _pad[48] : packoffset(c0);
+	float unity_OcclusionMaskSelector : packoffset(c46);
+};
+
+cbuffer UnityReflectionProbes : register(b3)
+{
+	float unity_SpecCube0_BoxMax : packoffset(c0);
+	float _pad[8] : packoffset(c0);
+	float unity_SpecCube0_BoxMin : packoffset(c1);
+	float unity_SpecCube0_ProbePosition : packoffset(c2);
+	float unity_SpecCube0_HDR : packoffset(c3);
+	float unity_SpecCube1_BoxMax : packoffset(c4);
+	float unity_SpecCube1_BoxMin : packoffset(c5);
+	float unity_SpecCube1_ProbePosition : packoffset(c6);
+	float unity_SpecCube1_HDR : packoffset(c7);
+};
+
+cbuffer UnityProbeVolume : register(b4)
+{
+	float unity_ProbeVolumeParams : packoffset(c0);
+	float _pad[7] : packoffset(c0);
+	float unity_ProbeVolumeWorldToObject : packoffset(c1);
+	float unity_ProbeVolumeSizeInv : packoffset(c5);
+	float unity_ProbeVolumeMin : packoffset(c6);
+};
+
+SamplerState _s0;
+SamplerState _s1;
+SamplerState _s2;
+SamplerState _s3;
+SamplerState _s4;
+SamplerState _s5;
+Texture2D<float> $Globals;
+Texture2D<float> UnityPerCamera;
+Texture2D<float> UnityLighting;
+Texture2D<float> _t3;
+Texture3D<float> _t4;
+TextureCube<float> _t5;
+
+struct PS_IN
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+	float texcoord5 : TEXCOORD5;
+	float3 texcoord1 : TEXCOORD1;
+	float3 texcoord2 : TEXCOORD2;
+	float3 texcoord3 : TEXCOORD3;
+	float3 texcoord4 : TEXCOORD4;
+	float3 texcoord6 : TEXCOORD6;
+	float4 texcoord7 : TEXCOORD7;
+};
+
+float4 main(PS_IN i) : SV_Target
+{
+	float2 t4 = i.texcoord * _pad[10].xy + _pad[10].zw;
+	float3 t0 = _WorldSpaceLightPos0.xyz - i.texcoord4;
+	float t1 = 1 / length(t0);
+	float3 t5 = t0 * t1;
+	float3 t2 = _pad[4].xyz - i.texcoord4;
+	float3 t6 = normalize(t2);
+	float2 t3 = 2 * float2($Globals.Sample(_s3, t4).x * $Globals.Sample(_s3, t4).w, $Globals.Sample(_s3, t4).y) - 1;
+	float t7 = sqrt(1 - min(dot(t3, t3), 1));
+	float3 t8 = UnityPerCamera.Sample(_s4, i.texcoord * _pad[11].xy + _pad[11].zw).xyz;
+	float2 t9 = UnityLighting.Sample(_s5, i.texcoord * _uCB0_13.xy + _uCB0_13.zw).xw;
+	clip(UnityPerCamera.Sample(_s4, i.texcoord * _pad[11].xy + _pad[11].zw).w - _uCB0_14.x);
+	float3 t10 = _pad[2].xyz * i.texcoord4.x + i.texcoord4.y * _pad[3].xyz + _pad[4].xyz * i.texcoord4.z + _pad[5].xyz;
+	float t11 = saturate(lerp(t2.x * _uCB4_9.z + t2.y * _uCB4_10.z + t2.z * _uCB4_11.z, length(i.texcoord4 - _uCB3_25.xyz), _uCB3_25.w) * _uCB3_24.z + _uCB3_24.w);
+	float4 t12;
+	if (_uCB5_0.x == 1) {
+		float3 t13 = ((_uCB5_0.y == 1 ? _uCB5_1.xyz * i.texcoord4.x + i.texcoord4.y * _uCB5_2.xyz + _uCB5_3.xyz * i.texcoord4.z + _uCB5_4.xyz : i.texcoord4) - _uCB5_6.xyz) * _uCB5_5.xyz;
+		float t14 = max(0.25 * t13.x + 0.75, 0.5 * _uCB5_0.z + 0.75);
+		t12 = _t4.Sample(_s0, float3(t14, t13.yz));
+	} else {
+		t12 = 1;
+	}
+	float t15 = dot(i.texcoord1.xy, t3) + i.texcoord1.z * t7;
+	float t16 = dot(i.texcoord2.xy, t3) + i.texcoord2.z * t7;
+	float t17 = dot(i.texcoord3.xy, t3) + i.texcoord3.z * t7;
+	float3 t18 = normalize(float3(t15, t16, t17));
+	float t19 = dot(t18, t6);
+	float t20 = 1 - abs(t19);
+	float t21 = t20 * t20;
+	float t22 = saturate(dot(t18, t5));
+	float t23 = 1 - t22;
+	float t24 = t23 * t23;
+	float t25 = max((1 - t9.y) * (1 - t9.y), 0.00200000009);
+	float3 t26 = t9.x * (t8 - 0.0399999991) + 0.0399999991;
+	float3 t27 = t0 * t1 + t6;
+	float3 t28 = t27 * rsqrt(max(dot(t27, t27), 0.00100000005));
+	float t29 = saturate(dot(t18, t28));
+	float t30 = (t29 * (t25 * t25) - t29) * t29 + 1;
+	float t31 = (dot(t26, t26) != 0 ? 1.0 : 0) * max(t22 * (3.14159274 * (0.318309873 * (t25 * t25) / (t30 * t30 + 0.000000100000001) * (0.5 / (t22 * lerp(t25, 1, abs(t19)) + abs(t19) * lerp(t25, 1, t22) + 0.00000999999975)))), 0);
+	float t32 = saturate(dot(t5, t28));
+	float t33 = t32 * t32;
+	float t34 = dot((float2)t33, (float2)(1 - t9.y)) - 0.5;
+	float t35 = t22 * ((t34 * (t20 * (t21 * t21)) + 1) * (t34 * (t23 * (t24 * t24)) + 1));
+	float t36 = 1 - t32;
+	float t37 = t36 * t36;
+	float t38 = t36 * (t37 * t37);
+	float t39 = _t3.Sample(_s2, dot(t10, t10)).x;
+	float3 t40 = i.texcoord4 - _pad[1].xyz;
+	float t41 = _t5.SampleCmpLevelZero(_s1, t40, 1 - (_pad[2].y / (max(max(abs(t40.z), max(abs(t40.y), abs(t40.x))) - _pad[2].z, 0.00000999999975) * _pad[2].w) - _pad[2].x)).x;
+	float t42 = lerp(lerp(_uCB3_24.x, 1, t41), saturate(dot(_pad[46], t12)), t11) * t39;
+	float3 t43 = t42 * _pad[6].xyz;
+	return float4((-0.959999979 * t9.x + 0.959999979) * t8 * (t35 * t43) + t43 * t31 * lerp(t26, 1, t38), 1);
+}

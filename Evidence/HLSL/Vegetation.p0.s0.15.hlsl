@@ -1,61 +1,41 @@
 float _pad[12];
-float _LightColor0;
-float _Normal_ST;
-float _Diffuse_ST;
-float _ShimmerColor;
-float _MetallicRSmoothnessA_ST;
-float _Cutoff;
+float _UVSwitch;
+float _XMultiplier;
+float _YMultiplier;
+float _ZMultiplier;
+float _GreenChannelMultiply;
+float _RedChannelMultiply;
+float _texcoord_ST;
 
 cbuffer UnityPerCamera : register(b1)
 {
 	float _Time : packoffset(c0);
 	float _pad[9] : packoffset(c0);
-	float _WorldSpaceCameraPos : packoffset(c4);
-	float _ProjectionParams : packoffset(c5);
 };
 
-cbuffer UnityLighting : register(b2)
+cbuffer UnityPerDraw : register(b2)
 {
-	float _WorldSpaceLightPos0 : packoffset(c0);
-	float _pad[48] : packoffset(c0);
+	float _pad[11] : packoffset(c0);
+	float unity_WorldTransformParams : packoffset(c9);
 };
 
-cbuffer UnityReflectionProbes : register(b3)
+cbuffer UnityPerFrame : register(b3)
 {
-	float unity_SpecCube0_BoxMax : packoffset(c0);
-	float _pad[8] : packoffset(c0);
-	float unity_SpecCube0_BoxMin : packoffset(c1);
-	float unity_SpecCube0_ProbePosition : packoffset(c2);
-	float unity_SpecCube0_HDR : packoffset(c3);
-	float unity_SpecCube1_BoxMax : packoffset(c4);
-	float unity_SpecCube1_BoxMin : packoffset(c5);
-	float unity_SpecCube1_ProbePosition : packoffset(c6);
-	float unity_SpecCube1_HDR : packoffset(c7);
+	float _pad[23] : packoffset(c0);
+	float unity_MatrixV : packoffset(c9);
 };
 
-cbuffer UnityProbeVolume : register(b4)
-{
-	float unity_ProbeVolumeParams : packoffset(c0);
-	float _pad[7] : packoffset(c0);
-	float unity_ProbeVolumeWorldToObject : packoffset(c1);
-	float unity_ProbeVolumeSizeInv : packoffset(c5);
-	float unity_ProbeVolumeMin : packoffset(c6);
-};
-
-struct PS_IN
+struct VS_IN
 {
 	float4 position : POSITION;
 	float4 tangent : TANGENT;
 	float3 normal : NORMAL;
 	float4 texcoord : TEXCOORD;
-	float4 texcoord1 : TEXCOORD1;
-	float4 texcoord2 : TEXCOORD2;
-	float4 texcoord3 : TEXCOORD3;
 	float4 color : COLOR;
 	uint sv_instanceid : SV_InstanceID;
 };
 
-struct PS_OUT
+struct VS_OUT
 {
 	float4 sv_position : SV_Position;
 	float2 texcoord : TEXCOORD;
@@ -70,9 +50,9 @@ struct PS_OUT
 	uint sv_instanceid : SV_InstanceID;
 };
 
-PS_OUT main(PS_IN i)
+VS_OUT main(VS_IN i)
 {
-	PS_OUT o;
+	VS_OUT o;
 
 	int t0 = i.sv_instanceid + asint(_uCB5_0.x);
 	float t1 = 2 * sin(6.28318548 * ((_Time.y * _uCB8_0[t0].y + lerp(i.texcoord.x, i.texcoord.y, _pad[4].x)) * _uCB8_0[t0].x)) - 1;
@@ -81,7 +61,7 @@ PS_OUT main(PS_IN i)
 	int t4 = t0 * 8;
 	float3 t5 = _uCB6_0[t4].xyz * i.tangent.x + i.tangent.y * _uCB6_1[t4].xyz + _uCB6_2[t4].xyz * i.tangent.z;
 	int t6 = 7 * t0;
-	float t7 = i.tangent.w * _uCB3_9.w;
+	float t7 = i.tangent.w * _pad[9].w;
 	float3 t8 = _uCB6_3[t4].xyz * i.position.w;
 	float4 t9 = _uCB6_0[t4] * t3.x + t3.y * _uCB6_1[t4];
 	float3 t10 = _uCB6_2[t4].xyz * t3.z + t9.xyz;

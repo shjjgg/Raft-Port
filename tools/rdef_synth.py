@@ -55,7 +55,8 @@ def synth(stage_meta, path_id, shader_type):
     cb_table_off = len(p.buf)
     p.buf += b"\0" * (CB_DESC * len(cbuffers))
     bind_table_off = len(p.buf)
-    p.buf += b"\0" * (BIND_DESC * len(bindings))
+    nbind = len(bindings) + 32
+    p.buf += b"\0" * (BIND_DESC * nbind)
 
     slot_of = {b["name"]: b.get("slot", i) for i, b in enumerate(bindings)}
 
@@ -96,14 +97,24 @@ def synth(stage_meta, path_id, shader_type):
         struct.pack_into("<6I", p.buf, var_off + j * VAR_DESC, pad, 0, total, 0, tn, 0)
         var_blocks.append((p.buf[var_off:var_off + VAR_DESC * nvars], var_off))
 
+    extra = []
+    for i in range(16):
+        extra.append((f"_s{i}", 3, 0, 2))   # Sampler
+        extra.append((f"_t{i}", 2, 0, 2))   # Texture2D
     for i, b in enumerate(bindings):
         name_off = p.add_string(b["name"])
         struct.pack_into("<8I", p.buf, bind_table_off + i * BIND_DESC,
                          name_off, INPUT_CBUF, 0, 0, 0, int(slot_of.get(b["name"], i)), 1, 0)
+    for k, (nm, tcode, ret, dim) in enumerate(extra):
+        p.align()
+        noff = p.add_string(nm)
+        slot = k // 2
+        struct.pack_into("<8I", p.buf, bind_table_off + (len(bindings) + k) * BIND_DESC,
+                         noff, tcode, ret, dim, 0, slot, 1, 0)
 
     creator_off = p.add_string("raft-rdef-synth")
 
-    struct.pack_into("<4I", p.buf, 0, len(cbuffers), cb_table_off, len(bindings), bind_table_off)
+    struct.pack_into("<4I", p.buf, 0, len(cbuffers), cb_table_off, nbind, bind_table_off)
     p.buf[16] = 0          # minor
     p.buf[17] = 5          # major（Unity PC 构建是 SM5）
     struct.pack_into("<H", p.buf, 18, shader_type)  # 0xFFFE=VS, 0xFFFF=PS
