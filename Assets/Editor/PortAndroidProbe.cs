@@ -2,7 +2,8 @@ using System;using System.Collections.Generic;using System.IO;using System.Text;
 using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;using UnityEngine.Rendering;
 
 // Android IL2CPP / arm64 / 仅 Vulkan：把"真编译"从 Linux 播放器搬到目标后端。
-// 场景仍是 level2（资产 + 材质 + 脚本都在），产物落 Builds/android。
+// 全量 40 个场景按 build index 升序编入（level0=主菜单、level1=主世界、level2..39=地标岛），
+// 产物落 Builds/android。
 public static class PortAndroidProbe
 {
     static readonly List<string> Hits = new List<string>();
@@ -86,13 +87,43 @@ public static class PortAndroidProbe
         return sb.ToString();
     }
 
+    // 关：SceneLoader.LoadScenes 用 `SceneManager.sceneCountInBuildSettings - 2` 推算关卡数，
+    // 从 build index 2 开始按 NameFromIndex(i) 取文件名加载（SceneLoader.cs:143/234）。
+    // 所以 build settings 必须是 [主场景0, 主场景1, level2..level39] 的严格升序，
+    // 且场景文件名保持 levelN —— 与 PC 版 Raft_Data/levelN 一一对应，缺一个就少一座岛。
+    static string[] LevelScenes()
+    {
+        var idx = new System.Collections.Generic.List<int>();
+        var pth = new System.Collections.Generic.List<string>();
+        string root = "Assets/ScenesExport";
+        if (!System.IO.Directory.Exists(root)) return new string[0];
+        foreach (string d in System.IO.Directory.GetDirectories(root))
+        {
+            string n = System.IO.Path.GetFileName(d);
+            if (!n.StartsWith("level")) continue;
+            int i;
+            if (!int.TryParse(n.Substring(5), out i)) continue;
+            string p = d + "/" + n + ".unity";
+            if (!System.IO.File.Exists(p)) continue;
+            idx.Add(i); pth.Add(p);
+        }
+        var pairs = new System.Collections.Generic.List<object[]>();
+        for (int k = 0; k < idx.Count; k++) pairs.Add(new object[] { idx[k], pth[k] });
+        pairs.Sort((a, b) => ((int)a[0]).CompareTo((int)b[0]));
+        pth.Clear();
+        foreach (var pr in pairs) pth.Add((string)pr[1]);
+        return pth.ToArray();
+    }
+
     public static void Run()
     {
         string res;
         try
         {
             Hook();
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/ScenesExport/level2/level2.unity", true) };
+            string[] scenes = LevelScenes();
+            EditorBuildSettings.scenes = System.Array.ConvertAll(scenes,
+                p => new EditorBuildSettingsScene(p, true));
             var g = BuildTargetGroup.Android;
             PlayerSettings.SetScriptingBackend(g, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetApiCompatibilityLevel(g, ApiCompatibilityLevel.NET_4_6);
@@ -119,7 +150,7 @@ public static class PortAndroidProbe
             Directory.CreateDirectory("Builds/android");
             var rep = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { "Assets/ScenesExport/level2/level2.unity" },
+                scenes = scenes,
                 locationPathName = "Builds/android/raft.apk",
                 target = BuildTarget.Android,
                 // 不用 Development/AllowDebugging：调试态会带 debugger 与空引用/越界检查，
@@ -130,6 +161,7 @@ public static class PortAndroidProbe
             res = "{\"result\":\"" + s.result + "\",\"errors\":" + s.totalErrors
                 + ",\"warnings\":" + s.totalWarnings + ",\"size\":" + (long)s.totalSize
                 + ",\"time_s\":" + (int)s.totalTime.TotalSeconds
+                + ",\"scene_count\":" + scenes.Length
                 + ",\"shaders\":" + ScanShaders()
                 + ",\"console\":" + JsonArray(Hits) + "}";
         }
