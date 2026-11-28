@@ -174,6 +174,53 @@ public static class PortAndroidProbe
             + ",\"other\":" + other + ",\"ex\":" + JsonArray(ex) + "}";
     }
 
+
+    // Unity 2021.3 的 ModelImporter 不再给模型/贴图子资产分配 4300000/2800000 这类固定号，
+    // 而是算 (名字+classID) 的 64 位哈希。仓库里的场景是照 PC 序列化写的 {fileID: 4300000}，
+    // 于是引用天生解不开，打包时被序列化成 {fileID:0, guid:全0}，资产一个都不进包（实测 3765 个）。
+    // 这里按实际 localId 改写引用，并落一份 guid->localId 映射备查。
+    static string FixRefLocalIds(string[] scenes)
+    {
+        var map = new Dictionary<string, long>();
+        foreach (string f in Directory.GetFiles("Assets", "*.obj", SearchOption.AllDirectories))
+        {
+            string guid = AssetDatabase.AssetPathToGUID(f);
+            if (string.IsNullOrEmpty(guid)) continue;
+            foreach (UnityEngine.Object r in AssetDatabase.LoadAllAssetRepresentationsAtPath(f))
+                if (r is Mesh) { string g; long lid; if (AssetDatabase.TryGetGUIDAndLocalFileIdentifier(r, out g, out lid)) { map[guid] = lid; break; } }
+        }
+        foreach (string f in Directory.GetFiles("Assets", "*.png", SearchOption.AllDirectories))
+        {
+            string guid = AssetDatabase.AssetPathToGUID(f);
+            if (string.IsNullOrEmpty(guid)) continue;
+            var t = AssetDatabase.LoadAssetAtPath<Texture2D>(f);
+            if (t != null) { string g; long lid; if (AssetDatabase.TryGetGUIDAndLocalFileIdentifier(t, out g, out lid)) map[guid] = lid; }
+        }
+        var sb = new StringBuilder("{\n");
+        foreach (var kv in map) sb.Append("  \"" + kv.Key + "\": " + kv.Value + ",\n");
+        sb.Append("  \"_count\": " + map.Count + "\n}\n");
+        Directory.CreateDirectory("Evidence");
+        File.WriteAllText("Evidence/asset_localids.json", sb.ToString(), new UTF8Encoding(false));
+        var files = new List<string>(scenes);
+        files.AddRange(Directory.GetFiles("Assets/ScenesExport", "*.mat", SearchOption.AllDirectories));
+        int n = 0;
+        foreach (string f in files)
+        {
+            string txt = File.ReadAllText(f);
+            string nb = Regex.Replace(txt, @"\{fileID: (\d+), guid: ([0-9a-f]{32}), type: 3\}", m =>
+            {
+                long lid;
+                if (!map.TryGetValue(m.Groups[2].Value, out lid)) return m.Value;
+                long old = 0; long.TryParse(m.Groups[1].Value, out old);
+                if (old == lid) return m.Value;
+                n++;
+                return "{fileID: " + lid + ", guid: " + m.Groups[2].Value + ", type: 3}";
+            });
+            if (nb != txt) File.WriteAllText(f, nb);
+        }
+        return "{\"mapped\":" + map.Count + ",\"rewritten\":" + n + "}";
+    }
+
     public static void Run()
     {
         string res;
@@ -183,6 +230,8 @@ public static class PortAndroidProbe
             string[] scenes = LevelScenes();
             AssetDatabase.Refresh();
             string audit = AuditAssets(scenes);
+            string fix = FixRefLocalIds(scenes);
+            AssetDatabase.Refresh();
             EditorBuildSettings.scenes = System.Array.ConvertAll(scenes,
                 p => new EditorBuildSettingsScene(p, true));
             var g = BuildTargetGroup.Android;
@@ -224,7 +273,7 @@ public static class PortAndroidProbe
                 + ",\"time_s\":" + (int)s.totalTime.TotalSeconds
                 + ",\"scene_count\":" + scenes.Length
                 + ",\"shaders\":" + ScanShaders()
-                + ",\"audit\":" + audit + ",\"console\":" + JsonArray(Hits) + "}";
+                + ",\"fix\":" + fix + ",\"audit\":" + audit + ",\"console\":" + JsonArray(Hits) + "}";
         }
         catch (Exception e) { res = "{\"exception\":\"" + e.GetType().Name + ":" + e.Message.Replace("\"", "'") + "\",\"shaders\":" + ScanShaders() + "}"; }
         Directory.CreateDirectory("Evidence");
