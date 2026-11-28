@@ -1,0 +1,20 @@
+{
+  "scene": "/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5/level5",
+  "docs": 174,
+  "skipped": [],
+  "counts": {
+    "GameObject": 41,
+    "Transform": 41,
+    "MeshRenderer": 21,
+    "MeshFilter": 21,
+    "BoxCollider": 16,
+    "RenderSettings": 1,
+    "CapsuleCollider": 4,
+    "LightmapSettings": 1,
+    "NavMeshSettings": 1,
+    "LODGroup": 9,
+    "LightingSettings": 1,
+    "MonoBehaviour": 17
+  },
+  "null_refs": 46
+}

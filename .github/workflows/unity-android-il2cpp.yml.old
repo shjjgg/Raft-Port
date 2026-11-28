@@ -1,0 +1,232 @@
+name: unity-android-il2cpp
+
+# Raft 移植 · GitHub Actions + GameCI
+# 引擎锁定 2021.3.45f2（与导出源严格对齐，禁止跨大版本），目标 Android IL2CPP arm64-v8a
+# 结构与判据参照 shjjgg/Stacklands-Port：静态分析 → 前置探测 → 严格构建 → 日志/产物双审计
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Debug / Release"
+        default: "Release"
+        type: choice
+        options: [ Debug, Release ]
+
+env:
+  UNITY_VERSION: 2021.3.45f2
+  BUILD_TARGET: Android
+  PROJECT_PATH: .
+  BUILD_PATH: builds/android
+  # 原版版权二进制不入库：通过 CI 注入或本地存在时才跑依赖源数据的扫描
+  SOURCE_DATA: source/Raft_Data
+  DECOMPILED_SRC: Assets/Scripts
+  BUNDLE_IDENTIFIER: ${{ vars.BUNDLE_IDENTIFIER || 'com.redbeet.raft.port' }}
+  SCREEN_ORIENTATION: ${{ vars.SCREEN_ORIENTATION || 'LandscapeLeft' }}
+  MIN_SDK: ${{ vars.MIN_SDK || '26' }}
+  TARGET_SDK: ${{ vars.TARGET_SDK || 'auto' }}
+  STRICT: "1"
+  STRICT_WARNINGS: "1"
+  # 原版脚本自带 CS0169/CS0649 与占位包名提示，属已知不可消除项；超出即视为新引入
+  STRICT_MAX_WARNINGS: "12"
+  LOG_WARNINGS_BASELINE: "30"
+  STRICT_MIN_RECONSTRUCTED_SHADERS: "20"
+
+concurrency:
+  group: raft-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-analysis:
+    name: 静态分析与证据门
+    runs-on: ubuntu-latest
+    outputs:
+      project_ready: ${{ steps.preflight.outputs.project_ready }}
+      license_ready: ${{ steps.preflight.outputs.license_ready }}
+      verdict: ${{ steps.preflight.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # 前置探测：把"为什么不能构建"写进 Step Summary，而不是只留一个红叉。
+      # 逐项：引擎版本 / 构建入口 / 依赖清单 / link.xml / 场景是否导入 / shader 覆盖 / 许可
+      - name: Preflight (project, assets, license)
+        id: preflight
+        continue-on-error: true
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          python3 tools/preflight_project.py --root . --json-out preflight.json --summary >> "$GITHUB_STEP_SUMMARY" || true
+          echo "project_ready=$(jq -r .project_ready preflight.json)" >> "$GITHUB_OUTPUT"
+          echo "license_ready=$(jq -r .license_ready preflight.json)" >> "$GITHUB_OUTPUT"
+          echo "verdict=$(jq -r .verdict preflight.json)" >> "$GITHUB_OUTPUT"
+
+      # 构建入口的静态门：没有 Unity 编译器的环境里，拦住"缺 using / 用了不存在的成员 / 括号不配对"。
+      # API 白名单 = docs/api_verified.json（逐条附文档页）。
+      - name: C# build entry static gate
+        run: |
+          shopt -s nullglob
+          files=(Assets/Editor/*.cs)
+          if [ ${#files[@]} -eq 0 ]; then echo "::error::Assets/Editor 下没有构建脚本"; exit 1; fi
+          for f in "${files[@]}"; do
+            echo "--- lint $f"
+            python3 tools/lint_unity_api_usage.py --file "$f"
+          done
+
+      # 审计脚本自测：构建会被前置跳过，若审计逻辑写错就会永远绿 —— 用合成样本钉死判定。
+      - name: Strict audit self-test
+        run: python3 tools/selftest_strict.py
+
+      # C# + shader 编译门（Roslyn 编 2397 个 .cs；glslangValidator 编全部重建 HLSL）
+      - name: C# + HLSL compile gate
+        env:
+          RAFT_GAME_DATA: ${{ env.SOURCE_DATA }}
+        run: |
+          if [ -d "$SOURCE_DATA" ]; then
+            sh tools/compile_check.sh
+          else
+            echo "跳过：未注入原版 Managed（引用程序集缺失）。本机执行时请设置 SOURCE_DATA。"
+          fi
+
+      # Shader 保真 bench：L1=glslang 编译、L2=指令级孪生比对；未跑的级别记 not-run，不与 pass 混计
+      - name: Shader bench (L1 compile / L2 twin diff)
+        run: python3 tools/shader_bench.py
+
+      # 逐变体覆盖实测：不允许"矩阵声称覆盖"而没有数值证据
+      - name: Grass VS per-variant verification
+        run: python3 tools/verify_all_variants.py 200
+
+      - name: Upload analysis artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-analysis-${{ github.sha }}
+          path: |
+            preflight.json
+            Audit/shader_bench.json
+            Inventory/grass_vs_variant_verify.json
+            Inventory/grass_vs_variants.json
+          if-no-files-found: ignore
+
+  build-android:
+    name: IL2CPP Android 构建
+    needs: static-analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    # 场景未导入或没有许可时不构建：出一个装得上、进不去的包没有意义
+    if: >-
+      always() && needs.static-analysis.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      needs.static-analysis.outputs.license_ready == 'true' &&
+      needs.static-analysis.outputs.project_ready == 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 版本号 = 原版 1.1.01 + 提交数
+
+      - name: 许可注入自检（只打印长度，不打印内容）
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          echo "UNITY_LICENSE 长度=${#UNITY_LICENSE}"
+          case "$UNITY_LICENSE" in
+            *"<LicenseFile"*|*"<?xml"*) echo "形态: 原始 ulf XML" ;;
+            "") echo "::error::UNITY_LICENSE 为空"; exit 1 ;;
+            *) echo "形态: 疑似 base64" ;;
+          esac
+
+      # CI 每次从零导入 4000+ 贴图与 165 个 shader 是主要耗时，用资产哈希做 key
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: unity-library-${{ hashFiles('Assets/**/*.meta', 'Assets/**/*.cs', 'Assets/**/*.hlsl', 'Packages/packages-lock.json', 'ProjectSettings/**') }}
+          restore-keys: |
+            unity-library-
+
+      - name: Build Android (GameCI unity-builder)
+        id: build
+        continue-on-error: true
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          STRICT_WARNINGS: ${{ env.STRICT_WARNINGS }}
+          STRICT_MAX_WARNINGS: ${{ env.STRICT_MAX_WARNINGS }}
+          STRICT_MIN_RECONSTRUCTED_SHADERS: ${{ env.STRICT_MIN_RECONSTRUCTED_SHADERS }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        with:
+          projectPath: .
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          buildMethod: PortBuild.StrictBuild
+          allowDirtyBuild: true
+          versioning: None
+          androidExportType: androidPackage
+          androidSymbolType: none
+          androidTargetSdkVersion: ${{ env.TARGET_SDK }}
+          androidMinSdkVersion: ${{ env.MIN_SDK }}
+          androidKeystoreName: ${{ secrets.KEYSTORE_NAME }}
+          androidKeystoreBase64: ${{ secrets.KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.KEYSTORE_PASSWORD }}
+          androidKeyaliasName: ${{ secrets.KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.KEYALIAS_PASSWORD }}
+          customParameters: >-
+            -buildPath ${{ env.BUILD_PATH }}
+            -strictBuild
+            -maxWarnings ${{ env.STRICT_MAX_WARNINGS }}
+
+      # 严格审计 A：日志。Unity 退出码 0 不等于内容没错（shader 错误只写日志）
+      - name: Strict log audit
+        if: ${{ hashFiles('out/build.log', 'build.log') != '' }}
+        run: |
+          log=out/build.log
+          [ -f "$log" ] || log=build.log
+          python3 tools/strict_log_audit.py "$log" \
+            --json-out out/log_audit.json \
+            $( [ "${STRICT_WARNINGS}" = "1" ] && echo "--max-warnings ${LOG_WARNINGS_BASELINE}" || echo --allow-warnings )
+
+      # 严格审计 B：产物结构（单 ABI / IL2CPP 元数据 / 无 Mono 残留）
+      - name: Strict artifact audit
+        run: |
+          art=$(find "${BUILD_PATH}" -maxdepth 2 -type f \( -name "*.apk" -o -name "*.aab" \) | head -1)
+          if [ -z "$art" ]; then echo "::error::没有产物可审计"; ls -R "${BUILD_PATH}" || true; exit 1; fi
+          echo "artifact: $art"
+          python3 tools/verify_apk.py "$art" --expect-bundle "${BUNDLE_IDENTIFIER}" --json-out out/verify_apk.json
+
+      - name: Reject debug keystore on release
+        if: ${{ inputs.build_type == 'Release' }}
+        run: |
+          art=$(find "${BUILD_PATH}" -maxdepth 2 -type f -name "*.apk" | head -1)
+          if [ -z "$art" ]; then echo "::error::Release 必须有 APK 才能验签"; exit 1; fi
+          if keytool -printcert -jarfile "$art" 2>/dev/null | grep -qi "CN=Android Debug"; then
+            echo "::error::$art 由调试证书签名，不能作为 Release 交付"; exit 1
+          fi
+          echo "签名证书非调试证书"
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ github.sha }}
+          path: |
+            ${{ env.BUILD_PATH }}
+            out/**
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload Editor logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor-log-${{ github.sha }}
+          path: |
+            build.log
+            out/build.log
+            Logs/**
+          if-no-files-found: ignore

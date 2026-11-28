@@ -1,0 +1,17 @@
+[closure] level8: externals=9 闭包对象 34864
+   GameObject               7836
+   Transform                7836
+   MeshRenderer             4086
+   MeshFilter               4086
+   MonoBehaviour(unreadable) 3890
+   LODGroup                 3551
+   MonoBehaviour            2421
+   BoxCollider              534
+   MeshCollider             297
+   Mesh                     109
+   Tree                     60
+   Material                 42
+   missing                  30
+   CapsuleCollider          27
+
+$ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level8

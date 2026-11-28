@@ -1,0 +1,6 @@
+12:01:22 unity=16093 [no-stage] batch=17022 [[batch] level0 start] mem=2039/4032MB assets=125M
+12:02:22 unity=16093 [no-stage] batch=17022 [[batch] level0 start] mem=1705/4032MB assets=301M
+12:03:23 unity=16093 [no-stage] batch=17022 [[batch] level3 start] mem=1402/4032MB assets=375M
+12:04:23 unity=16093 [no-stage] batch=17022 [[batch] level6 start] mem=1439/4032MB assets=406M
+12:05:24 unity=16093 [no-stage] batch=17022 [[batch] level7 start] mem=1475/4032MB assets=501M
+12:06:24 unity=16093 [no-stage] batch=17022 [[batch] level8 start] mem=1498/4032MB assets=577M

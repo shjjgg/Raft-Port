@@ -1,0 +1,300 @@
+{
+  "m_Name": "Male_Head_Amplify",
+  "shader": {
+    "m_FileID": 0,
+    "m_PathID": 2416
+  },
+  "props": {
+    "m_TexEnvs": [
+      [
+        "_Diffuse",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 952
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Metallic",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Normal",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 929
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_SSS_Mask",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 1231
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_Smoothness",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 382
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      [
+        "_texcoord",
+        {
+          "m_Texture": {
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "m_Offset": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ]
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DetailNormalMapScale",
+        1.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_Gloss",
+        1.0
+      ],
+      [
+        "_GlossMapScale",
+        0.45399999618530273
+      ],
+      [
+        "_Gloss_Multiplyer",
+        2.7300000190734863
+      ],
+      [
+        "_Glossiness",
+        0.5
+      ],
+      [
+        "_GlossyReflections",
+        1.0
+      ],
+      [
+        "_Metallic",
+        0.0
+      ],
+      [
+        "_Mode",
+        0.0
+      ],
+      [
+        "_OcclusionStrength",
+        1.0
+      ],
+      [
+        "_Parallax",
+        0.019999999552965164
+      ],
+      [
+        "_SSS_Amount",
+        0.3059999942779541
+      ],
+      [
+        "_SSS_Power",
+        0.03700000047683716
+      ],
+      [
+        "_SSS_Sharpness",
+        2.4600000381469727
+      ],
+      [
+        "_Saturation",
+        1.0709999799728394
+      ],
+      [
+        "_SmoothnessTextureChannel",
+        0.0
+      ],
+      [
+        "_Smoothness_Multiply",
+        1.7139999866485596
+      ],
+      [
+        "_Smoothness_Multiplyer",
+        2.7300000190734863
+      ],
+      [
+        "_SpecularHighlights",
+        1.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_TransAmbient",
+        0.5149999856948853
+      ],
+      [
+        "_TransDirect",
+        0.4020000100135803
+      ],
+      [
+        "_TransNormalDistortion",
+        0.38499999046325684
+      ],
+      [
+        "_TransScattering",
+        50.0
+      ],
+      [
+        "_TransShadow",
+        0.0
+      ],
+      [
+        "_Translucency",
+        13.300000190734863
+      ],
+      [
+        "_UVSec",
+        0.0
+      ],
+      [
+        "_Value",
+        1.2200000286102295
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ],
+      [
+        "__dirty",
+        0.0
+      ]
+    ],
+    "m_Colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorMultiply",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Color_Multiply",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SSS_Color",
+        {
+          "r": 1.0,
+          "g": 0.39263126254081726,
+          "b": 0.3235294222831726,
+          "a": 0.0
+        }
+      ],
+      [
+        "_SSS_color",
+        {
+          "r": 0.6617646813392639,
+          "g": 0.09245241433382034,
+          "b": 0.09245241433382034,
+          "a": 1.0
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+[closure] level5: externals=6 闭包对象 218
+   GameObject               41
+   Transform                41
+   MonoBehaviour(unreadable) 28
+   MeshFilter               21
+   MeshRenderer             21
+   MonoBehaviour            17
+   BoxCollider              16
+   Mesh                     12
+   LODGroup                 9
+   CapsuleCollider          4
+   Material                 4
+   MonoScript               3
+   LightingSettings         1
+   missing                  1
+
+$ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level5
+[export] level5: 208 对象 -> /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5  (11.4 MB)
+   GameObject           41
+   Transform            41
+   MeshRenderer         21
+   MeshFilter           21
+   MonoBehaviour        17
+   BoxCollider          16
+   Texture2D            12
+   Mesh                 12
+   LODGroup             9
+   Material             4
+   CapsuleCollider      4
+   MonoScript           3
+
+$ /opt/python3.12/bin/python3 tools/export_closure.py --data ../Raft/Game/Raft_Data --level level5 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5/level5 docs=174 skipped=0 null_refs=46 size=52KB
+   GameObject         41
+   Transform          41
+   MeshRenderer       21
+   MeshFilter         21
+   MonoBehaviour      17
+   BoxCollider        16
+   LODGroup           9
+   CapsuleCollider    4
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level5 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level5 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 0
+   ('Cropplot.mat', 'BlockPaint', 6)
+   ('FloatingLandmarks.mat', 'Vegetation', 4)
+   ('PlasticScrapThatchBarrels.mat', 'Standard', 5)
+   ('ScareCrow_Nest.mat', 'BlockPaint', 6)
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5
+Traceback (most recent call last):
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/patch_scene_materials.py", line 36, in <module>
+    main()
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/patch_scene_materials.py", line 18, in main
+    text = Path(a.scene).read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5/level5.unity'
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5/level5.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level5/refs_intended.json

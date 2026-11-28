@@ -1,0 +1,83 @@
+[closure] level1: externals=5 闭包对象 26465
+   MonoBehaviour(unreadable) 11516
+   MonoBehaviour            5888
+   GameObject               3164
+   RectTransform            3033
+   CanvasRenderer           2473
+   Transform                131
+   PolygonCollider2D        74
+   Canvas                   56
+   MonoScript               30
+   CanvasGroup              20
+   Animator                 15
+   ParticleSystem           14
+   ParticleSystemRenderer   14
+   Material                 7
+
+$ /opt/python3.12/bin/python3 tools/scene_closure.py --data ../Raft/Game/Raft_Data --level level1
+[export] level1: 15060 对象 -> /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level1  (23.0 MB)
+   MonoBehaviour        5928
+   GameObject           3164
+   RectTransform        3033
+   CanvasRenderer       2473
+   Transform            131
+   PolygonCollider2D    74
+   Canvas               56
+   Texture2D            32
+   MonoScript           31
+   CanvasGroup          20
+   Animator             15
+   Shader               14
+
+$ /opt/python3.12/bin/python3 tools/export_closure.py --data ../Raft/Game/Raft_Data --level level1 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport
+[scene_yaml] scripts=1719
+[scene_yaml] typetree generator ready
+Traceback (most recent call last):
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 273, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 241, in main
+    emit(lines, k, v, 2)
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 142, in emit
+    out.append(f"{pad}{fmt_key(key)}: {emit_inline(v)}")
+                                       ^^^^^^^^^^^^^^
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 129, in emit_inline
+    return "{" + ", ".join(f"{fmt_key(k)}: {fmt_scalar(x)}" for k, x in v.items()) + "}"
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 129, in <genexpr>
+    return "{" + ", ".join(f"{fmt_key(k)}: {fmt_scalar(x)}" for k, x in v.items()) + "}"
+                                            ^^^^^^^^^^^^^
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 116, in fmt_scalar
+    return fmt_num(v)
+           ^^^^^^^^^^
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/gen_scene_yaml.py", line 94, in fmt_num
+    if v == int(v) and abs(v) < 1e9:
+            ^^^^^^
+ValueError: cannot convert float NaN to integer
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level1 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level1 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 4 skipped 3
+   ('Barrel.mat', 'Standard', 9)
+   ('RaftTrail.mat', 'Standard', 1)
+   ('Rain_Clouds.mat', 'Standard', 2)
+   ('Rain_ManyRains.mat', 'BlockPaint', 2)
+  skip ('AzureSkyMaterial_8.json', 'Azure[Sky]/Pixel Dynamic Cloud')
+  skip ('Rain_Single_311.json', 'ParticleShader')
+  skip ('Snowflake02_180.json', 'GrassPlot')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level1
+Traceback (most recent call last):
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/patch_scene_materials.py", line 36, in <module>
+    main()
+  File "/home/user/Doubao/chats/38457062231019266/Raft-Port/tools/patch_scene_materials.py", line 15, in main
+    for r in json.loads(Path(a.refs).read_text(encoding="utf-8")):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level1/refs_intended.json'
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level1/level1.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level1/refs_intended.json

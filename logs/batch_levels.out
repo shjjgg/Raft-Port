@@ -1,0 +1,15 @@
+[batch] level0 start
+[batch] level0 -> {'closure': {'code': 0, 's': 3.3}, 'export': {'code': 0, 's': 133.2}, 'yaml': {'code': 1, 's': 10.5}, 'materials': {'code': 0, 's': 1.4}, 'patch': {'code': 1, 's': 0.2}, 'done': False}
+[batch] level1 start
+[batch] level1 -> {'closure': {'code': 0, 's': 3.9}, 'export': {'code': 0, 's': 16.6}, 'yaml': {'code': 1, 's': 6.5}, 'materials': {'code': 0, 's': 0.2}, 'patch': {'code': 1, 's': 0.1}, 'done': False}
+[batch] level3 start
+[batch] level3 -> {'closure': {'code': 0, 's': 2.8}, 'export': {'code': 0, 's': 9.1}, 'yaml': {'code': 0, 's': 5.5}, 'materials': {'code': 0, 's': 0.2}, 'patch': {'code': 1, 's': 0.2}, 'done': False}
+[batch] level4 start
+[batch] level4 -> {'closure': {'code': 0, 's': 3.1}, 'export': {'code': 0, 's': 9.4}, 'yaml': {'code': 0, 's': 5.5}, 'materials': {'code': 0, 's': 0.3}, 'patch': {'code': 1, 's': 0.2}, 'done': False}
+[batch] level5 start
+[batch] level5 -> {'closure': {'code': 0, 's': 2.9}, 'export': {'code': 0, 's': 9.7}, 'yaml': {'code': 0, 's': 5.7}, 'materials': {'code': 0, 's': 0.3}, 'patch': {'code': 1, 's': 0.2}, 'done': False}
+[batch] level6 start
+[batch] level6 -> {'closure': {'code': 0, 's': 4.2}, 'export': {'code': 0, 's': 45.7}, 'yaml': {'code': 0, 's': 7.4}, 'materials': {'code': 0, 's': 0.7}, 'patch': {'code': 1, 's': 0.2}, 'done': False}
+[batch] level7 start
+[batch] level7 -> {'closure': {'code': 0, 's': 2.8}, 'export': {'code': 0, 's': 11.8}, 'yaml': {'code': 0, 's': 5.4}, 'materials': {'code': 0, 's': 0.2}, 'patch': {'code': 1, 's': 0.1}, 'done': False}
+[batch] level8 start
