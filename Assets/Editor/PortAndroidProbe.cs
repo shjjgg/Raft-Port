@@ -1,4 +1,4 @@
-using System;using System.Collections.Generic;using System.IO;using System.Text;
+using System;using System.Collections.Generic;using System.IO;using System.Text;using System.Text.RegularExpressions;
 using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;using UnityEngine.Rendering;
 
 // Android IL2CPP / arm64 / 仅 Vulkan：把"真编译"从 Linux 播放器搬到目标后端。
@@ -130,6 +130,50 @@ public static class PortAndroidProbe
         return pth.ToArray();
     }
 
+
+    // 场景引用能不能落到真实资产：这是"APK 里 MeshFilter 全空"的唯一前置判据。
+    // guid 解析 -> 路径 -> （obj 看能不能取出 Mesh / png 看能不能取出 Texture2D）。
+    static string AuditAssets(string[] scenes)
+    {
+        var seen = new HashSet<string>();
+        var ex = new List<string>();
+        foreach (string sc in scenes)
+            foreach (Match m in Regex.Matches(File.ReadAllText(sc), @"guid: ([0-9a-f]{32})"))
+                seen.Add(m.Groups[1].Value);
+        int objOk = 0, objBad = 0, texOk = 0, texBad = 0, miss = 0, other = 0;
+        foreach (string guid in seen)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (string.IsNullOrEmpty(path)) { miss++; if (ex.Count < 6) ex.Add("missing:" + guid); continue; }
+            string low = path.ToLower();
+            if (low.EndsWith(".obj"))
+            {
+                // 场景里写的是 {fileID: 4300000, guid: <obj>}，所以必须确认该子资产的
+                // localId 真的是 4300000；只看 LoadAssetAtPath<Mesh> 非空是不够的。
+                bool has4300 = false; var ids = new List<string>();
+                foreach (UnityEngine.Object r in AssetDatabase.LoadAllAssetRepresentationsAtPath(path))
+                {
+                    string g; long lid;
+                    if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(r, out g, out lid)) continue;
+                    if (ids.Count < 3) ids.Add(lid.ToString());
+                    if (lid == 4300000L) has4300 = true;
+                }
+                if (has4300) objOk++;
+                else { objBad++; if (ex.Count < 6) ex.Add("obj_no_4300000:" + System.IO.Path.GetFileName(path) + " ids=" + string.Join(",", ids.ToArray())); }
+            }
+            else if (low.EndsWith(".png"))
+            {
+                var t = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                if (t == null) { texBad++; if (ex.Count < 6) ex.Add("png_no_tex:" + path); }
+                else texOk++;
+            }
+            else other++;
+        }
+        return "{\"refs\":" + seen.Count + ",\"guid_missing\":" + miss + ",\"obj_mesh_ok\":" + objOk
+            + ",\"obj_mesh_bad\":" + objBad + ",\"tex_ok\":" + texOk + ",\"tex_bad\":" + texBad
+            + ",\"other\":" + other + ",\"ex\":" + JsonArray(ex) + "}";
+    }
+
     public static void Run()
     {
         string res;
@@ -137,6 +181,8 @@ public static class PortAndroidProbe
         {
             Hook();
             string[] scenes = LevelScenes();
+            AssetDatabase.Refresh();
+            string audit = AuditAssets(scenes);
             EditorBuildSettings.scenes = System.Array.ConvertAll(scenes,
                 p => new EditorBuildSettingsScene(p, true));
             var g = BuildTargetGroup.Android;
@@ -178,7 +224,7 @@ public static class PortAndroidProbe
                 + ",\"time_s\":" + (int)s.totalTime.TotalSeconds
                 + ",\"scene_count\":" + scenes.Length
                 + ",\"shaders\":" + ScanShaders()
-                + ",\"console\":" + JsonArray(Hits) + "}";
+                + ",\"audit\":" + audit + ",\"console\":" + JsonArray(Hits) + "}";
         }
         catch (Exception e) { res = "{\"exception\":\"" + e.GetType().Name + ":" + e.Message.Replace("\"", "'") + "\",\"shaders\":" + ScanShaders() + "}"; }
         Directory.CreateDirectory("Evidence");

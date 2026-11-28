@@ -27,6 +27,10 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
         float4 _LocalMapsCoords;
         float _DetailFadeFactor;
         float4 _WaterTileSizeInv;
@@ -50,10 +54,6 @@ SubShader
         	float3 texcoord4 : TEXCOORD4;
         };
         
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
         
         struct PS_IN
         {
@@ -150,6 +150,12 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb4[64];
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
+        float4 _FoamSpecularColor;
+        float4 _LightSmoothnessMul;
         float4 _LocalMapsCoords;
         float _DetailFadeFactor;
         float4 _WaterTileSizeInv;
@@ -175,12 +181,6 @@ SubShader
         	float3 texcoord5 : TEXCOORD5;
         	float3 texcoord6 : TEXCOORD6;
         };
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
-        float4 _FoamSpecularColor;
-        float4 _LightSmoothnessMul;
         
         struct PS_IN
         {
@@ -285,6 +285,10 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
         float4 _LocalMapsCoords;
         float _DetailFadeFactor;
         float4 _WaterTileSizeInv;
@@ -308,10 +312,6 @@ SubShader
         	float3 texcoord4 : TEXCOORD4;
         };
         
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
         
         struct PS_IN
         {
@@ -407,6 +407,12 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb4[64];
+        float4 _FoamParameters;
+        float4 _FoamShoreIntensity;
+        float4 _FoamTiling;
+        float4 _FoamNormalScale;
+        float4 _FoamSpecularColor;
+        float4 _LightSmoothnessMul;
         float4 _LocalMapsCoords;
         float _DetailFadeFactor;
         float4 _WaterTileSizeInv;
@@ -432,12 +438,6 @@ SubShader
         	float3 texcoord5 : TEXCOORD5;
         	float3 texcoord6 : TEXCOORD6;
         };
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
-        float4 _FoamSpecularColor;
-        float4 _LightSmoothnessMul;
         
         struct PS_IN
         {

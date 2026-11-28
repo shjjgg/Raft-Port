@@ -47,6 +47,9 @@ SubShader
         float4 _uCB5_4;
         float4 _uCB5_5;
         float4 _uCB5_6;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
         
         
@@ -247,6 +250,9 @@ SubShader
         float4 _uCB6_0[64];
         float4 _uCB6_1[64];
         float4 _uCB6_2[64];
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         
         Texture2D _t0;
         Texture2D _t1;

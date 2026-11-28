@@ -48,8 +48,7 @@ def tags_list(t):
 UNITY_BUILTIN = [
     "unity_ObjectToWorld", "unity_WorldToObject", "unity_MatrixVP", "unity_MatrixV",
     "unity_MatrixInvV", "unity_MatrixP", "unity_MatrixInvP", "unity_MatrixITMV",
-    "unity_ProbeVolumeParams", "unity_ProbeVolumeWorldToObject", "unity_ProbeVolumeSizeInv",
-    "unity_ProbeVolumeMin", "unity_LightmapST", "unity_DynamicLightmapST",
+    "unity_LightmapST", "unity_DynamicLightmapST",
     "unity_SHAr", "unity_SHAg", "unity_SHAb", "unity_SHBr", "unity_SHBg", "unity_SHBb",
     "unity_SHC", "unity_SpecCube0_HDR", "unity_SpecCube1_HDR", "unity_SpecCube0_BoxMin",
     "unity_SpecCube0_BoxMax", "unity_SpecCube0_ProbePosition", "unity_SpecCube1_BoxMin",
@@ -83,17 +82,32 @@ def strip_builtin_decls(text):
     这些值由 UnityCG.cginc / UnityShaderVariables.cginc 在 UnityPerDraw/PerCamera 等
     常量缓冲里提供，Vulkan 后端会正确填充；重复声明会直接 redefinition 报错。
     """
-    def _cb(m):
-        # 块内先剥内置成员，剩下的自定义成员提升为全局 float4：
-        # 塞进 UnityPerDraw/UnityPerCamera 这类内置 UBO 会撞布局，而材质属性
-        # （含 _XXX_ST 的 tiling/offset）由 Unity 按名字自动绑定，全局声明即可。
-        body = _DECL_RE.sub("", m.group(2))
-        lifts = ["float4 %s;" % mm.group(1) for mm in re.finditer(
-            r"(?m)^[ \t]*(?:float|half|int|uint|fixed)[1-4]?(?:x[1-4])?[ \t]+(\w+)[^;\n]*;", body)]
-        return "\n".join(lifts) + ("\n" if lifts else "")
+    lifts = []
 
-    text = _CB_RE.sub(_cb, text)
-    return _DECL_RE.sub("", text)
+    def _cb(m):
+        name = m.group(1)
+        body = _DECL_RE.sub("", m.group(2))
+        # 反编译把整个常量区当数组用（如 `icb[(uint)..]`），cbuffer 名本身也要占位
+        if re.search(r"\b%s\s*\[" % re.escape(name), text):
+            lifts.append("float4 %s[64];" % name)
+        # 块内非内置成员提升为全局 float4：塞回 UnityPerDraw 这类内置 UBO 会撞布局，
+        # 而材质属性（含 _XXX_ST 的 tiling/offset）由 Unity 按名字自动绑定。
+        for mm in re.finditer(r"(?m)^[ \t]*(?:float|half|int|uint|fixed)[1-4]?(?:x[1-4])?[ \t]+(\w+)(\s*\[[^\]]*\])?[^;\n]*;", body):
+            # 数组型成员（反编译常见 `float4 icb[8]`，代码按 icb[(uint)..] 索引）要保留数组形态
+            lifts.append("float4 %s[64];" % mm.group(1) if mm.group(2) else "float4 %s;" % mm.group(1))
+        return ""
+
+    stripped = _DECL_RE.sub("", _CB_RE.sub(_cb, text))
+    # 提升项与块外已有声明去重（重复声明同样是 redefinition）
+    keep = []
+    for ln in lifts:
+        nm = re.search(r"float4[ \t]+(\w+)", ln).group(1)
+        if re.search(r"(?m)^[ \t]*(?:float|half|int|uint|fixed)[1-4]?(?:x[1-4])?[ \t]+%s\b" % re.escape(nm), stripped):
+            continue
+        if ln in keep:
+            continue
+        keep.append(ln)
+    return ("\n".join(keep) + "\n" if keep else "") + stripped
 
 
 def fix_vertex_semantics(vs):
@@ -126,6 +140,11 @@ def prepare(raw_vs, raw_ps, props=None):
     for name, blk in ps_cb.items():
         if not re.search(r"\bcbuffer\s+%s\b" % name, vs_pro):
             extra.append(blk)
+    # PS 独有的静态常量表（`static const float4 icb[16] = {...};`）必须带过来，
+    # 否则代码里的 icb[...] 全变成 undeclared identifier
+    for sm in re.finditer(r"(?ms)^[ \t]*static\s+const\s+.*?\};", ps_pro):
+        if sm.group(0).strip() and sm.group(0) not in vs_pro:
+            extra.append(sm.group(0))
     for sm in re.finditer(r"(?ms)^\s*struct\s+(\w+)\s*\{.*?^\};", ps_pro):
         if not re.search(r"\bstruct\s+%s\b" % sm.group(1), vs_pro):
             extra.append(sm.group(0))

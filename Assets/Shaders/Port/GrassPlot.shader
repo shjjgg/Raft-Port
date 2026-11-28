@@ -35,6 +35,9 @@ SubShader
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
         float4 _uCB5_0;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
         
         
@@ -233,6 +236,10 @@ SubShader
         float4 _uCB4_6;
         float4 _uCB5_0;
         float4 _uCB6_0[64];
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
+        float4 _pad_cb4;
         
         Texture2D _t0;
         Texture2D _t1;
@@ -252,9 +259,6 @@ SubShader
         
         
         
-        float4 _Dry;
-        float4 _UVRotation;
-        float4 _pad_cb4;
         
         struct PS_IN
         {

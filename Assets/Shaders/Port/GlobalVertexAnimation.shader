@@ -51,6 +51,9 @@ SubShader
         float4 _pad_cb4[64];
         float4 _uCB4_0;
         float4 _uCB5_1;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float _ObjectScaleTimeAddition;
         float _GlobalXMultiplier;
         float _GlobalYMultiplier;
@@ -280,13 +283,13 @@ SubShader
         float4 _uCB4_6;
         float4 _uCB5_0;
         float4 _uCB6_1[64];
-        
-        
-        
-        float4 _Global_Waves;
-        float4 _GlobalWindspeed;
-        float4 _Waves;
         float4 _WindSpeed;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
+        
+        
+        
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

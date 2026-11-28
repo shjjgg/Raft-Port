@@ -38,6 +38,9 @@ SubShader
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
         float4 _uCB4_0;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float _UVSwitch;
         float _VertexOffsetMultiplier;
         float4 _texcoord_ST;
@@ -222,13 +225,13 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
-        
-        
-        
-        float4 _Waves;
-        float4 _WaveSpeed;
-        float4 _WaveDirection;
         float4 _pad_cb3;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
+        
+        
+        
         Texture2D _t0;
         Texture2D _t1;
         Texture2D _t2;

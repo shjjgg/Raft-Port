@@ -38,6 +38,9 @@ SubShader
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
         float4 _uCB5_0;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float4 _texcoord_ST;
         
         
@@ -73,6 +76,25 @@ SubShader
         
         
         
+        static const float4 icb[16] =
+        {
+        	float4(1, 0, 0, 0),
+        	float4(9, 0, 0, 0),
+        	float4(3, 0, 0, 0),
+        	float4(11, 0, 0, 0),
+        	float4(13, 0, 0, 0),
+        	float4(5, 0, 0, 0),
+        	float4(15, 0, 0, 0),
+        	float4(7, 0, 0, 0),
+        	float4(4, 0, 0, 0),
+        	float4(12, 0, 0, 0),
+        	float4(2, 0, 0, 0),
+        	float4(10, 0, 0, 0),
+        	float4(16, 0, 0, 0),
+        	float4(8, 0, 0, 0),
+        	float4(14, 0, 0, 0),
+        	float4(6, 0, 0, 0),
+        };
         
         struct PS_IN
         {
@@ -235,6 +257,10 @@ SubShader
         float4 _uCB4_6;
         float4 _uCB5_0;
         float4 _uCB6_0[64];
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
+        float4 _pad_cb4;
         
         
         
@@ -279,8 +305,6 @@ SubShader
         
         
         
-        float4 _SharkHP;
-        float4 _pad_cb4;
         
         struct PS_IN
         {
@@ -491,6 +515,25 @@ SubShader
         Texture2D _t2;
         Texture2D _t3;
         Texture2D _t4;
+        static const float4 icb[16] =
+        {
+        	float4(1, 0, 0, 0),
+        	float4(9, 0, 0, 0),
+        	float4(3, 0, 0, 0),
+        	float4(11, 0, 0, 0),
+        	float4(13, 0, 0, 0),
+        	float4(5, 0, 0, 0),
+        	float4(15, 0, 0, 0),
+        	float4(7, 0, 0, 0),
+        	float4(4, 0, 0, 0),
+        	float4(12, 0, 0, 0),
+        	float4(2, 0, 0, 0),
+        	float4(10, 0, 0, 0),
+        	float4(16, 0, 0, 0),
+        	float4(8, 0, 0, 0),
+        	float4(14, 0, 0, 0),
+        	float4(6, 0, 0, 0),
+        };
         
         struct PS_IN
         {

@@ -35,6 +35,9 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float _OffsetMultiply;
         float _GaussianTiling;
         
@@ -202,6 +205,9 @@ SubShader
         float4 _uCB0_6;
         float4 _uCB0_7;
         float4 _uCB0_8;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         
         Texture2D _t0;
         

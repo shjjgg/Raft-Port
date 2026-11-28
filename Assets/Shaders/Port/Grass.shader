@@ -50,6 +50,9 @@ SubShader
         float4 _uCB4_18;
         float4 _uCB4_19;
         float4 _uCB4_20;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float _WindTiling;
         float _TimeScale;
         float _WindAmount;
@@ -231,6 +234,9 @@ SubShader
         float4 _uCB4_4;
         float4 _uCB4_5;
         float4 _uCB4_6;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         
         
         Texture2D _t0;
@@ -413,6 +419,9 @@ SubShader
         float4 _uCB4_18;
         float4 _uCB4_19;
         float4 _uCB4_20;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
         float _WindTiling;
         float _TimeScale;
         float _WindAmount;
