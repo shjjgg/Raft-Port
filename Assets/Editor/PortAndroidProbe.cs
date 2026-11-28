@@ -91,8 +91,15 @@ public static class PortAndroidProbe
     // 从 build index 2 开始按 NameFromIndex(i) 取文件名加载（SceneLoader.cs:143/234）。
     // 所以 build settings 必须是 [主场景0, 主场景1, level2..level39] 的严格升序，
     // 且场景文件名保持 levelN —— 与 PC 版 Raft_Data/levelN 一一对应，缺一个就少一座岛。
+    //
+    // PROBE_SCENES 环境变量：
+    //   core —— 只编 level0/1/2（12M+3.4M+63K）。40 个场景合计 1.1GB YAML，其中
+    //           level30/34/29 是 360/298/153MB，Editor 导 YAML 解析极易挂死，
+    //           所以先用 core 打通启动链路，之后再按批扩大场景集；
+    //   其他/缺省 —— 全量 40 个。
     static string[] LevelScenes()
     {
+        string mode = System.Environment.GetEnvironmentVariable("PROBE_SCENES") ?? "all";
         var idx = new System.Collections.Generic.List<int>();
         var pth = new System.Collections.Generic.List<string>();
         string root = "Assets/ScenesExport";
@@ -103,6 +110,7 @@ public static class PortAndroidProbe
             if (!n.StartsWith("level")) continue;
             int i;
             if (!int.TryParse(n.Substring(5), out i)) continue;
+            if (mode == "core" && i > 2) continue;
             string p = d + "/" + n + ".unity";
             if (!System.IO.File.Exists(p)) continue;
             idx.Add(i); pth.Add(p);
