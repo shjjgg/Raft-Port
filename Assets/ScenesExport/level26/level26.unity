@@ -129795,57 +129795,57 @@ LightingSettings:
 --- !u!114 &8992
 MonoBehaviour:
   m_GameObject: {fileID: 979}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8993
 MonoBehaviour:
   m_GameObject: {fileID: 978}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8994
 MonoBehaviour:
   m_GameObject: {fileID: 974}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8995
 MonoBehaviour:
   m_GameObject: {fileID: 975}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8996
 MonoBehaviour:
   m_GameObject: {fileID: 977}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8997
 MonoBehaviour:
   m_GameObject: {fileID: 976}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8998
 MonoBehaviour:
   m_GameObject: {fileID: 980}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &8999
 MonoBehaviour:
   m_GameObject: {fileID: 78}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 1383205545, guid: d20021ceed84e4b4a83a6a1031ea79bf, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: NavMeshSurface
 --- !u!114 &9000
@@ -130169,7 +130169,7 @@ MonoBehaviour:
 MonoBehaviour:
   m_GameObject: {fileID: 27}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 2147203728, guid: b9d1cf558cfcc6f7cb719a2f27803e16, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: MicroSplatTerrain
 --- !u!114 &9020

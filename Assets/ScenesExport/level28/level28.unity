@@ -106819,50 +106819,50 @@ LightingSettings:
 --- !u!114 &7445
 MonoBehaviour:
   m_GameObject: {fileID: 796}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &7446
 MonoBehaviour:
   m_GameObject: {fileID: 797}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &7447
 MonoBehaviour:
   m_GameObject: {fileID: 793}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &7448
 MonoBehaviour:
   m_GameObject: {fileID: 795}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &7449
 MonoBehaviour:
   m_GameObject: {fileID: 794}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &7450
 MonoBehaviour:
   m_GameObject: {fileID: 798}
-  m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Enabled: 0
+  m_Script: {fileID: 1744800889, guid: 5ab6b6568a6cf2803964c50978cfa421, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: StudioEventEmitter
 --- !u!114 &7451
 MonoBehaviour:
   m_GameObject: {fileID: 66}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 1383205545, guid: d20021ceed84e4b4a83a6a1031ea79bf, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: NavMeshSurface
 --- !u!114 &7452
@@ -107195,7 +107195,7 @@ MonoBehaviour:
 MonoBehaviour:
   m_GameObject: {fileID: 33}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 2147203728, guid: b9d1cf558cfcc6f7cb719a2f27803e16, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: MicroSplatTerrain
 --- !u!114 &7472

@@ -187224,7 +187224,7 @@ LightingSettings:
 MonoBehaviour:
   m_GameObject: {fileID: 60}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 1383205545, guid: d20021ceed84e4b4a83a6a1031ea79bf, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: NavMeshSurface
 --- !u!114 &15081
@@ -187424,7 +187424,7 @@ MonoBehaviour:
 MonoBehaviour:
   m_GameObject: {fileID: 42}
   m_Enabled: 1
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 2147203728, guid: b9d1cf558cfcc6f7cb719a2f27803e16, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: MicroSplatTerrain
 --- !u!114 &15096
