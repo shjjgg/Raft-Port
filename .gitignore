@@ -40,3 +40,5 @@ AssetPack/
 Assets/ScenesExport/**/*.obj.meta
 Assets/ScenesExport/**/*.png.meta
 Assets/StreamingAssets/**
+# bundle 直载验证包（几 MB，需入库才能进 CI）
+!Assets/StreamingAssets/porttest/
