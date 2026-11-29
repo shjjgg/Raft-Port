@@ -295,6 +295,18 @@ public static class PortAndroidProbe
     // 于是 TMPro.TMP_Settings 为 null -> TMP_Text.LoadDefaultSettings 抛 NRE ->
     // 所有 TextMeshPro 组件 Awake 就挂，主菜单只剩纯色块（截图就是这样）。
     // TMP 包自带这个 unitypackage，构建前来一发就够；Raft 用的正是标准的 LiberationSans SDF。
+    [UnityEditor.InitializeOnLoadMethod]
+    static void TmpBootstrap()
+    {
+        // Port: 在 Run()（build method）里 ImportPackage 太晚了 —— 那一轮 build 的资产
+        // 列表已经定下来，导入的 TMP 资源根本没进包（r51 只比 r50 大 6.7KB，字体没进）。
+        // 改在编辑器加载时（build 之前）就导入，给 AssetDatabase 足够时间。
+        UnityEditor.EditorApplication.delayCall += () =>
+        {
+            if (!System.IO.Directory.Exists("Assets/TextMesh Pro")) ImportTmpEssentials();
+        };
+    }
+
     static void ImportTmpEssentials()
     {
         try
