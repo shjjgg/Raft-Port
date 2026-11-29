@@ -15,7 +15,37 @@ public class PortBootTrace : MonoBehaviour
     void Start()
     {
         PortLog.Stage("FIRST_FRAME_START");
+        DiagWater();
         _nextBeat = Time.realtimeSinceStartup + 10f;
+    }
+
+    // 水系统诊断：一次性打印场景里 Water/GameManager/WaterFloatSemih2 的真实状态，
+    // 用于区分"组件没导进来"和"逻辑分支没走到"。
+    static void DiagWater()
+    {
+        try
+        {
+            PortLog.Stage("WDIAG inMenu=" + Raft_Network.InMenuScene
+                + " scene=" + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            var ws = UnityEngine.Object.FindObjectsOfType<UltimateWater.Water>(true);
+            PortLog.Stage("WDIAG waters=" + ws.Length);
+            for (int i = 0; i < ws.Length; i++)
+            {
+                PortLog.Stage("WDIAG water[" + i + "] go='" + ws[i].gameObject.name + "' active="
+                    + ws[i].gameObject.activeInHierarchy + " enabled=" + ws[i].enabled);
+            }
+            var gms = UnityEngine.Object.FindObjectsOfType<GameManager>(true);
+            PortLog.Stage("WDIAG gameManagers=" + gms.Length);
+            if (gms.Length > 0)
+                PortLog.Stage("WDIAG gm.water=" + (gms[0].water == null ? "null" : gms[0].water.gameObject.name)
+                    + " leaving=" + GameManager.IsLeavingGame);
+            var fs = UnityEngine.Object.FindObjectsOfType<WaterFloatSemih2>(true);
+            PortLog.Stage("WDIAG waterFloats=" + fs.Length);
+            for (int i = 0; i < fs.Length && i < 12; i++)
+                PortLog.Stage("WDIAG f[" + i + "] go='" + fs[i].gameObject.name + "' active="
+                    + fs[i].gameObject.activeInHierarchy + " enabled=" + fs[i].enabled);
+        }
+        catch (System.Exception e) { PortLog.Stage("WDIAG err " + e.GetType().Name + " " + e.Message); }
     }
 
     void Update()
