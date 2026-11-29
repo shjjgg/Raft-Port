@@ -26,8 +26,12 @@ TT_GEN = None
 SCRIPT_GUID = {}
 NSMAP = {}  # 短类名 -> 命名空间全名（UltimateWater.Water 之类）
 TYPEMAP = {}  # 短类名 -> [[程序集, 全名], ...]（Evidence/typemap.json，覆盖 dll 内组件）
-ASMS = ["Assembly-CSharp", "Assembly-CSharp-firstpass", "Assembly-CSharp-secondpass",
-        "UnityEngine.UI", "Unity.TextMeshPro", "UnityEngine", "UnityEngine.CoreModule"]
+# TypeTreeGenerator 按 .dll 文件名索引；不带后缀的 "UnityEngine.UI" 一律 dump 失败，
+# 结果就是 Image/Text/Button 那 2333 个组件全成了只剩类名的空壳 —— 菜单看着在，
+# 但 Image 没 sprite 就渲染成默认白矩形、Text 没字符串就没字、Button 没回调就点不动。
+# 这就是真机截图"只有黑白两块"的直接原因。
+ASMS = ["Assembly-CSharp.dll", "Assembly-CSharp-firstpass.dll", "Assembly-CSharp-secondpass.dll",
+        "UnityEngine.UI.dll", "Unity.TextMeshPro.dll", "UnityEngine.dll", "UnityEngine.CoreModule.dll"]
 
 
 def script_class(env, keys, name2idx, base_idx, fid, pid):
@@ -57,8 +61,12 @@ def read_mono(o, env, keys, name2idx, base_idx):
     full = NSMAP.get(cls)
     if full:
         cands.append((None, full))
+    def _with_dll(a):
+        if a is None or a.endswith(".dll"):
+            return a
+        return a + ".dll"
     for asm0, f0 in (TYPEMAP.get(cls) or []):
-        cands.append((asm0, f0))
+        cands.append((_with_dll(asm0), f0))
     if not cands:
         cands = [(asm, cls) for asm in ASMS]
     for asm, name in cands:
