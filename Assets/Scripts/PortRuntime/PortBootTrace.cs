@@ -17,6 +17,7 @@ public class PortBootTrace : MonoBehaviour
         try { PortUIFix.Apply(); } catch (System.Exception e) { PortLog.Stage("[Port] UIFIX FAIL " + e.GetType().Name); }
         PortLog.Stage("FIRST_FRAME_START");
         DiagWater();
+        StartCoroutine(PortBundleTest.Run());
         _nextBeat = Time.realtimeSinceStartup + 10f;
     }
 
