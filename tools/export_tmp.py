@@ -82,8 +82,11 @@ def write_mono(cls, docs_counter, out, tt, skip, script_guid, name, forced_links
             else:
                 pid, gd, lid = ln
                 # m_FileID 置非 0 才会走 LINKS 分支；fileID 必须是目标文件里的 localFileID
-                # （Texture2D=2800000，.asset 里 MonoBehaviour=对象的 &anchor）
-                G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": 3}
+                # （Texture2D=2800000，.asset 里 MonoBehaviour=对象的 &anchor）。
+                # type 必须是 2（资产）：3 是脚本引用，只用于 m_Script。
+                # 写成 3 会让 Unity 按脚本去找目标，找不到就回落成 null ——
+                # raft13 里 settings=OK 但 font=NULL 就是这么来的。
+                G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": 2}
                 G.emit(out, k, {"m_FileID": 99, "m_PathID": pid}, 2)
         else:
             G.emit(out, k, v, 2)

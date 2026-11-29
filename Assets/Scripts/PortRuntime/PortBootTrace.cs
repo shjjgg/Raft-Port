@@ -117,6 +117,18 @@ public static class PortBootTraceInstaller
                         : (fa.atlasTexture.width + "x" + fa.atlasTexture.height));
                 }
             }
+            // 直接 Resources.Load 一份字体，用来区分"资产本身坏了"和"跨文件引用断了"：
+            // 前者 resload_font 也是 NULL，后者 resload_font 有值但 settings 的 font 是 NULL。
+            try
+            {
+                var raw = UnityEngine.Resources.Load<TMPro.TMP_FontAsset>("TMP/LiberationSans SDF");
+                diag += " resload_font=" + (raw == null ? "NULL"
+                    : (raw.name + "/" + (raw.characterTable == null ? -1 : raw.characterTable.Count)));
+            }
+            catch (System.Exception e2)
+            {
+                diag += " resload_font=EX " + e2.GetType().Name;
+            }
             PortLog.Stage(diag);
         }
         catch (System.Exception e)
