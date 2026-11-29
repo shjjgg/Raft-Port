@@ -129,11 +129,11 @@ public class StartMenuScreen : MonoBehaviour
 		// newGameButton.Select() / EventSystem 选区就全不执行 —— 菜单看着在，
 		// 但键盘和手柄拿不到焦点。逐步包起来，单步失败不影响后续。
 		try { characterBox.Open(); }
-		catch (System.Exception e) { Debug.LogWarning("[Port] characterBox.Open: " + e.GetType().Name); }
+		catch (System.Exception e) { Debug.LogWarning("[Port] characterBox.Open: " + e); }
 		try { characterBox.Close(); }
-		catch (System.Exception e) { Debug.LogWarning("[Port] characterBox.Close: " + e.GetType().Name); }
+		catch (System.Exception e) { Debug.LogWarning("[Port] characterBox.Close: " + e); }
 		try { newGameButton.Select(); }
-		catch (System.Exception e) { Debug.LogWarning("[Port] newGameButton.Select: " + e.GetType().Name); }
+		catch (System.Exception e) { Debug.LogWarning("[Port] newGameButton.Select: " + e); }
 		try
 		{
 			Raft_Network net = ComponentManager<Raft_Network>.Value;

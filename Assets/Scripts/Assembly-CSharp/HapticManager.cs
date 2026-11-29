@@ -144,9 +144,11 @@ public class HapticManager : SimpleMonoBehaviourSingleton<HapticManager>
 
 	public void ResetHaptics()
 	{
-		SharkPool.Reset();
-		DynamitePool.Reset();
-		hapticStringEvents.StopAll();
+		// Port: hapticStringEvents 是 ScriptableObject 引用，移植包里可能是空壳；
+		// 每帧 ResetHaptics 抛会打断 Async 链，也会拖住 LateStart。
+		try { SharkPool.Reset(); } catch (System.Exception) { }
+		try { DynamitePool.Reset(); } catch (System.Exception) { }
+		if (hapticStringEvents != null) hapticStringEvents.StopAll();
 	}
 
 	public void PlayOneShot(HapticEvent hapticEvent)

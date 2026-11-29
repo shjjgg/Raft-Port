@@ -37,23 +37,57 @@ public class CharacterBox : MenuBox
 		{
 			settings = ComponentManager<Settings>.Value;
 		}
+		if (settings == null)
+		{
+			Debug.LogWarning("[Port] CharacterBox.Open: settings missing");
+			return;
+		}
 		RGD_Settings current = settings.Current;
-		nameInputfield.text = current.character.Name;
+		if (current == null || current.character == null)
+		{
+			Debug.LogWarning("[Port] CharacterBox.Open: RGD_Settings/character missing");
+			return;
+		}
+		// Port: nameInputfield（TMP_InputField）、tabGroupCharacter、tabGroupColorScheme
+		// 都是场景引用，移植包里可能没解析出来。逐段判空，避免一处 null
+		// 让整个角色框打不开 —— 那样连"新游戏"按钮都摆不正。
+		if (nameInputfield != null)
+		{
+			nameInputfield.text = current.character.Name;
+		}
+		else
+		{
+			Debug.LogWarning("[Port] CharacterBox.Open: nameInputfield missing");
+		}
 		modelIndex = current.character.ModelIndex;
 		lastValidModelIndex = modelIndex;
 		ButtonSound.Mute = true;
-		tabGroupCharacter.SelectTab(lastValidModelIndex);
-		List<int> allUnlockedCharacters = GetAllUnlockedCharacters();
-		TabButton[] tabButtons = tabGroupCharacter.tabButtons;
-		foreach (TabButton tabButton in tabButtons)
+		if (tabGroupCharacter != null)
 		{
-			tabButton.SetInteractability(allUnlockedCharacters.Contains(tabButton.tabIndex));
+			tabGroupCharacter.SelectTab(lastValidModelIndex);
+			List<int> allUnlockedCharacters = GetAllUnlockedCharacters();
+			TabButton[] tabButtons = tabGroupCharacter.tabButtons;
+			if (tabButtons != null)
+			{
+				foreach (TabButton tabButton in tabButtons)
+				{
+					if (tabButton != null)
+					{
+						tabButton.SetInteractability(allUnlockedCharacters.Contains(tabButton.tabIndex));
+					}
+				}
+			}
+			RefreshOutfitSprites();
+			if (tabGroupCharacter.SelectedTabButton != null && tabGroupCharacter.SelectedTabButton.IsInteractable
+				&& tabGroupColorScheme != null)
+			{
+				tabGroupColorScheme.SelectTab(current.character.OutfitIndex);
+				ApplyCurrentColorSchemeToCharacter();
+			}
 		}
-		RefreshOutfitSprites();
-		if (tabGroupCharacter.SelectedTabButton != null && tabGroupCharacter.SelectedTabButton.IsInteractable)
+		else
 		{
-			tabGroupColorScheme.SelectTab(current.character.OutfitIndex);
-			ApplyCurrentColorSchemeToCharacter();
+			Debug.LogWarning("[Port] CharacterBox.Open: tabGroupCharacter missing");
 		}
 		ButtonSound.Mute = false;
 	}
