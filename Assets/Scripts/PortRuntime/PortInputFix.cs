@@ -127,6 +127,10 @@ public class PortInputFix : MonoBehaviour
             try
             {
                 pi.actions = a;
+                // Port: 赋完 actions 后 currentActionMap 仍是 null（PlayerInput 的
+                // m_DefaultActionMap 字段在骨架里丢了），必须显式切一次。
+                try { pi.SwitchCurrentActionMap("UI"); }
+                catch (Exception e) { PortLog.Stage("INPUT_FIX switch map failed " + e.GetType().Name); }
                 PortLog.Stage("INPUT_FIX playerInput.actions=RaftInputActions map=" + (pi.currentActionMap != null ? pi.currentActionMap.name : "null"));
             }
             catch (Exception e) { PortLog.Stage("INPUT_FIX bind playerInput " + e.GetType().Name + ": " + e.Message); }

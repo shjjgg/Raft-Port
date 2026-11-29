@@ -301,10 +301,9 @@ public static class PortAndroidProbe
         // Port: 在 Run()（build method）里 ImportPackage 太晚了 —— 那一轮 build 的资产
         // 列表已经定下来，导入的 TMP 资源根本没进包（r51 只比 r50 大 6.7KB，字体没进）。
         // 改在编辑器加载时（build 之前）就导入，给 AssetDatabase 足够时间。
-        UnityEditor.EditorApplication.delayCall += () =>
-        {
-            if (!System.IO.Directory.Exists("Assets/TextMesh Pro")) ImportTmpEssentials();
-        };
+        // Port: batchmode 下 EditorApplication.delayCall 不会触发（r52 日志里只有 Run() 里
+        // 那一次 "importing TMP"，说明 delayCall 根本没跑），所以改成同步调用。
+        if (!System.IO.Directory.Exists("Assets/TextMesh Pro")) ImportTmpEssentials();
     }
 
     static void ImportTmpEssentials()
@@ -320,9 +319,29 @@ public static class PortAndroidProbe
             }
             if (System.IO.File.Exists(pkg))
             {
-                UnityEngine.Debug.Log("[Port] importing TMP Essentials: " + pkg);
-                AssetDatabase.ImportPackage(pkg, false);
+                // ImportPackage 对 UPM 包里的虚拟 Packages/ 路径不认，先转绝对路径。
+                string abs = System.IO.Path.GetFullPath(pkg);
+                UnityEngine.Debug.Log("[Port] importing TMP Essentials: " + abs + " exists=" + System.IO.File.Exists(abs));
+                AssetDatabase.ImportPackage(abs, false);
                 AssetDatabase.Refresh();
+                // 兜底：ImportPackage 静默失败时，把解出来的文件逐个强制导入。
+                string dir = "Assets/TextMesh Pro";
+                if (System.IO.Directory.Exists(dir))
+                {
+                    int n = 0;
+                    foreach (string f in System.IO.Directory.GetFiles(dir, "*", System.IO.SearchOption.AllDirectories))
+                    {
+                        if (f.EndsWith(".meta")) continue;
+                        AssetDatabase.ImportAsset(f, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+                        n++;
+                    }
+                    AssetDatabase.Refresh();
+                    UnityEngine.Debug.Log("[Port] TMP essentials imported files=" + n);
+                }
+                else
+                {
+                    UnityEngine.Debug.LogWarning("[Port] TMP essentials: Assets/TextMesh Pro still missing after ImportPackage");
+                }
             }
             else
             {

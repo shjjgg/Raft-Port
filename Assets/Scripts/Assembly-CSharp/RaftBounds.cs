@@ -133,11 +133,14 @@ public class RaftBounds : MonoBehaviour
 
 	public void AddWalkableBlock(Block block, bool replicating, bool updateBounds)
 	{
-		// Port: 主菜单随机木筏生成时可能拿到 null block（raft9 的首屏就挂在这里）。
-		if ((object)block == null)
+		// Port: 主菜单随机木筏生成时可能拿到 null block / 未初始化的集合，
+		// 也可能 buildableItem 为空。raft9、raft10 的首屏都挂在这里。
+		if ((object)block == null || walkableBlocks == null)
 		{
 			return;
 		}
+		try
+		{
 		if (!walkableBlocks.Contains(block))
 		{
 			walkableBlocks.Add(block);
@@ -154,6 +157,8 @@ public class RaftBounds : MonoBehaviour
 				OnAddWalkableBlock(block, replicating);
 			}
 		}
+		}
+		catch (System.Exception) { }
 	}
 
 	public void UpdateBounds()
