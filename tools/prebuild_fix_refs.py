@@ -72,8 +72,8 @@ def fix_scripts(txt, mp):
                     g, lid = ent, 11500000
                 if not g:
                     continue
-                nb, cnt = re.subn(r"(?m)^  m_Script: \{fileID: 0\}$|(?m)^  m_Script: \{fileID: \d+\}$",
-                                  "  m_Script: {fileID: %d, guid: %s, type: 3}" % (lid, g), blk, count=1)
+                nb, cnt = re.subn(r"^  m_Script: \{fileID: 0\}$|^  m_Script: \{fileID: \d+\}$",
+                                  "  m_Script: {fileID: %d, guid: %s, type: 3}" % (lid, g), blk, count=1, flags=re.M)
                 if cnt:
                     n += 1
                     blk = nb
