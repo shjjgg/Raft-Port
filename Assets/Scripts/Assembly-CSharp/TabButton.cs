@@ -102,6 +102,13 @@ public class TabButton : MonoBehaviour
 		{
 			tabGroup = GetComponentInParent<TabGroup>();
 		}
+		// Port: CharacterBox.Open 里 SelectTab 会同步触发 OpenTab → OnPointerEnter，
+		// 这时候按钮的 targetGraphic / tabGroup 可能还没解析出来。原版这里裸访问，
+		// 一抛就把整个角色框打开流程打断，菜单看着正常但点不动。
+		if (button == null || button.targetGraphic == null || tabGroup == null)
+		{
+			return;
+		}
 		if (button.interactable)
 		{
 			Color color = buttonHighlightColor;

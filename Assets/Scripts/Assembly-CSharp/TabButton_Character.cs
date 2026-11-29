@@ -29,13 +29,16 @@ public class TabButton_Character : TabButton
 	public override void OnPointerEnter()
 	{
 		base.OnPointerEnter();
-		lockedImage.color = lockHighlightColor;
+		if (lockedImage != null)
+		{
+			lockedImage.color = lockHighlightColor;
+		}
 	}
 
 	public override void OnPointerExit(bool forceExit = false)
 	{
 		base.OnPointerExit(forceExit);
-		if (forceExit || tabGroup.SelectedTabButton != this)
+		if ((forceExit || (tabGroup != null && tabGroup.SelectedTabButton != this)) && lockedImage != null)
 		{
 			lockedImage.color = lockNormalColor;
 		}
