@@ -96,10 +96,22 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	private List<RGD_Landmark> landmarkCache = new List<RGD_Landmark>(32);
 
+	// 安卓移植：Steam 客户端不存在，SteamUser.GetSteamID() 抛
+	// InvalidOperationException: Steamworks is not initialized.
+	// 单机存档不需要真实 SteamID，只要一个能跨启动稳定的本地 ID。
+	public static ulong LocalSteamID
+	{
+		get
+		{
+			try { return SteamUser.GetSteamID().m_SteamID; }
+			catch (Exception) { return 76561197960287930UL; }
+		}
+	}
+
 	public static string GetSettingsPath()
 	{
-		ulong steamID = SteamUser.GetSteamID().m_SteamID;
-		return Application.persistentDataPath + "\\User\\User_" + steamID + "\\Player\\";
+		ulong steamID = LocalSteamID;
+		return Application.persistentDataPath + "/User/User_" + steamID + "/Player/";
 	}
 
 	private void Awake()
@@ -124,14 +136,14 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	private void Start()
 	{
-		ulong steamID = SteamUser.GetSteamID().m_SteamID;
-		AppPath = Application.persistentDataPath + "\\User\\User_" + steamID + "\\";
-		WorldPath = AppPath + "World\\";
-		PlayerPath = AppPath + "Player\\";
+		ulong steamID = LocalSteamID;
+		AppPath = Application.persistentDataPath + "/User/User_" + steamID + "/";
+		WorldPath = AppPath + "World/";
+		PlayerPath = AppPath + "Player/";
 		RGDUserPath = PlayerPath + "RGD_Users.rgd";
 		BackupFolderName = "OldSaveSystem-Backup";
-		BackupFolderPath = WorldPath + "\\" + BackupFolderName;
-		CreateDirectory(Application.persistentDataPath + "\\User");
+		BackupFolderPath = WorldPath + "/" + BackupFolderName;
+		CreateDirectory(Application.persistentDataPath + "/User");
 		CreateDirectory(AppPath);
 		CreateNecessaryLoadDirectories();
 	}
@@ -194,7 +206,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		}
 		if (rgd_users != null)
 		{
-			return rgd_users.GetUser(WorldGuid, SteamUser.GetSteamID().m_SteamID) != null;
+			return rgd_users.GetUser(WorldGuid, LocalSteamID) != null;
 		}
 		return false;
 	}
@@ -307,7 +319,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		if (text != string.Empty)
 		{
 			rgdGameDirInfo = new DirectoryInfo(text);
-			RGD_Game[] rGDGamesFromFolder = GetRGDGamesFromFolder(text + "\\");
+			RGD_Game[] rGDGamesFromFolder = GetRGDGamesFromFolder(text + "/");
 			if (rGDGamesFromFolder.Length != 0)
 			{
 				flag = true;
@@ -332,7 +344,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			}
 			if (text2 != string.Empty)
 			{
-				RGD_Game[] rGDGamesFromFolder2 = GetRGDGamesFromFolder((rgdGameDirInfo = new DirectoryInfo(text2)).FullName + "\\");
+				RGD_Game[] rGDGamesFromFolder2 = GetRGDGamesFromFolder((rgdGameDirInfo = new DirectoryInfo(text2)).FullName + "/");
 				if (rGDGamesFromFolder2.Length != 0)
 				{
 					return rGDGamesFromFolder2[0];
@@ -432,7 +444,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	private string CreateSaveDateFolderPath(string rootFolderPath, DateTime time)
 	{
-		return rootFolderPath + "\\" + time.ToString("yyyy.MM.dd-H.mm");
+		return rootFolderPath + "/" + time.ToString("yyyy.MM.dd-H.mm");
 	}
 
 	private void MoveDirectory(string source, string target)
@@ -480,7 +492,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			UnityEngine.Debug.Log("File " + text2 + " has '.'(period symbol) in name");
 			return;
 		}
-		string text3 = fi.DirectoryName + "\\" + text2;
+		string text3 = fi.DirectoryName + "/" + text2;
 		bool flag = false;
 		string[] array = null;
 		string[] array2 = null;
@@ -516,7 +528,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		string text4 = CreateSaveDateFolderPath(text3, DateTime.Now) + "-Latest";
 		try
 		{
-			fi.CopyTo(BackupFolderPath + "\\" + text);
+			fi.CopyTo(BackupFolderPath + "/" + text);
 		}
 		catch (Exception message)
 		{
@@ -525,7 +537,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		CreateDirectory(text4);
 		try
 		{
-			fi.MoveTo(text4 + "\\" + text);
+			fi.MoveTo(text4 + "/" + text);
 		}
 		catch (Exception ex3)
 		{
@@ -750,8 +762,8 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		}
 		CreateDirectory(text3 + "-Latest");
 		RGD_Game raftgamedata = CreateRGDGame();
-		Save(text3 + "-Latest\\" + text, raftgamedata);
-		CheckSaveLimit(WorldPath + text + "\\", 8);
+		Save(text3 + "-Latest/" + text, raftgamedata);
+		CheckSaveLimit(WorldPath + text + "/", 8);
 	}
 
 	public void RestoreUser()
@@ -761,7 +773,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			LoadRGDUsers();
 		}
 		Network_Player value = ComponentManager<Network_Player>.Value;
-		rgd_users.GetUser(WorldGuid, SteamUser.GetSteamID().m_SteamID)?.rgdPlayer.RestorePlayer(value);
+		rgd_users.GetUser(WorldGuid, LocalSteamID)?.rgdPlayer.RestorePlayer(value);
 	}
 
 	private IEnumerator LoadTextWriterLate(RGD_TextWriterObject rgdTextWriter, float delay)

@@ -107,7 +107,11 @@ public class Settings : MenuBox, SceneEventInterface
 
 	public void Start()
 	{
-		AppBuildID = SteamApps.GetAppBuildId();
+		// Port: Steam 未初始化时 SteamApps.GetAppBuildId() 抛
+		// InvalidOperationException，异常会把后面两行一起带走 —— 设置盒从没
+		// SettingStart 过，菜单里的画质/音频选项就全是空壳。
+		try { AppBuildID = SteamApps.GetAppBuildId(); }
+		catch (Exception) { AppBuildID = 0; }
 		StartBoxes();
 		LoadAllBoxes();
 	}

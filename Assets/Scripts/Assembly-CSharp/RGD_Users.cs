@@ -19,7 +19,7 @@ public class RGD_Users : RGD
 		{
 			users = new List<RGD_User>();
 		}
-		RGD_User user = GetUser(worldGuid, SteamUser.GetSteamID().m_SteamID);
+		RGD_User user = GetUser(worldGuid, SaveAndLoad.LocalSteamID);
 		if (user == null)
 		{
 			user = new RGD_User(worldGuid.ToString(), player);

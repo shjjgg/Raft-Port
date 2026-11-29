@@ -60,6 +60,9 @@ def mono_head(script_guid, name):
     ]
 
 
+SEQ_LINKS = {"m_AtlasTextures"}
+
+
 def write_mono(cls, docs_counter, out, tt, skip, script_guid, name, forced_links):
     """按 Unity 序列化顺序：头 → 其余字段（保持 typetree 的键顺序）"""
     out.append("%YAML 1.1")
@@ -87,7 +90,14 @@ def write_mono(cls, docs_counter, out, tt, skip, script_guid, name, forced_links
                 # 写成 3 会让 Unity 按脚本去找目标，找不到就回落成 null ——
                 # raft13 里 settings=OK 但 font=NULL 就是这么来的。
                 G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": 2}
-                G.emit(out, k, {"m_FileID": 99, "m_PathID": pid}, 2)
+                # vector(PPtr) 字段（如 m_AtlasTextures）在 Unity 里是序列，
+                # 写成单个 mapping 会让 Unity 拿到的是 map 而不是 list，
+                # 解析失败 → 数组为空 → TMP_FontAsset.atlasTexture 返回 null。
+                # raft12 里 [TMP] font 已经能拿到 250 字符、atlas 仍 NULL 就是这个。
+                if k in SEQ_LINKS:
+                    G.emit(out, k, [{"m_FileID": 99, "m_PathID": pid}], 2)
+                else:
+                    G.emit(out, k, {"m_FileID": 99, "m_PathID": pid}, 2)
         else:
             G.emit(out, k, v, 2)
 
