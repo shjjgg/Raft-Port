@@ -241,6 +241,26 @@ public static class PortAndroidProbe
         var mapId = new Dictionary<string, long>();
         var sb = new StringBuilder("{\n");
         int n = 0;
+        // 第一轮：直接扫 Assets/Plugins 下的 dll —— dll 内的 MonoScript 是子资产，
+        // AssetDatabase.FindAssets 不会返回它们（InputSystem 的 PlayerInput 就靠这一步）。
+        foreach (string dll in Directory.GetFiles("Assets/Plugins", "*.dll", SearchOption.AllDirectories))
+        {
+            UnityEngine.Object[] objs;
+            try { objs = AssetDatabase.LoadAllAssetsAtPath(dll); }
+            catch { continue; }
+            foreach (var o in objs)
+            {
+                var ms0 = o as MonoScript;
+                if (ms0 == null) continue;
+                string g0; long lid0;
+                if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(ms0, out g0, out lid0)) continue;
+                string n0 = ms0.name;
+                try { var c0 = ms0.GetClass(); if (c0 != null) n0 = c0.Name; } catch { }
+                if (string.IsNullOrEmpty(n0) || map.ContainsKey(n0)) continue;
+                map[n0] = g0; mapId[n0] = lid0;
+            }
+        }
+        // 第二轮：Assets/Packages 下的源码脚本（TMP 等在 UPM 包里）
         foreach (string guid in AssetDatabase.FindAssets("t:MonoScript", new[] { "Assets", "Packages" }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
