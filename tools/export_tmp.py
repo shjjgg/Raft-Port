@@ -111,7 +111,7 @@ def main():
     # 2. 字体
     f = read(DATA + "/sharedassets0.assets", 24253, "TMPro.TMP_FontAsset")
     out = []
-    write_mono("font", 11400001, out, f,
+    write_mono("font", 11400000, out, f,
                skip={"m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_EditorClassIdentifier",
                      "materialHashCode", "m_SourceFontFile", "m_Material"},
                script_guid=GUID_FONT, name="LiberationSans SDF",
@@ -131,10 +131,10 @@ def main():
     # 3. TMP Settings
     s = read(DATA + "/resources.assets", 7387, "TMPro.TMP_Settings")
     out = []
-    write_mono("set", 11400002, out, s,
+    write_mono("set", 11400000, out, s,
                skip={"m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_EditorClassIdentifier"},
                script_guid=GUID_SET, name="TMP Settings",
-               forced_links={"m_defaultFontAsset": (24253, G_FONT, 11400001),
+               forced_links={"m_defaultFontAsset": (24253, G_FONT, 11400000),
                              "m_defaultSpriteAsset": None,
                              "m_defaultStyleSheet": None,
                              "m_leadingCharacters": None,
