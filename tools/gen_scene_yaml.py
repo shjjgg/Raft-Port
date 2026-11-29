@@ -25,6 +25,26 @@ def guid_of(level, file_id, path_id):
 TT_GEN = None
 SCRIPT_GUID = {}
 NSMAP = {}  # 短类名 -> 命名空间全名（UltimateWater.Water 之类）
+# UGUI 的类名全是通行短名（Text / Image / Button / Toggle / Slider / Shadow / Mask…），
+# 在 System.* 与 UnityEngine.UIElements 里都有重名，盲试 TYPEMAP 时经常先命中错的那个，
+# 读回的字段结构对不上，typ eteree 只吐出 7 个基础字段，m_Text / m_FontData 全丢。
+# 这几个类是引擎自带 UI 组件，命名空间是确定的，直接预填、优先命中。
+for _k, _v in {
+    "Text": "UnityEngine.UI.Text", "Image": "UnityEngine.UI.Image",
+    "RawImage": "UnityEngine.UI.RawImage", "Button": "UnityEngine.UI.Button",
+    "Toggle": "UnityEngine.UI.Toggle", "ToggleGroup": "UnityEngine.UI.ToggleGroup",
+    "Slider": "UnityEngine.UI.Slider", "Shadow": "UnityEngine.UI.Shadow",
+    "Outline": "UnityEngine.UI.Outline", "Mask": "UnityEngine.UI.Mask",
+    "RectMask2D": "UnityEngine.UI.RectMask2D", "ScrollRect": "UnityEngine.UI.ScrollRect",
+    "Scrollbar": "UnityEngine.UI.Scrollbar", "InputField": "UnityEngine.UI.InputField",
+    "Dropdown": "UnityEngine.UI.Dropdown", "LayoutElement": "UnityEngine.UI.LayoutElement",
+    "HorizontalLayoutGroup": "UnityEngine.UI.HorizontalLayoutGroup",
+    "VerticalLayoutGroup": "UnityEngine.UI.VerticalLayoutGroup",
+    "GridLayoutGroup": "UnityEngine.UI.GridLayoutGroup",
+    "ContentSizeFitter": "UnityEngine.UI.ContentSizeFitter",
+    "GraphicRaycaster": "UnityEngine.UI.GraphicRaycaster",
+}.items():
+    NSMAP[_k] = _v
 TYPEMAP = {}  # 短类名 -> [[程序集, 全名], ...]（Evidence/typemap.json，覆盖 dll 内组件）
 # TypeTreeGenerator 按 .dll 文件名索引；不带后缀的 "UnityEngine.UI" 一律 dump 失败，
 # 结果就是 Image/Text/Button 那 2333 个组件全成了只剩类名的空壳 —— 菜单看着在，
@@ -69,22 +89,34 @@ def read_mono(o, env, keys, name2idx, base_idx):
         cands.append((_with_dll(asm0), f0))
     if not cands:
         cands = [(asm, cls) for asm in ASMS]
+    # 关键：同名短类在多个程序集里都有（Image 同时是 UnityEngine.UI.Image 和
+    # UnityEngine.UIElements.Image）。光拿到 nodes 不够，节点结构可能和实测字节
+    # 对不上，read_typetree 直接抛错退成 4 字段空壳。所以这里必须逐个候选真读一遍，
+    # 读出多于四字段的躯干才算命中。
+    tree = None
     for asm, name in cands:
         for a in (ASMS if asm is None else [asm]):
             try:
                 n = TT_GEN.get_nodes_up(a, name)
-                if n:
-                    nodes = n
-                    break
             except Exception:
                 continue
-        if nodes:
+            if not n:
+                continue
+            try:
+                t = o.read_typetree(nodes=n, check_read=False)
+            except Exception:
+                continue
+            if t and len(t) > 4:
+                nodes, tree = n, t
+                break
+        if tree is not None:
             break
-    try:
-        tree = o.read_typetree(nodes=nodes, check_read=False) if nodes else o.read_typetree(check_read=False)
-    except Exception:
-        # 连通用前缀都读不出时至少保住组件本体，避免 Missing Script
-        tree = {"m_GameObject": {"m_FileID": 0, "m_PathID": 0}, "m_Enabled": 1, "m_Name": ""}
+    if tree is None:
+        try:
+            tree = o.read_typetree(check_read=False)
+        except Exception:
+            # 连通用前缀都读不出时至少保住组件本体，避免 Missing Script
+            tree = {"m_GameObject": {"m_FileID": 0, "m_PathID": 0}, "m_Enabled": 1, "m_Name": ""}
     if guid:
         tree["m_Script"] = {"__script_guid": guid}
     else:

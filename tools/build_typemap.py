@@ -18,6 +18,11 @@ def asm_name(path):
 def main():
     root = os.path.join(DATA, "Managed")
     out = {}
+    # dup 必须跨文件累积。原来放在文件循环内部，后扫到的程序集写同名短类时
+    # 会整体覆盖前一个程序集的候选，导致 Image/Button/Toggle/Slider 只剩
+    # UnityEngine.UIElements 的同名类，真 UnityEngine.UI 类被挤掉，
+    # read_mono 拿到结构不匹配的 typetree -> 读回 4 字段空壳。
+    dup = {}
     files = sorted(f for f in os.listdir(root) if f.lower().endswith(".dll"))
     for f in files:
         p = os.path.join(root, f)
@@ -32,7 +37,6 @@ def main():
             continue
         if td is None:
             continue
-        dup = {}
         for t in td:
             ns = str(t.TypeNamespace or "").strip()
             nm = str(t.TypeName or "").strip()
@@ -40,11 +44,8 @@ def main():
                 continue
             full = (ns + "." + nm) if ns else nm
             short = nm
-            if short in dup:
-                dup[short].append([asm, full])
-            else:
-                dup[short] = [[asm, full]]
-                out[short] = dup[short]
+            dup.setdefault(short, []).append([asm, full])
+            out[short] = dup[short]
         print(f"{f}: {len(td)} typedefs", file=sys.stderr)
     os.makedirs("Evidence", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
