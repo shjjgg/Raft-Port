@@ -65,24 +65,28 @@ def write_mono(cls, docs_counter, out, tt, skip, script_guid, name, forced_links
     out.append("%YAML 1.1")
     out.append("%TAG !u! tag:unity3d.com,2011:")
     out.append("--- !u!114 &%d" % docs_counter)
+    # Unity 的资产 YAML 每个文档必须是 "--- !u!114 &id" + 类型名 + 缩进 2 的字段。
+    # 少了 MonoBehaviour: 这一行 Unity 会把它当成空文档，报
+    # "Main Object Name '' does not match filename" 然后在导入回调里 NRE。
+    out.append("MonoBehaviour:")
     head = dict(mono_head(script_guid, name))
     for k, v in head.items():
-        G.emit(out, k, v, 0)
+        G.emit(out, k, v, 2)
     for k, v in tt.items():
         if k in skip:
             continue
         if k in forced_links:
             ln = forced_links[k]
             if ln is None:
-                G.emit(out, k, {"m_FileID": 0, "m_PathID": 0}, 0)
+                G.emit(out, k, {"m_FileID": 0, "m_PathID": 0}, 2)
             else:
                 pid, gd, lid = ln
                 # m_FileID 置非 0 才会走 LINKS 分支；fileID 必须是目标文件里的 localFileID
                 # （Texture2D=2800000，.asset 里 MonoBehaviour=对象的 &anchor）
                 G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": 3}
-                G.emit(out, k, {"m_FileID": 99, "m_PathID": pid}, 0)
+                G.emit(out, k, {"m_FileID": 99, "m_PathID": pid}, 2)
         else:
-            G.emit(out, k, v, 0)
+            G.emit(out, k, v, 2)
 
 
 def main():
