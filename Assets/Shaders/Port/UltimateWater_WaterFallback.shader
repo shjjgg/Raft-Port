@@ -1,7 +1,7 @@
 // UltimateWater/Variations/Water [降级替代]
 // PC 包里 Variations/Water 是运行时 keyword 变体，只有编译后的 SerializedPass（无源码素材）。
 // 此处按 UltimateWater 水面观感做等价降级：顶点双波位移 + 法线贴图扰动 + 菲涅尔反射 + 深度着色 + 半透明。
-Shader "UltimateWater/Variations/Water Fallback"
+Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID"
 {
     Properties
     {
@@ -10,6 +10,14 @@ Shader "UltimateWater/Variations/Water Fallback"
         _HorizonColor ("Horizon Color", Color) = (0.42,0.62,0.70,1)
         _NormalMap ("Normal Map", 2D) = "bump" {}
         _NormalScale ("Normal Scale", Float) = 1.0
+        // WaterMaterials 在 Awake 里会无条件写这几个（原版 shader 里是 stencil/ID 用的）
+        _WaterStencilId ("Water Stencil Id", Float) = 0
+        _WaterStencilIdInv ("Water Stencil Id Inv", Float) = 255
+        _WaterId ("Water Id", Vector) = (0,0,0,0)
+        _TesselationFactor ("Tesselation Factor", Float) = 1
+        _SrcBlend ("Src Blend", Float) = 1
+        _DstBlend ("Dst Blend", Float) = 0
+        _Mode ("Blend Mode", Float) = 0
         _WaveTiling ("Wave Tiling", Float) = 18
         _WaveAmplitude ("Wave Amplitude", Float) = 0.35
         _WaveSpeed ("Wave Speed", Float) = 0.35
