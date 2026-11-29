@@ -99,6 +99,30 @@ public static class PortBootTraceInstaller
     static void Install()
     {
         PortLog.Stage("AFTER_SCENE_LOAD");
+        // TMP 是主菜单文字的唯一来源，前几版一直卡在 TMP_Settings 为 null。
+        // 这一行把 settings / 默认字体 / glyph 数 / atlas 尺寸一次打全，
+        // 日志里能直接判定字体到底有没有进包。
+        try
+        {
+            var ts = TMPro.TMP_Settings.instance;
+            string diag = "[TMP] settings=" + (ts == null ? "NULL" : "OK");
+            if (ts != null)
+            {
+                var fa = TMPro.TMP_Settings.defaultFontAsset;
+                diag += " font=" + (fa == null ? "NULL" : fa.name);
+                if (fa != null)
+                {
+                    diag += " chars=" + (fa.characterTable == null ? -1 : fa.characterTable.Count);
+                    diag += " atlas=" + (fa.atlasTexture == null ? "NULL"
+                        : (fa.atlasTexture.width + "x" + fa.atlasTexture.height));
+                }
+            }
+            PortLog.Stage(diag);
+        }
+        catch (System.Exception e)
+        {
+            PortLog.Stage("[TMP] probe failed " + e.GetType().Name + ": " + e.Message);
+        }
         var go = new GameObject("PortBootTrace");
         Object.DontDestroyOnLoad(go);
         go.AddComponent<PortBootTrace>();

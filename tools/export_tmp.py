@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""
+把 PC 包里那套标准 TMP 资源导出成仓库资产（r51/r52 两次证明
+AssetDatabase.ImportPackage 在 GameCI batchmode 里不生效，改走直导）。
+
+导出三件套：
+  Assets/Resources/TMP/LiberationSans SDF Atlas.png   (Texture2D 1465)
+  Assets/Resources/TMP/LiberationSans SDF.asset       (TMP_FontAsset, 40 字段全量)
+  Assets/Resources/TMP/TMP Settings.asset             (TMP_Settings)
+
+TMP 内部用 Resources.Load 的只有 TMP_Settings，字体由 m_defaultFontAsset
+PPtr 静态引用，所以字体放 Resources 下也不会被重复加载。
+"""
+import hashlib, os, sys
+import UnityPy
+from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_scene_yaml as G
+
+DATA = "../Raft/Game/Raft_Data"
+OUT = "Assets/Resources/TMP"
+
+GUID_FONT  = "71c1514a6bd24e1e882cebbe1904ce04"   # TMP_FontAsset
+GUID_SHEET = "ab2114bdc8544297b417dfefe9f1e410"   # TMP_StyleSheet
+GUID_SPRITE= "84a92b25f83d49b9bc132d206b370281"   # TMP_SpriteAsset
+GUID_SET   = "2705215ac5b84b70bacc50632be6e391"   # TMP_Settings
+
+g = TypeTreeGenerator("2021.3.45f2"); g.load_local_dll_folder(DATA + "/Managed")
+
+def md5s(s): return hashlib.md5(s.encode()).hexdigest()
+
+G_ATLAS = md5s("raft:tmp:atlas:liberationsans")
+G_FONT  = md5s("raft:tmp:font:liberationsans")
+G_SET   = md5s("raft:tmp:settings")
+
+
+def read(env_path, pid, cls):
+    env = UnityPy.load(env_path)
+    for o in env.objects:
+        if o.path_id != pid:
+            continue
+        node = g.get_nodes_up("Unity.TextMeshPro", cls)
+        return o.read_typetree(nodes=node, check_read=False)
+    raise SystemExit("pid %d not found in %s" % (pid, env_path))
+
+
+def mono_head(script_guid, name):
+    return [
+        ("m_ObjectHideFlags", 0),
+        ("m_CorrespondingSourceObject", {"m_FileID": 0, "m_PathID": 0}),
+        ("m_PrefabInstance", {"m_FileID": 0, "m_PathID": 0}),
+        ("m_PrefabAsset", {"m_FileID": 0, "m_PathID": 0}),
+        ("m_GameObject", {"m_FileID": 0, "m_PathID": 0}),
+        ("m_Enabled", 1),
+        ("m_EditorHideFlags", 0),
+        ("m_Script", {"__script_guid": script_guid}),
+        ("m_Name", name),
+        ("m_EditorClassIdentifier", ""),
+    ]
+
+
+def write_mono(cls, docs_counter, out, tt, skip, script_guid, name, forced_links):
+    """按 Unity 序列化顺序：头 → 其余字段（保持 typetree 的键顺序）"""
+    out.append("%YAML 1.1")
+    out.append("%TAG !u! tag:unity3d.com,2011:")
+    out.append("--- !u!114 &%d" % docs_counter)
+    head = dict(mono_head(script_guid, name))
+    for k, v in head.items():
+        G.emit(out, k, v, 0)
+    for k, v in tt.items():
+        if k in skip:
+            continue
+        if k in forced_links:
+            ln = forced_links[k]
+            if ln is None:
+                G.emit(out, k, {"m_FileID": 0, "m_PathID": 0}, 0)
+            else:
+                pid, gd, lid = ln
+                # m_FileID 置非 0 才会走 LINKS 分支；fileID 必须是目标文件里的 localFileID
+                # （Texture2D=2800000，.asset 里 MonoBehaviour=对象的 &anchor）
+                G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": 3}
+                G.emit(out, k, {"m_FileID": 99, "m_PathID": pid}, 0)
+        else:
+            G.emit(out, k, v, 0)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    os.makedirs("Assets/Resources", exist_ok=True)
+
+    # 1. atlas 纹理
+    env = UnityPy.load(DATA + "/sharedassets0.assets")
+    tex = None
+    for o in env.objects:
+        if o.path_id == 1465:
+            tex = o.read()
+    if tex is None:
+        raise SystemExit("atlas 1465 not found")
+    png = os.path.join(OUT, "LiberationSans SDF Atlas.png")
+    tex.image.save(png)
+    print("atlas", tex.m_Width, "x", tex.m_Height, "->", png, os.path.getsize(png), "B")
+    write_png_meta(png, G_ATLAS)
+
+    # 2. 字体
+    f = read(DATA + "/sharedassets0.assets", 24253, "TMPro.TMP_FontAsset")
+    out = []
+    write_mono("font", 11400001, out, f,
+               skip={"m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_EditorClassIdentifier",
+                     "material", "materialHashCode", "m_SourceFontFile", "m_Material"},
+               script_guid=GUID_FONT, name="LiberationSans SDF",
+               forced_links={"m_AtlasTextures": (1465, G_ATLAS, 2800000)})
+    p = os.path.join(OUT, "LiberationSans SDF.asset")
+    open(p, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    print("font ->", p, os.path.getsize(p), "B glyphs=%d chars=%d"
+          % (len(f.get("m_GlyphTable") or []), len(f.get("m_CharacterTable") or [])))
+    write_asset_meta(p, G_FONT)
+
+    # 3. TMP Settings
+    s = read(DATA + "/resources.assets", 7387, "TMPro.TMP_Settings")
+    out = []
+    write_mono("set", 11400002, out, s,
+               skip={"m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_EditorClassIdentifier"},
+               script_guid=GUID_SET, name="TMP Settings",
+               forced_links={"m_defaultFontAsset": (24253, G_FONT, 11400001),
+                             "m_defaultSpriteAsset": None,
+                             "m_defaultStyleSheet": None,
+                             "m_leadingCharacters": None,
+                             "m_followingCharacters": None})
+    # TMP_Settings 由 TMP_Settings.instance 用 Resources.Load<TMP_Settings>("TMP Settings")
+    # 按路径名取，所以必须落在 Assets/Resources 顶层，不能进 TMP/ 子目录。
+    p = "Assets/Resources/TMP Settings.asset"
+    open(p, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    print("settings ->", p, os.path.getsize(p), "B")
+    write_asset_meta(p, G_SET)
+
+
+def write_asset_meta(path, guid):
+    open(path + ".meta", "w", encoding="utf-8").write(
+        "fileFormatVersion: 2\nguid: %s\nNativeFormatImporter:\n  externalObjects: {}\n"
+        "  mainObjectFileID: 11400000\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n" % guid)
+
+
+def write_png_meta(path, guid):
+    src = "Assets/ScenesExport/level0/Textures/AnchorBasic_SharkBait_PlasticCup_DefaultMaterial_AlbedoTransparency_2_590.png.meta"
+    txt = open(src, encoding="utf-8").read()
+    import re
+    txt = re.sub(r"^guid: .*$", "guid: " + guid, txt, count=1, flags=re.M)
+    txt = txt.replace("  enableMipMap: 1", "  enableMipMap: 0")   # TMP atlas 不要 mipmap
+    txt = txt.replace("  sRGBTexture: 1", "  sRGBTexture: 1")
+    open(path + ".meta", "w", encoding="utf-8").write(txt)
+
+
+if __name__ == "__main__":
+    main()
