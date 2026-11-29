@@ -25,6 +25,9 @@ Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER
         _FresnelStrength ("Fresnel Strength", Float) = 0.75
         _DepthFade ("Depth Fade", Float) = 3.0
         _Specular ("Specular", Float) = 0.6
+        // raft11 里报 "Material '…Water _WAVES_FFT…' doesn't have a color property
+        // '_SpecColor'"：原版 Water 变体里 _SpecColor 由水面材质写，降级版漏了。
+        _SpecColor ("Specular Color", Color) = (0.5,0.5,0.5,1)
         _Alpha ("Alpha", Range(0,1)) = 0.92
     }
     SubShader
