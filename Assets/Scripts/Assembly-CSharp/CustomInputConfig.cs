@@ -15,7 +15,7 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public Action<bool> OnControlsChangedEvent;
 
-	public bool Gamepad => PlayerInput.currentControlScheme == "Gamepad";
+	public bool Gamepad => playerInput != null && playerInput.currentControlScheme == "Gamepad";
 
 	public PlayerInput PlayerInput => playerInput;
 
@@ -26,7 +26,7 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public void Update()
 	{
-		Cursor.visible = !Gamepad && Helper.CursorVisible;
+		try { Cursor.visible = !Gamepad && Helper.CursorVisible; } catch (Exception) { }
 	}
 
 	public void OnControlsChanged(PlayerInput playerInput)
@@ -40,6 +40,12 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public void EnableInput()
 	{
+		// Port: InputSystemUIInputModule / PlayerInput 在 IL2CPP 打包下可能未解析，
+		// 缺任何一环都会让主菜单 Update 每帧抛 NRE 并中断整段逻辑，这里做空引用防御。
+		if (inputModule == null || playerInput == null)
+		{
+			return;
+		}
 		if (!inputModule.enabled)
 		{
 			inputModule.SetEnabledSafe(value: true);
@@ -49,6 +55,10 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public void DisableInput()
 	{
+		if (inputModule == null || playerInput == null)
+		{
+			return;
+		}
 		if (inputModule.enabled)
 		{
 			inputModule.SetEnabledSafe(value: false);
@@ -58,6 +68,11 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public void SwitchCurrentActionMap(string actionMap)
 	{
+		if (inputModule == null || playerInput == null)
+		{
+			currentActionMap = actionMap;
+			return;
+		}
 		if (inputModule.enabled)
 		{
 			if (currentActionMap != actionMap)

@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4a8da6bb5ff68296a8b018815b3d631, type: 3}
+  m_Name: GameMode_Creative
+  m_EditorClassIdentifier: 
+  gameMode: 2
+  sharkVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 1
+    attackRateMultiplier: 1.0
+    spawnRateMultiplier: 1.0
+  seagullVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 0
+    isTame: 1
+    attacksCrops: 0
+  stonebirdVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 0
+    isTame: 1
+  pufferfishVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 0
+    isTame: 1
+  boarVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  bearVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  ratVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  butlerBotVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  pigVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  anglerFishVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  hyenaVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  varunaBossVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  utopiaBossVariables:
+    damageMultiplier: 1.0
+    shouldSpawn: 1
+    isTame: 0
+  domesticVariables:
+    startHunger: 9999999.0
+    starveTime: 9999999.0
+    hungerGain: 9999999.0
+  nourishmentVariables:
+    foodDecrementRateMultiplier: 0.0
+    thirstDecrementRateMultiplier: 0.0
+  enviromentalVariables:
+    spawnObjects: 0
+  toolVariables:
+    areToolsIndestructible: 1
+    toolDurabilityLossMultiplier: 0.0
+    removeSpeedMultiplier: 7.0
+  specialEffectsVariables:
+    damageOverTimeMultiplier: 1.0
+    damageAreaMultiplier: 1.0
+  playerSpecificVariables:
+    clearInventoryOnSurrender: 0
+    leaveSomeItems: 0
+    damageTakenMultiplier: 0.0
+    canSurrender: 1
+    alwaysHealthy: 1
+    unlimitedResources: 1
+    giveStartingItems: 1
+    learnAllRecipiesAtStart: 1
+    negateOutgoingPlayerDamage: 0
+    outgoingDamageMultiplierPVE: 1.0
+    recieveFallDamage: 0
+    allowNoclip: 1
+  raftSpecificVariables:
+    isRaftAlwaysAnchored: 1
+    usesBuoyancy: 0
+    prewarmFloatingItems: 0
+    handleRaftCollision: 0
+  itemSpecificVariables:
+    sharkBaitHealthMultiplier: 1.0
+  achievementVariables:
+    trackAchievments: 0
+  landmarkVariables:
+    explosiveThrowerDamageMultiplier: 1.0
+    explosiveThrowerIntervallMultiplier: 1.0

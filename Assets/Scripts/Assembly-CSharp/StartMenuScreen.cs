@@ -158,8 +158,13 @@ public class StartMenuScreen : MonoBehaviour
 	{
 		if (SplashScreen.isFinished && !firstTimeInputActivate)
 		{
-			SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.SwitchCurrentActionMap("UI");
-			SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.EnableInput();
+			// Port: 单例未建立时直接调用会 NRE，从而每帧中断 Update，主菜单按钮就没法响应。
+			CustomInputConfig customInputConfig = SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance;
+			if (customInputConfig != null)
+			{
+				customInputConfig.SwitchCurrentActionMap("UI");
+				customInputConfig.EnableInput();
+			}
 			firstTimeInputActivate = true;
 		}
 		if (graphicRaycaster != null)
