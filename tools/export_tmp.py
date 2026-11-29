@@ -83,13 +83,14 @@ def write_mono(cls, docs_counter, out, tt, skip, script_guid, name, forced_links
             if ln is None:
                 G.emit(out, k, {"m_FileID": 0, "m_PathID": 0}, 2)
             else:
-                pid, gd, lid = ln
+                pid, gd, lid = ln[0], ln[1], ln[2]
+                ytype = ln[3] if len(ln) > 3 else 2
                 # m_FileID 置非 0 才会走 LINKS 分支；fileID 必须是目标文件里的 localFileID
                 # （Texture2D=2800000，.asset 里 MonoBehaviour=对象的 &anchor）。
                 # type 必须是 2（资产）：3 是脚本引用，只用于 m_Script。
                 # 写成 3 会让 Unity 按脚本去找目标，找不到就回落成 null ——
                 # raft13 里 settings=OK 但 font=NULL 就是这么来的。
-                G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": 2}
+                G.LINKS[str(pid)] = {"fileID": lid, "guid": gd, "type": ytype}
                 # vector(PPtr) 字段（如 m_AtlasTextures）在 Unity 里是序列，
                 # 写成单个 mapping 会让 Unity 拿到的是 map 而不是 list，
                 # 解析失败 → 数组为空 → TMP_FontAsset.atlasTexture 返回 null。
@@ -128,12 +129,12 @@ def main():
                skip={"m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_EditorClassIdentifier",
                      "materialHashCode", "m_SourceFontFile", "m_Material"},
                script_guid=GUID_FONT, name="LiberationSans SDF",
-               forced_links={"m_AtlasTextures": (1465, G_ATLAS, 2800000),
+               forced_links={"m_AtlasTextures": (1465, G_ATLAS, 2800000, 3),
                              # TMP 1.x 遗留的 m_Atlas 也指向同一张图，只写 fileID 会
                              # 被 Unity 当成同文件内部引用，报 "Broken text PPtr …
                              # Local file identifier (1465) doesn't exist"。
-                             "atlas": (1465, G_ATLAS, 2800000),
-                             "material": (339, G_MAT, 2100000),
+                             "atlas": (1465, G_ATLAS, 2800000, 3),
+                             "material": (339, G_MAT, 2100000, 2),
                              "m_FallbackFontAssetTable": None})
     p = os.path.join(OUT, "LiberationSans SDF.asset")
     open(p, "w", encoding="utf-8").write("\n".join(out) + "\n")
@@ -147,7 +148,7 @@ def main():
     write_mono("set", 11400000, out, s,
                skip={"m_GameObject", "m_Enabled", "m_Script", "m_Name", "m_EditorClassIdentifier"},
                script_guid=GUID_SET, name="TMP Settings",
-               forced_links={"m_defaultFontAsset": (24253, G_FONT, 11400000),
+               forced_links={"m_defaultFontAsset": (24253, G_FONT, 11400000, 2),
                              "m_defaultSpriteAsset": None,
                              "m_defaultStyleSheet": None,
                              "m_leadingCharacters": None,

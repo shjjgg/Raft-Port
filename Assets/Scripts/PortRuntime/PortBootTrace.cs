@@ -115,6 +115,12 @@ public static class PortBootTraceInstaller
                     diag += " chars=" + (fa.characterTable == null ? -1 : fa.characterTable.Count);
                     diag += " atlas=" + (fa.atlasTexture == null ? "NULL"
                         : (fa.atlasTexture.width + "x" + fa.atlasTexture.height));
+                    // 细分：数组本身是空（m_AtlasTextures 没解析出来），
+                    // 还是数组有元素但元素是 null（PPtr 指向的纹理没加载）。
+                    diag += " atlasN=" + (fa.atlasTextures == null ? -1 : fa.atlasTextures.Length);
+                    var fm = fa.material;
+                    diag += " mat=" + (fm == null ? "NULL"
+                        : (fm.shader == null ? "NO_SHADER" : fm.shader.name));
                 }
             }
             // 直接 Resources.Load 一份字体，用来区分"资产本身坏了"和"跨文件引用断了"：
