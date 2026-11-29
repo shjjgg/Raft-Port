@@ -30,7 +30,12 @@ public class RGD_Settings_Character : SerializableBehaviour
 		{
 			if (string.IsNullOrEmpty(name))
 			{
-				name = SteamFriends.GetPersonaName();
+				// Port: Steam 未初始化时 GetPersonaName 抛 InvalidOperationException，
+				// 而这个属性在 CharacterBox.Open 里给名字输入框赋值，一抛就把
+				// LateStart 剩下的 newGameButton.Select() 全带走。
+				try { name = SteamFriends.GetPersonaName(); }
+				catch (System.Exception) { name = "Raft Player"; }
+				if (string.IsNullOrEmpty(name)) name = "Raft Player";
 			}
 			return name;
 		}

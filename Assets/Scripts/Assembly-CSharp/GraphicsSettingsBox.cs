@@ -468,11 +468,33 @@ public class GraphicsSettingsBox : OptionsMenuBox
 
 	private void SavePostEffectSettings()
 	{
-		aberationEnabled = postEffects.chromaticAberration.enabled;
-		vignetteEnabled = postEffects.chromaticAberration.enabled;
-		aberationSettings = postEffects.chromaticAberration.settings;
-		vignetteSettings = postEffects.vignette.settings;
-		colorGradingSettings = postEffects.colorGrading.settings;
+		// Port: postEffects 及其下的 chromaticAberration / vignette / colorGrading
+		// 在移植包里可能没解析出来（PPtr 断链），逐个判空，缺哪个就跳过，
+		// 否则 SettingStart 一抛，Settings.StartBoxes 后面的盒子全不初始化。
+		try
+		{
+			if (postEffects != null)
+			{
+				if (postEffects.chromaticAberration != null)
+				{
+					aberationEnabled = postEffects.chromaticAberration.enabled;
+					aberationSettings = postEffects.chromaticAberration.settings;
+				}
+				if (postEffects.vignette != null)
+				{
+					vignetteSettings = postEffects.vignette.settings;
+				}
+				if (postEffects.colorGrading != null)
+				{
+					colorGradingSettings = postEffects.colorGrading.settings;
+				}
+			}
+			vignetteEnabled = aberationEnabled;
+		}
+		catch (System.Exception e)
+		{
+			UnityEngine.Debug.LogWarning("[Port] SavePostEffectSettings skipped: " + e.GetType().Name);
+		}
 	}
 
 	private void LoadPostEffectSettings()

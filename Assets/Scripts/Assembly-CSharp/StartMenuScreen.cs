@@ -125,18 +125,33 @@ public class StartMenuScreen : MonoBehaviour
 	private void LateStart()
 	{
 		menuButtons.SetActive(value: true);
-		characterBox.Open();
-		characterBox.Close();
-		newGameButton.Select();
-		string text = ComponentManager<Raft_Network>.Value.PopErrorMessage();
-		if (text != "")
+		// Port: 原版这一串从 characterBox.Open() 起任何一步抛异常，后面的
+		// newGameButton.Select() / EventSystem 选区就全不执行 —— 菜单看着在，
+		// 但键盘和手柄拿不到焦点。逐步包起来，单步失败不影响后续。
+		try { characterBox.Open(); }
+		catch (System.Exception e) { Debug.LogWarning("[Port] characterBox.Open: " + e.GetType().Name); }
+		try { characterBox.Close(); }
+		catch (System.Exception e) { Debug.LogWarning("[Port] characterBox.Close: " + e.GetType().Name); }
+		try { newGameButton.Select(); }
+		catch (System.Exception e) { Debug.LogWarning("[Port] newGameButton.Select: " + e.GetType().Name); }
+		try
 		{
-			Debug.LogError("Error Popup: " + text);
-			errorPopup.gameObject.SetActive(value: true);
-			errorPopup.SetMessage(text);
+			Raft_Network net = ComponentManager<Raft_Network>.Value;
+			string text = net == null ? "" : net.PopErrorMessage();
+			if (text != "")
+			{
+				Debug.LogError("Error Popup: " + text);
+				if (errorPopup != null)
+				{
+					errorPopup.gameObject.SetActive(value: true);
+					errorPopup.SetMessage(text);
+				}
+			}
 		}
+		catch (System.Exception e) { Debug.LogWarning("[Port] errorPopup: " + e.GetType().Name); }
 		SimpleMonoBehaviourSingleton<HapticManager>.Instance?.ResetHaptics();
-		if (!SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad)
+		CustomInputConfig cic = SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance;
+		if (cic != null && !cic.Gamepad && EventSystem.current != null)
 		{
 			EventSystem.current.SetSelectedGameObject(null);
 		}
