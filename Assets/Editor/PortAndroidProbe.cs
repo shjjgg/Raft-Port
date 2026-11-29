@@ -291,11 +291,44 @@ public static class PortAndroidProbe
         return "{\"dll_scripts\":" + n + "}";
     }
 
+    // Port: 工程里一条 TMP Essential Resources 都没有（Assets/TextMesh Pro 目录不存在），
+    // 于是 TMPro.TMP_Settings 为 null -> TMP_Text.LoadDefaultSettings 抛 NRE ->
+    // 所有 TextMeshPro 组件 Awake 就挂，主菜单只剩纯色块（截图就是这样）。
+    // TMP 包自带这个 unitypackage，构建前来一发就够；Raft 用的正是标准的 LiberationSans SDF。
+    static void ImportTmpEssentials()
+    {
+        try
+        {
+            string pkg = "Packages/com.unity.textmeshpro/Package Resources/TMP Essential Resources.unitypackage";
+            if (!System.IO.File.Exists(pkg))
+            {
+                var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TMPro.TMP_Text).Assembly);
+                if (info != null)
+                    pkg = System.IO.Path.Combine(info.resolvedPath, "Package Resources", "TMP Essential Resources.unitypackage");
+            }
+            if (System.IO.File.Exists(pkg))
+            {
+                UnityEngine.Debug.Log("[Port] importing TMP Essentials: " + pkg);
+                AssetDatabase.ImportPackage(pkg, false);
+                AssetDatabase.Refresh();
+            }
+            else
+            {
+                UnityEngine.Debug.LogWarning("[Port] TMP Essential Resources package NOT FOUND");
+            }
+        }
+        catch (System.Exception e)
+        {
+            UnityEngine.Debug.LogWarning("[Port] TMP essential import failed: " + e);
+        }
+    }
+
     public static void Run()
     {
         string res;
         try
         {
+            ImportTmpEssentials();
             Hook();
             string[] scenes = LevelScenes();
             AssetDatabase.Refresh();

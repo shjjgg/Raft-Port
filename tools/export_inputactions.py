@@ -4,8 +4,9 @@
 对 Unity.InputSystem.dll 现场生成（get_nodes_up 返回 TypeTreeNode，可直接传给
 read_typetree），因此拿到的是完整字段而不是 GUID 猜测。
 
-输出 Assets/Resources/RaftInputActions.inputactions，运行时用
-Resources.Load<InputActionAsset>("RaftInputActions") 拿回来。
+输出 Assets/Resources/RaftInputActions.json（TextAsset），运行时用
+InputActionAsset.FromJson 构造 —— 工程里没有 com.unity.inputsystem 包，
+.inputactions 的 ScriptedImporter 不存在，无法作为资产导入。
 """
 import json, os, argparse
 
@@ -77,6 +78,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="../Raft/Game/Raft_Data")
     ap.add_argument("--path-id", type=int, default=23169)
-    ap.add_argument("--out", default="Assets/Resources/RaftInputActions.inputactions")
+    ap.add_argument("--out", default="Assets/Resources/RaftInputActions.json")
     a = ap.parse_args()
     dump(a.path_id, a.data, a.out)

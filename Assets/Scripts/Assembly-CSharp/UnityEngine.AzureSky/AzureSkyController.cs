@@ -450,6 +450,12 @@ public class AzureSkyController : MonoBehaviour
 
 	private void Start()
 	{
+		// Port: 该组件的序列化字段在当前 typetree 下读不出来（场景里只剩骨架），
+		// 太阳/月亮/灯光全是 null，Start 里一碰就 NRE。
+		if (sunTransform == null || moonTransform == null || lightTransform == null)
+		{
+			return;
+		}
 		weatherNumber = 0;
 		if (rainParticle != null)
 		{

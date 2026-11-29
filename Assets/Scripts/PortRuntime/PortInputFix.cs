@@ -37,8 +37,15 @@ public class PortInputFix : MonoBehaviour
     static InputActionAsset LoadAsset()
     {
         if (_asset != null) return _asset;
-        try { _asset = Resources.Load<InputActionAsset>("RaftInputActions"); }
-        catch (Exception e) { PortLog.Stage("INPUT_FIX load asset failed " + e.GetType().Name); }
+        // Port: 工程里没有 com.unity.inputsystem 包（只有 Assets/Plugins/ManagedDeps 下的
+        // dll），所以 .inputactions 的 ScriptedImporter 不存在、资产导不进来。
+        // 改用 TextAsset + InputActionAsset.FromJson 走纯运行时路径。
+        try
+        {
+            var ta = Resources.Load<TextAsset>("RaftInputActions");
+            if (ta != null) _asset = InputActionAsset.FromJson(ta.text);
+        }
+        catch (Exception e) { PortLog.Stage("INPUT_FIX FromJson failed " + e.GetType().Name + ": " + e.Message); }
         if (_asset != null) PortLog.Stage("INPUT_FIX asset=RaftInputActions maps=" + _asset.actionMaps.Count);
         else PortLog.Stage("INPUT_FIX asset MISSING: RaftInputActions");
         return _asset;

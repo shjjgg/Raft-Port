@@ -2031,7 +2031,28 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 		SendInitiateResultSteam(remoteID, InitiateResult.Success);
 	}
 
+	private static bool _p2pDisabled;
+
+	// Port: Android 上没有 Steam 运行时，SteamNetworking.IsP2PPacketAvailable 每帧都会
+	// 抛 InvalidOperationException（raft9 里 240 条全是这一条）。第一次失败后永久关掉。
 	private void ReadP2P_Channel_Connecting()
+	{
+		if (_p2pDisabled)
+		{
+			return;
+		}
+		try
+		{
+			ReadP2P_Channel_Connecting_Impl();
+		}
+		catch (System.InvalidOperationException)
+		{
+			_p2pDisabled = true;
+			PortLog.Stage("P2P_DISABLED steam unavailable");
+		}
+	}
+
+	private void ReadP2P_Channel_Connecting_Impl()
 	{
 		if (!SteamNetworking.IsP2PPacketAvailable(out var pcubMsgSize, 1))
 		{

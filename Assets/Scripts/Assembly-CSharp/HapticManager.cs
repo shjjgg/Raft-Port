@@ -45,7 +45,13 @@ public class HapticManager : SimpleMonoBehaviourSingleton<HapticManager>
 
 	private void Start()
 	{
-		hapticStringEvents.Initialize(base.gameObject);
+		// Port: hapticStringEvents 来自 FMOD 事件表，Android 上没有 FMOD 运行时。
+		if (hapticStringEvents == null)
+		{
+			return;
+		}
+		try { hapticStringEvents.Initialize(base.gameObject); }
+		catch (System.Exception) { }
 	}
 
 	public void Update()
