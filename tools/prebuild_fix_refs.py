@@ -81,6 +81,25 @@ def fix_scripts(txt, mp):
     return "".join(out), n
 
 
+FMOD_BLOCK = re.compile(r"(--- !u!114 &\d+\nMonoBehaviour:\n(?:  .*\n)*?  m_EditorClassIdentifier: "
+                        r"(?:StudioListener|StudioEventEmitter|StudioGlobalParameter)\n)")
+
+
+def disable_fmod(txt):
+    """Android 上没有 FMOD 运行时，这些组件的 Start/Update 会每帧抛 NRE。
+    直接把块里的 m_Enabled 置 0，避免 47 次/秒的异常构造开销。"""
+    n = 0
+    def _rep(m):
+        nonlocal n
+        blk = m.group(1)
+        nb, c = re.subn(r"(?m)^  m_Enabled: 1$", "  m_Enabled: 0", blk, count=1)
+        if c:
+            n += 1
+            return nb
+        return blk
+    return FMOD_BLOCK.sub(_rep, txt), n
+
+
 def main():
     lmap = load(LOCAL)
     smap = {k: v for k, v in load(SCRIPTS).items() if not k.startswith("_")}
@@ -100,7 +119,7 @@ def main():
     def keep(p):
         return want is None or p.parent.name in want
     files = [p for p in sorted(SE.glob("level*/*.unity")) + sorted(SE.glob("level*/Materials/*.mat")) if keep(p)]
-    tot_l = tot_s = touched = 0
+    tot_l = tot_s = touched = tot_f = 0
     for f in files:
         try:
             txt = f.read_text(encoding="utf-8", errors="replace")
@@ -108,13 +127,15 @@ def main():
             continue
         nb, n1 = fix_localids(txt, lmap)
         nb, n2 = fix_scripts(nb, smap)
+        nb, n3 = disable_fmod(nb)
         if nb != txt:
             f.write_text(nb, encoding="utf-8")
             touched += 1
             tot_l += n1
             tot_s += n2
+            tot_f += n3
     print(f"prebuild_fix_refs: levels={len(list(SE.glob('level*/*.unity')))} files_touched={touched} "
-          f"localid={tot_l} script={tot_s} lmap={len(lmap)} smap={len(smap)}")
+          f"localid={tot_l} script={tot_s} fmod_off={tot_f} lmap={len(lmap)} smap={len(smap)}")
     return 0
 
 

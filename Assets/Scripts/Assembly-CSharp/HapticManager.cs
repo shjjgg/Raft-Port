@@ -50,6 +50,16 @@ public class HapticManager : SimpleMonoBehaviourSingleton<HapticManager>
 
 	public void Update()
 	{
+		// Port: FMOD 后端在 Android 上初始化失败时 CoreSystem 取不到，这里每帧都会抛，
+		// 直接兜住，避免振动逻辑因音频缺失而中断刷屏。
+		try
+		{
+			var _core = RuntimeManager.CoreSystem;
+		}
+		catch (System.Exception)
+		{
+			return;
+		}
 		RuntimeManager.CoreSystem.get3DNumListeners(out var numlisteners);
 		if (numlisteners <= 0)
 		{

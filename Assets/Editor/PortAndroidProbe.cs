@@ -256,6 +256,13 @@ public static class PortAndroidProbe
                 if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(ms0, out g0, out lid0)) continue;
                 string n0 = ms0.name;
                 try { var c0 = ms0.GetClass(); if (c0 != null) n0 = c0.Name; } catch { }
+                // Port: dll 内 MonoScript 的 name 有时为空（InputSystemUIInputModule 就是），
+                // 这时按 dll 路径里的类顺序无法推断，退回用 GetClass 的 typeFullName 最后一段。
+                if (string.IsNullOrEmpty(n0))
+                {
+                    try { var c0b = ms0.GetClass(); if (c0b != null) n0 = c0b.Name; } catch { }
+                }
+                if (!string.IsNullOrEmpty(n0) && n0.EndsWith(".cs")) n0 = n0.Substring(0, n0.Length - 3);
                 if (string.IsNullOrEmpty(n0) || map.ContainsKey(n0)) continue;
                 map[n0] = g0; mapId[n0] = lid0;
             }

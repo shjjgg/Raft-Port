@@ -487,6 +487,12 @@ public class AzureSkyController : MonoBehaviour
 
 	private void Update()
 	{
+		// Port: 该组件的序列化字段（sunTransform/moonTransform 等）在当前 typetree 下
+		// 读不出来，块里只有骨架 -> 每帧 Update 都会 NRE。这里在引用缺失时直接返回。
+		if (sunTransform == null || moonTransform == null)
+		{
+			return;
+		}
 		UpdateShaderUniforms();
 		if (mainCamera == null)
 		{
