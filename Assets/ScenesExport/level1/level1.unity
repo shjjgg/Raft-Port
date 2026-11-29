@@ -118532,7 +118532,7 @@ MonoBehaviour:
   m_Name: ''
   Synchronize: 1
   AskForWaterCamera: 1
-  _ShaderSet: {fileID: 0}
+  _ShaderSet: {fileID: 11400000, guid: 594e24b16538b7c1f800e3bceca84378, type: 3}
   _Seed: 1
   _Materials: {_DirectionalLightsIntensity: 1, _TesselationFactor: 1}
   _ProfilesManager:
