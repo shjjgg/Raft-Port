@@ -102,5 +102,6 @@ public static class PortBootTraceInstaller
         var go = new GameObject("PortBootTrace");
         Object.DontDestroyOnLoad(go);
         go.AddComponent<PortBootTrace>();
+        go.AddComponent<PortInputFix>();
     }
 }

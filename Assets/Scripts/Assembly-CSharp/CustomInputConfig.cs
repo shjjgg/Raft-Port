@@ -22,6 +22,24 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 	public void OnEnable()
 	{
 		Input.simulateMouseWithTouches = false;
+		ResolveRefs();
+	}
+
+	// Port: 场景里 _SC_Input 上的 InputSystemUIInputModule 与 PlayerInput 都是 m_Script:{fileID:0}
+	// 的空壳，序列化字段拿不到。PortInputFix 会在运行时给 EventSystem 补一个
+	// InputSystemUIInputModule，这里在每次用到前重新尝试取一次。
+	private void ResolveRefs()
+	{
+		if (inputModule == null)
+		{
+			try
+			{
+				var es = UnityEngine.EventSystems.EventSystem.current;
+				if (es != null) inputModule = es.GetComponent<InputSystemUIInputModule>();
+				if (inputModule == null) inputModule = GetComponent<InputSystemUIInputModule>();
+			}
+			catch (Exception) { }
+		}
 	}
 
 	public void Update()
@@ -40,6 +58,7 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public void EnableInput()
 	{
+		ResolveRefs();
 		// Port: InputSystemUIInputModule / PlayerInput 在 IL2CPP 打包下可能未解析，
 		// 缺任何一环都会让主菜单 Update 每帧抛 NRE 并中断整段逻辑，这里做空引用防御。
 		if (inputModule == null || playerInput == null)
@@ -55,6 +74,7 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 
 	public void DisableInput()
 	{
+		ResolveRefs();
 		if (inputModule == null || playerInput == null)
 		{
 			return;
