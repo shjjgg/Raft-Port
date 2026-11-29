@@ -166,12 +166,24 @@ def inline_ok(v):
     return isinstance(v, (int, float, str, bool))
 
 
+def _inline_scalar(v):
+    """flow mapping 里的标量：字符串一律加引号。
+
+    fmt_scalar 的 need 集合里没有逗号，而 TMP 的 FontAssetCreationSettings
+    里 characterSequence 就是 "32 - 126, 160 - 255, 8192 - 8303, ..." 这种
+    带逗号的字符串，内联进 {…} 会被 YAML 切成多个 key，直接把资产读坏。
+    """
+    if isinstance(v, str):
+        return "'" + v.replace("'", "''") + "'"
+    return fmt_scalar(v)
+
+
 def emit_inline(v):
     if is_pptr(v):
         return pptr_txt(v)
     if isinstance(v, dict):
-        return "{" + ", ".join(f"{fmt_key(k)}: {fmt_scalar(x)}" for k, x in v.items()) + "}"
-    return fmt_scalar(v)
+        return "{" + ", ".join(f"{fmt_key(k)}: {_inline_scalar(x)}" for k, x in v.items()) + "}"
+    return _inline_scalar(v)
 
 
 def emit(out, key, v, indent):

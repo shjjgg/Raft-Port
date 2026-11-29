@@ -16,7 +16,7 @@ material: {fileID: 2100000, guid: 7e7acb9dd5bcd521b42b5e09cc53ae44, type: 3}
 m_Version: 1.1.0
 m_SourceFontFileGUID: e3265ab4bf004d28a9537516768c1c75
 m_AtlasPopulationMode: 0
-m_FaceInfo: {m_FaceIndex: 0, m_FamilyName: Liberation Sans, m_StyleName: '', m_PointSize: 86, m_Scale: 1, m_UnitsPerEM: 0, m_LineHeight: 98.90625, m_AscentLine: 77.84375, m_CapLine: 59.1875, m_MeanLine: 45.4375, m_Baseline: 0, m_DescentLine: -18.21875, m_SuperscriptOffset: 77.84375, m_SuperscriptSize: 0.5, m_SubscriptOffset: -12.26172, m_SubscriptSize: 0.5, m_UnderlineOffset: -12.26172, m_UnderlineThickness: 6.298828, m_StrikethroughOffset: 23.675, m_StrikethroughThickness: 0, m_TabWidth: 239.0625}
+m_FaceInfo: {m_FaceIndex: 0, m_FamilyName: 'Liberation Sans', m_StyleName: '', m_PointSize: 86, m_Scale: 1, m_UnitsPerEM: 0, m_LineHeight: 98.90625, m_AscentLine: 77.84375, m_CapLine: 59.1875, m_MeanLine: 45.4375, m_Baseline: 0, m_DescentLine: -18.21875, m_SuperscriptOffset: 77.84375, m_SuperscriptSize: 0.5, m_SubscriptOffset: -12.26172, m_SubscriptSize: 0.5, m_UnderlineOffset: -12.26172, m_UnderlineThickness: 6.298828, m_StrikethroughOffset: 23.675, m_StrikethroughThickness: 0, m_TabWidth: 239.0625}
 m_GlyphTable:
 - m_Index: 1
   m_Metrics: {m_Width: 23.90625, m_Height: 96.0625, m_HorizontalBearingX: 0, m_HorizontalBearingY: 77.84375, m_HorizontalAdvance: 23.90625}
@@ -2525,7 +2525,7 @@ m_IsMultiAtlasTexturesEnabled: 0
 m_ClearDynamicDataOnBuild: 0
 m_UsedGlyphRects: []
 m_FreeGlyphRects: []
-m_fontInfo: {Name: Liberation Sans, PointSize: 86, Scale: 1, CharacterCount: 250, LineHeight: 98.90625, Baseline: 0, Ascender: 77.84375, CapHeight: 59.1875, Descender: -18.21875, CenterLine: 0, SuperscriptOffset: 77.84375, SubscriptOffset: -12.26172, SubSize: 0.5, Underline: -12.26172, UnderlineThickness: 6.298828, strikethrough: 23.675, strikethroughThickness: 0, TabWidth: 239.0625, Padding: 9, AtlasWidth: 1024, AtlasHeight: 1024}
+m_fontInfo: {Name: 'Liberation Sans', PointSize: 86, Scale: 1, CharacterCount: 250, LineHeight: 98.90625, Baseline: 0, Ascender: 77.84375, CapHeight: 59.1875, Descender: -18.21875, CenterLine: 0, SuperscriptOffset: 77.84375, SubscriptOffset: -12.26172, SubSize: 0.5, Underline: -12.26172, UnderlineThickness: 6.298828, strikethrough: 23.675, strikethroughThickness: 0, TabWidth: 239.0625, Padding: 9, AtlasWidth: 1024, AtlasHeight: 1024}
 atlas: {fileID: 1465}
 m_AtlasWidth: 1024
 m_AtlasHeight: 1024
@@ -5516,7 +5516,7 @@ m_FontFeatureTable:
     m_FeatureLookupFlags: 0
 fallbackFontAssets: []
 m_FallbackFontAssetTable: {fileID: 0}
-m_CreationSettings: {sourceFontFileName: '', sourceFontFileGUID: e3265ab4bf004d28a9537516768c1c75, pointSizeSamplingMode: 1, pointSize: 86, padding: 9, packingMode: 4, atlasWidth: 1024, atlasHeight: 1024, characterSetSelectionMode: 1, characterSequence: 32 - 126, 160 - 255, 8192 - 8303, 8364, 8482, 9633, referencedFontAssetGUID: '', referencedTextAssetGUID: '', fontStyle: 0, fontStyleModifier: 2, renderMode: 7, includeFontFeatures: 0}
+m_CreationSettings: {sourceFontFileName: '', sourceFontFileGUID: 'e3265ab4bf004d28a9537516768c1c75', pointSizeSamplingMode: 1, pointSize: 86, padding: 9, packingMode: 4, atlasWidth: 1024, atlasHeight: 1024, characterSetSelectionMode: 1, characterSequence: '32 - 126, 160 - 255, 8192 - 8303, 8364, 8482, 9633', referencedFontAssetGUID: '', referencedTextAssetGUID: '', fontStyle: 0, fontStyleModifier: 2, renderMode: 7, includeFontFeatures: 0}
 m_FontWeightTable:
 - regularTypeface: {fileID: 0}
   italicTypeface: {fileID: 0}
