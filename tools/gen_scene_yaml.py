@@ -25,6 +25,7 @@ def guid_of(level, file_id, path_id):
 TT_GEN = None
 SCRIPT_GUID = {}
 NSMAP = {}  # 短类名 -> 命名空间全名（UltimateWater.Water 之类）
+TYPEMAP = {}  # 短类名 -> [[程序集, 全名], ...]（Evidence/typemap.json，覆盖 dll 内组件）
 ASMS = ["Assembly-CSharp", "Assembly-CSharp-firstpass", "Assembly-CSharp-secondpass",
         "UnityEngine.UI", "Unity.TextMeshPro", "UnityEngine", "UnityEngine.CoreModule"]
 
@@ -51,11 +52,19 @@ def read_mono(o, env, keys, name2idx, base_idx):
     # 之前只查 Assembly-CSharp，get_nodes_up 抛 "failed to dump nodes raw"，
     # 4342 个 MonoBehaviour 因此被整块丢弃 -> 场景里组件缺失（水/输入/管理器全空）。
     nodes = None
-    full = NSMAP.get(cls, cls)
-    for asm in ASMS:
-        for name in ((full, cls) if full != cls else (cls,)):
+    # 候选顺序：手写 NSMAP 全名 -> Evidence/typemap.json（按程序集+全名）-> 盲试 ASMS 短名
+    cands = []
+    full = NSMAP.get(cls)
+    if full:
+        cands.append((None, full))
+    for asm0, f0 in (TYPEMAP.get(cls) or []):
+        cands.append((asm0, f0))
+    if not cands:
+        cands = [(asm, cls) for asm in ASMS]
+    for asm, name in cands:
+        for a in (ASMS if asm is None else [asm]):
             try:
-                n = TT_GEN.get_nodes_up(asm, name)
+                n = TT_GEN.get_nodes_up(a, name)
                 if n:
                     nodes = n
                     break
@@ -222,7 +231,11 @@ def main():
         raw = json.loads(Path(a.links).read_text(encoding="utf-8"))
         for k, v in raw.items():
             LINKS[str(k)] = {"fileID": v["fileID"], "guid": v["guid"], "type": v.get("type", a.pptr_type)}
-    global TT_GEN, SCRIPT_GUID
+    global TT_GEN, SCRIPT_GUID, TYPEMAP
+    _tm = Path(a.typemap) if getattr(a, "typemap", None) else Path("Evidence/typemap.json")
+    if _tm.exists():
+        TYPEMAP.update(json.loads(_tm.read_text(encoding="utf-8")))
+        print(f"[scene_yaml] typemap={len(TYPEMAP)}")
     if a.scripts:
         import re as _re2
         for csf in Path(a.scripts).rglob("*.cs"):

@@ -3,18 +3,23 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 
-// Port: level0 的 _SC_Input 上，EventSystem(&19558) / InputSystemUIInputModule(&23823) /
-// PlayerInput(&19604) 三块在导出的 YAML 里都是 m_Script:{fileID:0} 的空壳（dll 内
-// MonoScript 的 localFileID 不可知，无法靠回填 guid 修）。结果 EventSystem.current 恒 null，
-// 主菜单按钮完全点不动 —— 这是"跑十几秒就暂停、永远进不了 level1"的直接原因。
-// 这里在运行时补一个 EventSystem + InputSystemUIInputModule（含默认 UI actions），
-// 并打印当前场景的 GraphicRaycaster 数量用于确认 Canvas 可被射线命中。
+// Port: level0 的 _SC_Input（GO &4593）上 EventSystem(&19558) /
+// InputSystemUIInputModule(&23823) / PlayerInput(&19604) 在导出的 YAML 里都是
+// m_Script:{fileID:0} 的空壳（dll 内 MonoScript 的 localFileID 不可知，回填不了 guid）。
+// 构建前的 prebuild_fix_refs 能按 m_EditorClassIdentifier 补回 EventSystem 和 PlayerInput
+// 的 guid，但 InputSystemUIInputModule 不在 script_guids 里，只能运行时补。
+//
+// 同时，PlayerInput 即使组件存在，m_Actions 也是空的（骨架没字段），
+// 而 Raft 全程是轮询式读输入：PlayerInput.GetPlayerByIndex(0).actions["Move"].ReadValue<Vector2>()，
+// 所以只要把 RaftInputActions 资产塞回 pi.actions，移动/交互就活了。
 public class PortInputFix : MonoBehaviour
 {
     static bool _done;
     static bool _logged;
+    static InputActionAsset _asset;
 
     void Start() { StartCoroutine(Loop()); }
 
@@ -29,11 +34,44 @@ public class PortInputFix : MonoBehaviour
         }
     }
 
+    static InputActionAsset LoadAsset()
+    {
+        if (_asset != null) return _asset;
+        try { _asset = Resources.Load<InputActionAsset>("RaftInputActions"); }
+        catch (Exception e) { PortLog.Stage("INPUT_FIX load asset failed " + e.GetType().Name); }
+        if (_asset != null) PortLog.Stage("INPUT_FIX asset=RaftInputActions maps=" + _asset.actionMaps.Count);
+        else PortLog.Stage("INPUT_FIX asset MISSING: RaftInputActions");
+        return _asset;
+    }
+
+    static InputActionReference Ref(InputActionAsset a, string map, string act)
+    {
+        if (a == null) return null;
+        var m = a.FindActionMap(map, false);
+        if (m == null) return null;
+        var x = m.FindAction(act, false);
+        return x == null ? null : InputActionReference.Create(x);
+    }
+
+    static void BindUiModule(InputSystemUIInputModule m, InputActionAsset a)
+    {
+        m.actionsAsset = a;
+        m.point = Ref(a, "UI", "Point");
+        m.leftClick = Ref(a, "UI", "Click");
+        m.middleClick = Ref(a, "UI", "MiddleClick");
+        m.rightClick = Ref(a, "UI", "RightClick");
+        m.scrollWheel = Ref(a, "UI", "ScrollWheel");
+        m.move = Ref(a, "UI", "Navigate");
+        m.submit = Ref(a, "UI", "Submit");
+        m.cancel = Ref(a, "UI", "Cancel");
+    }
+
     static void TryFix()
     {
+        var a = LoadAsset();
+
         EventSystem es = EventSystem.current;
         if (es == null) es = UnityEngine.Object.FindObjectOfType<EventSystem>();
-
         bool created = false;
         if (es == null)
         {
@@ -49,24 +87,42 @@ public class PortInputFix : MonoBehaviour
             try
             {
                 var m = es.gameObject.AddComponent<InputSystemUIInputModule>();
-                try { m.AssignDefaultActions(); }
-                catch (Exception e) { PortLog.Stage("INPUT_FIX assignDefaultActions " + e.GetType().Name); }
-                PortLog.Stage("INPUT_FIX module=InputSystemUIInputModule go='" + es.gameObject.name + "' created=" + created);
+                try
+                {
+                    if (a != null) BindUiModule(m, a);
+                    else m.AssignDefaultActions();
+                }
+                catch (Exception e) { PortLog.Stage("INPUT_FIX bind ui actions " + e.GetType().Name); }
+                PortLog.Stage("INPUT_FIX module=InputSystemUIInputModule go='" + es.gameObject.name + "' created=" + created + " asset=" + (a != null));
             }
             catch (Exception e)
             {
                 PortLog.Stage("INPUT_FIX addInputSystemUIModule failed " + e.GetType().Name + ": " + e.Message);
-                try
-                {
-                    es.gameObject.AddComponent<StandaloneInputModule>();
-                    PortLog.Stage("INPUT_FIX module=StandaloneInputModule fallback");
-                }
+                try { es.gameObject.AddComponent<StandaloneInputModule>(); PortLog.Stage("INPUT_FIX module=StandaloneInputModule fallback"); }
                 catch (Exception e2) { PortLog.Stage("INPUT_FIX fallback failed " + e2.GetType().Name); }
             }
         }
-        else if (!_logged)
+        else if (!_logged) PortLog.Stage("INPUT_FIX existing module=" + mod.GetType().Name + " go='" + es.gameObject.name + "'");
+
+        // PlayerInput：组件可能已由 prebuild 补回 guid，但 actions 是空的
+        PlayerInput pi = UnityEngine.Object.FindObjectOfType<PlayerInput>();
+        if (pi == null)
         {
-            PortLog.Stage("INPUT_FIX existing module=" + mod.GetType().Name + " go='" + es.gameObject.name + "'");
+            var cic = UnityEngine.Object.FindObjectOfType<CustomInputConfig>();
+            if (cic != null)
+            {
+                try { pi = cic.gameObject.AddComponent<PlayerInput>(); PortLog.Stage("INPUT_FIX playerInput=added"); }
+                catch (Exception e) { PortLog.Stage("INPUT_FIX add PlayerInput failed " + e.GetType().Name); }
+            }
+        }
+        if (pi != null && pi.actions == null && a != null)
+        {
+            try
+            {
+                pi.actions = a;
+                PortLog.Stage("INPUT_FIX playerInput.actions=RaftInputActions map=" + (pi.currentActionMap != null ? pi.currentActionMap.name : "null"));
+            }
+            catch (Exception e) { PortLog.Stage("INPUT_FIX bind playerInput " + e.GetType().Name + ": " + e.Message); }
         }
 
         if (!_logged)
@@ -74,7 +130,7 @@ public class PortInputFix : MonoBehaviour
             var rc = UnityEngine.Object.FindObjectsOfType<GraphicRaycaster>();
             int rcOn = 0;
             for (int i = 0; i < rc.Length; i++) if (rc[i].isActiveAndEnabled) rcOn++;
-            PortLog.Stage("INPUT_FIX raycaster=" + rc.Length + " active=" + rcOn + " esActive=" + es.isActiveAndEnabled);
+            PortLog.Stage("INPUT_FIX raycaster=" + rc.Length + " active=" + rcOn + " esActive=" + es.isActiveAndEnabled + " playerInput=" + (pi != null));
             _logged = true;
         }
         _done = true;
