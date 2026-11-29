@@ -2527,7 +2527,7 @@ MonoBehaviour:
   m_UsedGlyphRects: []
   m_FreeGlyphRects: []
   m_fontInfo: {Name: 'Liberation Sans', PointSize: 86, Scale: 1, CharacterCount: 250, LineHeight: 98.90625, Baseline: 0, Ascender: 77.84375, CapHeight: 59.1875, Descender: -18.21875, CenterLine: 0, SuperscriptOffset: 77.84375, SubscriptOffset: -12.26172, SubSize: 0.5, Underline: -12.26172, UnderlineThickness: 6.298828, strikethrough: 23.675, strikethroughThickness: 0, TabWidth: 239.0625, Padding: 9, AtlasWidth: 1024, AtlasHeight: 1024}
-  atlas: {fileID: 1465}
+  atlas: {fileID: 2800000, guid: 85de30e086748b7be5da0c0b440b08cb, type: 3}
   m_AtlasWidth: 1024
   m_AtlasHeight: 1024
   m_AtlasPadding: 9

@@ -116,6 +116,10 @@ def main():
                      "materialHashCode", "m_SourceFontFile", "m_Material"},
                script_guid=GUID_FONT, name="LiberationSans SDF",
                forced_links={"m_AtlasTextures": (1465, G_ATLAS, 2800000),
+                             # TMP 1.x 遗留的 m_Atlas 也指向同一张图，只写 fileID 会
+                             # 被 Unity 当成同文件内部引用，报 "Broken text PPtr …
+                             # Local file identifier (1465) doesn't exist"。
+                             "atlas": (1465, G_ATLAS, 2800000),
                              "material": (339, G_MAT, 2100000),
                              "m_FallbackFontAssetTable": None})
     p = os.path.join(OUT, "LiberationSans SDF.asset")
