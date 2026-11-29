@@ -30,9 +30,9 @@ MonoBehaviour:
   _NormalMappingMode: 1
   _SupportEmission: 0
   _SurfaceShaders:
-  - {fileID: 0}
+  - {fileID: 4800000, guid: 023cf510df1d96ebb71e950fd24e2ffa, type: 3}
   _VolumeShaders:
-  - {fileID: 0}
+  - {fileID: 4800000, guid: 023cf510df1d96ebb71e950fd24e2ffa, type: 3}
   _UtilityShaders:
   - {fileID: 0}
   - {fileID: 4800000, guid: 3f8e61c8e28264ccb701fd26148b5eaf, type: 3}
