@@ -221,3 +221,27 @@ $ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/cha
 [materials] mat_blocks=22 mat_refs=22 mesh_blocks=22 mesh_refs=22
 
 $ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level3/level3.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level3/refs_intended.json
+[scene_yaml] nsmap=661
+[scene_yaml] scripts=2310
+[scene_yaml] typetree generator ready
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level3/level3.unity docs=183 skipped=0 null_refs=48 size=55KB
+   GameObject         43
+   Transform          43
+   MeshRenderer       22
+   MeshFilter         22
+   BoxCollider        17
+   MonoBehaviour      17
+   LODGroup           10
+   CapsuleCollider    5
+   RenderSettings     1
+   LightmapSettings   1
+   NavMeshSettings    1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level3 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level3 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 3 skipped 0 fellback 0
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level3
+[materials] mat_blocks=22 mat_refs=22 mesh_blocks=22 mesh_refs=22
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level3/level3.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level3/refs_intended.json

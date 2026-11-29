@@ -912843,12 +912843,64 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31035
 MonoBehaviour:
   m_GameObject: {fileID: 4269}
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31036
 MonoBehaviour:
   m_GameObject: {fileID: 3126}
@@ -914088,6 +914140,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_UnityStandard_Prefab
 --- !u!114 &31108
 MonoBehaviour:
   m_GameObject: {fileID: 234}
@@ -918038,6 +918116,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 422f78c7f27e2f9ec97c83fb7e23961b, type: 3}
   m_Name: ''
+  _Water: {fileID: 0}
+  _RenderMode: 1
+  _AffectPhysics: 0
+  _Validation: ''
 --- !u!114 &31340
 MonoBehaviour:
   m_GameObject: {fileID: 2853}
@@ -919321,12 +919403,64 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31405
 MonoBehaviour:
   m_GameObject: {fileID: 4172}
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31406
 MonoBehaviour:
   m_GameObject: {fileID: 1798}
@@ -923701,6 +923835,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31676
 MonoBehaviour:
   m_GameObject: {fileID: 2147}
@@ -925035,6 +925195,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31751
 MonoBehaviour:
   m_GameObject: {fileID: 2493}
@@ -925332,6 +925518,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 85055a8167fed084a936d3d3136f4948, type: 3}
   m_Name: ''
+  m_Material: {fileID: 0}
+  SortingOrder: 0
+  InstancedColor: {r: 1, g: 1, b: 1, a: 1}
+  Fade: 1
+  UVTiling: {x: 1, y: 1}
+  UVOffset: {x: 0, y: 1}
+  DistanceFade: 1
+  NeedDrawGizmos: 1
+  rebuildOnUpdate: 0
 --- !u!114 &31773
 MonoBehaviour:
   m_GameObject: {fileID: 3499}
@@ -925347,6 +925542,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 422f78c7f27e2f9ec97c83fb7e23961b, type: 3}
   m_Name: ''
+  _Water: {fileID: 0}
+  _RenderMode: 1
+  _AffectPhysics: 0
+  _Validation: ''
 --- !u!114 &31775
 MonoBehaviour:
   m_GameObject: {fileID: 7135}
@@ -927694,6 +927893,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 85055a8167fed084a936d3d3136f4948, type: 3}
   m_Name: ''
+  m_Material: {fileID: 0}
+  SortingOrder: 0
+  InstancedColor: {r: 1, g: 1, b: 1, a: 1}
+  Fade: 1
+  UVTiling: {x: 1, y: 1}
+  UVOffset: {x: 0, y: 1}
+  DistanceFade: 0.2755737
+  NeedDrawGizmos: 1
+  rebuildOnUpdate: 0
 --- !u!114 &31926
 MonoBehaviour:
   m_GameObject: {fileID: 3552}
@@ -928557,6 +928765,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &31988
 MonoBehaviour:
   m_GameObject: {fileID: 1360}
@@ -932984,6 +933218,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 422f78c7f27e2f9ec97c83fb7e23961b, type: 3}
   m_Name: ''
+  _Water: {fileID: 0}
+  _RenderMode: 1
+  _AffectPhysics: 0
+  _Validation: ''
 --- !u!114 &32199
 MonoBehaviour:
   m_GameObject: {fileID: 4995}
@@ -934188,12 +934426,64 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &32259
 MonoBehaviour:
   m_GameObject: {fileID: 6936}
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &32260
 MonoBehaviour:
   m_GameObject: {fileID: 3084}
@@ -941513,6 +941803,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: aefba0447e991896cbd4264b4cbe8968, type: 3}
   m_Name: ''
+  mTerm: -
+  mTermSecondary: Fonts/monorama-medium
+  PrimaryTermModifier: 0
+  SecondaryTermModifier: 0
+  TermPrefix: ''
+  TermSuffix: ''
+  LocalizeOnAwake: 1
+  IgnoreRTL: 0
+  MaxCharactersInRTL: 0
+  IgnoreNumbersInRTL: 1
+  CorrectAlignmentForRTL: 1
+  AddSpacesToJoinedLanguages: 0
+  AllowLocalizedParameters: 1
+  TranslatedObjects: []
+  LocalizeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  AlwaysForceLocalize: 0
+  LocalizeCallBack:
+    Target: {fileID: 0}
+    MethodName: ''
+  mGUI_ShowReferences: 0
+  mGUI_ShowTems: 1
+  mGUI_ShowCallback: 0
+  mLocalizeTarget: {fileID: 0}
+  mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_Label
 --- !u!114 &32649
 MonoBehaviour:
   m_GameObject: {fileID: 7544}

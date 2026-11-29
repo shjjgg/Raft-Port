@@ -20202,6 +20202,20 @@
     "type": "MonoBehaviour"
   },
   {
+    "from": 19603,
+    "to_guid": "a3ccfdcc392d4f3845fba0348651c05f",
+    "to_file_id": 2,
+    "to_path_id": 23172,
+    "type": "MonoBehaviour"
+  },
+  {
+    "from": 19603,
+    "to_guid": "7a898111b2056c4e94ec99cac38edad8",
+    "to_file_id": 2,
+    "to_path_id": 24255,
+    "type": "MonoBehaviour"
+  },
+  {
     "from": 19696,
     "to_guid": "d9d32ded46f47554ef3bbec84c42ab43",
     "to_file_id": 2,
@@ -40495,11 +40509,81 @@
     "type": "MonoBehaviour"
   },
   {
+    "from": 22270,
+    "to_guid": "b7a6e194a0311682155e6d215c1363c4",
+    "to_file_id": 2,
+    "to_path_id": 24256,
+    "type": "MonoBehaviour"
+  },
+  {
+    "from": 22271,
+    "to_guid": "d6f8f1ff936629f8f67d96fb81ef07a7",
+    "to_file_id": 2,
+    "to_path_id": 7,
+    "type": "Material"
+  },
+  {
     "from": 22272,
     "to_guid": "d6f0240175ac84829d7ce5767ef302dd",
     "to_file_id": 2,
     "to_path_id": 708,
     "type": "Texture2D"
+  },
+  {
+    "from": 22274,
+    "to_guid": "1cf6e4e85c0ae88f906da7331f18eadb",
+    "to_file_id": 2,
+    "to_path_id": 2407,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "e465fd4a2143400cafa9e35a0c964830",
+    "to_file_id": 2,
+    "to_path_id": 2449,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "a62332caa036eca0be51cd06c5f78f93",
+    "to_file_id": 2,
+    "to_path_id": 2431,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "689a70536c41dba9582dbaaa7ef29614",
+    "to_file_id": 2,
+    "to_path_id": 2435,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "3bd89b2165f6fd7e0f6ed6f143f17643",
+    "to_file_id": 2,
+    "to_path_id": 2446,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "29d263e3d666a7746bfb7dbeed88ccc3",
+    "to_file_id": 2,
+    "to_path_id": 2453,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "95fae6363794b9a8065f8393f93fb411",
+    "to_file_id": 2,
+    "to_path_id": 2436,
+    "type": "Shader"
+  },
+  {
+    "from": 22274,
+    "to_guid": "8896ee7b04c662a2a52d047448197e98",
+    "to_file_id": 2,
+    "to_path_id": 2413,
+    "type": "Shader"
   },
   {
     "from": 22275,

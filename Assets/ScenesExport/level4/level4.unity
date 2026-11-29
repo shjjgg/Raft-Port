@@ -3187,11 +3187,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: f949b04c08866be628c91def41aa3d1b, type: 3}
   m_Name: ''
-  startEnabled: 0
-  particleSystems:
-  - {fileID: 0}
-  - {fileID: 0}
-  particleParent: {fileID: 0}
+  _Particles: []
+  Sampler: {fileID: 0}
+  Type: 0
+  Emission: 0
+  Speed: 0
+  Decrease: 0
 --- !u!114 &272
 MonoBehaviour:
   m_GameObject: {fileID: 61}

@@ -24,6 +24,7 @@ def guid_of(level, file_id, path_id):
 
 TT_GEN = None
 SCRIPT_GUID = {}
+NSMAP = {}  # 短类名 -> 命名空间全名（UltimateWater.Water 之类）
 ASMS = ["Assembly-CSharp", "Assembly-CSharp-firstpass", "Assembly-CSharp-secondpass",
         "UnityEngine.UI", "Unity.TextMeshPro", "UnityEngine", "UnityEngine.CoreModule"]
 
@@ -50,14 +51,18 @@ def read_mono(o, env, keys, name2idx, base_idx):
     # 之前只查 Assembly-CSharp，get_nodes_up 抛 "failed to dump nodes raw"，
     # 4342 个 MonoBehaviour 因此被整块丢弃 -> 场景里组件缺失（水/输入/管理器全空）。
     nodes = None
+    full = NSMAP.get(cls, cls)
     for asm in ASMS:
-        try:
-            n = TT_GEN.get_nodes_up(asm, cls)
-            if n:
-                nodes = n
-                break
-        except Exception:
-            continue
+        for name in ((full, cls) if full != cls else (cls,)):
+            try:
+                n = TT_GEN.get_nodes_up(asm, name)
+                if n:
+                    nodes = n
+                    break
+            except Exception:
+                continue
+        if nodes:
+            break
     try:
         tree = o.read_typetree(nodes=nodes, check_read=False) if nodes else o.read_typetree(check_read=False)
     except Exception:
@@ -219,6 +224,18 @@ def main():
             LINKS[str(k)] = {"fileID": v["fileID"], "guid": v["guid"], "type": v.get("type", a.pptr_type)}
     global TT_GEN, SCRIPT_GUID
     if a.scripts:
+        import re as _re2
+        for csf in Path(a.scripts).rglob("*.cs"):
+            try:
+                txt = csf.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                continue
+            mns = _re2.search(r"(?m)^\s*namespace\s+([\w.]+)", txt)
+            for mcl in _re2.finditer(r"(?m)^\s*(?:public\s+|internal\s+)?(?:sealed\s+|abstract\s+|partial\s+)*(?:class|struct|enum)\s+(\w+)", txt):
+                nm = mcl.group(1)
+                if mns:
+                    NSMAP.setdefault(nm, mns.group(1) + "." + nm)
+        print(f"[scene_yaml] nsmap={len(NSMAP)}")
         for cs in Path(a.scripts).rglob("*.cs.meta"):
             txt = cs.read_text(encoding="utf-8", errors="ignore")
             import re as _re

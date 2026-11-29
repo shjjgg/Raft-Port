@@ -581,3 +581,85 @@ $ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/cha
 [materials] mat_blocks=4086 mat_refs=4103 mesh_blocks=4086 mesh_refs=4383
 
 $ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/refs_intended.json
+[scene_yaml] nsmap=661
+[scene_yaml] scripts=2310
+[scene_yaml] typetree generator ready
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+The given key 'Assembly-CSharp-firstpass.dll' was not present in the dictionary.
+Error generating tree nodes:
+The given key 'Assembly-CSharp-secondpass.dll' was not present in the dictionary.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+The given key 'Assembly-CSharp-firstpass.dll' was not present in the dictionary.
+Error generating tree nodes:
+The given key 'Assembly-CSharp-secondpass.dll' was not present in the dictionary.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+The given key 'Assembly-CSharp-firstpass.dll' was not present in the dictionary.
+Error generating tree nodes:
+The given key 'Assembly-CSharp-secondpass.dll' was not present in the dictionary.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+Error generating tree nodes:
+Object reference not set to an instance of an object.
+[scene_yaml] /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity docs=30812 skipped=0 null_refs=9562 size=10614KB
+   GameObject         7836
+   Transform          7836
+   MeshRenderer       4086
+   MeshFilter         4086
+   LODGroup           3551
+   MonoBehaviour      2421
+   BoxCollider        534
+   MeshCollider       297
+   Tree               60
+   CapsuleCollider    27
+   Rigidbody          15
+   SphereCollider     15
+   BillboardRenderer  15
+   WindZone           8
+   ParticleSystem     8
+   ParticleSystemRenderer 8
+   Cubemap            1
+   Animator           1
+   RenderSettings     1
+   Light              1
+   TerrainCollider    1
+   LightmapSettings   1
+   NavMeshSettings    1
+   Terrain            1
+   LightingSettings   1
+
+$ /opt/python3.12/bin/python3 tools/gen_scene_yaml.py --data ../Raft/Game/Raft_Data --level level8 --out /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport --name level8 --pptr-type 3 --typetree-dir ../Raft/Game/Raft_Data/Managed --scripts Assets/Scripts/Assembly-CSharp
+[materials] made 46 skipped 0 fellback 3
+  fallback ('AzureSkyMaterial_5_8.json', 'Azure[Sky]/Pixel Dynamic Cloud', 'Azure_Sky__Fog_Scattering')
+  fallback ('Branches_0_2_8.json', 'Azure[Sky]/Pixel Dynamic Cloud', 'Azure_Sky__Fog_Scattering')
+  fallback ('Leaves_3_2_7.json', 'Azure[Sky]/Fog Scattering', 'Azure_Sky__Fog_Scattering')
+
+$ /opt/python3.12/bin/python3 tools/gen_materials.py --dir /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8
+[materials] mat_blocks=4086 mat_refs=4103 mesh_blocks=4086 mesh_refs=4383
+
+$ /opt/python3.12/bin/python3 tools/patch_scene_materials.py --scene /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/level8.unity --refs /home/user/Doubao/chats/38457062231019266/Raft-Port/Assets/ScenesExport/level8/refs_intended.json
