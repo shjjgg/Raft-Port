@@ -64,9 +64,9 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	public static bool WorldHasBeenRecieved = false;
 
-	public static string GameSceneName = "MainScene";
+	public static string GameSceneName = "level1";
 
-	public static string MenuSceneName = "MainMenuScene";
+	public static string MenuSceneName = "level0";
 
 	private NetworkIDManager networkIDManager;
 

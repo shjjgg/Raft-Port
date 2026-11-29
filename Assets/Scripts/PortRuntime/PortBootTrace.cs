@@ -19,6 +19,20 @@ public class PortBootTrace : MonoBehaviour
         _nextBeat = Time.realtimeSinceStartup + 10f;
     }
 
+    static string Refl(object o, string name)
+    {
+        if (o == null) return "n/a";
+        try
+        {
+            var f = o.GetType().GetField(name,
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+            if (f == null) return "nofield";
+            var v = f.GetValue(o);
+            return v == null ? "null" : v.GetType().Name;
+        }
+        catch (System.Exception e) { return "err:" + e.GetType().Name; }
+    }
+
     // 水系统诊断：一次性打印场景里 Water/GameManager/WaterFloatSemih2 的真实状态，
     // 用于区分"组件没导进来"和"逻辑分支没走到"。
     static void DiagWater()
@@ -33,7 +47,22 @@ public class PortBootTrace : MonoBehaviour
             {
                 PortLog.Stage("WDIAG water[" + i + "] go='" + ws[i].gameObject.name + "' active="
                     + ws[i].gameObject.activeInHierarchy + " enabled=" + ws[i].enabled);
+                PortLog.Stage("WDIAG water[" + i + "] fields"
+                    + " shaderSet=" + Refl(ws[i], "_ShaderSet")
+                    + " geometry=" + Refl(ws[i], "_Geometry")
+                    + " renderer=" + Refl(ws[i], "_WaterRenderer")
+                    + " materials=" + Refl(ws[i], "_Materials")
+                    + " profiles=" + Refl(ws[i], "_ProfilesManager")
+                    + " volume=" + Refl(ws[i], "_Volume")
+                    + " playing=" + Refl(ws[i], "_IsPlaying"));
             }
+            try
+            {
+                var wq = UltimateWater.WaterQualitySettings.Instance;
+                PortLog.Stage("WDIAG waterQuality=" + (wq == null ? "null" : wq.CurrentQualityLevel.ToString()));
+            }
+            catch (System.Exception e2) { PortLog.Stage("WDIAG waterQuality err " + e2.GetType().Name); }
+            PortLog.Stage("WDIAG screen=" + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height);
             var gms = UnityEngine.Object.FindObjectsOfType<GameManager>(true);
             PortLog.Stage("WDIAG gameManagers=" + gms.Length);
             if (gms.Length > 0)

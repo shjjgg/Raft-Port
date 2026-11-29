@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee332d56482cce70893fe47a65eedaff, type: 3}
+  m_Name: ShaderSet_Ocean
+  m_EditorClassIdentifier: 
+  _TransparencyMode: 1
+  _ReflectionProbeUsage: 0
+  _PlanarReflections: 1
+  _ReceiveShadows: 0
+  _WindWavesMode: 0
+  _DynamicSmoothnessMode: 0
+  _LocalEffectsSupported: 1
+  _LocalEffectsDebug: 0
+  _Foam: 1
+  _ForwardRenderMode: 1
+  _DeferredRenderMode: 0
+  _ProjectionGrid: 1
+  _CustomTriangularGeometry: 0
+  _DisplayOnlyInAdditiveVolumes: 0
+  _WavesAlign: 0
+  _NormalMappingMode: 1
+  _SupportEmission: 0
+  _SurfaceShaders:
+  - {fileID: 4800000, guid: 023cf510df1d96ebb71e950fd24e2ffa, type: 3}
+  _VolumeShaders:
+  - {fileID: 4800000, guid: 023cf510df1d96ebb71e950fd24e2ffa, type: 3}
+  _UtilityShaders:
+  - {fileID: 0}
+  - {fileID: 4800000, guid: 3f8e61c8e28264ccb701fd26148b5eaf, type: 3}
+  - {fileID: 4800000, guid: 34490b7d994b0d9ab0b48e65964ec4ef, type: 3}
+  - {fileID: 4800000, guid: 232242dc1cbfd7db1945475c1823d1dc, type: 3}
+  - {fileID: 4800000, guid: 25a12986bf293222a377601cb01d10ec, type: 3}
+  - {fileID: 4800000, guid: 383919d4c0d1c2499ff33e0af46568ea, type: 3}
+  - {fileID: 4800000, guid: 14ae3cede54b960d77bd9c0023b6839c, type: 3}
+  - {fileID: 4800000, guid: 6631556df2883f3649d70c44eb24a051, type: 3}
+  _ComputeShaders:
+  - {fileID: 0}

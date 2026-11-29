@@ -386,6 +386,11 @@ public sealed class Water : MonoBehaviour, ISerializationCallbackReceiver
 
 	private void Awake()
 	{
+		// Port: 场景里 _ShaderSet 若在 IL2CPP 下解析失败，退回 Resources 打包的同一份 ShaderSet，避免 Awake 直接崩。
+		if (_ShaderSet == null)
+		{
+			_ShaderSet = Resources.Load<ShaderSet>("ShaderSet_Ocean");
+		}
 		WaterQualitySettings.Instance.Changed -= OnQualitySettingsChanged;
 		WaterQualitySettings.Instance.Changed += OnQualitySettingsChanged;
 		_Geometry.Awake(this);
