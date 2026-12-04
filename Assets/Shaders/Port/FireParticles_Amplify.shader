@@ -42,8 +42,8 @@ SubShader
         float4 _uCB1_19;
         float4 _uCB1_20;
         float4 _uCB2_0;
-        float4 _Time;
-        float4 _WorldSpaceCameraPos;
+        
+        
         
         struct VS_IN
         {

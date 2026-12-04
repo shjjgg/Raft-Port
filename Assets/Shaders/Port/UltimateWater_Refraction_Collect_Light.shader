@@ -27,13 +27,13 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _WorldSpaceLightPos0;
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -153,15 +153,15 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb4[64];
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _WorldSpaceLightPos0;
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
-        float4 _FoamSpecularColor;
-        float4 _LightSmoothnessMul;
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -291,13 +291,13 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _WorldSpaceLightPos0;
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -416,15 +416,15 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb4[64];
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _WorldSpaceLightPos0;
-        float4 _FoamParameters;
-        float4 _FoamShoreIntensity;
-        float4 _FoamTiling;
-        float4 _FoamNormalScale;
-        float4 _FoamSpecularColor;
-        float4 _LightSmoothnessMul;
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         

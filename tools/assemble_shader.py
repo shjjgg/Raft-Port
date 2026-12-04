@@ -348,6 +348,9 @@ def prepare(raw_vs, raw_ps, props=None):
     body = vs + "\n" + ps
     prologue = widen_decls(prologue, body)
     prologue = dedupe_scalar_decls(prologue)
+    # widen 会把反编译残留的 `float _Time;` 抬成 float4，与 UnityCG.cginc 撞名，
+    # 所以剥离内置声明必须放在类型提升之后再跑一次。
+    prologue = strip_builtin_decls(prologue)
     vs = widen_decls(vs, body)
     ps = widen_decls(ps, body)
     return prologue, vs, ps

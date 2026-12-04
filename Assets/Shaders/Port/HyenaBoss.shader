@@ -56,21 +56,21 @@ SubShader
         float4 _uCB5_5;
         float4 _uCB5_6;
         float4 _uCB6_0;
-        float4 _ProjectionParams;
-        float4 unity_WorldTransformParams;
-        float4 _WorldSpaceLightPos0;
-        float4 unity_OcclusionMaskSelector;
-        float4 unity_SpecCube0_BoxMax;
-        float4 unity_SpecCube0_BoxMin;
-        float4 unity_SpecCube0_ProbePosition;
-        float4 unity_SpecCube0_HDR;
-        float4 unity_SpecCube1_BoxMax;
-        float4 unity_SpecCube1_BoxMin;
-        float4 unity_SpecCube1_ProbePosition;
-        float4 unity_SpecCube1_HDR;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -309,15 +309,15 @@ SubShader
         float4 _uCB3_5;
         float4 _uCB3_6;
         float4 _uCB4_0;
-        float4 _ProjectionParams;
-        float4 unity_WorldTransformParams;
-        float4 _WorldSpaceLightPos0;
-        float4 unity_OcclusionMaskSelector;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
-        float4 _Damaged_HP;
-        float4 _pad_cb3;
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -504,8 +504,8 @@ SubShader
         float4 _uCB2_6;
         float4 _uCB2_7;
         float4 _uCB3_0;
-        float4 _ProjectionParams;
-        float4 unity_WorldTransformParams;
+        
+        
         
         
         
@@ -666,10 +666,10 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float4 _ProjectionParams;
-        float4 _WorldSpaceLightPos0;
-        float4 unity_LightShadowBias;
-        float4 unity_WorldTransformParams;
+        
+        
+        
+        
         
         
         

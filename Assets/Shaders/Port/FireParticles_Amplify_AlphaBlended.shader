@@ -37,8 +37,8 @@ SubShader
         // 变体来源: FireParticles_Amplify_AlphaBlended.p0.0.Vertex + FireParticles_Amplify_AlphaBlended.p0.2.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        float4 _Time;
-        float4 _WorldSpaceCameraPos;
+        
+        
         
         
         struct VS_IN

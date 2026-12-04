@@ -46,9 +46,9 @@ SubShader
         float4 _uCB0_7;
         float4 _uCB0_8;
         float4 _uCB0_9;
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _ZBufferParams;
+        
+        
+        
         
         
         struct VS_IN

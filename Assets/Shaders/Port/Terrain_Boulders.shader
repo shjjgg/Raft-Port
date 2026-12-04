@@ -47,16 +47,16 @@ SubShader
         float4 _uCB5_4;
         float4 _uCB5_5;
         float4 _uCB5_6;
-        float4 unity_WorldTransformParams;
-        float4 _WorldSpaceCameraPos;
-        float4 _WorldSpaceLightPos0;
-        float4 unity_OcclusionMaskSelector;
-        float4 unity_SpecCube0_BoxMax;
-        float4 unity_SpecCube0_BoxMin;
-        float4 unity_SpecCube0_ProbePosition;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -241,13 +241,13 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        float4 unity_WorldTransformParams;
-        float4 _WorldSpaceCameraPos;
-        float4 _WorldSpaceLightPos0;
-        float4 unity_OcclusionMaskSelector;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+        
+        
+        
+        
+        
+        
+        
         
         
         struct VS_IN
@@ -402,7 +402,7 @@ SubShader
         float4 _uCB1_0;
         float4 _uCB1_1;
         float4 _uCB1_2;
-        float4 unity_WorldTransformParams;
+        
         
         
         
@@ -523,8 +523,8 @@ SubShader
         float4 _uCB3_18;
         float4 _uCB3_19;
         float4 _uCB3_20;
-        float4 _WorldSpaceLightPos0;
-        float4 unity_LightShadowBias;
+        
+        
         
         
         

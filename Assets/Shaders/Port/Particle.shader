@@ -33,10 +33,10 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        float4 unity_OcclusionMaskSelector;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+        
+        
+        
+        
         
         
         
@@ -129,10 +129,10 @@ SubShader
         float4 _uCB0_5;
         float4 _uCB0_6;
         float4 _uCB0_7;
-        float4 unity_OcclusionMaskSelector;
-        float4 unity_ProbeVolumeParams;
-        float4 unity_ProbeVolumeSizeInv;
-        float4 unity_ProbeVolumeMin;
+        
+        
+        
+        
         
         
         struct VS_IN

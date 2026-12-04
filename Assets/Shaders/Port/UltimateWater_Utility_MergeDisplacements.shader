@@ -24,7 +24,7 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float4 _WorldSpaceCameraPos;
+        
         
         
         

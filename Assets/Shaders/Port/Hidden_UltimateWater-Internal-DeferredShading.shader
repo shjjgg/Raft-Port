@@ -29,8 +29,8 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float4 _ProjectionParams;
-        float4 _AbsorptionColor;
+        
+        
         
         
         

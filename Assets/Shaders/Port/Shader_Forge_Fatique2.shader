@@ -31,7 +31,7 @@ SubShader
         // 变体来源: Shader_Forge_Fatique2.p0.0.Vertex + Shader_Forge_Fatique2.p0.16.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        float4 _Time;
+        
         
         
         struct VS_IN

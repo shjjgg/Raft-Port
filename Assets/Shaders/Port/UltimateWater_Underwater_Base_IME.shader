@@ -85,10 +85,10 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _ZBufferParams;
-        float4 _UnderwaterLightFadeScale;
+        
+        
+        
+        
         
         
         
@@ -378,10 +378,10 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float4 _WorldSpaceCameraPos;
-        float4 _ProjectionParams;
-        float4 _ZBufferParams;
-        float4 _UnderwaterLightFadeScale;
+        
+        
+        
+        
         
         
         

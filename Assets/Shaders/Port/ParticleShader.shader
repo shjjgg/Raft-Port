@@ -36,7 +36,7 @@ SubShader
         // 变体来源: ParticleShader.p0.0.Vertex + ParticleShader.p0.4.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
-        float4 _WorldSpaceCameraPos;
+        
         
         
         struct VS_IN
