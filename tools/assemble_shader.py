@@ -320,6 +320,8 @@ def main():
     ap.add_argument("--name", required=True, help="ShaderLab 名（默认前缀 Raft/Port/）")
     ap.add_argument("--fullname", default=None, help="完整 ShaderLab 名，给出时忽略 --name 与前缀")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--passmap", default=None,
+                    help="精确 pass 映射 JSON（passmap_from_unity.py 输出）；给出时按 m_BlobIndex 逐 pass 装配，替代按 stage 跳变猜测")
     a = ap.parse_args()
     state = json.loads((STATE / f"{a.stem}.json").read_text(encoding="utf-8"))
     meta = None
@@ -336,6 +338,18 @@ def main():
         hf = HLSL / f"{b.stem}.{st}.hlsl"
         if hf.exists():
             by_key.setdefault((pi, st), hf)
+
+    if a.passmap:
+        pm = json.loads(open(a.passmap, encoding="utf-8").read())
+        by_key = {}
+        for pi, row in enumerate(pm.get("passes") or []):
+            for alias, stname in (("V", "Vertex"), ("F", "Fragment"), ("G", "Geometry")):
+                k = row.get(alias)
+                if k is None:
+                    continue
+                hf = HLSL / f"{a.stem}.p0.{k}.{stname}.hlsl"
+                if hf.exists():
+                    by_key[(pi, stname)] = hf
 
     body = [f'Shader "{a.fullname if a.fullname else ("Raft/Port/" + a.name)}"', "{", H.properties_block(props)]
     uniq = []

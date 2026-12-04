@@ -1,0 +1,14 @@
+{
+ "blobCount": 4,
+ "passes": [
+  {
+   "V": 0,
+   "F": 2
+  }
+ ],
+ "subCount": 1,
+ "passCount": 1,
+ "name": "ParticleShader_Additive",
+ "file": "sharedassets0.assets",
+ "pathID": 2417
+}

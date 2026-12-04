@@ -1,6 +1,6 @@
 // subshader 0 tags: [('CanUseSpriteAtlas', 'true'), ('IGNOREPROJECTOR', 'true'), ('PreviewType', 'Plane'), ('QUEUE', 'Transparent'), ('RenderType', 'Transparent')]
 // subshader 0: 装配 1/1 个 pass
-Shader "Shader_Forge_Fatique2"
+Shader "Shader Forge/Fatique2"
 {
 Properties
 {

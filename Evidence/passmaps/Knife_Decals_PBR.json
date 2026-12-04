@@ -1,0 +1,26 @@
+{
+ "blobCount": 1800,
+ "passes": [
+  {
+   "V": 0,
+   "F": 512
+  },
+  {
+   "V": 1024,
+   "F": 1028
+  },
+  {
+   "V": 1032,
+   "F": 1160
+  },
+  {
+   "V": 0,
+   "F": 1288
+  }
+ ],
+ "subCount": 1,
+ "passCount": 4,
+ "name": "Knife/Decals/PBR",
+ "file": "resources.assets",
+ "pathID": 890
+}

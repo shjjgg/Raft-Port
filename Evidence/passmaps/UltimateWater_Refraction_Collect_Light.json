@@ -1,0 +1,26 @@
+{
+ "blobCount": 152,
+ "passes": [
+  {
+   "V": 0,
+   "F": 16
+  },
+  {
+   "V": 24,
+   "F": 50
+  },
+  {
+   "V": 76,
+   "F": 92
+  },
+  {
+   "V": 100,
+   "F": 126
+  }
+ ],
+ "subCount": 2,
+ "passCount": 4,
+ "name": "UltimateWater/Refraction/Collect Light",
+ "file": "globalgamemanagers.assets",
+ "pathID": 20
+}

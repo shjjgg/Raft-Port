@@ -1,0 +1,18 @@
+{
+ "blobCount": 4,
+ "passes": [
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 2,
+   "F": 3
+  }
+ ],
+ "subCount": 1,
+ "passCount": 2,
+ "name": "UltimateWater/Foam/Global",
+ "file": "sharedassets0.assets",
+ "pathID": 2420
+}

@@ -1,0 +1,26 @@
+{
+ "blobCount": 200,
+ "passes": [
+  {
+   "V": 0,
+   "F": 32
+  },
+  {
+   "V": 48,
+   "F": 100
+  },
+  {
+   "V": 152,
+   "F": 168
+  },
+  {
+   "V": 184,
+   "F": 192
+  }
+ ],
+ "subCount": 1,
+ "passCount": 4,
+ "name": "MicroSplat/Terrain (1)",
+ "file": "sharedassets1.assets",
+ "pathID": 724
+}

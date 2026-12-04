@@ -1,0 +1,26 @@
+{
+ "blobCount": 74,
+ "passes": [
+  {
+   "V": 0,
+   "F": 16
+  },
+  {
+   "V": 24,
+   "F": 37
+  },
+  {
+   "V": 50,
+   "F": 58
+  },
+  {
+   "V": 66,
+   "F": 70
+  }
+ ],
+ "subCount": 1,
+ "passCount": 4,
+ "name": "Terrain_Boulders",
+ "file": "sharedassets0.assets",
+ "pathID": 2410
+}

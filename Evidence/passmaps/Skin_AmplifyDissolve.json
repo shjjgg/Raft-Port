@@ -1,0 +1,22 @@
+{
+ "blobCount": 54,
+ "passes": [
+  {
+   "V": 0,
+   "F": 16
+  },
+  {
+   "V": 24,
+   "F": 37
+  },
+  {
+   "V": 50,
+   "F": 52
+  }
+ ],
+ "subCount": 1,
+ "passCount": 3,
+ "name": "Skin_AmplifyDissolve",
+ "file": "sharedassets6.assets",
+ "pathID": 229
+}

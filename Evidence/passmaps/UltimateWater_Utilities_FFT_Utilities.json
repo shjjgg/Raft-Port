@@ -1,0 +1,38 @@
+{
+ "blobCount": 12,
+ "passes": [
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 2,
+   "F": 3
+  },
+  {
+   "V": 2,
+   "F": 3
+  },
+  {
+   "V": 4,
+   "F": 5
+  },
+  {
+   "V": 6,
+   "F": 7
+  },
+  {
+   "V": 8,
+   "F": 9
+  },
+  {
+   "V": 10,
+   "F": 11
+  }
+ ],
+ "subCount": 1,
+ "passCount": 7,
+ "name": "UltimateWater/Utilities/FFT Utilities",
+ "file": "sharedassets0.assets",
+ "pathID": 2447
+}

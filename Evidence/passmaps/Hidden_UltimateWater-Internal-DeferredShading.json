@@ -1,0 +1,18 @@
+{
+ "blobCount": 54,
+ "passes": [
+  {
+   "V": 0,
+   "F": 26
+  },
+  {
+   "V": 52,
+   "F": 53
+  }
+ ],
+ "subCount": 1,
+ "passCount": 2,
+ "name": "Hidden/UltimateWater-Internal-DeferredShading",
+ "file": "sharedassets0.assets",
+ "pathID": 2436
+}

@@ -1,0 +1,38 @@
+{
+ "blobCount": 18,
+ "passes": [
+  {
+   "V": 0,
+   "F": 2
+  },
+  {
+   "V": 0,
+   "F": 4
+  },
+  {
+   "V": 0,
+   "F": 6
+  },
+  {
+   "V": 0,
+   "F": 8
+  },
+  {
+   "V": 10,
+   "F": 12
+  },
+  {
+   "V": 0,
+   "F": 14
+  },
+  {
+   "V": 0,
+   "F": 16
+  }
+ ],
+ "subCount": 1,
+ "passCount": 7,
+ "name": "UltimateWater/Spectrum/Water Spectrum",
+ "file": "sharedassets0.assets",
+ "pathID": 2432
+}

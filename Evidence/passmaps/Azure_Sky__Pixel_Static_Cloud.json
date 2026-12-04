@@ -1,0 +1,14 @@
+{
+ "blobCount": 2,
+ "passes": [
+  {
+   "V": 0,
+   "F": 1
+  }
+ ],
+ "subCount": 1,
+ "passCount": 1,
+ "name": "Azure[Sky]/Pixel Static Cloud",
+ "file": "globalgamemanagers.assets",
+ "pathID": 16
+}

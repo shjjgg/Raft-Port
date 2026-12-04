@@ -1,0 +1,14 @@
+{
+ "blobCount": 4,
+ "passes": [
+  {
+   "V": 0,
+   "F": 2
+  }
+ ],
+ "subCount": 1,
+ "passCount": 1,
+ "name": "Azure[Sky]/Fog Scattering",
+ "file": "globalgamemanagers.assets",
+ "pathID": 12
+}

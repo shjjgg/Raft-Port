@@ -1,8 +1,7 @@
 // subshader 0 tags: [('CustomType', 'Water')]
 // subshader 0: 装配 1/1 个 pass
 // subshader 1 tags: [('CustomType', 'Water')]
-// subshader 1 pass 0 () 缺 VS/PS 反编译产物，跳过
-// subshader 1: 装配 0/1 个 pass
+// subshader 1: 装配 1/1 个 pass
 Shader "UltimateWater/Utility/MergeDisplacements"
 {
 Properties
@@ -100,5 +99,70 @@ SubShader
 SubShader
 {
     LOD 0
+    Pass
+    {
+        ZWrite On
+        HLSLPROGRAM
+        #pragma vertex vert
+        #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
+        // 变体来源: UltimateWater_Utility_MergeDisplacements.p0.2.Vertex + UltimateWater_Utility_MergeDisplacements.p0.1.Fragment
+        float4 _pad_cb0[64];
+        float4 _pad_cb2[64];
+        float4 _WaterTileSizeInv;
+        float4 _SurfaceOffset;
+        
+        
+        Texture2D _t0;
+        Texture2D _t1;
+        Texture2D _t2;
+        Texture2D _t3;
+        
+        struct VS_OUT
+        {
+        	float4 sv_position : SV_Position;
+        	float3 texcoord : TEXCOORD;
+        };
+        
+        struct PS_IN
+        {
+        	float4 sv_position : SV_Position;
+        	float3 texcoord : TEXCOORD;
+        };
+        SamplerState sampler_t0;
+        SamplerState sampler_t1;
+        SamplerState sampler_t2;
+        SamplerState sampler_t3;
+        
+        VS_OUT vert(float4 position : POSITION)
+        {
+        	VS_OUT o;
+        
+        	float4 t0 = mul(position, unity_ObjectToWorld);
+        	float2 t1 = t0.xz + _pad_cb0[11].xz;
+        	float4 t2 = t1.xyxy * _pad_cb0[8].wwyy;
+        	float2 t3 = t1 * _pad_cb0[8].x;
+        	float2 t4 = (t0.xz + _pad_cb0[11].xz) * _pad_cb0[8].z;
+        	float3 t5 = _t0.SampleLevel(sampler_t0, t3, 0).xyz;
+        	float3 t6 = _t1.SampleLevel(sampler_t1, t2.zw, 0).xyz;
+        	float3 t7 = _t2.SampleLevel(sampler_t2, t4, 0).xyz;
+        	float3 t8 = _t3.SampleLevel(sampler_t3, t2.xy, 0).xyz;
+        	float3 t9 = t6 + t5 + t7 + t8;
+        	float3 t10 = t9 * _pad_cb0[11].w + t0.xyz;
+        	o.sv_position = _pad_cb2[17] * t10.x + t10.y * _pad_cb2[18] + _pad_cb2[19] * t10.z + _pad_cb2[20] * t0.w;
+        	o.texcoord = t9 * _pad_cb0[11].w;
+        
+        	return o;
+        }
+        
+        
+        float4 frag(PS_IN i) : SV_Target
+        {
+        	return float4(i.texcoord, 1);
+        }
+        
+        ENDHLSL
+    }
 }
 }

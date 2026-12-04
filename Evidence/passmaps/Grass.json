@@ -1,0 +1,22 @@
+{
+ "blobCount": 50,
+ "passes": [
+  {
+   "V": 0,
+   "F": 16
+  },
+  {
+   "V": 24,
+   "F": 29
+  },
+  {
+   "V": 34,
+   "F": 42
+  }
+ ],
+ "subCount": 1,
+ "passCount": 3,
+ "name": "Grass",
+ "file": "resources.assets",
+ "pathID": 854
+}

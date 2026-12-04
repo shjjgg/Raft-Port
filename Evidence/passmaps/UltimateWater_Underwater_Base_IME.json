@@ -1,0 +1,42 @@
+{
+ "blobCount": 12,
+ "passes": [
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 0,
+   "F": 5
+  },
+  {
+   "V": 0,
+   "F": 9
+  },
+  {
+   "V": 10,
+   "F": 11
+  },
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 0,
+   "F": 5
+  },
+  {
+   "V": 0,
+   "F": 9
+  },
+  {
+   "V": 10,
+   "F": 11
+  }
+ ],
+ "subCount": 2,
+ "passCount": 8,
+ "name": "UltimateWater/Underwater/Base IME",
+ "file": "resources.assets",
+ "pathID": 869
+}

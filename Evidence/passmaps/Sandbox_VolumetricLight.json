@@ -1,0 +1,30 @@
+{
+ "blobCount": 184,
+ "passes": [
+  {
+   "V": 0,
+   "F": 32
+  },
+  {
+   "V": 0,
+   "F": 32
+  },
+  {
+   "V": 0,
+   "F": 32
+  },
+  {
+   "V": 0,
+   "F": 32
+  },
+  {
+   "V": 120,
+   "F": 152
+  }
+ ],
+ "subCount": 1,
+ "passCount": 5,
+ "name": "Sandbox/VolumetricLight",
+ "file": "globalgamemanagers.assets",
+ "pathID": 22
+}

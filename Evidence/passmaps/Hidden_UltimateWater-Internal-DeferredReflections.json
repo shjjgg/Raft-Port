@@ -1,0 +1,18 @@
+{
+ "blobCount": 6,
+ "passes": [
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 2,
+   "F": 4
+  }
+ ],
+ "subCount": 1,
+ "passCount": 2,
+ "name": "Hidden/UltimateWater-Internal-DeferredReflections",
+ "file": "sharedassets0.assets",
+ "pathID": 2453
+}

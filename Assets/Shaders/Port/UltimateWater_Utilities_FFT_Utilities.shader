@@ -1,6 +1,5 @@
 // subshader 0 tags: []
-// subshader 0 pass 6 (Blend) 缺 VS/PS 反编译产物，跳过
-// subshader 0: 装配 6/7 个 pass
+// subshader 0: 装配 7/7 个 pass
 Shader "UltimateWater/Utilities/FFT Utilities"
 {
 Properties
@@ -159,6 +158,66 @@ SubShader
         #pragma fragment frag
         #pragma target 3.0
         #include "UnityCG.cginc"
+        // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.2.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.3.Fragment
+        float4 _pad_cb0[64];
+        float4 _pad_cb2[64];
+        float4 _Offset;
+        
+        
+        
+        struct VS_IN
+        {
+        	float4 position : POSITION;
+        	float2 texcoord : TEXCOORD;
+        };
+        
+        struct VS_OUT
+        {
+        	float4 sv_position : SV_Position;
+        	float4 texcoord : TEXCOORD;
+        };
+        Texture2D _t0;
+        Texture2D _t1;
+        
+        struct PS_IN
+        {
+        	float4 sv_position : SV_Position;
+        	float4 texcoord : TEXCOORD;
+        };
+        SamplerState sampler_t1;
+        SamplerState sampler_t0;
+        
+        VS_OUT vert(VS_IN i)
+        {
+        	VS_OUT o;
+        
+        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	o.sv_position = _pad_cb2[17] * t0.x + t0.y * _pad_cb2[18] + _pad_cb2[19] * t0.z + _pad_cb2[20] * t0.w;
+        	o.texcoord = float4(0.5 * i.texcoord + _pad_cb0[3].xy, 0, 0);
+        
+        	return o;
+        }
+        
+        
+        float4 frag(PS_IN i) : SV_Target
+        {
+        	float2 t0 = _t1.Sample(sampler_t1, i.texcoord.xy).xy;
+        	return float4(t0.x * _pad_cb0[5].z, _t0.Sample(sampler_t0, i.texcoord.xy).x, t0.y * _pad_cb0[5].z, 0);
+        }
+        
+        ENDHLSL
+    }
+    Pass
+    {
+        Name "CopyRG"
+        ZWrite Off
+        ZTest Always
+        Cull Off
+        HLSLPROGRAM
+        #pragma vertex vert
+        #pragma fragment frag
+        #pragma target 3.0
+        #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.4.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.5.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
@@ -210,7 +269,7 @@ SubShader
     }
     Pass
     {
-        Name "CopyRG"
+        Name "CopyRBAJacobian"
         ZWrite Off
         ZTest Always
         Cull Off
@@ -288,7 +347,7 @@ SubShader
     }
     Pass
     {
-        Name "CopyRBAJacobian"
+        Name "DisplaceHeightmap"
         ZWrite Off
         ZTest Always
         Cull Off
@@ -337,7 +396,7 @@ SubShader
     }
     Pass
     {
-        Name "DisplaceHeightmap"
+        Name "Blend"
         ZWrite Off
         ZTest Always
         Cull Off

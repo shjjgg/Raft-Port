@@ -1,0 +1,22 @@
+{
+ "blobCount": 24,
+ "passes": [
+  {
+   "V": 0,
+   "F": 4
+  },
+  {
+   "V": 6,
+   "F": 11
+  },
+  {
+   "V": 16,
+   "F": 20
+  }
+ ],
+ "subCount": 1,
+ "passCount": 3,
+ "name": "Explosion",
+ "file": "sharedassets29.assets",
+ "pathID": 574
+}

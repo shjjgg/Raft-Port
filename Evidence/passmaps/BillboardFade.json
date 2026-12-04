@@ -1,0 +1,18 @@
+{
+ "blobCount": 20,
+ "passes": [
+  {
+   "V": 0,
+   "F": 6
+  },
+  {
+   "V": 10,
+   "F": 15
+  }
+ ],
+ "subCount": 1,
+ "passCount": 2,
+ "name": "BillboardFade",
+ "file": "sharedassets0.assets",
+ "pathID": 2429
+}

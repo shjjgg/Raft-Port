@@ -1,6 +1,6 @@
 // subshader 0 tags: []
 // subshader 0: 装配 1/1 个 pass
-Shader "Azure_Sky__Fog_Scattering"
+Shader "Azure[Sky]/Fog Scattering"
 {
 Properties
 {

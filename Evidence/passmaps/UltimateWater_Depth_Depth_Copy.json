@@ -1,0 +1,46 @@
+{
+ "blobCount": 7,
+ "passes": [
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 0,
+   "F": 2
+  },
+  {
+   "V": 0,
+   "F": 3
+  },
+  {
+   "V": 0,
+   "F": 4
+  },
+  {
+   "V": 0,
+   "F": 5
+  },
+  {
+   "V": 0,
+   "F": 6
+  },
+  {
+   "V": 0,
+   "F": 1
+  },
+  {
+   "V": 0,
+   "F": 2
+  },
+  {
+   "V": 0,
+   "F": 3
+  }
+ ],
+ "subCount": 2,
+ "passCount": 9,
+ "name": "UltimateWater/Depth/Depth Copy",
+ "file": "sharedassets0.assets",
+ "pathID": 2407
+}

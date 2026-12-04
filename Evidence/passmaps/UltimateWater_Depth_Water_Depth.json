@@ -1,0 +1,19 @@
+{
+ "blobCount": 40,
+ "passes": [
+  {},
+  {
+   "V": 0,
+   "F": 4
+  },
+  {
+   "V": 8,
+   "F": 24
+  }
+ ],
+ "subCount": 2,
+ "passCount": 3,
+ "name": "UltimateWater/Depth/Water Depth",
+ "file": "resources.assets",
+ "pathID": 862
+}

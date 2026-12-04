@@ -1,0 +1,32 @@
+{
+ "blobCount": 80,
+ "passes": [
+  {},
+  {
+   "V": 0,
+   "F": 16
+  },
+  {
+   "V": 24,
+   "F": 26
+  },
+  {},
+  {
+   "V": 28,
+   "F": 44
+  },
+  {
+   "V": 52,
+   "F": 54
+  },
+  {
+   "V": 56,
+   "F": 72
+  }
+ ],
+ "subCount": 3,
+ "passCount": 7,
+ "name": "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID",
+ "file": "sharedassets0.assets",
+ "pathID": 2408
+}
