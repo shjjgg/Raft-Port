@@ -343,37 +343,71 @@ public class SoundManager : MonoBehaviour_ID_Network, SceneEventInterface
 
 	public void PlayBlockBreak(Vector3 position, bool withWaterSound)
 	{
-		AudioHelper.PlayOneShotWithParameters(er_BlockBreak, position, ("height", withWaterSound ? 0f : 3f));
+		if (PortAudioMuted)
+		{
+			return;
+		}
+		try
+		{
+			AudioHelper.PlayOneShotWithParameters(er_BlockBreak, position, ("height", withWaterSound ? 0f : 3f));
+		}
+		catch (Exception)
+		{
+			PortAudioMuted = true;
+		}
+	}
+
+	// Android 端口：FMOD 原生库缺失，RuntimeManager 未初始化时每次 PlayOneShot
+	// 都会抛 SystemNotInitializedException。这个异常会顺着
+	// ExecuteEvents.Execute -> EventSystem.SetSelectedGameObject 冒到调用方，
+	// 直接把 StartMenuScreen.LateStart() 打断（菜单初始化一半就停）。
+	// 首次失败后永久静默，避免每帧重复抛。
+	public static bool PortAudioMuted;
+
+	private static void PortSafePlay(EventReference ev)
+	{
+		if (PortAudioMuted)
+		{
+			return;
+		}
+		try
+		{
+			RuntimeManager.PlayOneShot(ev);
+		}
+		catch (Exception)
+		{
+			PortAudioMuted = true;
+		}
 	}
 
 	public void PlayUI_Click()
 	{
-		RuntimeManager.PlayOneShot(er_UI_Click);
+		PortSafePlay(er_UI_Click);
 	}
 
 	public void PlayUI_Click_Fail()
 	{
-		RuntimeManager.PlayOneShot(er_UI_Click_Fail);
+		PortSafePlay(er_UI_Click_Fail);
 	}
 
 	public void PlayUI_Highlight()
 	{
-		RuntimeManager.PlayOneShot(er_UI_Hightlight);
+		PortSafePlay(er_UI_Hightlight);
 	}
 
 	public void PlayUI_Drop()
 	{
-		RuntimeManager.PlayOneShot(er_UI_Drop);
+		PortSafePlay(er_UI_Drop);
 	}
 
 	public void PlayUI_MoveItem()
 	{
-		RuntimeManager.PlayOneShot(er_UI_MoveItem);
+		PortSafePlay(er_UI_MoveItem);
 	}
 
 	public void PlayUI_OpenMenu()
 	{
-		RuntimeManager.PlayOneShot(er_UI_OpenMenu);
+		PortSafePlay(er_UI_OpenMenu);
 	}
 
 	public void PlayOneShotNetworked(EventReference eventRef, Vector3 position)

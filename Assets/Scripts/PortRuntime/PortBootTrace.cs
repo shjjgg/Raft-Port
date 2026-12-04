@@ -17,7 +17,7 @@ public class PortBootTrace : MonoBehaviour
         try { PortUIFix.Apply(); } catch (System.Exception e) { PortLog.Stage("[Port] UIFIX FAIL " + e.GetType().Name); }
         PortLog.Stage("FIRST_FRAME_START");
         DiagWater();
-        StartCoroutine(PortBundleTest.Run());
+        DiagShaders();
         _nextBeat = Time.realtimeSinceStartup + 10f;
     }
 
@@ -77,6 +77,25 @@ public class PortBootTrace : MonoBehaviour
                     + fs[i].gameObject.activeInHierarchy + " enabled=" + fs[i].enabled);
         }
         catch (System.Exception e) { PortLog.Stage("WDIAG err " + e.GetType().Name + " " + e.Message); }
+    }
+
+    // 关键 shader 可达性：Shader.Find 只有在 shader 被打进包时才返回非空。
+    // 返回 null 就说明既没有材质引用它、也不在 AlwaysIncludedShaders 里。
+    static void DiagShaders()
+    {
+        string[] names =
+        {
+            "UltimateWater/Spectrum/Water Spectrum",
+            "UltimateWater/Depth/Depth Copy",
+            "UltimateWater/Water/Water",
+            "UltimateWater/Water/Water (Simple)",
+        };
+        for (int i = 0; i < names.Length; i++)
+        {
+            Shader s = null;
+            try { s = Shader.Find(names[i]); } catch (System.Exception) { }
+            PortLog.Stage("SDIAG '" + names[i] + "' = " + (s == null ? "NULL" : "OK"));
+        }
     }
 
     void Update()

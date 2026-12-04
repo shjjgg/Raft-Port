@@ -59,13 +59,20 @@ public class ButtonSound : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 	{
 		if (!(soundmanager == null) && !Mute)
 		{
-			if (er_uniqueClickSound.IsNull)
+			try
 			{
-				soundmanager.PlayUI_Click();
+				if (er_uniqueClickSound.IsNull)
+				{
+					soundmanager.PlayUI_Click();
+				}
+				else
+				{
+					FMODUnity.RuntimeManager.PlayOneShot(er_uniqueClickSound);
+				}
 			}
-			else
+			catch (System.Exception)
 			{
-				RuntimeManager.PlayOneShot(er_uniqueClickSound);
+				SoundManager.PortAudioMuted = true;
 			}
 		}
 	}
@@ -74,7 +81,8 @@ public class ButtonSound : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 	{
 		if (!Mute)
 		{
-			soundmanager?.PlayUI_Click_Fail();
+			try { soundmanager?.PlayUI_Click_Fail(); }
+			catch (System.Exception) { SoundManager.PortAudioMuted = true; }
 		}
 	}
 
@@ -82,7 +90,8 @@ public class ButtonSound : MonoBehaviour, IPointerEnterHandler, IEventSystemHand
 	{
 		if (!Mute)
 		{
-			soundmanager?.PlayUI_Highlight();
+			try { soundmanager?.PlayUI_Highlight(); }
+			catch (System.Exception) { SoundManager.PortAudioMuted = true; }
 		}
 	}
 

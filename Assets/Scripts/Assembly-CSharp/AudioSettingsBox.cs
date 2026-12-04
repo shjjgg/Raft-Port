@@ -157,12 +157,14 @@ public class AudioSettingsBox : OptionsMenuBox
 	{
 		base.SettingStart();
 		InitializeDropdowns();
-		VCA_Master = RuntimeManager.GetVCA("vca:/master");
-		VCA_Music = RuntimeManager.GetVCA("vca:/music");
-		VCA_Ambience = RuntimeManager.GetVCA("vca:/ambience");
-		VCA_SFX = RuntimeManager.GetVCA("vca:/sfx");
-		VCA_UI = RuntimeManager.GetVCA("vca:/ui");
-		VCA_Notebook = RuntimeManager.GetVCA("vca:/logs");
+		// Android 端口：FMOD 未初始化时 GetVCA 抛 SystemNotInitializedException，
+		// 会把 Settings.StartBoxes 整条链打断，后面的音量滑块等全都建不起来。
+		try { VCA_Master = RuntimeManager.GetVCA("vca:/master"); } catch (System.Exception) { }
+		try { VCA_Music = RuntimeManager.GetVCA("vca:/music"); } catch (System.Exception) { }
+		try { VCA_Ambience = RuntimeManager.GetVCA("vca:/ambience"); } catch (System.Exception) { }
+		try { VCA_SFX = RuntimeManager.GetVCA("vca:/sfx"); } catch (System.Exception) { }
+		try { VCA_UI = RuntimeManager.GetVCA("vca:/ui"); } catch (System.Exception) { }
+		try { VCA_Notebook = RuntimeManager.GetVCA("vca:/logs"); } catch (System.Exception) { }
 		masterVolumeSlider.SliderEvent.AddListener(delegate
 		{
 			OnSliderValueChanged();
