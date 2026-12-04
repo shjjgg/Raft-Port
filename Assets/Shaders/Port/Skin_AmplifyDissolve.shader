@@ -184,7 +184,7 @@ SubShader
         	float3 t20 = _t1.Sample(sampler_t1, t10).xyw;
         	float2 t21 = 2 * float2(t20.x * t20.z.xy) - 1;
         	float t22 = sqrt(1 - min(dot(t21, t21), 1));
-        	float4 t23 = t17.y < t17.x ? float4(0) : float4(1);
+        	float4 t23 = float4(t17.y < t17.x ? float4(0) : float4(1), 0, 0);
         	float2 t24 = t17 + 0.211324871 + t23.zw;
         	float3 t25 = max(0.5 - float3(dot(t17, t17).xyz), 0);
         	float3 t26 = t25 * t25;

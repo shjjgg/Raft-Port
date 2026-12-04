@@ -194,12 +194,12 @@ SubShader
         	float3 t18 = _t1.Sample(sampler_t1, i.texcoord1.xy + 0.5).xyz;
         	float3 t19 = t18 * _pad_cb0[13].xyz * _pad_cb0[1].x;
         	float4 t20 = _t2.Sample(sampler_t2, i.texcoord2.xy + 0.5);
-        	float4 t21 = t17 * t20;
+        	float4 t21 = float4(t17 * t20, 0, 0);
         	float t22 = dot((float2)t16, (float2)t21.w);
         	float t23 = -t20.w * t17 + 1;
         	float t24 = _t3.Sample(sampler_t3, i.texcoord4).x;
         	float4 t25 = _t4.Sample(sampler_t4, i.texcoord3);
-        	float4 t26 = t1 * float4(saturate(i.color1.w) * i.color1.z);
+        	float4 t26 = float4(t1 * float4(saturate(i.color1.w) * i.color1.z), 0, 0);
         	return float4(lerp(pow(max(1 - exp((t19 * t19 * t26.x + i.color.xyz + t23 * ((t25.xyz * t25.w * (2 * t24) + pow(t25.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[10].xyz) * i.color.w * _pad_cb0[3].y * t1 + (t15 ? t26.yzw : 0)) * -_pad_cb0[1].z), 0), 2.20000005), t0.xyz, t0.w));
         }
         

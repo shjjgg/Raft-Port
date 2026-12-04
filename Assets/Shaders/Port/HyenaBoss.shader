@@ -447,8 +447,8 @@ SubShader
         	float3 t19 = _uCB0_2.xyz * i.texcoord4.x + i.texcoord4.y * _uCB0_3.xyz + _uCB0_4.xyz * i.texcoord4.z + _uCB0_5.xyz;
         	float4 t20;
         	if (_Damaged_HP == 1) {
-        		float3 t21 = ((_pad_cb3.y == 1 ? _uCB3_1.xyz * i.texcoord4.x + i.texcoord4.y * _uCB3_2.xyz + _uCB3_3.xyz * i.texcoord4.z + _uCB3_4.xyz : i.texcoord4) - _uCB3_6.xyz) * _uCB3_5.xyz;
-        		float t22 = max(0.25 * t21.x + 0.75, 0.5 * _pad_cb3.z + 0.75);
+        		float3 t21 = ((_pad_cb3[0].y == 1 ? _uCB3_1.xyz * i.texcoord4.x + i.texcoord4.y * _uCB3_2.xyz + _uCB3_3.xyz * i.texcoord4.z + _uCB3_4.xyz : i.texcoord4) - _uCB3_6.xyz) * _uCB3_5.xyz;
+        		float t22 = max(0.25 * t21.x + 0.75, 0.5 * _pad_cb3[0].z + 0.75);
         		t20 = _t7.Sample(sampler_t7, float3(t22,t21.yz.xy));
         	} else {
         		t20 = 1;

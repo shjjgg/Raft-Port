@@ -106,7 +106,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t0 = i.texcoord1.xzxz + _uCB0_11.xzxz;
+        	float4 t0 = float4(i.texcoord1.xzxz + _uCB0_11.xzxz, 0);
         	float4 t1 = t0.zwzw * _uCB0_8.xxyy;
         	float4 t2 = t0 * _uCB0_8.zzww;
         	float2 t3 = 0;
@@ -180,7 +180,7 @@ SubShader
         
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
-        	float4 t3 = t0.xzxz + _pad_cb0[11].xzxz;
+        	float4 t3 = float4(t0.xzxz + _pad_cb0[11].xzxz, 0);
         	float t4 = dot(float4(unity_ObjectToWorld[0].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;

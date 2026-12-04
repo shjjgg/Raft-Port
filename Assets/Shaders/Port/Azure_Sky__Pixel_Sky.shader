@@ -135,7 +135,7 @@ SubShader
         	float3 t38 = t37 * _pad_cb0[12].xyz * _pad_cb0[1].x;
         	float t39 = t3 * saturate(1000 * t0.y);
         	float4 t40 = _t1.Sample(sampler_t1, i.texcoord[2].xy + 0.5);
-        	float4 t41 = t2.x * t40;
+        	float4 t41 = float4(t2.x * t40, 0);
         	float t42 = dot((float2)t36, (float2)t41.w);
         	float t43 = -t40.w * t2.x + 1;
         	float t44 = _t2.Sample(sampler_t2, i.texcoord[4]).x;

@@ -242,7 +242,7 @@ def fix_tex_elem(text):
     float4 的 Texture2DArray，写成 <float> 后 SampleGrad 返回 float，
     后面 .wyxz 立刻报 invalid subscript。
     """
-    return re.sub(r"\b(Texture(?:2D|3D|Cube)(?:Array)?)<float>\s+",
+    return re.sub(r"\b(Texture(?:2D|3D|Cube)(?:Array)?)<float[1-4]?>\s+",
                   lambda m: m.group(1) + " ", text)
 
 
@@ -256,7 +256,34 @@ def fix_cbarr(text, prologue):
     names = re.findall(r"(?m)^[ \t]*float4[ \t]+(\w+)\[", prologue)
     for n in names:
         text = re.sub(r"\b%s\." % re.escape(n), n + "[0].", text)
+    # _pad_cbN 是合成的 float4 数组，任何裸 swizzle 都是数组误用，直接补 [0]
+    text = re.sub(r"\b(_pad_cb\d+)\.", r"\1[0].", text)
     return text
+
+
+def pad_decl_init(text, dm, mem=None):
+    """声明 float4 变量时右值是窄表达式，整式包 float4(..., 0)。
+
+    Grass 的 float4 t24 = _t1.SampleLevel(...) 与 t19 = t9 交替出现，
+    前者是「声明 + 初始化」，pad_wide_assign 的正则只认裸赋值 X = ...，
+    所以这一类一直漏掉。
+    """
+    if mem is None:
+        mem = _member_types(text)
+    out, pos = [], 0
+    for m in re.finditer(r"(?m)^([ \t]*)(?:float|half)4[ \t]+(\w+)[ \t]*=[ \t]*([^;]+);", text):
+        ind, nm, expr = m.group(1), m.group(2), m.group(3)
+        if re.match(r"\s*float4\s*\(", expr):
+            continue
+        n = _expr_vlen(expr, dm, mem)
+        if n >= 4:
+            continue
+        out.append(text[pos:m.start()])
+        out.append("%sfloat4 %s = float4(%s, %s);" % (
+            ind, nm, expr.strip(), "0" if n == 3 else "0, 0"))
+        pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
 
 
 def pad_wide_assign(text, dm, mem=None):
@@ -584,6 +611,8 @@ def prepare(raw_vs, raw_ps, props=None):
     mem = _member_types(prologue + "\n" + vs + "\n" + ps)
     vs = pad_wide_assign(vs, dm, mem)
     ps = pad_wide_assign(ps, dm, mem)
+    vs = pad_decl_init(vs, dm, mem)
+    ps = pad_decl_init(ps, dm, mem)
     return prologue, vs, ps
 
 

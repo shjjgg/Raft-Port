@@ -387,8 +387,8 @@ SubShader
         	clip(_t1.Sample(sampler_t1, i.texcoord * _uCB0_11.xy + _uCB0_11.zw).w - _uCB0_14.y);
         	float3 t18 = _uCB0_2.xyz * i.texcoord4.x + i.texcoord4.y * _uCB0_3.xyz + _uCB0_4.xyz * i.texcoord4.z + _uCB0_5.xyz;
         	float4 t19;
-        	if (_pad_cb3.x == 1) {
-        		float3 t20 = ((_pad_cb3.y == 1 ? _uCB3_1.xyz * i.texcoord4.x + i.texcoord4.y * _uCB3_2.xyz + _uCB3_3.xyz * i.texcoord4.z + _uCB3_4.xyz : i.texcoord4) - _uCB3_6.xyz) * _uCB3_5.xyz;
+        	if (_pad_cb3[0].x == 1) {
+        		float3 t20 = ((_pad_cb3[0].y == 1 ? _uCB3_1.xyz * i.texcoord4.x + i.texcoord4.y * _uCB3_2.xyz + _uCB3_3.xyz * i.texcoord4.z + _uCB3_4.xyz : i.texcoord4) - _uCB3_6.xyz) * _uCB3_5.xyz;
         		float t21 = max(0.25 * t20.x + 0.75, 0.5 * _TimeOffset + 0.75);
         		t19 = _t4.Sample(sampler_t4, float3(t21,t20.yz.xy));
         	} else {

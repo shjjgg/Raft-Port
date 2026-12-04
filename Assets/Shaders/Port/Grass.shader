@@ -122,7 +122,7 @@ SubShader
         	float2 t6 = float2(t5.xy) * i.color.x * _pad_cb0[4].z + i.position.xz;
         	float3 t7 = normalize(float3(t1,t2.xy));
         	float t8 = t7.x * t7.x - t7.y * t7.y;
-        	float4 t9 = t7.xyzz * t7.yzzx;
+        	float4 t9 = float4(t7.xyzz * t7.yzzx, 0);
         	float4 t10 = _uCB3_0 * t6.x + i.position.y * _uCB3_1;
         	float3 t11 = _uCB3_2.xyz * t6.y + t10.xyz;
         	float4 t12 = float4(t11) + _uCB3_3;
