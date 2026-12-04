@@ -132,7 +132,7 @@ SubShader
         		float2 t16 = 1 - t15;
         		float2 t17 = lerp(t15, t16, t8);
         		t3 = exp2(t14.z);
-        		t4 = float4(float3(t16, 1 - t3), 0) * (t6 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w);
+        		t4 = float4(float3(t16, 1 - t3) * (t6 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w), 0);
         		t5 = t2.y * float3(t16 * ((t6.xy * t17 + t2.y * (t17 * (t7 * (_Azure_Pi14 * _pad_cb0[8].xy) * _pad_cb0[12].xy))) / (_pad_cb0[7].xy + _pad_cb0[8].xy) * _Azure_Scattering.xx), (1 - t3) * ((t6.z * lerp(t3, 1 - t3, t8) + t2.y * (lerp(t3, 1 - t3, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[8].z) * _pad_cb0[12].z))) / (_pad_cb0[7].z + _pad_cb0[8].z) * _Azure_Scattering));
         	} else {
         		float3 t18 = (0.5 * t1 * t1 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;
@@ -146,7 +146,7 @@ SubShader
         		float3 t26 = -1.44269502 * (_pad_cb0[7].xyz * t24 + t25 * _pad_cb0[8].xyz);
         		float2 t27 = 1 - exp2(t26.xy);
         		t3 = exp2(t26.z);
-        		t4 = float4(float3(t27, 1 - t3), 0) * (t18 / t20 * _pad_cb0[1].w);
+        		t4 = float4(float3(t27, 1 - t3) * (t18 / t20 * _pad_cb0[1].w), 0);
         		t5 = t2.y * (float3(t27, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t2.y + t18) / t20 * _Azure_Scattering));
         	}
         	float t28 = t3 * saturate(1000 * t0.y);

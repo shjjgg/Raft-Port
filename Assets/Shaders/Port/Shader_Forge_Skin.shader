@@ -126,7 +126,7 @@ SubShader
         		float t15 = min(t14.z, min(t14.y, t14.x));
         		t12 = i.texcoord1.xyz - _pad_cb4[2].xyz + t13 * t15;
         	} else {
-        		t12 = t11;
+        		t12 = float4(t11, 0);
         	}
         	float t16 = 6 * (t2 * (-0.699999988 * t2 + 1.70000005));
         	float4 t19 = _t4.SampleLevel(sampler_t4, t12, t16);

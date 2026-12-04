@@ -141,35 +141,47 @@ def _decl_map(text):
 
 
 def pad_narrow_assign(text, dm):
-    """声明被抬成 float4 的变量，若某处仍被赋 float2/float3，补足缺省分量。
+    """声明为 float4 的变量，若整条右值表达式是窄类型，在整式外面补足缺省分量。
 
-    HlslDecompiler 常把同一 temp register 在不同分支里当不同维度用
-    （分支 A 写 float4、分支 B 写 float3），Shader 里只能有一个声明类型，
-    统一按 float4 后窄赋值会报 "cannot implicitly convert from 'const float3'"。
+    HlslDecompiler 把同一 temp register 在不同分支里当不同维度用，Shader 只能
+    有一个声明类型。统一按 float4 后，窄分支的赋值会报
+    "cannot implicitly convert from 'const float3' to 'float4'"。
+    注意必须连同整条表达式一起包（`X = float3(a) - b + c` 要变成
+    `X = float4(float3(a) - b + c, 0)`），只包构造函数会得到 `float4 - float3`。
     """
     out, pos = [], 0
     for m in re.finditer(r"\b(\w+)\s*=\s*(float[23])\s*\(", text):
         nm, ctor = m.group(1), m.group(2)
         if dm.get(nm) != 4:
             continue
-        lp = m.end() - 1
-        depth, j = 0, lp
+        depth, j = 0, m.end() - 1
         while j < len(text):
-            if text[j] == "(":
+            ch = text[j]
+            if ch == "(":
                 depth += 1
-            elif text[j] == ")":
+            elif ch == ")":
                 depth -= 1
-                if depth == 0:
-                    break
+            elif ch == ";" and depth <= 0:
+                break
             j += 1
         if j >= len(text):
             continue
+        expr = text[m.start(2):j]
         out.append(text[pos:m.start()])
-        out.append("%s = float4(%s%s, %s)" % (
-            nm, ctor, text[lp:j + 1], "0" if ctor == "float3" else "0, 0"))
-        pos = j + 1
+        out.append("%s = float4(%s, %s)" % (nm, expr, "0" if ctor == "float3" else "0, 0"))
+        pos = j
     out.append(text[pos:])
-    return "".join(out)
+    res = "".join(out)
+    # 分支间直接互抄（else 分支 `X = Y;`，Y 是 float3）同样要补足
+    out2, pos2 = [], 0
+    for m in re.finditer(r"\b(\w+)\s*=\s*(\w+)\s*;", res):
+        nm, src = m.group(1), m.group(2)
+        if dm.get(nm) == 4 and dm.get(src) in (2, 3):
+            out2.append(res[pos2:m.start()])
+            out2.append("%s = float4(%s, %s);" % (nm, src, "0" if dm[src] == 3 else "0, 0"))
+            pos2 = m.end()
+    out2.append(res[pos2:])
+    return "".join(out2)
 
 
 def widen_decls(text, body):

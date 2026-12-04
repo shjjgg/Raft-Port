@@ -89,7 +89,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float2 t0 = float4(float2(0.200000003, -0.600000024), 0, 0) * (_pad_cb0[4].y * _Time.y) + i.texcoord.xy * _pad_cb0[4].z;
+        	float2 t0 = float4(float2(0.200000003, -0.600000024) * (_pad_cb0[4].y * _Time.y) + i.texcoord.xy * _pad_cb0[4].z, 0, 0);
         	float2 t1 = _t0.Sample(sampler_t0, t0).xy * _pad_cb0[4].w + i.texcoord.xy + _pad_cb0[5].xy;
         	float4 t2 = _t1.Sample(sampler_t1, t1) * _uCB2_0.x;
         	return float4(t2.xyz, (1 - min(pow(length(i.texcoord3.xyz - _pad_cb1[4].xyz) / _pad_cb0[5].w, _pad_cb0[6].x), 1)) * (t2.w * _pad_cb0[5].z)) * i.color;

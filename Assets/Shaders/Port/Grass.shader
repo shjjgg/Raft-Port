@@ -445,7 +445,7 @@ SubShader
         	float t3 = dot(_uCB3_6.xyz, i.normal);
         	float t4 = _t0.SampleLevel(sampler_t0, 1.20000005 * (_pad_cb0[4].y * _Time.y) + t0 * _pad_cb0[4].x, 0).x;
         	float t5 = _t0.SampleLevel(sampler_t0, t0 * _pad_cb0[4].x + _pad_cb0[4].y * _Time.y, 0).x;
-        	float2 t6 = float4(float2(t5, t4), 0, 0) * i.color.x * _pad_cb0[4].z + i.position.xz;
+        	float2 t6 = float4(float2(t5, t4) * i.color.x * _pad_cb0[4].z + i.position.xz, 0, 0);
         	float3 t7 = normalize(float3(t1, t2, t3));
         	float t8 = t7.x * t7.x - t7.y * t7.y;
         	float4 t9 = t7.xyzz * t7.yzzx;

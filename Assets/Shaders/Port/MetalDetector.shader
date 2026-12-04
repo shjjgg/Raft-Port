@@ -159,9 +159,9 @@ SubShader
         	if (_pad_cb3[2].w > 0) {
         		float3 t24 = normalize(t20);
         		float t25 = min(t24.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t24.z : (_pad_cb3[1].z - i.texcoord3.w) / t24.z, min(t24.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t24.y : (_pad_cb3[1].y - i.texcoord2.w) / t24.y, t24.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t24.x : (_pad_cb3[1].x - i.texcoord1.w) / t24.x));
-        		t23 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb3[2].xyz + t24 * t25;
+        		t23 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[2].xyz + t24 * t25, 0);
         	} else {
-        		t23 = t20;
+        		t23 = float4(t20, 0);
         	}
         	float t26 = 6 * ((-0.699999988 * t22 + 1.70000005) * t22);
         	float4 t28 = _t4.SampleLevel(sampler_t4, t23, t26);

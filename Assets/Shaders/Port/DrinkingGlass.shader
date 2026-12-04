@@ -157,7 +157,7 @@ SubShader
         	if (_pad_cb3[2].w > 0) {
         		float3 t24 = normalize(t0);
         		float t25 = min(t24.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t24.z : (_pad_cb3[1].z - i.texcoord3.w) / t24.z, min(t24.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t24.y : (_pad_cb3[1].y - i.texcoord2.w) / t24.y, t24.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t24.x : (_pad_cb3[1].x - i.texcoord1.w) / t24.x));
-        		t23 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb3[2].xyz + t24 * t25;
+        		t23 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[2].xyz + t24 * t25, 0);
         	} else {
         		t23 = t0;
         	}
@@ -170,7 +170,7 @@ SubShader
         		if (_pad_cb3[6].w > 0) {
         			float3 t31 = normalize(t0);
         			float t32 = min(t31.z > 0 ? (_pad_cb3[4].z - i.texcoord3.w) / t31.z : (_pad_cb3[5].z - i.texcoord3.w) / t31.z, min(t31.y > 0 ? (_pad_cb3[4].y - i.texcoord2.w) / t31.y : (_pad_cb3[5].y - i.texcoord2.w) / t31.y, t31.x > 0 ? (_pad_cb3[4].x - i.texcoord1.w) / t31.x : (_pad_cb3[5].x - i.texcoord1.w) / t31.x));
-        			t0 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb3[6].xyz + t31 * t32;
+        			t0 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[6].xyz + t31 * t32, 0);
         		}
         		float4 t33 = _t4.SampleLevel(sampler_t4, t0, t26);
         		float t34 = pow(_pad_cb3[7].w * (t33.w - 1) + 1, _pad_cb3[7].y) * _pad_cb3[7].x;

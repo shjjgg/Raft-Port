@@ -115,7 +115,7 @@ SubShader
         	float t9 = dot(_pad_cb2[4].xyz, t8);
         	float t10 = dot(_pad_cb2[5].xyz, t8);
         	float t11 = dot(_pad_cb2[6].xyz, t8);
-        	float3 t12 = float4(float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)), 0) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz;
+        	float3 t12 = float4(float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz, 0);
         	float4 t13 = _pad_cb2[4] * t12.x + t12.y * _pad_cb2[5] + _pad_cb2[6] * t12.z + _pad_cb2[7] * i.position.w;
         	float4 t14 = _pad_cb2[0] * t13.x + t13.y * _pad_cb2[1] + _pad_cb2[2] * t13.z;
         	float4 t15 = t14 + _pad_cb2[3];
@@ -158,7 +158,7 @@ SubShader
         		float t15 = min(t14.z, min(t14.y, t14.x));
         		t12 = i.texcoord2 - _pad_cb3[2].xyz + t13 * t15;
         	} else {
-        		t12 = t11;
+        		t12 = float4(t11, 0);
         	}
         	float4 t17 = _t2.SampleLevel(sampler_t2, t12, 0);
         	float t16 = pow(_pad_cb3[3].w * (t17.w - 1) + 1, _pad_cb3[3].y) * _pad_cb3[3].x;
