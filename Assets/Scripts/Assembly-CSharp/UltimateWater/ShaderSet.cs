@@ -289,11 +289,16 @@ public class ShaderSet : ScriptableObject
 
 	public ComputeShader GetComputeShader(string shaderName)
 	{
+		if (_ComputeShaders == null)
+		{
+			return null;
+		}
 		for (int i = 0; i < _ComputeShaders.Length; i++)
 		{
-			if (_ComputeShaders[i].name.Contains(shaderName))
+			ComputeShader computeShader = _ComputeShaders[i];
+			if (computeShader != null && computeShader.name.Contains(shaderName))
 			{
-				return _ComputeShaders[i];
+				return computeShader;
 			}
 		}
 		return null;

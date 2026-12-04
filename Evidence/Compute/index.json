@@ -1,0 +1,377 @@
+[
+ {
+  "name": "Blurs",
+  "file": "resources.assets",
+  "pid": 905,
+  "kernels": [
+   "BlurX",
+   "BlurX",
+   "BlurX",
+   "BlurY",
+   "BlurY",
+   "BlurY",
+   "BlurSSSX",
+   "BlurSSSX",
+   "BlurSSSX",
+   "BlurSSSY",
+   "BlurSSSY",
+   "BlurSSSY"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "BlurX",
+    "file": "Blurs@905.k0_BlurX.dxbc",
+    "size": 1700
+   },
+   {
+    "i": 1,
+    "kernel": "BlurX",
+    "file": "Blurs@905.k1_BlurX.dxbc",
+    "size": 1700
+   },
+   {
+    "i": 2,
+    "kernel": "BlurX",
+    "file": "Blurs@905.k2_BlurX.dxbc",
+    "size": 1700
+   },
+   {
+    "i": 3,
+    "kernel": "BlurY",
+    "file": "Blurs@905.k3_BlurY.dxbc",
+    "size": 1700
+   },
+   {
+    "i": 4,
+    "kernel": "BlurY",
+    "file": "Blurs@905.k4_BlurY.dxbc",
+    "size": 1700
+   },
+   {
+    "i": 5,
+    "kernel": "BlurY",
+    "file": "Blurs@905.k5_BlurY.dxbc",
+    "size": 1700
+   },
+   {
+    "i": 6,
+    "kernel": "BlurSSSX",
+    "file": "Blurs@905.k6_BlurSSSX.dxbc",
+    "size": 1632
+   },
+   {
+    "i": 7,
+    "kernel": "BlurSSSX",
+    "file": "Blurs@905.k7_BlurSSSX.dxbc",
+    "size": 1632
+   },
+   {
+    "i": 8,
+    "kernel": "BlurSSSX",
+    "file": "Blurs@905.k8_BlurSSSX.dxbc",
+    "size": 1632
+   },
+   {
+    "i": 9,
+    "kernel": "BlurSSSY",
+    "file": "Blurs@905.k9_BlurSSSY.dxbc",
+    "size": 1632
+   },
+   {
+    "i": 10,
+    "kernel": "BlurSSSY",
+    "file": "Blurs@905.k10_BlurSSSY.dxbc",
+    "size": 1632
+   },
+   {
+    "i": 11,
+    "kernel": "BlurSSSY",
+    "file": "Blurs@905.k11_BlurSSSY.dxbc",
+    "size": 1632
+   }
+  ]
+ },
+ {
+  "name": "RenderTextureToBuffer",
+  "file": "resources.assets",
+  "pid": 906,
+  "kernels": [
+   "Full"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "Full",
+    "file": "RenderTextureToBuffer@906.k0_Full.dxbc",
+    "size": 436
+   }
+  ]
+ },
+ {
+  "name": "Gauss",
+  "file": "resources.assets",
+  "pid": 907,
+  "kernels": [
+   "Gaussian_Horizontal",
+   "Gaussian_Vertical"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "Gaussian_Horizontal",
+    "file": "Gauss@907.k0_Gaussian_Horizontal.dxbc",
+    "size": 624
+   },
+   {
+    "i": 1,
+    "kernel": "Gaussian_Vertical",
+    "file": "Gauss@907.k1_Gaussian_Vertical.dxbc",
+    "size": 624
+   }
+  ]
+ },
+ {
+  "name": "Ripples - Simulation",
+  "file": "resources.assets",
+  "pid": 908,
+  "kernels": [
+   "Simulation"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "Simulation",
+    "file": "Ripples - Simulation@908.k0_Simulation.dxbc",
+    "size": 2016
+   }
+  ]
+ },
+ {
+  "name": "Ripples - Transfer",
+  "file": "resources.assets",
+  "pid": 909,
+  "kernels": [
+   "HorizontalTransfer",
+   "VerticalTransfer"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "HorizontalTransfer",
+    "file": "Ripples - Transfer@909.k0_HorizontalTransfer.dxbc",
+    "size": 508
+   },
+   {
+    "i": 1,
+    "kernel": "VerticalTransfer",
+    "file": "Ripples - Transfer@909.k1_VerticalTransfer.dxbc",
+    "size": 508
+   }
+  ]
+ },
+ {
+  "name": "Ripples - Setup",
+  "file": "resources.assets",
+  "pid": 910,
+  "kernels": [
+   "Setup",
+   "MultiSetup"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "Setup",
+    "file": "Ripples - Setup@910.k0_Setup.dxbc",
+    "size": 780
+   },
+   {
+    "i": 1,
+    "kernel": "MultiSetup",
+    "file": "Ripples - Setup@910.k1_MultiSetup.dxbc",
+    "size": 424
+   }
+  ]
+ },
+ {
+  "name": "EyeHistogram",
+  "file": "resources.assets",
+  "pid": 911,
+  "kernels": [
+   "KEyeHistogram"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "KEyeHistogram",
+    "file": "EyeHistogram@911.k0_KEyeHistogram.dxbc",
+    "size": 1076
+   }
+  ]
+ },
+ {
+  "name": "DX11 FFT",
+  "file": "sharedassets0.assets",
+  "pid": 2456,
+  "kernels": [
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly",
+   "Butterfly"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k0_Butterfly.dxbc",
+    "size": 1376
+   },
+   {
+    "i": 1,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k1_Butterfly.dxbc",
+    "size": 1340
+   },
+   {
+    "i": 2,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k2_Butterfly.dxbc",
+    "size": 1376
+   },
+   {
+    "i": 3,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k3_Butterfly.dxbc",
+    "size": 1340
+   },
+   {
+    "i": 4,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k4_Butterfly.dxbc",
+    "size": 1376
+   },
+   {
+    "i": 5,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k5_Butterfly.dxbc",
+    "size": 1340
+   },
+   {
+    "i": 6,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k6_Butterfly.dxbc",
+    "size": 1376
+   },
+   {
+    "i": 7,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k7_Butterfly.dxbc",
+    "size": 1340
+   },
+   {
+    "i": 8,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k8_Butterfly.dxbc",
+    "size": 1376
+   },
+   {
+    "i": 9,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k9_Butterfly.dxbc",
+    "size": 1340
+   },
+   {
+    "i": 10,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k10_Butterfly.dxbc",
+    "size": 1564
+   },
+   {
+    "i": 11,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k11_Butterfly.dxbc",
+    "size": 1608
+   },
+   {
+    "i": 12,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k12_Butterfly.dxbc",
+    "size": 1564
+   },
+   {
+    "i": 13,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k13_Butterfly.dxbc",
+    "size": 1608
+   },
+   {
+    "i": 14,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k14_Butterfly.dxbc",
+    "size": 1564
+   },
+   {
+    "i": 15,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k15_Butterfly.dxbc",
+    "size": 1608
+   },
+   {
+    "i": 16,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k16_Butterfly.dxbc",
+    "size": 1564
+   },
+   {
+    "i": 17,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k17_Butterfly.dxbc",
+    "size": 1608
+   },
+   {
+    "i": 18,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k18_Butterfly.dxbc",
+    "size": 1564
+   },
+   {
+    "i": 19,
+    "kernel": "Butterfly",
+    "file": "DX11 FFT@2456.k19_Butterfly.dxbc",
+    "size": 1608
+   }
+  ]
+ },
+ {
+  "name": "ConvertDepthToArray",
+  "file": "sharedassets29.assets",
+  "pid": 577,
+  "kernels": [
+   "CSMain"
+  ],
+  "blobs": [
+   {
+    "i": 0,
+    "kernel": "CSMain",
+    "file": "ConvertDepthToArray@577.k0_CSMain.dxbc",
+    "size": 460
+   }
+  ]
+ }
+]

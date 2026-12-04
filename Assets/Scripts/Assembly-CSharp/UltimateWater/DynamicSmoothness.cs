@@ -143,6 +143,11 @@ public class DynamicSmoothness
 
 	private void RenderNextPixel()
 	{
+		if (_VarianceShader == null || _VarianceTexture == null || _WindWaves == null)
+		{
+			_Finished = true;
+			return;
+		}
 		_VarianceShader.SetInt("_FFTSize", _WindWaves.FinalResolution);
 		_VarianceShader.SetInt("_FFTSizeHalf", _WindWaves.FinalResolution >> 1);
 		_VarianceShader.SetFloat("_VariancesSize", _VarianceTexture.width);

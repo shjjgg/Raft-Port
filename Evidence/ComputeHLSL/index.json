@@ -1,0 +1,345 @@
+{
+ "compute": [
+  {
+   "name": "Blurs",
+   "pid": 905,
+   "file": "resources.assets"
+  },
+  {
+   "name": "RenderTextureToBuffer",
+   "pid": 906,
+   "file": "resources.assets"
+  },
+  {
+   "name": "Gauss",
+   "pid": 907,
+   "file": "resources.assets"
+  },
+  {
+   "name": "Ripples - Simulation",
+   "pid": 908,
+   "file": "resources.assets"
+  },
+  {
+   "name": "Ripples - Transfer",
+   "pid": 909,
+   "file": "resources.assets"
+  },
+  {
+   "name": "Ripples - Setup",
+   "pid": 910,
+   "file": "resources.assets"
+  },
+  {
+   "name": "EyeHistogram",
+   "pid": 911,
+   "file": "resources.assets"
+  },
+  {
+   "name": "DX11 FFT",
+   "pid": 2456,
+   "file": "sharedassets0.assets"
+  },
+  {
+   "name": "ConvertDepthToArray",
+   "pid": 577,
+   "file": "sharedassets29.assets"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Blurs",
+   "kernel": "BlurX",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurX",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurX",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurY",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurY",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurY",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurSSSX",
+   "ok": true,
+   "lines": 38,
+   "why": ""
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurSSSX",
+   "ok": true,
+   "lines": 38,
+   "why": ""
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurSSSX",
+   "ok": true,
+   "lines": 38,
+   "why": ""
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurSSSY",
+   "ok": true,
+   "lines": 38,
+   "why": ""
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurSSSY",
+   "ok": true,
+   "lines": 38,
+   "why": ""
+  },
+  {
+   "name": "Blurs",
+   "kernel": "BlurSSSY",
+   "ok": true,
+   "lines": 38,
+   "why": ""
+  },
+  {
+   "name": "RenderTextureToBuffer",
+   "kernel": "Full",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "Gauss",
+   "kernel": "Gaussian_Horizontal",
+   "ok": true,
+   "lines": 21,
+   "why": ""
+  },
+  {
+   "name": "Gauss",
+   "kernel": "Gaussian_Vertical",
+   "ok": true,
+   "lines": 21,
+   "why": ""
+  },
+  {
+   "name": "Ripples - Simulation",
+   "kernel": "Simulation",
+   "ok": true,
+   "lines": 35,
+   "why": ""
+  },
+  {
+   "name": "Ripples - Transfer",
+   "kernel": "HorizontalTransfer",
+   "ok": true,
+   "lines": 20,
+   "why": ""
+  },
+  {
+   "name": "Ripples - Transfer",
+   "kernel": "VerticalTransfer",
+   "ok": true,
+   "lines": 20,
+   "why": ""
+  },
+  {
+   "name": "Ripples - Setup",
+   "kernel": "Setup",
+   "ok": true,
+   "lines": 22,
+   "why": ""
+  },
+  {
+   "name": "Ripples - Setup",
+   "kernel": "MultiSetup",
+   "ok": true,
+   "lines": 20,
+   "why": ""
+  },
+  {
+   "name": "EyeHistogram",
+   "kernel": "KEyeHistogram",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 32,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 34,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 32,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 34,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 32,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 34,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 32,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 34,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 32,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 34,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 39,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 41,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 39,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 41,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 39,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 41,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 39,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 41,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 39,
+   "why": ""
+  },
+  {
+   "name": "DX11 FFT",
+   "kernel": "Butterfly",
+   "ok": true,
+   "lines": 41,
+   "why": ""
+  },
+  {
+   "name": "ConvertDepthToArray",
+   "kernel": "CSMain",
+   "ok": false,
+   "lines": 0,
+   "why": "   at HlslDecompiler.Program.Main(String[] args) in /home/user/hdc/Program.cs:line 68"
+  }
+ ]
+}

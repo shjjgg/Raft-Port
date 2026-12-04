@@ -56,7 +56,7 @@ def synth(stage_meta, path_id, shader_type):
     cb_table_off = len(p.buf)
     p.buf += b"\0" * (CB_DESC * len(cbuffers))
     bind_table_off = len(p.buf)
-    nbind = len(bindings) + 32
+    nbind = len(bindings) + 48
     p.buf += b"\0" * (BIND_DESC * nbind)
 
     slot_of = {b["name"]: b.get("slot", i) for i, b in enumerate(bindings)}
@@ -100,16 +100,21 @@ def synth(stage_meta, path_id, shader_type):
 
     extra = []
     for i in range(16):
-        extra.append((f"_s{i}", 3, 0, 3))   # Sampler
-        extra.append((f"_t{i}", 2, 0, 2))   # Texture2D
+        extra.append((f"_s{i}", 3, 0, 3, i))   # Sampler  s{i}
+        extra.append((f"_t{i}", 2, 0, 2, i))   # Texture2D t{i}
+    # ComputeShader 的 UAV 走 u 寄存器；RDEF 里必须声明类型 4（UAV_RWTYPED）与维度，
+    # 否则 HlslDecompiler 的 RegisterState.GetResourceDimensionSize 取不到维度会 NRE。
+    for i in range(16):
+        extra.append((f"_u{i}", 4, 0, 2, i))   # UAV RWTexture2D u{i}（dim 2）
     for i, b in enumerate(bindings):
         name_off = p.add_string(b["name"])
+        btype = int(b.get("type", INPUT_CBUF))
         struct.pack_into("<8I", p.buf, bind_table_off + i * BIND_DESC,
-                         name_off, INPUT_CBUF, 0, 0, 0, int(slot_of.get(b["name"], i)), 1, 0)
-    for k, (nm, tcode, ret, dim) in enumerate(extra):
+                         name_off, btype, 0, max(0, int(b.get("dim", 0) or 0)), 0,
+                         int(slot_of.get(b["name"], i)), 1, 0)
+    for k, (nm, tcode, ret, dim, slot) in enumerate(extra):
         p.align()
         noff = p.add_string(nm)
-        slot = k // 2
         struct.pack_into("<8I", p.buf, bind_table_off + (len(bindings) + k) * BIND_DESC,
                          noff, tcode, ret, dim, 0, slot, 1, 0)
 
