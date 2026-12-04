@@ -165,13 +165,16 @@ def _expr_vlen(expr, dm, mem):
     return 4
 
 
-def pad_wide_assign(text, dm):
+def pad_wide_assign(text, dm, mem=None):
     """把「声明 float4、右值却是 float2/float3 表达式」的赋值整体补足。
 
     比 pad_narrow_assign 更强：不要求右值以 floatN( 构造开头，
     只要按结构体成员/变量类型推断出右值是窄的，就整式包 float4(..., 0)。
+    mem 必须包含 prologue 里的 struct 定义（PS_IN/VS_OUT 都在那儿），
+    否则 i.texcoord2 这类成员查不到类型会退回 4，整段逻辑失效。
     """
-    mem = _member_types(text)
+    if mem is None:
+        mem = _member_types(text)
     out, pos = [], 0
     for m in re.finditer(r"(?m)^([ \t]*)(\w+)[ \t]*=[ \t]*([^;]+);", text):
         ind, nm, expr = m.group(1), m.group(2), m.group(3)
@@ -475,8 +478,9 @@ def prepare(raw_vs, raw_ps, props=None):
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
     vs = pad_narrow_assign(vs, dm)
     ps = pad_narrow_assign(ps, dm)
-    vs = pad_wide_assign(vs, dm)
-    ps = pad_wide_assign(ps, dm)
+    mem = _member_types(prologue + "\n" + vs + "\n" + ps)
+    vs = pad_wide_assign(vs, dm, mem)
+    ps = pad_wide_assign(ps, dm, mem)
     return prologue, vs, ps
 
 

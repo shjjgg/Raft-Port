@@ -176,7 +176,7 @@ SubShader
         		float3 t20 = normalize(t9);
         		float3 t21 = t20 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord2) / t20 : (_pad_cb3[1].xyz - i.texcoord2) / t20;
         		float t22 = min(t21.z, min(t21.y, t21.x));
-        		t19 = i.texcoord2 - _pad_cb3[2].xyz + t20 * t22;
+        		t19 = float4(i.texcoord2 - _pad_cb3[2].xyz + t20 * t22, 0);
         	} else {
         		t19 = t9;
         	}
@@ -189,7 +189,7 @@ SubShader
         			float3 t27 = normalize(t9);
         			float3 t28 = t27 > 0 ? (_pad_cb3[4].xyz - i.texcoord2) / t27 : (_pad_cb3[5].xyz - i.texcoord2) / t27;
         			float t29 = min(t28.z, min(t28.y, t28.x));
-        			t9 = i.texcoord2 - _pad_cb3[6].xyz + t27 * t29;
+        			t9 = float4(i.texcoord2 - _pad_cb3[6].xyz + t27 * t29, 0);
         		}
         		float4 t30 = _t2.SampleLevel(sampler_t2, t9, 6);
         		float t31 = pow(_pad_cb3[7].w * (t30.w - 1) + 1, _pad_cb3[7].y) * _pad_cb3[7].x;

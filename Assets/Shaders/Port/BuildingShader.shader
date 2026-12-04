@@ -128,7 +128,7 @@ SubShader
         		float3 t14 = normalize(t11);
         		float3 t15 = t14 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord1) / t14 : (_pad_cb3[1].xyz - i.texcoord1) / t14;
         		float t16 = min(t15.z, min(t15.y, t15.x));
-        		t13 = i.texcoord1 - _pad_cb3[2].xyz + t14 * t16;
+        		t13 = float4(i.texcoord1 - _pad_cb3[2].xyz + t14 * t16, 0);
         	} else {
         		t13 = float4(t11, 0);
         	}
