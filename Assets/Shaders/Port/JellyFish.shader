@@ -112,6 +112,7 @@ SubShader
         SamplerState sampler_t6;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
+        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -334,6 +335,9 @@ SubShader
         
         
         
+        float4 _TentacleSpeed;
+        float4 _TentacleWaves;
+        float4 _TimeOffset;
         
         VS_OUT vert(VS_IN i)
         {

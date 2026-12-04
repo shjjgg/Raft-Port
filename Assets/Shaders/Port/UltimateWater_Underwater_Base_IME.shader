@@ -49,6 +49,7 @@ SubShader
         	float2 texcoord1 : TEXCOORD1;
         };
         SamplerState sampler_t0;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -125,6 +126,7 @@ SubShader
         SamplerState sampler_t3;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -218,6 +220,7 @@ SubShader
         SamplerState sampler_t0;
         SamplerState sampler_t1;
         SamplerState sampler_t2;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -276,6 +279,7 @@ SubShader
         	float2 texcoord2 : TEXCOORD2;
         };
         SamplerState sampler_t0;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -342,6 +346,7 @@ SubShader
         	float2 texcoord1 : TEXCOORD1;
         };
         SamplerState sampler_t0;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -418,6 +423,7 @@ SubShader
         SamplerState sampler_t3;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -511,6 +517,7 @@ SubShader
         SamplerState sampler_t0;
         SamplerState sampler_t1;
         SamplerState sampler_t2;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {
@@ -569,6 +576,7 @@ SubShader
         	float2 texcoord2 : TEXCOORD2;
         };
         SamplerState sampler_t0;
+        float4 _MainTex_TexelSize;
         
         VS_OUT vert(VS_IN i)
         {

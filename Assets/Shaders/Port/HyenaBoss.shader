@@ -152,6 +152,7 @@ SubShader
         SamplerState sampler_t8;
         SamplerState sampler_t9;
         
+        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -394,6 +395,7 @@ SubShader
         SamplerState sampler_t6;
         
         
+        float4 _Damaged_HP;
         
         VS_OUT vert(VS_IN i)
         {

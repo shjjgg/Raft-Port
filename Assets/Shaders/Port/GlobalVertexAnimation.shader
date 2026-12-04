@@ -130,6 +130,7 @@ SubShader
         SamplerState sampler_t6;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
+        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -354,6 +355,10 @@ SubShader
         
         
         
+        float4 _GlobalWindspeed;
+        float4 _Global_Waves;
+        float4 _Waves;
+        float4 _WindSpeed;
         
         VS_OUT vert(VS_IN i)
         {

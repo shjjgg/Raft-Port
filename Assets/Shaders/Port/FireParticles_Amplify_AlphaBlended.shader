@@ -69,6 +69,7 @@ SubShader
         SamplerState sampler_t0;
         SamplerState sampler_t1;
         
+        float4 _LightColor0;
         
         VS_OUT vert(VS_IN i)
         {

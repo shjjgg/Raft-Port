@@ -100,6 +100,7 @@ SubShader
         SamplerState sampler_t5;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
+        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {
@@ -278,6 +279,8 @@ SubShader
         SamplerState sampler_t1;
         SamplerState sampler_t4;
         SamplerState sampler_t3;
+        float4 _Scale_Tiling;
+        float4 unity_ProbeVolumeParams;
         
         VS_OUT vert(VS_IN i)
         {

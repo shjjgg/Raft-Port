@@ -351,6 +351,22 @@ def prepare(raw_vs, raw_ps, props=None):
     # widen 会把反编译残留的 `float _Time;` 抬成 float4，与 UnityCG.cginc 撞名，
     # 所以剥离内置声明必须放在类型提升之后再跑一次。
     prologue = strip_builtin_decls(prologue)
+    # strip 会把 cginc 里其实没有的那几个也剥掉（unity_ProbeVolume*、_LightColor0、
+    # _MainTex_TexelSize、Azure 自带开关），这些必须补回，否则 undeclared。
+    CGINC_PROVIDED = {
+        "_Time", "_SinTime", "_CosTime", "_DeltaTime", "_ProjectionParams", "_ScreenParams",
+        "_ZBufferParams", "_WorldSpaceCameraPos", "_WorldSpaceLightPos0", "_LightDir",
+        "_LightColor", "_LightPositionRange", "_LightProjectionParams", "_LightAsQuad",
+        "_CameraPosition", "_CameraDirection", "_CameraUp", "_ScreenSize",
+    }
+    for nm in sorted(set(re.findall(r"\b(?:unity_\w+|_[A-Z]\w*)\b", body))):
+        if re.search(r"(?m)^\s*(?:float|half|int|uint|fixed)[1-4]?(?:x[1-4])?\s+%s\s*;" % re.escape(nm), prologue):
+            continue
+        if nm.startswith("unity_") and not re.match(r"unity_ProbeVolume", nm):
+            continue  # 其余 unity_* 由 UnityCG.cginc 提供
+        if nm in CGINC_PROVIDED:
+            continue
+        prologue += "\nfloat4 %s;" % nm
     vs = widen_decls(vs, body)
     ps = widen_decls(ps, body)
     return prologue, vs, ps
