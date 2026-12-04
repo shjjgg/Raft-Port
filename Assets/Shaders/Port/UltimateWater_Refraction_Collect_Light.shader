@@ -222,7 +222,7 @@ SubShader
         	float4 t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
-        		t10 = t1.x * t11;
+        		t10 = float4(t1.x * t11, 0);
         	} else {
         		t10 = 0;
         	}
@@ -485,7 +485,7 @@ SubShader
         	float4 t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
-        		t10 = t1.x * t11;
+        		t10 = float4(t1.x * t11, 0);
         	} else {
         		t10 = 0;
         	}

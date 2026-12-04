@@ -266,7 +266,7 @@ SubShader
         	float4 t9;
         	if (_pad_cb0[5].w > 0) {
         		float t10 = _t2.Sample(sampler_t2, clamp(float2(t4.x + t7, t5), 0, _pad_cb0[4].xy + _pad_cb0[4].zw)).w;
-        		t9 = t10 * _pad_cb0[5].w * _pad_cb0[6].w;
+        		t9 = float4(t10 * _pad_cb0[5].w * _pad_cb0[6].w, 0, 0);
         	} else {
         		float t11 = _t2.Sample(sampler_t2, clamp(float2(t4.x + t7, t5), 0, _pad_cb0[4].xy + _pad_cb0[4].zw)).w;
         		t9 = 1 - t11;
@@ -280,7 +280,7 @@ SubShader
         		float t17 = _t2.Sample(sampler_t2, clamp(float2(t4.x, t5 + t7), 0, t15)).w;
         		float t18 = _t2.Sample(sampler_t2, clamp(float2(t4.x, t5 - t7), 0, t15)).w;
         		t13 = float4(float2(t17, t18) * _pad_cb0[5].w * _pad_cb0[6].w, 0, 0);
-        		t14 = t16 * _pad_cb0[5].w * _pad_cb0[6].w;
+        		t14 = float4(t16 * _pad_cb0[5].w * _pad_cb0[6].w, 0, 0);
         	} else {
         		float2 t20 = _pad_cb0[4].xy + _pad_cb0[4].zw;
         		float2 t19 = clamp(float2(t4.x, t5 + t12), 0, t20);

@@ -140,6 +140,56 @@ def _decl_map(text):
     return d
 
 
+def _member_types(text):
+    d = {}
+    for bm in re.finditer(r"(?ms)struct\s+\w+\s*\{(.*?)\};", text):
+        for mm in re.finditer(r"(?:float|half)([1-4]?)\s+(\w+)\s*(?::\s*\w+)?\s*;", bm.group(1)):
+            d[mm.group(2)] = int(mm.group(1) or 1)
+    return d
+
+
+def _expr_vlen(expr, dm, mem):
+    """粗略判断表达式结果的分量数：够用即可，宁可判大不判小。"""
+    e = expr.strip()
+    if e.startswith("float4") or e.startswith("half4") or ".Sample" in e or ".Load" in e:
+        return 4
+    m = re.match(r"([A-Za-z_]\w*)\.(\w+)", e)
+    if m and m.group(1) in ("i", "o", "IN", "OUT") and m.group(2) in mem:
+        return mem[m.group(2)]
+    m = re.match(r"([A-Za-z_]\w*)", e)
+    if m:
+        nm = m.group(1)
+        if nm.startswith("unity_") or nm.startswith("_pad_cb"):
+            return 4
+        return dm.get(nm, 4)
+    return 4
+
+
+def pad_wide_assign(text, dm):
+    """把「声明 float4、右值却是 float2/float3 表达式」的赋值整体补足。
+
+    比 pad_narrow_assign 更强：不要求右值以 floatN( 构造开头，
+    只要按结构体成员/变量类型推断出右值是窄的，就整式包 float4(..., 0)。
+    """
+    mem = _member_types(text)
+    out, pos = [], 0
+    for m in re.finditer(r"(?m)^([ \t]*)(\w+)[ \t]*=[ \t]*([^;]+);", text):
+        ind, nm, expr = m.group(1), m.group(2), m.group(3)
+        if dm.get(nm) != 4:
+            continue
+        if re.match(r"\s*float4\s*\(", expr):
+            continue
+        n = _expr_vlen(expr, dm, mem)
+        if n >= 4:
+            continue
+        out.append(text[pos:m.start()])
+        out.append("%s%s = float4(%s, %s);" % (
+            ind, nm, expr.strip(), "0" if n == 3 else "0, 0"))
+        pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def pad_narrow_assign(text, dm):
     """声明为 float4 的变量，若整条右值表达式是窄类型，在整式外面补足缺省分量。
 
@@ -425,6 +475,8 @@ def prepare(raw_vs, raw_ps, props=None):
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
     vs = pad_narrow_assign(vs, dm)
     ps = pad_narrow_assign(ps, dm)
+    vs = pad_wide_assign(vs, dm)
+    ps = pad_wide_assign(ps, dm)
     return prologue, vs, ps
 
 
