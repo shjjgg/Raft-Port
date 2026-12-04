@@ -174,7 +174,7 @@ SubShader
         	if (_pad_cb4[2].w > 0) {
         		float3 t30 = normalize(t26);
         		float t31 = min(t30.z > 0 ? (unity_ProbeVolumeParams.z - i.texcoord3.w) / t30.z : (_pad_cb4[1].z - i.texcoord3.w) / t30.z, min(t30.y > 0 ? (unity_ProbeVolumeParams.y - i.texcoord2.w) / t30.y : (_pad_cb4[1].y - i.texcoord2.w) / t30.y, t30.x > 0 ? (unity_ProbeVolumeParams.x - i.texcoord1.w) / t30.x : (_pad_cb4[1].x - i.texcoord1.w) / t30.x));
-        		t29 = float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb4[2].xyz + t30 * t31;
+        		t29 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb4[2].xyz + t30 * t31;
         	} else {
         		t29 = t26;
         	}

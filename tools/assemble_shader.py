@@ -131,6 +131,47 @@ def _rhs_need(body):
     return need
 
 
+def _decl_map(text):
+    d = {}
+    for m in re.finditer(r"(?m)^[ \t]*(?:float|half)([1-4]?)(?:x[1-4])?[ \t]+(\w+)[ \t]*[;=]", text):
+        n = int(m.group(1) or 1)
+        if n > d.get(m.group(2), 0):
+            d[m.group(2)] = n
+    return d
+
+
+def pad_narrow_assign(text, dm):
+    """声明被抬成 float4 的变量，若某处仍被赋 float2/float3，补足缺省分量。
+
+    HlslDecompiler 常把同一 temp register 在不同分支里当不同维度用
+    （分支 A 写 float4、分支 B 写 float3），Shader 里只能有一个声明类型，
+    统一按 float4 后窄赋值会报 "cannot implicitly convert from 'const float3'"。
+    """
+    out, pos = [], 0
+    for m in re.finditer(r"\b(\w+)\s*=\s*(float[23])\s*\(", text):
+        nm, ctor = m.group(1), m.group(2)
+        if dm.get(nm) != 4:
+            continue
+        lp = m.end() - 1
+        depth, j = 0, lp
+        while j < len(text):
+            if text[j] == "(":
+                depth += 1
+            elif text[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if j >= len(text):
+            continue
+        out.append(text[pos:m.start()])
+        out.append("%s = float4(%s%s, %s)" % (
+            nm, ctor, text[lp:j + 1], "0" if ctor == "float3" else "0, 0"))
+        pos = j + 1
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def widen_decls(text, body):
     """HlslDecompiler 会把 cbuffer 成员按首次使用推断成分量不足的标量类型，
     导致后续 `x.y` 报 invalid subscript / 维度不匹配。这里按实际 swizzle 用法把声明补齐。"""
@@ -369,6 +410,9 @@ def prepare(raw_vs, raw_ps, props=None):
         prologue += "\nfloat4 %s;" % nm
     vs = widen_decls(vs, body)
     ps = widen_decls(ps, body)
+    dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
+    vs = pad_narrow_assign(vs, dm)
+    ps = pad_narrow_assign(ps, dm)
     return prologue, vs, ps
 
 

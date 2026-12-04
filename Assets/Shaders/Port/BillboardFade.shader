@@ -105,7 +105,7 @@ SubShader
         
         	float2 t0 = float2(length(_pad_cb2[0].xyz), length(_pad_cb2[1].xyz)) * i.position.xy;
         	float2 t1 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).x, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).x);
-        	float2 t2 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).y, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).y);
+        	float2 t2 = float4(float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).y, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).y), 0, 0);
         	float2 t3 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).z, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).z);
         	float3 t4 = normalize(float3(_uCB3_9.z, _uCB3_10.z, _uCB3_11.z));
         	float t5 = dot(i.normal.xy, t1) + i.normal.z * -t4.x;
@@ -115,7 +115,7 @@ SubShader
         	float t9 = dot(_pad_cb2[4].xyz, t8);
         	float t10 = dot(_pad_cb2[5].xyz, t8);
         	float t11 = dot(_pad_cb2[6].xyz, t8);
-        	float3 t12 = float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz;
+        	float3 t12 = float4(float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)), 0) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz;
         	float4 t13 = _pad_cb2[4] * t12.x + t12.y * _pad_cb2[5] + _pad_cb2[6] * t12.z + _pad_cb2[7] * i.position.w;
         	float4 t14 = _pad_cb2[0] * t13.x + t13.y * _pad_cb2[1] + _pad_cb2[2] * t13.z;
         	float4 t15 = t14 + _pad_cb2[3];

@@ -75,7 +75,7 @@ SubShader
         float4 frag(PS_IN i) : SV_Target
         {
         	float2 t2 = float2(i.texcoord.x, 1 / (_pad_cb0[2].w - 1) + i.texcoord.y);
-        	float2 t0 = float2(i.texcoord.x - 1 / (_pad_cb0[2].z - 1), i.texcoord.y);
+        	float2 t0 = float4(float2(i.texcoord.x - 1 / (_pad_cb0[2].z - 1), i.texcoord.y), 0, 0);
         	float2 t1 = float2(1 / (_pad_cb0[2].z - 1) + i.texcoord.x, i.texcoord.y);
         	float2 t3 = float2(i.texcoord.x, i.texcoord.y - 1 / (_pad_cb0[2].w - 1));
         	float t4 = _t0.Sample(sampler_t0, t0).x;

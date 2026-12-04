@@ -189,7 +189,7 @@ SubShader
         	if (_pad_cb3[2].w > 0) {
         		float3 t35 = normalize(t29);
         		float t36 = min(t35.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t35.z : (_pad_cb3[1].z - i.texcoord3.w) / t35.z, min(t35.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t35.y : (_pad_cb3[1].y - i.texcoord2.w) / t35.y, t35.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t35.x : (_pad_cb3[1].x - i.texcoord1.w) / t35.x));
-        		t34 = float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[2].xyz + t35 * t36;
+        		t34 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb3[2].xyz + t35 * t36;
         	} else {
         		t34 = t29;
         	}

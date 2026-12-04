@@ -211,7 +211,7 @@ SubShader
         	if (_pad_cb3[2].w > 0) {
         		float3 t45 = normalize(t42);
         		float t46 = min(t45.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t45.z : (_pad_cb3[1].z - i.texcoord3.w) / t45.z, min(t45.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t45.y : (_pad_cb3[1].y - i.texcoord2.w) / t45.y, t45.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t45.x : (_pad_cb3[1].x - i.texcoord1.w) / t45.x));
-        		t44 = float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[2].xyz + t45 * t46;
+        		t44 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb3[2].xyz + t45 * t46;
         	} else {
         		t44 = t42;
         	}
@@ -400,7 +400,7 @@ SubShader
         	float t3 = i.tangent.w * _pad_cb1[9].w;
         	float4 t4 = _pad_cb2[17] * t1.x + t1.y * _pad_cb2[18] + _pad_cb2[19] * t1.z;
         	float t5 = 0.5 * (_pad_cb2[20].w * t1.w + t4.w);
-        	float3 t6 = float3(dot(_pad_cb1[5].xyz, i.normal), dot(_pad_cb1[6].xyz, i.normal), dot(_pad_cb1[4].xyz, i.normal));
+        	float3 t6 = float4(float3(dot(_pad_cb1[5].xyz, i.normal), dot(_pad_cb1[6].xyz, i.normal), dot(_pad_cb1[4].xyz, i.normal)), 0);
         	o.sv_position = _pad_cb2[20] * t1.w + t4;
         	o.texcoord = i.texcoord.xy * _uCB0_17.xy + _uCB0_17.zw;
         	o.texcoord1 = float3(normalize(t0.zyx).x, t3 * (normalize(t6).x * normalize(t0.zyx).y - normalize(t6).y * normalize(t0.zyx).z), normalize(t6).z);

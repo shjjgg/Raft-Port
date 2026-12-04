@@ -183,7 +183,7 @@ SubShader
         	float t32 = t31;
         	float t33 = t28 + t31;
         	float3 t0 = _pad_cb1[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
-        	float3 t2 = float3(i.texcoord1.x * t24.x + i.texcoord1.y * t24.y + i.texcoord1.z * t24.z, i.texcoord2.x * t24.x + i.texcoord2.y * t24.y + i.texcoord2.z * t24.z, i.texcoord3.x * t24.x + i.texcoord3.y * t24.y + i.texcoord3.z * t24.z);
+        	float3 t2 = float4(float3(i.texcoord1.x * t24.x + i.texcoord1.y * t24.y + i.texcoord1.z * t24.z, i.texcoord2.x * t24.x + i.texcoord2.y * t24.y + i.texcoord2.z * t24.z, i.texcoord3.x * t24.x + i.texcoord3.y * t24.y + i.texcoord3.z * t24.z), 0);
         	float t1 = 1 / length(t0);
         	float3 t3 = t0 * t1;
         	float t8 = pow(1 - dot(t2, t3), _pad_cb0[8].y) * _pad_cb0[8].x;
@@ -212,7 +212,7 @@ SubShader
         	if (_pad_cb3[2].w > 0) {
         		float3 t48 = normalize(t42);
         		float t49 = min(t48.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t48.z : (_pad_cb3[1].z - i.texcoord3.w) / t48.z, min(t48.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t48.y : (_pad_cb3[1].y - i.texcoord2.w) / t48.y, t48.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t48.x : (_pad_cb3[1].x - i.texcoord1.w) / t48.x));
-        		t47 = float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[2].xyz + t48 * t49;
+        		t47 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w), 0) - _pad_cb3[2].xyz + t48 * t49;
         	} else {
         		t47 = t42;
         	}
@@ -405,7 +405,7 @@ SubShader
         	float3 t26 = t0 * t1;
         	float3 t3 = normalize(_pad_cb0[4].xyz - i.texcoord4);
         	float3 t27 = _uCB0_2.xyz * i.texcoord4.x + i.texcoord4.y * _uCB0_3.xyz + _uCB0_4.xyz * i.texcoord4.z + _uCB0_5.xyz;
-        	float3 t2 = float3(i.texcoord1.x * t20.x + i.texcoord1.y * t20.y + i.texcoord1.z * t20.z, i.texcoord2.x * t20.x + i.texcoord2.y * t20.y + i.texcoord2.z * t20.z, i.texcoord3.x * t20.x + i.texcoord3.y * t20.y + i.texcoord3.z * t20.z);
+        	float3 t2 = float4(float3(i.texcoord1.x * t20.x + i.texcoord1.y * t20.y + i.texcoord1.z * t20.z, i.texcoord2.x * t20.x + i.texcoord2.y * t20.y + i.texcoord2.z * t20.z, i.texcoord3.x * t20.x + i.texcoord3.y * t20.y + i.texcoord3.z * t20.z), 0);
         	float t4 = pow(1 - dot(t2, t3), _uCB0_12.y) * _uCB0_12.x;
         	float3 t28 = lerp(lerp(_uCB0_10.xyz, _uCB0_11.xyz, t4), _uCB0_13.xyz, t25);
         	float4 t29;

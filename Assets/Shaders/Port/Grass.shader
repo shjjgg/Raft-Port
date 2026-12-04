@@ -166,9 +166,9 @@ SubShader
         		float4 t15 = _t3.Sample(sampler_t3, float3(t14.x, t12.yz));
         		float4 t16 = _t3.Sample(sampler_t3, float3(t14.y, t12.yz));
         		float4 t17 = _t3.Sample(sampler_t3, float3(t13, t12.yz));
-        		t11 = float3(dot(t17, float4(i.texcoord1, 1)), dot(t15, float4(i.texcoord1, 1)), dot(t16, float4(i.texcoord1, 1)));
+        		t11 = float4(float3(dot(t17, float4(i.texcoord1, 1)), dot(t15, float4(i.texcoord1, 1)), dot(t16, float4(i.texcoord1, 1))), 0);
         	} else {
-        		t11 = float3(dot(_pad_cb2[39], float4(i.texcoord1, 1)), dot(_pad_cb2[40], float4(i.texcoord1, 1)), dot(_pad_cb2[41], float4(i.texcoord1, 1)));
+        		t11 = float4(float3(dot(_pad_cb2[39], float4(i.texcoord1, 1)), dot(_pad_cb2[40], float4(i.texcoord1, 1)), dot(_pad_cb2[41], float4(i.texcoord1, 1))), 0);
         	}
         	float3 t18 = max(t11 + i.texcoord3, 0);
         	float4 t19;
@@ -445,7 +445,7 @@ SubShader
         	float t3 = dot(_uCB3_6.xyz, i.normal);
         	float t4 = _t0.SampleLevel(sampler_t0, 1.20000005 * (_pad_cb0[4].y * _Time.y) + t0 * _pad_cb0[4].x, 0).x;
         	float t5 = _t0.SampleLevel(sampler_t0, t0 * _pad_cb0[4].x + _pad_cb0[4].y * _Time.y, 0).x;
-        	float2 t6 = float2(t5, t4) * i.color.x * _pad_cb0[4].z + i.position.xz;
+        	float2 t6 = float4(float2(t5, t4), 0, 0) * i.color.x * _pad_cb0[4].z + i.position.xz;
         	float3 t7 = normalize(float3(t1, t2, t3));
         	float t8 = t7.x * t7.x - t7.y * t7.y;
         	float4 t9 = t7.xyzz * t7.yzzx;
@@ -478,9 +478,9 @@ SubShader
         		float4 t6 = _t1.Sample(sampler_t1, float3(t5.x, t3.yz));
         		float4 t7 = _t1.Sample(sampler_t1, float3(t5.y, t3.yz));
         		float4 t8 = _t1.Sample(sampler_t1, float3(t4, t3.yz));
-        		t2 = float3(dot(t8, float4(i.texcoord1, 1)), dot(t6, float4(i.texcoord1, 1)), dot(t7, float4(i.texcoord1, 1)));
+        		t2 = float4(float3(dot(t8, float4(i.texcoord1, 1)), dot(t6, float4(i.texcoord1, 1)), dot(t7, float4(i.texcoord1, 1))), 0);
         	} else {
-        		t2 = float3(dot(_uCB1_39, float4(i.texcoord1, 1)), dot(_uCB1_40, float4(i.texcoord1, 1)), dot(_uCB1_41, float4(i.texcoord1, 1)));
+        		t2 = float4(float3(dot(_uCB1_39, float4(i.texcoord1, 1)), dot(_uCB1_40, float4(i.texcoord1, 1)), dot(_uCB1_41, float4(i.texcoord1, 1))), 0);
         	}
         	o.sv_target = float4(0.959999979 * t1, 1);
         	o.sv_target1 = float4(0.0399999991, 0.0399999991, 0.0399999991, 0);
