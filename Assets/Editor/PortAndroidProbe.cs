@@ -62,7 +62,11 @@ public static class PortAndroidProbe
                         if (m.severity == UnityEditor.Rendering.ShaderCompilerMessageSeverity.Error) errs++;
                         else warns++;
                         if (list.Count < 6)
-                            list.Add(m.severity + ":" + m.message.Replace("\"", "'").Replace("\n", " "));
+                            list.Add(m.severity + "@L" + m.line + "@" + m.platform + ":"
+                                     + m.message.Replace("\"", "'").Replace("\n", " ")
+                                     + (string.IsNullOrEmpty(m.messageDetails) ? ""
+                                        : " {" + m.messageDetails.Replace("\"", "'")
+                                            .Replace("\n", " ").Substring(0, Math.Min(160, m.messageDetails.Length)) + "}"));
                     }
                     detail = string.Join(" || ", list);
                     if (errs == 0 && ShaderUtil.ShaderHasError(sh)) { errs = 1; detail = "ShaderHasError"; }
