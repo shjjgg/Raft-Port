@@ -191,8 +191,12 @@ def _expr_vlen(expr, dm, mem):
         e = e[1:-1].strip()
     # 顶层三元/选择表达式：只看 then/else 两支
     if "?" in e and ":" in e:
-        a, rest = e.split("?", 1)
-        t, f = rest.rsplit(":", 1)
+        q = e.find("?")
+        rest = e[q + 1:]
+        c = rest.find(":")
+        if c < 0:
+            return 4
+        t, f = rest[:c], rest[c + 1:]
         x, y = _expr_vlen(t, dm, mem), _expr_vlen(f, dm, mem)
         return max(x, y)
     # 顶层二元 + - * /（按优先级从低到高，找最外层最后一次切分）
