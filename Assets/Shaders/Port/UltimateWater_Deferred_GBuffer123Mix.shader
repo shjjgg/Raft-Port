@@ -64,8 +64,8 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.x, -i.position.y, i.position.zw);
-        	o.texcoord = float4(i.texcoord, 0, 0);
+        	o.sv_position = float4(i.position.x);
+        	o.texcoord = float4(i.texcoord);
         
         	return o;
         }
@@ -78,9 +78,9 @@ SubShader
         	float t0 = _t0.SampleLevel(sampler_t0, i.texcoord.xy, i.texcoord.w).x;
         	float t1 = _t1.SampleLevel(sampler_t1, i.texcoord.xy, i.texcoord.w).x;
         	float t2 = 5 * (1 / (_pad_cb0[7].z * t1 + _pad_cb0[7].w) - 1 / (_pad_cb0[7].z * t0 + _pad_cb0[7].w));
-        	o.sv_target = float4(_t2.SampleLevel(sampler_t2, i.texcoord.xy, i.texcoord.w).xyz, saturate(t2));
-        	o.sv_target1 = float4(_t3.SampleLevel(sampler_t3, i.texcoord.xy, i.texcoord.w).xyz, saturate(t2));
-        	o.sv_target2 = float4(_t4.SampleLevel(sampler_t4, i.texcoord.xy, i.texcoord.w).xyz, saturate(t2));
+        	o.sv_target = float4(_t2.SampleLevel(sampler_t2, i.texcoord.xy, i.texcoord.w).xyz);
+        	o.sv_target1 = float4(_t3.SampleLevel(sampler_t3, i.texcoord.xy, i.texcoord.w).xyz);
+        	o.sv_target2 = float4(_t4.SampleLevel(sampler_t4, i.texcoord.xy, i.texcoord.w).xyz);
         
         	return o;
         }

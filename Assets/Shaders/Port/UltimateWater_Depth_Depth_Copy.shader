@@ -47,7 +47,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -98,7 +98,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -151,7 +151,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -202,7 +202,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -253,7 +253,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -306,7 +306,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -361,7 +361,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -412,7 +412,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;
@@ -465,7 +465,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	o.sv_position = float4(i.position.xyz, 1);
+        	o.sv_position = float4(i.position.xyz);
         	o.texcoord = i.texcoord;
         
         	return o;

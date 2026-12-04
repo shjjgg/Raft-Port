@@ -64,7 +64,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(position.xyz), unity_ObjectToWorld);
         	float4 t1 = mul(position, unity_ObjectToWorld);
         	float2 t2 = t1.xz + _pad_cb0[10].xy;
         	float4 t3 = _pad_cb0[12] * t2.x + t1.y * _pad_cb0[13] + _pad_cb0[14] * t2.y;
@@ -73,9 +73,9 @@ SubShader
         	float t6 = 0.5 * (_pad_cb3[20].w * t0.w + t5.w);
         	float2 t7 = _pad_cb0[15].xy * t1.w + t3.xy;
         	o.sv_position = _pad_cb3[20] * t0.w + t5;
-        	o.texcoord = float4(t6 + 0.5 * (_pad_cb3[20].x * t0.w + t5.x), t6 + 0.5 * (_pad_cb3[20].y * t0.w + t5.y) * _pad_cb1[5].x, _pad_cb3[20].zw * t0.w + t5.zw);
+        	o.texcoord = float4(t6 + 0.5 * (_pad_cb3[20].x * t0.w + t5.x),t6 + 0.5 * (_pad_cb3[20].y * t0.w + t5.y) * _pad_cb1[5].x);
         	o.texcoord1 = t1.xz + _pad_cb0[11].xz;
-        	o.texcoord2 = float4(t4 + 0.5 * t7.x, t4 + 0.5 * _pad_cb1[5].x * t7.y, _pad_cb0[15].zw * t1.w + t3.zw);
+        	o.texcoord2 = float4(t4 + 0.5 * t7.x,t4 + 0.5 * _pad_cb1[5].x * t7.y);
         
         	return o;
         }
@@ -100,7 +100,7 @@ SubShader
         	float4 t9 = _t2.Sample(sampler_t2, t8) + _t1.Sample(sampler_t1, t7) + _t3.Sample(sampler_t3, t6);
         	float t10 = t9.y + _t4.Sample(sampler_t4, t5).y;
         	float2 t11 = -t4 * t4 + 1;
-        	return float4(max(min(t11.y, t11.x) * (1 - exp2(-0.0721347556 * (13.8629436 * (log2(1 / (1 - min(t0, 0.999000013))) * _pad_cb0[6].w) + (0.5 * (t9.w + _t4.Sample(sampler_t4, t5).w) + max(t10 * t10 - (t9.z + _t4.Sample(sampler_t4, t5).z) * (t9.x + _t4.Sample(sampler_t4, t5).x) + 0.939999998, 0)) * _pad_cb0[6].x))), 0), 0, 0, 0);
+        	return float4(max(min(t11.y, t11.x) * (1 - exp2(-0.0721347556 * (13.8629436 * (log2(1 / (1 - min(t0, 0.999000013))) * _pad_cb0[6].w) + (0.5 * (t9.w + _t4.Sample(sampler_t4, t5).w) + max(t10 * t10 - (t9.z + _t4.Sample(sampler_t4, t5).z) * (t9.x + _t4.Sample(sampler_t4, t5).x) + 0.939999998, 0)) * _pad_cb0[6].x))), 0));
         }
         
         ENDHLSL

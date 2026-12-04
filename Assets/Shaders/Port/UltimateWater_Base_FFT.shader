@@ -24,7 +24,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Base_FFT.p0.0.Vertex + UltimateWater_Base_FFT.p0.1.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         
         
@@ -54,7 +53,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -64,11 +63,11 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float t0 = _t0.Sample(sampler_t0, float2(i.texcoord.x, _pad_cb0[2].x)).y;
-        	float3 t1 = _t0.Sample(sampler_t0, float2(i.texcoord.x, _pad_cb0[2].x)).xzw;
-        	float2 t2 = _t1.Sample(sampler_t1, float2(t0, i.texcoord.y)).yx;
-        	float2 t3 = _t1.Sample(sampler_t1, float2(t1.x, i.texcoord.y)).xy;
-        	return float4(t1.y * t2.y + t3.x - t1.z * t2.x, t1.z * t2.y + t3.y + t1.y * t2.x, 0, 1);
+        	float t0 = _t0.Sample(sampler_t0, float2(i.texcoord.x)).y;
+        	float3 t1 = _t0.Sample(sampler_t0, float2(i.texcoord.x)).xzw;
+        	float2 t2 = _t1.Sample(sampler_t1, float2(t0.xy)).yx;
+        	float2 t3 = _t1.Sample(sampler_t1, float2(t1.x.xy)).xy;
+        	return float4(t1.y * t2.y + t3.x - t1.z * t2.x,t1.z * t2.y + t3.y + t1.y * t2.x.x);
         }
         
         ENDHLSL
@@ -85,7 +84,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Base_FFT.p0.0.Vertex + UltimateWater_Base_FFT.p0.2.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         
         
@@ -115,7 +113,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -125,11 +123,11 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y, _pad_cb0[2].x)).y;
-        	float3 t1 = _t0.Sample(sampler_t0, float2(i.texcoord.y, _pad_cb0[2].x)).xzw;
-        	float2 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0)).yx;
-        	float2 t3 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t1.x)).xy;
-        	return float4(t1.y * t2.y + t3.x - t1.z * t2.x, t1.z * t2.y + t3.y + t1.y * t2.x, 0, 1);
+        	float t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y)).y;
+        	float3 t1 = _t0.Sample(sampler_t0, float2(i.texcoord.y)).xzw;
+        	float2 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x)).yx;
+        	float2 t3 = _t1.Sample(sampler_t1, float2(i.texcoord.x)).xy;
+        	return float4(t1.y * t2.y + t3.x - t1.z * t2.x,t1.z * t2.y + t3.y + t1.y * t2.x.x);
         }
         
         ENDHLSL
@@ -146,7 +144,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Base_FFT.p0.0.Vertex + UltimateWater_Base_FFT.p0.3.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         
         
@@ -176,7 +173,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -186,10 +183,10 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t0 = _t0.Sample(sampler_t0, float2(i.texcoord.x, _pad_cb0[2].x)).yxzw;
-        	float4 t1 = _t1.Sample(sampler_t1, float2(t0.x, i.texcoord.y));
-        	float4 t2 = _t1.Sample(sampler_t1, float2(t0.y, i.texcoord.y));
-        	return t0.zwzw * t1.xxzz + t2 + float4(-t0.w, t0.z, -t0.w, t0.z) * t1.yyww;
+        	float4 t0 = _t0.Sample(sampler_t0, float2(i.texcoord.x)).yxzw;
+        	float4 t1 = _t1.Sample(sampler_t1, float2(t0.x.xy));
+        	float4 t2 = _t1.Sample(sampler_t1, float2(t0.y.xy));
+        	return t0.zwzw * t1.xxzz + t2 + float4(-t0.w) * t1.yyww;
         }
         
         ENDHLSL
@@ -206,7 +203,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Base_FFT.p0.0.Vertex + UltimateWater_Base_FFT.p0.4.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         
         
@@ -236,7 +232,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -246,10 +242,10 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y, _pad_cb0[2].x));
-        	float4 t1 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0.x));
-        	float4 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0.y));
-        	return t0.zwzw * t2.xxzz + t1 + float4(-t0.w, t0.z, -t0.w, t0.z) * t2.yyww;
+        	float4 t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y));
+        	float4 t1 = _t1.Sample(sampler_t1, float2(i.texcoord.x));
+        	float4 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x));
+        	return t0.zwzw * t2.xxzz + t1 + float4(-t0.w) * t2.yyww;
         }
         
         ENDHLSL
@@ -266,7 +262,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Base_FFT.p0.0.Vertex + UltimateWater_Base_FFT.p0.2.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         
         
@@ -296,7 +291,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -306,11 +301,11 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y, _pad_cb0[2].x)).y;
-        	float3 t1 = _t0.Sample(sampler_t0, float2(i.texcoord.y, _pad_cb0[2].x)).xzw;
-        	float2 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0)).yx;
-        	float2 t3 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t1.x)).xy;
-        	return float4(t1.y * t2.y + t3.x - t1.z * t2.x, t1.z * t2.y + t3.y + t1.y * t2.x, 0, 1);
+        	float t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y)).y;
+        	float3 t1 = _t0.Sample(sampler_t0, float2(i.texcoord.y)).xzw;
+        	float2 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x)).yx;
+        	float2 t3 = _t1.Sample(sampler_t1, float2(i.texcoord.x)).xy;
+        	return float4(t1.y * t2.y + t3.x - t1.z * t2.x,t1.z * t2.y + t3.y + t1.y * t2.x.x);
         }
         
         ENDHLSL
@@ -327,7 +322,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Base_FFT.p0.0.Vertex + UltimateWater_Base_FFT.p0.5.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         
         
@@ -357,7 +351,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -367,9 +361,9 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y, _pad_cb0[2].x));
-        	float2 t1 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0.x)).xz;
-        	float4 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0.y));
+        	float4 t0 = _t0.Sample(sampler_t0, float2(i.texcoord.y));
+        	float2 t1 = _t1.Sample(sampler_t1, float2(i.texcoord.x)).xz;
+        	float4 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x));
         	return t0.z * t2.xzzz + t1.xyyy - t0.w * t2.ywww;
         }
         

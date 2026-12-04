@@ -49,7 +49,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -60,7 +60,7 @@ SubShader
         float4 frag(PS_IN i) : SV_Target
         {
         	float2 t0 = _t0.Sample(sampler_t0, i.texcoord).zw;
-        	return float4(t0.x > 900000 ? t0.y : 1, t0.x > 900000 ? t0.y : 1, t0.x > 900000 ? t0.y : 1, t0.x < 900000 && t0.x > 700000);
+        	return float4(t0.x > 900000 ? t0.y : 1);
         }
         
         ENDHLSL

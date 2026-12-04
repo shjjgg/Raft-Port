@@ -64,7 +64,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.texcoord = i.texcoord;
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         
@@ -74,10 +74,10 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float2 t2 = float2(i.texcoord.x, 1 / (_pad_cb0[2].w - 1) + i.texcoord.y);
-        	float2 t0 = float4(float2(i.texcoord.x - 1 / (_pad_cb0[2].z - 1), i.texcoord.y), 0, 0);
-        	float2 t1 = float2(1 / (_pad_cb0[2].z - 1) + i.texcoord.x, i.texcoord.y);
-        	float2 t3 = float2(i.texcoord.x, i.texcoord.y - 1 / (_pad_cb0[2].w - 1));
+        	float2 t2 = float2(i.texcoord.x);
+        	float2 t0 = float4(float2(i.texcoord.x - 1 / (_pad_cb0[2].z - 1)), 0, 0);
+        	float2 t1 = float2(1 / (_pad_cb0[2].z - 1) + i.texcoord.x.xy);
+        	float2 t3 = float2(i.texcoord.x);
         	float t4 = _t0.Sample(sampler_t0, t0).x;
         	float t5 = _t0.Sample(sampler_t0, t1).x;
         	float t6 = _t0.Sample(sampler_t0, t2).x;

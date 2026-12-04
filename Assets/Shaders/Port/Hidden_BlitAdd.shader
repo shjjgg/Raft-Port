@@ -54,7 +54,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb2[17] * t0.x + t0.y * _pad_cb2[18] + _pad_cb2[19] * t0.z + _pad_cb2[20] * t0.w;
         	o.texcoord = i.texcoord * _pad_cb0[2].xy + _pad_cb0[2].zw;
         
@@ -66,8 +66,8 @@ SubShader
         {
         	float t0 = _pad_cb0[3].y < 0 ? 1 - i.texcoord.y : i.texcoord.y;
         	float4 t1 = _t0.Sample(sampler_t0, i.texcoord);
-        	float4 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x, t0));
-        	return float4(t2.xyz * t1.w + t1.xyz, t2.w * t1.w);
+        	float4 t2 = _t1.Sample(sampler_t1, float2(i.texcoord.x));
+        	return float4(t2.xyz * t1.w + t1.xyz);
         }
         
         ENDHLSL

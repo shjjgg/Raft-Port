@@ -97,7 +97,7 @@ SubShader
         	float4 t16 = _uCB3_17 * t15.x + t15.y * _uCB3_18 + _uCB3_19 * t15.z;
         	float t17 = 0.5 * (_uCB3_20.w * t4 + t16.w);
         	o.sv_position = _uCB3_20 * t4 + t16;
-        	o.texcoord = float4(t17 + 0.5 * (_uCB3_20.x * t4 + t16.x), t17 + 0.5 * (_uCB3_20.y * t4 + t16.y) * _uCB1_5.x, _uCB3_20.zw * t4 + t16.zw);
+        	o.texcoord = float4(t17 + 0.5 * (_uCB3_20.x * t4 + t16.x),t17 + 0.5 * (_uCB3_20.y * t4 + t16.y) * _uCB1_5.x,_uCB3_20.zw * t4 + t16.zw.xy);
         	o.texcoord1 = t15;
         
         	return o;
@@ -119,7 +119,7 @@ SubShader
         		t1 = t1 - t3.xyxy * _uCB0_8.xxyy;
         		t2 = t2 - t3.xyxy * _uCB0_8.zzww;
         	}
-        	float4 t9 = float4(_t0.SampleLevel(sampler_t0, t1.xy, 0).y, _t1.SampleLevel(sampler_t1, t1.zw, 0).y, _t2.SampleLevel(sampler_t2, t2.xy, 0).y, _t3.SampleLevel(sampler_t3, t2.zw, 0).y);
+        	float4 t9 = float4(_t0.SampleLevel(sampler_t0, t1.xy, 0).y);
         	if (t9.x + t9.y + t9.z + t9.w + _uCB0_11.y + 0.0399999991 < i.texcoord1.y) {
         		discard;
         	}
@@ -181,7 +181,7 @@ SubShader
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
         	float4 t3 = t0.xzxz + _pad_cb0[11].xzxz;
-        	float t4 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
+        	float t4 = dot(float4(unity_ObjectToWorld[0].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;
         	float4 t6 = t3.zwzw * _pad_cb0[8].xxyy;
@@ -206,7 +206,7 @@ SubShader
         	float4 t14 = _pad_cb3[17] * t13.x + t13.y * _pad_cb3[18] + _pad_cb3[19] * t13.z;
         	float t15 = 0.5 * (_pad_cb3[20].w * t4 + t14.w);
         	o.sv_position = _pad_cb3[20] * t4 + t14;
-        	o.texcoord = float4(t15 + 0.5 * (_pad_cb3[20].x * t4 + t14.x), t15 + 0.5 * (_pad_cb3[20].y * t4 + t14.y) * _pad_cb1[5].x, _pad_cb3[20].zw * t4 + t14.zw);
+        	o.texcoord = float4(t15 + 0.5 * (_pad_cb3[20].x * t4 + t14.x),t15 + 0.5 * (_pad_cb3[20].y * t4 + t14.y) * _pad_cb1[5].x,_pad_cb3[20].zw * t4 + t14.zw.xy);
         
         	return o;
         }

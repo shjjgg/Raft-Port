@@ -106,7 +106,7 @@ SubShader
         	float t4 = dot(_pad_cb1[6].xyz, i.normal);
         	o.sv_position = _uCB2_17 * t1.x + t1.y * _uCB2_18 + _uCB2_19 * t1.z + _uCB2_20 * t1.w;
         	o.texcoord = i.texcoord.xy * _pad_cb0[6].xy + _pad_cb0[6].zw;
-        	o.texcoord1 = normalize(float3(t2, t3, t4));
+        	o.texcoord1 = normalize(float3(t2));
         	o.texcoord2 = _pad_cb1[3].xyz * i.position.w + t0.xyz;
         	o.color = i.color;
         	o.texcoord6 = 0;
@@ -125,7 +125,7 @@ SubShader
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t5 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t6 = max(0.25 * t5.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t4 = _t3.Sample(sampler_t3, float3(t6, t5.yz));
+        		t4 = _t3.Sample(sampler_t3, float3(t6,t5.yz.xy));
         	} else {
         		t4 = 1;
         	}
@@ -168,7 +168,7 @@ SubShader
         	float t32 = t31 * t31;
         	float t33 = 0.0000000223517418 * (t31 * (t32 * t32)) + 0.0399999991;
         	float t34 = _t0.Sample(sampler_t0, i.texcoord * _pad_cb0[4].xy + _pad_cb0[4].zw).w;
-        	return float4(t9 * t30 * t26 + t33 * (0.5 * t17) + t3 * i.color.xyz, saturate(pow(1 - dot(i.texcoord1, t2), 2.5) * (clamp(0.333333343 * (_pad_cb0[2].x + _pad_cb0[2].y + _pad_cb0[2].z), _pad_cb0[5].x, 1) * t34 * (1 - min(pow(length(i.texcoord2 - _pad_cb1[4].xyz) / _pad_cb0[5].y, _pad_cb0[5].z), 1))) * i.color.w));
+        	return float4(t9 * t30 * t26 + t33 * (0.5 * t17) + t3 * i.color.xyz,saturate(pow(1 - dot(i.texcoord1, t2), 2.5) * (clamp(0.333333343 * (_pad_cb0[2].x + _pad_cb0[2].y + _pad_cb0[2].z), _pad_cb0[5].x, 1) * t34 * (1 - min(pow(length(i.texcoord2 - _pad_cb1[4].xyz) / _pad_cb0[5].y, _pad_cb0[5].z), 1))) * i.color.w).x);
         }
         
         ENDHLSL
@@ -244,14 +244,14 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	float t1 = dot(_pad_cb0[4].xyz, i.normal);
         	float t2 = dot(_pad_cb0[5].xyz, i.normal);
         	float t3 = dot(_pad_cb0[6].xyz, i.normal);
         	float4 t4 = mul(i.position, unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord.xy * _uCB0_10.xy + _uCB0_10.zw;
-        	o.texcoord1 = normalize(float3(t1, t2, t3));
+        	o.texcoord1 = normalize(float3(t1,t2.xy));
         	o.texcoord2 = mul(i.position, (float4x3)unity_ObjectToWorld);
         	o.color = i.color;
         	o.texcoord3 = _uCB0_2.xyz * t4.x + t4.y * _uCB0_3.xyz + _uCB0_4.xyz * t4.z + _uCB0_5.xyz * t4.w;
@@ -271,7 +271,7 @@ SubShader
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t6 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb2[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb2[2].xyz + _pad_cb2[3].xyz * i.texcoord2.z + _pad_cb2[4].xyz : i.texcoord2) - _pad_cb2[6].xyz) * _pad_cb2[5].xyz;
         		float t7 = max(0.25 * t6.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t5 = _t2.Sample(sampler_t2, float3(t7, t6.yz));
+        		t5 = _t2.Sample(sampler_t2, float3(t7,t6.yz.xy));
         	} else {
         		t5 = 1;
         	}
@@ -285,7 +285,7 @@ SubShader
         	float t15 = saturate(dot(t14, t2));
         	float t16 = t15 * (0.999999881 * (0.5 / (abs(dot(t14, t3)) + t15 + 0.00000999999975)));
         	float t17 = _t0.Sample(sampler_t0, i.texcoord * _uCB0_8.xy + _uCB0_8.zw).w;
-        	return float4(t13 * (t9 * _uCB0_6.xyz * t16), saturate(pow(1 - dot(i.texcoord1, t3), 2.5) * (clamp(0.333333343 * (_uCB0_6.x + _uCB0_6.y + _uCB0_6.z), _uCB0_9.x, 1) * t17 * (1 - min(pow(length(i.texcoord2 - _pad_cb0[4].xyz) / _uCB0_9.y, _uCB0_9.z), 1))) * i.color.w));
+        	return float4(t13 * (t9 * _uCB0_6.xyz * t16),saturate(pow(1 - dot(i.texcoord1, t3), 2.5) * (clamp(0.333333343 * (_uCB0_6.x + _uCB0_6.y + _uCB0_6.z), _uCB0_9.x, 1) * t17 * (1 - min(pow(length(i.texcoord2 - _pad_cb0[4].xyz) / _uCB0_9.y, _uCB0_9.z), 1))) * i.color.w).xyz);
         }
         
         ENDHLSL
@@ -300,7 +300,6 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: ParticleShader_Fresnel.p0.20.Vertex + ParticleShader_Fresnel.p0.22.Fragment
-        float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
@@ -351,13 +350,13 @@ SubShader
         	float4 t0 = mul(i.position, unity_ObjectToWorld);
         	float3 t1 = -t0.xyz * _WorldSpaceLightPos0.w + _WorldSpaceLightPos0.xyz;
         	float4 t2 = _pad_cb3[20] * t0.w;
-        	float3 t3 = float3(dot(_pad_cb2[4].xyz, i.normal), dot(_pad_cb2[5].xyz, i.normal), dot(_pad_cb2[6].xyz, i.normal));
+        	float3 t3 = float3(dot(_pad_cb2[4].xyz, i.normal).xyz);
         	float t4 = dot(normalize(t3), normalize(t1));
         	float t5 = sqrt(-t4 * t4 + 1) * _pad_cb1[5].z;
         	float3 t6 = _pad_cb1[5].z != 0 ? -normalize(t3) * t5 + t0.xyz : t0.xyz;
         	float4 t7 = _pad_cb3[17] * t6.x + t6.y * _pad_cb3[18] + _pad_cb3[19] * t6.z;
         	float t8 = t2.z + t7.z + max(min(_pad_cb1[5].x / (t2.w + t7.w), 0), -1);
-        	o.sv_position = float4(t2.xy + t7.xy, lerp(t8, min(t2.w + t7.w, t8), _pad_cb1[5].y), t2.w + t7.w);
+        	o.sv_position = float4(t2.xy + t7.xy);
         	o.texcoord1 = i.texcoord.xy;
         	o.texcoord2 = mul(i.position, (float4x3)unity_ObjectToWorld);
         	o.texcoord3 = normalize(t3);
@@ -369,7 +368,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	clip(_t1.Sample(sampler_t1, float3(0.25, 0.25, 0.9375) * float3(i.sv_position.xy, saturate(pow(1 - dot(i.texcoord3, normalize(_pad_cb1[4].xyz - i.texcoord2)), 2.5) * ((1 - min(pow(length(i.texcoord2 - _pad_cb1[4].xyz) / _pad_cb0[5].y, _pad_cb0[5].z), 1)) * (clamp(0.333333343 * (_LightColor0.x + _LightColor0.y + _LightColor0.z), _pad_cb0[5].x, 1) * _t0.Sample(sampler_t0, i.texcoord1 * _pad_cb0[4].xy + _pad_cb0[4].zw).w)) * i.color.w))).w - 0.00999999978);
+        	clip(_t1.Sample(sampler_t1, float3(0.25.xyz) * float3(i.sv_position.xy.xyz)).w - 0.00999999978);
         	return 0;
         }
         

@@ -80,13 +80,13 @@ SubShader
         	float4 t9 = _pad_cb0[12] * t0.x + t0.y * _pad_cb0[13] + _pad_cb0[14] * t0.z;
         	float t3 = length(_pad_cb1[4].xyz - t0);
         	float4 t4 = t0.xzxz + _pad_cb0[11].xzxz;
-        	float t2 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
+        	float t2 = dot(float4(unity_ObjectToWorld[0].w), position);
         	float3 t1 = 1 - saturate((t3 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t4 * _pad_cb0[8].zzww;
         	float4 t6 = t4.zwzw * _pad_cb0[8].xxyy;
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
-        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
+        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x.xy);
         	float3 t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
@@ -124,16 +124,16 @@ SubShader
         	float2 t4 = _t0.Sample(sampler_t0, t0).xy;
         	float t5 = _t1.Sample(sampler_t1, 0.773100019 * t1).y;
         	float t6 = _t1.Sample(sampler_t1, t1).x;
-        	float t7 = saturate(t4.x * saturate(dot(float3(t6, t5, 0.899999976), saturate(float3(3.33333325, 1.81818175, 5) * (t4.x - float3(0, 0.25, 0.800000012))))) + t6 * ((1 + _pad_cb2[7].z) * _pad_cb2[8].x) + t4.y) * _pad_cb2[9].w;
+        	float t7 = saturate(t4.x * saturate(dot(float3(t6.xyz), saturate(float3(3.33333325.xyz) * (t4.x - float3(0.xyz))))) + t6 * ((1 + _pad_cb2[7].z) * _pad_cb2[8].x) + t4.y) * _pad_cb2[9].w;
         	float2 t8 = t7 * (2 * _t2.Sample(sampler_t2, t1).yw - 1);
-        	float t9 = length(float3(t8.y, 1, t8.x));
+        	float t9 = length(float3(t8.y,1.x));
         	float2 t10 = t8 / t9;
         	float t11 = _WorldSpaceLightPos0.y / t9;
         	float t12 = max(0.5 * max(-t10.y * _WorldSpaceLightPos0.x + t11 - t10.x * _WorldSpaceLightPos0.z, 0), 0.899999976 * max(t10.y * _WorldSpaceLightPos0.x + t11 + t10.x * _WorldSpaceLightPos0.z, 0));
         	float t13 = -t12 * t3 + 1;
         	float t14 = t13 * t13;
         	float t15 = _pad_cb0[61].y * ((t14 * t14 * t13 + 1) * (t3 * t12) - 1) + 1;
-        	return float4(t15 * _pad_cb0[2].xyz, 1);
+        	return float4(t15 * _pad_cb0[2].xyz,1.x);
         }
         
         ENDHLSL
@@ -212,13 +212,13 @@ SubShader
         	float4 t9 = _pad_cb0[12] * t0.x + t0.y * _pad_cb0[13] + _pad_cb0[14] * t0.z;
         	float t3 = length(_pad_cb1[4].xyz - t0);
         	float4 t4 = t0.xzxz + _pad_cb0[11].xzxz;
-        	float t2 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
+        	float t2 = dot(float4(unity_ObjectToWorld[0].w), position);
         	float3 t1 = 1 - saturate((t3 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t4 * _pad_cb0[8].zzww;
         	float4 t6 = t4.zwzw * _pad_cb0[8].xxyy;
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
-        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
+        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x.xy);
         	float4 t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
@@ -259,7 +259,7 @@ SubShader
         	float2 t5 = _t1.Sample(sampler_t1, i.texcoord.xy / i.texcoord.w).xy;
         	float t6 = _t2.Sample(sampler_t2, 0.773100019 * t0).y;
         	float t7 = _t2.Sample(sampler_t2, t0).x;
-        	float t8 = saturate(t5.x * saturate(dot(float3(t7, t6, 0.899999976), saturate(float3(3.33333325, 1.81818175, 5) * (t5.x - float3(0, 0.25, 0.800000012))))) + t7 * ((1 + _pad_cb2[7].z) * _pad_cb2[8].x) + t5.y);
+        	float t8 = saturate(t5.x * saturate(dot(float3(t7), saturate(float3(3.33333325.xyz) * (t5.x - float3(0.xyz))))) + t7 * ((1 + _pad_cb2[7].z) * _pad_cb2[8].x) + t5.y);
         	float t9 = -lerp(_pad_cb0[58].y, _pad_cb2[11].w, t8) * _pad_cb2[12].y + 1;
         	float t10 = t8 * _pad_cb2[9].w;
         	float3 t11 = normalize(i.texcoord4 - _pad_cb1[4].xyz + t2);
@@ -267,7 +267,7 @@ SubShader
         	float t13 = t12 * t12;
         	float t14 = dot((float2)t13, (float2)t9) - 0.5;
         	float t15 = t3 * ((0.100000001 * t14 + 1) * (t14 * ((1 - t3) * (t4 * t4)) + 1));
-        	return float4(t15 * (t1 * _pad_cb0[2].xyz), 1 / length(float3(t10 * (2 * _t3.Sample(sampler_t3, t0).w - 1), 1, t10 * (2 * _t3.Sample(sampler_t3, t0).y - 1))));
+        	return float4(t15 * (t1 * _pad_cb0[2].xyz),1 / length(float3(t10 * (2 * _t3.Sample(sampler_t3, t0).w - 1), 1, t10 * (2 * _t3.Sample(sampler_t3, t0).y - 1))).x);
         }
         
         ENDHLSL
@@ -344,13 +344,13 @@ SubShader
         	float4 t9 = _pad_cb0[12] * t0.x + t0.y * _pad_cb0[13] + _pad_cb0[14] * t0.z;
         	float t3 = length(_pad_cb1[4].xyz - t0);
         	float4 t4 = t0.xzxz + _pad_cb0[11].xzxz;
-        	float t2 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
+        	float t2 = dot(float4(unity_ObjectToWorld[0].w), position);
         	float3 t1 = 1 - saturate((t3 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t4 * _pad_cb0[8].zzww;
         	float4 t6 = t4.zwzw * _pad_cb0[8].xxyy;
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
-        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
+        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x.xy);
         	float3 t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
@@ -389,14 +389,14 @@ SubShader
         	float3 t5 = _t1.Sample(sampler_t1, t0).xyz;
         	float t6 = saturate(t4.x * saturate(t5.x * saturate(3.33333325 * t4.x) + t5.y * saturate(1.81818175 * (t4.x - 0.25)) + t5.z * saturate(5 * (t4.x - 0.800000012))) + (1 + _pad_cb2[7].z) * _pad_cb2[8].x * t5.x + t4.y) * _pad_cb2[9].w;
         	float2 t7 = t6 * (2 * _t2.Sample(sampler_t2, t0).yw - 1);
-        	float t8 = length(float3(t7.y, 1, t7.x));
+        	float t8 = length(float3(t7.y));
         	float2 t9 = t7 / t8;
         	float t10 = _WorldSpaceLightPos0.y / t8;
         	float t11 = max(0.5 * max(-t9.y * _WorldSpaceLightPos0.x + t10 - t9.x * _WorldSpaceLightPos0.z, 0), 0.899999976 * max(t9.y * _WorldSpaceLightPos0.x + t10 + t9.x * _WorldSpaceLightPos0.z, 0));
         	float t12 = -t11 * t3 + 1;
         	float t13 = t12 * t12;
         	float t14 = _pad_cb0[61].y * ((t13 * t13 * t12 + 1) * (t3 * t11) - 1) + 1;
-        	return float4(t14 * _pad_cb0[2].xyz, 1);
+        	return float4(t14 * _pad_cb0[2].xyz,1.x);
         }
         
         ENDHLSL
@@ -475,13 +475,13 @@ SubShader
         	float4 t9 = _pad_cb0[12] * t0.x + t0.y * _pad_cb0[13] + _pad_cb0[14] * t0.z;
         	float t3 = length(_pad_cb1[4].xyz - t0);
         	float4 t4 = t0.xzxz + _pad_cb0[11].xzxz;
-        	float t2 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
+        	float t2 = dot(float4(unity_ObjectToWorld[0].w), position);
         	float3 t1 = 1 - saturate((t3 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t4 * _pad_cb0[8].zzww;
         	float4 t6 = t4.zwzw * _pad_cb0[8].xxyy;
         	float3 t7 = 1 / t1 - 1;
         	float2 t8 = _pad_cb0[15].zw * t2 + t9.zw;
-        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x, (_pad_cb0[15].y * t2 + t9.y) * _pad_cb1[5].x);
+        	o.texcoord.xy = 0.5 * t8.y + 0.5 * float2(_pad_cb0[15].x * t2 + t9.x.xy);
         	float4 t10;
         	if (t1.x >= 0.0500000007) {
         		float3 t11 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
@@ -529,7 +529,7 @@ SubShader
         	float t12 = t11 * t11;
         	float t13 = dot((float2)t12, (float2)t8) - 0.5;
         	float t14 = t3 * ((0.100000001 * t13 + 1) * (t13 * ((1 - t3) * (t4 * t4)) + 1));
-        	return float4(t14 * (t1 * _pad_cb0[2].xyz), 1 / length(float3(t9 * (2 * _t3.Sample(sampler_t3, t0).w - 1), 1, t9 * (2 * _t3.Sample(sampler_t3, t0).y - 1))));
+        	return float4(t14 * (t1 * _pad_cb0[2].xyz),1 / length(float3(t9 * (2 * _t3.Sample(sampler_t3, t0).w - 1), 1, t9 * (2 * _t3.Sample(sampler_t3, t0).y - 1))).x);
         }
         
         ENDHLSL

@@ -89,7 +89,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t5 = mul(float4(position.xyz, 1), unity_ObjectToWorld);
+        	float4 t5 = mul(float4(position.xyz), unity_ObjectToWorld);
         	float3 t1 = _pad_cb1[4].xyz * position.x + position.y * _pad_cb1[5].xyz + _pad_cb1[6].xyz * position.z;
         	float3 t2 = normalize(t1);
         	float3 t0 = normalize(_pad_cb0[35].xyz * t2.x + t2.y * _pad_cb0[36].xyz + _pad_cb0[37].xyz * t2.z);
@@ -98,7 +98,7 @@ SubShader
         	float t4 = dot(_pad_cb0[4].yzw, t0);
         	o.sv_position = _pad_cb2[17] * t5.x + t5.y * _pad_cb2[18] + _pad_cb2[19] * t5.z + _pad_cb2[20] * t5.w;
         	o.texcoord[1] = 2 * (_pad_cb0[15].xyz * position.x + position.y * _pad_cb0[16].xyz + _pad_cb0[17].xyz * position.z) * _pad_cb0[2].y;
-        	o.texcoord[2] = float3(-1.5, 1.5, 1.5) * ((_pad_cb0[19].xyz * position.x + position.y * _pad_cb0[20].xyz + _pad_cb0[21].xyz * position.z) * _pad_cb0[2].z);
+        	o.texcoord[2] = float3(-1.5.xyz) * ((_pad_cb0[19].xyz * position.x + position.y * _pad_cb0[20].xyz + _pad_cb0[21].xyz * position.z) * _pad_cb0[2].z);
         	o.texcoord[3] = _pad_cb0[23].xyz * t6.x + t6.y * _pad_cb0[24].xyz + _pad_cb0[25].xyz * t6.z;
         	o.texcoord[4] = _pad_cb0[27].xyz * position.x + position.y * _pad_cb0[28].xyz + _pad_cb0[29].xyz * position.z;
         	float4 t7;
@@ -131,8 +131,8 @@ SubShader
         	float t25 = 1 / (t24 * _pad_cb0[2].w + 1);
         	float t26 = 1 / (200 * t24 + _pad_cb0[3].x);
         	o.texcoord[0] = t0;
-        	o.color = float4(t8 + t9 + (t25 * _pad_cb0[14].xyz + t26 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x)), t7.z * saturate(1000 * t0.y));
-        	o.color1 = float4(t7, t4);
+        	o.color = float4(t8 + t9 + (t25 * _pad_cb0[14].xyz + t26 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x)));
+        	o.color1 = float4(t7);
         
         	return o;
         }
@@ -156,7 +156,7 @@ SubShader
         	float t13 = -t10.w * t7 + 1;
         	float t14 = _t2.Sample(sampler_t2, i.texcoord[4]).x;
         	float4 t15 = _t3.Sample(sampler_t3, i.texcoord[3]);
-        	return float4(pow(max(1 - exp((t9 * t9 * (saturate(i.color1.w) * i.color1.z) + i.color.xyz + t13 * ((t15.xyz * t15.w * (2 * t14) + pow(t15.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[9].xyz) * i.color.w * _pad_cb0[3].y + (t5 ? t12 * t11.xyz * _pad_cb0[13].xyz * i.color.www : 0)) * -_pad_cb0[1].z), 0), 2.20000005), 1);
+        	return float4(pow(max(1 - exp((t9 * t9 * (saturate(i.color1.w) * i.color1.z) + i.color.xyz + t13 * ((t15.xyz * t15.w * (2 * t14) + pow(t15.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[9].xyz) * i.color.w * _pad_cb0[3].y + (t5 ? t12 * t11.xyz * _pad_cb0[13].xyz * i.color.www : 0)) * -_pad_cb0[1].z), 0), 2.20000005));
         }
         
         ENDHLSL

@@ -165,6 +165,76 @@ def _expr_vlen(expr, dm, mem):
     return 4
 
 
+def _split_args(s):
+    parts, cur, d = [], [], 0
+    for ch in s:
+        if ch in "([{":
+            d += 1
+        elif ch in ")]}":
+            d -= 1
+        if ch == "," and d == 0:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append("".join(cur))
+    return parts
+
+
+def fix_numeric_ctor(text, dm, mem=None):
+    """floatN(...) 实参分量和超过 N 时按 xyzw 顺序截断。
+
+    反编译器丢 swizzle 后会出现 float4 变量与标量一起塞进 float3 的写法，
+    例如 GrassPlot 的 float3(t0, t18)：t0 是 float4，4+1=5 项，
+    直接 incorrect number of arguments to numeric-type constructor。
+    这里贪心取到 N 为止，超额项截成对应长度的 swizzle、后面的丢弃。
+    """
+    if mem is None:
+        mem = _member_types(text)
+    out, i, n = [], 0, len(text)
+    pat = re.compile(r"\b(float|half)([1-4])\s*\(")
+    while True:
+        m = pat.search(text, i)
+        if not m:
+            out.append(text[i:])
+            break
+        start = m.end() - 1
+        d, j = 0, start
+        while j < n:
+            if text[j] == "(":
+                d += 1
+            elif text[j] == ")":
+                d -= 1
+                if d == 0:
+                    break
+            j += 1
+        if d != 0:
+            out.append(text[i:m.end()])
+            i = m.end()
+            continue
+        N = int(m.group(2))
+        parts = _split_args(text[start + 1:j])
+        lens = [_expr_vlen(x, dm, mem) for x in parts]
+        if sum(lens) <= N or len(parts) < 2:
+            out.append(text[i:j + 1])
+            i = j + 1
+            continue
+        newparts, acc = [], 0
+        for x, L in zip(parts, lens):
+            if acc >= N:
+                break
+            rem = N - acc
+            if L <= rem:
+                newparts.append(x.strip())
+                acc += L
+            else:
+                newparts.append(x.strip() + "." + "xyzw"[:rem])
+                acc = N
+        out.append(text[i:m.start()] + "%s%d(" % (m.group(1), N) + ",".join(newparts) + ")")
+        i = j + 1
+    return "".join(out)
+
+
 def fix_tex_elem(text):
     """Texture2DArray<float> 去掉 <float>。
 
@@ -501,6 +571,10 @@ def prepare(raw_vs, raw_ps, props=None):
     ps = widen_decls(ps, body)
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
     prologue = fix_cbarr(fix_tex_elem(prologue), prologue)
+    mem = _member_types(prologue + "\n" + vs + "\n" + ps)
+    prologue = fix_numeric_ctor(prologue, dm)
+    vs = fix_numeric_ctor(vs, dm, mem)
+    ps = fix_numeric_ctor(ps, dm, mem)
     vs = fix_tex_elem(vs)
     ps = fix_tex_elem(ps)
     vs = fix_cbarr(vs, prologue)

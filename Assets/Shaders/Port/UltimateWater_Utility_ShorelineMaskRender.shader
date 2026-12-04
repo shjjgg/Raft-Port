@@ -54,7 +54,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
@@ -107,7 +107,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb2[17] * t0.x + t0.y * _pad_cb2[18] + _pad_cb2[19] * t0.z + _pad_cb2[20] * t0.w;
         	o.texcoord = (unity_ObjectToWorld[0].xz * position.x + unity_ObjectToWorld[1].xz * position.y + unity_ObjectToWorld[2].xz * position.z + unity_ObjectToWorld[3].xz * position.w) * _pad_cb0[4].zw + _pad_cb0[4].xy;
         
@@ -155,9 +155,9 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
-        	o.texcoord = dot(float4(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y, unity_ObjectToWorld[3].y), position);
+        	o.texcoord = dot(float4(unity_ObjectToWorld[0].y), position);
         
         	return o;
         }
@@ -165,7 +165,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	return 1 - min(i.texcoord * float4(0.5, 1, 0.100000001, 0.0399999991), 1);
+        	return 1 - min(i.texcoord * float4(0.5), 1);
         }
         
         ENDHLSL

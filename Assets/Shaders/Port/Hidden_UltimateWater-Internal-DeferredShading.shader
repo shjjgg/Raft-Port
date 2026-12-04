@@ -76,14 +76,14 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	float4 t1 = _pad_cb3[17] * t0.x + t0.y * _pad_cb3[18] + _pad_cb3[19] * t0.z;
         	float t2 = 0.5 * (_pad_cb3[20].w * t0.w + t1.w);
         	float3 t3 = _pad_cb3[9].xyz * t0.x + t0.y * _pad_cb3[10].xyz + _pad_cb3[11].xyz * t0.z;
         	float2 t4 = _pad_cb3[12].xy * t0.w + t3.xy;
         	o.sv_position = _pad_cb3[20] * t0.w + t1;
-        	o.texcoord = float4(t2 + 0.5 * (_pad_cb3[20].x * t0.w + t1.x), t2 + 0.5 * (_pad_cb3[20].y * t0.w + t1.y) * _pad_cb1[5].x, _pad_cb3[20].zw * t0.w + t1.zw);
-        	o.texcoord1 = float3(_pad_cb0[2].x * (i.normal.xy - t4) - t4, lerp(_pad_cb3[12].z * t0.w + t3.z, i.normal.z, _pad_cb0[2].x));
+        	o.texcoord = float4(t2 + 0.5 * (_pad_cb3[20].x * t0.w + t1.x),t2 + 0.5 * (_pad_cb3[20].y * t0.w + t1.y) * _pad_cb1[5].x);
+        	o.texcoord1 = float3(_pad_cb0[2].x * (i.normal.xy - t4) - t4.xyz);
         
         	return o;
         }
@@ -129,10 +129,10 @@ SubShader
         	float t35 = t34 * _pad_cb0[62].w;
         	float t36 = -t34 * _pad_cb0[62].w + 1;
         	float t37 = t36 * t36;
-        	float4 t38 = _t5.SampleLevel(sampler_t5, float2(t22.w, 0.125), 0);
+        	float4 t38 = _t5.SampleLevel(sampler_t5, float2(t22.w.xy), 0);
         	float t39 = 0.0399999991 * t38.w;
-        	float t40 = _t5.SampleLevel(sampler_t5, float2(t22.w, 0.375), 0).w;
-        	float3 t41 = _t5.SampleLevel(sampler_t5, float2(t22.w, 0.875), 0).xyw;
+        	float t40 = _t5.SampleLevel(sampler_t5, float2(t22.w.xy), 0).w;
+        	float3 t41 = _t5.SampleLevel(sampler_t5, float2(t22.w.xy), 0).xyw;
         	float t42 = t22.y * t41.x / t41.y;
         	float t43 = saturate(t23.w * t41.z - (1 - max(t23.z, max(t23.x, t23.y))) + 1);
         	float t44 = -t23.w * t41.z + 1;
@@ -147,15 +147,15 @@ SubShader
         	float t53 = saturate(4 * (1 / (_pad_cb1[7].z * t52 + _pad_cb1[7].w) - t2.y));
         	float t54 = _t6.Sample(sampler_t6, t26.xz * t39 * t53 + t0).x;
         	float t55 = 1 / (_pad_cb1[7].z * t54 + _pad_cb1[7].w) - t2.y;
-        	float4 t56 = t24.w < 0.5 ? float4(0.562500238 >= t28 ? sqrt(-1.77777696 * t28 + 1) : t27, 0.0204000007, 0.0204000007, 0.0204000007) : float4(t27, t23.xyz);
+        	float4 t56 = t24.w < 0.5 ? float4(0.562500238 >= t28 ? sqrt(-1.77777696 * t28 + 1) : t27) : float4(t27,t23.xyz.xyz);
         	float t57 = 1 - t56.x;
         	float t58 = t57 * t57;
         	float t59 = t57 * (t58 * t58);
         	float3 t60 = 1 - min(exp(t55 * -_pad_cb3[1].xyz), 1);
-        	float3 t61 = t40 * (t21 * (t33 * exp2(-2.88539004 * t38.xyz)) * float3(t42, t22.yz)) * (t29 ? 0 : 1 - lerp(t56.yzw, t43, t59));
-        	float3 t62 = lerp(t51 * (t21 * float3(t42, t22.yz)), t61 * t60, t22.x);
+        	float3 t61 = t40 * (t21 * (t33 * exp2(-2.88539004 * t38.xyz)) * float3(t42,t22.yz.xy)) * (t29 ? 0 : 1 - lerp(t56.yzw, t43, t59));
+        	float3 t62 = lerp(t51 * (t21 * float3(t42,t22.yz.xy)), t61 * t60, t22.x);
         	float3 t63 = t21 * t49 * lerp(t23.xyz, 1, t17) + t62;
-        	return exp2(float4(-t63, -1));
+        	return exp2(float4(-t63));
         }
         
         ENDHLSL
@@ -198,7 +198,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         
