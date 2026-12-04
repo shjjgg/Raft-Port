@@ -317,7 +317,8 @@ def pass_state_lines(st):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stem", required=True)
-    ap.add_argument("--name", required=True, help="ShaderLab 名（Raft/Port/<name>）")
+    ap.add_argument("--name", required=True, help="ShaderLab 名（默认前缀 Raft/Port/）")
+    ap.add_argument("--fullname", default=None, help="完整 ShaderLab 名，给出时忽略 --name 与前缀")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     state = json.loads((STATE / f"{a.stem}.json").read_text(encoding="utf-8"))
@@ -336,7 +337,7 @@ def main():
         if hf.exists():
             by_key.setdefault((pi, st), hf)
 
-    body = [f'Shader "Raft/Port/{a.name}"', "{", H.properties_block(props)]
+    body = [f'Shader "{a.fullname if a.fullname else ("Raft/Port/" + a.name)}"', "{", H.properties_block(props)]
     uniq = []
     for si, sub in enumerate(state["subshaders"]):
         tg = tags_list(sub.get("tags"))

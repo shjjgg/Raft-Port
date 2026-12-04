@@ -78,5 +78,225 @@
   "rows": 74,
   "ok": 74,
   "fail": 0
+ },
+ "Azure_Sky__BuiltIn_Legacy_Shaders_Transparent_Diffuse": {
+  "rows": 14,
+  "ok": 14,
+  "fail": 0
+ },
+ "Azure_Sky__BuiltIn_Particles_Alpha_Blended": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "Azure_Sky__BuiltIn_Unlit_Transparent": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Azure_Sky__Pixel_Dynamic_Cloud": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Azure_Sky__Pixel_Sky": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Azure_Sky__Pixel_Static_Cloud": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Azure_Sky__Vertex_Dynamic_Cloud": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Azure_Sky__Vertex_Sky": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Azure_Sky__Vertex_Static_Cloud": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "BillboardFade": {
+  "rows": 20,
+  "ok": 20,
+  "fail": 0
+ },
+ "CaravanIslandRocks": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "CutoutVColor": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "DrinkingGlass": {
+  "rows": 70,
+  "ok": 70,
+  "fail": 0
+ },
+ "Explosion": {
+  "rows": 24,
+  "ok": 24,
+  "fail": 0
+ },
+ "FireParticles_Amplify_AlphaBlended": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "GlobalVertexAnimation": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "Graph_Clear": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Graph_GLlineZOff": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Graphy_Graph_Mobile": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "Graphy_Graph_Standard": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "Grass": {
+  "rows": 50,
+  "ok": 50,
+  "fail": 0
+ },
+ "Hidden_BilateralBlur": {
+  "rows": 14,
+  "ok": 14,
+  "fail": 0
+ },
+ "Hidden_BlitAdd": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Hidden_DepthToTarget": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "Hidden_Knife_GPURaycastInfoShader": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Hidden_Knife_GPURaycastPackedInfoShader": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "Hidden_Knife_SpecSmoothnessBlitter": {
+  "rows": 3,
+  "ok": 3,
+  "fail": 0
+ },
+ "Hidden_MicroSplat_Terrain_Base-455847255": {
+  "rows": 200,
+  "ok": 200,
+  "fail": 0
+ },
+ "Hidden_MicroSplat_Terrain_Base-835193902": {
+  "rows": 200,
+  "ok": 200,
+  "fail": 0
+ },
+ "BlitAdd": {
+  "rows": 0,
+  "ok": 0,
+  "fail": 0
+ },
+ "HyenaBoss": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "MetalDetector": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "NormalOverlay": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "ParticleShader": {
+  "rows": 8,
+  "ok": 8,
+  "fail": 0
+ },
+ "ScaleTiling": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
+ },
+ "TMP_SDF_Compat": {
+  "rows": 0,
+  "ok": 0,
+  "fail": 0
+ },
+ "UltimateWater_Deferred_FinalColorMix": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "UltimateWater_Depth_Water_Depth": {
+  "rows": 40,
+  "ok": 40,
+  "fail": 0
+ },
+ "UltimateWater_Dynamic_Velocity": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "UltimateWater_IME_Water_Drops_Normal": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "UltimateWater_Underwater_Compose_Underwater_Mask": {
+  "rows": 2,
+  "ok": 2,
+  "fail": 0
+ },
+ "UltimateWater_Utility_Noise": {
+  "rows": 5,
+  "ok": 5,
+  "fail": 0
+ },
+ "UltimateWater_Volumes_Front": {
+  "rows": 4,
+  "ok": 4,
+  "fail": 0
+ },
+ "Vegetation": {
+  "rows": 74,
+  "ok": 74,
+  "fail": 0
  }
 }
