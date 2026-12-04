@@ -170,7 +170,7 @@ SubShader
         	float t21 = dot(i.texcoord2.xyz, float3(t0, t12));
         	float t22 = dot(i.texcoord3.xyz, float3(t0, t12));
         	float t23 = saturate(dot(_pad_cb2[46], t16));
-        	t0 = float4(normalize(float3(t20, t21, t22)).xy, 0, 0);
+        	t0 = normalize(float3(t20, t21, t22)).xy;
         	t12 = normalize(float3(t20, t21, t22)).z;
         	float3 t24 = reflect(-float3(t5, t4, t3), float3(t0, t12));
         	float3 t25 = t23 * _pad_cb0[2].xyz;

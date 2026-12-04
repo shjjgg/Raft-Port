@@ -359,6 +359,20 @@ def fix_cbarr(text, prologue):
     return text
 
 
+def _decl_at(text, name, pos):
+    """取 pos 之前最近一次对 name 的声明宽度。
+
+    同一 pass 里反编译器会复用同名 temp（vs 里 t9 是 float3、
+    ps 里 t9 是 float4），全局 dm 只能留后写的那份，
+    于是 t19 = t9 这种跨段赋值会按错的宽度判定。
+    """
+    w = None
+    pat = r"(?m)^[ \t]*(?:float|half)([1-4]?)(?:x[1-4])?[ \t]+%s[ \t]*[;=]" % re.escape(name)
+    for m in re.finditer(pat, text[:pos]):
+        w = int(m.group(1) or 1)
+    return w
+
+
 def pad_decl_init(text, dm, mem=None):
     """声明 float4 变量时右值是窄表达式，整式包 float4(..., 0)。
 
@@ -372,7 +386,11 @@ def pad_decl_init(text, dm, mem=None):
         ind, nm, expr = m.group(1), m.group(2), m.group(3)
         if re.match(r"\s*float4\s*\(", expr):
             continue
-        n = _expr_vlen(expr, dm, mem)
+        src = expr.strip()
+        if re.fullmatch(r"[A-Za-z_]\w*", src) and _decl_at(text, src, m.start()):
+            n = _decl_at(text, src, m.start())
+        else:
+            n = _expr_vlen(expr, dm, mem)
         if n >= 4:
             continue
         out.append(text[pos:m.start()])
@@ -396,11 +414,15 @@ def pad_wide_assign(text, dm, mem=None):
     out, pos = [], 0
     for m in re.finditer(r"(?m)^([ \t]*)(\w+)[ \t]*=[ \t]*([^;]+);", text):
         ind, nm, expr = m.group(1), m.group(2), m.group(3)
-        if dm.get(nm) != 4:
+        if (_decl_at(text, nm, m.start()) if _decl_at(text, nm, m.start()) else dm.get(nm)) != 4:
             continue
         if re.match(r"\s*float4\s*\(", expr):
             continue
-        n = _expr_vlen(expr, dm, mem)
+        src = expr.strip()
+        if re.fullmatch(r"[A-Za-z_]\w*", src) and _decl_at(text, src, m.start()):
+            n = _decl_at(text, src, m.start())
+        else:
+            n = _expr_vlen(expr, dm, mem)
         if n >= 4:
             continue
         out.append(text[pos:m.start()])

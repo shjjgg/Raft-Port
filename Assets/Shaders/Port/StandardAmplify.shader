@@ -151,7 +151,7 @@ SubShader
         	float t15 = dot(i.texcoord2.xyz, float3(t0, t5));
         	float t16 = dot(i.texcoord3.xyz, float3(t0, t5));
         	float t17 = saturate(dot(_pad_cb2[46], t10));
-        	t0 = float4(normalize(float3(t14, t15, t16)).xy, 0, 0);
+        	t0 = normalize(float3(t14, t15, t16)).xy;
         	t5 = normalize(float3(t14, t15, t16)).z;
         	float3 t18 = reflect(-t9, float3(t0, t5));
         	float3 t19 = t17 * _pad_cb0[2].xyz;
