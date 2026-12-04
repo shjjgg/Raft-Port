@@ -24,31 +24,32 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
+        float4 _Time;
         int _Azure_SunsetColorMode;
-        float _Azure_Pi316;
-        float _Azure_Pi14;
-        float _Azure_Scattering;
-        float _Azure_Pi;
-        float _Azure_NightIntensity;
-        float _Azure_LightSpeed;
-        float _Azure_SunSize;
-        float _Azure_MoonSize;
-        float _Azure_MoonBrightRange;
-        float _Azure_MoonEmission;
-        float _Azure_Kr;
-        float _Azure_Km;
-        float _Azure_DynamicCloudLayer1Altitude;
-        float _Azure_DynamicCloudLayer1Direction;
-        float _Azure_DynamicCloudLayer1Speed;
-        float3 _Azure_SunDirection;
-        float3 _Azure_MoonDirection;
-        float3 _Azure_Br;
-        float3 _Azure_Bm;
-        float3 _Azure_MieG;
-        float4 _Azure_RayleighColor;
-        float4 _Azure_MieColor;
-        float4 _Azure_MoonColor;
-        float4 _Azure_MoonBrightColor;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         row_major float4x4 _Azure_SunMatrix;
         row_major float4x4 _Azure_MoonMatrix;
         row_major float4x4 _Azure_StarMatrix;
@@ -96,9 +97,9 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float _Azure_Pi14;
-        float _Azure_Pi316;
-        float _Azure_Scattering;
+        
+        
+        
         
         VS_OUT vert(float4 position : POSITION)
         {
@@ -123,9 +124,9 @@ SubShader
         	o.texcoord3 = _pad_cb0[26].xyz * t11.x + t11.y * _pad_cb0[27].xyz + _pad_cb0[28].xyz * t11.z;
         	o.texcoord4 = _pad_cb0[30].xyz * position.x + position.y * _pad_cb0[31].xyz + _pad_cb0[32].xyz * position.z;
         	o.texcoord6 = float4(0.25 * t7.x - 0.00499999989 + 0.0500000007 * t12, 0.25 * t7.z + t12 - 0.00499999989, 0.349999994 * t7.xz + t12 * float2(0.0500000007, 1) - 0.00650000013);
-        	float3 t13;
-        	float3 t14;
-        	float3 t15;
+        	float4 t13;
+        	float4 t14;
+        	float4 t15;
         	if (_Azure_SunsetColorMode == 0) {
         		float t16 = sqrt(1 - saturate(t2)) * (((-0.0187292993 * saturate(t2) + 0.0742610022) * saturate(t2) - 0.212114394) * saturate(t2) + 1.57072878);
         		float t17 = 0.150000006 * pow(93.8850021 - 180 * t16 / _pad_cb0[1].y, -1.25300002) + cos(t16);

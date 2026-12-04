@@ -18,17 +18,18 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Azure_Sky__Pixel_Dynamic_Cloud.p0.0.Vertex + Azure_Sky__Pixel_Dynamic_Cloud.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float _Azure_SunSize;
-        float _Azure_MoonSize;
-        float _Azure_DynamicCloudLayer1Altitude;
-        float _Azure_DynamicCloudLayer1Direction;
-        float _Azure_DynamicCloudLayer1Speed;
+        float4 _Time;
+        
+        
+        
+        
+        
         row_major float4x4 _Azure_SunMatrix;
         row_major float4x4 _Azure_MoonMatrix;
         row_major float4x4 _Azure_StarMatrix;
@@ -72,10 +73,10 @@ SubShader
         SamplerState sampler_t2;
         SamplerState sampler_t3;
         SamplerState sampler_t4;
-        float _Azure_Pi14;
-        float _Azure_Pi316;
-        float _Azure_Scattering;
-        float _Azure_SunsetColorMode;
+        
+        
+        
+        
         
         VS_OUT vert(float4 position : POSITION)
         {
@@ -110,8 +111,8 @@ SubShader
         	float3 t0 = normalize(i.texcoord);
         	float t1 = dot(_pad_cb0[5].yzw, t0);
         	float2 t2 = saturate(float2(dot(_pad_cb0[6].xyz, t0), 500 * _pad_cb0[5].z / abs(_pad_cb0[2].x)));
-        	float t3;
-        	float3 t4;
+        	float4 t3;
+        	float4 t4;
         	float3 t5;
         	if (_Azure_SunsetColorMode == 0) {
         		float3 t6 = (0.5 * t1 * t1 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;
@@ -145,7 +146,7 @@ SubShader
         		t5 = t2.y * (float3(t27, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t2.y + t18) / t20 * _Azure_Scattering));
         	}
         	float t28 = t3 * saturate(1000 * t0.y);
-        	float3 t29;
+        	float4 t29;
         	float2 t30;
         	if (_pad_cb0[5].x < 25) {
         		float3 t31 = pow(_pad_cb0[16].xyz, 2.20000005);

@@ -19,7 +19,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Azure_Sky__Fog_Scattering.p0.0.Vertex + Azure_Sky__Fog_Scattering.p0.2.Fragment
         float4 _pad_cb0[64];
@@ -46,6 +46,9 @@ SubShader
         float4 _uCB0_7;
         float4 _uCB0_8;
         float4 _uCB0_9;
+        float4 _WorldSpaceCameraPos;
+        float4 _ProjectionParams;
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -101,8 +104,8 @@ SubShader
         	float3 t2 = normalize(t1.w * i.texcoord1.xyz);
         	float t3 = dot(_uCB0_13.xyz, t2);
         	float t4 = saturate(_uCB0_11.w * (4 * t1.w - 1) + 1);
-        	float3 t5;
-        	float3 t6;
+        	float4 t5;
+        	float4 t6;
         	if (_uCB0_7.x == 0) {
         		float3 t7 = (0.5 * t3 * t3 + 2) * (_uCB0_7.y * _uCB0_15.xyz) * _uCB0_18.xyz;
         		float t8 = _uCB0_17.x / pow(-_uCB0_17.z * t3 + _uCB0_17.y, 1.5);

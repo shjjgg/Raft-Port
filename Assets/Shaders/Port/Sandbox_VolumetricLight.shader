@@ -28,6 +28,7 @@ SubShader
         // 变体来源: Sandbox_VolumetricLight.p0.0.Vertex + Sandbox_VolumetricLight.p0.32.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ProjectionParams;
         row_major float4x4 _WorldViewProj;
         
         
@@ -81,6 +82,7 @@ SubShader
         // 变体来源: Sandbox_VolumetricLight.p0.0.Vertex + Sandbox_VolumetricLight.p0.32.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ProjectionParams;
         row_major float4x4 _WorldViewProj;
         
         
@@ -133,6 +135,7 @@ SubShader
         // 变体来源: Sandbox_VolumetricLight.p0.0.Vertex + Sandbox_VolumetricLight.p0.32.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ProjectionParams;
         row_major float4x4 _WorldViewProj;
         
         
@@ -185,6 +188,7 @@ SubShader
         // 变体来源: Sandbox_VolumetricLight.p0.0.Vertex + Sandbox_VolumetricLight.p0.32.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ProjectionParams;
         row_major float4x4 _WorldViewProj;
         
         

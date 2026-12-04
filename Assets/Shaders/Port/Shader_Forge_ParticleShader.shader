@@ -28,12 +28,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_ParticleShader.p0.0.Vertex + Shader_Forge_ParticleShader.p0.8.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
+        float4 _ProjectionParams;
         
         
         
@@ -110,7 +111,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_ParticleShader.p0.12.Vertex + Shader_Forge_ParticleShader.p0.16.Fragment
         float4 _pad_cb0[64];
@@ -124,6 +125,7 @@ SubShader
         float4 _uCB3_19;
         float4 _uCB3_20;
         float4 _uCB3_9;
+        float4 _ProjectionParams;
         
         
         

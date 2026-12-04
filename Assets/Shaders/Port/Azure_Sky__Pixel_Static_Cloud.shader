@@ -24,8 +24,8 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-        float _Azure_SunSize;
-        float _Azure_MoonSize;
+        
+        
         row_major float4x4 _Azure_SunMatrix;
         row_major float4x4 _Azure_MoonMatrix;
         row_major float4x4 _Azure_StarMatrix;
@@ -58,10 +58,10 @@ SubShader
         SamplerState sampler_t3;
         SamplerState sampler_t4;
         SamplerState sampler_t5;
-        float _Azure_Pi14;
-        float _Azure_Pi316;
-        float _Azure_Scattering;
-        float _Azure_SunsetColorMode;
+        
+        
+        
+        
         
         VS_OUT vert(float4 position : POSITION)
         {
@@ -88,8 +88,8 @@ SubShader
         	float3 t0 = normalize(i.texcoord[0]);
         	float t1 = dot(_pad_cb0[6].xyz, t0);
         	float2 t2 = saturate(float2(dot(_pad_cb0[7].xyz, t0), 500 * _pad_cb0[6].y / abs(_pad_cb0[2].x)));
-        	float2 t3;
-        	float3 t4;
+        	float4 t3;
+        	float4 t4;
         	float3 t5;
         	if (_Azure_SunsetColorMode == 0) {
         		float3 t6 = (0.5 * t1 * t1 + 2) * (_Azure_Pi316 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;

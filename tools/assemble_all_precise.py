@@ -6,7 +6,7 @@ m_PlayerSubPrograms[slot][vi].m_BlobIndex 直接读出每个 pass 用的 VS/FS�
 
 只有装配 pass 数变多才覆盖原文件。
 """
-import json, re, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,7 +69,11 @@ def main():
             rows.append((stem, before, before, "assemble-fail"))
             continue
         after = completeness(Path(tmp))
-        if after[0] > before[0]:
+        if after[0] >= before[0] and os.environ.get("FORCE") == "1":
+            Path(tmp).replace(f)
+            stat["improved"] += 1
+            rows.append((stem, before, after, "forced"))
+        elif after[0] > before[0]:
             Path(tmp).replace(f)
             stat["improved"] += 1
             rows.append((stem, before, after, "improved"))

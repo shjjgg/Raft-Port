@@ -24,9 +24,10 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+        float4 _WorldSpaceCameraPos;
+        
+        
+        
         
         
         
@@ -110,8 +111,8 @@ SubShader
         // 变体来源: UltimateWater_Utility_MergeDisplacements.p0.2.Vertex + UltimateWater_Utility_MergeDisplacements.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+        
+        
         
         
         Texture2D _t0;

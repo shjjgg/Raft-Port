@@ -85,7 +85,7 @@ SubShader
         // 变体来源: UltimateWater_Utility_ShorelineMaskRender.p0.2.Vertex + UltimateWater_Utility_ShorelineMaskRender.p0.3.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _OffsetScale;
+        
         
         
         

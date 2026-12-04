@@ -24,6 +24,7 @@ SubShader
         // 变体来源: Hidden_BilateralBlur.p0.0.Vertex + Hidden_BilateralBlur.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -154,6 +155,7 @@ SubShader
         // 变体来源: Hidden_BilateralBlur.p0.0.Vertex + Hidden_BilateralBlur.p0.2.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -284,6 +286,7 @@ SubShader
         // 变体来源: Hidden_BilateralBlur.p0.0.Vertex + Hidden_BilateralBlur.p0.3.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -394,6 +397,7 @@ SubShader
         // 变体来源: Hidden_BilateralBlur.p0.0.Vertex + Hidden_BilateralBlur.p0.4.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -581,6 +585,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -744,6 +749,7 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -829,6 +835,7 @@ SubShader
         // 变体来源: Hidden_BilateralBlur.p0.0.Vertex + Hidden_BilateralBlur.p0.11.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ZBufferParams;
         
         
         struct VS_IN
@@ -949,6 +956,7 @@ SubShader
         // 变体来源: Hidden_BilateralBlur.p0.0.Vertex + Hidden_BilateralBlur.p0.12.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _ZBufferParams;
         
         
         struct VS_IN

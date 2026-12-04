@@ -26,6 +26,7 @@ SubShader
         // 变体来源: UltimateWater_IME_Water_Drops_Normal.p0.0.Vertex + UltimateWater_IME_Water_Drops_Normal.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
+        float4 _ScreenParams;
         
         
         

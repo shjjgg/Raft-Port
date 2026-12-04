@@ -31,7 +31,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: GlassWater.p0.0.Vertex + GlassWater.p0.6.Fragment
         float4 _pad_cb0[64];
@@ -39,10 +39,22 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float unity_ProbeVolumeParams;
+        float4 unity_WorldTransformParams;
+        float4 _WorldSpaceCameraPos;
+        float4 _WorldSpaceLightPos0;
+        float4 unity_OcclusionMaskSelector;
+        float4 unity_SpecCube0_BoxMax;
+        float4 unity_SpecCube0_BoxMin;
+        float4 unity_SpecCube0_ProbePosition;
+        float4 unity_SpecCube0_HDR;
+        float4 unity_SpecCube1_BoxMax;
+        float4 unity_SpecCube1_BoxMin;
+        float4 unity_SpecCube1_ProbePosition;
+        float4 unity_SpecCube1_HDR;
+        float4 unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
-        float4 _texcoord_ST;
+        
         
         
         
@@ -124,7 +136,7 @@ SubShader
         	float3 t10 = t0 * _pad_cb0[7].xyz;
         	float t2 = 1 / length(t1);
         	float3 t11 = t1 * t2;
-        	float t12;
+        	float4 t12;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t13 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t14 = max(0.25 * t13.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
@@ -138,7 +150,7 @@ SubShader
         	float t18 = -t9.w * _pad_cb0[9].y + 1;
         	float3 t19 = reflect(-t11, t16);
         	float3 t20 = t17 * _pad_cb0[2].xyz;
-        	float t21;
+        	float4 t21;
         	if (_pad_cb3[2].w > 0) {
         		float3 t22 = normalize(t19);
         		float t23 = min(t22.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord3.w) / t22.z : (_pad_cb3[1].z - i.texcoord3.w) / t22.z, min(t22.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord2.w) / t22.y : (_pad_cb3[1].y - i.texcoord2.w) / t22.y, t22.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord1.w) / t22.x : (_pad_cb3[1].x - i.texcoord1.w) / t22.x));
@@ -199,9 +211,9 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
-        // 变体来源: GlassWater.p0.8.Vertex + GlassWater.p0.15.Fragment
+        // 变体来源: GlassWater.p0.10.Vertex + GlassWater.p0.15.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
@@ -210,47 +222,46 @@ SubShader
         float4 _uCB0_12;
         float4 _uCB0_13;
         float4 _uCB0_14;
+        float4 _uCB0_15;
         float4 _uCB0_2;
         float4 _uCB0_3;
         float4 _uCB0_4;
         float4 _uCB0_5;
         float4 _uCB0_6;
-        float4 _uCB0_7;
         float4 _uCB0_8;
         float4 _uCB0_9;
-        float4 _uCB2_46;
-        float4 _uCB3_0;
-        float4 _uCB3_1;
-        float4 _uCB3_2;
-        float4 _uCB3_3;
-        float4 _uCB3_4;
-        float4 _uCB3_5;
-        float4 _uCB3_6;
-        float4 _uCB3_7;
-        float4 _uCB4_0;
-        float4 _uCB4_1;
-        float4 _uCB4_2;
-        float4 _uCB4_3;
-        float4 _uCB4_4;
-        float4 _uCB4_5;
-        float4 _uCB4_6;
-
-
-
-        Texture2D _t0;
-        Texture2D _t1;
-        Texture2D _t2;
-        TextureCube _t3;
-        TextureCube _t4;
-        Texture3D _t5;
+        float4 unity_WorldTransformParams;
+        float4 _WorldSpaceCameraPos;
+        float4 _WorldSpaceLightPos0;
+        float4 unity_OcclusionMaskSelector;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
+        
         
         struct VS_IN
         {
-        	float2 texcoord : TEXCOORD;
-        	float4 texcoord1 : TEXCOORD1;
-        	float4 texcoord2 : TEXCOORD2;
-        	float4 texcoord3 : TEXCOORD3;
+        	float4 position : POSITION;
+        	float4 tangent : TANGENT;
+        	float3 normal : NORMAL;
+        	float4 texcoord : TEXCOORD;
         };
+        
+        struct VS_OUT
+        {
+        	float4 sv_position : SV_Position;
+        	float2 texcoord : TEXCOORD;
+        	float3 texcoord1 : TEXCOORD1;
+        	float3 texcoord2 : TEXCOORD2;
+        	float3 texcoord3 : TEXCOORD3;
+        	float3 texcoord4 : TEXCOORD4;
+        	float3 texcoord5 : TEXCOORD5;
+        };
+        Texture2D _t0;
+        Texture2D _t1;
+        Texture2D _t2;
+        Texture2D _t3;
+        Texture3D _t4;
         
         
         
@@ -267,87 +278,27 @@ SubShader
         SamplerState sampler_t0;
         SamplerState sampler_t2;
         SamplerState sampler_t1;
-        SamplerState sampler_t5;
-        SamplerState sampler_t3;
         SamplerState sampler_t4;
+        SamplerState sampler_t3;
         
-        float4 vert(VS_IN i) : SV_Position
+        VS_OUT vert(VS_IN i)
         {
-        	float2 t3 = i.texcoord * _uCB0_5.xy + _uCB0_5.zw;
-        	float2 t4 = i.texcoord * _uCB0_8.xy + _uCB0_8.zw;
-        	float3 t5 = _t0.Sample(sampler_t0, t3).xyw;
-        	float2 t6 = (2 * float2(t5.x * t5.z, t5.y) - 1) * _uCB0_4.x;
-        	float t7 = sqrt(1 - min(dot(t6, t6), 1));
-        	float3 t1 = _pad_cb0[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
-        	float t8 = _t2.Sample(sampler_t2, t4).x * _uCB0_9.x;
-        	float3 t0 = _t1.Sample(sampler_t1, i.texcoord * _uCB0_6.xy + _uCB0_6.zw).xyz;
-        	float4 t9 = float4(i.texcoord1.x * t6.x + i.texcoord1.y * t6.y + i.texcoord1.z * t7, i.texcoord2.x * t6.x + i.texcoord2.y * t6.y + i.texcoord2.z * t7, i.texcoord3.x * t6.x + i.texcoord3.y * t6.y + i.texcoord3.z * t7, _t2.Sample(sampler_t2, t4).w);
-        	float3 t10 = t0 * _uCB0_7.xyz;
-        	float t2 = 1 / length(t1);
-        	float3 t11 = t1 * t2;
-
-        	if (_uCB4_0.x == 1) {
-        		float3 t13 = (_uCB4_0.y == 1 ? _uCB4_1.xyz * i.texcoord1.w + i.texcoord2.w * _uCB4_2.xyz + _uCB4_3.xyz * i.texcoord3.w + _uCB4_4.xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _uCB4_6.xyz;
-        		float t14 = max(0.25 * t13.x * _uCB4_5.x + 0.75, 0.5 * _uCB4_0.z + 0.75);
-        		float2 t15 = t13.yz * _uCB4_5.yz;
-        		t12 = _t5.Sample(sampler_t5, float3(t14, t15));
-        	} else {
-        		t12 = 1;
-        	}
-        	float t17 = saturate(dot(_uCB2_46, t12));
-        	float3 t16 = normalize(t9.xyz);
-        	float t18 = -t9.w * _uCB0_9.y + 1;
-        	float3 t19 = reflect(-t11, t16);
-        	float3 t20 = t17 * _uCB0_2.xyz;
-
-        	if (_uCB3_2.w > 0) {
-        		float3 t22 = normalize(t19);
-        		float t23 = min(t22.z > 0 ? (_uCB3_0.z - i.texcoord3.w) / t22.z : (_uCB3_1.z - i.texcoord3.w) / t22.z, min(t22.y > 0 ? (_uCB3_0.y - i.texcoord2.w) / t22.y : (_uCB3_1.y - i.texcoord2.w) / t22.y, t22.x > 0 ? (_uCB3_0.x - i.texcoord1.w) / t22.x : (_uCB3_1.x - i.texcoord1.w) / t22.x));
-        		t21 = float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _uCB3_2.xyz + t22 * t23;
-        	} else {
-        		t21 = t19;
-        	}
-        	float t24 = 6 * ((-0.699999988 * t18 + 1.70000005) * t18);
-        	float4 t26 = _t3.SampleLevel(sampler_t3, t21, t24);
-        	float3 t27 = t26.xyz;
-        	float t25 = pow(_uCB3_3.w * (t26.w - 1) + 1, _uCB3_3.y) * _uCB3_3.x;
-        	float3 t28 = t25 * t26.xyz;
-        	if (_uCB3_1.w < 0.999989986) {
-        		if (_uCB3_6.w > 0) {
-        			float3 t29 = normalize(t19);
-        			float t30 = min(t29.z > 0 ? (_uCB3_4.z - i.texcoord3.w) / t29.z : (_uCB3_5.z - i.texcoord3.w) / t29.z, min(t29.y > 0 ? (_uCB3_4.y - i.texcoord2.w) / t29.y : (_uCB3_5.y - i.texcoord2.w) / t29.y, t29.x > 0 ? (_uCB3_4.x - i.texcoord1.w) / t29.x : (_uCB3_5.x - i.texcoord1.w) / t29.x));
-        			t19 = float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _uCB3_6.xyz + t29 * t30;
-        		}
-        		float4 t31 = _t4.SampleLevel(sampler_t4, t19, t24);
-        		float t32 = pow(_uCB3_7.w * (t31.w - 1) + 1, _uCB3_7.y) * _uCB3_7.x;
-        		t28 = lerp(t31.xyz * t32, t25 * t27, _uCB3_1.w);
-        	}
-        	float t33 = dot(t16, t11);
-        	float t34 = 1 - abs(t33);
-        	float t35 = t34 * t34;
-        	float t36 = t34 * (t35 * t35);
-        	float t37 = saturate(dot(_pad_cb1[0].xyz, t16));
-        	float t38 = 1 - t37;
-        	float t39 = t38 * t38;
-        	float3 t40 = t8 * (t0 * _uCB0_7.xyz - 0.0399999991) + 0.0399999991;
-        	float t41 = max(t18 * t18, 0.00200000009);
-        	float t42 = 1 / (t41 * t41 + 1);
-        	float3 t43 = t1 * t2 + _pad_cb1[0].xyz;
-        	float3 t44 = t43 * rsqrt(max(dot(t43, t43), 0.00100000005));
-        	float t45 = saturate(dot(t16, t44));
-        	float t46 = (t45 * (t41 * t41) - t45) * t45 + 1;
-        	float t47 = max(t37 * (3.14159274 * (0.5 / (t37 * lerp(t41, 1, abs(t33)) + abs(t33) * lerp(t41, 1, t37) + 0.00000999999975) * (0.318309873 * (t41 * t41) / (t46 * t46 + 0.000000100000001)))), 0) * (dot(t40, t40) != 0 ? 1.0 : 0);
-        	float t48 = saturate(dot(_pad_cb1[0].xyz, t44));
-        	float t49 = t48 * t48;
-        	float t50 = dot((float2)t49, (float2)t18) - 0.5;
-        	float t51 = t37 * ((t50 * t36 + 1) * (t50 * (t38 * (t39 * t39)) + 1));
-        	float t52 = 1 - t48;
-        	float t53 = t52 * t52;
-        	float t54 = t52 * (t53 * t53);
-        	float t55 = -0.959999979 * t8 + 0.959999979;
-        	float t56 = saturate(1 - t55 + t9.w * _uCB0_9.y);
-        	float t57 = _t1.Sample(sampler_t1, i.texcoord * _uCB0_6.xy + _uCB0_6.zw).w;
-        	return float4(t55 * t10 * (t51 * t20) + t20 * t47 * lerp(t40, 1, t54) + t28 * t42 * lerp(t40, t56, t36), saturate((1.14999998 * pow(1 - dot(t9.xyz, t11), 1.11000001) + _uCB0_9.z) * (t57 * _uCB0_7.w) * (1 - min(pow(length(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb0[4].xyz) / _uCB0_9.w, _uCB0_10.x), 1))));
+        	VS_OUT o;
+        
+        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float3 t1 = mul(i.tangent.xyz, (float3x3)unity_ObjectToWorld).yzx;
+        	float4 t2 = mul(i.position, unity_ObjectToWorld);
+        	float t3 = i.tangent.w * _pad_cb0[9].w;
+        	float3 t4 = float3(dot(_pad_cb0[5].xyz, i.normal), dot(_pad_cb0[6].xyz, i.normal), dot(_pad_cb0[4].xyz, i.normal));
+        	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
+        	o.texcoord = i.texcoord.xy * _uCB0_15.xy + _uCB0_15.zw;
+        	o.texcoord1 = float3(normalize(t1.zyx).x, t3 * (normalize(t4).x * normalize(t1.zyx).y - normalize(t4).y * normalize(t1.zyx).z), normalize(t4).z);
+        	o.texcoord2 = float3(normalize(t1.zyx).z, t3 * (normalize(t4).y * normalize(t1.zyx).x - normalize(t4).z * normalize(t1.zyx).y), normalize(t4).x);
+        	o.texcoord3 = float3(normalize(t1.zyx).y, t3 * (normalize(t4).z * normalize(t1.zyx).z - normalize(t4).x * normalize(t1.zyx).x), normalize(t4).y);
+        	o.texcoord4 = mul(i.position, (float4x3)unity_ObjectToWorld);
+        	o.texcoord5 = _uCB0_2.xyz * t2.x + t2.y * _uCB0_3.xyz + _uCB0_4.xyz * t2.z + _uCB0_5.xyz * t2.w;
+        
+        	return o;
         }
         
         
@@ -413,13 +364,17 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: GlassWater.p0.20.Vertex + GlassWater.p0.22.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
+        float4 _WorldSpaceLightPos0;
+        float4 unity_LightShadowBias;
+        float4 unity_WorldTransformParams;
+        float4 _WorldSpaceCameraPos;
         
         
         

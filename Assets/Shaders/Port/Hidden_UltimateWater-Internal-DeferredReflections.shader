@@ -26,7 +26,13 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
-        float _LightAsQuad;
+        float4 _ProjectionParams;
+        float4 unity_SpecCube0_BoxMax;
+        float4 unity_SpecCube0_BoxMin;
+        float4 unity_SpecCube0_ProbePosition;
+        float4 unity_SpecCube0_HDR;
+        float4 unity_SpecCube1_ProbePosition;
+        
         
         
         
@@ -132,6 +138,7 @@ SubShader
         // 变体来源: Hidden_UltimateWater-Internal-DeferredReflections.p0.2.Vertex + Hidden_UltimateWater-Internal-DeferredReflections.p0.4.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
+        float4 _ProjectionParams;
         
         
         

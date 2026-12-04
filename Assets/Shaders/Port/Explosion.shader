@@ -27,7 +27,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Explosion.p0.0.Vertex + Explosion.p0.4.Fragment
         float4 _pad_cb0[64];
@@ -35,11 +35,25 @@ SubShader
         float4 _pad_cb2[64];
         float4 _pad_cb3[64];
         float4 _pad_cb4[64];
-        float unity_ProbeVolumeParams;
+        float4 unity_WorldTransformParams;
+        float4 _WorldSpaceCameraPos;
+        float4 _WorldSpaceLightPos0;
+        float4 unity_OcclusionMaskSelector;
+        float4 unity_SpecCube0_BoxMax;
+        float4 unity_SpecCube0_BoxMin;
+        float4 unity_SpecCube0_ProbePosition;
+        float4 unity_SpecCube0_HDR;
+        float4 unity_SpecCube1_BoxMax;
+        float4 unity_SpecCube1_BoxMin;
+        float4 unity_SpecCube1_ProbePosition;
+        float4 unity_SpecCube1_HDR;
+        float4 unity_ProbeVolumeParams;
         float4 unity_ProbeVolumeSizeInv;
         float4 unity_ProbeVolumeMin;
-        float _OffsetMultiply;
-        float _GaussianTiling;
+        
+        
+        
+        
         Texture2D _t0;
         
         struct VS_IN
@@ -140,7 +154,7 @@ SubShader
         	float3 t16 = normalize(float3(i.texcoord.z, i.texcoord1.z, i.texcoord2.z));
         	float3 t18 = reflect(-t10, t16);
         	float3 t19 = t17 * _pad_cb0[2].xyz;
-        	float3 t20;
+        	float4 t20;
         	if (_pad_cb3[2].w > 0) {
         		float3 t21 = normalize(t18);
         		float t22 = min(t21.z > 0 ? (unity_SpecCube0_BoxMax.z - i.texcoord2.w) / t21.z : (_pad_cb3[1].z - i.texcoord2.w) / t21.z, min(t21.y > 0 ? (unity_SpecCube0_BoxMax.y - i.texcoord1.w) / t21.y : (_pad_cb3[1].y - i.texcoord1.w) / t21.y, t21.x > 0 ? (unity_SpecCube0_BoxMax.x - i.texcoord.w) / t21.x : (_pad_cb3[1].x - i.texcoord.w) / t21.x));
@@ -191,7 +205,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Explosion.p0.6.Vertex + Explosion.p0.11.Fragment
         float4 _pad_cb0[64];
@@ -203,9 +217,14 @@ SubShader
         float4 _uCB0_6;
         float4 _uCB0_7;
         float4 _uCB0_8;
-
-
-
+        float4 unity_WorldTransformParams;
+        float4 _WorldSpaceCameraPos;
+        float4 _WorldSpaceLightPos0;
+        float4 unity_OcclusionMaskSelector;
+        float4 unity_ProbeVolumeParams;
+        float4 unity_ProbeVolumeSizeInv;
+        float4 unity_ProbeVolumeMin;
+        
         Texture2D _t0;
         
         struct VS_IN
@@ -333,14 +352,17 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Explosion.p0.16.Vertex + Explosion.p0.20.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
-
-
+        float4 unity_WorldTransformParams;
+        
+        
+        
+        
         Texture2D _t0;
         
         struct VS_IN

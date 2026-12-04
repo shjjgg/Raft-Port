@@ -25,7 +25,7 @@ SubShader
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Underwater_Base_IME.p0.0.Vertex + UltimateWater_Underwater_Base_IME.p0.1.Fragment
         float4 _pad_cb2[64];
-        float2 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -85,8 +85,11 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
+        float4 _WorldSpaceCameraPos;
+        float4 _ProjectionParams;
+        float4 _ZBufferParams;
         float4 _UnderwaterLightFadeScale;
-        float2 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -187,7 +190,7 @@ SubShader
         // 变体来源: UltimateWater_Underwater_Base_IME.p0.0.Vertex + UltimateWater_Underwater_Base_IME.p0.9.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float2 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -249,7 +252,7 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Underwater_Base_IME.p0.10.Vertex + UltimateWater_Underwater_Base_IME.p0.11.Fragment
-        float2 _MainTex_TexelSize;
+        
         struct VS_IN
         {
         	float4 position : POSITION;
@@ -315,7 +318,7 @@ SubShader
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Underwater_Base_IME.p0.0.Vertex + UltimateWater_Underwater_Base_IME.p0.1.Fragment
         float4 _pad_cb2[64];
-        float2 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -375,8 +378,11 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
+        float4 _WorldSpaceCameraPos;
+        float4 _ProjectionParams;
+        float4 _ZBufferParams;
         float4 _UnderwaterLightFadeScale;
-        float2 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -477,7 +483,7 @@ SubShader
         // 变体来源: UltimateWater_Underwater_Base_IME.p0.0.Vertex + UltimateWater_Underwater_Base_IME.p0.9.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float2 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -539,7 +545,7 @@ SubShader
         #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Underwater_Base_IME.p0.10.Vertex + UltimateWater_Underwater_Base_IME.p0.11.Fragment
-        float2 _MainTex_TexelSize;
+        
         struct VS_IN
         {
         	float4 position : POSITION;

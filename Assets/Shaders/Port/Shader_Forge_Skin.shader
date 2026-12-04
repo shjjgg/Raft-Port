@@ -26,12 +26,22 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_Skin.p0.0.Vertex + Shader_Forge_Skin.p0.8.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb4[64];
+        float4 _WorldSpaceCameraPos;
+        float4 _WorldSpaceLightPos0;
+        float4 unity_SpecCube0_BoxMax;
+        float4 unity_SpecCube0_BoxMin;
+        float4 unity_SpecCube0_ProbePosition;
+        float4 unity_SpecCube0_HDR;
+        float4 unity_SpecCube1_BoxMax;
+        float4 unity_SpecCube1_BoxMin;
+        float4 unity_SpecCube1_ProbePosition;
+        float4 unity_SpecCube1_HDR;
         
         
         struct VS_IN
@@ -109,7 +119,7 @@ SubShader
         	float t2 = -t0 * _pad_cb0[8].x + 1;
         	float4 t10 = float4(normalize(t5 + t1), t2 * t2);
         	float3 t11 = reflect(-t3, t4);
-        	float3 t12;
+        	float4 t12;
         	if (_pad_cb4[2].w > 0) {
         		float3 t13 = normalize(t11);
         		float3 t14 = t13 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord1.xyz) / t13 : (_pad_cb4[1].xyz - i.texcoord1.xyz) / t13;
@@ -172,7 +182,7 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: Shader_Forge_Skin.p0.12.Vertex + Shader_Forge_Skin.p0.23.Fragment
         float4 _pad_cb0[64];
@@ -190,6 +200,8 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
+        float4 _WorldSpaceCameraPos;
+        float4 _WorldSpaceLightPos0;
         
         
         struct VS_IN

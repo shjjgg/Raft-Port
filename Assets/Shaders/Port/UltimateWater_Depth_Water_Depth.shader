@@ -76,7 +76,7 @@ SubShader
         	float4 t5 = t3 * _uCB0_8.zzww;
         	float4 t6 = t3.zwzw * _uCB0_8.xxyy;
         	float3 t7 = 1 / t1 - 1;
-        	float3 t9;
+        	float4 t9;
         	if (t1.x >= 0.0500000007) {
         		float3 t10 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
         		t9 = t1.x * t10;
@@ -146,9 +146,11 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+        float4 _WorldSpaceCameraPos;
+        float4 _ProjectionParams;
+        
+        
+        
         
         
         

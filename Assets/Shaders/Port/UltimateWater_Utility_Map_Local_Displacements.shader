@@ -27,9 +27,10 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+        float4 _WorldSpaceCameraPos;
+        
+        
+        
         
         
         
@@ -115,9 +116,10 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+        float4 _WorldSpaceCameraPos;
+        
+        
+        
         
         
         
@@ -206,9 +208,9 @@ SubShader
         float4 _uCB2_18;
         float4 _uCB2_19;
         float4 _uCB2_20;
-        float _DetailFadeFactor;
-        float4 _WaterTileSizeInv;
-        float4 _SurfaceOffset;
+        
+        
+        
         
         
         Texture2D _t0;

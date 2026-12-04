@@ -25,27 +25,27 @@ SubShader
         float4 _pad_cb1[64];
         float4 _pad_cb2[64];
         int _Azure_SunsetColorMode;
-        float _Azure_Pi316;
-        float _Azure_Pi14;
-        float _Azure_Scattering;
-        float _Azure_Pi;
-        float _Azure_NightIntensity;
-        float _Azure_LightSpeed;
-        float _Azure_SunSize;
-        float _Azure_MoonSize;
-        float _Azure_MoonBrightRange;
-        float _Azure_MoonEmission;
-        float _Azure_Kr;
-        float _Azure_Km;
-        float3 _Azure_SunDirection;
-        float3 _Azure_MoonDirection;
-        float3 _Azure_Br;
-        float3 _Azure_Bm;
-        float3 _Azure_MieG;
-        float4 _Azure_RayleighColor;
-        float4 _Azure_MieColor;
-        float4 _Azure_MoonColor;
-        float4 _Azure_MoonBrightColor;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         row_major float4x4 _Azure_SunMatrix;
         row_major float4x4 _Azure_MoonMatrix;
         row_major float4x4 _Azure_StarMatrix;
@@ -78,9 +78,9 @@ SubShader
         SamplerState sampler_t1;
         SamplerState sampler_t2;
         SamplerState sampler_t3;
-        float _Azure_Pi14;
-        float _Azure_Pi316;
-        float _Azure_Scattering;
+        
+        
+        
         
         VS_OUT vert(float4 position : POSITION)
         {
@@ -98,9 +98,9 @@ SubShader
         	o.texcoord[2] = float3(-1.5, 1.5, 1.5) * ((_pad_cb0[19].xyz * position.x + position.y * _pad_cb0[20].xyz + _pad_cb0[21].xyz * position.z) * _pad_cb0[2].z);
         	o.texcoord[3] = _pad_cb0[23].xyz * t6.x + t6.y * _pad_cb0[24].xyz + _pad_cb0[25].xyz * t6.z;
         	o.texcoord[4] = _pad_cb0[27].xyz * position.x + position.y * _pad_cb0[28].xyz + _pad_cb0[29].xyz * position.z;
-        	float3 t7;
-        	float3 t8;
-        	float3 t9;
+        	float4 t7;
+        	float4 t8;
+        	float4 t9;
         	if (_Azure_SunsetColorMode == 0) {
         		float t10 = sqrt(1 - saturate(t0.y)) * (((-0.0187292993 * saturate(t0.y) + 0.0742610022) * saturate(t0.y) - 0.212114394) * saturate(t0.y) + 1.57072878);
         		float t11 = 0.150000006 * pow(93.8850021 - 180 * t10 / _pad_cb0[1].y, -1.25300002) + cos(t10);

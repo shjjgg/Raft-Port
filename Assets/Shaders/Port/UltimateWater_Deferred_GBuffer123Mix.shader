@@ -24,6 +24,7 @@ SubShader
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Deferred_GBuffer123Mix.p0.0.Vertex + UltimateWater_Deferred_GBuffer123Mix.p0.1.Fragment
         float4 _pad_cb0[64];
+        float4 _ZBufferParams;
         struct VS_IN
         {
         	float4 position : POSITION;

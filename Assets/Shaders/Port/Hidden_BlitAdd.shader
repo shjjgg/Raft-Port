@@ -24,7 +24,7 @@ SubShader
         // 变体来源: Hidden_BlitAdd.p0.0.Vertex + Hidden_BlitAdd.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_ST;
+        
         
         
         

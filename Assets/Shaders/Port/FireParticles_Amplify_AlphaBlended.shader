@@ -32,11 +32,13 @@ SubShader
         HLSLPROGRAM
         #pragma vertex vert
         #pragma fragment frag
-        #pragma target 5.0
+        #pragma target 3.0
         #include "UnityCG.cginc"
         // 变体来源: FireParticles_Amplify_AlphaBlended.p0.0.Vertex + FireParticles_Amplify_AlphaBlended.p0.2.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _Time;
+        float4 _WorldSpaceCameraPos;
         
         
         struct VS_IN
@@ -66,7 +68,7 @@ SubShader
         };
         SamplerState sampler_t0;
         SamplerState sampler_t1;
-        float _LightColor0;
+        
         
         VS_OUT vert(VS_IN i)
         {

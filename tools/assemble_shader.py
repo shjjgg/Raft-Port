@@ -76,6 +76,102 @@ _DECL_RE = re.compile(
 )
 
 
+_DECL_RE = re.compile(r"(?m)^(\s*)(float|half)([1-4]?)(\s+)(\w+)\s*;")
+_SWZ_RE = re.compile(r"\b(\w+)\.([xyzw]{1,4})\b")
+
+
+def _swz_need(body):
+    """统计每个标识符被 swizzle 访问到的最大分量下标（1..4）。"""
+    need = {}
+    for m in _SWZ_RE.finditer(body):
+        nm, swz = m.group(1), m.group(2)
+        if "w" in swz:
+            n = 4
+        elif "z" in swz:
+            n = 3
+        elif "y" in swz:
+            n = 2
+        else:
+            n = 1
+        if n > need.get(nm, 1):
+            need[nm] = n
+    return need
+
+
+def _rhs_need(body):
+    """被赋值为 Sample / floatN(...) 的变量，声明分量必须够大，否则 "cannot implicitly convert"。"""
+    need = {}
+    for m in re.finditer(r"(?m)^\s*(?:float[1-4]?|half[1-4]?)\s+(\w+)\s*=\s*([^;]{0,120});", body):
+        nm, rhs = m.group(1), m.group(2)
+        n = 1
+        if re.search(r"\.Sample|\.Load|float4\s*\(|_pad_cb\d|_uCB\d", rhs):
+            n = 4
+        elif "float3(" in rhs:
+            n = 3
+        elif "float2(" in rhs:
+            n = 2
+        if n > need.get(nm, 1):
+            need[nm] = n
+    # 先声明后赋值的（float t5; ... t5 = Sample）也要覆盖
+    for m in re.finditer(r"(?m)^\s*(?:float[1-4]?|half[1-4]?)\s+(\w+)\s*;", body):
+        nm = m.group(1)
+        if nm in need:
+            continue
+        for a in re.finditer(rf"\b{re.escape(nm)}\s*=\s*([^;]{{0,120}});", body):
+            rhs = a.group(1)
+            n = 1
+            if re.search(r"\.Sample|\.Load|float4\s*\(|_pad_cb\d|_uCB\d", rhs):
+                n = 4
+            elif "float3(" in rhs:
+                n = 3
+            elif "float2(" in rhs:
+                n = 2
+            if n > need.get(nm, 1):
+                need[nm] = n
+    return need
+
+
+def widen_decls(text, body):
+    """HlslDecompiler 会把 cbuffer 成员按首次使用推断成分量不足的标量类型，
+    导致后续 `x.y` 报 invalid subscript / 维度不匹配。这里按实际 swizzle 用法把声明补齐。"""
+    need = _swz_need(body)
+    for k, v in _rhs_need(body).items():
+        if v > need.get(k, 1):
+            need[k] = v
+
+    def rep(m):
+        ind, base, sz, sp2, nm = m.groups()
+        cur = int(sz) if sz else 1
+        want = max(cur, need.get(nm, cur))
+        if want <= cur:
+            return m.group(0)
+        return "%s%s%s%s%s;" % (ind, base, ("" if want == 1 else str(want)), sp2, nm)
+
+    return _DECL_RE.sub(rep, text)
+
+
+def dedupe_scalar_decls(text):
+    """同一 pass 拼了多个变体时会出现同名重复声明 -> redefinition。同名标量只保留分量最大的那次。"""
+    seen = {}
+    lines = text.split("\n")
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(\s*)(float|half)([1-4]?)(\s+)(\w+)\s*;$", ln)
+        if not m:
+            continue
+        nm = m.group(5)
+        n = int(m.group(3)) if m.group(3) else 1
+        if nm in seen:
+            pi, pn = seen[nm]
+            if n > pn:
+                lines[pi] = ""
+                seen[nm] = (i, n)
+            else:
+                lines[i] = ""
+        else:
+            seen[nm] = (i, n)
+    return "\n".join(lines)
+
+
 def strip_builtin_decls(text):
     """剥离反编译产物自带的 Unity 内置 uniform 声明。
 
@@ -249,6 +345,11 @@ def prepare(raw_vs, raw_ps, props=None):
     vs = H.clean_body(re.sub(r"\bmain\s*\(", "vert(", vs, count=1))
     ps = H.clean_body(re.sub(r"\bmain\s*\(", "frag(", ps, count=1))
     vs = fix_vertex_semantics(vs)
+    body = vs + "\n" + ps
+    prologue = widen_decls(prologue, body)
+    prologue = dedupe_scalar_decls(prologue)
+    vs = widen_decls(vs, body)
+    ps = widen_decls(ps, body)
     return prologue, vs, ps
 
 

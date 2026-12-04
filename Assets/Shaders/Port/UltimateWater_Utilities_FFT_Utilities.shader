@@ -25,7 +25,7 @@ SubShader
         // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.0.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.1.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float _MainTex_Texel_Size;
+        
         
         
         
@@ -101,7 +101,7 @@ SubShader
         // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.2.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.3.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _Offset;
+        
         
         
         
@@ -161,7 +161,7 @@ SubShader
         // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.2.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.3.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _Offset;
+        
         
         
         
@@ -221,7 +221,7 @@ SubShader
         // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.4.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.5.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _Offset;
+        
         
         
         
@@ -282,7 +282,7 @@ SubShader
         float4 _pad_cb0[64];
         float4 _uCB0_4;
         float4 _uCB0_5;
-        float4 _Offset;
+        
         
         struct VS_IN
         {
@@ -358,7 +358,7 @@ SubShader
         #include "UnityCG.cginc"
         // 变体来源: UltimateWater_Utilities_FFT_Utilities.p0.8.Vertex + UltimateWater_Utilities_FFT_Utilities.p0.9.Fragment
         float4 _pad_cb0[64];
-        float4 _Offset;
+        
         Texture2D _t0;
         
         struct VS_OUT

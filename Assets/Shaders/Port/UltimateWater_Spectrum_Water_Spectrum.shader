@@ -30,7 +30,7 @@ SubShader
         // 变体来源: UltimateWater_Spectrum_Water_Spectrum.p0.0.Vertex + UltimateWater_Spectrum_Water_Spectrum.p0.2.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_TexelSize;
+        
         
         
         
@@ -105,7 +105,7 @@ SubShader
         // 变体来源: UltimateWater_Spectrum_Water_Spectrum.p0.0.Vertex + UltimateWater_Spectrum_Water_Spectrum.p0.4.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_TexelSize;
+        
         
         
         
@@ -181,7 +181,7 @@ SubShader
         // 变体来源: UltimateWater_Spectrum_Water_Spectrum.p0.0.Vertex + UltimateWater_Spectrum_Water_Spectrum.p0.6.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_TexelSize;
+        
         
         
         
@@ -273,7 +273,7 @@ SubShader
         // 变体来源: UltimateWater_Spectrum_Water_Spectrum.p0.0.Vertex + UltimateWater_Spectrum_Water_Spectrum.p0.8.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_TexelSize;
+        
         
         
         
@@ -345,7 +345,7 @@ SubShader
         float4 _uCB1_18;
         float4 _uCB1_19;
         float4 _uCB1_20;
-        float4 _MainTex_TexelSize;
+        
         
         
         struct VS_IN
@@ -401,7 +401,7 @@ SubShader
         // 变体来源: UltimateWater_Spectrum_Water_Spectrum.p0.0.Vertex + UltimateWater_Spectrum_Water_Spectrum.p0.14.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_TexelSize;
+        
         
         
         
@@ -492,7 +492,7 @@ SubShader
         // 变体来源: UltimateWater_Spectrum_Water_Spectrum.p0.0.Vertex + UltimateWater_Spectrum_Water_Spectrum.p0.16.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb2[64];
-        float4 _MainTex_TexelSize;
+        
         
         
         

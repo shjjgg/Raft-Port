@@ -26,8 +26,9 @@ SubShader
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
         float4 _pad_cb3[64];
-        float2 _WaterOffsetDelta;
-        float3 _SurfaceOffset;
+        float4 _ProjectionParams;
+        
+        
         row_major float4x4 _WaterProjectorPreviousVP;
         
         
@@ -82,7 +83,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float t0;
+        	float4 t0;
         	bool2 t1 = i.texcoord2.xy >= 0;
         	bool2 t2 = i.texcoord2.w >= i.texcoord2.xy;
         	if (t2.y && t1.y && t2.x && t1.x) {
