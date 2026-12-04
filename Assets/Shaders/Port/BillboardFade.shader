@@ -111,7 +111,7 @@ SubShader
         	float t5 = dot(i.normal.xy, t1) + i.normal.z * -t4.x;
         	float t6 = dot(i.normal.xy, t2) + i.normal.z * -t4.y;
         	float t7 = dot(i.normal.xy, t3) + i.normal.z * -t4.z;
-        	float3 t8 = normalize(float3(t5, t6, t7));
+        	float3 t8 = normalize(float3(t5.xyz));
         	float t9 = dot(_pad_cb2[4].xyz, t8);
         	float t10 = dot(_pad_cb2[5].xyz, t8);
         	float t11 = dot(_pad_cb2[6].xyz, t8);
@@ -123,7 +123,7 @@ SubShader
         	float t17 = 0.5 * (_uCB3_20.w * t15.w + t16.w);
         	o.sv_position = _uCB3_20 * t15.w + t16;
         	o.texcoord = i.texcoord.xy * _pad_cb0[8].xy + _pad_cb0[8].zw;
-        	o.texcoord1 = normalize(float3(t9, t10, t11));
+        	o.texcoord1 = normalize(float3(t9,t10.xy));
         	o.texcoord2 = _pad_cb2[3].xyz * t13.w + t14.xyz;
         	o.texcoord3 = float4(t17 + 0.5 * (_uCB3_20.x * t15.w + t16.x), t17 + 0.5 * (_uCB3_20.y * t15.w + t16.y) * _pad_cb1[5].x, _uCB3_20.zw * t15.w + t16.zw);
         	o.texcoord7 = 0;
@@ -144,7 +144,7 @@ SubShader
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t7 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t8 = max(0.25 * t7.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t6 = _t4.Sample(sampler_t4, float3(t8, t7.yz));
+        		t6 = _t4.Sample(sampler_t4, float3(t8));
         	} else {
         		t6 = 1;
         	}
@@ -156,7 +156,7 @@ SubShader
         		float3 t13 = normalize(t11);
         		float3 t14 = t13 > 0 ? (unity_SpecCube0_BoxMax.xyz - i.texcoord2) / t13 : (_pad_cb3[1].xyz - i.texcoord2) / t13;
         		float t15 = min(t14.z, min(t14.y, t14.x));
-        		t12 = float4(i.texcoord2 - _pad_cb3[2].xyz + t13 * t15, 0);
+        		t12 = i.texcoord2 - _pad_cb3[2].xyz + t13 * t15;
         	} else {
         		t12 = float4(t11, 0);
         	}
@@ -276,7 +276,7 @@ SubShader
         	float t5 = dot(i.normal.xy, t1) + i.normal.z * -t4.x;
         	float t6 = dot(i.normal.xy, t2) + i.normal.z * -t4.y;
         	float t7 = dot(i.normal.xy, t3) + i.normal.z * -t4.z;
-        	float3 t8 = normalize(float3(t5, t6, t7));
+        	float3 t8 = normalize(float3(t5.xyz));
         	float t9 = dot(_pad_cb1[4].xyz, t8);
         	float t10 = dot(_pad_cb1[5].xyz, t8);
         	float t11 = dot(_pad_cb1[6].xyz, t8);
@@ -288,7 +288,7 @@ SubShader
         	float t17 = 0.5 * (_pad_cb2[20].w * t14.w + t16.w);
         	o.sv_position = _pad_cb2[20] * t14.w + t16;
         	o.texcoord = i.texcoord.xy * _uCB0_12.xy + _uCB0_12.zw;
-        	o.texcoord1 = normalize(float3(t9, t10, t11));
+        	o.texcoord1 = normalize(float3(t9,t10.xy));
         	o.texcoord2 = mul(t13, (float4x3)unity_ObjectToWorld);
         	o.texcoord3 = float4(t17 + 0.5 * (_pad_cb2[20].x * t14.w + t16.x), t17 + 0.5 * (_pad_cb2[20].y * t14.w + t16.y) * _pad_cb0[5].x, _pad_cb2[20].zw * t14.w + t16.zw);
         	o.texcoord4 = _uCB0_4.xyz * t15.x + t15.y * _uCB0_5.xyz + _uCB0_6.xyz * t15.z + _uCB0_7.xyz * t15.w;

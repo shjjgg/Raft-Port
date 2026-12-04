@@ -148,21 +148,72 @@ def _member_types(text):
     return d
 
 
-def _expr_vlen(expr, dm, mem):
-    """粗略判断表达式结果的分量数：够用即可，宁可判大不判小。"""
-    e = expr.strip()
-    if e.startswith("float4") or e.startswith("half4") or ".Sample" in e or ".Load" in e:
-        return 4
-    m = re.match(r"([A-Za-z_]\w*)\.(\w+)", e)
-    if m and m.group(1) in ("i", "o", "IN", "OUT") and m.group(2) in mem:
-        return mem[m.group(2)]
-    m = re.match(r"([A-Za-z_]\w*)", e)
+_SWZ = {"x":1,"y":1,"z":1,"w":1,"r":1,"g":1,"b":1,"a":1}
+
+
+def _atom_vlen(a, dm, mem):
+    """单个原子的分量数：先认 swizzle 的实际长度，再看变量声明，未知返 0。"""
+    a = a.strip()
+    while a.startswith("(") and a.endswith(")"):
+        a = a[1:-1].strip()
+    m = re.match(r"([A-Za-z_]\w*(?:\[\d+\])?)\.([xyzwrgba]+)$", a)
     if m:
-        nm = m.group(1)
-        if nm.startswith("unity_") or nm.startswith("_pad_cb"):
-            return 4
-        return dm.get(nm, 4)
-    return 4
+        return len(m.group(2))   # .xyzz 是 4，即便变量本身是 float3
+    m = re.match(r"(?:i|o|IN|OUT)\.(\w+)$", a)
+    if m and m.group(1) in mem:
+        return mem[m.group(1)]
+    m = re.match(r"(?:float|half)([1-4])\s*\(", a)
+    if m:
+        return int(m.group(1))
+    m = re.match(r"([A-Za-z_]\w*)\.Sample", a)
+    if m:
+        return 4
+    m = re.fullmatch(r"[A-Za-z_]\w*", a)
+    if m:
+        n = m.group(0)
+        if n in mem:
+            return mem[n]
+        if n in dm:
+            return dm[n]
+        return 0
+    return 0
+
+
+def _expr_vlen(expr, dm, mem):
+    """判断表达式分量数。全部原子已知时才给值，否则返回 4（判大不判小）。
+
+    关键：swizzle 必须按字面长度算。t7 声明是 float3，但 t7.xyzz 是 float4，
+    早期版本按声明返回 3，于是 float4(t7.xyzz * t7.yzzx) 被再补一个 0，
+    变成 5 参构造 —— Grass L127 / Mountains L152 的新报错就是这么来的。
+    """
+    e = expr.strip()
+    while e.startswith("(") and e.endswith(")"):
+        e = e[1:-1].strip()
+    # 顶层三元/选择表达式：只看 then/else 两支
+    if "?" in e and ":" in e:
+        a, rest = e.split("?", 1)
+        t, f = rest.rsplit(":", 1)
+        x, y = _expr_vlen(t, dm, mem), _expr_vlen(f, dm, mem)
+        return max(x, y)
+    # 顶层二元 + - * /（按优先级从低到高，找最外层最后一次切分）
+    for ops in (("+", "-"), ("*", "/")):
+        depth = 0
+        cut = -1
+        for i, ch in enumerate(e):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            elif depth == 0 and ch in ops and i > 0:
+                cut = i
+        if cut > 0:
+            x = _expr_vlen(e[:cut], dm, mem)
+            y = _expr_vlen(e[cut + 1:], dm, mem)
+            if x == 0 or y == 0:
+                return 4
+            return max(x, y)
+    n = _atom_vlen(e, dm, mem)
+    return n if n else 4
 
 
 def _split_args(s):
@@ -181,16 +232,13 @@ def _split_args(s):
     return parts
 
 
-def fix_numeric_ctor(text, dm, mem=None):
+def fix_numeric_ctor(text, dm=None):
     """floatN(...) 实参分量和超过 N 时按 xyzw 顺序截断。
 
-    反编译器丢 swizzle 后会出现 float4 变量与标量一起塞进 float3 的写法，
-    例如 GrassPlot 的 float3(t0, t18)：t0 是 float4，4+1=5 项，
-    直接 incorrect number of arguments to numeric-type constructor。
-    这里贪心取到 N 为止，超额项截成对应长度的 swizzle、后面的丢弃。
+    只有全部实参都能判出分量数时才动手；任一实参未知直接跳过，
+    避免 r81 那种把合法 float2(a, b) 全砸掉的误伤。
     """
-    if mem is None:
-        mem = _member_types(text)
+    mem = _member_types(text)
     out, i, n = [], 0, len(text)
     pat = re.compile(r"\b(float|half)([1-4])\s*\(")
     while True:
@@ -214,8 +262,19 @@ def fix_numeric_ctor(text, dm, mem=None):
             continue
         N = int(m.group(2))
         parts = _split_args(text[start + 1:j])
-        lens = [_expr_vlen(x, dm, mem) for x in parts]
-        if sum(lens) <= N or len(parts) < 2:
+        if len(parts) < 2:
+            out.append(text[i:j + 1])
+            i = j + 1
+            continue
+        lens = []
+        for x in parts:
+            # 实参未知时按 0 标记，只要有一个 0 就整体放弃这条
+            a = _atom_vlen(x, dm or {}, mem)
+            if a == 0:
+                lens = None
+                break
+            lens.append(a)
+        if lens is None or sum(lens) <= N:
             out.append(text[i:j + 1])
             i = j + 1
             continue
@@ -236,27 +295,25 @@ def fix_numeric_ctor(text, dm, mem=None):
 
 
 def fix_tex_elem(text):
-    """Texture2DArray<float> 去掉 <float>。
+    """Texture2DArray<floatN> 去掉尖括号。
 
-    反编译器把带单分量元素类型的纹理原样保留，但 MicroSplat 里 _t4 实际是
-    float4 的 Texture2DArray，写成 <float> 后 SampleGrad 返回 float，
-    后面 .wyxz 立刻报 invalid subscript。
+    反编译器保留单分量元素类型，但 MicroSplat 的 _t4 实际是 float4 的
+    Texture2DArray，写成 <float> 后 SampleGrad 返回 float，
+    紧跟 .wyxz 立刻 invalid subscript。
     """
     return re.sub(r"\b(Texture(?:2D|3D|Cube)(?:Array)?)<float[1-4]?>\s+",
                   lambda m: m.group(1) + " ", text)
 
 
 def fix_cbarr(text, prologue):
-    """cbuffer 数组被当成标量取分量时补 [0]。
+    """cbuffer 数组被当标量取分量时补 [0]。
 
     _pad_cb3 声明是 float4 _pad_cb3[64]，反编译却写出 _pad_cb3.x，
-    对数组取 swizzle 直接 invalid subscript 'x'。只替换紧跟 . 的裸名，
-    _pad_cb3[17].xyz 这种本来就带下标的不会被碰。
+    对数组取 swizzle 直接 invalid subscript 'x'。只替换紧跟 . 的裸名。
     """
     names = re.findall(r"(?m)^[ \t]*float4[ \t]+(\w+)\[", prologue)
     for n in names:
         text = re.sub(r"\b%s\." % re.escape(n), n + "[0].", text)
-    # _pad_cbN 是合成的 float4 数组，任何裸 swizzle 都是数组误用，直接补 [0]
     text = re.sub(r"\b(_pad_cb\d+)\.", r"\1[0].", text)
     return text
 
@@ -264,9 +321,8 @@ def fix_cbarr(text, prologue):
 def pad_decl_init(text, dm, mem=None):
     """声明 float4 变量时右值是窄表达式，整式包 float4(..., 0)。
 
-    Grass 的 float4 t24 = _t1.SampleLevel(...) 与 t19 = t9 交替出现，
-    前者是「声明 + 初始化」，pad_wide_assign 的正则只认裸赋值 X = ...，
-    所以这一类一直漏掉。
+    Grass 的 float4 t24 = ... 与 t19 = t9 交替出现，前者是「声明+初始化」，
+    pad_wide_assign 的正则只认裸赋值，所以这一类会漏。
     """
     if mem is None:
         mem = _member_types(text)
@@ -599,12 +655,8 @@ def prepare(raw_vs, raw_ps, props=None):
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
     prologue = fix_cbarr(fix_tex_elem(prologue), prologue)
     mem = _member_types(prologue + "\n" + vs + "\n" + ps)
-    # fix_numeric_ctor 会让 errors 20 -> 215：_expr_vlen 对不认识的实参兜底返回 4，
-    # 于是大量合法 floatN(a, b) 被判成分量和超标而截断。规则停用，待改成
-    # 「只有实参全是已知标量/向量时才判定」再启用。
-    # prologue = fix_numeric_ctor(prologue, dm)
-    # vs = fix_numeric_ctor(vs, dm, mem)
-    # ps = fix_numeric_ctor(ps, dm, mem)
+    vs = fix_numeric_ctor(vs, dm)
+    ps = fix_numeric_ctor(ps, dm)
     vs = fix_tex_elem(vs)
     ps = fix_tex_elem(ps)
     vs = fix_cbarr(vs, prologue)

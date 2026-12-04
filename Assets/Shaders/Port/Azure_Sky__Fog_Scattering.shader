@@ -119,7 +119,7 @@ SubShader
         		float t16 = saturate(500 * _uCB0_13.y / abs(_uCB0_8.w));
         		float3 t17 = _uCB0_15.xyz + _uCB0_16.xyz;
         		t5 = float4(t14 * (t7 / t17 * _uCB0_8.z), 0);
-        		t6 = float4(t16 * (t14 * ((t7 * t15 + t4 * (t16 * (t15 * (t8 * (_uCB0_7.z * _uCB0_16.xyz) * _uCB0_19.xyz)))) / t17 * _uCB0_7.w)), 0, 0);
+        		t6 = float4(t16 * (t14 * ((t7 * t15 + t4 * (t16 * (t15 * (t8 * (_uCB0_7.z * _uCB0_16.xyz) * _uCB0_19.xyz)))) / t17 * _uCB0_7.w)), 0);
         	} else {
         		float3 t18 = (0.5 * t3 * t3 + 2) * (_uCB0_7.y * _uCB0_15.xyz) * _uCB0_18.xyz;
         		float t19 = _uCB0_17.x / pow(-_uCB0_17.z * t3 + _uCB0_17.y, 1.5);
@@ -131,7 +131,7 @@ SubShader
         		float2 t25 = _uCB0_12.xy / t24;
         		float3 t26 = 1 - exp2(-1.44269502 * (_uCB0_15.xyz * t25.x + t25.y * _uCB0_16.xyz));
         		t5 = float4(t26 * (t18 / t21 * _uCB0_8.z), 0);
-        		t6 = float4(t20 * (t26 * ((t20 * (t19 * (_uCB0_7.z * _uCB0_16.xyz) * _uCB0_19.xyz) * t4 + t18) / t21 * _uCB0_7.w)), 0, 0);
+        		t6 = float4(t20 * (t26 * ((t20 * (t19 * (_uCB0_7.z * _uCB0_16.xyz) * _uCB0_19.xyz) * t4 + t18) / t21 * _uCB0_7.w)), 0);
         	}
         	float t27 = 1 - saturate((_uCB0_38.y * _pad_cb0[4].x + _uCB0_39.y * _pad_cb0[4].y + _uCB0_40.y * _pad_cb0[4].z + t1.w * i.texcoord1.y - _uCB0_11.y) / (_uCB0_11.y + _uCB0_11.z));
         	float t28 = saturate(smoothstep(0, 1, 1 / (1.25 + _uCB0_9.z) * (t1.w * _pad_cb0[5].z / _uCB0_10.x + _uCB0_9.z)) * _uCB0_9.w + smoothstep(0, 1, (t1.w * _pad_cb0[5].z / _uCB0_11.x + _uCB0_10.z) * (1 / (1.25 + _uCB0_10.z))) * (t27 * t27) * _uCB0_10.w);

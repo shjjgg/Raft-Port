@@ -120,7 +120,7 @@ SubShader
         	float t5 = t1 * -sin(_pad_cb0[4].z) + t0 * cos(_pad_cb0[4].z);
         	float t6 = saturate(500 * _pad_cb0[5].z / abs(_pad_cb0[2].x));
         	float3 t7 = normalize(float3(t1 * cos(_pad_cb0[4].z) + t0 * sin(_pad_cb0[4].z), t2 * _pad_cb0[4].y, t5));
-        	float t8 = dot(_pad_cb0[5].yzw, float3(t1, t2, t0));
+        	float t8 = dot(_pad_cb0[5].yzw, float3(t1,t2.xy));
         	o.sv_position = _pad_cb3[17] * t10.x + t10.y * _pad_cb3[18] + _pad_cb3[19] * t10.z + _pad_cb3[20] * t10.w;
         	o.texcoord1 = 2 * (_pad_cb0[18].xyz * position.x + position.y * _pad_cb0[19].xyz + _pad_cb0[20].xyz * position.z) * _pad_cb0[2].y;
         	o.texcoord2 = float3(-1.5, 1.5, 1.5) * ((_pad_cb0[22].xyz * position.x + position.y * _pad_cb0[23].xyz + _pad_cb0[24].xyz * position.z) * _pad_cb0[2].z);
@@ -139,7 +139,7 @@ SubShader
         		float t21 = _pad_cb0[9].x / pow(-_pad_cb0[9].z * t8 + _pad_cb0[9].y, 1.5);
         		t13 = exp2(-1.44269502 * (_pad_cb0[7].xyz * t18 + t19 * _pad_cb0[8].xyz));
         		t14 = (1 - t13) * (t20 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w);
-        		t15 = float4(t6 * ((1 - t13) * ((t20 * lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) + t6 * (lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) * (t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz))) / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _Azure_Scattering)), 0, 0);
+        		t15 = t6 * ((1 - t13) * ((t20 * lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) + t6 * (lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) * (t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz))) / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _Azure_Scattering));
         	} else {
         		float t22 = sqrt(1 - abs(t2)) * (((-0.0187292993 * abs(t2) + 0.0742610022) * abs(t2) - 0.212114394) * abs(t2) + 1.57072878);
         		float t23 = 0.150000006 * pow(93.8850021 - 180 * t22 / _pad_cb0[1].y, -1.25300002) + cos(t22);
@@ -150,15 +150,15 @@ SubShader
         		float3 t28 = _pad_cb0[7].xyz + _pad_cb0[8].xyz;
         		t13 = exp2(-1.44269502 * (_pad_cb0[7].xyz * t24 + t25 * _pad_cb0[8].xyz));
         		t14 = (1 - t13) * (t26 / t28 * _pad_cb0[1].w);
-        		t15 = float4(t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13)), 0, 0);
+        		t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));
         	}
         	float t29 = t1 * -_pad_cb0[6].x + t2 * -_pad_cb0[6].y + t0 * -_pad_cb0[6].z + 1;
         	float t30 = 1 / (t29 * _pad_cb0[2].w + 1);
         	float t31 = 1 / (200 * t29 + _pad_cb0[3].x);
-        	o.texcoord = float3(t1, t2, t0);
+        	o.texcoord = float3(t1,t2.xy);
         	o.texcoord5 = t7;
         	o.color = float4(t14 + t15 + (t30 * _pad_cb0[15].xyz + t31 * _pad_cb0[14].xyz) * saturate(500 * _pad_cb0[6].y / abs(_pad_cb0[2].x)), t13.z * saturate(1000 * t2));
-        	o.color1 = float4(t13, t8);
+        	o.color1 = float4(t13);
         
         	return o;
         }
@@ -194,12 +194,12 @@ SubShader
         	float3 t18 = _t1.Sample(sampler_t1, i.texcoord1.xy + 0.5).xyz;
         	float3 t19 = t18 * _pad_cb0[13].xyz * _pad_cb0[1].x;
         	float4 t20 = _t2.Sample(sampler_t2, i.texcoord2.xy + 0.5);
-        	float4 t21 = float4(t17 * t20, 0, 0);
+        	float4 t21 = t17 * t20;
         	float t22 = dot((float2)t16, (float2)t21.w);
         	float t23 = -t20.w * t17 + 1;
         	float t24 = _t3.Sample(sampler_t3, i.texcoord4).x;
         	float4 t25 = _t4.Sample(sampler_t4, i.texcoord3);
-        	float4 t26 = float4(t1 * float4(saturate(i.color1.w) * i.color1.z, t22 * t21.xyz * _pad_cb0[14].xyz * i.color.www), 0, 0);
+        	float4 t26 = t1 * float4(saturate(i.color1.w) * i.color1.z, t22 * t21.xyz * _pad_cb0[14].xyz * i.color.www);
         	return float4(lerp(pow(max(1 - exp((t19 * t19 * t26.x + i.color.xyz + t23 * ((t25.xyz * t25.w * (2 * t24) + pow(t25.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[10].xyz) * i.color.w * _pad_cb0[3].y * t1 + (t15 ? t26.yzw : 0)) * -_pad_cb0[1].z), 0), 2.20000005), t0.xyz, t0.w), 1);
         }
         

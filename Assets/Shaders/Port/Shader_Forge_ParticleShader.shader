@@ -83,7 +83,7 @@ SubShader
         	o.sv_position = _pad_cb2[20] * t3.w + t4;
         	o.texcoord = i.texcoord;
         	o.texcoord1 = mul(i.position, unity_ObjectToWorld);
-        	o.texcoord2 = normalize(float3(t0, t1, t2));
+        	o.texcoord2 = normalize(float3(t0,t1));
         	o.color = i.color;
         	o.texcoord3 = float4(t5 + 0.5 * (_pad_cb2[20].x * t3.w + t4.x), t5 + 0.5 * (_pad_cb2[20].y * t3.w + t4.y) * _pad_cb0[5].x, -(_pad_cb2[9].z * t3.x + t3.y * _pad_cb2[10].z + _pad_cb2[11].z * t3.z + _pad_cb2[12].z * t3.w), _pad_cb2[20].w * t3.w + t4.w);
         

@@ -107,7 +107,7 @@ SubShader
         		float3 t14 = exp2(-1.44269502 * (_pad_cb0[8].xyz * t12 + t13 * _pad_cb0[9].xyz));
         		float t15 = 1 - t14.y;
         		float t16 = lerp(t14.y, t15, t8);
-        		t3 = float4(t14.xz, 0);
+        		t3 = float4(t14.xz, 0, 0);
         		t4 = float4(float3(1 - t3.x, t15, 1 - t3.y) * (t6 / (_pad_cb0[8].xyz + _pad_cb0[9].xyz) * _pad_cb0[1].w), 0);
         		t5 = t2.y * float3((1 - t3.x) * ((t6.x * lerp(t3.x, 1 - t3.x, t8) + t2.y * (lerp(t3.x, 1 - t3.x, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[9].x) * _pad_cb0[13].x))) / (_pad_cb0[8].x + _pad_cb0[9].x) * _Azure_Scattering), t15 * ((t6.y * t16 + t2.y * (t16 * (t7 * (_Azure_Pi14 * _pad_cb0[9].y) * _pad_cb0[13].y))) / (_pad_cb0[8].y + _pad_cb0[9].y) * _Azure_Scattering), (1 - t3.y) * ((t6.z * lerp(t3.y, 1 - t3.y, t8) + t2.y * (lerp(t3.y, 1 - t3.y, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[9].z) * _pad_cb0[13].z))) / (_pad_cb0[8].z + _pad_cb0[9].z) * _Azure_Scattering));
         	} else {
@@ -145,7 +145,7 @@ SubShader
         	float t44 = abs(t0.y);
         	float t45 = ((-0.0187292993 * t44 + 0.0742610022) * t44 - 0.212114394) * t44 + 1.57072878;
         	float4 t46 = _t1.Sample(sampler_t1, i.texcoord[2].xy + 0.5);
-        	float4 t47 = float4(t2.x * t46, 0);
+        	float4 t47 = t2.x * t46;
         	float t48 = dot((float2)t40, (float2)t47.w);
         	float t49 = -t46.w * t2.x + 1;
         	float t50 = _t2.Sample(sampler_t2, i.texcoord[4]).x;

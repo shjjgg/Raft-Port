@@ -75,7 +75,7 @@ SubShader
         {
         	float t0 = step(0.5, i.texcoord1.y);
         	float t1 = step(0.5, i.texcoord1.x);
-        	float3 t2 = _t0.Sample(sampler_t0, float2(t1, t0)).xyz;
+        	float3 t2 = _t0.Sample(sampler_t0, float2(t1,t0.x)).xyz;
         	float t3 = sqrt(length(6.28318548 * ((frac(i.texcoord + 0.5) - 0.5) * (t2.z * _pad_cb0[2].zw))) * _pad_cb0[2].y) * _pad_cb0[2].x;
         	float t4 = sin(t3);
         	float t5 = cos(t3);

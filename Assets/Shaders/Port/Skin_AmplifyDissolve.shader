@@ -166,7 +166,7 @@ SubShader
         		float3 t4 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t5 = max(0.25 * t4.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
         		float2 t6 = t4.yz * _pad_cb4[5].yz;
-        		t3 = _t7.Sample(sampler_t7, float3(t5, t6));
+        		t3 = _t7.Sample(sampler_t7, float3(t5,t6.xy));
         	} else {
         		t3 = 1;
         	}
@@ -184,7 +184,7 @@ SubShader
         	float3 t20 = _t1.Sample(sampler_t1, t10).xyw;
         	float2 t21 = 2 * float2(t20.x * t20.z, t20.y) - 1;
         	float t22 = sqrt(1 - min(dot(t21, t21), 1));
-        	float4 t23 = float4(t17.y < t17.x ? float4(0, 1, -1, 0) : float4(1, 0, 0, -1), 0, 0);
+        	float4 t23 = t17.y < t17.x ? float4(0, 1, -1, 0) : float4(1, 0, 0, -1);
         	float2 t24 = t17 + 0.211324871 + t23.zw;
         	float3 t25 = max(0.5 - float3(dot(t17, t17), dot(t24, t24), dot(t18, t18)), 0);
         	float3 t26 = t25 * t25;

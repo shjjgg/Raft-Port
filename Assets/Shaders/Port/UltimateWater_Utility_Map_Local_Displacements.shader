@@ -61,7 +61,7 @@ SubShader
         
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
-        	float4 t3 = float4(t0.xzxz + _pad_cb0[11].xzxz, 0);
+        	float4 t3 = t0.xzxz + _pad_cb0[11].xzxz;
         	float t4 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;
@@ -150,7 +150,7 @@ SubShader
         
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
-        	float4 t3 = float4(t0.xzxz + _pad_cb0[11].xzxz, 0);
+        	float4 t3 = t0.xzxz + _pad_cb0[11].xzxz;
         	float t4 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;
@@ -240,7 +240,7 @@ SubShader
         
         	float4 t0 = _pad_cb1[0] * position.x + position.y * _pad_cb1[1] + _pad_cb1[2] * position.z + _pad_cb1[3] * position.w;
         	float2 t1 = t0.xz + _pad_cb0[11].xz;
-        	float4 t2 = float4(t1.xyxy * _pad_cb0[8].wwyy, 0, 0);
+        	float4 t2 = t1.xyxy * _pad_cb0[8].wwyy;
         	float2 t3 = t1 * _pad_cb0[8].x;
         	float2 t4 = (t0.xz + _pad_cb0[11].xz) * _pad_cb0[8].z;
         	float3 t5 = _t0.SampleLevel(sampler_t0, t3, 0).xyz;

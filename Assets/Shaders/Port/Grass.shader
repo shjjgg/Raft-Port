@@ -121,10 +121,10 @@ SubShader
         	float t3 = dot(_uCB3_6.xyz, i.normal);
         	float t4 = _t0.SampleLevel(sampler_t0, 1.20000005 * (_pad_cb0[4].y * _Time.y) + t0 * _pad_cb0[4].x, 0).x;
         	float t5 = _t0.SampleLevel(sampler_t0, t0 * _pad_cb0[4].x + _pad_cb0[4].y * _Time.y, 0).x;
-        	float2 t6 = float2(t5, t4) * i.color.x * _pad_cb0[4].z + i.position.xz;
-        	float3 t7 = normalize(float3(t1, t2, t3));
+        	float2 t6 = float2(t5.xy) * i.color.x * _pad_cb0[4].z + i.position.xz;
+        	float3 t7 = normalize(float3(t1,t2.xy));
         	float t8 = t7.x * t7.x - t7.y * t7.y;
-        	float4 t9 = float4(t7.xyzz * t7.yzzx, 0);
+        	float4 t9 = t7.xyzz * t7.yzzx;
         	float4 t10 = _uCB3_0 * t6.x + i.position.y * _uCB3_1;
         	float3 t11 = _uCB3_2.xyz * t6.y + t10.xyz;
         	float4 t12 = float4(t11, _uCB3_2.w * t6.y + t10.w) + _uCB3_3;
@@ -151,7 +151,7 @@ SubShader
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t6 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t7 = max(0.25 * t6.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t5 = _t3.Sample(sampler_t3, float3(t7, t6.yz));
+        		t5 = _t3.Sample(sampler_t3, float3(t7));
         	} else {
         		t5 = 1;
         	}
@@ -293,12 +293,12 @@ SubShader
         	float2 t3 = unity_ObjectToWorld[0].xz * i.position.x + unity_ObjectToWorld[1].xz * i.position.y + unity_ObjectToWorld[2].xz * i.position.z + unity_ObjectToWorld[3].xz * i.position.w;
         	float t4 = _t0.SampleLevel(sampler_t0, 1.20000005 * (_uCB0_8.y * _Time.y) + t3 * _uCB0_8.x, 0).x;
         	float t5 = _t0.SampleLevel(sampler_t0, t3 * _uCB0_8.x + _uCB0_8.y * _Time.y, 0).x;
-        	float2 t6 = float2(t5, t4) * i.color.x * _uCB0_8.z + i.position.xz;
+        	float2 t6 = float2(t5.xy) * i.color.x * _uCB0_8.z + i.position.xz;
         	float4 t7 = mul(float4(t6.x, i.position.y, t6.y, 1), unity_ObjectToWorld);
         	float4 t8 = mul(float4(t6.x, i.position.y, t6.y, i.position.w), unity_ObjectToWorld);
         	o.sv_position = _pad_cb2[17] * t7.x + t7.y * _pad_cb2[18] + _pad_cb2[19] * t7.z + _pad_cb2[20] * t7.w;
         	o.texcoord = i.texcoord.xy * _uCB0_12.xy + _uCB0_12.zw;
-        	o.texcoord1 = normalize(float3(t0, t1, t2));
+        	o.texcoord1 = normalize(float3(t0));
         	o.texcoord2 = mul(float4(t6.x, i.position.y, t6.y, i.position.w), (float4x3)unity_ObjectToWorld);
         	o.texcoord3 = _uCB0_4.xyz * t8.x + t8.y * _uCB0_5.xyz + _uCB0_6.xyz * t8.z + _uCB0_7.xyz * t8.w;
         	o.texcoord4 = 0;
@@ -445,8 +445,8 @@ SubShader
         	float t3 = dot(_uCB3_6.xyz, i.normal);
         	float t4 = _t0.SampleLevel(sampler_t0, 1.20000005 * (_pad_cb0[4].y * _Time.y) + t0 * _pad_cb0[4].x, 0).x;
         	float t5 = _t0.SampleLevel(sampler_t0, t0 * _pad_cb0[4].x + _pad_cb0[4].y * _Time.y, 0).x;
-        	float2 t6 = float4(float2(t5, t4) * i.color.x * _pad_cb0[4].z + i.position.xz, 0, 0);
-        	float3 t7 = normalize(float3(t1, t2, t3));
+        	float2 t6 = float4(float2(t5) * i.color.x * _pad_cb0[4].z + i.position.xz, 0, 0);
+        	float3 t7 = normalize(float3(t1));
         	float t8 = t7.x * t7.x - t7.y * t7.y;
         	float4 t9 = t7.xyzz * t7.yzzx;
         	float4 t10 = _uCB3_0 * t6.x + i.position.y * _uCB3_1;

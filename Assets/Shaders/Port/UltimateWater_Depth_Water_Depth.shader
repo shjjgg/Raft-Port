@@ -79,7 +79,7 @@ SubShader
         	float4 t9;
         	if (t1.x >= 0.0500000007) {
         		float3 t10 = _t0.SampleLevel(sampler_t0, t6.xy, t7.x).xyz;
-        		t9 = t1.x * t10;
+        		t9 = float4(t1.x * t10, 0);
         	} else {
         		t9 = 0;
         	}
@@ -106,7 +106,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t0 = float4(i.texcoord1.xzxz + _uCB0_11.xzxz, 0);
+        	float4 t0 = i.texcoord1.xzxz + _uCB0_11.xzxz;
         	float4 t1 = t0.zwzw * _uCB0_8.xxyy;
         	float4 t2 = t0 * _uCB0_8.zzww;
         	float2 t3 = 0;
@@ -119,7 +119,7 @@ SubShader
         		t1 = t1 - t3.xyxy * _uCB0_8.xxyy;
         		t2 = t2 - t3.xyxy * _uCB0_8.zzww;
         	}
-        	float4 t9 = float4(_t0.SampleLevel(sampler_t0, t1.xy, 0).y, _t1.SampleLevel(sampler_t1, t1.zw, 0).y, _t2.SampleLevel(sampler_t2, t2.xy, 0).y, _t3.SampleLevel(sampler_t3, t2.zw, 0).y);
+        	float4 t9 = float4(_t0.SampleLevel(sampler_t0, t1.xy, 0).y);
         	if (t9.x + t9.y + t9.z + t9.w + _uCB0_11.y + 0.0399999991 < i.texcoord1.y) {
         		discard;
         	}
@@ -180,7 +180,7 @@ SubShader
         
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
-        	float4 t3 = float4(t0.xzxz + _pad_cb0[11].xzxz, 0);
+        	float4 t3 = t0.xzxz + _pad_cb0[11].xzxz;
         	float t4 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;

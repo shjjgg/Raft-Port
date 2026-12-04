@@ -262,7 +262,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	return float4(_t0.Sample(sampler_t0, i.texcoord).xy, _t0.Sample(sampler_t0, i.texcoord1).xy);
+        	return float4(_t0.Sample(sampler_t0, i.texcoord).xy);
         }
         
         ENDHLSL

@@ -380,7 +380,7 @@ SubShader
         	float t1 = 1 / length(t0);
         	float3 t13 = t0 * t1;
         	float3 t14 = normalize(_pad_cb0[4].xyz - i.texcoord4);
-        	float2 t2 = 2 * float2(_t0.Sample(sampler_t0, t4).x * _t0.Sample(sampler_t0, t4).w, _t0.Sample(sampler_t0, t4).y) - 1;
+        	float2 t2 = 2 * float2(_t0.Sample(sampler_t0, t4).x * _t0.Sample(sampler_t0, t4).w.xy) - 1;
         	float t15 = sqrt(1 - min(dot(t2, t2), 1));
         	float3 t16 = lerp(t5, t9.x * (t11 * (saturate(abs(6 * frac(t12 + float3(1.10000002, 0.766666710, 0.433333337)) - 3) - 1) - 1) + 1), _uCB0_12.x);
         	float2 t17 = _t2.Sample(sampler_t2, i.texcoord * _uCB0_8.xy + _uCB0_8.zw).xw;

@@ -125,7 +125,7 @@ SubShader
         	float2 t3 = i.texcoord * _pad_cb0[4].xy + _pad_cb0[4].zw;
         	float3 t4 = _t1.Sample(sampler_t1, i.texcoord * _pad_cb0[5].xy + _pad_cb0[5].zw).xyz;
         	float3 t1 = _pad_cb1[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
-        	float2 t0 = 2 * float2(_t0.Sample(sampler_t0, t3).x * _t0.Sample(sampler_t0, t3).w, _t0.Sample(sampler_t0, t3).y) - 1;
+        	float2 t0 = 2 * float2(_t0.Sample(sampler_t0, t3).x * _t0.Sample(sampler_t0, t3).w.xy) - 1;
         	float t5 = sqrt(1 - min(dot(t0, t0), 1));
         	float3 t6 = t4 * _pad_cb0[6].xyz;
         	float t7 = _t2.Sample(sampler_t2, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).x;
@@ -140,14 +140,14 @@ SubShader
         	} else {
         		t9 = 1;
         	}
-        	float t13 = dot(i.texcoord1.xyz, float3(t0, t5));
-        	float t14 = dot(i.texcoord2.xyz, float3(t0, t5));
-        	float t15 = dot(i.texcoord3.xyz, float3(t0, t5));
+        	float t13 = dot(i.texcoord1.xyz, float3(t0.xyz));
+        	float t14 = dot(i.texcoord2.xyz, float3(t0.xyz));
+        	float t15 = dot(i.texcoord3.xyz, float3(t0.xyz));
         	float t16 = saturate(dot(_pad_cb2[46], t9));
         	t0 = normalize(float3(t13, t14, t15)).xy;
         	t5 = normalize(float3(t13, t14, t15)).z;
         	t9.xyz = t16 * _pad_cb0[2].xyz;
-        	float3 t17 = reflect(-t8, float3(t0, t5));
+        	float3 t17 = reflect(-t8, float3(t0.xyz));
         	float t18 = -t7 * _pad_cb0[8].x + 1;
         	float4 t19;
         	if (_pad_cb3[2].w > 0) {
@@ -172,12 +172,12 @@ SubShader
         		float t30 = pow(_pad_cb3[7].w * (t29.w - 1) + 1, _pad_cb3[7].y) * _pad_cb3[7].x;
         		t26 = lerp(t29.xyz * t30, t23 * t25, _pad_cb3[1].w);
         	}
-        	float t31 = dot(float3(t0, t5), t8);
+        	float t31 = dot(float3(t0.xyz), t8);
         	float t32 = 1 - abs(t31);
         	float t33 = t32 * t32;
         	float t34 = t32 * (t33 * t33);
         	float t35 = t34 * (saturate(t7 * _pad_cb0[8].x + 0.0400000215) - 0.0399999991) + 0.0399999991;
-        	float t36 = saturate(dot(_WorldSpaceLightPos0.xyz, float3(t0, t5)));
+        	float t36 = saturate(dot(_WorldSpaceLightPos0.xyz, float3(t0.xyz)));
         	float t37 = 1 - t36;
         	float t38 = t37 * t37;
         	float t39 = max(t18 * t18, 0.00200000009);
@@ -191,7 +191,7 @@ SubShader
         	float t47 = 1 - t43;
         	float t48 = t47 * t47;
         	float t49 = 0.959999979 * (t47 * (t48 * t48)) + 0.0399999991;
-        	float t50 = saturate(dot(float3(t0, t5), t42));
+        	float t50 = saturate(dot(float3(t0.xyz), t42));
         	float t51 = (t50 * (t39 * t39) - t50) * t50 + 1;
         	float t52 = max(t36 * (3.14159274 * (0.5 / (t36 * lerp(t39, 1, abs(t31)) + abs(t31) * lerp(t39, 1, t36) + 0.00000999999975) * (0.318309873 * (t39 * t39) / (t51 * t51 + 0.000000100000001)))), 0);
         	return float4(0.959999979 * t6 * (t46 * t9.xyz) + t49 * (t9.xyz * t52) + t26 * t40 * t35, 1);
@@ -305,7 +305,7 @@ SubShader
         	float t1 = 1 / length(t0);
         	float3 t5 = t0 * t1;
         	float3 t6 = normalize(_pad_cb1[4].xyz - i.texcoord4);
-        	float2 t2 = 2 * float2(_t0.Sample(sampler_t0, t3).x * _t0.Sample(sampler_t0, t3).w, _t0.Sample(sampler_t0, t3).y) - 1;
+        	float2 t2 = 2 * float2(_t0.Sample(sampler_t0, t3).x * _t0.Sample(sampler_t0, t3).w.xy) - 1;
         	float t7 = sqrt(1 - min(dot(t2, t2), 1));
         	float3 t8 = t4 * _pad_cb0[10].xyz;
         	float4 t9 = float4(_t2.Sample(sampler_t2, i.texcoord * _pad_cb0[11].xy + _pad_cb0[11].zw).x, _pad_cb0[4].xyz * i.texcoord4.x + i.texcoord4.y * _pad_cb0[5].xyz + _pad_cb0[6].xyz * i.texcoord4.z + _pad_cb0[7].xyz);
@@ -441,7 +441,7 @@ SubShader
         	float t4 = i.texcoord1.x * t2.x + i.texcoord1.y * t2.y + i.texcoord1.z * t3;
         	float t5 = i.texcoord2.x * t2.x + i.texcoord2.y * t2.y + i.texcoord2.z * t3;
         	float t6 = i.texcoord3.x * t2.x + i.texcoord3.y * t2.y + i.texcoord3.z * t3;
-        	float3 t7 = normalize(float3(t4, t5, t6));
+        	float3 t7 = normalize(float3(t4));
         	float3 t8 = _t1.Sample(sampler_t1, i.texcoord * _pad_cb0[5].xy + _pad_cb0[5].zw).xyz;
         	float t9 = _t2.Sample(sampler_t2, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).x;
         	o.sv_target = float4(0.959999979 * (t8 * _pad_cb0[6].xyz), 1);
