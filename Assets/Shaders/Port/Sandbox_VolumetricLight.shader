@@ -54,7 +54,7 @@ SubShader
         	float4 t0 = _pad_cb0[15] * position.x + position.y * _pad_cb0[16] + _pad_cb0[17] * position.z;
         	float t1 = 0.5 * (_pad_cb0[18].w * position.w + t0.w);
         	o.sv_position = _pad_cb0[18] * position.w + t0;
-        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x),t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x,_pad_cb0[18].zw * position.w + t0.zw.xy);
+        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x), t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x, _pad_cb0[18].zw * position.w + t0.zw);
         	o.texcoord1 = mul(position, (float4x3)unity_ObjectToWorld);
         
         	return o;
@@ -108,7 +108,7 @@ SubShader
         	float4 t0 = _pad_cb0[15] * position.x + position.y * _pad_cb0[16] + _pad_cb0[17] * position.z;
         	float t1 = 0.5 * (_pad_cb0[18].w * position.w + t0.w);
         	o.sv_position = _pad_cb0[18] * position.w + t0;
-        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x),t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x,_pad_cb0[18].zw * position.w + t0.zw.xy);
+        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x), t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x, _pad_cb0[18].zw * position.w + t0.zw);
         	o.texcoord1 = mul(position, (float4x3)unity_ObjectToWorld);
         
         	return o;
@@ -161,7 +161,7 @@ SubShader
         	float4 t0 = _pad_cb0[15] * position.x + position.y * _pad_cb0[16] + _pad_cb0[17] * position.z;
         	float t1 = 0.5 * (_pad_cb0[18].w * position.w + t0.w);
         	o.sv_position = _pad_cb0[18] * position.w + t0;
-        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x),t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x,_pad_cb0[18].zw * position.w + t0.zw.xy);
+        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x), t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x, _pad_cb0[18].zw * position.w + t0.zw);
         	o.texcoord1 = mul(position, (float4x3)unity_ObjectToWorld);
         
         	return o;
@@ -214,7 +214,7 @@ SubShader
         	float4 t0 = _pad_cb0[15] * position.x + position.y * _pad_cb0[16] + _pad_cb0[17] * position.z;
         	float t1 = 0.5 * (_pad_cb0[18].w * position.w + t0.w);
         	o.sv_position = _pad_cb0[18] * position.w + t0;
-        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x),t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x,_pad_cb0[18].zw * position.w + t0.zw.xy);
+        	o.texcoord = float4(t1 + 0.5 * (_pad_cb0[18].x * position.w + t0.x), t1 + 0.5 * (_pad_cb0[18].y * position.w + t0.y) * _pad_cb1[5].x, _pad_cb0[18].zw * position.w + t0.zw);
         	o.texcoord1 = mul(position, (float4x3)unity_ObjectToWorld);
         
         	return o;
@@ -242,6 +242,8 @@ SubShader
         // 变体来源: Sandbox_VolumetricLight.p0.120.Vertex + Sandbox_VolumetricLight.p0.152.Fragment
         float4 _pad_cb0[64];
         float4 _pad_cb1[64];
+        float4 _uCB0_28;
+        float4 _uCB1_7;
         float4 _uCB2_17;
         float4 _uCB2_18;
         float4 _uCB2_19;
@@ -286,7 +288,7 @@ SubShader
         float4 frag(PS_IN i) : SV_Target
         {
         	float t0 = _t0.Sample(sampler_t0, i.texcoord).x;
-        	return float4(0);
+        	return float4(0, 0, 0, 1 / (_uCB1_7.x * t0 + _uCB1_7.y) > 0.999998987 ? _uCB0_28.w : 0);
         }
         
         ENDHLSL

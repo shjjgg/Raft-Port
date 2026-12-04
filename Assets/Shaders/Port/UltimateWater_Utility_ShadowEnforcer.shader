@@ -27,7 +27,7 @@ SubShader
         
         float4 vert(float4 position : POSITION) : SV_Position
         {
-        	float4 t0 = mul(float4(position.xyz), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(position.xyz, 1), unity_ObjectToWorld);
         	return _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         }
         

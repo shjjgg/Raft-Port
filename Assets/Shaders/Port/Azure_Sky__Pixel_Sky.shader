@@ -67,7 +67,7 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(position.xyz), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(position.xyz, 1), unity_ObjectToWorld);
         	float3 t1 = _pad_cb1[4].xyz * position.x + position.y * _pad_cb1[5].xyz + _pad_cb1[6].xyz * position.z;
         	float3 t2 = normalize(t1);
         	float3 t3 = _pad_cb0[35].xyz * t2.x + t2.y * _pad_cb0[36].xyz + _pad_cb0[37].xyz * t2.z;
@@ -75,7 +75,7 @@ SubShader
         	o.sv_position = _pad_cb2[17] * t0.x + t0.y * _pad_cb2[18] + _pad_cb2[19] * t0.z + _pad_cb2[20] * t0.w;
         	o.texcoord[0] = normalize(t3);
         	o.texcoord[1] = (_pad_cb0[15].xyz * position.x + position.y * _pad_cb0[16].xyz + _pad_cb0[17].xyz * position.z) * _pad_cb0[2].y;
-        	o.texcoord[2] = float3(-0.75.xyz) * ((_pad_cb0[19].xyz * position.x + position.y * _pad_cb0[20].xyz + _pad_cb0[21].xyz * position.z) * _pad_cb0[2].z);
+        	o.texcoord[2] = float3(-0.75, 0.75, 0.75) * ((_pad_cb0[19].xyz * position.x + position.y * _pad_cb0[20].xyz + _pad_cb0[21].xyz * position.z) * _pad_cb0[2].z);
         	o.texcoord[3] = _pad_cb0[23].xyz * t4.x + t4.y * _pad_cb0[24].xyz + _pad_cb0[25].xyz * t4.z;
         	o.texcoord[4] = _pad_cb0[27].xyz * position.x + position.y * _pad_cb0[28].xyz + _pad_cb0[29].xyz * position.z;
         
@@ -87,7 +87,7 @@ SubShader
         {
         	float3 t0 = normalize(i.texcoord[0]);
         	float t1 = dot(_pad_cb0[4].yzw, t0);
-        	float2 t2 = saturate(float2(dot(_pad_cb0[5].xyz, t0).xy));
+        	float2 t2 = saturate(float2(dot(_pad_cb0[5].xyz, t0), 500 * _pad_cb0[4].z / abs(_pad_cb0[2].x)));
         	float4 t3;
         	float4 t4;
         	float3 t5;
@@ -105,8 +105,8 @@ SubShader
         		float2 t16 = 1 - t15;
         		float2 t17 = lerp(t15, t16, t8);
         		t3 = exp2(t14.z);
-        		t4 = float4(float3(t16,1 - t3.x) * (t6 / (_pad_cb0[6].xyz + _pad_cb0[7].xyz) * _pad_cb0[1].w), 0);
-        		t5 = t2.y * float3(t16 * ((t6.xy * t17 + t2.y * (t17 * (t7 * (_Azure_Pi14 * _pad_cb0[7].xy) * _pad_cb0[11].xy))) / (_pad_cb0[6].xy + _pad_cb0[7].xy) * _Azure_Scattering.xx),(1 - t3) * ((t6.z * lerp(t3, 1 - t3, t8) + t2.y * (lerp(t3, 1 - t3, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[7].z) * _pad_cb0[11].z))) / (_pad_cb0[6].z + _pad_cb0[7].z) * _Azure_Scattering).x);
+        		t4 = float4(float3(t16, 1 - t3) * (t6 / (_pad_cb0[6].xyz + _pad_cb0[7].xyz) * _pad_cb0[1].w), 0);
+        		t5 = t2.y * float3(t16 * ((t6.xy * t17 + t2.y * (t17 * (t7 * (_Azure_Pi14 * _pad_cb0[7].xy) * _pad_cb0[11].xy))) / (_pad_cb0[6].xy + _pad_cb0[7].xy) * _Azure_Scattering.xx), (1 - t3) * ((t6.z * lerp(t3, 1 - t3, t8) + t2.y * (lerp(t3, 1 - t3, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[7].z) * _pad_cb0[11].z))) / (_pad_cb0[6].z + _pad_cb0[7].z) * _Azure_Scattering));
         	} else {
         		float3 t18 = (0.5 * t1 * t1 + 2) * (_Azure_Pi316 * _pad_cb0[6].xyz) * _pad_cb0[10].xyz;
         		float t19 = _pad_cb0[8].x / pow(-_pad_cb0[8].z * t1 + _pad_cb0[8].y, 1.5);
@@ -119,8 +119,8 @@ SubShader
         		float3 t26 = -1.44269502 * (_pad_cb0[6].xyz * t24 + t25 * _pad_cb0[7].xyz);
         		float2 t27 = 1 - exp2(t26.xy);
         		t3 = exp2(t26.z);
-        		t4 = float4(float3(t27,1 - t3.x) * (t18 / t20 * _pad_cb0[1].w), 0);
-        		t5 = t2.y * (float3(t27,1 - t3.x) * ((t19 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t2.y + t18) / t20 * _Azure_Scattering));
+        		t4 = float4(float3(t27, 1 - t3) * (t18 / t20 * _pad_cb0[1].w), 0);
+        		t5 = t2.y * (float3(t27, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t2.y + t18) / t20 * _Azure_Scattering));
         	}
         	float t28 = dot(t0, -_pad_cb0[5].xyz) + 1;
         	float t29 = 1 / (t28 * _pad_cb0[2].w + 1);
@@ -140,7 +140,7 @@ SubShader
         	float t43 = -t40.w * t2.x + 1;
         	float t44 = _t2.Sample(sampler_t2, i.texcoord[4]).x;
         	float4 t45 = _t3.Sample(sampler_t3, i.texcoord[3]);
-        	return float4(pow(max(1 - exp((t38 * t38 * (saturate(t1) * t3) + t5 + t4 + t39 * (t43 * ((t45.xyz * t45.w * (2 * t44) + pow(t45.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[9].xyz)) * _pad_cb0[3].y + (t35 ? t39 * (t42 * t41.xyz * _pad_cb0[13].xyz) : 0) + (t29 * _pad_cb0[14].xyz + t30 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x))) * -_pad_cb0[1].z), 0), 2.20000005));
+        	return float4(pow(max(1 - exp((t38 * t38 * (saturate(t1) * t3) + t5 + t4 + t39 * (t43 * ((t45.xyz * t45.w * (2 * t44) + pow(t45.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[9].xyz)) * _pad_cb0[3].y + (t35 ? t39 * (t42 * t41.xyz * _pad_cb0[13].xyz) : 0) + (t29 * _pad_cb0[14].xyz + t30 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x))) * -_pad_cb0[1].z), 0), 2.20000005), 1);
         }
         
         ENDHLSL

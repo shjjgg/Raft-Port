@@ -71,11 +71,11 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.color = i.color;
         	o.texcoord = i.texcoord;
-        	o.texcoord3 = float4(mul(i.position, (float4x3)unity_ObjectToWorld));
+        	o.texcoord3 = float4(mul(i.position, (float4x3)unity_ObjectToWorld), 0);
         
         	return o;
         }
@@ -85,7 +85,7 @@ SubShader
         {
         	float2 t0 = i.texcoord.xy * _pad_cb0[5].xy + _pad_cb0[5].zw;
         	float4 t1 = _t0.Sample(sampler_t0, t0);
-        	float4 t2 = float4(t1.xyz) * i.color * _pad_cb0[4];
+        	float4 t2 = float4(t1.xyz, (_pad_cb0[7].z * (_pad_cb0[7].y - 1) + 1) * saturate((1 - min(pow(length(i.texcoord3.xyz - _pad_cb1[4].xyz) / _pad_cb0[6].w, _pad_cb0[7].x), 1)) * (saturate(clamp(0.333333343 * (_LightColor0.x + _LightColor0.y + _LightColor0.z), _pad_cb0[6].y, 1) * _pad_cb0[6].z) * t1.w))) * i.color * _pad_cb0[4];
         	return lerp(t2, _LightColor0 * t2, _pad_cb0[8].x);
         }
         

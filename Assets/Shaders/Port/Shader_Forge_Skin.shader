@@ -91,9 +91,9 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
         	float3 t1 = mul(i.tangent.xyz, (float3x3)unity_ObjectToWorld);
-        	float3 t2 = float3(dot(_pad_cb0[4].xyz, i.normal).xyz);
+        	float3 t2 = float3(dot(_pad_cb0[4].xyz, i.normal), dot(_pad_cb0[5].xyz, i.normal), dot(_pad_cb0[6].xyz, i.normal));
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord;
         	o.texcoord1 = mul(i.position, unity_ObjectToWorld);
@@ -110,14 +110,14 @@ SubShader
         	float3 t5 = normalize(_pad_cb1[4].xyz - i.texcoord1.xyz);
         	float2 t6 = i.texcoord * _pad_cb0[6].xy + _pad_cb0[6].zw;
         	float3 t7 = _t0.Sample(sampler_t0, t6).xyw;
-        	float2 t8 = 2 * float2(t7.x * t7.z.xy) - 1;
+        	float2 t8 = 2 * float2(t7.x * t7.z, t7.y) - 1;
         	float t9 = sqrt(1 - min(dot(t8, t8), 1));
         	float3 t3 = t5;
         	float3 t1 = normalize(_WorldSpaceLightPos0.xyz);
         	float t0 = _t1.Sample(sampler_t1, i.texcoord * _pad_cb0[7].xy + _pad_cb0[7].zw).x;
         	float3 t4 = normalize(t8.x * i.texcoord3 + t8.y * i.texcoord4 + t9 * normalize(i.texcoord2));
         	float t2 = -t0 * _pad_cb0[8].x + 1;
-        	float4 t10 = float4(normalize(t5 + t1));
+        	float4 t10 = float4(normalize(t5 + t1), t2 * t2);
         	float3 t11 = reflect(-t3, t4);
         	float4 t12;
         	if (_pad_cb4[2].w > 0) {
@@ -169,7 +169,7 @@ SubShader
         	float t48 = -t27 * t47.x + 1;
         	float t49 = t48 * t48;
         	float t50 = (t31 * t38 + 1) * (t31 * (t48 * (t49 * t49)) + 1);
-        	return float4(t42 * _pad_cb0[2].xyz * t34 + 1 / (t40 + 1) * (t39 * t20) + ((t50 * t28 + max(0.5 * t46 + t47 * t27, 0)) * _pad_cb0[2].xyz + 2 * glstate_lightmodel_ambient.xyz) * (0.959999979 * (t43 * _pad_cb0[4].xyz)),1.xyz);
+        	return float4(t42 * _pad_cb0[2].xyz * t34 + 1 / (t40 + 1) * (t39 * t20) + ((t50 * t28 + max(0.5 * t46 + t47 * t27, 0)) * _pad_cb0[2].xyz + 2 * glstate_lightmodel_ambient.xyz) * (0.959999979 * (t43 * _pad_cb0[4].xyz)), 1);
         }
         
         ENDHLSL
@@ -252,7 +252,7 @@ SubShader
         	float3 t0 = _pad_cb1[0].xyz * i.tangent.x + i.tangent.y * _pad_cb1[1].xyz + _pad_cb1[2].xyz * i.tangent.z;
         	float4 t1 = _pad_cb1[0] * i.position.x + i.position.y * _pad_cb1[1] + _pad_cb1[2] * i.position.z;
         	float4 t2 = t1 + _pad_cb1[3];
-        	float3 t3 = float3(dot(_pad_cb1[4].xyz, i.normal).xyz);
+        	float3 t3 = float3(dot(_pad_cb1[4].xyz, i.normal), dot(_pad_cb1[5].xyz, i.normal), dot(_pad_cb1[6].xyz, i.normal));
         	o.sv_position = _uCB2_17 * t2.x + t2.y * _uCB2_18 + _uCB2_19 * t2.z + _uCB2_20 * t2.w;
         	o.texcoord = i.texcoord;
         	o.texcoord1 = _pad_cb1[3] * i.position.w + t1;
@@ -277,7 +277,7 @@ SubShader
         	float t7 = 0.959999979 * (t5 * (t6 * t6)) + 0.0399999991;
         	float2 t8 = i.texcoord * _uCB0_10.xy + _uCB0_10.zw;
         	float3 t9 = _t0.Sample(sampler_t0, t8).xyw;
-        	float2 t10 = 2 * float2(t9.x * t9.z.xy) - 1;
+        	float2 t10 = 2 * float2(t9.x * t9.z, t9.y) - 1;
         	float t11 = sqrt(1 - min(dot(t10, t10), 1));
         	float3 t12 = t10.x * i.texcoord3 + t10.y * i.texcoord4 + t11 * normalize(i.texcoord2);
         	float3 t13 = normalize(t12);
@@ -306,7 +306,7 @@ SubShader
         	float t36 = -t18 * t35.x + 1;
         	float t37 = t36 * t36;
         	float t38 = (t25 * (t16 * (t17 * t17)) + 1) * (t25 * (t36 * (t37 * t37)) + 1);
-        	return float4(t22 * (t38 * t19 + max(0.5 * t34 + t18 * t35, 0)) * (0.959999979 * (t31 * _uCB0_8.xyz)) + t7 * (t30 * t22),0.x);
+        	return float4(t22 * (t38 * t19 + max(0.5 * t34 + t18 * t35, 0)) * (0.959999979 * (t31 * _uCB0_8.xyz)) + t7 * (t30 * t22), 0);
         }
         
         ENDHLSL

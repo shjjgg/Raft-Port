@@ -103,19 +103,19 @@ SubShader
         {
         	VS_OUT o;
         
-        	float2 t0 = float2(length(_pad_cb2[0].xyz).xy) * i.position.xy;
-        	float2 t1 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).x.xy);
-        	float2 t2 = float4(float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).y.xy), 0, 0);
-        	float2 t3 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).z.xy);
-        	float3 t4 = normalize(float3(_uCB3_9.z.xyz));
+        	float2 t0 = float2(length(_pad_cb2[0].xyz), length(_pad_cb2[1].xyz)) * i.position.xy;
+        	float2 t1 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).x, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).x);
+        	float2 t2 = float4(float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).y, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).y), 0, 0);
+        	float2 t3 = float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).z, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).z);
+        	float3 t4 = normalize(float3(_uCB3_9.z, _uCB3_10.z, _uCB3_11.z));
         	float t5 = dot(i.normal.xy, t1) + i.normal.z * -t4.x;
         	float t6 = dot(i.normal.xy, t2) + i.normal.z * -t4.y;
         	float t7 = dot(i.normal.xy, t3) + i.normal.z * -t4.z;
-        	float3 t8 = normalize(float3(t5.xyz));
+        	float3 t8 = normalize(float3(t5, t6, t7));
         	float t9 = dot(_pad_cb2[4].xyz, t8);
         	float t10 = dot(_pad_cb2[5].xyz, t8);
         	float t11 = dot(_pad_cb2[6].xyz, t8);
-        	float3 t12 = float4(float3(dot(t0, t1).xyz) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz, 0);
+        	float3 t12 = float4(float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz, 0);
         	float4 t13 = _pad_cb2[4] * t12.x + t12.y * _pad_cb2[5] + _pad_cb2[6] * t12.z + _pad_cb2[7] * i.position.w;
         	float4 t14 = _pad_cb2[0] * t13.x + t13.y * _pad_cb2[1] + _pad_cb2[2] * t13.z;
         	float4 t15 = t14 + _pad_cb2[3];
@@ -123,9 +123,9 @@ SubShader
         	float t17 = 0.5 * (_uCB3_20.w * t15.w + t16.w);
         	o.sv_position = _uCB3_20 * t15.w + t16;
         	o.texcoord = i.texcoord.xy * _pad_cb0[8].xy + _pad_cb0[8].zw;
-        	o.texcoord1 = normalize(float3(t9,t10.xy));
+        	o.texcoord1 = normalize(float3(t9, t10, t11));
         	o.texcoord2 = _pad_cb2[3].xyz * t13.w + t14.xyz;
-        	o.texcoord3 = float4(t17 + 0.5 * (_uCB3_20.x * t15.w + t16.x));
+        	o.texcoord3 = float4(t17 + 0.5 * (_uCB3_20.x * t15.w + t16.x), t17 + 0.5 * (_uCB3_20.y * t15.w + t16.y) * _pad_cb1[5].x, _uCB3_20.zw * t15.w + t16.zw);
         	o.texcoord7 = 0;
         
         	return o;
@@ -134,17 +134,17 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float4 t2 = i.texcoord3 + float4(0);
+        	float4 t2 = i.texcoord3 + float4(0, 0, 0, 0.00000000000999999996);
         	float t3 = _t0.Sample(sampler_t0, i.texcoord * _pad_cb0[5].xy + _pad_cb0[5].zw).w;
         	float t4 = _t1.Sample(sampler_t1, t2.xy / t2.w).x;
         	float3 t0 = _pad_cb1[4].xyz - i.texcoord2;
         	float t1 = 1 / length(t0);
-        	float4 t5 = float4(t1 * t0,min(abs((1 / (_pad_cb1[7].z * t4 + _pad_cb1[7].w) - 1 / (_pad_cb1[7].z * (t2.z / t2.w) + _pad_cb1[7].w)) / _pad_cb0[7].x), 1) * t3.xy);
+        	float4 t5 = float4(t1 * t0, min(abs((1 / (_pad_cb1[7].z * t4 + _pad_cb1[7].w) - 1 / (_pad_cb1[7].z * (t2.z / t2.w) + _pad_cb1[7].w)) / _pad_cb0[7].x), 1) * t3);
         	float4 t6;
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t7 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.z + _pad_cb4[4].xyz : i.texcoord2) - _pad_cb4[6].xyz) * _pad_cb4[5].xyz;
         		float t8 = max(0.25 * t7.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t6 = _t4.Sample(sampler_t4, float3(t8));
+        		t6 = _t4.Sample(sampler_t4, float3(t8, t7.yz));
         	} else {
         		t6 = 1;
         	}
@@ -187,12 +187,12 @@ SubShader
         	float t34 = 1 - abs(t33);
         	float t35 = t34 * t34;
         	float t36 = t34 * (t35 * t35);
-        	float2 t37 = float2(-0.5.xy) * t36 + float2(1.xy);
+        	float2 t37 = float2(-0.5, 0.959999979) * t36 + float2(1, 0.0399999991);
         	float t38 = saturate(dot(_WorldSpaceLightPos0.xyz, t30));
         	float t39 = 1 - t38;
         	float t40 = t39 * t39;
-        	float2 t41 = t38 * float2((-0.5 * t39 * (t40 * t40) + 1) * t37.x.xy);
-        	return float4(0.959999979 * _pad_cb0[4].xyz * (t41.x * t10) + t29 * (t10 * t41.y) + 0.999995947 * t19 * t37.y + _pad_cb0[4].xyz * t5.w);
+        	float2 t41 = t38 * float2((-0.5 * t39 * (t40 * t40) + 1) * t37.x, 3.14159274 * (0.00000127323960 / (t32 * t32 + 0.000000100000001) * (0.5 / (t38 * (0.998000026 * abs(t33) + 0.00200000009) + abs(t33) * (0.998000026 * t38 + 0.00200000009) + 0.00000999999975))));
+        	return float4(0.959999979 * _pad_cb0[4].xyz * (t41.x * t10) + t29 * (t10 * t41.y) + 0.999995947 * t19 * t37.y + _pad_cb0[4].xyz * t5.w, t5.w * _pad_cb0[7].y);
         }
         
         ENDHLSL
@@ -268,29 +268,29 @@ SubShader
         {
         	VS_OUT o;
         
-        	float2 t0 = float2(length(unity_ObjectToWorld[0].xyz).xy) * i.position.xy;
-        	float2 t1 = float2(normalize(float3(_pad_cb2[9].x, _pad_cb2[10].x, _pad_cb2[11].x)).x.xy);
-        	float2 t2 = float2(normalize(float3(_pad_cb2[9].x, _pad_cb2[10].x, _pad_cb2[11].x)).y.xy);
-        	float2 t3 = float2(normalize(float3(_pad_cb2[9].x, _pad_cb2[10].x, _pad_cb2[11].x)).z.xy);
-        	float3 t4 = normalize(float3(_pad_cb2[9].z.xyz));
+        	float2 t0 = float2(length(unity_ObjectToWorld[0].xyz), length(unity_ObjectToWorld[1].xyz)) * i.position.xy;
+        	float2 t1 = float2(normalize(float3(_pad_cb2[9].x, _pad_cb2[10].x, _pad_cb2[11].x)).x, normalize(float3(_pad_cb2[9].y, _pad_cb2[10].y, _pad_cb2[11].y)).x);
+        	float2 t2 = float2(normalize(float3(_pad_cb2[9].x, _pad_cb2[10].x, _pad_cb2[11].x)).y, normalize(float3(_pad_cb2[9].y, _pad_cb2[10].y, _pad_cb2[11].y)).y);
+        	float2 t3 = float2(normalize(float3(_pad_cb2[9].x, _pad_cb2[10].x, _pad_cb2[11].x)).z, normalize(float3(_pad_cb2[9].y, _pad_cb2[10].y, _pad_cb2[11].y)).z);
+        	float3 t4 = normalize(float3(_pad_cb2[9].z, _pad_cb2[10].z, _pad_cb2[11].z));
         	float t5 = dot(i.normal.xy, t1) + i.normal.z * -t4.x;
         	float t6 = dot(i.normal.xy, t2) + i.normal.z * -t4.y;
         	float t7 = dot(i.normal.xy, t3) + i.normal.z * -t4.z;
-        	float3 t8 = normalize(float3(t5.xyz));
+        	float3 t8 = normalize(float3(t5, t6, t7));
         	float t9 = dot(_pad_cb1[4].xyz, t8);
         	float t10 = dot(_pad_cb1[5].xyz, t8);
         	float t11 = dot(_pad_cb1[6].xyz, t8);
-        	float3 t12 = float3(dot(t0, t1).xyz) + length(unity_ObjectToWorld[2].xyz) * i.position.z * -t4 + unity_ObjectToWorld[3].xyz;
+        	float3 t12 = float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)) + length(unity_ObjectToWorld[2].xyz) * i.position.z * -t4 + unity_ObjectToWorld[3].xyz;
         	float4 t13 = _pad_cb1[4] * t12.x + t12.y * _pad_cb1[5] + _pad_cb1[6] * t12.z + _pad_cb1[7] * i.position.w;
-        	float4 t14 = mul(float4(t13.xyz), unity_ObjectToWorld);
+        	float4 t14 = mul(float4(t13.xyz, 1), unity_ObjectToWorld);
         	float4 t15 = mul(t13, unity_ObjectToWorld);
         	float4 t16 = _pad_cb2[17] * t14.x + t14.y * _pad_cb2[18] + _pad_cb2[19] * t14.z;
         	float t17 = 0.5 * (_pad_cb2[20].w * t14.w + t16.w);
         	o.sv_position = _pad_cb2[20] * t14.w + t16;
         	o.texcoord = i.texcoord.xy * _uCB0_12.xy + _uCB0_12.zw;
-        	o.texcoord1 = normalize(float3(t9,t10.xy));
+        	o.texcoord1 = normalize(float3(t9, t10, t11));
         	o.texcoord2 = mul(t13, (float4x3)unity_ObjectToWorld);
-        	o.texcoord3 = float4(t17 + 0.5 * (_pad_cb2[20].x * t14.w + t16.x),t17 + 0.5 * (_pad_cb2[20].y * t14.w + t16.y) * _pad_cb0[5].x,_pad_cb2[20].zw * t14.w + t16.zw.xy);
+        	o.texcoord3 = float4(t17 + 0.5 * (_pad_cb2[20].x * t14.w + t16.x), t17 + 0.5 * (_pad_cb2[20].y * t14.w + t16.y) * _pad_cb0[5].x, _pad_cb2[20].zw * t14.w + t16.zw);
         	o.texcoord4 = _uCB0_4.xyz * t15.x + t15.y * _uCB0_5.xyz + _uCB0_6.xyz * t15.z + _uCB0_7.xyz * t15.w;
         
         	return o;
@@ -308,7 +308,7 @@ SubShader
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t6 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb3[1].xyz * i.texcoord2.x + i.texcoord2.y * _pad_cb3[2].xyz + _pad_cb3[3].xyz * i.texcoord2.z + _pad_cb3[4].xyz : i.texcoord2) - _pad_cb3[6].xyz) * _pad_cb3[5].xyz;
         		float t7 = max(0.25 * t6.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t5 = _t3.Sample(sampler_t3, float3(t7,t6.yz.xy));
+        		t5 = _t3.Sample(sampler_t3, float3(t7, t6.yz));
         	} else {
         		t5 = 1;
         	}
@@ -322,7 +322,7 @@ SubShader
         	float t15 = saturate(dot(t11, t2));
         	float t16 = 1 - t15;
         	float t17 = t16 * t16;
-        	float4 t18 = i.texcoord3 + float4(0);
+        	float4 t18 = i.texcoord3 + float4(0, 0, 0, 0.00000000000999999996);
         	float3 t19 = t0 * t1 + t3;
         	float3 t20 = t19 * rsqrt(max(dot(t19, t19), 0.00100000005));
         	float t21 = 1 - saturate(dot(t2, t20));
@@ -330,10 +330,10 @@ SubShader
         	float t23 = 0.959999979 * (t21 * (t22 * t22)) + 0.0399999991;
         	float t24 = saturate(dot(t11, t20));
         	float t25 = -0.999996006 * (t24 * t24) + 1;
-        	float2 t26 = t15 * float2((-0.5 * t13 * (t14 * t14) + 1) * (-0.5 * t16 * (t17 * t17) + 1).xy);
+        	float2 t26 = t15 * float2((-0.5 * t13 * (t14 * t14) + 1) * (-0.5 * t16 * (t17 * t17) + 1), 3.14159274 * (0.00000127323960 / (t25 * t25 + 0.000000100000001) * (0.5 / (t15 * (0.998000026 * abs(t12) + 0.00200000009) + abs(t12) * (0.998000026 * t15 + 0.00200000009) + 0.00000999999975))));
         	float t27 = _t0.Sample(sampler_t0, i.texcoord * _pad_cb0[9].xy + _pad_cb0[9].zw).w;
         	float t28 = _t1.Sample(sampler_t1, t18.xy / t18.w).x;
-        	return float4(0.959999979 * _pad_cb0[8].xyz * (t26.x * t10) + t23 * (t10 * t26.y));
+        	return float4(0.959999979 * _pad_cb0[8].xyz * (t26.x * t10) + t23 * (t10 * t26.y), min(abs((1 / (_pad_cb1[7].z * t28 + _pad_cb1[7].w) - 1 / (_pad_cb1[7].z * (t18.z / t18.w) + _pad_cb1[7].w)) / _pad_cb0[11].x), 1) * t27 * _pad_cb0[11].y);
         }
         
         ENDHLSL

@@ -62,7 +62,7 @@ SubShader
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
         	float4 t3 = float4(t0.xzxz + _pad_cb0[11].xzxz, 0);
-        	float t4 = dot(float4(unity_ObjectToWorld[0].w), position);
+        	float t4 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;
         	float4 t6 = t3.zwzw * _pad_cb0[8].xxyy;
@@ -94,7 +94,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	return float4(i.texcoord,1.x);
+        	return float4(i.texcoord, 1);
         }
         
         ENDHLSL
@@ -151,7 +151,7 @@ SubShader
         	float3 t0 = mul(position, (float4x3)unity_ObjectToWorld);
         	float t2 = length(_pad_cb1[4].xyz - t0);
         	float4 t3 = float4(t0.xzxz + _pad_cb0[11].xzxz, 0);
-        	float t4 = dot(float4(unity_ObjectToWorld[0].w), position);
+        	float t4 = dot(float4(unity_ObjectToWorld[0].w, unity_ObjectToWorld[1].w, unity_ObjectToWorld[2].w, unity_ObjectToWorld[3].w), position);
         	float3 t1 = 1 - saturate((t2 * _pad_cb0[8].xyz - 1) * _pad_cb0[6].x);
         	float4 t5 = t3 * _pad_cb0[8].zzww;
         	float4 t6 = t3.zwzw * _pad_cb0[8].xxyy;
@@ -183,7 +183,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	return float4(i.texcoord,1.x);
+        	return float4(i.texcoord, 1);
         }
         
         ENDHLSL
@@ -258,7 +258,7 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	return float4(i.texcoord,1.x);
+        	return float4(i.texcoord, 1);
         }
         
         ENDHLSL

@@ -77,15 +77,15 @@ SubShader
         	float t0 = dot(_pad_cb1[4].xyz, i.normal);
         	float t1 = dot(_pad_cb1[5].xyz, i.normal);
         	float t2 = dot(_pad_cb1[6].xyz, i.normal);
-        	float4 t3 = mul(float4(i.position.xyz), unity_ObjectToWorld);
+        	float4 t3 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
         	float4 t4 = _pad_cb2[17] * t3.x + t3.y * _pad_cb2[18] + _pad_cb2[19] * t3.z;
         	float t5 = 0.5 * (_pad_cb2[20].w * t3.w + t4.w);
         	o.sv_position = _pad_cb2[20] * t3.w + t4;
         	o.texcoord = i.texcoord;
         	o.texcoord1 = mul(i.position, unity_ObjectToWorld);
-        	o.texcoord2 = normalize(float3(t0,t1));
+        	o.texcoord2 = normalize(float3(t0, t1, t2));
         	o.color = i.color;
-        	o.texcoord3 = float4(t5 + 0.5 * (_pad_cb2[20].x * t3.w + t4.x),t5 + 0.5 * (_pad_cb2[20].y * t3.w + t4.y) * _pad_cb0[5].x,-(_pad_cb2[9].z * t3.x + t3.y * _pad_cb2[10].z + _pad_cb2[11].z * t3.z + _pad_cb2[12].z * t3.w).xy);
+        	o.texcoord3 = float4(t5 + 0.5 * (_pad_cb2[20].x * t3.w + t4.x), t5 + 0.5 * (_pad_cb2[20].y * t3.w + t4.y) * _pad_cb0[5].x, -(_pad_cb2[9].z * t3.x + t3.y * _pad_cb2[10].z + _pad_cb2[11].z * t3.z + _pad_cb2[12].z * t3.w), _pad_cb2[20].w * t3.w + t4.w);
         
         	return o;
         }
@@ -98,7 +98,7 @@ SubShader
         	float3 t2 = normalize(_pad_cb1[4].xyz - i.texcoord1.xyz);
         	float4 t3 = _t1.Sample(sampler_t1, t0) * i.color;
         	float t4 = clamp(pow(0.333333343 * (_pad_cb0[2].x + _pad_cb0[2].y + _pad_cb0[2].z), _pad_cb0[5].y), _pad_cb0[5].z, 1) * (saturate((max(1 / (_pad_cb1[7].z * t1 + _pad_cb1[7].w) - _pad_cb1[5].y, 0) - max(i.texcoord3.z - _pad_cb1[5].y, 0)) / _pad_cb0[5].x) * (t3.w * _pad_cb0[4].w)) * _pad_cb0[5].w;
-        	return float4(t3.xyz * _pad_cb0[4].xyz);
+        	return float4(t3.xyz * _pad_cb0[4].xyz, saturate(lerp(t4, t4 * pow(1 - max(dot(normalize(i.texcoord2), t2), 0), _pad_cb0[6].x), _pad_cb0[6].y)));
         }
         
         ENDHLSL
@@ -175,7 +175,7 @@ SubShader
         	o.texcoord1 = _pad_cb2[3] * i.position.w + t3;
         	o.texcoord2 = normalize(float3(t0, t1, t2));
         	o.color = i.color;
-        	o.texcoord3 = float4(t6 + 0.5 * (_uCB3_20.x * t4.w + t5.x),t6 + 0.5 * (_uCB3_20.y * t4.w + t5.y) * _pad_cb1[5].x,-(_uCB3_9.z * t4.x + t4.y * _uCB3_10.z + _uCB3_11.z * t4.z + _uCB3_12.z * t4.w).xy);
+        	o.texcoord3 = float4(t6 + 0.5 * (_uCB3_20.x * t4.w + t5.x), t6 + 0.5 * (_uCB3_20.y * t4.w + t5.y) * _pad_cb1[5].x, -(_uCB3_9.z * t4.x + t4.y * _uCB3_10.z + _uCB3_11.z * t4.z + _uCB3_12.z * t4.w), _uCB3_20.w * t4.w + t5.w);
         	o.texcoord4 = _pad_cb0[2].xyz * (_pad_cb2[3].x * i.position.w + t3.x) + (_pad_cb2[3].y * i.position.w + t3.y) * _pad_cb0[3].xyz + _pad_cb0[4].xyz * (_pad_cb2[3].z * i.position.w + t3.z) + _pad_cb0[5].xyz * (_pad_cb2[3].w * i.position.w + t3.w);
         
         	return o;

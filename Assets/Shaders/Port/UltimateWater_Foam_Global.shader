@@ -70,13 +70,13 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
+        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
         	o.sv_position = _pad_cb2[17] * t0.x + t0.y * _pad_cb2[18] + _pad_cb2[19] * t0.z + _pad_cb2[20] * t0.w;
         	o.texcoord = -0.00000199999999 * _pad_cb0[5].zw + i.texcoord;
-        	o.texcoord1 = float2(i.texcoord.x + _pad_cb0[4].x);
-        	o.texcoord2 = float2(i.texcoord.x);
-        	o.texcoord3 = float2(i.texcoord.x - _pad_cb0[4].x);
-        	o.texcoord4 = float2(i.texcoord.x);
+        	o.texcoord1 = float2(i.texcoord.x + _pad_cb0[4].x, i.texcoord.y);
+        	o.texcoord2 = float2(i.texcoord.x, i.texcoord.y + _pad_cb0[4].x);
+        	o.texcoord3 = float2(i.texcoord.x - _pad_cb0[4].x, i.texcoord.y);
+        	o.texcoord4 = float2(i.texcoord.x, i.texcoord.y - _pad_cb0[4].x);
         
         	return o;
         }
@@ -109,7 +109,7 @@ SubShader
         	float t22 = -0.699999988 * (t21.y * _pad_cb0[7].y);
         	float2 t23 = t3 - t1;
         	float t24 = -0.699999988 * (t23.y * _pad_cb0[7].x);
-        	return float4(dot(float2(t0.x, max(0.939999998 - ((-0.699999988 * (t23.x * _pad_cb0[7].x) + 1) * (-0.699999988 * ((t4 - t2) * _pad_cb0[7].x) + 1) - t24 * t24), 0)), _pad_cb0[6].wx * float2(1, 6)));
+        	return float4(dot(float2(t0.x, max(0.939999998 - ((-0.699999988 * (t23.x * _pad_cb0[7].x) + 1) * (-0.699999988 * ((t4 - t2) * _pad_cb0[7].x) + 1) - t24 * t24), 0)), _pad_cb0[6].wx * float2(1, 6)), dot(float2(t0.y, max(0.939999998 - ((-0.699999988 * (t21.x * _pad_cb0[7].y) + 1) * (-0.699999988 * ((t8 - t6) * _pad_cb0[7].y) + 1) - t22 * t22), 0)), _pad_cb0[6].wx * float2(1, 6)), dot(float2(t0.z, max(0.939999998 - ((-0.699999988 * (t19.x * _pad_cb0[7].z) + 1) * (-0.699999988 * ((t12 - t10) * _pad_cb0[7].z) + 1) - t20 * t20), 0)), _pad_cb0[6].wx * float2(1, 6)), dot(float2(t0.w, max(0.939999998 - ((-0.699999988 * (t17.x * _pad_cb0[7].w) + 1) * (-0.699999988 * ((t16 - t14) * _pad_cb0[7].w) + 1) - t18 * t18), 0)), _pad_cb0[6].wx * float2(1, 6)));
         }
         
         ENDHLSL
@@ -161,13 +161,13 @@ SubShader
         {
         	VS_OUT o;
         
-        	float4 t0 = mul(float4(i.position.xyz), unity_ObjectToWorld);
-        	float t1 = dot(float2(0.00300000003.xy), _pad_cb0[9].xx * float2(-0.200000003.xy) + float2(0.0750000030.xy));
+        	float4 t0 = mul(float4(i.position.xyz, 1), unity_ObjectToWorld);
+        	float t1 = dot(float2(0.00300000003, 0.200000003), _pad_cb0[9].xx * float2(-0.200000003, 1) + float2(0.0750000030, 0));
         	o.sv_position = _pad_cb2[17] * t0.x + t0.y * _pad_cb2[18] + _pad_cb2[19] * t0.z + _pad_cb2[20] * t0.w;
-        	o.texcoord = float2(t1) + i.texcoord;
-        	o.texcoord1 = i.texcoord - float2(t1);
-        	o.texcoord2 = float2(0.000225000011.xy) + i.texcoord;
-        	o.texcoord3 = i.texcoord - float2(0.000225000011.xy);
+        	o.texcoord = float2(t1, 0.000225000011) + i.texcoord;
+        	o.texcoord1 = i.texcoord - float2(t1, 0.000225000011);
+        	o.texcoord2 = float2(0.000225000011, t1) + i.texcoord;
+        	o.texcoord3 = i.texcoord - float2(0.000225000011, t1);
         
         	return o;
         }
@@ -180,9 +180,9 @@ SubShader
         	float2 t2 = (t0 - t1) * _pad_cb0[6].y;
         	float t3 = _t0.Sample(sampler_t0, i.texcoord2).z;
         	float t4 = _t0.Sample(sampler_t0, i.texcoord3).z;
-        	float2 t5 = float2(t2.x);
+        	float2 t5 = float2(t2.x, (t3 - t4) * _pad_cb0[6].y);
         	float2 t6 = t5 + 1;
-        	return float4(t5.x + 0.25,abs(t2.y).xy);
+        	return float4(t5.x + 0.25, abs(t2.y), t5.y + 0.25, max(abs(t2.y) * abs(t2.y) - t6.y * t6.x + 0.939999998, 0));
         }
         
         ENDHLSL

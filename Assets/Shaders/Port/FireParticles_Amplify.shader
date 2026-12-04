@@ -36,6 +36,7 @@ SubShader
         #include "UnityCG.cginc"
         // 变体来源: FireParticles_Amplify.p0.0.Vertex + FireParticles_Amplify.p0.4.Fragment
         float4 _pad_cb0[64];
+        float4 _pad_cb1[64];
         float4 _uCB1_17;
         float4 _uCB1_18;
         float4 _uCB1_19;
@@ -80,7 +81,7 @@ SubShader
         	o.sv_position = _uCB1_17 * t0.x + t0.y * _uCB1_18 + _uCB1_19 * t0.z + _uCB1_20 * t0.w;
         	o.color = i.color;
         	o.texcoord = i.texcoord;
-        	o.texcoord3 = float4(_pad_cb0[0].xyz * i.position.x + i.position.y * _pad_cb0[1].xyz + _pad_cb0[2].xyz * i.position.z + _pad_cb0[3].xyz * i.position.w);
+        	o.texcoord3 = float4(_pad_cb0[0].xyz * i.position.x + i.position.y * _pad_cb0[1].xyz + _pad_cb0[2].xyz * i.position.z + _pad_cb0[3].xyz * i.position.w, 0);
         
         	return o;
         }
@@ -88,10 +89,10 @@ SubShader
         
         float4 frag(PS_IN i) : SV_Target
         {
-        	float2 t0 = float4(float2(0.200000003.xy) * (_pad_cb0[4].y * _Time.y) + i.texcoord.xy * _pad_cb0[4].z, 0, 0);
+        	float2 t0 = float4(float2(0.200000003, -0.600000024) * (_pad_cb0[4].y * _Time.y) + i.texcoord.xy * _pad_cb0[4].z, 0, 0);
         	float2 t1 = _t0.Sample(sampler_t0, t0).xy * _pad_cb0[4].w + i.texcoord.xy + _pad_cb0[5].xy;
         	float4 t2 = _t1.Sample(sampler_t1, t1) * _uCB2_0.x;
-        	return float4(t2.xyz) * i.color;
+        	return float4(t2.xyz, (1 - min(pow(length(i.texcoord3.xyz - _pad_cb1[4].xyz) / _pad_cb0[5].w, _pad_cb0[6].x), 1)) * (t2.w * _pad_cb0[5].z)) * i.color;
         }
         
         ENDHLSL

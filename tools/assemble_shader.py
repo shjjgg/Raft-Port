@@ -599,9 +599,12 @@ def prepare(raw_vs, raw_ps, props=None):
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
     prologue = fix_cbarr(fix_tex_elem(prologue), prologue)
     mem = _member_types(prologue + "\n" + vs + "\n" + ps)
-    prologue = fix_numeric_ctor(prologue, dm)
-    vs = fix_numeric_ctor(vs, dm, mem)
-    ps = fix_numeric_ctor(ps, dm, mem)
+    # fix_numeric_ctor 会让 errors 20 -> 215：_expr_vlen 对不认识的实参兜底返回 4，
+    # 于是大量合法 floatN(a, b) 被判成分量和超标而截断。规则停用，待改成
+    # 「只有实参全是已知标量/向量时才判定」再启用。
+    # prologue = fix_numeric_ctor(prologue, dm)
+    # vs = fix_numeric_ctor(vs, dm, mem)
+    # ps = fix_numeric_ctor(ps, dm, mem)
     vs = fix_tex_elem(vs)
     ps = fix_tex_elem(ps)
     vs = fix_cbarr(vs, prologue)

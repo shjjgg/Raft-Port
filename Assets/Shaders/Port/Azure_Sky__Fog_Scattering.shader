@@ -88,9 +88,9 @@ SubShader
         	float t4 = _uCB0_2[t2];
         	float t5 = _uCB0_3[t2];
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
-        	o.texcoord = float2(i.texcoord.x);
+        	o.texcoord = float2(i.texcoord.x, _uCB0_6.y < 0 ? 1 - i.texcoord.y : i.texcoord.y);
         	o.texcoord2 = i.texcoord.xy;
-        	o.texcoord1 = float4(_uCB0_38.xyz * t4 + t5 * _uCB0_39.xyz + _uCB0_40.xyz * t3);
+        	o.texcoord1 = float4(_uCB0_38.xyz * t4 + t5 * _uCB0_39.xyz + _uCB0_40.xyz * t3, trunc(t1));
         
         	return o;
         }
@@ -99,8 +99,8 @@ SubShader
         float4 frag(PS_IN i) : SV_Target
         {
         	float t0 = _t1.Sample(sampler_t1, i.texcoord2).x;
-        	float4 t1 = float4(_t0.Sample(sampler_t0, i.texcoord).xyz);
-        	if (t1.w == 1) return float4(t1.xyz);
+        	float4 t1 = float4(_t0.Sample(sampler_t0, i.texcoord).xyz, 1 / (_pad_cb0[7].x * t0 + _pad_cb0[7].y));
+        	if (t1.w == 1) return float4(t1.xyz, 1);
         	float3 t2 = normalize(t1.w * i.texcoord1.xyz);
         	float t3 = dot(_uCB0_13.xyz, t2);
         	float t4 = saturate(_uCB0_11.w * (4 * t1.w - 1) + 1);
@@ -109,7 +109,7 @@ SubShader
         	if (_uCB0_7.x == 0) {
         		float3 t7 = (0.5 * t3 * t3 + 2) * (_uCB0_7.y * _uCB0_15.xyz) * _uCB0_18.xyz;
         		float t8 = _uCB0_17.x / pow(-_uCB0_17.z * t3 + _uCB0_17.y, 1.5);
-        		float t9 = saturate(dot(float3(-1.xyz), (float3)t1.w));
+        		float t9 = saturate(dot(float3(-1, 1, -1), (float3)t1.w));
         		float t10 = sqrt(1 - t9) * (((-0.0187292993 * t9 + 0.0742610022) * t9 - 0.212114394) * t9 + 1.57072878) * _uCB0_10.y;
         		float t11 = 0.150000006 * pow(93.8850021 - 180 * t10 / _uCB0_8.x, -1.25300002) + cos(t10);
         		float2 t12 = _uCB0_12.xy / t11;
@@ -138,7 +138,7 @@ SubShader
         	float t29 = dot(t2, -_uCB0_14.xyz) + 1;
         	float t30 = 1 / (t29 * _uCB0_9.x + 1);
         	float t31 = 1 / (200 * t29 + _uCB0_9.y);
-        	return float4(lerp(t1.xyz, pow(max(1 - exp((t6 + t5 + saturate(500 * _uCB0_14.y / abs(_uCB0_8.w)) * (t30 * _uCB0_21.xyz + t31 * _uCB0_20.xyz) * t4) * -_uCB0_8.y), 0), 2.20000005), t28));
+        	return float4(lerp(t1.xyz, pow(max(1 - exp((t6 + t5 + saturate(500 * _uCB0_14.y / abs(_uCB0_8.w)) * (t30 * _uCB0_21.xyz + t31 * _uCB0_20.xyz) * t4) * -_uCB0_8.y), 0), 2.20000005), t28), 1);
         }
         
         ENDHLSL
