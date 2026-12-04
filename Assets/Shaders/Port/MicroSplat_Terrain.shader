@@ -77,8 +77,8 @@ SubShader
         TextureCube _t0;
         TextureCube _t1;
         Texture3D _t2;
-        Texture2DArray<float> _t3;
-        Texture2DArray<float> _t4;
+        Texture2DArray _t3;
+        Texture2DArray _t4;
         Texture2D _t5;
         Texture2D _t6;
         Texture2D _t7;
@@ -581,8 +581,8 @@ SubShader
         };
         Texture2D _t0;
         Texture3D _t1;
-        Texture2DArray<float> _t2;
-        Texture2DArray<float> _t3;
+        Texture2DArray _t2;
+        Texture2DArray _t3;
         Texture2D _t4;
         Texture2D _t5;
         Texture2D _t6;
@@ -1047,8 +1047,8 @@ SubShader
         	float4 texccoord3 : TEXCCOORD3;
         	float4 texcoord9 : TEXCOORD9;
         };
-        Texture2DArray<float> _t0;
-        Texture2DArray<float> _t1;
+        Texture2DArray _t0;
+        Texture2DArray _t1;
         Texture2D _t2;
         Texture2D _t3;
         Texture2D _t4;

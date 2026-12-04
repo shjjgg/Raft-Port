@@ -165,6 +165,30 @@ def _expr_vlen(expr, dm, mem):
     return 4
 
 
+def fix_tex_elem(text):
+    """Texture2DArray<float> 去掉 <float>。
+
+    反编译器把带单分量元素类型的纹理原样保留，但 MicroSplat 里 _t4 实际是
+    float4 的 Texture2DArray，写成 <float> 后 SampleGrad 返回 float，
+    后面 .wyxz 立刻报 invalid subscript。
+    """
+    return re.sub(r"\b(Texture(?:2D|3D|Cube)(?:Array)?)<float>\s+",
+                  lambda m: m.group(1) + " ", text)
+
+
+def fix_cbarr(text, prologue):
+    """cbuffer 数组被当成标量取分量时补 [0]。
+
+    _pad_cb3 声明是 float4 _pad_cb3[64]，反编译却写出 _pad_cb3.x，
+    对数组取 swizzle 直接 invalid subscript 'x'。只替换紧跟 . 的裸名，
+    _pad_cb3[17].xyz 这种本来就带下标的不会被碰。
+    """
+    names = re.findall(r"(?m)^[ \t]*float4[ \t]+(\w+)\[", prologue)
+    for n in names:
+        text = re.sub(r"\b%s\." % re.escape(n), n + "[0].", text)
+    return text
+
+
 def pad_wide_assign(text, dm, mem=None):
     """把「声明 float4、右值却是 float2/float3 表达式」的赋值整体补足。
 
@@ -476,6 +500,11 @@ def prepare(raw_vs, raw_ps, props=None):
     vs = widen_decls(vs, body)
     ps = widen_decls(ps, body)
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
+    prologue = fix_cbarr(fix_tex_elem(prologue), prologue)
+    vs = fix_tex_elem(vs)
+    ps = fix_tex_elem(ps)
+    vs = fix_cbarr(vs, prologue)
+    ps = fix_cbarr(ps, prologue)
     vs = pad_narrow_assign(vs, dm)
     ps = pad_narrow_assign(ps, dm)
     mem = _member_types(prologue + "\n" + vs + "\n" + ps)
