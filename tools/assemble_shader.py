@@ -156,6 +156,9 @@ def _atom_vlen(a, dm, mem):
     a = a.strip()
     while a.startswith("(") and a.endswith(")"):
         a = a[1:-1].strip()
+    m = re.search(r"\.([xyzwrgba]{1,4})$", a)
+    if m and all(c in "xyzwrgba" for c in m.group(1)):
+        return len(m.group(1))   # X.SampleGrad(...).wyx 是 3
     m = re.match(r"([A-Za-z_]\w*(?:\[\d+\])?)\.([xyzwrgba]+)$", a)
     if m:
         return len(m.group(2))   # .xyzz 是 4，即便变量本身是 float3
@@ -295,6 +298,40 @@ def fix_numeric_ctor(text, dm=None):
                 acc = N
         out.append(text[i:m.start()] + "%s%d(" % (m.group(1), N) + ",".join(newparts) + ")")
         i = j + 1
+    return "".join(out)
+
+
+def fix_if_scalar(text, dm, mem=None):
+    """if (floatN expr) 补 .x 变标量。
+
+    HyenaBoss L449 报 if statement conditional expressions must evaluate
+    to a scalar：反编译把 float3 比较直接塞进 if，Unity 不接受向量条件。
+    """
+    if mem is None:
+        mem = _member_types(text)
+    out, pos = [], 0
+    for m in re.finditer(r"\bif\s*\(", text):
+        d, j = 0, m.end() - 1
+        while j < len(text):
+            if text[j] == "(":
+                d += 1
+            elif text[j] == ")":
+                d -= 1
+                if d == 0:
+                    break
+            j += 1
+        if d != 0:
+            continue
+        cond = text[m.end():j]
+        if re.search(r"(==|!=|>=|<=|>|<|&&|\|\|)", cond):
+            continue          # 比较/逻辑表达式本身是标量
+        n = _expr_vlen(cond, dm, mem)
+        if n <= 1:
+            continue
+        out.append(text[pos:m.end()])
+        out.append(cond.strip() + ".x")
+        pos = j
+    out.append(text[pos:])
     return "".join(out)
 
 
@@ -659,12 +696,15 @@ def prepare(raw_vs, raw_ps, props=None):
     dm = _decl_map(prologue + "\n" + vs + "\n" + ps)
     prologue = fix_cbarr(fix_tex_elem(prologue), prologue)
     mem = _member_types(prologue + "\n" + vs + "\n" + ps)
-    vs = fix_numeric_ctor(vs, dm)
-    ps = fix_numeric_ctor(ps, dm)
+    # fix_numeric_ctor 仍然过判（25 -> 55），整条规则停用
+    # vs = fix_numeric_ctor(vs, dm)
+    # ps = fix_numeric_ctor(ps, dm)
     vs = fix_tex_elem(vs)
     ps = fix_tex_elem(ps)
     vs = fix_cbarr(vs, prologue)
     ps = fix_cbarr(ps, prologue)
+    vs = fix_if_scalar(vs, dm, mem)
+    ps = fix_if_scalar(ps, dm, mem)
     vs = pad_narrow_assign(vs, dm)
     ps = pad_narrow_assign(ps, dm)
     mem = _member_types(prologue + "\n" + vs + "\n" + ps)

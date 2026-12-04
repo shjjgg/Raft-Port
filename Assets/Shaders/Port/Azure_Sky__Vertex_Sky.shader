@@ -132,7 +132,7 @@ SubShader
         	float t26 = 1 / (200 * t24 + _pad_cb0[3].x);
         	o.texcoord[0] = t0;
         	o.color = float4(t8 + t9 + (t25 * _pad_cb0[14].xyz + t26 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x)), t7.z * saturate(1000 * t0.y));
-        	o.color1 = float4(t7);
+        	o.color1 = float4(t7, t4);
         
         	return o;
         }

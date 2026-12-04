@@ -533,11 +533,11 @@ SubShader
         	float t8 = i.texcoord1.w * _pad_cb0[4].x;
         	float2 t9 = float2(t8 * t4, t6);
         	float t10 = t3 * t8;
-        	float3 t11 = _t0.Sample(sampler_t0, float2(t10,t0.x)).xyw;
+        	float3 t11 = _t0.Sample(sampler_t0, float2(t10, t0)).xyw;
         	float3 t12 = _t1.Sample(sampler_t1, t1).xyw;
         	float2 t13 = 2 * float2(t12.x * t12.z, t12.y) - 1;
-        	float3 t14 = _t2.Sample(sampler_t2, float2(t10,t0.x)).xyz;
-        	float2 t15 = _t3.Sample(sampler_t3, float2(t10,t0.x)).xw;
+        	float3 t14 = _t2.Sample(sampler_t2, float2(t10, t0)).xyz;
+        	float2 t15 = _t3.Sample(sampler_t3, float2(t10, t0)).xw;
         	float3 t16 = pow(abs(float3(i.texcoord1.z, i.texcoord2.z, i.texcoord3.z)), _pad_cb0[4].y);
         	float t17 = t16.y + t16.x + t16.z + 0.00000999999975;
         	float3 t18 = t16 / t17;

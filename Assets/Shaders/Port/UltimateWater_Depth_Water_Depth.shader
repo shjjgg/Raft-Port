@@ -119,7 +119,7 @@ SubShader
         		t1 = t1 - t3.xyxy * _uCB0_8.xxyy;
         		t2 = t2 - t3.xyxy * _uCB0_8.zzww;
         	}
-        	float4 t9 = float4(_t0.SampleLevel(sampler_t0, t1.xy, 0).y);
+        	float4 t9 = float4(_t0.SampleLevel(sampler_t0, t1.xy, 0).y, _t1.SampleLevel(sampler_t1, t1.zw, 0).y, _t2.SampleLevel(sampler_t2, t2.xy, 0).y, _t3.SampleLevel(sampler_t3, t2.zw, 0).y);
         	if (t9.x + t9.y + t9.z + t9.w + _uCB0_11.y + 0.0399999991 < i.texcoord1.y) {
         		discard;
         	}

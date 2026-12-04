@@ -333,7 +333,7 @@ SubShader
         	float t14 = saturate(t6 * t6 + _t2.Sample(sampler_t2, t9).x);
         	float3 t15 = _uCB0_2.xyz * i.texcoord4.x + i.texcoord4.y * _uCB0_3.xyz + _uCB0_4.xyz * i.texcoord4.z + _uCB0_5.xyz;
         	float3 t5 = float3(i.texcoord1.x * t11.x + i.texcoord1.y * t11.y + i.texcoord1.z * t12, i.texcoord2.x * t11.x + i.texcoord2.y * t11.y + i.texcoord2.z * t12, i.texcoord3.x * t11.x + i.texcoord3.y * t11.y + i.texcoord3.z * t12);
-        	float t7 = saturate(_uCB0_11.y * pow(1 - dot(t5, float3(t3.xyz)), _uCB0_11.z) + _uCB0_11.x);
+        	float t7 = saturate(_uCB0_11.y * pow(1 - dot(t5, float3(t3, t2, t1)), _uCB0_11.z) + _uCB0_11.x);
         	float4 t16 = float4(t4 * t0, saturate(t7 + _t2.Sample(sampler_t2, t9).w));
         	float3 t17 = lerp(t13, _uCB0_10.xyz, t7);
         	float4 t18;
@@ -346,7 +346,7 @@ SubShader
         	}
         	float t21 = max((1 - t16.w) * (1 - t16.w), 0.00200000009);
         	float3 t22 = t14 * (t17 - 0.0399999991) + 0.0399999991;
-        	float3 t23 = t0 * t4 + float3(t3.xyz);
+        	float3 t23 = t0 * t4 + float3(t3, t2, t1);
         	float3 t24 = t23 * rsqrt(max(dot(t23, t23), 0.00100000005));
         	float t25 = saturate(t16.x * t24.x + t16.y * t24.y + t16.z * t24.z);
         	float t26 = t25 * t25;
@@ -466,7 +466,7 @@ SubShader
         	float2 t4 = i.texcoord * _pad_cb0[8].xy + _pad_cb0[8].zw;
         	float t5 = saturate(t2 * t2 + _t2.Sample(sampler_t2, t4).x);
         	float t6 = -0.959999979 * t5 + 0.959999979;
-        	float3 t7 = _t0.Sample(sampler_t0, float2(t3,t0.x)).xyw;
+        	float3 t7 = _t0.Sample(sampler_t0, float2(t3, t0)).xyw;
         	float2 t8 = 2 * float2(t7.x * t7.z, t7.y) - 1;
         	float t9 = sqrt(1 - min(dot(t8, t8), 1));
         	float t10 = i.texcoord1.x * t8.x + i.texcoord1.y * t8.y + i.texcoord1.z * t9;

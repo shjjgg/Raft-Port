@@ -144,7 +144,7 @@ SubShader
         float4 frag(PS_IN i) : SV_Target
         {
         	float t8 = _t2.Sample(sampler_t2, i.texcoord1).x;
-        	float4 t9 = float4(_t0.Sample(sampler_t0, i.texcoord1).x);
+        	float4 t9 = float4(_t0.Sample(sampler_t0, i.texcoord1).x, _t1.Sample(sampler_t1, i.texcoord).xyz);
         	float t1 = 2 * i.texcoord1.x - 1;
         	float t0 = 2 * i.texcoord1.y - 1;
         	float4 t4 = _pad_cb0[3] * t1 + t0 * _pad_cb0[4] + _pad_cb0[6];
@@ -173,7 +173,7 @@ SubShader
         		t16 = 1.5 * t16;
         	}
         	float t24 = 2 * (1 / (length(t14 * _pad_cb0[1].xyz) + 1)) - 1;
-        	float t25 = 0.0500000007 * (t24 * t24 * frac(123456 * cos(dot(float2(t1,t0.x), float2(23.1406918, 2.66514421))))) + 1;
+        	float t25 = 0.0500000007 * (t24 * t24 * frac(123456 * cos(dot(float2(t1, t0), float2(23.1406918, 2.66514421))))) + 1;
         	return float4(lerp(t9.yzw, _pad_cb0[1].xyz * t14, saturate(t25 * (t2 >= 0.980000019 * _pad_cb1[5].z ? t9.x : t9.x * (1 - exp(t2 * -t12))))), 1);
         }
         
@@ -441,7 +441,7 @@ SubShader
         float4 frag(PS_IN i) : SV_Target
         {
         	float t8 = _t2.Sample(sampler_t2, i.texcoord1).x;
-        	float4 t9 = float4(_t0.Sample(sampler_t0, i.texcoord1).x);
+        	float4 t9 = float4(_t0.Sample(sampler_t0, i.texcoord1).x, _t1.Sample(sampler_t1, i.texcoord).xyz);
         	float t1 = 2 * i.texcoord1.x - 1;
         	float t0 = 2 * i.texcoord1.y - 1;
         	float4 t4 = _pad_cb0[3] * t1 + t0 * _pad_cb0[4] + _pad_cb0[6];
@@ -470,7 +470,7 @@ SubShader
         		t16 = 1.5 * t16;
         	}
         	float t24 = 2 * (1 / (length(t14 * _pad_cb0[1].xyz) + 1)) - 1;
-        	float t25 = 0.0500000007 * (t24 * t24 * frac(123456 * cos(dot(float2(t1,t0.x), float2(23.1406918, 2.66514421))))) + 1;
+        	float t25 = 0.0500000007 * (t24 * t24 * frac(123456 * cos(dot(float2(t1, t0), float2(23.1406918, 2.66514421))))) + 1;
         	return float4(lerp(t9.yzw, _pad_cb0[1].xyz * t14, saturate(t25 * (t2 >= 0.980000019 * _pad_cb1[5].z ? t9.x : t9.x * (1 - exp(t2 * -t12))))), 1);
         }
         

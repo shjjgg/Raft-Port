@@ -166,7 +166,7 @@ SubShader
         		float3 t4 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord1.w + i.texcoord2.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord3.w + _pad_cb4[4].xyz : float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w)) - _pad_cb4[6].xyz;
         		float t5 = max(0.25 * t4.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
         		float2 t6 = t4.yz * _pad_cb4[5].yz;
-        		t3 = _t7.Sample(sampler_t7, float3(t5,t6.xy));
+        		t3 = _t7.Sample(sampler_t7, float3(t5, t6));
         	} else {
         		t3 = 1;
         	}

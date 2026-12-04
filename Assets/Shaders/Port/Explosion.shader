@@ -147,7 +147,7 @@ SubShader
         		float3 t13 = (unity_ProbeVolumeParams.y == 1 ? _pad_cb4[1].xyz * i.texcoord.w + i.texcoord1.w * _pad_cb4[2].xyz + _pad_cb4[3].xyz * i.texcoord2.w + _pad_cb4[4].xyz : float3(i.texcoord.w, i.texcoord1.w, i.texcoord2.w)) - _pad_cb4[6].xyz;
         		float t14 = max(0.25 * t13.x * _pad_cb4[5].x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
         		float2 t15 = t13.yz * _pad_cb4[5].yz;
-        		t12 = _t3.Sample(sampler_t3, float3(t14));
+        		t12 = _t3.Sample(sampler_t3, float3(t14, t15));
         	} else {
         		t12 = 1;
         	}
@@ -320,7 +320,7 @@ SubShader
         	if (unity_ProbeVolumeParams.x == 1) {
         		float3 t14 = ((unity_ProbeVolumeParams.y == 1 ? _pad_cb3[1].xyz * i.texcoord3.x + i.texcoord3.y * _pad_cb3[2].xyz + _pad_cb3[3].xyz * i.texcoord3.z + _pad_cb3[4].xyz : i.texcoord3) - _pad_cb3[6].xyz) * _pad_cb3[5].xyz;
         		float t15 = max(0.25 * t14.x + 0.75, 0.5 * unity_ProbeVolumeParams.z + 0.75);
-        		t13 = _t2.Sample(sampler_t2, float3(t15.xyz));
+        		t13 = _t2.Sample(sampler_t2, float3(t15, t14.yz));
         	} else {
         		t13 = 1;
         	}

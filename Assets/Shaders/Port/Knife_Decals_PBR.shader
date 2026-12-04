@@ -288,7 +288,7 @@ SubShader
         		t14 = 1 - _t2.Sample(sampler_t2, clamp(float2(t4.x + t12, t5), 0, t20)).w;
         		t4.x = clamp(t4.x, 0, t20.x);
         		t5 = clamp(t5 + t7, 0, t20.y);
-        		t13 = 1 - float2(_t2.Sample(sampler_t2, float2(t4.x, t5)).w.xy);
+        		t13 = 1 - float2(_t2.Sample(sampler_t2, float2(t4.x, t5)).w, t21);
         	}
         	float t22 = t13.y < 0.200000003 || t13.x < 0.200000003 || t14 < 0.200000003 || t9 < 0.200000003 ? 1.0 : 0;
         	return float4(0, float2(1.36470592, 1.87450981) * _uCB0_8.yy, dot((float2)t22, (float2)(1 / (rsqrt(t8)))) * _uCB0_8.y * (t6 * _uCB0_8.y));

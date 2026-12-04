@@ -106,7 +106,7 @@ SubShader
         	float t4 = dot(_pad_cb1[6].xyz, i.normal);
         	o.sv_position = _uCB2_17 * t1.x + t1.y * _uCB2_18 + _uCB2_19 * t1.z + _uCB2_20 * t1.w;
         	o.texcoord = i.texcoord.xy * _pad_cb0[6].xy + _pad_cb0[6].zw;
-        	o.texcoord1 = normalize(float3(t2));
+        	o.texcoord1 = normalize(float3(t2, t3, t4));
         	o.texcoord2 = _pad_cb1[3].xyz * i.position.w + t0.xyz;
         	o.color = i.color;
         	o.texcoord6 = 0;
@@ -251,7 +251,7 @@ SubShader
         	float4 t4 = mul(i.position, unity_ObjectToWorld);
         	o.sv_position = _pad_cb1[17] * t0.x + t0.y * _pad_cb1[18] + _pad_cb1[19] * t0.z + _pad_cb1[20] * t0.w;
         	o.texcoord = i.texcoord.xy * _uCB0_10.xy + _uCB0_10.zw;
-        	o.texcoord1 = normalize(float3(t1,t2.xy));
+        	o.texcoord1 = normalize(float3(t1, t2, t3));
         	o.texcoord2 = mul(i.position, (float4x3)unity_ObjectToWorld);
         	o.color = i.color;
         	o.texcoord3 = _uCB0_2.xyz * t4.x + t4.y * _uCB0_3.xyz + _uCB0_4.xyz * t4.z + _uCB0_5.xyz * t4.w;
