@@ -64,6 +64,7 @@ public class PortBootTrace : MonoBehaviour
                 PortLog.Stage("WDIAG waterQuality=" + (wq == null ? "null" : wq.CurrentQualityLevel.ToString()));
             }
             catch (System.Exception e2) { PortLog.Stage("WDIAG waterQuality err " + e2.GetType().Name); }
+            DiagRender();
             PortLog.Stage("WDIAG screen=" + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height);
             var gms = UnityEngine.Object.FindObjectsOfType<GameManager>(true);
             PortLog.Stage("WDIAG gameManagers=" + gms.Length);
@@ -96,6 +97,43 @@ public class PortBootTrace : MonoBehaviour
             try { s = Shader.Find(names[i]); } catch (System.Exception) { }
             PortLog.Stage("SDIAG '" + names[i] + "' = " + (s == null ? "NULL" : "OK"));
         }
+    }
+
+    // 渲染面诊断：确认 3D 到底有没有画出来。
+    static void DiagRender()
+    {
+        try
+        {
+            Camera[] cams = UnityEngine.Object.FindObjectsOfType<Camera>(true);
+            PortLog.Stage("RDIAG cameras=" + cams.Length);
+            for (int i = 0; i < cams.Length && i < 4; i++)
+            {
+                Camera c = cams[i];
+                PortLog.Stage("RDIAG cam[" + i + "] name='" + c.gameObject.name + "'"
+                    + " active=" + c.gameObject.activeInHierarchy
+                    + " enabled=" + c.enabled
+                    + " depth=" + c.depth
+                    + " path=" + c.renderingPath
+                    + " clear=" + c.clearFlags
+                    + " bg=" + c.backgroundColor
+                    + " mask=" + c.cullingMask);
+            }
+            PortLog.Stage("RDIAG skybox=" + (UnityEngine.RenderSettings.skybox == null ? "NULL" : UnityEngine.RenderSettings.skybox.name)
+                + " ambientMode=" + UnityEngine.RenderSettings.ambientMode
+                + " ambientIntensity=" + UnityEngine.RenderSettings.ambientIntensity);
+            MeshRenderer[] mrs = UnityEngine.Object.FindObjectsOfType<MeshRenderer>(true);
+            int withMat = 0, activeMs = 0, nullShader = 0;
+            for (int i = 0; i < mrs.Length; i++)
+            {
+                MeshRenderer mr = mrs[i];
+                if (mr.gameObject.activeInHierarchy) activeMs++;
+                Material m = mr.sharedMaterial;
+                if (m != null) { withMat++; if (m.shader == null) nullShader++; }
+            }
+            PortLog.Stage("RDIAG meshRenderers=" + mrs.Length + " active=" + activeMs
+                + " withMaterial=" + withMat + " nullShader=" + nullShader);
+        }
+        catch (System.Exception e) { PortLog.Stage("RDIAG err " + e.GetType().Name); }
     }
 
     void Update()
