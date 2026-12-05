@@ -4,21 +4,59 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - BlockFence
+  - Plant
+  - CookingStand
+  - Water
+  - Fire
   - Cropplot
-  - Foundation
-  - IgnoreRemovePlaceables
-  - Interest
-  - MacheteInteract
-  - NotPickupable
-  - OccupyingComponentExclude
-  - PickupHook
-  - Pickup_Shovel
-  - Player
-  - Resource
-  - Tree
+  - Net
   - InventoryParent
+  - Reef
+  - MetalOre
+  - Rope
+  - ThrowableAnchor
+  - Bed
+  - Seagull
+  - Scarecrow
+  - BirdsNest
+  - Foundation
+  - Floor
+  - Shark
+  - FloatingObjectParent
   - RespawnPointBed
+  - BirdLanding
+  - FlightCamera
+  - Tree
+  - PickupHook
+  - ReefObstruction
+  - Entity_Head
+  - Entity_Chest
+  - NetworkSpawnPoint
+  - Ladder
+  - NotPickupable
+  - Pickup_Shovel
+  - Resource
+  - Domestic_Pickup
+  - Pipe
+  - PipeSocket
+  - MaterialTiling
+  - MacheteInteract
+  - IgnoreRemovePlaceables
+  - Terrain
+  - Choppable_Tree
+  - MeshCombine
+  - Varuna_Boss_Pillar
+  - Varuna_Boss_Wall
+  - Debris
+  - TerrainID_SNOW
+  - TerrainID_ICE
+  - LaserTarget
+  - BlockFence
+  - Interest
+  - Volatile_Barrel
+  - AirPillar
+  - OccupyingComponentExclude
+  - Player
 
   layers:
   - Default
