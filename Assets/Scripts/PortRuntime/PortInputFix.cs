@@ -17,7 +17,6 @@ using UnityEngine.InputSystem.UI;
 // 所以只要把 RaftInputActions 资产塞回 pi.actions，移动/交互就活了。
 public class PortInputFix : MonoBehaviour
 {
-    static bool _done;
     static bool _logged;
     static InputActionAsset _asset;
 
@@ -26,10 +25,14 @@ public class PortInputFix : MonoBehaviour
     IEnumerator Loop()
     {
         int tick = 0;
-        while (!_done)
+        while (true)
         {
             tick++;
-            if (tick % 20 == 1) TryFix();
+            // r114: 原来是 while (!_done) + 第一轮成功就 _done=true，结果真机日志
+            // UI_AUDIT ray skipped es= raycaster=null —— 7.2s 点 New World 时
+            // EventSystem 还在，8.6s 就没了，之后所有点击全部失效。改成常驻守护：
+            // 每 30 帧检查一次 EventSystem.current，缺了就补/唤醒。
+            if (tick % 30 == 1) TryFix();
             yield return null;
         }
     }
@@ -154,6 +157,10 @@ public class PortInputFix : MonoBehaviour
             catch (Exception e) { PortLog.Stage("INPUT_FIX bind playerInput " + e.GetType().Name + ": " + e.Message); }
         }
 
+        // 常驻守护：EventSystem 被别的脚本 SetActive(false) 或销毁后要能自愈
+        if (es != null && !es.gameObject.activeSelf) es.gameObject.SetActive(true);
+        if (es != null && !es.enabled) es.enabled = true;
+
         if (!_logged)
         {
             var rc = UnityEngine.Object.FindObjectsOfType<GraphicRaycaster>();
@@ -162,6 +169,5 @@ public class PortInputFix : MonoBehaviour
             PortLog.Stage("INPUT_FIX raycaster=" + rc.Length + " active=" + rcOn + " esActive=" + es.isActiveAndEnabled + " playerInput=" + (pi != null));
             _logged = true;
         }
-        _done = true;
     }
 }

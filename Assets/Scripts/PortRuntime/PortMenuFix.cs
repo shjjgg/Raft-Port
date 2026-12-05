@@ -16,12 +16,16 @@ using System.Collections;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 public class PortMenuFix : MonoBehaviour
 {
     static bool s_openBound;
     static bool s_createBound;
     static int s_dumped;
+    static int s_clickAt;
+    static bool s_diagDone;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Boot()
@@ -45,7 +49,15 @@ public class PortMenuFix : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
             try { Bind(); } catch (Exception e) { PortLog.Stage("MENUFIX err " + e.GetType().Name + ": " + e.Message); }
             if (k < 12) PortLog.Stage("MENUFIX tick " + k + " box=" + (FindBox() == null ? "NULL" : "OK")
-                + " open=" + s_openBound + " create=" + s_createBound);
+                + " open=" + s_openBound + " create=" + s_createBound
+                + " es=" + (EventSystem.current == null ? "NULL" : "OK"));
+            // 点开弹层后 60 帧做一次射线诊断：把每个 active Button 中心的
+            // RaycastAll 首位打出来，能直接看出 Create 是否被遮罩挡住。
+            if (s_clickAt > 0 && !s_diagDone && Time.frameCount > s_clickAt + 60)
+            {
+                s_diagDone = true;
+                Diag();
+            }
         }
     }
 
@@ -130,6 +142,7 @@ public class PortMenuFix : MonoBehaviour
             btn.onClick.AddListener(() =>
             {
                 PortLog.Stage("MENUFIX click NEW_GAME");
+                s_clickAt = Time.frameCount;
                 try
                 {
                     box.gameObject.SetActive(true);
@@ -214,6 +227,37 @@ public class PortMenuFix : MonoBehaviour
                     PortLog.Stage("MENUFIX create err " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace);
                 }
             });
+        }
+    }
+
+    static void Diag()
+    {
+        var es = EventSystem.current;
+        PortLog.Stage("MENUFIX diag es=" + (es == null ? "NULL" : es.name)
+            + " rcs=" + UnityEngine.Object.FindObjectsOfType<GraphicRaycaster>().Length);
+        var btns = Resources.FindObjectsOfTypeAll<Button>();
+        int shown = 0;
+        foreach (var b in btns)
+        {
+            if (b == null || !b.gameObject.activeInHierarchy) continue;
+            var rt = b.GetComponent<RectTransform>();
+            if (rt == null) continue;
+            var canvas = b.GetComponentInParent<Canvas>();
+            Camera cam = (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay) ? canvas.worldCamera : null;
+            Vector2 sp = RectTransformUtility.WorldToScreenPoint(cam, rt.position);
+            string top = "NO_ES";
+            if (es != null)
+            {
+                var pd = new PointerEventData(es);
+                pd.position = sp;
+                var res = new List<RaycastResult>();
+                es.RaycastAll(pd, res);
+                top = res.Count == 0 ? "MISS" : ("'" + res[0].gameObject.name + "'/img=" + (res[0].gameObject.GetComponent<Image>() != null));
+            }
+            PortLog.Stage("MENUFIX ray btn='" + b.gameObject.name + "' interact=" + b.interactable
+                + " size=" + rt.rect.width + "x" + rt.rect.height
+                + " scr=" + (int)sp.x + "," + (int)sp.y + " top=" + top);
+            if (++shown >= 12) break;
         }
     }
 }
