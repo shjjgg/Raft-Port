@@ -376,6 +376,15 @@ def main():
         name += ".unity"
     scene = root / name
     scene.write_text(HEADER + "\n".join(docs) + "\n", encoding="utf-8")
+    # UnityPy 读 GameObject 拿到的是简化/老版本字段集（m_Tag 而非 m_TagString，
+    # 缺 serializedVersion），Unity 2021 导入时会把 m_Name 读成空 —— 实测 APK 里
+    # 7031/7031 个 GO 名字全空。生成后立刻按标准格式重写，40 关都走这条路径。
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from fix_go_sections import fix as fix_go
+        print(f"[scene_yaml] go_sections_fixed={fix_go(str(scene))}")
+    except Exception as e:
+        print(f"[scene_yaml] go_fix failed {type(e).__name__}: {e}")
     (root / "refs_intended.json").write_text(json.dumps(refs_intended, ensure_ascii=False, indent=2), encoding="utf-8")
     summ = {"scene": str(scene), "docs": len(docs), "skipped": skipped, "counts": counts,
             "null_refs": len(refs_intended), "nan_floats": NAN_COUNT[0]}
