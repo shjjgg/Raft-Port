@@ -155,9 +155,9 @@ SubShader
         	} else {
         		t20 = 1;
         	}
-        	float t25 = dot(i.texcoord1.xyz, float4(t0, t18).xyz);
-        	float t26 = dot(i.texcoord2.xyz, float4(t0, t18).xyz);
-        	float t27 = dot(i.texcoord3.xyz, float4(t0, t18).xyz);
+        	float t25 = dot(i.texcoord1.xyz, t0);
+        	float t26 = dot(i.texcoord2.xyz, t0);
+        	float t27 = dot(i.texcoord3.xyz, t0);
         	float t28 = saturate(dot(_pad_cb2[46], t20));
         	float3 t24 = normalize(float3(t25, t26, t27));
         	float t29 = 1 - t16;
