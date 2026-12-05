@@ -10,6 +10,7 @@ public class PortBootTrace : MonoBehaviour
     void Awake()
     {
         PortLog.Stage("BOOT_TRACE_AWAKE");
+        ForceLandscape();
     }
 
     void Start()
@@ -143,6 +144,25 @@ public class PortBootTrace : MonoBehaviour
                 + " tier=" + UnityEngine.Graphics.activeTier);
         }
         catch (System.Exception e) { PortLog.Stage("RDIAG err " + e.GetType().Name); }
+    }
+
+    // Port: Raft 是 16:9 横屏游戏。真机日志
+    //   RDIAG screen=1080x2358 orientation=Portrait
+    // 说明 Unity 按竖屏建了渲染面，横屏布局被塞进竖屏，UI 只占左侧一条、
+    // 3D 相机的视口位置也跟着错。这里在运行时把方向锁到横屏。
+    static void ForceLandscape()
+    {
+        try
+        {
+            Screen.autorotateToPortrait = false;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
+            PortLog.Stage("ORIENT set LandscapeLeft, now=" + Screen.orientation
+                + " size=" + Screen.width + "x" + Screen.height);
+        }
+        catch (System.Exception e) { PortLog.Stage("ORIENT err " + e.GetType().Name); }
     }
 
     void Update()

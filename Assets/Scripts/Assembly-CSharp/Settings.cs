@@ -243,7 +243,10 @@ public class Settings : MenuBox, SceneEventInterface
 		{
 			if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
 			{
-				optionsMenuBox.SettingStart();
+				// Port: 场景导出后子面板的 [SerializeField] 引用可能为空，
+				// 单个面板初始化炸掉会拖垮整个 Settings 打开流程。
+				try { optionsMenuBox.SettingStart(); }
+				catch (Exception e) { Debug.LogWarning("[Port] SettingStart " + optionsMenuBox.GetType().Name + " " + e.GetType().Name); }
 			}
 		}
 	}
@@ -283,7 +286,8 @@ public class Settings : MenuBox, SceneEventInterface
 		{
 			if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
 			{
-				optionsMenuBox.Save(settings);
+				try { optionsMenuBox.Save(settings); }
+				catch (Exception e) { Debug.LogWarning("[Port] boxSave " + optionsMenuBox.GetType().Name + " " + e.GetType().Name); }
 			}
 		}
 		Save(settings);
@@ -314,7 +318,8 @@ public class Settings : MenuBox, SceneEventInterface
 		{
 			if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
 			{
-				optionsMenuBox.Load(Current);
+				try { optionsMenuBox.Load(Current); }
+				catch (Exception e) { Debug.LogWarning("[Port] boxLoad " + optionsMenuBox.GetType().Name + " " + e.GetType().Name); }
 			}
 		}
 	}
