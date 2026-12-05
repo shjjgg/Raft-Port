@@ -33,9 +33,14 @@ public class PortMenuFix : MonoBehaviour
         var go = new GameObject("PortMenuFix");
         UnityEngine.Object.DontDestroyOnLoad(go);
         go.AddComponent<PortMenuFix>();
+        PortLog.Stage("MENUFIX boot");
     }
 
-    void Start() { StartCoroutine(Loop()); }
+    void Start()
+    {
+        PortLog.Stage("MENUFIX start");
+        StartCoroutine(Loop());
+    }
 
     IEnumerator Loop()
     {
@@ -43,6 +48,8 @@ public class PortMenuFix : MonoBehaviour
         {
             yield return new WaitForSeconds(0.5f);
             try { Bind(); } catch (Exception e) { PortLog.Stage("MENUFIX err " + e.GetType().Name + ": " + e.Message); }
+            if (k < 12) PortLog.Stage("MENUFIX tick " + k + " box=" + (FindBox() == null ? "NULL" : "OK")
+                + " open=" + s_openBound + " create=" + s_createBound);
         }
     }
 
@@ -97,6 +104,12 @@ public class PortMenuFix : MonoBehaviour
             {
                 if (b == null || b.gameObject.name != "CreateGameButton") continue;
                 s_createBound = true;
+                // UI_AUDIT 里这个按钮是 interactable=False：原版在名字为空时会把它
+                // 关掉，而移植版输入框既没键盘也没默认文案，于是永远点不动。
+                // 这里先强行打开，配合下面填 "World" 才能真的走创建流程。
+                var wasInteractable = b.interactable;
+                b.interactable = true;
+                PortLog.Stage("MENUFIX create interactable " + wasInteractable + " -> True");
                 b.onClick.RemoveAllListeners();
                 b.onClick.AddListener(() =>
                 {
