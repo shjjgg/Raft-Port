@@ -171,6 +171,13 @@ def _atom_vlen(a, dm, mem):
     m = re.match(r"([A-Za-z_]\w*)\.Sample", a)
     if m:
         return 4
+    # 函数调用：exp2 / normalize / lerp / min 这类逐分量函数，宽度取实参最大
+    m = re.match(r"[A-Za-z_]\w+\s*\(", a)
+    if m and a.endswith(")"):
+        inner = a[a.index("(") + 1:-1]
+        parts = _split_args(inner)
+        vals = [_expr_vlen(x, dm, mem) for x in parts]
+        return max(vals) if vals else 4
     m = re.fullmatch(r"[A-Za-z_]\w*", a)
     if m:
         n = m.group(0)

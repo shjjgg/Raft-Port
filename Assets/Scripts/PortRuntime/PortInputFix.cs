@@ -62,6 +62,24 @@ public class PortInputFix : MonoBehaviour
 
     static void BindUiModule(InputSystemUIInputModule m, InputActionAsset a)
     {
+        // Port: PC 版 UI map 的 Point/Click 只绑了 <Mouse>，安卓触摸屏没有鼠标，
+        // 这两个 action 永远无边值，整屏按钮全部点不动（真机日志里
+        // raycaster=1 active=1 esActive=True 却零响应）。
+        // 运行时补触屏绑定，双击/长按走 primaryTouch。
+        try
+        {
+            var ui = a.FindActionMap("UI", false);
+            if (ui != null)
+            {
+                var pt = ui.FindAction("Point", false);
+                if (pt != null) pt.AddBinding("<Touchscreen>/primaryTouch/position");
+                var ck = ui.FindAction("Click", false);
+                if (ck != null) ck.AddBinding("<Touchscreen>/primaryTouch/press");
+                PortLog.Stage("INPUT_FIX touch bindings added");
+            }
+        }
+        catch (Exception e) { PortLog.Stage("INPUT_FIX touch bind " + e.GetType().Name); }
+
         m.actionsAsset = a;
         m.point = Ref(a, "UI", "Point");
         m.leftClick = Ref(a, "UI", "Click");

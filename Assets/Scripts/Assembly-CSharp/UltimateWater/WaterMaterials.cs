@@ -433,6 +433,12 @@ public class WaterMaterials
 	private void OnProfilesChanged(Water water)
 	{
 		List<Water.WeightedProfile> profiles = water.ProfilesManager.Profiles;
+		if (profiles == null || profiles.Count == 0)
+		{
+			// Port: 导出后 ProfilesManager 的 profile 列表为空，
+			// 原版直接取 profiles[0] 每帧抛 ArgumentOutOfRangeException。
+			return;
+		}
 		WaterProfileData profile = profiles[0].Profile;
 		float num = 0f;
 		for (int i = 0; i < profiles.Count; i++)
