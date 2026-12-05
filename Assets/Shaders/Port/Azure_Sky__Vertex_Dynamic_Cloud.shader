@@ -138,8 +138,13 @@ SubShader
         		float3 t20 = (0.5 * t8 * t8 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;
         		float t21 = _pad_cb0[9].x / pow(-_pad_cb0[9].z * t8 + _pad_cb0[9].y, 1.5);
         		t13 = float4(exp2(-1.44269502 * (_pad_cb0[7].xyz * t18 + t19 * _pad_cb0[8].xyz)), 0);
-        		t14 = (1 - t13) * float4(t20 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w, 0);
-        		t15 = t6 * ((1 - t13) * ((t20 * lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) + t6 * (lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) * (t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz))) / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _Azure_Scattering));
+        		float3 _q8 = t20 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w;
+        		t20 = (1 - t13) * float4(_q8.x, _q8.y, _q8.z, 0);
+        		float4 _qa = lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5));
+        		float3 _qb = t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;
+        		float4 _q9 = (float4(t20.x, t20.y, t20.z, 0) * _qa + t6 * (_qa * float4(_qb.x, _qb.y, _qb.z, 0)))
+        			/ float4(_pad_cb0[7].x + _pad_cb0[8].x, _pad_cb0[7].y + _pad_cb0[8].y, _pad_cb0[7].z + _pad_cb0[8].z, 1) * _Azure_Scattering;
+        		t15 = t6 * ((1 - t13) * _q9);
         	} else {
         		float t22 = sqrt(1 - abs(t2)) * (((-0.0187292993 * abs(t2) + 0.0742610022) * abs(t2) - 0.212114394) * abs(t2) + 1.57072878);
         		float t23 = 0.150000006 * pow(93.8850021 - 180 * t22 / _pad_cb0[1].y, -1.25300002) + cos(t22);
@@ -149,7 +154,7 @@ SubShader
         		float t27 = _pad_cb0[9].x / pow(-_pad_cb0[9].z * t8 + _pad_cb0[9].y, 1.5);
         		float3 t28 = _pad_cb0[7].xyz + _pad_cb0[8].xyz;
         		t13 = exp2(-1.44269502 * (_pad_cb0[7].xyz * t24 + t25 * _pad_cb0[8].xyz));
-        		t14 = (1 - t13) * (t26 / t28 * _pad_cb0[1].w);
+        		t14 = float4((1 - t13) * (t26 / t28 * _pad_cb0[1].w));
         		t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));
         	}
         	float t29 = t1 * -_pad_cb0[6].x + t2 * -_pad_cb0[6].y + t0 * -_pad_cb0[6].z + 1;

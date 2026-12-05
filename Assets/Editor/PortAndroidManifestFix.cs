@@ -19,7 +19,7 @@ public class PortAndroidManifestFix : IPostGenerateGradleAndroidProject
         if (!File.Exists(manifest)) return;
         string text = File.ReadAllText(manifest);
 
-        const string WANT = "android:screenOrientation=\"sensorLandscape\"";
+        const string WANT = "android:screenOrientation=\"landscape\"";
         if (Regex.IsMatch(text, "android:screenOrientation=\"[^\"]*\""))
         {
             text = Regex.Replace(text, "android:screenOrientation=\"[^\"]*\"", WANT);
@@ -39,6 +39,6 @@ public class PortAndroidManifestFix : IPostGenerateGradleAndroidProject
             }
         }
         File.WriteAllText(manifest, text);
-        UnityEngine.Debug.Log("[Port] AndroidManifest screenOrientation -> sensorLandscape (" + path + ")");
+        UnityEngine.Debug.Log("[Port] AndroidManifest screenOrientation -> landscape (" + path + ")");
     }
 }

@@ -1,0 +1,482 @@
+[
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 142,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t20 = (0.5 * t8 * t8 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 146,
+  "col": 15,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t20 = (1 - t13) * float4(_q8.x, _q8.y, _q8.z, 0);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 147,
+  "col": 58,
+  "stage": "vertex",
+  "msg": "implicit conversion turns floating-point number into integer: 'const float' to 'unsigned int'",
+  "text": "float4 _qa = lerp(t13, 1 - t13, clamp(_pad_cb0[_pad_cb0[5].z], 0, 0.5));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 148,
+  "col": 31,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 _qb = t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 157,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t26 = (0.5 * t8 * t8 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 161,
+  "col": 24,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t14 = float4((1 - t13) * (t26 / t28 * _pad_cb0[1].w));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 162,
+  "col": 31,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 162,
+  "col": 101,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 162,
+  "col": 121,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 169,
+  "col": 31,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.color = float4(t14 + t15 + (t30 * _pad_cb0[15].xyz + t31 * _pad_cb0[14].xyz) * saturate(500 * _pad_cb0[6].y / abs(_pad_cb0[2].x)), t13.z * saturate(1000 * t2));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 142,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t20 = (0.5 * t8 * t8 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 146,
+  "col": 15,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t20 = (1 - t13) * float4(_q8.x, _q8.y, _q8.z, 0);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 147,
+  "col": 58,
+  "stage": "fragment",
+  "msg": "implicit conversion turns floating-point number into integer: 'const float' to 'unsigned int'",
+  "text": "float4 _qa = lerp(t13, 1 - t13, clamp(_pad_cb0[_pad_cb0[5].z], 0, 0.5));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 148,
+  "col": 31,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 _qb = t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 157,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t26 = (0.5 * t8 * t8 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 161,
+  "col": 24,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t14 = float4((1 - t13) * (t26 / t28 * _pad_cb0[1].w));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 162,
+  "col": 31,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 162,
+  "col": 101,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 162,
+  "col": 121,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t15 = t6 * ((t27 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t6 + t26) / t28 * _Azure_Scattering * (1 - t13));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Dynamic_Cloud.shader",
+  "line": 169,
+  "col": 31,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.color = float4(t14 + t15 + (t30 * _pad_cb0[15].xyz + t31 * _pad_cb0[14].xyz) * saturate(500 * _pad_cb0[6].y / abs(_pad_cb0[2].x)), t13.z * saturate(1000 * t2));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 116,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t14 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[6].xyz) * _pad_cb0[10].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 120,
+  "col": 14,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t3 = (1 - t7) * float4(_q8.x, _q8.y, _q8.z, 0);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 121,
+  "col": 56,
+  "stage": "vertex",
+  "msg": "implicit conversion turns floating-point number into integer: 'const float' to 'unsigned int'",
+  "text": "float4 _qa = lerp(t7, 1 - t7, clamp(_pad_cb0[_pad_cb0[4].z], 0, 0.5));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 122,
+  "col": 31,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 _qb = t15 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 127,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t16 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[6].xyz) * _pad_cb0[10].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 136,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t8 = (1 - t7) * (t16 / t18 * _pad_cb0[1].w);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 137,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 137,
+  "col": 100,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 137,
+  "col": 120,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 143,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.color = float4(t8 + t9 + (t25 * _pad_cb0[14].xyz + t26 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x)), t7.z * saturate(1000 * t0.y));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 116,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t14 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[6].xyz) * _pad_cb0[10].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 120,
+  "col": 14,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t3 = (1 - t7) * float4(_q8.x, _q8.y, _q8.z, 0);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 121,
+  "col": 56,
+  "stage": "fragment",
+  "msg": "implicit conversion turns floating-point number into integer: 'const float' to 'unsigned int'",
+  "text": "float4 _qa = lerp(t7, 1 - t7, clamp(_pad_cb0[_pad_cb0[4].z], 0, 0.5));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 122,
+  "col": 31,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 _qb = t15 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 127,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t16 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[6].xyz) * _pad_cb0[10].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 136,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t8 = (1 - t7) * (t16 / t18 * _pad_cb0[1].w);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 137,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 137,
+  "col": 100,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 137,
+  "col": 120,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Sky.shader",
+  "line": 143,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.color = float4(t8 + t9 + (t25 * _pad_cb0[14].xyz + t26 * _pad_cb0[13].xyz) * saturate(500 * _pad_cb0[5].y / abs(_pad_cb0[2].x)), t7.z * saturate(1000 * t0.y));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 120,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t14 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 124,
+  "col": 14,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t3 = (1 - t7) * float4(_q8.x, _q8.y, _q8.z, 0);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 125,
+  "col": 56,
+  "stage": "vertex",
+  "msg": "implicit conversion turns floating-point number into integer: 'const float' to 'unsigned int'",
+  "text": "float4 _qa = lerp(t7, 1 - t7, clamp(_pad_cb0[_pad_cb0[6].y], 0, 0.5));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 126,
+  "col": 31,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 _qb = t15 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 131,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t16 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 140,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t8 = (1 - t7) * (t16 / t18 * _pad_cb0[1].w);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 141,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 141,
+  "col": 100,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 141,
+  "col": 120,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 147,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.color = float4(t8 + t9 + (t25 * _pad_cb0[16].xyz + t26 * _pad_cb0[15].xyz) * saturate(500 * _pad_cb0[7].y / abs(_pad_cb0[2].x)), t7.z * saturate(1000 * t0.y));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 120,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t14 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 124,
+  "col": 14,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t3 = (1 - t7) * float4(_q8.x, _q8.y, _q8.z, 0);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 125,
+  "col": 56,
+  "stage": "fragment",
+  "msg": "implicit conversion turns floating-point number into integer: 'const float' to 'unsigned int'",
+  "text": "float4 _qa = lerp(t7, 1 - t7, clamp(_pad_cb0[_pad_cb0[6].y], 0, 0.5));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 126,
+  "col": 31,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 _qb = t15 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 131,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t16 = (0.5 * t4 * t4 + 2) * (_Azure_Pi316 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz;"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 140,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t8 = (1 - t7) * (t16 / t18 * _pad_cb0[1].w);"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 141,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 141,
+  "col": 100,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 141,
+  "col": 120,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[9].xyz) * _pad_cb0[13].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));"
+ },
+ {
+  "file": "Azure_Sky__Vertex_Static_Cloud.shader",
+  "line": 147,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.color = float4(t8 + t9 + (t25 * _pad_cb0[16].xyz + t26 * _pad_cb0[15].xyz) * saturate(500 * _pad_cb0[7].y / abs(_pad_cb0[2].x)), t7.z * saturate(1000 * t0.y));"
+ }
+]
