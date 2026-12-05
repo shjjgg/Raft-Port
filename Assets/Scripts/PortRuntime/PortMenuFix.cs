@@ -1,0 +1,124 @@
+// Port: 主菜单能点但点不出弹层 / 点不到 Create —— 两处兜底。
+//
+// 1) 「New Game」按钮在 level0 里绑的是 StartMenuScreen.ShowBox(MenuBox)，
+//    参数对象就是 NewGameBox 组件（fileID 24150，guid e5c64c0d = NewGameBox.cs）。
+//    绑定本身是对的，但 MenuBox.Open 里第一句依赖
+//    SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance，这条链在移植版里
+//    不可靠；真机日志里点完 New world 之后连一条 [Port] 日志都没有，说明
+//    ShowBox 这条持久化调用根本没跑起来。这里把 New Game 按钮的持久化调用
+//    整个换成我们自己的实现：先 SetActive(true) 强制开层，再尽力调 Open()，
+//    任何异常都吐日志而不是静默吞掉。
+//
+// 2) 弹层里的 CreateGameButton 同理再兜一次：直接反射调
+//    NewGameBox.Button_CreateNewGame()。
+//
+// 3) 顺带把「输入框里名字为空」这个最可能的原因显式打到日志里 ——
+//    Button_CreateNewGame 源码第一句就是 if (!inputfield_GameName.text.IsNullOrEmpty())，
+//    名字空时它一句不响，而 text_nameFeedback 那个提示 Text 现在没字体也没位置，
+//    玩家看到的就只是「点了没反应」。
+using System;
+using System.Collections;
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PortMenuFix : MonoBehaviour
+{
+    static bool s_openBound;
+    static bool s_createBound;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Boot()
+    {
+        var go = new GameObject("PortMenuFix");
+        UnityEngine.Object.DontDestroyOnLoad(go);
+        go.AddComponent<PortMenuFix>();
+    }
+
+    void Start() { StartCoroutine(Loop()); }
+
+    IEnumerator Loop()
+    {
+        for (int k = 0; k < 40; k++)
+        {
+            yield return new WaitForSeconds(0.5f);
+            try { Bind(); } catch (Exception e) { PortLog.Stage("MENUFIX err " + e.GetType().Name + ": " + e.Message); }
+        }
+    }
+
+    static NewGameBox FindBox()
+    {
+        var boxes = Resources.FindObjectsOfTypeAll<NewGameBox>();
+        if (boxes == null || boxes.Length == 0) return null;
+        return boxes[0];
+    }
+
+    static void Bind()
+    {
+        var box = FindBox();
+        if (box == null) return;
+
+        if (!s_openBound)
+        {
+            var go = GameObject.Find("New Game");
+            if (go != null)
+            {
+                var btn = go.GetComponent<Button>();
+                if (btn != null)
+                {
+                    s_openBound = true;
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(() =>
+                    {
+                        PortLog.Stage("MENUFIX click NEW_GAME");
+                        try
+                        {
+                            box.gameObject.SetActive(true);
+                            PortLog.Stage("MENUFIX box activeSelf=" + box.gameObject.activeSelf
+                                + " inHierarchy=" + box.gameObject.activeInHierarchy);
+                            box.Open();
+                        }
+                        catch (Exception e)
+                        {
+                            PortLog.Stage("MENUFIX open err " + e.GetType().Name + ": " + e.Message);
+                        }
+                        PortLog.Stage("MENUFIX after open activeSelf=" + box.gameObject.activeSelf
+                            + " inHierarchy=" + box.gameObject.activeInHierarchy);
+                    });
+                    PortLog.Stage("MENUFIX bound NEW_GAME button");
+                }
+            }
+        }
+
+        if (!s_createBound)
+        {
+            var btns = box.GetComponentsInChildren<Button>(true);
+            foreach (var b in btns)
+            {
+                if (b == null || b.gameObject.name != "CreateGameButton") continue;
+                s_createBound = true;
+                b.onClick.RemoveAllListeners();
+                b.onClick.AddListener(() =>
+                {
+                    string nm = "UNKNOWN";
+                    try
+                    {
+                        var fi = typeof(NewGameBox).GetField("inputfield_GameName",
+                            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        var fld = (InputField)fi.GetValue(box);
+                        nm = fld == null ? "NULLFIELD" : "'" + fld.text + "'";
+                    }
+                    catch (Exception e) { nm = "ERR " + e.GetType().Name; }
+                    PortLog.Stage("MENUFIX click CREATE name=" + nm);
+                    var mi = typeof(NewGameBox).GetMethod("Button_CreateNewGame",
+                        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (mi == null) { PortLog.Stage("MENUFIX CREATE method not found"); return; }
+                    try { mi.Invoke(box, null); }
+                    catch (Exception e) { PortLog.Stage("MENUFIX create err " + e.GetType().Name + ": " + e.Message); }
+                });
+                PortLog.Stage("MENUFIX bound CREATE button");
+                break;
+            }
+        }
+    }
+}
