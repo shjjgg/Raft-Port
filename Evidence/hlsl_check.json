@@ -1,1 +1,5922 @@
-[]
+[
+ {
+  "file": "AirPocket_WaterPlane.shader",
+  "line": 190,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t2 = float4(float3(i.texcoord1.x * t24.x + i.texcoord1.y * t24.y + i.texcoord1.z * t24.z, i.texcoord2.x * t24.x + i.texcoord2.y * t24.y + i.texcoord2.z * t24.z, i.texcoord3.x * t24.x + i.texcoord3.y * t24.y + i.texcoord3.z * t24.z), 0);"
+ },
+ {
+  "file": "AirPocket_WaterPlane.shader",
+  "line": 224,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t52 = _t5.SampleLevel(sampler_t5, t47, t50);"
+ },
+ {
+  "file": "AirPocket_WaterPlane.shader",
+  "line": 190,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t2 = float4(float3(i.texcoord1.x * t24.x + i.texcoord1.y * t24.y + i.texcoord1.z * t24.z, i.texcoord2.x * t24.x + i.texcoord2.y * t24.y + i.texcoord2.z * t24.z, i.texcoord3.x * t24.x + i.texcoord3.y * t24.y + i.texcoord3.z * t24.z), 0);"
+ },
+ {
+  "file": "AirPocket_WaterPlane.shader",
+  "line": 224,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t52 = _t5.SampleLevel(sampler_t5, t47, t50);"
+ },
+ {
+  "file": "AirPocket_WaterPlane.shader",
+  "line": 412,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t2 = float4(float3(i.texcoord1.x * t20.x + i.texcoord1.y * t20.y + i.texcoord1.z * t20.z, i.texcoord2.x * t20.x + i.texcoord2.y * t20.y + i.texcoord2.z * t20.z, i.texcoord3.x * t20.x + i.texcoord3.y * t20.y + i.texcoord3.z * t20.z), 0);"
+ },
+ {
+  "file": "AirPocket_WaterPlane.shader",
+  "line": 412,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t2 = float4(float3(i.texcoord1.x * t20.x + i.texcoord1.y * t20.y + i.texcoord1.z * t20.z, i.texcoord2.x * t20.x + i.texcoord2.y * t20.y + i.texcoord2.z * t20.z, i.texcoord3.x * t20.x + i.texcoord3.y * t20.y + i.texcoord3.z * t20.z), 0);"
+ },
+ {
+  "file": "AnimalDissolve.shader",
+  "line": 222,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t37 = _t8.SampleLevel(sampler_t8, t32, t35);"
+ },
+ {
+  "file": "AnimalDissolve.shader",
+  "line": 222,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t37 = _t8.SampleLevel(sampler_t8, t32, t35);"
+ },
+ {
+  "file": "AnimalDissolve.shader",
+  "line": 403,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t6 = _Damaged_HP < _t0.Sample(sampler_t0, t5).y ? 1.0 : 0;"
+ },
+ {
+  "file": "AnimalDissolve.shader",
+  "line": 403,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t6 = _Damaged_HP < _t0.Sample(sampler_t0, t5).y ? 1.0 : 0;"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 91,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t3 = _uCB0_4[t2];"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 92,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t4 = _uCB0_2[t2];"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 93,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t5 = _uCB0_3[t2];"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 145,
+  "col": 57,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "return float4(lerp(t1.xyz, pow(max(1 - exp((t6 + t5 + saturate(500 * _uCB0_14.y / abs(_uCB0_8.w)) * (t30 * _uCB0_21.xyz + t31 * _uCB0_20.xyz) * t4) * -_uCB0_8.y), 0), 2.20000005), t28), 1);"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 91,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t3 = _uCB0_4[t2];"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 92,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t4 = _uCB0_2[t2];"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 93,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t5 = _uCB0_3[t2];"
+ },
+ {
+  "file": "Azure_Sky__Fog_Scattering.shader",
+  "line": 145,
+  "col": 57,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "return float4(lerp(t1.xyz, pow(max(1 - exp((t6 + t5 + saturate(500 * _uCB0_14.y / abs(_uCB0_8.w)) * (t30 * _uCB0_21.xyz + t31 * _uCB0_20.xyz) * t4) * -_uCB0_8.y), 0), 2.20000005), t28), 1);"
+ },
+ {
+  "file": "Azure_Sky__Pixel_Dynamic_Cloud.shader",
+  "line": 191,
+  "col": 432,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "return float4(lerp(pow(max(1 - exp((t49 * t49 * (t30.x * (saturate(t1) * t3)) + t5 + t4 + t28 * (t53 * ((t55.xyz * t55.w * (2 * t54) + pow(t55.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[10].xyz)) * _pad_cb0[3].y * t30.x + (t46 ? t30.x * (t28 * (t52 * t51.xyz * _pad_cb0[14].xyz)) : 0) + (t40 * _pad_cb0[15].xyz + t41 * _pad_cb0[14].xyz) * saturate(500 * _pad_cb0[6].y / abs(_pad_cb0[2].x))) * -_pad_cb0[1].z), 0), 2.20000005), t29, t30.y), 1);"
+ },
+ {
+  "file": "Azure_Sky__Pixel_Dynamic_Cloud.shader",
+  "line": 191,
+  "col": 432,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "return float4(lerp(pow(max(1 - exp((t49 * t49 * (t30.x * (saturate(t1) * t3)) + t5 + t4 + t28 * (t53 * ((t55.xyz * t55.w * (2 * t54) + pow(t55.xyz, 1.5) * _pad_cb0[3].z) * _pad_cb0[10].xyz)) * _pad_cb0[3].y * t30.x + (t46 ? t30.x * (t28 * (t52 * t51.xyz * _pad_cb0[14].xyz)) : 0) + (t40 * _pad_cb0[15].xyz + t41 * _pad_cb0[14].xyz) * saturate(500 * _pad_cb0[6].y / abs(_pad_cb0[2].x))) * -_pad_cb0[1].z), 0), 2.20000005), t29, t30.y), 1);"
+ },
+ {
+  "file": "BillboardFade.shader",
+  "line": 112,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t2 = float4(float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).y, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).y), 0, 0);"
+ },
+ {
+  "file": "BillboardFade.shader",
+  "line": 122,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t12 = float4(float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz, 0);"
+ },
+ {
+  "file": "BillboardFade.shader",
+  "line": 167,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t17 = _t2.SampleLevel(sampler_t2, t12, 0);"
+ },
+ {
+  "file": "BillboardFade.shader",
+  "line": 112,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t2 = float4(float2(normalize(float3(_uCB3_9.x, _uCB3_10.x, _uCB3_11.x)).y, normalize(float3(_uCB3_9.y, _uCB3_10.y, _uCB3_11.y)).y), 0, 0);"
+ },
+ {
+  "file": "BillboardFade.shader",
+  "line": 122,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t12 = float4(float3(dot(t0, t1), dot(t0, t2), dot(t0, t3)) + length(_pad_cb2[2].xyz) * i.position.z * -t4 + _pad_cb2[3].xyz, 0);"
+ },
+ {
+  "file": "BillboardFade.shader",
+  "line": 167,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t17 = _t2.SampleLevel(sampler_t2, t12, 0);"
+ },
+ {
+  "file": "BuildingShader.shader",
+  "line": 139,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t18 = _t0.SampleLevel(sampler_t0, t13, 6);"
+ },
+ {
+  "file": "BuildingShader.shader",
+  "line": 139,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t18 = _t0.SampleLevel(sampler_t0, t13, 6);"
+ },
+ {
+  "file": "CaravanIslandRocks.shader",
+  "line": 217,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t63 = _t7.SampleLevel(sampler_t7, t58, t61);"
+ },
+ {
+  "file": "CaravanIslandRocks.shader",
+  "line": 217,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t63 = _t7.SampleLevel(sampler_t7, t58, t61);"
+ },
+ {
+  "file": "CutoutVColor.shader",
+  "line": 185,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t30 = _t4.SampleLevel(sampler_t4, t25, t28);"
+ },
+ {
+  "file": "CutoutVColor.shader",
+  "line": 185,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t30 = _t4.SampleLevel(sampler_t4, t25, t28);"
+ },
+ {
+  "file": "DirtPile.shader",
+  "line": 170,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t3.SampleLevel(sampler_t3, t21, t24);"
+ },
+ {
+  "file": "DirtPile.shader",
+  "line": 170,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t3.SampleLevel(sampler_t3, t21, t24);"
+ },
+ {
+  "file": "DirtPile.shader",
+  "line": 326,
+  "col": 47,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t6 = float4(t1 * t0, 0); t6.w = lerp(t5, t5 * (4 * _Wet + 1), i.color.z);"
+ },
+ {
+  "file": "DirtPile.shader",
+  "line": 330,
+  "col": 36,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t9 = lerp(t4, t4 * (0.800000012 * (1 - _Wet) + 0.200000003), i.color.z);"
+ },
+ {
+  "file": "DirtPile.shader",
+  "line": 326,
+  "col": 47,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t6 = float4(t1 * t0, 0); t6.w = lerp(t5, t5 * (4 * _Wet + 1), i.color.z);"
+ },
+ {
+  "file": "DirtPile.shader",
+  "line": 330,
+  "col": 36,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t9 = lerp(t4, t4 * (0.800000012 * (1 - _Wet) + 0.200000003), i.color.z);"
+ },
+ {
+  "file": "DrinkingGlass.shader",
+  "line": 137,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t0 = float4(float3(i.texcoord1.x * t9.x + i.texcoord1.y * t9.y + i.texcoord1.z * t10, i.texcoord2.x * t9.x + i.texcoord2.y * t9.y + i.texcoord2.z * t10, i.texcoord3.x * t9.x + i.texcoord3.y * t9.y + i.texcoord3.z * t10), 0);"
+ },
+ {
+  "file": "DrinkingGlass.shader",
+  "line": 169,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t28 = _t3.SampleLevel(sampler_t3, t23, t26);"
+ },
+ {
+  "file": "DrinkingGlass.shader",
+  "line": 177,
+  "col": 15,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t0 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[6].xyz + t31 * t32, 0);"
+ },
+ {
+  "file": "DrinkingGlass.shader",
+  "line": 137,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t0 = float4(float3(i.texcoord1.x * t9.x + i.texcoord1.y * t9.y + i.texcoord1.z * t10, i.texcoord2.x * t9.x + i.texcoord2.y * t9.y + i.texcoord2.z * t10, i.texcoord3.x * t9.x + i.texcoord3.y * t9.y + i.texcoord3.z * t10), 0);"
+ },
+ {
+  "file": "DrinkingGlass.shader",
+  "line": 169,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t28 = _t3.SampleLevel(sampler_t3, t23, t26);"
+ },
+ {
+  "file": "DrinkingGlass.shader",
+  "line": 177,
+  "col": 15,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t0 = float4(float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w) - _pad_cb3[6].xyz + t31 * t32, 0);"
+ },
+ {
+  "file": "Explosion.shader",
+  "line": 170,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t1.SampleLevel(sampler_t1, t20, 6);"
+ },
+ {
+  "file": "Explosion.shader",
+  "line": 170,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t1.SampleLevel(sampler_t1, t20, 6);"
+ },
+ {
+  "file": "FireParticles_Amplify.shader",
+  "line": 96,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(0.200000003, -0.600000024) * (_pad_cb0[4].y * _Time.y) + i.texcoord.xy * _pad_cb0[4].z, 0, 0);"
+ },
+ {
+  "file": "FireParticles_Amplify.shader",
+  "line": 96,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(0.200000003, -0.600000024) * (_pad_cb0[4].y * _Time.y) + i.texcoord.xy * _pad_cb0[4].z, 0, 0);"
+ },
+ {
+  "file": "FireParticles_Amplify_AlphaBlended.shader",
+  "line": 94,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(0.200000003, -0.600000024) * (_pad_cb0[6].y * _Time.y) + i.texcoord.xy * _pad_cb0[6].z, 0, 0);"
+ },
+ {
+  "file": "FireParticles_Amplify_AlphaBlended.shader",
+  "line": 94,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(0.200000003, -0.600000024) * (_pad_cb0[6].y * _Time.y) + i.texcoord.xy * _pad_cb0[6].z, 0, 0);"
+ },
+ {
+  "file": "GlassWater.shader",
+  "line": 167,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t3.SampleLevel(sampler_t3, t21, t24);"
+ },
+ {
+  "file": "GlassWater.shader",
+  "line": 167,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t3.SampleLevel(sampler_t3, t21, t24);"
+ },
+ {
+  "file": "GlobalVertexAnimation.shader",
+  "line": 217,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t33 = _t4.SampleLevel(sampler_t4, t28, t31);"
+ },
+ {
+  "file": "GlobalVertexAnimation.shader",
+  "line": 217,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t33 = _t4.SampleLevel(sampler_t4, t28, t31);"
+ },
+ {
+  "file": "GlobalVertexAnimation.shader",
+  "line": 373,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t2 = sin(6.28318548 * ((t1 * _GlobalWindspeed + dot(float4(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y, unity_ObjectToWorld[3].y), i.position)) * _Global_Waves));"
+ },
+ {
+  "file": "GlobalVertexAnimation.shader",
+  "line": 375,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t4 = 2 * sin(6.28318548 * ((t1 * _WindSpeed + lerp(i.texcoord.x, i.texcoord.y, _uCB0_9.x)) * _Waves)) - 1;"
+ },
+ {
+  "file": "GlobalVertexAnimation.shader",
+  "line": 373,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t2 = sin(6.28318548 * ((t1 * _GlobalWindspeed + dot(float4(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y, unity_ObjectToWorld[3].y), i.position)) * _Global_Waves));"
+ },
+ {
+  "file": "GlobalVertexAnimation.shader",
+  "line": 375,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t4 = 2 * sin(6.28318548 * ((t1 * _WindSpeed + lerp(i.texcoord.x, i.texcoord.y, _uCB0_9.x)) * _Waves)) - 1;"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 177,
+  "col": 27,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t18 = max(t11 + i.texcoord3, 0);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 187,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t1.SampleLevel(sampler_t1, t19, 6);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 177,
+  "col": 27,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t18 = max(t11 + i.texcoord3, 0);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 187,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t1.SampleLevel(sampler_t1, t19, 6);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 452,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t6 = float4(float2(t5, t4) * i.color.x * _pad_cb0[4].z + i.position.xz, 0, 0);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 492,
+  "col": 42,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.sv_target3 = float4(exp2(-max(t2 + i.texcoord5, 0) * (0.959999979 * t1)), 1);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 452,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t6 = float4(float2(t5, t4) * i.color.x * _pad_cb0[4].z + i.position.xz, 0, 0);"
+ },
+ {
+  "file": "Grass.shader",
+  "line": 492,
+  "col": 42,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.sv_target3 = float4(exp2(-max(t2 + i.texcoord5, 0) * (0.959999979 * t1)), 1);"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 180,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t37 = _t3.SampleLevel(sampler_t3, t32, t35);"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 180,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t37 = _t3.SampleLevel(sampler_t3, t32, t35);"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 331,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t3 = 0.0174532924 * _UVRotation;"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 343,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t15 = (t14.x * (0.5 * _Dry - 0.5) + 1) * t10.x;"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 346,
+  "col": 49,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t16 = float4(t1 * t0, 0); t16.w = t14.x * (1 - _Dry) * _pad_cb0[8].x + t14.y;"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 331,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t3 = 0.0174532924 * _UVRotation;"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 343,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t15 = (t14.x * (0.5 * _Dry - 0.5) + 1) * t10.x;"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 346,
+  "col": 49,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t16 = float4(t1 * t0, 0); t16.w = t14.x * (1 - _Dry) * _pad_cb0[8].x + t14.y;"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 476,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(0.5, 0.0174532924) * _uCB1_0.xy, 0, 0);"
+ },
+ {
+  "file": "GrassPlot.shader",
+  "line": 476,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(0.5, 0.0174532924) * _uCB1_0.xy, 0, 0);"
+ },
+ {
+  "file": "Hair_Amplify.shader",
+  "line": 165,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t3.SampleLevel(sampler_t3, t19, t22);"
+ },
+ {
+  "file": "Hair_Amplify.shader",
+  "line": 165,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t3.SampleLevel(sampler_t3, t19, t22);"
+ },
+ {
+  "file": "HyenaBoss.shader",
+  "line": 239,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t42 = _t8.SampleLevel(sampler_t8, t37, t40);"
+ },
+ {
+  "file": "HyenaBoss.shader",
+  "line": 239,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t42 = _t8.SampleLevel(sampler_t8, t37, t40);"
+ },
+ {
+  "file": "IglooExtGlass.shader",
+  "line": 181,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t30 = _t4.SampleLevel(sampler_t4, t25, t28);"
+ },
+ {
+  "file": "IglooExtGlass.shader",
+  "line": 181,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t30 = _t4.SampleLevel(sampler_t4, t25, t28);"
+ },
+ {
+  "file": "JellyFish.shader",
+  "line": 201,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t39 = _t4.SampleLevel(sampler_t4, t34, t37);"
+ },
+ {
+  "file": "JellyFish.shader",
+  "line": 201,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t39 = _t4.SampleLevel(sampler_t4, t34, t37);"
+ },
+ {
+  "file": "JellyFish.shader",
+  "line": 353,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t3 = sin(6.28318548 * ((_Time.y * _TentacleSpeed + 10 * t2 + _TimeOffset + (dot(float4(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y, unity_ObjectToWorld[3].y), i.position) + _pad_cb1[7].y)) * _TentacleWaves)) * i.color.z;"
+ },
+ {
+  "file": "JellyFish.shader",
+  "line": 396,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t21 = max(0.25 * t20.x + 0.75, 0.5 * _TimeOffset + 0.75);"
+ },
+ {
+  "file": "JellyFish.shader",
+  "line": 353,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t3 = sin(6.28318548 * ((_Time.y * _TentacleSpeed + 10 * t2 + _TimeOffset + (dot(float4(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y, unity_ObjectToWorld[3].y), i.position) + _pad_cb1[7].y)) * _TentacleWaves)) * i.color.z;"
+ },
+ {
+  "file": "JellyFish.shader",
+  "line": 396,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t21 = max(0.25 * t20.x + 0.75, 0.5 * _TimeOffset + 0.75);"
+ },
+ {
+  "file": "Knife_Decals_PBR.shader",
+  "line": 297,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t22 = t13.y < 0.200000003 || t13.x < 0.200000003 || t14 < 0.200000003 || t9 < 0.200000003 ? 1.0 : 0;"
+ },
+ {
+  "file": "Knife_Decals_PBR.shader",
+  "line": 297,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t22 = t13.y < 0.200000003 || t13.x < 0.200000003 || t14 < 0.200000003 || t9 < 0.200000003 ? 1.0 : 0;"
+ },
+ {
+  "file": "MetalDetector.shader",
+  "line": 171,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t28 = _t4.SampleLevel(sampler_t4, t23, t26);"
+ },
+ {
+  "file": "MetalDetector.shader",
+  "line": 171,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t28 = _t4.SampleLevel(sampler_t4, t23, t26);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 233,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.x), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 233,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.x), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 239,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.x), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 239,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.x), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 245,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.x), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 245,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.x), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 253,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.y), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 253,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.y), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 259,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.y), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 259,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.y), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 265,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.y), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 265,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.y), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 276,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.z), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 276,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.z), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 282,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.z), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 282,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.z), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 288,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.z), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 288,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.z), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 299,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.w), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 299,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.w), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 305,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.w), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 305,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.w), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 311,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.w), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 311,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.w), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 328,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.x), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 328,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.x), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 334,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.x), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 334,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.x), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 340,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.x), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 340,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.x), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 367,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.y), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 367,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.y), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 373,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t132 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.y), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 373,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t132 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.y), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 379,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t133 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.y), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 379,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t133 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.y), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 400,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.z), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 400,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.z), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 406,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.z), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 406,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.z), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 412,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.z), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 412,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.z), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 433,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.w), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 433,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.w), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 439,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.w), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 439,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.w), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 445,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.w), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 445,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.w), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 501,
+  "col": 52,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t195 = _t0.SampleLevel(sampler_t0, t189, t193);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 233,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.x), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 233,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.x), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 239,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.x), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 239,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.x), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 245,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.x), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 245,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.x), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 253,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.y), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 253,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.y), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 259,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.y), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 259,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.y), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 265,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.y), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 265,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.y), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 276,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.z), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 276,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.z), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 282,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.z), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 282,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.z), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 288,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.z), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 288,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.z), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 299,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.w), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 299,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t3.SampleGrad(sampler_t3, float3(t65, t66, t53.w), t88.xyx, t88.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 305,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.w), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 305,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t63, t64, t53.w), t87.xyx, t87.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 311,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.w), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 311,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t67, t68, t53.w), t89.xyx, t89.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 328,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.x), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 328,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.x), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 334,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.x), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 334,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.x), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 340,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.x), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 340,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.x), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 367,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.y), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 367,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.y), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 373,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t132 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.y), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 373,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t132 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.y), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 379,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t133 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.y), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 379,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t133 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.y), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 400,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.z), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 400,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.z), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 406,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.z), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 406,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.z), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 412,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.z), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 412,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.z), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 433,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.w), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 433,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t4.SampleGrad(sampler_t4, float3(t65, t66, t53.w), t88.xyx, t88.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 439,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.w), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 439,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t4.SampleGrad(sampler_t4, float3(t63, t64, t53.w), t87.xyx, t87.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 445,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.w), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 445,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t4.SampleGrad(sampler_t4, float3(t67, t68, t53.w), t89.xyx, t89.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 501,
+  "col": 52,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t195 = _t0.SampleLevel(sampler_t0, t189, t193);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 734,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 734,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 740,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 740,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 746,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 746,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 754,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 754,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 760,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 760,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 766,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 766,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 777,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 777,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 783,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 783,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 789,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 789,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 800,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 800,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 806,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 806,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 812,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 812,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 829,
+  "col": 77,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 829,
+  "col": 86,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 835,
+  "col": 77,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 835,
+  "col": 86,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 841,
+  "col": 77,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 841,
+  "col": 86,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 868,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t128 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 868,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t128 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 874,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 874,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 880,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 880,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 901,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t141 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 901,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t141 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 907,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 907,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 913,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 913,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 934,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t154 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 934,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t154 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 940,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 940,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 946,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 946,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 734,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 734,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 740,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 740,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 746,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 746,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 754,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 754,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 760,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 760,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 766,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 766,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 777,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 777,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 783,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 783,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 789,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 789,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 800,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 800,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t2.SampleGrad(sampler_t2, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 806,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 806,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 812,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 812,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 829,
+  "col": 77,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 829,
+  "col": 86,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 835,
+  "col": 77,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 835,
+  "col": 86,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 841,
+  "col": 77,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 841,
+  "col": 86,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 868,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t128 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 868,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t128 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 874,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 874,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 880,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 880,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 901,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t141 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 901,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t141 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 907,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 907,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 913,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 913,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 934,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t154 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 934,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t154 = float4(_t3.SampleGrad(sampler_t3, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 940,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 940,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = float4(_t3.SampleGrad(sampler_t3, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 946,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 946,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = float4(_t3.SampleGrad(sampler_t3, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1201,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1201,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1207,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1207,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1213,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1213,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1221,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1221,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1227,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1227,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1233,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1233,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1244,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1244,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1250,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1250,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1256,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1256,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1267,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1267,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1273,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1273,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1279,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1279,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1296,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1296,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1302,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1302,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1308,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1308,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1335,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1335,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1341,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1341,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1347,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1347,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1368,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1368,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1374,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1374,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1380,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1380,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1401,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1401,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1407,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1407,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1413,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1413,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1201,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1201,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t88 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.x), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1207,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1207,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t89 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1213,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1213,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t90 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.x), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1221,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1221,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t91 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.y), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1227,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1227,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t92 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1233,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1233,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t93 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.y), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1244,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1244,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t94 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.z), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1250,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1250,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1256,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1256,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.z), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1267,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1267,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t0.SampleGrad(sampler_t0, float3(t62, t63, t51.w), t85.xyx, t85.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1273,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1273,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t60, t61, t51.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1279,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1279,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t64, t65, t51.w), t86.xyx, t86.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1296,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1296,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.x), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1302,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1302,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1308,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1308,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.x), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1335,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1335,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t129 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.y), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1341,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1341,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t130 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1347,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1347,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t131 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.y), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1368,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1368,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t142 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.z), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1374,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1374,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t143 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1380,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1380,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.z), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1401,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1401,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t155 = _t1.SampleGrad(sampler_t1, float3(t62, t63, t51.w), t85.xyx, t85.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1407,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1407,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t156 = _t1.SampleGrad(sampler_t1, float3(t60, t61, t51.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1413,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain.shader",
+  "line": 1413,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = _t1.SampleGrad(sampler_t1, float3(t64, t65, t51.w), t86.xyx, t86.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 220,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t85 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.x), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 220,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t85 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.x), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 226,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t86 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 226,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t86 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 232,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 232,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 252,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.y), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 252,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.y), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 258,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 258,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 264,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 264,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 281,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.z), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 281,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.z), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 287,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 287,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 293,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 293,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 310,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t113 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.w), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 310,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t113 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.w), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 316,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t114 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 316,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t114 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 321,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 321,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 342,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.x), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 342,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.x), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 348,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t125 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 348,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t125 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 354,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t126 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 354,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t126 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 381,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.y), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 381,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.y), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 387,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t148 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 387,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t148 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 393,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t149 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 393,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t149 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 414,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.z), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 414,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.z), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 420,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t161 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 420,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t161 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 426,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t162 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 426,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t162 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 447,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.w), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 447,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.w), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 453,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t174 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 453,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t174 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 459,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t175 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 459,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t175 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 516,
+  "col": 52,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t207 = _t0.SampleLevel(sampler_t0, t201, t205);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 220,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t85 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.x), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 220,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t85 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.x), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 226,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t86 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 226,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t86 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 232,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 232,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t87 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.x), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 252,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.y), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 252,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.y), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 258,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 258,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t100 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 264,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 264,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t101 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.y), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 281,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.z), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 281,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.z), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 287,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 287,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t107 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 293,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 293,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t108 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.z), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 310,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t113 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.w), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 310,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t113 = _t3.SampleGrad(sampler_t3, float3(t41, t42, t78.w), t83.xyx, t83.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 316,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t114 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 316,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t114 = _t3.SampleGrad(sampler_t3, float3(t37, t39, t78.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 321,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 321,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t3.SampleGrad(sampler_t3, float3(t43, t44, t78.w), t84.xyx, t84.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 342,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.x), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 342,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.x), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 348,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t125 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 348,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t125 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 354,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t126 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 354,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t126 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.x), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 381,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.y), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 381,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.y), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 387,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t148 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 387,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t148 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 393,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t149 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 393,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t149 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.y), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 414,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.z), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 414,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.z), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 420,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t161 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 420,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t161 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 426,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t162 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 426,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t162 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.z), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 447,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.w), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 447,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t4.SampleGrad(sampler_t4, float3(t41, t42, t78.w), t83.xyx, t83.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 453,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t174 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 453,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t174 = _t4.SampleGrad(sampler_t4, float3(t37, t39, t78.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 459,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t175 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 459,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t175 = _t4.SampleGrad(sampler_t4, float3(t43, t44, t78.w), t84.xyx, t84.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 516,
+  "col": 52,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t207 = _t0.SampleLevel(sampler_t0, t201, t205);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 738,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 738,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 744,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 744,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 750,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 750,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 770,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 770,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 776,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 776,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 782,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 782,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 799,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t103 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 799,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t103 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 805,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 805,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 811,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 811,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 828,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 828,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 834,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 834,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 839,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 839,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 860,
+  "col": 77,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t121 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 860,
+  "col": 86,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t121 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 866,
+  "col": 77,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 866,
+  "col": 86,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 872,
+  "col": 77,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 872,
+  "col": 86,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 899,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 899,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 905,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 905,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 911,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 911,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 932,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 932,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 938,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 938,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 944,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 944,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 965,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t170 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 965,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t170 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 971,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 971,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 977,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 977,
+  "col": 87,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 738,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 738,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 744,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 744,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 750,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 750,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 770,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 770,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t95 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 776,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 776,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t97 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 782,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 782,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 799,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t103 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 799,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t103 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 805,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 805,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 811,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 811,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 828,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 828,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t2.SampleGrad(sampler_t2, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 834,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 834,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t2.SampleGrad(sampler_t2, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 839,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 839,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t109 = _t2.SampleGrad(sampler_t2, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 860,
+  "col": 77,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t121 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 860,
+  "col": 86,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t121 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 866,
+  "col": 77,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 866,
+  "col": 86,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 872,
+  "col": 77,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 872,
+  "col": 86,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 899,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 899,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t144 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 905,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 905,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 911,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 911,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 932,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 932,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t157 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 938,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 938,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 944,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 944,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 965,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t170 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 965,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t170 = float4(_t3.SampleGrad(sampler_t3, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 971,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 971,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = float4(_t3.SampleGrad(sampler_t3, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 977,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 977,
+  "col": 87,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = float4(_t3.SampleGrad(sampler_t3, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyx, 0);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1222,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1222,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1228,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1228,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1234,
+  "col": 69,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1234,
+  "col": 78,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1255,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1255,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1261,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1261,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1267,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1267,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1284,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1284,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1290,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1290,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1296,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1296,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1313,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1313,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1319,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1319,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1324,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1324,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1345,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1345,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1351,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1351,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1357,
+  "col": 70,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1357,
+  "col": 79,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1384,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1384,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1390,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1390,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1396,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1396,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1417,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1417,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1423,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1423,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1429,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1429,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1450,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1450,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1456,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1456,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1462,
+  "col": 71,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1462,
+  "col": 80,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1222,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1222,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t82 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.x), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1228,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1228,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t83 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.x), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1234,
+  "col": 69,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1234,
+  "col": 78,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t84 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.x), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1255,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1255,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t96 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.y), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1261,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1261,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t98 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.y), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1267,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1267,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t99 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.y), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1284,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1284,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t104 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.z), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1290,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1290,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t105 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.z), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1296,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1296,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t106 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.z), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1313,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1313,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t111 = _t0.SampleGrad(sampler_t0, float3(t39, t40, t75.w), t80.xyx, t80.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1319,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1319,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t112 = _t0.SampleGrad(sampler_t0, float3(t35, t37, t75.w), t78.xyx, t78.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1324,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1324,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t110 = _t0.SampleGrad(sampler_t0, float3(t41, t42, t75.w), t81.xyx, t81.zwz);"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1345,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1345,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t122 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.x), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1351,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1351,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t123 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.x), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1357,
+  "col": 70,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1357,
+  "col": 79,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t124 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.x), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1384,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1384,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t145 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.y), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1390,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1390,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t146 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.y), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1396,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1396,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t147 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.y), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1417,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1417,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t158 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.z), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1423,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1423,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t159 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.z), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1429,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1429,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t160 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.z), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1450,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1450,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t171 = _t1.SampleGrad(sampler_t1, float3(t39, t40, t75.w), t80.xyx, t80.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1456,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1456,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t172 = _t1.SampleGrad(sampler_t1, float3(t35, t37, t75.w), t78.xyx, t78.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1462,
+  "col": 71,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "MicroSplat_Terrain__1_.shader",
+  "line": 1462,
+  "col": 80,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "t173 = _t1.SampleGrad(sampler_t1, float3(t41, t42, t75.w), t81.xyx, t81.zwz).wyxz;"
+ },
+ {
+  "file": "Mountains.shader",
+  "line": 198,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t37 = _t8.SampleLevel(sampler_t8, t32, t35);"
+ },
+ {
+  "file": "Mountains.shader",
+  "line": 198,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t37 = _t8.SampleLevel(sampler_t8, t32, t35);"
+ },
+ {
+  "file": "NormalOverlay.shader",
+  "line": 176,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t33 = _t4.SampleLevel(sampler_t4, t28, t31);"
+ },
+ {
+  "file": "NormalOverlay.shader",
+  "line": 176,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t33 = _t4.SampleLevel(sampler_t4, t28, t31);"
+ },
+ {
+  "file": "ParticleShader_Fresnel.shader",
+  "line": 148,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t15 = _t1.SampleLevel(sampler_t1, t10, 6);"
+ },
+ {
+  "file": "ParticleShader_Fresnel.shader",
+  "line": 148,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t15 = _t1.SampleLevel(sampler_t1, t10, 6);"
+ },
+ {
+  "file": "Rope_Amplify.shader",
+  "line": 173,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t33 = _t2.SampleLevel(sampler_t2, t28, t31);"
+ },
+ {
+  "file": "Rope_Amplify.shader",
+  "line": 173,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t33 = _t2.SampleLevel(sampler_t2, t28, t31);"
+ },
+ {
+  "file": "SailPaint.shader",
+  "line": 217,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t43 = _t3.SampleLevel(sampler_t3, t38, t41);"
+ },
+ {
+  "file": "SailPaint.shader",
+  "line": 217,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t43 = _t3.SampleLevel(sampler_t3, t38, t41);"
+ },
+ {
+  "file": "ScaleTiling.shader",
+  "line": 168,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t25 = _t3.SampleLevel(sampler_t3, t20, t23);"
+ },
+ {
+  "file": "ScaleTiling.shader",
+  "line": 168,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t25 = _t3.SampleLevel(sampler_t3, t20, t23);"
+ },
+ {
+  "file": "ScaleTiling.shader",
+  "line": 314,
+  "col": 35,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t4 = i.texcoord * _Scale_Tiling * _pad_cb0[8].y;"
+ },
+ {
+  "file": "ScaleTiling.shader",
+  "line": 314,
+  "col": 35,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t4 = i.texcoord * _Scale_Tiling * _pad_cb0[8].y;"
+ },
+ {
+  "file": "Shader_Forge_Skin.shader",
+  "line": 136,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t19 = _t4.SampleLevel(sampler_t4, t12, t16);"
+ },
+ {
+  "file": "Shader_Forge_Skin.shader",
+  "line": 136,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t19 = _t4.SampleLevel(sampler_t4, t12, t16);"
+ },
+ {
+  "file": "Shark.shader",
+  "line": 204,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t31 = _t5.SampleLevel(sampler_t5, t26, t29);"
+ },
+ {
+  "file": "Shark.shader",
+  "line": 204,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t31 = _t5.SampleLevel(sampler_t5, t26, t29);"
+ },
+ {
+  "file": "Shark.shader",
+  "line": 381,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t5 = _SharkHP < t4 ? 1.0 : 0;"
+ },
+ {
+  "file": "Shark.shader",
+  "line": 381,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t5 = _SharkHP < t4 ? 1.0 : 0;"
+ },
+ {
+  "file": "Shimmer.shader",
+  "line": 191,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t32 = _t4.SampleLevel(sampler_t4, t27, t30);"
+ },
+ {
+  "file": "Shimmer.shader",
+  "line": 191,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t32 = _t4.SampleLevel(sampler_t4, t27, t30);"
+ },
+ {
+  "file": "Skin_Amplify.shader",
+  "line": 174,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t5.SampleLevel(sampler_t5, t21, t24);"
+ },
+ {
+  "file": "Skin_Amplify.shader",
+  "line": 174,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t5.SampleLevel(sampler_t5, t21, t24);"
+ },
+ {
+  "file": "Skin_AmplifyDissolve.shader",
+  "line": 223,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t49 = _t5.SampleLevel(sampler_t5, t44, t47);"
+ },
+ {
+  "file": "Skin_AmplifyDissolve.shader",
+  "line": 223,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t49 = _t5.SampleLevel(sampler_t5, t44, t47);"
+ },
+ {
+  "file": "Skin_AmplifyDissolve.shader",
+  "line": 407,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t6 = float4(float3(dot(_pad_cb1[5].xyz, i.normal), dot(_pad_cb1[6].xyz, i.normal), dot(_pad_cb1[4].xyz, i.normal)), 0);"
+ },
+ {
+  "file": "Skin_AmplifyDissolve.shader",
+  "line": 407,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t6 = float4(float3(dot(_pad_cb1[5].xyz, i.normal), dot(_pad_cb1[6].xyz, i.normal), dot(_pad_cb1[4].xyz, i.normal)), 0);"
+ },
+ {
+  "file": "StandardAmplify.shader",
+  "line": 172,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t4.SampleLevel(sampler_t4, t21, t24);"
+ },
+ {
+  "file": "StandardAmplify.shader",
+  "line": 172,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t26 = _t4.SampleLevel(sampler_t4, t21, t24);"
+ },
+ {
+  "file": "Terrain_Boulders.shader",
+  "line": 186,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t34 = _t5.SampleLevel(sampler_t5, t29, t32);"
+ },
+ {
+  "file": "Terrain_Boulders.shader",
+  "line": 186,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t34 = _t5.SampleLevel(sampler_t5, t29, t32);"
+ },
+ {
+  "file": "TextureOffset.shader",
+  "line": 153,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t17 = _t1.SampleLevel(sampler_t1, t11, t15);"
+ },
+ {
+  "file": "TextureOffset.shader",
+  "line": 153,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t17 = _t1.SampleLevel(sampler_t1, t11, t15);"
+ },
+ {
+  "file": "Tri-Planar.shader",
+  "line": 199,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t45 = _t4.SampleLevel(sampler_t4, t40, t43);"
+ },
+ {
+  "file": "Tri-Planar.shader",
+  "line": 199,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t45 = _t4.SampleLevel(sampler_t4, t40, t43);"
+ },
+ {
+  "file": "Tri-Planar.shader",
+  "line": 521,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(-(float)sign(i.texcoord3.z) * (i.texcoord1.w * _pad_cb0[4].x), i.texcoord2.w * _pad_cb0[4].x), 0, 0);"
+ },
+ {
+  "file": "Tri-Planar.shader",
+  "line": 521,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(-(float)sign(i.texcoord3.z) * (i.texcoord1.w * _pad_cb0[4].x), i.texcoord2.w * _pad_cb0[4].x), 0, 0);"
+ },
+ {
+  "file": "Tri-Planar_VertexColorSmoothness.shader",
+  "line": 164,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(t5 * t8, t9), 0, 0);"
+ },
+ {
+  "file": "Tri-Planar_VertexColorSmoothness.shader",
+  "line": 205,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t48 = _t4.SampleLevel(sampler_t4, t43, t46);"
+ },
+ {
+  "file": "Tri-Planar_VertexColorSmoothness.shader",
+  "line": 164,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(t5 * t8, t9), 0, 0);"
+ },
+ {
+  "file": "Tri-Planar_VertexColorSmoothness.shader",
+  "line": 205,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t48 = _t4.SampleLevel(sampler_t4, t43, t46);"
+ },
+ {
+  "file": "Tri-Planar_VertexColorSmoothness.shader",
+  "line": 387,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t2 = float4(float2(t5 * t8, t9), 0, 0);"
+ },
+ {
+  "file": "Tri-Planar_VertexColorSmoothness.shader",
+  "line": 387,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t2 = float4(float2(t5 * t8, t9), 0, 0);"
+ },
+ {
+  "file": "UT_WaterPuzzle.shader",
+  "line": 175,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t3.SampleLevel(sampler_t3, t19, t22);"
+ },
+ {
+  "file": "UT_WaterPuzzle.shader",
+  "line": 175,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t24 = _t3.SampleLevel(sampler_t3, t19, t22);"
+ },
+ {
+  "file": "UT_WaterPuzzle.shader",
+  "line": 314,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t1 = max(sin(6.28318548 * ((_Time.y * (-2 * _WaveSpeed * _WaveDirection + _WaveSpeed) + lerp(i.texcoord.x, i.texcoord.y, _uCB0_8.x)) * _Waves)), 0);"
+ },
+ {
+  "file": "UT_WaterPuzzle.shader",
+  "line": 314,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t1 = max(sin(6.28318548 * ((_Time.y * (-2 * _WaveSpeed * _WaveDirection + _WaveSpeed) + lerp(i.texcoord.x, i.texcoord.y, _uCB0_8.x)) * _Waves)), 0);"
+ },
+ {
+  "file": "UltimateWater_Depth_Water_Depth.shader",
+  "line": 99,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t14 = (t13 + t9) * _uCB0_11.w;"
+ },
+ {
+  "file": "UltimateWater_Depth_Water_Depth.shader",
+  "line": 99,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t14 = (t13 + t9) * _uCB0_11.w;"
+ },
+ {
+  "file": "UltimateWater_Dynamic_Simulation.shader",
+  "line": 82,
+  "col": 17,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(i.texcoord.x - 1 / (_pad_cb0[2].z - 1), i.texcoord.y), 0, 0);"
+ },
+ {
+  "file": "UltimateWater_Dynamic_Simulation.shader",
+  "line": 82,
+  "col": 17,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float2 t0 = float4(float2(i.texcoord.x - 1 / (_pad_cb0[2].z - 1), i.texcoord.y), 0, 0);"
+ },
+ {
+  "file": "UltimateWater_Refraction_Collect_Light.shader",
+  "line": 242,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t15 = (t14 + t10) * _pad_cb0[11].w;"
+ },
+ {
+  "file": "UltimateWater_Refraction_Collect_Light.shader",
+  "line": 242,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t15 = (t14 + t10) * _pad_cb0[11].w;"
+ },
+ {
+  "file": "UltimateWater_Refraction_Collect_Light.shader",
+  "line": 505,
+  "col": 30,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t15 = (t14 + t10) * _pad_cb0[11].w;"
+ },
+ {
+  "file": "UltimateWater_Refraction_Collect_Light.shader",
+  "line": 505,
+  "col": 30,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float3 t15 = (t14 + t10) * _pad_cb0[11].w;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 294,
+  "col": 27,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord1 = -2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 295,
+  "col": 26,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord2 = 2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 294,
+  "col": 27,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord1 = -2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 295,
+  "col": 26,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord2 = 2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 591,
+  "col": 27,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord1 = -2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 592,
+  "col": 26,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord2 = 2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 591,
+  "col": 27,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord1 = -2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "UltimateWater_Underwater_Base_IME.shader",
+  "line": 592,
+  "col": 26,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "o.texcoord2 = 2 * _MainTex_TexelSize + i.texcoord;"
+ },
+ {
+  "file": "Vegetation.shader",
+  "line": 200,
+  "col": 51,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t31 = _t3.SampleLevel(sampler_t3, t26, t29);"
+ },
+ {
+  "file": "Vegetation.shader",
+  "line": 200,
+  "col": 51,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float4 t31 = _t3.SampleLevel(sampler_t3, t26, t29);"
+ },
+ {
+  "file": "Vegetation.shader",
+  "line": 347,
+  "col": 16,
+  "stage": "vertex",
+  "msg": "implicit truncation of vector type",
+  "text": "float t1 = 2 * sin(6.28318548 * ((_Time.y * _WindSpeed + lerp(i.texcoord.x, i.texcoord.y, _uCB0_8.x)) * _Waves)) - 1;"
+ },
+ {
+  "file": "Vegetation.shader",
+  "line": 347,
+  "col": 16,
+  "stage": "fragment",
+  "msg": "implicit truncation of vector type",
+  "text": "float t1 = 2 * sin(6.28318548 * ((_Time.y * _WindSpeed + lerp(i.texcoord.x, i.texcoord.y, _uCB0_8.x)) * _Waves)) - 1;"
+ }
+]

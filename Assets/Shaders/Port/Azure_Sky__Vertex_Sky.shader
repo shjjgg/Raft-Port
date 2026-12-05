@@ -81,9 +81,9 @@ SubShader
         
         
         
-        float4 _Azure_Pi14;
-        float4 _Azure_Pi316;
-        float4 _Azure_Scattering;
+        float _Azure_Pi14;
+        float _Azure_Pi316;
+        float _Azure_Scattering;
         
         VS_OUT vert(float4 position : POSITION)
         {
@@ -126,6 +126,7 @@ SubShader
 		t7 = exp2(-1.44269502 * (_pad_cb0[6].xyz * t22 + t23 * _pad_cb0[7].xyz));
 		t8 = (1 - t7) * (t16 / t18 * _pad_cb0[1].w);
 		t9 = t3 * ((t17 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t3 + t16) / t18 * _Azure_Scattering * (1 - t7));
+        		}
         	float t24 = dot(t0, -_pad_cb0[5].xyz) + 1;
         	float t25 = 1 / (t24 * _pad_cb0[2].w + 1);
         	float t26 = 1 / (200 * t24 + _pad_cb0[3].x);

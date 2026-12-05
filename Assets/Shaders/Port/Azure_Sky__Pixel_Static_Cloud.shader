@@ -62,10 +62,10 @@ SubShader
         
         
         
-        float4 _Azure_Pi14;
-        float4 _Azure_Pi316;
-        float4 _Azure_Scattering;
-        float4 _Azure_SunsetColorMode;
+        float _Azure_Pi14;
+        float _Azure_Pi316;
+        float _Azure_Scattering;
+        int _Azure_SunsetColorMode;
         
         VS_OUT vert(float4 position : POSITION)
         {

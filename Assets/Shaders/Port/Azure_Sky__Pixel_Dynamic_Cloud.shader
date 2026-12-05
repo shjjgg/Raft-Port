@@ -77,10 +77,10 @@ SubShader
         
         
         
-        float4 _Azure_Pi14;
-        float4 _Azure_Pi316;
-        float4 _Azure_Scattering;
-        float4 _Azure_SunsetColorMode;
+        float _Azure_Pi14;
+        float _Azure_Pi316;
+        float _Azure_Scattering;
+        int _Azure_SunsetColorMode;
         
         VS_OUT vert(float4 position : POSITION)
         {
@@ -96,7 +96,7 @@ SubShader
         	float t7 = t5.x * cos(_pad_cb0[4].z) + t5.z * sin(_pad_cb0[4].z);
         	float t8 = t5.y * _pad_cb0[4].y;
         	float t9 = t5.x * -sin(_pad_cb0[4].z) + t5.z * cos(_pad_cb0[4].z);
-        	float3 t10 = normalize(float3(t7, t8, t9));
+        	float3 t10 = normalize(float3(t7.x, t7.y, t8, t9));
         	o.sv_position = _pad_cb3[17] * t0.x + t0.y * _pad_cb3[18] + _pad_cb3[19] * t0.z + _pad_cb3[20] * t0.w;
         	o.texcoord = t5;
         	o.texcoord1 = (_pad_cb0[18].xyz * position.x + position.y * _pad_cb0[19].xyz + _pad_cb0[20].xyz * position.z) * _pad_cb0[2].y;
@@ -132,8 +132,8 @@ SubShader
 		float2 t16 = 1 - t15;
 		float2 t17 = lerp(t15, t16, t8);
 		t3 = exp2(t14.z);
-		t4 = float3(t16, 1 - t3) * (t6 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w);
-		t5 = t2.y * float3(t16 * ((t6.xy * t17 + t2.y * (t17 * (t7 * (_Azure_Pi14 * _pad_cb0[8].xy) * _pad_cb0[12].xy))) / (_pad_cb0[7].xy + _pad_cb0[8].xy) * _Azure_Scattering.xx), (1 - t3) * ((t6.z * lerp(t3, 1 - t3, t8) + t2.y * (lerp(t3, 1 - t3, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[8].z) * _pad_cb0[12].z))) / (_pad_cb0[7].z + _pad_cb0[8].z) * _Azure_Scattering));
+		t4 = float3(t16.x, t16.y, 1 - t3) * (t6 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w);
+		t5 = t2.y * float3(t16.x * ((t6.xy * t17 + t2.y * (t17 * (t7 * (_Azure_Pi14 * _pad_cb0[8].xy) * _pad_cb0[12].xy))) / (_pad_cb0[7].xy + _pad_cb0[8].xy) * _Azure_Scattering.xx), (1 - t3) * ((t6.z * lerp(t3, 1 - t3, t8) + t2.y * (lerp(t3, 1 - t3, t8) * (t7 * (_Azure_Pi14 * _pad_cb0[8].z) * _pad_cb0[12].z))) / (_pad_cb0[7].z + _pad_cb0[8].z) * _Azure_Scattering));
 		} else {
 		float3 t18 = (0.5 * t1 * t1 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;
 		float t19 = _pad_cb0[9].x / pow(-_pad_cb0[9].z * t1 + _pad_cb0[9].y, 1.5);
@@ -146,8 +146,8 @@ SubShader
 		float3 t26 = -1.44269502 * (_pad_cb0[7].xyz * t24 + t25 * _pad_cb0[8].xyz);
 		float2 t27 = 1 - exp2(t26.xy);
 		t3 = exp2(t26.z);
-		t4 = float3(t27, 1 - t3) * (t18 / t20 * _pad_cb0[1].w);
-		t5 = t2.y * (float3(t27, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t2.y + t18) / t20 * _Azure_Scattering));
+		t4 = float3(t27.x, t27.y, 1 - t3) * (t18 / t20 * _pad_cb0[1].w);
+		t5 = t2.y * (float3(t27.x, t27.y, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t2.y + t18) / t20 * _Azure_Scattering));
 		}
         	float t28 = t3 * saturate(1000 * t0.y);
         	float4 t29;
