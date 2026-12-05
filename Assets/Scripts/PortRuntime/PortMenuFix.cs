@@ -48,6 +48,17 @@ public class PortMenuFix : MonoBehaviour
         {
             yield return new WaitForSeconds(0.5f);
             try { Bind(); } catch (Exception e) { PortLog.Stage("MENUFIX err " + e.GetType().Name + ": " + e.Message); }
+            var b0 = FindBox();
+            if (b0 != null && b0.gameObject.activeInHierarchy)
+            {
+                FillName(b0);
+                var cb0 = GetField(b0, "createGameButton") as Button;
+                if (cb0 != null && !cb0.interactable)
+                {
+                    var f0 = GetField(b0, "inputfield_GameName") as InputField;
+                    if (f0 != null && !string.IsNullOrEmpty(f0.text)) { cb0.interactable = true; }
+                }
+            }
             if (k < 12) PortLog.Stage("MENUFIX tick " + k + " box=" + (FindBox() == null ? "NULL" : "OK")
                 + " open=" + s_openBound + " create=" + s_createBound
                 + " es=" + (EventSystem.current == null ? "NULL" : "OK"));
@@ -148,6 +159,12 @@ public class PortMenuFix : MonoBehaviour
                     box.gameObject.SetActive(true);
                     PortLog.Stage("MENUFIX box activeSelf=" + box.gameObject.activeSelf
                         + " inHierarchy=" + box.gameObject.activeInHierarchy);
+                    // NewGameBox.Update() 每帧看 inputfield_GameName.text，空就把
+                    // createGameButton.interactable 设 false（NewGameBox.cs:73-77）。
+                    // r115 真机里 3.24s 我设 true，5.77s 又变 false —— 就是这个
+                    // Update 在跑。原版语义本来就是「有合法名字才能创建」，所以
+                    // 这里替玩家填一个默认名字，让 Update 自己把按钮打开。
+                    FillName(box);
                     box.Open();
                 }
                 catch (Exception e)
@@ -230,11 +247,32 @@ public class PortMenuFix : MonoBehaviour
         }
     }
 
+    static void FillName(NewGameBox box)
+    {
+        var fld = GetField(box, "inputfield_GameName") as InputField;
+        if (fld != null && string.IsNullOrEmpty(fld.text))
+        {
+            fld.text = "World";
+            PortLog.Stage("MENUFIX fill name 'World'");
+        }
+    }
+
     static void Diag()
     {
         var es = EventSystem.current;
         PortLog.Stage("MENUFIX diag es=" + (es == null ? "NULL" : es.name)
             + " rcs=" + UnityEngine.Object.FindObjectsOfType<GraphicRaycaster>().Length);
+        var box = FindBox();
+        var cbtn = GetField(box, "createGameButton") as Button;
+        if (cbtn != null)
+        {
+            var crt = cbtn.GetComponent<RectTransform>();
+            var fld0 = GetField(box, "inputfield_GameName") as InputField;
+            PortLog.Stage("MENUFIX ray CREATE interact=" + cbtn.interactable
+                + " activeInHier=" + cbtn.gameObject.activeInHierarchy
+                + " name='" + (fld0 == null ? "NULL" : fld0.text) + "'"
+                + " size=" + (crt == null ? "?" : crt.rect.width + "x" + crt.rect.height));
+        }
         var btns = Resources.FindObjectsOfTypeAll<Button>();
         int shown = 0;
         foreach (var b in btns)
