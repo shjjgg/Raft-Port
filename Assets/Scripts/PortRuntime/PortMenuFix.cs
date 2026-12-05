@@ -1,21 +1,16 @@
 // Port: 主菜单能点但点不出弹层 / 点不到 Create —— 两处兜底。
 //
-// 1) 「New Game」按钮在 level0 里绑的是 StartMenuScreen.ShowBox(MenuBox)，
-//    参数对象就是 NewGameBox 组件（fileID 24150，guid e5c64c0d = NewGameBox.cs）。
-//    绑定本身是对的，但 MenuBox.Open 里第一句依赖
-//    SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance，这条链在移植版里
-//    不可靠；真机日志里点完 New world 之后连一条 [Port] 日志都没有，说明
-//    ShowBox 这条持久化调用根本没跑起来。这里把 New Game 按钮的持久化调用
-//    整个换成我们自己的实现：先 SetActive(true) 强制开层，再尽力调 Open()，
-//    任何异常都吐日志而不是静默吞掉。
+// r112 真机日志（22:14）证明：
+//   MENUFIX boot / start / tick 0..11 box=OK
+//   MENUFIX scanButtons total=194 newGame=NULL
+// 也就是说 194 个 Button 里没有一个 GameObject 名等于 "New Game"，但静态扫
+// YAML 明明能找到 pathID 24748、路径 MainMenuCanvas/MenuButtons/New Game。
+// 说明运行时这个节点的名字跟序列化时不一致，按名字匹配不可靠。
 //
-// 2) 弹层里的 CreateGameButton 同理再兜一次：直接反射调
-//    NewGameBox.Button_CreateNewGame()。
-//
-// 3) 顺带把「输入框里名字为空」这个最可能的原因显式打到日志里 ——
-//    Button_CreateNewGame 源码第一句就是 if (!inputfield_GameName.text.IsNullOrEmpty())，
-//    名字空时它一句不响，而 text_nameFeedback 那个提示 Text 现在没字体也没位置，
-//    玩家看到的就只是「点了没反应」。
+// 所以改成走序列化字段：StartMenuScreen 有 private Selectable newGameButton
+// （StartMenuScreen.cs:37），NewGameBox 有 private Button createGameButton。
+// 这两个是 Unity 直接序列化的引用，不受运行时改名影响。字段拿不到才退回
+// 按名字扫（Trim + 去空格比较），并把前 40 个 Button 的名字 dump 到日志。
 using System;
 using System.Collections;
 using System.Reflection;
@@ -26,6 +21,7 @@ public class PortMenuFix : MonoBehaviour
 {
     static bool s_openBound;
     static bool s_createBound;
+    static int s_dumped;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Boot()
@@ -57,7 +53,42 @@ public class PortMenuFix : MonoBehaviour
     {
         var boxes = Resources.FindObjectsOfTypeAll<NewGameBox>();
         if (boxes == null || boxes.Length == 0) return null;
+        // 优先取场景实例（scene.IsValid），跳过 prefab 资产，
+        // 否则可能在 prefab 模板上 Open，达不到真实 UI。
+        for (int i = 0; i < boxes.Length; i++)
+        {
+            if (boxes[i] == null || boxes[i].gameObject == null) continue;
+            if (boxes[i].gameObject.scene.IsValid()) return boxes[i];
+        }
+        for (int i = 0; i < boxes.Length; i++)
+            if (boxes[i] != null && boxes[i].gameObject != null) return boxes[i];
         return boxes[0];
+    }
+
+    static StartMenuScreen FindMenu()
+    {
+        var list = Resources.FindObjectsOfTypeAll<StartMenuScreen>();
+        if (list == null || list.Length == 0) return null;
+        for (int i = 0; i < list.Length; i++)
+            if (list[i] != null && list[i].gameObject != null && list[i].gameObject.activeInHierarchy) return list[i];
+        for (int i = 0; i < list.Length; i++)
+            if (list[i] != null) return list[i];
+        return null;
+    }
+
+    static object GetField(object obj, string name)
+    {
+        if (obj == null) return null;
+        var fi = obj.GetType().GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        return fi == null ? null : fi.GetValue(obj);
+    }
+
+    static bool NameHit(string n, string want)
+    {
+        if (string.IsNullOrEmpty(n)) return false;
+        string a = n.Trim().Replace(" ", "");
+        string b = want.Replace(" ", "");
+        return a == b || a == b + "(Clone)";
     }
 
     static void Bind()
@@ -67,123 +98,122 @@ public class PortMenuFix : MonoBehaviour
 
         if (!s_openBound)
         {
-            // GameObject.Find 只能命中 activeInHierarchy，而 r111 真机日志证明
-            // MENUFIX tick 一直是 open=False（Bind 里那个分支一次都没进），
-            // 所以改成 Resources.FindObjectsOfTypeAll<Button>() 全量扫，
-            // 用 GameObject 名匹配，连 inactive 的也能拿到。
-            Button btn = null;
-            var allBtn = Resources.FindObjectsOfTypeAll<Button>();
-            for (int i = 0; i < allBtn.Length; i++)
+            var menu = FindMenu();
+            var field = GetField(menu, "newGameButton") as Selectable;
+            PortLog.Stage("MENUFIX newGameField=" + (field == null ? "NULL" : ("OK'" + field.gameObject.name + "'"))
+                + " menu=" + (menu == null ? "NULL" : "OK"));
+
+            Button btn = field as Button;
+            if (btn == null)
             {
-                var b = allBtn[i];
-                if (b != null && b.gameObject.name == "New Game") { btn = b; break; }
-            }
-            PortLog.Stage("MENUFIX scanButtons total=" + (allBtn == null ? 0 : allBtn.Length)
-                + " newGame=" + (btn == null ? "NULL" : "OK"));
-            if (btn != null)
-            {
-                if (btn != null)
+                var allBtn = Resources.FindObjectsOfTypeAll<Button>();
+                if (s_dumped < 2 && allBtn != null)
                 {
-                    s_openBound = true;
-                    btn.onClick.RemoveAllListeners();
-                    btn.onClick.AddListener(() =>
-                    {
-                        PortLog.Stage("MENUFIX click NEW_GAME");
-                        try
-                        {
-                            box.gameObject.SetActive(true);
-                            PortLog.Stage("MENUFIX box activeSelf=" + box.gameObject.activeSelf
-                                + " inHierarchy=" + box.gameObject.activeInHierarchy);
-                            box.Open();
-                        }
-                        catch (Exception e)
-                        {
-                            PortLog.Stage("MENUFIX open err " + e.GetType().Name + ": " + e.Message);
-                        }
-                        PortLog.Stage("MENUFIX after open activeSelf=" + box.gameObject.activeSelf
-                            + " inHierarchy=" + box.gameObject.activeInHierarchy);
-                    });
-                    PortLog.Stage("MENUFIX bound NEW_GAME button");
+                    s_dumped++;
+                    var sb = new System.Text.StringBuilder();
+                    int lim = Mathf.Min(allBtn.Length, 40);
+                    for (int i = 0; i < lim; i++)
+                        if (allBtn[i] != null) sb.Append("['").Append(allBtn[i].gameObject.name.Trim()).Append("']");
+                    PortLog.Stage("MENUFIX btnNames total=" + allBtn.Length + " " + sb.ToString());
+                }
+                for (int i = 0; i < allBtn.Length; i++)
+                {
+                    var b = allBtn[i];
+                    if (b == null) continue;
+                    if (NameHit(b.gameObject.name, "New Game")) { btn = b; break; }
                 }
             }
+            if (btn == null) return;
+
+            s_openBound = true;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() =>
+            {
+                PortLog.Stage("MENUFIX click NEW_GAME");
+                try
+                {
+                    box.gameObject.SetActive(true);
+                    PortLog.Stage("MENUFIX box activeSelf=" + box.gameObject.activeSelf
+                        + " inHierarchy=" + box.gameObject.activeInHierarchy);
+                    box.Open();
+                }
+                catch (Exception e)
+                {
+                    PortLog.Stage("MENUFIX open err " + e.GetType().Name + ": " + e.Message);
+                }
+                PortLog.Stage("MENUFIX after open activeSelf=" + box.gameObject.activeSelf
+                    + " inHierarchy=" + box.gameObject.activeInHierarchy);
+            });
+            PortLog.Stage("MENUFIX bound NEW_GAME via " + (field != null ? "field" : "name"));
         }
 
         if (!s_createBound)
         {
-            var btns = Resources.FindObjectsOfTypeAll<Button>();
-            foreach (var b in btns)
+            var fieldCreate = GetField(box, "createGameButton") as Button;
+            Button cb = fieldCreate;
+            if (cb == null)
             {
-                if (b == null || b.gameObject.name != "CreateGameButton") continue;
-                s_createBound = true;
-                // UI_AUDIT 里这个按钮是 interactable=False：原版在名字为空时会把它
-                // 关掉，而移植版输入框既没键盘也没默认文案，于是永远点不动。
-                // 这里先强行打开，配合下面填 "World" 才能真的走创建流程。
-                var wasInteractable = b.interactable;
-                b.interactable = true;
-                PortLog.Stage("MENUFIX create interactable " + wasInteractable + " -> True");
-                b.onClick.RemoveAllListeners();
-                b.onClick.AddListener(() =>
+                var btns = Resources.FindObjectsOfTypeAll<Button>();
+                foreach (var b in btns)
                 {
-                    string nm = "UNKNOWN";
-                    try
-                    {
-                        var fi = typeof(NewGameBox).GetField("inputfield_GameName",
-                            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                        var fld = (InputField)fi.GetValue(box);
-                        nm = fld == null ? "NULLFIELD" : "'" + fld.text + "'";
-                    }
-                    catch (Exception e) { nm = "ERR " + e.GetType().Name; }
-                    PortLog.Stage("MENUFIX click CREATE name=" + nm);
-                    // 原版 Button_CreateNewGame 第一句就是「名字为空就什么都不做」，
-                    // 而移植版里输入框既没有键盘也没有默认文案，玩家点下去就是
-                    // 一点动静都没有。这里在调原方法之前补一个默认名，只在端口层
-                    // 兜底，不改 Assembly-CSharp 里的原逻辑。
-                    try
-                    {
-                        var fi2 = typeof(NewGameBox).GetField("inputfield_GameName",
-                            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                        var fld2 = (InputField)fi2.GetValue(box);
-                        if (fld2 != null && string.IsNullOrEmpty(fld2.text))
-                        {
-                            fld2.text = "World";
-                            PortLog.Stage("MENUFIX filled default name 'World'");
-                        }
-                    }
-                    catch (Exception e) { PortLog.Stage("MENUFIX fill name err " + e.GetType().Name); }
-                    // 直接自己走一遍创建流程，不调原方法。
-                    // 原因：New Game Box 这个 GameObject 在 level0 里 m_IsActive = 0，
-                    // NewGameBox 的 Awake/Start 从来没跑过，L58 的
-                    //   network = ComponentManager<Raft_Network>.Value;
-                    // 一直是 null；原方法 L219 的 network.HostGame(...) 必然空引用。
-                    // 另外 authSettingDropdown.Hide() / tabGroup.SelectedTabButton
-                    // 这些字段在 inactive 状态下也都没初始化。
-                    try
-                    {
-                        GameManager.IsInNewGame = true;
-                        GameManager.FriendlyFire = false;
-                        GameManager.Crossplay = false;
-                        SaveAndLoad.CurrentGameFileName = "World";
-
-                        Raft_Network net = null;
-                        try { net = ComponentManager<Raft_Network>.Value; } catch (Exception) { net = null; }
-                        if (net == null)
-                        {
-                            var all = Resources.FindObjectsOfTypeAll<Raft_Network>();
-                            if (all != null && all.Length > 0) net = all[0];
-                        }
-                        PortLog.Stage("MENUFIX net=" + (net == null ? "NULL" : ("OK host=" + Raft_Network.IsHost)));
-                        if (net == null) { PortLog.Stage("MENUFIX abort: no Raft_Network"); return; }
-                        net.HostGame(RequestJoinAuthSetting.ALLOW_NONE, "");
-                        PortLog.Stage("MENUFIX HostGame returned");
-                    }
-                    catch (Exception e)
-                    {
-                        PortLog.Stage("MENUFIX create err " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace);
-                    }
-                });
-                PortLog.Stage("MENUFIX bound CREATE button");
-                break;
+                    if (b == null) continue;
+                    if (!NameHit(b.gameObject.name, "CreateGameButton")) continue;
+                    cb = b;
+                    break;
+                }
             }
+            if (cb == null) return;
+
+            s_createBound = true;
+            bool was = cb.interactable;
+            cb.interactable = true;
+            PortLog.Stage("MENUFIX create via " + (fieldCreate != null ? "field" : "name")
+                + " interactable " + was + " -> True");
+
+            cb.onClick.RemoveAllListeners();
+            cb.onClick.AddListener(() =>
+            {
+                string nm = "UNKNOWN";
+                try
+                {
+                    var fld = (InputField)GetField(box, "inputfield_GameName");
+                    nm = fld == null ? "NULLFIELD" : "'" + fld.text + "'";
+                    if (fld != null && string.IsNullOrEmpty(fld.text))
+                    {
+                        fld.text = "World";
+                        PortLog.Stage("MENUFIX filled default name 'World'");
+                    }
+                }
+                catch (Exception e) { nm = "ERR " + e.GetType().Name; }
+                PortLog.Stage("MENUFIX click CREATE name=" + nm);
+
+                // New Game Box 的 m_IsActive = 0，NewGameBox 的 Awake/Start 从没跑过，
+                // L58 的 network = ComponentManager<Raft_Network>.Value 恒为 null，
+                // 原方法 L219 network.HostGame(...) 必然空引用。这里自己走一遍。
+                try
+                {
+                    GameManager.IsInNewGame = true;
+                    GameManager.FriendlyFire = false;
+                    GameManager.Crossplay = false;
+                    SaveAndLoad.CurrentGameFileName = "World";
+
+                    Raft_Network net = null;
+                    try { net = ComponentManager<Raft_Network>.Value; } catch (Exception) { net = null; }
+                    if (net == null)
+                    {
+                        var all = Resources.FindObjectsOfTypeAll<Raft_Network>();
+                        if (all != null && all.Length > 0) net = all[0];
+                    }
+                    PortLog.Stage("MENUFIX net=" + (net == null ? "NULL" : ("OK host=" + Raft_Network.IsHost)));
+                    if (net == null) { PortLog.Stage("MENUFIX abort: no Raft_Network"); return; }
+                    net.HostGame(RequestJoinAuthSetting.ALLOW_NONE, "");
+                    PortLog.Stage("MENUFIX HostGame returned");
+                }
+                catch (Exception e)
+                {
+                    PortLog.Stage("MENUFIX create err " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace);
+                }
+            });
         }
     }
 }
