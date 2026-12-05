@@ -85,11 +85,11 @@ SubShader
         	}
         	if (t1.y >= 0.0500000007) {
         		float3 t11 = _t1.SampleLevel(sampler_t1, t6.zw, t7.y).xyz;
-        		t9 = t9 + t11 * t1.y;
+        		t9 = t9 + float4(t11 * t1.y, 0);
         	}
         	if (t1.z >= 0.0500000007) {
         		float3 t12 = _t2.SampleLevel(sampler_t2, t5.xy, t7.z).xyz;
-        		t9 = t9 + t12 * t1.z;
+        		t9 = t9 + float4(t12 * t1.z, 0);
         	}
         	float3 t13 = _t3.SampleLevel(sampler_t3, t5.zw, 0).xyz;
         	float3 t14 = (t13 + t9) * _uCB0_11.w;

@@ -138,7 +138,7 @@ SubShader
         		float3 t20 = (0.5 * t8 * t8 + 2) * (_Azure_Pi316 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz;
         		float t21 = _pad_cb0[9].x / pow(-_pad_cb0[9].z * t8 + _pad_cb0[9].y, 1.5);
         		t13 = float4(exp2(-1.44269502 * (_pad_cb0[7].xyz * t18 + t19 * _pad_cb0[8].xyz)), 0);
-        		t14 = (1 - t13) * (t20 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w);
+        		t14 = (1 - t13) * float4(t20 / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _pad_cb0[1].w, 0);
         		t15 = t6 * ((1 - t13) * ((t20 * lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) + t6 * (lerp(t13, 1 - t13, clamp(_pad_cb0[5].z, 0, 0.5)) * (t21 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz))) / (_pad_cb0[7].xyz + _pad_cb0[8].xyz) * _Azure_Scattering));
         	} else {
         		float t22 = sqrt(1 - abs(t2)) * (((-0.0187292993 * abs(t2) + 0.0742610022) * abs(t2) - 0.212114394) * abs(t2) + 1.57072878);

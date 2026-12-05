@@ -34,7 +34,8 @@ public class PortAndroidManifestFix : IPostGenerateGradleAndroidProject
             }
             else
             {
-                text = Regex.Replace(text, "<activity(\\s|\\b)", "<activity " + WANT + " ", 1);
+                int at = text.IndexOf("<activity");
+                if (at >= 0) text = text.Insert(at + "<activity".Length, " " + WANT);
             }
         }
         File.WriteAllText(manifest, text);

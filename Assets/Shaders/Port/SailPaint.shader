@@ -405,7 +405,7 @@ SubShader
         	clip(_t1.Sample(sampler_t1, i.texcoord * _uCB0_11.xy + _uCB0_11.zw).w - _uCB0_14.x);
         	float3 t21 = _uCB0_2.xyz * i.texcoord4.x + i.texcoord4.y * _uCB0_3.xyz + _uCB0_4.xyz * i.texcoord4.z + _uCB0_5.xyz;
         	float4 t22;
-        	if (_Value == 1) {
+        	if (_Value.x == 1) {
         		float3 t23 = ((_PaintSwitch == 1 ? _pad_cb3[1].xyz * i.texcoord4.x + i.texcoord4.y * _uCB3_2.xyz + _uCB3_3.xyz * i.texcoord4.z + _uCB3_4.xyz : i.texcoord4) - _uCB3_6.xyz) * _uCB3_5.xyz;
         		float t24 = max(0.25 * t23.x + 0.75, 0.5 * _pad_cb3[0].z + 0.75);
         		t22 = _t4.Sample(sampler_t4, float3(t24, t23.yz));

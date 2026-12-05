@@ -319,7 +319,7 @@ SubShader
         	float t5 = _t2.Sample(sampler_t2, i.texcoord * _pad_cb0[10].xy + _pad_cb0[10].zw).w;
         	float3 t0 = _WorldSpaceLightPos0.xyz - i.texcoord4;
         	float t1 = 1 / length(t0);
-        	float4 t6 = float4(t1 * t0, lerp(t5, t5 * (4 * _Wet + 1), i.color.z));
+        	float4 t6 = float4(t1 * t0, 0); t6.w = lerp(t5, t5 * (4 * _Wet + 1), i.color.z);
         	float3 t7 = normalize(_pad_cb1[4].xyz - i.texcoord4);
         	float2 t2 = 2 * float2(_t0.Sample(sampler_t0, t3).x * _t0.Sample(sampler_t0, t3).w, _t0.Sample(sampler_t0, t3).y) - 1;
         	float t8 = sqrt(1 - min(dot(t2, t2), 1));

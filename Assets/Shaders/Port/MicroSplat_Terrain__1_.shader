@@ -1008,7 +1008,7 @@ SubShader
         	t74.y = normalize(float3(t194, t193, t192)).y;
         	t74.z = normalize(float3(t194, t193, t192)).z;
         	float2 t195 = t189.xy + _pad_cb0[7].xy;
-        	t36.z = dot(float4(t142.z, t36.y, t156.z, t169), float4(t36.x, t143.z, t36.zw));
+        	t36.z = dot(float4(t142.z, t36.y, t156.z, t169), float4(t36.x, t143.z, t36.z, t36.w));
         	float t196 = t189.z + _pad_cb0[7].z;
         	float3 t197 = normalize(_pad_cb1[4].xyz - i.texcoord);
         	float3 t198 = t182 * t183;

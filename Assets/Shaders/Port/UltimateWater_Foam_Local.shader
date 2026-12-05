@@ -87,7 +87,7 @@ SubShader
         	bool2 t1 = i.texcoord2.xy >= 0;
         	bool2 t2 = i.texcoord2.w >= i.texcoord2.xy;
         	if (t2.y && t1.y && t2.x && t1.x) {
-        		t0 = float4(_t0.Sample(sampler_t0, i.texcoord2.xy / i.texcoord2.w).x, 0, 0);
+        		t0 = float4(_t0.Sample(sampler_t0, i.texcoord2.xy / i.texcoord2.w).x, 0, 0, 0);
         	} else {
         		t0 = 0;
         	}

@@ -266,7 +266,7 @@ SubShader
         	float4 t9;
         	if (_pad_cb0[5].w > 0) {
         		float t10 = _t2.Sample(sampler_t2, clamp(float2(t4.x + t7, t5), 0, _pad_cb0[4].xy + _pad_cb0[4].zw)).w;
-        		t9 = float4(t10 * _pad_cb0[5].w * _pad_cb0[6].w, 0, 0);
+        		t9 = float4(t10 * _pad_cb0[5].w * _pad_cb0[6].w, 0, 0, 0);
         	} else {
         		float t11 = _t2.Sample(sampler_t2, clamp(float2(t4.x + t7, t5), 0, _pad_cb0[4].xy + _pad_cb0[4].zw)).w;
         		t9 = 1 - t11;
