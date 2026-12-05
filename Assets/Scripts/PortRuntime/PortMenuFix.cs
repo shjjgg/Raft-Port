@@ -126,11 +126,36 @@ public class PortMenuFix : MonoBehaviour
                         }
                     }
                     catch (Exception e) { PortLog.Stage("MENUFIX fill name err " + e.GetType().Name); }
-                    var mi = typeof(NewGameBox).GetMethod("Button_CreateNewGame",
-                        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                    if (mi == null) { PortLog.Stage("MENUFIX CREATE method not found"); return; }
-                    try { mi.Invoke(box, null); }
-                    catch (Exception e) { PortLog.Stage("MENUFIX create err " + e.GetType().Name + ": " + e.Message); }
+                    // 直接自己走一遍创建流程，不调原方法。
+                    // 原因：New Game Box 这个 GameObject 在 level0 里 m_IsActive = 0，
+                    // NewGameBox 的 Awake/Start 从来没跑过，L58 的
+                    //   network = ComponentManager<Raft_Network>.Value;
+                    // 一直是 null；原方法 L219 的 network.HostGame(...) 必然空引用。
+                    // 另外 authSettingDropdown.Hide() / tabGroup.SelectedTabButton
+                    // 这些字段在 inactive 状态下也都没初始化。
+                    try
+                    {
+                        GameManager.IsInNewGame = true;
+                        GameManager.FriendlyFire = false;
+                        GameManager.Crossplay = false;
+                        SaveAndLoad.CurrentGameFileName = "World";
+
+                        Raft_Network net = null;
+                        try { net = ComponentManager<Raft_Network>.Value; } catch (Exception) { net = null; }
+                        if (net == null)
+                        {
+                            var all = Resources.FindObjectsOfTypeAll<Raft_Network>();
+                            if (all != null && all.Length > 0) net = all[0];
+                        }
+                        PortLog.Stage("MENUFIX net=" + (net == null ? "NULL" : ("OK host=" + net.IsHost)));
+                        if (net == null) { PortLog.Stage("MENUFIX abort: no Raft_Network"); return; }
+                        net.HostGame(RequestJoinAuthSetting.ALLOW_NONE, "");
+                        PortLog.Stage("MENUFIX HostGame returned");
+                    }
+                    catch (Exception e)
+                    {
+                        PortLog.Stage("MENUFIX create err " + e.GetType().Name + ": " + e.Message + "\n" + e.StackTrace);
+                    }
                 });
                 PortLog.Stage("MENUFIX bound CREATE button");
                 break;
