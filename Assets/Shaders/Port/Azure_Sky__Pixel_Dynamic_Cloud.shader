@@ -96,7 +96,7 @@ SubShader
         	float t7 = t5.x * cos(_pad_cb0[4].z) + t5.z * sin(_pad_cb0[4].z);
         	float t8 = t5.y * _pad_cb0[4].y;
         	float t9 = t5.x * -sin(_pad_cb0[4].z) + t5.z * cos(_pad_cb0[4].z);
-        	float3 t10 = normalize(float3(t7.x, t7.y, t8, t9));
+        	float3 t10 = normalize(float3(t7, t8, t9));
         	o.sv_position = _pad_cb3[17] * t0.x + t0.y * _pad_cb3[18] + _pad_cb3[19] * t0.z + _pad_cb3[20] * t0.w;
         	o.texcoord = t5;
         	o.texcoord1 = (_pad_cb0[18].xyz * position.x + position.y * _pad_cb0[19].xyz + _pad_cb0[20].xyz * position.z) * _pad_cb0[2].y;

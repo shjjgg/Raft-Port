@@ -122,6 +122,7 @@ SubShader
 		t4 = float3(t27.x, t27.y, 1 - t3) * (t18 / t20 * _pad_cb0[1].w);
 		t5 = t2.y * (float3(t27.x, t27.y, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[7].xyz) * _pad_cb0[11].xyz * t2.y + t18) / t20 * _Azure_Scattering));
 		}
+        	float t28 = dot(t0, -_pad_cb0[5].xyz) + 1;
         	float t29 = 1 / (t28 * _pad_cb0[2].w + 1);
         	float t30 = 1 / (200 * t28 + _pad_cb0[3].x);
         	float3 t31 = 38400 * (_pad_cb0[2].z * _pad_cb0[5].xyz);

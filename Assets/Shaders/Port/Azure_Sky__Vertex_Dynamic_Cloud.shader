@@ -120,7 +120,7 @@ SubShader
         	float t5 = t1 * -sin(_pad_cb0[4].z) + t0 * cos(_pad_cb0[4].z);
         	float t6 = saturate(500 * _pad_cb0[5].z / abs(_pad_cb0[2].x));
         	float3 t7 = normalize(float3(t1 * cos(_pad_cb0[4].z) + t0 * sin(_pad_cb0[4].z), t2 * _pad_cb0[4].y, t5));
-        	float t8 = dot(_pad_cb0[5].yzw, float3(t1.x, t1.y, t2, t0));
+        	float t8 = dot(_pad_cb0[5].yzw, float3(t1, t2, t0));
         	o.sv_position = _pad_cb3[17] * t10.x + t10.y * _pad_cb3[18] + _pad_cb3[19] * t10.z + _pad_cb3[20] * t10.w;
         	o.texcoord1 = 2 * (_pad_cb0[18].xyz * position.x + position.y * _pad_cb0[19].xyz + _pad_cb0[20].xyz * position.z) * _pad_cb0[2].y;
         	o.texcoord2 = float3(-1.5, 1.5, 1.5) * ((_pad_cb0[22].xyz * position.x + position.y * _pad_cb0[23].xyz + _pad_cb0[24].xyz * position.z) * _pad_cb0[2].z);
@@ -155,7 +155,7 @@ SubShader
         	float t29 = t1 * -_pad_cb0[6].x + t2 * -_pad_cb0[6].y + t0 * -_pad_cb0[6].z + 1;
         	float t30 = 1 / (t29 * _pad_cb0[2].w + 1);
         	float t31 = 1 / (200 * t29 + _pad_cb0[3].x);
-        	o.texcoord = float3(t1.x, t1.y, t2, t0);
+        	o.texcoord = float3(t1, t2, t0);
         	o.texcoord5 = t7;
         	o.color = float4(t14 + t15 + (t30 * _pad_cb0[15].xyz + t31 * _pad_cb0[14].xyz) * saturate(500 * _pad_cb0[6].y / abs(_pad_cb0[2].x)), t13.z * saturate(1000 * t2));
         	o.color1 = float4(t13, t8);
