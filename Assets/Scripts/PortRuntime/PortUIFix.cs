@@ -10,6 +10,27 @@ using UnityEngine.UI;
 public static class PortUIFix
 {
     static bool s_done;
+    static readonly System.Collections.Generic.Dictionary<string, Sprite> s_cache
+        = new System.Collections.Generic.Dictionary<string, Sprite>();
+
+    static Sprite TryLoad(string n)
+    {
+        if (string.IsNullOrEmpty(n) || n.IndexOf('/') >= 0) return null;
+        Sprite s;
+        if (s_cache.TryGetValue(n, out s)) return s;
+        try { s = Resources.Load<Sprite>("UISprites/" + n); } catch (Exception) { s = null; }
+        if (s == null)
+        {
+            int idx = n.LastIndexOf(" (");
+            if (idx > 0)
+            {
+                string baseName = n.Substring(0, idx);
+                try { s = Resources.Load<Sprite>("UISprites/" + baseName); } catch (Exception) { s = null; }
+            }
+        }
+        s_cache[n] = s;
+        return s;
+    }
 
     public static void Apply()
     {
@@ -41,6 +62,7 @@ public static class PortUIFix
         Image[] images = Resources.FindObjectsOfTypeAll<Image>();
         int spriteNull = 0;
         int spriteFixed = 0;
+        int namedFixed = 0;
         Sprite white = null;
         foreach (Image img in images)
         {
@@ -51,6 +73,21 @@ public static class PortUIFix
             // 一张都不画，玩家看到的按钮区就是空的，只能盲点。
             // 这里用内置白纹理兜一张，由 Image 自己的 color 决定最终颜色，
             // 至少让按钮、面板、输入框这些可交互区域重新变成看得见的色块。
+            // 先按对象名去 Resources/UISprites 里找同名 Sprite。
+            // 这 747 张 png 是从 PC 包里按 Sprite 对象导出来的，名字和原版一致，
+            // 场景里的 Image 大多就用 GameObject 名当资源名。
+            Sprite found = TryLoad(img.gameObject.name);
+            if (found == null && img.transform.parent != null) found = TryLoad(img.transform.parent.name);
+            if (found == null && img.transform.parent != null && img.transform.parent.parent != null)
+                found = TryLoad(img.transform.parent.parent.name);
+            if (found != null)
+            {
+                img.sprite = found;
+                if (img.type == Image.Type.Sliced) img.type = Image.Type.Sliced;
+                img.SetAllDirty();
+                namedFixed++;
+                continue;
+            }
             if (img.color.a <= 0.01f) continue;
             if (white == null)
             {
@@ -68,6 +105,6 @@ public static class PortUIFix
         Debug.Log("[Port] UI_FIX texts=" + texts.Length + " hadFont=" + hadFont
             + " fontfixed=" + fixedCount + " builtin=" + (font == null ? "NULL" : font.name)
             + " images=" + images.Length + " spriteNull=" + spriteNull
-            + " spritefixed=" + spriteFixed);
+            + " spritefixed=" + spriteFixed + " namedfixed=" + namedFixed);
     }
 }
