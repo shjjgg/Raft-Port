@@ -68,6 +68,11 @@ public class LoadSceneManager : MonoBehaviour
 
 	public void LoadScene(string sceneName, bool loadAdditively)
 	{
+		Debug.Log("[Port] LOADSCENE '" + sceneName + "' additive=" + loadAdditively
+			+ " fadePanel=" + (fadePanel == null ? "NULL" : "OK")
+			+ " loadPanel=" + (loadPanel == null ? "NULL" : "OK")
+			+ " bar=" + (loadingbarSlider == null ? "NULL" : "OK")
+			+ " circle=" + (loadingCircle == null ? "NULL" : "OK"));
 		leaveOptionPanel.SetActive(value: false);
 		showLeaveButtonTime = -1f;
 		showTryingToConnectPanelTime = -1f;

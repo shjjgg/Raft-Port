@@ -202,6 +202,7 @@ public class NewGameBox : MenuBox
 
 	public void Button_CreateNewGame()
 	{
+		Debug.Log("[Port] NEWGAME_CREATE clicked name='" + (inputfield_GameName == null ? "NULLFIELD" : inputfield_GameName.text) + "'");
 		if (!inputfield_GameName.text.IsNullOrEmpty())
 		{
 			authSettingDropdown.Hide();
@@ -214,6 +215,7 @@ public class NewGameBox : MenuBox
 			GameManager.Crossplay = toggle_Crossplay.isOn;
 			SaveAndLoad.CurrentGameFileName = inputfield_GameName.text.TrimEnd();
 			RequestJoinAuthSetting joinAuthSetting = CheckAuthSettingFromDropdown();
+			Debug.Log("[Port] NEWGAME_CREATE -> HostGame auth=" + joinAuthSetting + " file='" + SaveAndLoad.CurrentGameFileName + "' network=" + (network == null ? "NULL" : "OK"));
 			network.HostGame(joinAuthSetting, inputfield_Password.text);
 		}
 	}

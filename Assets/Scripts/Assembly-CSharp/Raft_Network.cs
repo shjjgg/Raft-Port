@@ -398,6 +398,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	public void HostGame(RequestJoinAuthSetting joinAuthSetting, string password)
 	{
+		Debug.Log("[Port] HOSTGAME enter auth=" + joinAuthSetting + " settings=" + (settings == null ? "null" : "ok"));
 		if (settings == null)
 		{
 			settings = ComponentManager<Settings>.Value;
@@ -417,11 +418,14 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 		hostID = LocalSteamID;
 		gameManagerStartCalled = false;
 		worldLoadedCoroutine = null;
+		Debug.Log("[Port] HOSTGAME state isHost=True connected=True hostID=" + hostID);
 		Platform_HostGame();
+		Debug.Log("[Port] HOSTGAME Platform_HostGame returned");
 	}
 
 	private void LoadScene(string sceneName)
 	{
+		Debug.Log("[Port] HOSTGAME LoadScene impl='" + sceneName + "' mgr=" + (loadSceneManager == null ? "NULL" : "OK"));
 		if (loadSceneManager == null)
 		{
 			SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
@@ -1475,9 +1479,11 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 			});
 			m_hostedPlayFab = true;
 		}
+		Debug.Log("[Port] HOSTGAME startScene='" + (startScene == null ? "NULL" : startScene.name) + "' target='" + GameSceneName + "'");
 		if (startScene.name != GameSceneName)
 		{
 			LoadScene(GameSceneName);
+			Debug.Log("[Port] HOSTGAME LoadScene('" + GameSceneName + "') issued");
 		}
 		m_currentSteamHost = SteamUser.GetSteamID();
 	}
