@@ -38,6 +38,23 @@ public class PortScreenFix : MonoBehaviour
 
     IEnumerator RebuildSchedule()
     {
+        yield return null;
+        var dm = Display.main;
+        Debug.Log("[Port] SCREENFIX display system=" + dm.systemWidth + "x" + dm.systemHeight
+                  + " rendering=" + dm.renderingWidth + "x" + dm.renderingHeight
+                  + " screen=" + Screen.width + "x" + Screen.height
+                  + " dpi=" + Screen.dpi + " fullscreen=" + Screen.fullScreenMode);
+        // 真机上 Screen 报的是逻辑尺寸（1260x2750），而 backbuffer 仍是物理
+        // 2358x1080，两者不等就会把整张 UGUI 横向拉伸。强制把渲染尺寸对齐物理屏。
+        if (dm.renderingWidth != dm.systemWidth || dm.renderingHeight != dm.systemHeight)
+        {
+            Screen.SetResolution(dm.systemWidth, dm.systemHeight, FullScreenMode.FullScreenWindow);
+            yield return null;
+            dm = Display.main;
+            Debug.Log("[Port] SCREENFIX after SetResolution system=" + dm.systemWidth + "x" + dm.systemHeight
+                      + " rendering=" + dm.renderingWidth + "x" + dm.renderingHeight
+                      + " screen=" + Screen.width + "x" + Screen.height);
+        }
         float[] delays = { 0f, 0.15f, 0.5f, 1.2f, 3.0f };
         foreach (var d in delays)
         {

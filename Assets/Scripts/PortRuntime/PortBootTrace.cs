@@ -158,9 +158,23 @@ public class PortBootTrace : MonoBehaviour
             Screen.autorotateToPortraitUpsideDown = false;
             Screen.autorotateToLandscapeLeft = true;
             Screen.autorotateToLandscapeRight = true;
-            Screen.orientation = ScreenOrientation.LandscapeLeft;
-            PortLog.Stage("ORIENT set LandscapeLeft, now=" + Screen.orientation
-                + " size=" + Screen.width + "x" + Screen.height);
+            // Manifest 已经是 android:screenOrientation="landscape"（r97 APK 里
+            // 解析出来 screenOrientation=0 就是 SCREEN_ORIENTATION_LANDSCAPE），
+            // 这里再调 setRequestedOrientation 反而会触发一次 Activity 重建，
+            // 重建后 Unity 的 Surface 尺寸算错（r97 日志里启动是 2358x1080，
+            // 0.3 秒后变成 1260x2750 竖屏逻辑尺寸）。所以只在方向确实不对时才设。
+            bool needSet = Screen.orientation != ScreenOrientation.LandscapeLeft
+                        && Screen.orientation != ScreenOrientation.LandscapeRight;
+            PortLog.Stage("ORIENT now=" + Screen.orientation + " needSet=" + needSet
+                + " size=" + Screen.width + "x" + Screen.height
+                + " display=" + Display.main.systemWidth + "x" + Display.main.systemHeight
+                + " rendering=" + Display.main.renderingWidth + "x" + Display.main.renderingHeight);
+            if (needSet)
+            {
+                Screen.orientation = ScreenOrientation.LandscapeLeft;
+                PortLog.Stage("ORIENT set LandscapeLeft, now=" + Screen.orientation
+                    + " size=" + Screen.width + "x" + Screen.height);
+            }
         }
         catch (System.Exception e) { PortLog.Stage("ORIENT err " + e.GetType().Name); }
     }
