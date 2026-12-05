@@ -1,7 +1,7 @@
 // UltimateWater/Variations/Water [降级替代]
 // PC 包里 Variations/Water 是运行时 keyword 变体，只有编译后的 SerializedPass（无源码素材）。
 // 此处按 UltimateWater 水面观感做等价降级：顶点双波位移 + 法线贴图扰动 + 菲涅尔反射 + 深度着色 + 半透明。
-Shader "UltimateWater/Water/Water"
+Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID"
 {
     Properties
     {

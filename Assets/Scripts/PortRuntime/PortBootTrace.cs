@@ -132,6 +132,15 @@ public class PortBootTrace : MonoBehaviour
             }
             PortLog.Stage("RDIAG meshRenderers=" + mrs.Length + " active=" + activeMs
                 + " withMaterial=" + withMat + " nullShader=" + nullShader);
+
+            PortLog.Stage("RDIAG screen=" + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height
+                + " orientation=" + UnityEngine.Screen.orientation
+                + " autorotate=" + UnityEngine.Screen.autorotateToLandscapeLeft
+                + "/" + UnityEngine.Screen.autorotateToLandscapeRight
+                + "/" + UnityEngine.Screen.autorotateToPortrait
+                + " safeArea=" + UnityEngine.Screen.safeArea
+                + " colorSpace=" + UnityEngine.QualitySettings.activeColorSpace
+                + " tier=" + UnityEngine.Graphics.activeTier);
         }
         catch (System.Exception e) { PortLog.Stage("RDIAG err " + e.GetType().Name); }
     }
