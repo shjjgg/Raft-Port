@@ -147,7 +147,7 @@ public class PortMenuFix : MonoBehaviour
                             var all = Resources.FindObjectsOfTypeAll<Raft_Network>();
                             if (all != null && all.Length > 0) net = all[0];
                         }
-                        PortLog.Stage("MENUFIX net=" + (net == null ? "NULL" : ("OK host=" + net.IsHost)));
+                        PortLog.Stage("MENUFIX net=" + (net == null ? "NULL" : ("OK host=" + Raft_Network.IsHost)));
                         if (net == null) { PortLog.Stage("MENUFIX abort: no Raft_Network"); return; }
                         net.HostGame(RequestJoinAuthSetting.ALLOW_NONE, "");
                         PortLog.Stage("MENUFIX HostGame returned");
