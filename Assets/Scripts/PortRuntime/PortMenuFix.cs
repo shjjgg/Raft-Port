@@ -67,10 +67,21 @@ public class PortMenuFix : MonoBehaviour
 
         if (!s_openBound)
         {
-            var go = GameObject.Find("New Game");
-            if (go != null)
+            // GameObject.Find 只能命中 activeInHierarchy，而 r111 真机日志证明
+            // MENUFIX tick 一直是 open=False（Bind 里那个分支一次都没进），
+            // 所以改成 Resources.FindObjectsOfTypeAll<Button>() 全量扫，
+            // 用 GameObject 名匹配，连 inactive 的也能拿到。
+            Button btn = null;
+            var allBtn = Resources.FindObjectsOfTypeAll<Button>();
+            for (int i = 0; i < allBtn.Length; i++)
             {
-                var btn = go.GetComponent<Button>();
+                var b = allBtn[i];
+                if (b != null && b.gameObject.name == "New Game") { btn = b; break; }
+            }
+            PortLog.Stage("MENUFIX scanButtons total=" + (allBtn == null ? 0 : allBtn.Length)
+                + " newGame=" + (btn == null ? "NULL" : "OK"));
+            if (btn != null)
+            {
                 if (btn != null)
                 {
                     s_openBound = true;
@@ -99,7 +110,7 @@ public class PortMenuFix : MonoBehaviour
 
         if (!s_createBound)
         {
-            var btns = box.GetComponentsInChildren<Button>(true);
+            var btns = Resources.FindObjectsOfTypeAll<Button>();
             foreach (var b in btns)
             {
                 if (b == null || b.gameObject.name != "CreateGameButton") continue;

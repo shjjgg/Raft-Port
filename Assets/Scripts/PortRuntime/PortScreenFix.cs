@@ -36,6 +36,30 @@ public class PortScreenFix : MonoBehaviour
         StartCoroutine(RebuildSchedule());
     }
 
+    static int s_guardLog;
+
+    void GuardPortrait()
+    {
+        // r111 真机日志（vivo Y52s / Android 10）：开局是好的 2408x1080，
+        // 但打开 Settings 时又冒出
+        //   SCREENFIX resize screen=1080x2408 canvases=2 scalers=2
+        // 方向被某处改回竖屏了。这里每秒检查一次，只要发现宽 < 高就重新
+        // 按 Display.main.systemWidth/Height 对齐一次。
+        if (Time.frameCount % 60 != 0) return;
+        var dm = Display.main;
+        if (Screen.width >= Screen.height) return;
+        if (s_guardLog < 20)
+        {
+            s_guardLog++;
+            PortLog.Stage("SCREENFIX guard portrait detected screen=" + Screen.width + "x" + Screen.height
+                + " system=" + dm.systemWidth + "x" + dm.systemHeight);
+        }
+        Screen.orientation = ScreenOrientation.LandscapeLeft;
+        Screen.SetResolution(dm.systemWidth, dm.systemHeight, FullScreenMode.FullScreenWindow);
+        _w = Screen.width; _h = Screen.height;
+        Rebuild("guard");
+    }
+
     IEnumerator RebuildSchedule()
     {
         yield return null;
@@ -66,6 +90,7 @@ public class PortScreenFix : MonoBehaviour
 
     void Update()
     {
+        GuardPortrait();
         if (Screen.width == _w && Screen.height == _h) return;
         _w = Screen.width; _h = Screen.height;
         Rebuild("resize");
