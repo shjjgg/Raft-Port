@@ -139,7 +139,7 @@ SubShader
         	float t15 = (t14.x * (t3.x - 0.5) + 1) * t10.x;
         	float3 t1 = _pad_cb1[4].xyz - float3(i.texcoord1.w, i.texcoord2.w, i.texcoord3.w);
         	float t16 = t14.x * (1 - _uCB5_0.x) * _pad_cb0[4].x + t14.y;
-        	float4 t0;
+        	float2 t0;
         	t0.x = 2 * _t0.Sample(sampler_t0, t5).x * _t0.Sample(sampler_t0, t5).w - 1;
         	float3 t17 = t15 * (t12 * (saturate(abs(6 * frac(abs(t13) + float3(1, 0.666666687, 0.333333343)) - 3) - 1) - 1) + 1);
         	t0.y = 2 * _t0.Sample(sampler_t0, t5).y - 1;
@@ -155,9 +155,9 @@ SubShader
         	} else {
         		t20 = 1;
         	}
-        	float t25 = dot(i.texcoord1.xyz, t0);
-        	float t26 = dot(i.texcoord2.xyz, t0);
-        	float t27 = dot(i.texcoord3.xyz, t0);
+        	float t25 = dot(i.texcoord1.xyz, float3(t0, t18));
+        	float t26 = dot(i.texcoord2.xyz, float3(t0, t18));
+        	float t27 = dot(i.texcoord3.xyz, float3(t0, t18));
         	float t28 = saturate(dot(_pad_cb2[46], t20));
         	float3 t24 = normalize(float3(t25, t26, t27));
         	float t29 = 1 - t16;
