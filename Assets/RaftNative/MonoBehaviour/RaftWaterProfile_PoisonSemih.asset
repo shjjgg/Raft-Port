@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31c81c558350c9caf812d6339bc1e90c, type: 3}
+  m_Name: RaftWaterProfile_PoisonSemih
+  m_EditorClassIdentifier:
+  _Data:
+    _SpectrumType: 1
+    _WindSpeed: 0.7716
+    _TileSize: 180
+    _TileScale: 1
+    _WavesAmplitude: 1
+    _WavesFrequencyScale: 0.5
+    _HorizontalDisplacementScale: 2
+    _PhillipsCutoffFactor: 2000
+    _Gravity: -9.81
+    _Fetch: 40000
+    _Directionality: 0
+    _AbsorptionColor: {r: 3.2771456, g: 3.3602195, b: 4.8725314, a: 1}
+    _CustomUnderwaterAbsorptionColor: 0
+    _AbsorptionColorByDepth:
+      serializedVersion: 2
+      key0: {r: 0.102501884, g: 0.06771433, b: 0.06479999, a: 1}
+      key1: {r: 0.102501884, g: 0.06771433, b: 0.06479999, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    _AbsorptionColorByDepthFlatGradient:
+      serializedVersion: 2
+      key0: {r: 3.2771456, g: 3.3602195, b: 4.8725314, a: 1}
+      key1: {r: 3.2771456, g: 3.3602195, b: 4.8725314, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    _DiffuseColor: {r: 0.7924528, g: 0.7415029, b: 0.1981132, a: 1}
+    _SpecularColor: {r: 0.02005932, g: 0.02005932, b: 0.02005932, a: 1}
+    _DepthColor: {r: 0, g: 0, b: 0, a: 1}
+    _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    _ReflectionColor: {r: 0.7611012, g: 0.9245283, b: 0.38812745, a: 1}
+    _Smoothness: 0.704
+    _CustomAmbientSmoothness: 0
+    _AmbientSmoothness: 0.94
+    _IsotropicScatteringIntensity: 1.97
+    _ForwardScatteringIntensity: 6
+    _SubsurfaceScatteringContrast: 0.667
+    _SubsurfaceScatteringShoreColor: {r: 1.017301, g: 2.599308, b: 2.8235295, a: 1}
+    _RefractionDistortion: 0.088
+    _FresnelBias: 0.02040781
+    _DetailFadeDistance: 0.5
+    _DisplacementNormalsIntensity: 1.37
+    _PlanarReflectionIntensity: 0.621
+    _PlanarReflectionFlatten: 10
+    _PlanarReflectionVerticalOffset: 0.00246
+    _EdgeBlendFactor: 0.16
+    _DirectionalWrapSss: 0.2
+    _PointWrapSss: 0.45
+    _Density: 1000
+    _UnderwaterBlurSize: 0
+    _UnderwaterLightFadeScale: 0.8
+    _UnderwaterDistortionsIntensity: 0.03
+    _UnderwaterDistortionAnimationSpeed: 0.1
+    _DynamicSmoothnessIntensity: 14
+    _NormalMapAnimation1:
+      _Speed: 1
+      _Deviation: -10
+      _Intensity: 0.78
+      _Tiling: {x: 1, y: 1}
+    _NormalMapAnimation2:
+      _Speed: -0.55
+      _Deviation: 20
+      _Intensity: 3.1
+      _Tiling: {x: 1, y: 1}
+    _NormalMap: {fileID: 0}
+    _FoamIntensity: 13.97
+    _FoamThreshold: 11.4
+    _FoamFadingFactor: 0
+    _FoamShoreIntensity: 0.62
+    _FoamShoreExtent: 0
+    _FoamNormalScale: 0
+    _FoamDiffuseColor: {r: 1, g: 1, b: 1, a: 1}
+    _FoamSpecularColor: {r: 1, g: 1, b: 1, a: 0}
+    _SprayThreshold: 1
+    _SpraySkipRatio: 0.9
+    _SpraySize: 1
+    _FoamDiffuseMap: {fileID: 2800000, guid: 0cc77f1e7a90fe34eafefc1d6990d55f, type: 3}
+    _FoamNormalMap: {fileID: 2800000, guid: 52b51445c13d0564d9df327ca395bdec, type: 3}
+    _FoamTiling: {x: 8, y: 8}
+    _Template: {fileID: 11400000}
+    Dirty: 0

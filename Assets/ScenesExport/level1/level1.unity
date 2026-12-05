@@ -118499,13 +118499,13 @@ MonoBehaviour:
   displayTextManager: {fileID: 14944}
   voiceOverlay: {fileID: 11003}
   centerAim: {fileID: 10135}
-  defaultAimSprite: {fileID: 0}
-  gatherHookAimSprite: {fileID: 0}
-  gatherShovelAimSprite: {fileID: 0}
-  gatherShearAimSprite: {fileID: 0}
-  gatherBucketAimSprite: {fileID: 0}
-  gatherMacheteAimSprite: {fileID: 0}
-  gatherWoodAimSprite: {fileID: 0}
+  defaultAimSprite: {fileID: 21300000, guid: 4fca2104bb214524e93e72bc08d28fbf, type: 2}
+  gatherHookAimSprite: {fileID: 21300000, guid: e9ec3a9a901db9c4cb632bee8b248e01, type: 2}
+  gatherShovelAimSprite: {fileID: 21300000, guid: c40097cb197a86941bab6c9b2dc93771, type: 2}
+  gatherShearAimSprite: {fileID: 21300000, guid: bc919788c83cc7049a45e7a39b4b9787, type: 2}
+  gatherBucketAimSprite: {fileID: 21300000, guid: 00c2f3f6a8c15e34396d8192315a1c53, type: 2}
+  gatherMacheteAimSprite: {fileID: 21300000, guid: 16d4c0c808a8d904b84ad8bb7b09c782, type: 2}
+  gatherWoodAimSprite: {fileID: 11400000, guid: 7d96791db95d71b4d9a8322079f7e8aa, type: 2}
   binocularImage: {fileID: 329}
   hazmatSuitImage: {fileID: 1969}
   saveGameIcon: {fileID: 756}
@@ -118673,8 +118673,8 @@ MonoBehaviour:
   - layer: 10
     allowLeftStickToModifyCursor: 0
     showCursor: 0
-  cursorSprite: {fileID: 0}
-  hooverSprite: {fileID: 0}
+  cursorSprite: {fileID: 11400000, guid: 95e10ea67bf4ac64da8ee8f1c006ff5b, type: 2}
+  hooverSprite: {fileID: 21300000, guid: d91ce41ebf634ea4d96e0a1d74b13813, type: 2}
 --- !u!114 &9056
 MonoBehaviour:
   m_GameObject: {fileID: 706}
@@ -118711,8 +118711,8 @@ MonoBehaviour:
   - {fileID: 2080}
   - {fileID: 2632}
   lobby: {fileID: 12760}
-  inputPause: {fileID: 0}
-  inputCancel: {fileID: 0}
+  inputPause: {fileID: 11400000, guid: b32c594eb0d618249961e96ad6bcf116, type: 2}
+  inputCancel: {fileID: 11400000, guid: 4d4c513db9a614641904054990b4b0c5, type: 2}
   errorPopup: {fileID: 12081}
 --- !u!114 &9057
 MonoBehaviour:
@@ -119346,7 +119346,7 @@ MonoBehaviour:
     spawnChance: 100
     poolDuplicateCount: 1
   spawnedObjects: []
-  spawnSettingsAsset: {fileID: 0}
+  spawnSettingsAsset: {fileID: 11400000, guid: 0d46b31bf8709b545b8085040c24b6df, type: 2}
   maxSpawnedObjects: -1
   spawnDistanceFromRaft: 120
   removeDistanceFromRaft: 240
@@ -119522,7 +119522,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 421021f3507ed684e820b2d00647bf9b, type: 2}
   icon: {fileID: 9231}
   subCategory: {fileID: 9136}
 --- !u!114 &9132
@@ -119560,7 +119560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13807}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: b9bae0363821cc442908606968d1ff74, type: 2}
   icon: {fileID: 9110}
   verticalParent: {fileID: 20}
 --- !u!114 &9137
@@ -119787,7 +119787,7 @@ MonoBehaviour:
     index: 8
   - sprite: {fileID: 0}
     index: 9
-  defaultSprite: {fileID: 0}
+  defaultSprite: {fileID: 11400000, guid: ecea6795a98a8534ca4385db81704292, type: 2}
   canvas: {fileID: 5909}
 --- !u!114 &9161
 MonoBehaviour:
@@ -119819,7 +119819,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: b9bae0363821cc442908606968d1ff74, type: 2}
   icon: {fileID: 9116}
   subCategory: {fileID: 9136}
 --- !u!114 &9165
@@ -120338,7 +120338,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &9224
@@ -120525,7 +120525,7 @@ MonoBehaviour:
   maxNightReflectionIntensity: 1
   skyController: {fileID: 12008}
   cubemapSimple: {fileID: 0}
-  postProcessingProfile: {fileID: 0}
+  postProcessingProfile: {fileID: 11400000, guid: e282d9d8795eb8e46bd15868bd7437e5, type: 2}
 --- !u!114 &9246
 MonoBehaviour:
   m_GameObject: {fileID: 96}
@@ -120768,7 +120768,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 89ee30fde2244ea6c99d3b8023362c82, type: 3}
   m_Name: ''
-  hapticStringEvents: {fileID: 0}
+  hapticStringEvents: {fileID: 11400000, guid: 819df6249ad96514abe246c1c046de9e, type: 2}
 --- !u!114 &9271
 MonoBehaviour:
   m_GameObject: {fileID: 115}
@@ -121265,7 +121265,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &9313
@@ -121274,7 +121274,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 37f2fa123f60cec4cbfac9390598a3d6, type: 2}
   icon: {fileID: 14044}
   subCategory: {fileID: 11673}
 --- !u!114 &9314
@@ -121475,7 +121475,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 14898}
   icon: {fileID: 14018}
   horizontalParent: {fileID: 2400}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 283e28b58e41bd540b5586f1e08943a2, type: 2}
 --- !u!114 &9330
 MonoBehaviour:
   m_GameObject: {fileID: 1977}
@@ -121742,8 +121742,8 @@ MonoBehaviour:
   controllerImage: {fileID: 13216}
   controllerImage1: {fileID: 13897}
   controllerImage2: {fileID: 14145}
-  xboxControllerActions: {fileID: 0}
-  ps5ControllerActions: {fileID: 0}
+  xboxControllerActions: {fileID: 11400000, guid: 28ae435862566b544987f19405444008, type: 2}
+  ps5ControllerActions: {fileID: 11400000, guid: 5af5d4f3f23037c4e913476bcf30732c, type: 2}
   hide: 0
 --- !u!114 &9350
 MonoBehaviour:
@@ -121839,7 +121839,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 436ac88283c3d8e99a7befaeb086f983, type: 3}
   m_Name: ''
-  so_weather: {fileID: 0}
+  so_weather: {fileID: 11400000, guid: 897f61a67999cd94986c4b35bfa332e5, type: 2}
 --- !u!114 &9360
 MonoBehaviour:
   m_GameObject: {fileID: 879}
@@ -122171,8 +122171,8 @@ MonoBehaviour:
   aaToggle: {fileID: 9885}
   shadowDistanceSlider: {fileID: 10432}
   FOVSlider: {fileID: 10665}
-  postEffects: {fileID: 0}
-  postEffectsMenu: {fileID: 0}
+  postEffects: {fileID: 11400000, guid: e282d9d8795eb8e46bd15868bd7437e5, type: 2}
+  postEffectsMenu: {fileID: 11400000, guid: 8e2dc93a8b6fc5b49adec1cf848722b4, type: 2}
   disableEffectsUnderwater: 0
   aberationEnabled: 0
   vignetteEnabled: 0
@@ -122345,7 +122345,7 @@ MonoBehaviour:
   spawnSeagullInterval: {minValue: 5, maxValue: 7}
   spawnChance: 50
   networkEntities: {fileID: 10643}
-  seagullPointPrefab: {fileID: 0}
+  seagullPointPrefab: {fileID: 11400000, guid: 37250bc1295aa4042b9a8e87c9f45e0a, type: 2}
 --- !u!114 &9408
 MonoBehaviour:
   m_GameObject: {fileID: 203}
@@ -123109,7 +123109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 370ba4f68302b9639a7270da80deb70b, type: 3}
   m_Name: ''
   screenEffect_Poison: {fileID: 0}
-  screenEffect_Radiation: {fileID: 0}
+  screenEffect_Radiation: {fileID: 11400000, guid: 30bc5338b375d5b4e8509366b895e65c, type: 2}
   screenImage_Blood:
     image: {fileID: 9981}
   screenImage_Poison:
@@ -123858,7 +123858,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: eb20c3b63fed2fa4a94189e47b78e5b6, type: 2}
   invertImage: {fileID: 10578}
   button: {fileID: 10370}
 --- !u!114 &9571
@@ -125978,7 +125978,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 4d25d347ae646a136916b8c5c80ddf40, type: 3}
   m_Name: ''
-  menuItemPrefab: {fileID: 0}
+  menuItemPrefab: {fileID: 11400000, guid: 7f613320934b94048ab9af226f1414b7, type: 2}
   numberOfItems: 7
 --- !u!114 &9787
 MonoBehaviour:
@@ -127774,7 +127774,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 2ae6eb5f8b7c44548bc9d69eaaaedb3f, type: 2}
   invertImage: {fileID: 9478}
   button: {fileID: 10651}
 --- !u!114 &9971
@@ -128505,7 +128505,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 436ac88283c3d8e99a7befaeb086f983, type: 3}
   m_Name: ''
-  so_weather: {fileID: 0}
+  so_weather: {fileID: 11400000, guid: b464de41c36743140bb6eadbdb2911f3, type: 2}
 --- !u!114 &10053
 MonoBehaviour:
   m_GameObject: {fileID: 594}
@@ -128974,8 +128974,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 1fbbce332bb86962c9e1960029175f6d, type: 3}
   m_Name: ''
-  inputTabRight: {fileID: 0}
-  inputTabLeft: {fileID: 0}
+  inputTabRight: {fileID: 11400000, guid: 2c698b2e42212ff4fa562d3161358fd5, type: 2}
+  inputTabLeft: {fileID: 11400000, guid: d1012e303e26ff94fb35591bbaef9fb5, type: 2}
   setTabAtStart: 1
   startingTabIndex: 0
   tabButtons: []
@@ -129405,8 +129405,8 @@ MonoBehaviour:
   categoryBackgroundOffset: {x: -50, y: 5, z: 0}
   lastSelectedBuildabe: {fileID: 0}
   defaultSelect: {fileID: 11888}
-  spriteNormal: {fileID: 0}
-  spriteHighlighted: {fileID: 0}
+  spriteNormal: {fileID: 21300000, guid: 3182facb8dc5b3a4790d06b68162c745, type: 2}
+  spriteHighlighted: {fileID: 21300000, guid: 6b424cf7770fce34881fd14e2876b895, type: 2}
 --- !u!114 &10147
 MonoBehaviour:
   m_GameObject: {fileID: 316}
@@ -129634,7 +129634,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 289c45ff0769d2c12b6c6dc7fc1cad69, type: 3}
   m_Name: ''
-  recipeMenuItemPrefab: {fileID: 0}
+  recipeMenuItemPrefab: {fileID: 11400000, guid: ae360081a3153d642a30ef6c5423e1d3, type: 2}
   recipeMenuItemParent: {fileID: 6612}
   menuItemSortParent: {fileID: 8156}
   scrollViewRect: {fileID: 8852}
@@ -129647,9 +129647,9 @@ MonoBehaviour:
   maxItemShown: 12
   inputTabRight: {fileID: 0}
   inputTabLeft: {fileID: 0}
-  spriteNormal: {fileID: 0}
-  spriteHoover: {fileID: 0}
-  spriteHighlighted: {fileID: 0}
+  spriteNormal: {fileID: 21300000, guid: 3182facb8dc5b3a4790d06b68162c745, type: 2}
+  spriteHoover: {fileID: 21300000, guid: 6b424cf7770fce34881fd14e2876b895, type: 2}
+  spriteHighlighted: {fileID: 11400000, guid: e668ce7d548b6394290209cd6c526cc4, type: 2}
   er_craftItem:
     Guid: {Data1: 488179763, Data2: 1095669600, Data3: 812098212, Data4: 1448239634}
   uiOrder:
@@ -130465,7 +130465,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 94b76069f0334844d868b7d9767baada, type: 2}
   invertImage: {fileID: 10600}
   button: {fileID: 10573}
 --- !u!114 &10249
@@ -132369,7 +132369,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 436ac88283c3d8e99a7befaeb086f983, type: 3}
   m_Name: ''
-  so_weather: {fileID: 0}
+  so_weather: {fileID: 11400000, guid: 1d2fe11110e36874db406a47c4accb61, type: 2}
 --- !u!114 &10435
 MonoBehaviour:
   m_GameObject: {fileID: 972}
@@ -132681,7 +132681,7 @@ MonoBehaviour:
   selectOnClose: {fileID: 0}
   gamepadObjects: []
   keyboardObjects: []
-  invertedCursorTexture: {fileID: 0}
+  invertedCursorTexture: {fileID: 11400000, guid: 949877aeb57a890429a22f8a7efd93f8, type: 2}
   toggle_QuickBuild: {fileID: 9580}
   toggle_ShowNameTag: {fileID: 10216}
   toggle_AutoSave: {fileID: 9860}
@@ -134603,7 +134603,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  seagullPrefab: {fileID: 0}
+  seagullPrefab: {fileID: 11400000, guid: 3567ee8f5a1651847a7d7da4c0a229e9, type: 2}
   spawnShark: 1
   seagullMaxCount: 2
   spawnSeagulls: 1
@@ -135546,7 +135546,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 51a4538616b0729469d9b6b86b7d5b83, type: 2}
   invertImage: {fileID: 12326}
   button: {fileID: 12359}
 --- !u!114 &10738
@@ -135835,7 +135835,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &10765
@@ -136061,7 +136061,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: ff3ed6027c342d945a7b0ecc13bf572b, type: 2}
   icon: {fileID: 11591}
   subCategory: {fileID: 12778}
 --- !u!114 &10781
@@ -136151,7 +136151,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 45d82da692a269649b1afa1f9c80525d, type: 2}
   icon: {fileID: 13837}
   subCategory: {fileID: 10974}
 --- !u!114 &10791
@@ -136182,7 +136182,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d7fded0dd79fba74c9ac7273a6171149, type: 2}
   icon: {fileID: 14190}
   subCategory: {fileID: 14815}
 --- !u!114 &10793
@@ -136272,7 +136272,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: afb436d872e65db43bfb729706f73d48, type: 2}
   invertImage: {fileID: 11713}
   button: {fileID: 14906}
 --- !u!114 &10805
@@ -136398,8 +136398,8 @@ MonoBehaviour:
   controllerImage: {fileID: 13127}
   controllerImage1: {fileID: 14025}
   controllerImage2: {fileID: 14318}
-  xboxControllerActions: {fileID: 0}
-  ps5ControllerActions: {fileID: 0}
+  xboxControllerActions: {fileID: 11400000, guid: 28ae435862566b544987f19405444008, type: 2}
+  ps5ControllerActions: {fileID: 11400000, guid: 5af5d4f3f23037c4e913476bcf30732c, type: 2}
   hide: 0
 --- !u!114 &10817
 MonoBehaviour:
@@ -136781,7 +136781,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9d8cf1e009e9bb844988e3a804f12b21, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &10856
@@ -137067,7 +137067,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &10882
@@ -137179,7 +137179,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 4ab7ff5d654152a4f82894d14813d647, type: 2}
   icon: {fileID: 10970}
   subCategory: {fileID: 0}
 --- !u!114 &10888
@@ -137539,7 +137539,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 12978}
   icon: {fileID: 11223}
   horizontalParent: {fileID: 1841}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: cb2979b26f60c884f98202d57d236bb1, type: 2}
 --- !u!114 &10917
 MonoBehaviour:
   m_GameObject: {fileID: 1437}
@@ -137556,7 +137556,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &10919
@@ -137575,7 +137575,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 759d1a0b096690842ae740eb68a921cd, type: 2}
   invertImage: {fileID: 12363}
   button: {fileID: 11310}
 --- !u!114 &10921
@@ -137793,7 +137793,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: cb2979b26f60c884f98202d57d236bb1, type: 2}
   icon: {fileID: 14625}
   verticalParent: {fileID: 3024}
 --- !u!114 &10942
@@ -137876,7 +137876,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &10951
@@ -137893,7 +137893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 12836}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 397e088a0a5306344a4ea0314f7dd2c7, type: 2}
   icon: {fileID: 11685}
   verticalParent: {fileID: 3019}
 --- !u!114 &10953
@@ -138055,7 +138055,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: aafa5f4e2d8967140bfdc0c229036388, type: 2}
   icon: {fileID: 9848}
   subCategory: {fileID: 12003}
 --- !u!114 &10968
@@ -138170,7 +138170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 9329}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 84a399fa6c0ac0e4cb4dc3f075b82875, type: 2}
   icon: {fileID: 14460}
   verticalParent: {fileID: 1319}
 --- !u!114 &10975
@@ -138662,7 +138662,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 12685}
   icon: {fileID: 10986}
   horizontalParent: {fileID: 1505}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3df565db28cc18b45a43dadae75b830d, type: 2}
 --- !u!114 &11017
 MonoBehaviour:
   m_GameObject: {fileID: 1564}
@@ -138756,9 +138756,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9182f0755ed3d1f478ce1881e4de8a68, type: 2}
   btnToPress: {fileID: 12390}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 0bb8e68c14af072438f1f984326a089b, type: 2}
 --- !u!114 &11026
 MonoBehaviour:
   m_GameObject: {fileID: 2400}
@@ -139053,7 +139053,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1910c4ff7386ee44a8be151ed4a4c631, type: 2}
   icon: {fileID: 12670}
   subCategory: {fileID: 11727}
 --- !u!114 &11054
@@ -139154,7 +139154,7 @@ MonoBehaviour:
     amount: 0
   imageAlphaGroup: {fileID: 0}
   hoverImage: {fileID: 1902}
-  baitToEquip: {fileID: 0}
+  baitToEquip: {fileID: 4300000, guid: 9eea1ad5cc764a9468462ff6a7eb6712, type: 2}
 --- !u!114 &11067
 MonoBehaviour:
   m_GameObject: {fileID: 1227}
@@ -139397,7 +139397,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11091
@@ -139715,7 +139715,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 397e088a0a5306344a4ea0314f7dd2c7, type: 2}
   icon: {fileID: 12014}
   subCategory: {fileID: 10952}
 --- !u!114 &11121
@@ -140344,7 +140344,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 5188ba9c37b32d64ea87a4b651f0d4b3, type: 2}
   invertImage: {fileID: 11670}
   button: {fileID: 14698}
 --- !u!114 &11182
@@ -140353,7 +140353,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 827b081f44a2afb41be38ee0dec43445, type: 2}
   invertImage: {fileID: 11532}
   button: {fileID: 13261}
 --- !u!114 &11183
@@ -140519,7 +140519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: eae388bf4ee9c2444a91af831db7d739, type: 2}
   icon: {fileID: 12013}
   verticalParent: {fileID: 1831}
 --- !u!114 &11194
@@ -140606,7 +140606,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: df42602927101774d8567680ca76c245, type: 2}
   invertImage: {fileID: 12748}
   button: {fileID: 13251}
 --- !u!114 &11204
@@ -140891,9 +140891,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 14475}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 698402e6a5ef3114a880661b2a9eb9ff, type: 2}
 --- !u!114 &11229
 MonoBehaviour:
   m_GameObject: {fileID: 2099}
@@ -140930,7 +140930,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: fcf8d423fc0fc20458c774abaad9fa7c, type: 2}
   invertImage: {fileID: 13243}
   button: {fileID: 12137}
 --- !u!114 &11234
@@ -141355,7 +141355,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 283d04df25df2d8468de04f225be8d8c, type: 2}
   invertImage: {fileID: 13814}
   button: {fileID: 13515}
 --- !u!114 &11274
@@ -141378,7 +141378,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11277
@@ -141480,7 +141480,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 8b9121a57857e2b4197a7306a5532a10, type: 2}
   icon: {fileID: 13030}
   subCategory: {fileID: 12623}
 --- !u!114 &11288
@@ -142002,7 +142002,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: a1f3542b4f1c88543a9d4972973285f8, type: 2}
   invertImage: {fileID: 12668}
   button: {fileID: 11232}
 --- !u!114 &11329
@@ -142293,7 +142293,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11356
@@ -142595,7 +142595,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 98ad2ce884dc6f14f98b5db4cc027589, type: 2}
   icon: {fileID: 12742}
   subCategory: {fileID: 14928}
 --- !u!114 &11385
@@ -142611,7 +142611,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 7f82ee6953f83508dbf640a1a6e9462a, type: 3}
   m_Name: ''
-  colorButtonObject: {fileID: 0}
+  colorButtonObject: {fileID: 11400000, guid: fcd4b0f7ca6c90b4188d5f1a3de6cbaf, type: 2}
   colorLayerParents:
   - {fileID: 8738}
   - {fileID: 8740}
@@ -142837,7 +142837,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13807}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d5c5157976983794dac1e022cb434965, type: 2}
   icon: {fileID: 11544}
   verticalParent: {fileID: 2166}
 --- !u!114 &11400
@@ -142863,7 +142863,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 11400000, guid: 9d722a66ef3e12e4dbb05377e04e07f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11403
@@ -142896,7 +142896,7 @@ MonoBehaviour:
     amount: 0
   imageAlphaGroup: {fileID: 0}
   hoverImage: {fileID: 2177}
-  baitToEquip: {fileID: 0}
+  baitToEquip: {fileID: 4300000, guid: 2daf3a8b5a3da614cba58750dc2a3d43, type: 2}
 --- !u!114 &11406
 MonoBehaviour:
   m_GameObject: {fileID: 2386}
@@ -143132,7 +143132,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: dba38c299ff6e6c468cf8ae2b70cf60b, type: 2}
   invertImage: {fileID: 11541}
   button: {fileID: 14412}
 --- !u!114 &11428
@@ -143205,7 +143205,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 23c938a45d9eaaa42b0d0e76033e4ef2, type: 2}
   invertImage: {fileID: 12816}
   button: {fileID: 12944}
 --- !u!114 &11437
@@ -143282,7 +143282,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 3050ddb9019b0a441b5a68b9999b6b85, type: 2}
   invertImage: {fileID: 14614}
   button: {fileID: 13493}
 --- !u!114 &11443
@@ -143377,7 +143377,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 71d4abfa1dacc9d4d8d9700231bb88cb, type: 2}
   invertImage: {fileID: 11531}
   button: {fileID: 12915}
 --- !u!114 &11450
@@ -143576,7 +143576,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 93aa3ebfd457cb90db6db964cbbe510a, type: 3}
   m_Name: ''
-  slotPrefab: {fileID: 0}
+  slotPrefab: {fileID: 21300000, guid: 5c69e7dd0dd52404dbf0788129023f6e, type: 2}
   secondInventory: {fileID: 0}
   hoverTransform: {fileID: 7295}
   hooverImage: {fileID: 11477}
@@ -143585,11 +143585,11 @@ MonoBehaviour:
   draggingText: {fileID: 11466}
   gridLayoutGroup: {fileID: 11473}
   allSlots: []
-  normalSprite: {fileID: 0}
+  normalSprite: {fileID: 21300000, guid: d35d850298d34fe4989c7e02f15eea12, type: 2}
   backbackSprite: {fileID: 0}
   sortButton: {fileID: 0}
   dumpButton: {fileID: 0}
-  menuItemPrefab: {fileID: 0}
+  menuItemPrefab: {fileID: 11400000, guid: b5c542f23a2299840b00033133523ecb, type: 2}
   content: {fileID: 7309}
   researchItemContent: {fileID: 7310}
   researchButton: {fileID: 11456}
@@ -143597,7 +143597,7 @@ MonoBehaviour:
   cantBeResearchedText: {fileID: 14563}
   menuItemHeight: 60
   availableItemPrefab: {fileID: 0}
-  mysteryPackageLoot: {fileID: 0}
+  mysteryPackageLoot: {fileID: 11400000, guid: 0bf7f7743fe737e498e8228492d303e3, type: 2}
   scrollbar: {fileID: 11481}
   er_research:
     Guid: {Data1: -1510106304, Data2: 1135283801, Data3: 661015735, Data4: -1521239127}
@@ -144014,7 +144014,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 28ba48eee1ab79746b19fc7328027fb6, type: 2}
   invertImage: {fileID: 13113}
   button: {fileID: 12850}
 --- !u!114 &11503
@@ -144054,7 +144054,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 4bcefbf620e956148bb506ebf514b4b0, type: 2}
   invertImage: {fileID: 13462}
   button: {fileID: 11590}
 --- !u!114 &11508
@@ -144076,7 +144076,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: a3a9ce105a467804abcc997f5bc4206c, type: 2}
   invertImage: {fileID: 13344}
   button: {fileID: 14277}
 --- !u!114 &11511
@@ -144228,7 +144228,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: a2f46f4b011bac84d8eccd5c91eafdbd, type: 2}
   icon: {fileID: 9969}
   subCategory: {fileID: 14377}
 --- !u!114 &11522
@@ -144569,7 +144569,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11557
@@ -144688,7 +144688,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: a8bf7bfbc77b5a34aa5ca5055fdb1f18, type: 2}
   invertImage: {fileID: 14801}
   button: {fileID: 11395}
 --- !u!114 &11571
@@ -144762,7 +144762,7 @@ MonoBehaviour:
   subtitleText: {fileID: 9052}
   displayText: {fileID: 13174}
   backgroundImage: {fileID: 1098}
-  inputCancel: {fileID: 0}
+  inputCancel: {fileID: 11400000, guid: c787e7bc8f5a4f44fb04ce6a4f98dfa5, type: 2}
 --- !u!114 &11581
 MonoBehaviour:
   m_GameObject: {fileID: 2202}
@@ -144886,7 +144886,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 12935}
   icon: {fileID: 10980}
   horizontalParent: {fileID: 2740}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3d914d118121fcf44ac7e3d70bfbe636, type: 2}
 --- !u!114 &11587
 MonoBehaviour:
   m_GameObject: {fileID: 2459}
@@ -145088,8 +145088,8 @@ MonoBehaviour:
   controllerImage: {fileID: 13357}
   controllerImage1: {fileID: 14868}
   controllerImage2: {fileID: 14567}
-  xboxControllerActions: {fileID: 0}
-  ps5ControllerActions: {fileID: 0}
+  xboxControllerActions: {fileID: 11400000, guid: 28ae435862566b544987f19405444008, type: 2}
+  ps5ControllerActions: {fileID: 11400000, guid: 5af5d4f3f23037c4e913476bcf30732c, type: 2}
   hide: 0
 --- !u!114 &11608
 MonoBehaviour:
@@ -145686,7 +145686,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11655
@@ -145703,7 +145703,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 54ebf95e2e72e8b46903e3e21f2776bd, type: 2}
   icon: {fileID: 10911}
   verticalParent: {fileID: 2734}
 --- !u!114 &11657
@@ -145719,7 +145719,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 40c5986a811f8c849ae5bad02d6d98d4, type: 2}
   invertImage: {fileID: 12818}
   button: {fileID: 11978}
 --- !u!114 &11659
@@ -145872,7 +145872,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 37f2fa123f60cec4cbfac9390598a3d6, type: 2}
   icon: {fileID: 11566}
   verticalParent: {fileID: 1507}
 --- !u!114 &11674
@@ -146028,7 +146028,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d670b9498d6db2c4886e7bf2e00e4929, type: 2}
   icon: {fileID: 10554}
   subCategory: {fileID: 12955}
 --- !u!114 &11687
@@ -146289,7 +146289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13303}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: f4ec996f14f4ca642ba35fffd441384e, type: 2}
   icon: {fileID: 13825}
   verticalParent: {fileID: 1506}
 --- !u!114 &11716
@@ -146359,7 +146359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 9329}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3ee060b9ce1658543a1db8346f246e4c, type: 2}
   icon: {fileID: 12267}
   verticalParent: {fileID: 1017}
 --- !u!114 &11722
@@ -146375,7 +146375,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11724
@@ -146431,7 +146431,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1910c4ff7386ee44a8be151ed4a4c631, type: 2}
   icon: {fileID: 14149}
   verticalParent: {fileID: 2457}
 --- !u!114 &11728
@@ -146505,7 +146505,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7792c4dea619b284bb9b3ddcd8b87046, type: 2}
   icon: {fileID: 12701}
   subCategory: {fileID: 12778}
 --- !u!114 &11738
@@ -146522,7 +146522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 9329}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 796be54be4ff91f4287f9d1ef1b5b1c3, type: 2}
   icon: {fileID: 13222}
   verticalParent: {fileID: 1243}
 --- !u!114 &11740
@@ -146695,8 +146695,8 @@ MonoBehaviour:
   draggingText: {fileID: 11769}
   gridLayoutGroup: {fileID: 11761}
   allSlots: []
-  normalSprite: {fileID: 0}
-  backbackSprite: {fileID: 0}
+  normalSprite: {fileID: 21300000, guid: d91ce41ebf634ea4d96e0a1d74b13813, type: 2}
+  backbackSprite: {fileID: 21300000, guid: 773b6471604b70f42a2177e8abad679c, type: 2}
   sortButton: {fileID: 0}
   dumpButton: {fileID: 0}
   hotbar: {fileID: 0}
@@ -146707,7 +146707,7 @@ MonoBehaviour:
   itemDescriptionText: {fileID: 11753}
   itemImage: {fileID: 11760}
   InputA: {fileID: 0}
-  inputY: {fileID: 0}
+  inputY: {fileID: 11400000, guid: d89b6613bc27f564f9d54b7357e14ecb, type: 2}
 --- !u!114 &11763
 MonoBehaviour:
   m_GameObject: {fileID: 1547}
@@ -146830,7 +146830,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11777
@@ -147373,16 +147373,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9182f0755ed3d1f478ce1881e4de8a68, type: 2}
   btnToPress: {fileID: 10948}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 0bb8e68c14af072438f1f984326a089b, type: 2}
 --- !u!114 &11824
 MonoBehaviour:
   m_GameObject: {fileID: 989}
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 067add32fce6999498eb244bf80ac357, type: 2}
   icon: {fileID: 13649}
   subCategory: {fileID: 13050}
 --- !u!114 &11825
@@ -147489,7 +147489,7 @@ MonoBehaviour:
     spawnChance: 100
     poolDuplicateCount: 2
   spawnedObjects: []
-  spawnSettingsAsset: {fileID: 0}
+  spawnSettingsAsset: {fileID: 11400000, guid: 422543b3c7729fb4bb4fd32c034257fa, type: 2}
   maxSpawnedObjects: 1
   spawnDistanceFromRaft: 120
   removeDistanceFromRaft: 240
@@ -147632,7 +147632,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 283e28b58e41bd540b5586f1e08943a2, type: 2}
   icon: {fileID: 14608}
   subCategory: {fileID: 14023}
 --- !u!114 &11846
@@ -147662,7 +147662,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11850
@@ -147728,7 +147728,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 3996655c2be6d724c9fa2acb107263b8, type: 2}
   invertImage: {fileID: 13460}
   button: {fileID: 14415}
 --- !u!114 &11857
@@ -147813,7 +147813,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 52ed0c82547f77d42bd729c1d42111f1, type: 2}
   icon: {fileID: 14525}
   verticalParent: {fileID: 2514}
 --- !u!114 &11863
@@ -148377,7 +148377,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: ae794da7969fe204fabf3cebb9092d6b, type: 2}
   icon: {fileID: 12545}
   subCategory: {fileID: 12934}
 --- !u!114 &11913
@@ -148503,7 +148503,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: c828ed53c7c203644b4d0529ab452161, type: 2}
   invertImage: {fileID: 12202}
   button: {fileID: 14067}
 --- !u!114 &11929
@@ -148629,7 +148629,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 88876f2b4a88dd844b0077fbf67af8fa, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &11942
@@ -148652,7 +148652,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: eae388bf4ee9c2444a91af831db7d739, type: 2}
   icon: {fileID: 9469}
   subCategory: {fileID: 11193}
 --- !u!114 &11945
@@ -148675,7 +148675,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 1a59f8a202c984643ad14bed7f9bd878, type: 2}
   invertImage: {fileID: 10770}
   button: {fileID: 13201}
 --- !u!114 &11948
@@ -148784,7 +148784,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 81ef0a0c7344ea84d89800695ba6d622, type: 2}
   icon: {fileID: 14550}
   subCategory: {fileID: 14815}
 --- !u!114 &11961
@@ -148820,7 +148820,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: fd4aa46db221e1f47a11d7aa0b44d90a, type: 2}
   invertImage: {fileID: 10856}
   button: {fileID: 14189}
 --- !u!114 &11966
@@ -148829,7 +148829,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 63c39ef639617514a81012c273885ae2, type: 2}
   invertImage: {fileID: 13580}
   button: {fileID: 13300}
 --- !u!114 &11967
@@ -149115,7 +149115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13303}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 6a79f0527b2b25f43b5cb6598724f99c, type: 2}
   icon: {fileID: 10746}
   verticalParent: {fileID: 1434}
 --- !u!114 &11993
@@ -149268,7 +149268,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: aafa5f4e2d8967140bfdc0c229036388, type: 2}
   icon: {fileID: 11209}
   verticalParent: {fileID: 1432}
 --- !u!114 &12004
@@ -149304,7 +149304,7 @@ MonoBehaviour:
     Guid: {Data1: 0, Data2: 0, Data3: 0, Data4: 0}
 --- !u!114 &12008
 MonoBehaviour:
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2965}
   m_Enabled: 1
   m_Name: ''
   m_Script: {fileID: 11500000, guid: dd2d5ecd3f6933871bf77f8fbd12082a, type: 3}
@@ -149328,7 +149328,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: f7b3cbe343713744aa9ad59a68f0406a, type: 2}
   icon: {fileID: 13741}
   subCategory: {fileID: 10941}
 --- !u!114 &12012
@@ -149337,7 +149337,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: ee38f096628d4cd45a05ac9227e14ecf, type: 2}
   icon: {fileID: 12393}
   subCategory: {fileID: 14023}
 --- !u!114 &12013
@@ -149480,7 +149480,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 8ef84878caef06c4182b92a3957b6d17, type: 2}
   icon: {fileID: 12561}
   subCategory: {fileID: 13665}
 --- !u!114 &12027
@@ -149729,7 +149729,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: be23488618c686a42b09eba05308b3f1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12052
@@ -149784,7 +149784,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 40f42fd0e453bff4f842108cfb218b25, type: 2}
   invertImage: {fileID: 13796}
   button: {fileID: 11778}
 --- !u!114 &12057
@@ -149814,7 +149814,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12061
@@ -149996,7 +149996,7 @@ MonoBehaviour:
   m_Name: ''
   selectable: {fileID: 0}
   selectableOnClose: {fileID: 0}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 698402e6a5ef3114a880661b2a9eb9ff, type: 2}
   text: {fileID: 0}
   consoleText: {fileID: 0}
   closeButton: {fileID: 0}
@@ -150042,7 +150042,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: d1cee3325df4fb54da12f3ff01b0584c, type: 2}
   invertImage: {fileID: 14642}
   button: {fileID: 13758}
 --- !u!114 &12087
@@ -150354,7 +150354,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 4300000, guid: c0de484a29e98ec478fa885e4e1b536a, type: 2}
   icon: {fileID: 11703}
   subCategory: {fileID: 13320}
 --- !u!114 &12120
@@ -150457,7 +150457,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 545d4d65d978d5c4f91c77b3029dedf1, type: 2}
   invertImage: {fileID: 12121}
   button: {fileID: 12614}
 --- !u!114 &12128
@@ -150501,7 +150501,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 2b7d99f2482cf2647ac5c205ff9ce4b9, type: 2}
   icon: {fileID: 14827}
   subCategory: {fileID: 12003}
 --- !u!114 &12134
@@ -150637,7 +150637,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7d2ddff83f129d0499e819537953e024, type: 2}
   icon: {fileID: 12335}
   subCategory: {fileID: 12934}
 --- !u!114 &12151
@@ -150646,9 +150646,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9182f0755ed3d1f478ce1881e4de8a68, type: 2}
   btnToPress: {fileID: 10793}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 0bb8e68c14af072438f1f984326a089b, type: 2}
 --- !u!114 &12152
 MonoBehaviour:
   m_GameObject: {fileID: 1239}
@@ -150727,7 +150727,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: aac1291bffb7d9a4d89e6c6ae8e8365a, type: 2}
   invertImage: {fileID: 11303}
   button: {fileID: 12797}
 --- !u!114 &12158
@@ -151190,7 +151190,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 796be54be4ff91f4287f9d1ef1b5b1c3, type: 2}
   icon: {fileID: 13047}
   subCategory: {fileID: 11739}
 --- !u!114 &12196
@@ -151449,7 +151449,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 837722bd8dee9014c84dedefe1e2ab90, type: 2}
   invertImage: {fileID: 14870}
   button: {fileID: 13624}
 --- !u!114 &12218
@@ -151712,7 +151712,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d6154c6cc0d821b4e81c6594a3b050c6, type: 2}
   icon: {fileID: 13610}
   subCategory: {fileID: 11727}
 --- !u!114 &12244
@@ -151757,9 +151757,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 11331}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 4d4c513db9a614641904054990b4b0c5, type: 2}
 --- !u!114 &12248
 MonoBehaviour:
   m_GameObject: {fileID: 1242}
@@ -151780,7 +151780,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 1fd6d3a1f21368b47adde2c08f7b97dc, type: 2}
   invertImage: {fileID: 11075}
   button: {fileID: 12872}
 --- !u!114 &12251
@@ -151966,7 +151966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13303}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1cfea4e4681994e43887a2648e369013, type: 2}
   icon: {fileID: 13333}
   verticalParent: {fileID: 1951}
 --- !u!114 &12269
@@ -152202,7 +152202,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12283
@@ -152512,7 +152512,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 88876f2b4a88dd844b0077fbf67af8fa, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12306
@@ -152637,7 +152637,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1cfea4e4681994e43887a2648e369013, type: 2}
   icon: {fileID: 14811}
   subCategory: {fileID: 12268}
 --- !u!114 &12318
@@ -153066,7 +153066,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 4aa8c03997dae004188fb7e699ebc58b, type: 2}
   invertImage: {fileID: 13919}
   button: {fileID: 13309}
 --- !u!114 &12358
@@ -153375,7 +153375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13807}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 621c9e81448620f468a8e33b42ec0b07, type: 2}
   icon: {fileID: 12494}
   verticalParent: {fileID: 2526}
 --- !u!114 &12386
@@ -153384,7 +153384,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 924360e89abfb85489057eff61d96931, type: 2}
   icon: {fileID: 10321}
   subCategory: {fileID: 14732}
 --- !u!114 &12387
@@ -153415,7 +153415,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 12397176b9c7fa346925f69f8bebfdd5, type: 2}
   icon: {fileID: 14416}
   subCategory: {fileID: 11656}
 --- !u!114 &12389
@@ -153473,7 +153473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1bedff4763eca86da90bceaed65f48a, type: 3}
   m_Name: ''
   networkBehaviourID: {fileID: 0}
-  voiceActor: {fileID: 0}
+  voiceActor: {fileID: 11400000, guid: 2e13fd1d40152704cb265c8b52690603, type: 2}
   voiceDatas: []
   playRandomVoiceData: 0
   lookAtPlayerWhenTalking: 0
@@ -153573,7 +153573,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3d914d118121fcf44ac7e3d70bfbe636, type: 2}
   icon: {fileID: 13292}
   subCategory: {fileID: 0}
 --- !u!114 &12406
@@ -153635,7 +153635,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 6a79f0527b2b25f43b5cb6598724f99c, type: 2}
   icon: {fileID: 12010}
   subCategory: {fileID: 11992}
 --- !u!114 &12411
@@ -153799,7 +153799,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3484c40805fa4304db16d2604cee05d4, type: 2}
   icon: {fileID: 14078}
   subCategory: {fileID: 13050}
 --- !u!114 &12426
@@ -153963,8 +153963,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 1fbbce332bb86962c9e1960029175f6d, type: 3}
   m_Name: ''
-  inputTabRight: {fileID: 0}
-  inputTabLeft: {fileID: 0}
+  inputTabRight: {fileID: 11400000, guid: ae00c0755e3e0494ebe25e95a85c9fdb, type: 2}
+  inputTabLeft: {fileID: 11400000, guid: bb43706ade64ce742952f7d531c25492, type: 2}
   setTabAtStart: 1
   startingTabIndex: 0
   tabButtons: []
@@ -154307,7 +154307,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: cc4151bbd3edd38469d030c7054db1e7, type: 2}
   icon: {fileID: 11293}
   subCategory: {fileID: 14928}
 --- !u!114 &12472
@@ -154812,7 +154812,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 88876f2b4a88dd844b0077fbf67af8fa, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12518
@@ -154828,7 +154828,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d1dc7bdb7d0be9a4eb59c67cb121d066, type: 2}
   icon: {fileID: 13283}
   subCategory: {fileID: 13665}
 --- !u!114 &12520
@@ -155177,7 +155177,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: da1389a17ce539d45a9654daec96f072, type: 2}
   invertImage: {fileID: 12255}
   button: {fileID: 10845}
 --- !u!114 &12552
@@ -155387,7 +155387,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 077ff1c9752e41b41bf9532b776ababf, type: 2}
   invertImage: {fileID: 13275}
   button: {fileID: 11177}
 --- !u!114 &12571
@@ -155484,9 +155484,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 13157}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 698402e6a5ef3114a880661b2a9eb9ff, type: 2}
 --- !u!114 &12583
 MonoBehaviour:
   m_GameObject: {fileID: 1703}
@@ -155577,7 +155577,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: e5d0d8e66ab94124ebd72c3d4bea4d6d, type: 2}
   invertImage: {fileID: 11036}
   button: {fileID: 11198}
 --- !u!114 &12592
@@ -155768,7 +155768,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: c4d47f741bd014a4c8d41a7c7357d821, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12606
@@ -155784,7 +155784,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: be23488618c686a42b09eba05308b3f1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12608
@@ -155993,7 +155993,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 11016}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1b894e36991750b43bfa659a28535209, type: 2}
   icon: {fileID: 13441}
   verticalParent: {fileID: 3079}
 --- !u!114 &12624
@@ -156093,7 +156093,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12637
@@ -156156,9 +156156,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 12988}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: d89b6613bc27f564f9d54b7357e14ecb, type: 2}
 --- !u!114 &12640
 MonoBehaviour:
   m_GameObject: {fileID: 2584}
@@ -156543,7 +156543,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 9a230b1798bb30645b2d7e1ae6a13e9b, type: 2}
   invertImage: {fileID: 12031}
   button: {fileID: 12232}
 --- !u!114 &12673
@@ -156552,7 +156552,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 88876f2b4a88dd844b0077fbf67af8fa, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12674
@@ -156649,7 +156649,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: e537de1961ec87b41900463e94ff931c, type: 2}
   invertImage: {fileID: 14795}
   button: {fileID: 11968}
 --- !u!114 &12685
@@ -156728,7 +156728,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: f4ec996f14f4ca642ba35fffd441384e, type: 2}
   icon: {fileID: 12862}
   subCategory: {fileID: 11715}
 --- !u!114 &12690
@@ -156963,7 +156963,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 8a20bdd24a9eca94d92bf639f8bf0b36, type: 2}
   invertImage: {fileID: 12169}
   button: {fileID: 14862}
 --- !u!114 &12719
@@ -157007,7 +157007,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 31ba3bd1e67dbee4b92ad16e20ebb345, type: 2}
   invertImage: {fileID: 11407}
   button: {fileID: 13853}
 --- !u!114 &12725
@@ -157382,7 +157382,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 9b691b06605a6804ab5d517d16124c23, type: 2}
   invertImage: {fileID: 13373}
   button: {fileID: 14411}
 --- !u!114 &12762
@@ -157430,7 +157430,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7e38286ed0362644f824af5a413e1f4b, type: 2}
   icon: {fileID: 13438}
   subCategory: {fileID: 11399}
 --- !u!114 &12765
@@ -157482,11 +157482,11 @@ MonoBehaviour:
   cursorCostCollection: {fileID: 9424}
   primaryColorPicker: {fileID: 14048}
   secondaryColorPicker: {fileID: 11386}
-  patternButtonPrefab: {fileID: 0}
+  patternButtonPrefab: {fileID: 11400000, guid: fd4b3e77eece3a845ab9a803f233a997, type: 2}
   patternButtonParent: {fileID: 8247}
   secondaryButtonImage: {fileID: 13639}
-  greenButton: {fileID: 0}
-  redButton: {fileID: 0}
+  greenButton: {fileID: 21300000, guid: bc1f3229d3f0e8b40b52cee2ee2bb050, type: 2}
+  redButton: {fileID: 21300000, guid: 9ef6cd87ca8386041b7e2af5e80d752f, type: 2}
   canvasGroupSecondary: {fileID: 9013}
   disabledAlpha: 0.2
   prevColorButtons:
@@ -157498,11 +157498,11 @@ MonoBehaviour:
   - {fileID: 14534}
   - {fileID: 12155}
   gamepadSwap: {fileID: 2093}
-  item_redPaint: {fileID: 0}
-  item_bluePaint: {fileID: 0}
-  item_yellowPaint: {fileID: 0}
-  item_whitePaint: {fileID: 0}
-  item_blackPaint: {fileID: 0}
+  item_redPaint: {fileID: 11400000, guid: 9f4dc1fd29c8bd34ab875140535f3de3, type: 2}
+  item_bluePaint: {fileID: 11400000, guid: ea7adb3d8d9de1f4d8d4d15ddf9111c6, type: 2}
+  item_yellowPaint: {fileID: 11400000, guid: 03add571d112e85469be04075b1a3864, type: 2}
+  item_whitePaint: {fileID: 11400000, guid: e0bd8b52192c1284da993e1578211dc0, type: 2}
+  item_blackPaint: {fileID: 11400000, guid: 7df6c5e10e5e6f14eae166c8a66f735b, type: 2}
   redCounter:
     text: {fileID: 9701}
     canvasgroup: {fileID: 9001}
@@ -157625,7 +157625,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13303}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: ff3ed6027c342d945a7b0ecc13bf572b, type: 2}
   icon: {fileID: 14126}
   verticalParent: {fileID: 3063}
 --- !u!114 &12779
@@ -157805,7 +157805,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: a02ae1c673b46ec478e193c1a9fca773, type: 2}
   icon: {fileID: 12515}
   subCategory: {fileID: 11656}
 --- !u!114 &12797
@@ -157887,9 +157887,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 14177}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 698402e6a5ef3114a880661b2a9eb9ff, type: 2}
 --- !u!114 &12808
 MonoBehaviour:
   m_GameObject: {fileID: 2863}
@@ -157994,7 +157994,7 @@ MonoBehaviour:
     amount: 0
   imageAlphaGroup: {fileID: 0}
   hoverImage: {fileID: 2011}
-  baitToEquip: {fileID: 0}
+  baitToEquip: {fileID: 4300000, guid: b5be77ba3301c7f459ba4e95332839eb, type: 2}
 --- !u!114 &12821
 MonoBehaviour:
   m_GameObject: {fileID: 2590}
@@ -158097,7 +158097,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 4aa8c03997dae004188fb7e699ebc58b, type: 2}
   invertImage: {fileID: 11270}
   button: {fileID: 12710}
 --- !u!114 &12830
@@ -158106,7 +158106,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12831
@@ -158179,7 +158179,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 14019}
   icon: {fileID: 12401}
   horizontalParent: {fileID: 2048}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 2d7581072cd3f5b4bbe30c64a418993f, type: 2}
 --- !u!114 &12837
 MonoBehaviour:
   m_GameObject: {fileID: 1569}
@@ -158196,7 +158196,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12839
@@ -158453,7 +158453,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12862
@@ -158733,7 +158733,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 11400000, guid: 3d622d3e9a9a0754cab0350d0c0899c1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12899
@@ -158805,7 +158805,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d5c5157976983794dac1e022cb434965, type: 2}
   icon: {fileID: 12206}
   subCategory: {fileID: 11399}
 --- !u!114 &12904
@@ -159099,7 +159099,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1799d40fe53ae6e489d164ef24c05186, type: 2}
   icon: {fileID: 12987}
   subCategory: {fileID: 14663}
 --- !u!114 &12928
@@ -159177,7 +159177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7d2ddff83f129d0499e819537953e024, type: 2}
   icon: {fileID: 11285}
   verticalParent: {fileID: 1874}
 --- !u!114 &12935
@@ -159269,7 +159269,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 1fd6d3a1f21368b47adde2c08f7b97dc, type: 2}
   invertImage: {fileID: 14942}
   button: {fileID: 12271}
 --- !u!114 &12944
@@ -159314,7 +159314,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: af633927a7197154c8bbc68c3fa29b1d, type: 2}
   icon: {fileID: 11501}
   subCategory: {fileID: 11727}
 --- !u!114 &12948
@@ -159389,7 +159389,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: b98fe9f8c8c359448b969350eb29ba6d, type: 2}
   icon: {fileID: 12577}
   subCategory: {fileID: 10952}
 --- !u!114 &12955
@@ -159399,7 +159399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d670b9498d6db2c4886e7bf2e00e4929, type: 2}
   icon: {fileID: 10993}
   verticalParent: {fileID: 1255}
 --- !u!114 &12956
@@ -159604,7 +159604,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 65ebba5ce36795045b43238baee3e3aa, type: 2}
   icon: {fileID: 12411}
   subCategory: {fileID: 11739}
 --- !u!114 &12972
@@ -159845,7 +159845,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 016bfc01a466855478eca1c8bd27abc2, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &12990
@@ -159854,7 +159854,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 120dae09d0b6b6549af8d1df9e2a51eb, type: 2}
   icon: {fileID: 11884}
   subCategory: {fileID: 12934}
 --- !u!114 &12991
@@ -159877,7 +159877,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: fd4b6ad4d2459624cbd0ea58bbda1fd4, type: 2}
   icon: {fileID: 13492}
   subCategory: {fileID: 13707}
 --- !u!114 &12994
@@ -160116,7 +160116,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 5449e91035911404593118711699fec5, type: 2}
   icon: {fileID: 14652}
   subCategory: {fileID: 13320}
 --- !u!114 &13015
@@ -160312,7 +160312,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3bcf669c8ec66d14bb172e831a91dcef, type: 2}
   icon: {fileID: 12434}
   subCategory: {fileID: 14023}
 --- !u!114 &13026
@@ -160569,7 +160569,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d5b713cb7a9a79140807658b40ad6f06, type: 2}
   icon: {fileID: 12518}
   verticalParent: {fileID: 1723}
 --- !u!114 &13051
@@ -160945,7 +160945,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: cf704ae588c6dbf49966bbaf726bd112, type: 2}
   icon: {fileID: 14109}
   subCategory: {fileID: 0}
 --- !u!114 &13083
@@ -161031,7 +161031,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3b4c8589acf65dd4d960dbff3b792ab9, type: 2}
   icon: {fileID: 11663}
   subCategory: {fileID: 13950}
 --- !u!114 &13088
@@ -161282,7 +161282,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 12f12a9d7b34b2f4c8c0d0127451b673, type: 2}
   icon: {fileID: 14432}
   subCategory: {fileID: 11992}
 --- !u!114 &13107
@@ -161345,7 +161345,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 11400000, guid: 3d622d3e9a9a0754cab0350d0c0899c1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13110
@@ -161524,7 +161524,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 0498a2f1c45cee449800f2f58c045d04, type: 2}
   icon: {fileID: 13913}
   subCategory: {fileID: 14815}
 --- !u!114 &13125
@@ -161762,7 +161762,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 077ff1c9752e41b41bf9532b776ababf, type: 2}
   invertImage: {fileID: 12747}
   button: {fileID: 14813}
 --- !u!114 &13154
@@ -161840,7 +161840,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: e5d0d8e66ab94124ebd72c3d4bea4d6d, type: 2}
   invertImage: {fileID: 14695}
   button: {fileID: 13985}
 --- !u!114 &13161
@@ -162024,8 +162024,8 @@ MonoBehaviour:
   controllerImage: {fileID: 10924}
   controllerImage1: {fileID: 12059}
   controllerImage2: {fileID: 11829}
-  xboxControllerActions: {fileID: 0}
-  ps5ControllerActions: {fileID: 0}
+  xboxControllerActions: {fileID: 11400000, guid: 28ae435862566b544987f19405444008, type: 2}
+  ps5ControllerActions: {fileID: 11400000, guid: 5af5d4f3f23037c4e913476bcf30732c, type: 2}
   hide: 0
 --- !u!114 &13175
 MonoBehaviour:
@@ -162093,8 +162093,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 1fbbce332bb86962c9e1960029175f6d, type: 3}
   m_Name: ''
-  inputTabRight: {fileID: 0}
-  inputTabLeft: {fileID: 0}
+  inputTabRight: {fileID: 11400000, guid: 2c698b2e42212ff4fa562d3161358fd5, type: 2}
+  inputTabLeft: {fileID: 11400000, guid: d1012e303e26ff94fb35591bbaef9fb5, type: 2}
   setTabAtStart: 1
   startingTabIndex: 0
   tabButtons: []
@@ -162365,7 +162365,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: da1389a17ce539d45a9654daec96f072, type: 2}
   invertImage: {fileID: 12941}
   button: {fileID: 14601}
 --- !u!114 &13205
@@ -162433,7 +162433,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: cb548386c41d8c74489895e9055bcea2, type: 2}
   icon: {fileID: 14651}
   subCategory: {fileID: 11862}
 --- !u!114 &13211
@@ -162485,7 +162485,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 9b691b06605a6804ab5d517d16124c23, type: 2}
   invertImage: {fileID: 11848}
   button: {fileID: 10789}
 --- !u!114 &13216
@@ -162761,7 +162761,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7913fb691e65110438f0163fd0ad8c1d, type: 2}
   icon: {fileID: 13013}
   subCategory: {fileID: 14663}
 --- !u!114 &13243
@@ -163156,7 +163156,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13282
@@ -163194,7 +163194,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 54ebf95e2e72e8b46903e3e21f2776bd, type: 2}
   icon: {fileID: 13654}
   subCategory: {fileID: 11656}
 --- !u!114 &13285
@@ -163266,7 +163266,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 31ba3bd1e67dbee4b92ad16e20ebb345, type: 2}
   invertImage: {fileID: 14020}
   button: {fileID: 12106}
 --- !u!114 &13294
@@ -163275,7 +163275,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13295
@@ -163291,7 +163291,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 8a20bdd24a9eca94d92bf639f8bf0b36, type: 2}
   invertImage: {fileID: 13775}
   button: {fileID: 11146}
 --- !u!114 &13297
@@ -163314,7 +163314,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9d8cf1e009e9bb844988e3a804f12b21, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13300
@@ -163369,7 +163369,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 13311}
   icon: {fileID: 12389}
   horizontalParent: {fileID: 2150}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: f4ec996f14f4ca642ba35fffd441384e, type: 2}
 --- !u!114 &13304
 MonoBehaviour:
   m_GameObject: {fileID: 1925}
@@ -163587,7 +163587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 5449e91035911404593118711699fec5, type: 2}
   icon: {fileID: 13532}
   verticalParent: {fileID: 1423}
 --- !u!114 &13321
@@ -163635,7 +163635,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 9a230b1798bb30645b2d7e1ae6a13e9b, type: 2}
   invertImage: {fileID: 13695}
   button: {fileID: 12928}
 --- !u!114 &13325
@@ -163748,7 +163748,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d5b713cb7a9a79140807658b40ad6f06, type: 2}
   icon: {fileID: 11860}
   subCategory: {fileID: 13050}
 --- !u!114 &13339
@@ -163840,7 +163840,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: e537de1961ec87b41900463e94ff931c, type: 2}
   invertImage: {fileID: 10964}
   button: {fileID: 13709}
 --- !u!114 &13344
@@ -163863,7 +163863,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: c55a64b7156f82d499f111bfa709472d, type: 2}
   icon: {fileID: 9307}
   subCategory: {fileID: 11193}
 --- !u!114 &13347
@@ -164119,7 +164119,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: aa0e20ca01123844faf2da07de75ddaa, type: 2}
   icon: {fileID: 11308}
   subCategory: {fileID: 11721}
 --- !u!114 &13373
@@ -164375,7 +164375,7 @@ MonoBehaviour:
     spawnChance: 1
     poolDuplicateCount: 1
   spawnedObjects: []
-  spawnSettingsAsset: {fileID: 0}
+  spawnSettingsAsset: {fileID: 11400000, guid: 0d46b31bf8709b545b8085040c24b6df, type: 2}
   maxSpawnedObjects: -1
   spawnDistanceFromRaft: 120
   removeDistanceFromRaft: 240
@@ -164736,9 +164736,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 11400000, guid: 9d722a66ef3e12e4dbb05377e04e07f5, type: 2}
   btnToPress: {fileID: 11456}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: ae00c0755e3e0494ebe25e95a85c9fdb, type: 2}
 --- !u!114 &13426
 MonoBehaviour:
   m_GameObject: {fileID: 2334}
@@ -165440,7 +165440,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 289c45ff0769d2c12b6c6dc7fc1cad69, type: 3}
   m_Name: ''
-  recipeMenuItemPrefab: {fileID: 0}
+  recipeMenuItemPrefab: {fileID: 11400000, guid: ae360081a3153d642a30ef6c5423e1d3, type: 2}
   recipeMenuItemParent: {fileID: 7162}
   menuItemSortParent: {fileID: 8343}
   scrollViewRect: {fileID: 8799}
@@ -165451,11 +165451,11 @@ MonoBehaviour:
   creativeModeCategoryButton: {fileID: 1592}
   isConsole: 1
   maxItemShown: 12
-  inputTabRight: {fileID: 0}
-  inputTabLeft: {fileID: 0}
-  spriteNormal: {fileID: 0}
-  spriteHoover: {fileID: 0}
-  spriteHighlighted: {fileID: 0}
+  inputTabRight: {fileID: 11400000, guid: 2c698b2e42212ff4fa562d3161358fd5, type: 2}
+  inputTabLeft: {fileID: 11400000, guid: d1012e303e26ff94fb35591bbaef9fb5, type: 2}
+  spriteNormal: {fileID: 21300000, guid: 3182facb8dc5b3a4790d06b68162c745, type: 2}
+  spriteHoover: {fileID: 21300000, guid: 6b424cf7770fce34881fd14e2876b895, type: 2}
+  spriteHighlighted: {fileID: 11400000, guid: e668ce7d548b6394290209cd6c526cc4, type: 2}
   er_craftItem:
     Guid: {Data1: 488179763, Data2: 1095669600, Data3: 812098212, Data4: 1448239634}
   uiOrder:
@@ -166039,7 +166039,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 1a59f8a202c984643ad14bed7f9bd878, type: 2}
   invertImage: {fileID: 14407}
   button: {fileID: 12555}
 --- !u!114 &13530
@@ -166326,7 +166326,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: c828ed53c7c203644b4d0529ab452161, type: 2}
   invertImage: {fileID: 13730}
   button: {fileID: 11379}
 --- !u!114 &13554
@@ -166410,7 +166410,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 9714}
   icon: {fileID: 9545}
   horizontalParent: {fileID: 244}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d670b9498d6db2c4886e7bf2e00e4929, type: 2}
 --- !u!114 &13558
 MonoBehaviour:
   m_GameObject: {fileID: 1078}
@@ -166608,7 +166608,7 @@ MonoBehaviour:
   PixelsPerFrame: 4
   DisplayRoot: {fileID: 5964}
   LineDrawZOff: {fileID: 0}
-  ClearMaterial: {fileID: 0}
+  ClearMaterial: {fileID: 11400000, guid: 855431196cbcbe2478c130c1903eb927, type: 2}
 --- !u!114 &13580
 MonoBehaviour:
   m_GameObject: {fileID: 2470}
@@ -166867,7 +166867,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 2d7581072cd3f5b4bbe30c64a418993f, type: 2}
   icon: {fileID: 13276}
   subCategory: {fileID: 13665}
 --- !u!114 &13604
@@ -166997,7 +166997,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 3996655c2be6d724c9fa2acb107263b8, type: 2}
   invertImage: {fileID: 11750}
   button: {fileID: 10781}
 --- !u!114 &13616
@@ -167331,7 +167331,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: d1cee3325df4fb54da12f3ff01b0584c, type: 2}
   invertImage: {fileID: 10798}
   button: {fileID: 12205}
 --- !u!114 &13647
@@ -167340,8 +167340,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 1fbbce332bb86962c9e1960029175f6d, type: 3}
   m_Name: ''
-  inputTabRight: {fileID: 0}
-  inputTabLeft: {fileID: 0}
+  inputTabRight: {fileID: 11400000, guid: 2c698b2e42212ff4fa562d3161358fd5, type: 2}
+  inputTabLeft: {fileID: 11400000, guid: d1012e303e26ff94fb35591bbaef9fb5, type: 2}
   setTabAtStart: 1
   startingTabIndex: 0
   tabButtons: []
@@ -167526,7 +167526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 12836}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 2d7581072cd3f5b4bbe30c64a418993f, type: 2}
   icon: {fileID: 14166}
   verticalParent: {fileID: 2574}
 --- !u!114 &13666
@@ -167557,7 +167557,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3df565db28cc18b45a43dadae75b830d, type: 2}
   icon: {fileID: 12948}
   subCategory: {fileID: 14265}
 --- !u!114 &13668
@@ -167594,7 +167594,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 40f42fd0e453bff4f842108cfb218b25, type: 2}
   invertImage: {fileID: 12122}
   button: {fileID: 13410}
 --- !u!114 &13673
@@ -167792,7 +167792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84eaacba780b5eaf0b5913e6285273da, type: 3}
   m_Name: ''
   playerNetwork: {fileID: 0}
-  inputRight: {fileID: 0}
+  inputRight: {fileID: 11400000, guid: 13fbc17cbf9ac8e448baba1a5e3d6d32, type: 2}
   inputLeft: {fileID: 0}
   keyboardLayout: {fileID: 3081}
   gamepadLayout: {fileID: 2164}
@@ -167930,7 +167930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 12836}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 2d03f6a01e4bc49409d1ef8ff3319288, type: 2}
   icon: {fileID: 12160}
   verticalParent: {fileID: 1088}
 --- !u!114 &13708
@@ -167981,7 +167981,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 63c39ef639617514a81012c273885ae2, type: 2}
   invertImage: {fileID: 11904}
   button: {fileID: 12715}
 --- !u!114 &13715
@@ -167990,7 +167990,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: fd4aa46db221e1f47a11d7aa0b44d90a, type: 2}
   invertImage: {fileID: 14620}
   button: {fileID: 11495}
 --- !u!114 &13716
@@ -168050,7 +168050,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7a900982e20b4044799eb327a5a524c3, type: 2}
   icon: {fileID: 13474}
   subCategory: {fileID: 13950}
 --- !u!114 &13720
@@ -168160,7 +168160,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: e47793e60eefdd643b7e1b868d260298, type: 2}
   icon: {fileID: 14065}
   subCategory: {fileID: 11715}
 --- !u!114 &13729
@@ -168427,7 +168427,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 837722bd8dee9014c84dedefe1e2ab90, type: 2}
   invertImage: {fileID: 11141}
   button: {fileID: 11878}
 --- !u!114 &13756
@@ -168557,7 +168557,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9d8cf1e009e9bb844988e3a804f12b21, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13771
@@ -168686,7 +168686,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: aac1291bffb7d9a4d89e6c6ae8e8365a, type: 2}
   invertImage: {fileID: 13876}
   button: {fileID: 12345}
 --- !u!114 &13786
@@ -168705,7 +168705,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 545d4d65d978d5c4f91c77b3029dedf1, type: 2}
   invertImage: {fileID: 13795}
   button: {fileID: 13136}
 --- !u!114 &13788
@@ -168806,7 +168806,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 408971afce393e64f90b7bdb8fa31708, type: 2}
   icon: {fileID: 11091}
   subCategory: {fileID: 12268}
 --- !u!114 &13800
@@ -168920,7 +168920,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 10773}
   icon: {fileID: 11068}
   horizontalParent: {fileID: 2037}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 861875db0bd972441a7a62712a97d081, type: 2}
 --- !u!114 &13808
 MonoBehaviour:
   m_GameObject: {fileID: 2376}
@@ -168975,7 +168975,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 0dc8f065ac5d53b4ca0f8a48c97b2aa2, type: 2}
   icon: {fileID: 14812}
   subCategory: {fileID: 12385}
 --- !u!114 &13816
@@ -168984,7 +168984,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13817
@@ -168993,9 +168993,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 016bfc01a466855478eca1c8bd27abc2, type: 2}
   btnToPress: {fileID: 10793}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: e799dfa725534b240901840b8152b1c5, type: 2}
 --- !u!114 &13818
 MonoBehaviour:
   m_GameObject: {fileID: 2213}
@@ -169447,7 +169447,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13858
@@ -169769,7 +169769,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3e4300f5317a2194b84d9b4b5e6aecf2, type: 2}
   icon: {fileID: 13622}
   subCategory: {fileID: 11673}
 --- !u!114 &13889
@@ -169981,7 +169981,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 283d04df25df2d8468de04f225be8d8c, type: 2}
   invertImage: {fileID: 12104}
   button: {fileID: 11958}
 --- !u!114 &13912
@@ -170117,9 +170117,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 14606}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: 4d4c513db9a614641904054990b4b0c5, type: 2}
 --- !u!114 &13927
 MonoBehaviour:
   m_GameObject: {fileID: 1134}
@@ -170463,7 +170463,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7a900982e20b4044799eb327a5a524c3, type: 2}
   icon: {fileID: 12895}
   verticalParent: {fileID: 2960}
 --- !u!114 &13951
@@ -170472,7 +170472,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: be23488618c686a42b09eba05308b3f1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13952
@@ -170793,7 +170793,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: fcf8d423fc0fc20458c774abaad9fa7c, type: 2}
   invertImage: {fileID: 12739}
   button: {fileID: 13805}
 --- !u!114 &13972
@@ -170830,7 +170830,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13977
@@ -170853,7 +170853,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &13980
@@ -170862,7 +170862,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: df42602927101774d8567680ca76c245, type: 2}
   invertImage: {fileID: 13273}
   button: {fileID: 12734}
 --- !u!114 &13981
@@ -171124,7 +171124,7 @@ MonoBehaviour:
   gamepadObjects: []
   keyboardObjects: []
   brightnessSlider: {fileID: 10858}
-  postEffects: {fileID: 0}
+  postEffects: {fileID: 11400000, guid: 8e2dc93a8b6fc5b49adec1cf848722b4, type: 2}
 --- !u!114 &14002
 MonoBehaviour:
   m_GameObject: {fileID: 1836}
@@ -171346,7 +171346,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: f1fffca34e814704eaa53c025ef99c63, type: 2}
   icon: {fileID: 12099}
   subCategory: {fileID: 12955}
 --- !u!114 &14022
@@ -171363,7 +171363,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 9329}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 283e28b58e41bd540b5586f1e08943a2, type: 2}
   icon: {fileID: 11200}
   verticalParent: {fileID: 1998}
 --- !u!114 &14024
@@ -171608,7 +171608,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 7f82ee6953f83508dbf640a1a6e9462a, type: 3}
   m_Name: ''
-  colorButtonObject: {fileID: 0}
+  colorButtonObject: {fileID: 11400000, guid: fcd4b0f7ca6c90b4188d5f1a3de6cbaf, type: 2}
   colorLayerParents:
   - {fileID: 6492}
   - {fileID: 6481}
@@ -171979,7 +171979,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 621c9e81448620f468a8e33b42ec0b07, type: 2}
   icon: {fileID: 14807}
   subCategory: {fileID: 12385}
 --- !u!114 &14067
@@ -172009,7 +172009,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: dbf9e408bca8cb74b9336596e473f5ef, type: 2}
   icon: {fileID: 9327}
   subCategory: {fileID: 14265}
 --- !u!114 &14071
@@ -172597,7 +172597,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: a1f3542b4f1c88543a9d4972973285f8, type: 2}
   invertImage: {fileID: 13328}
   button: {fileID: 13970}
 --- !u!114 &14129
@@ -172645,7 +172645,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 84a399fa6c0ac0e4cb4dc3f075b82875, type: 2}
   icon: {fileID: 12573}
   subCategory: {fileID: 10974}
 --- !u!114 &14135
@@ -172924,7 +172924,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d94fc27254a80024681a28989753bd6b, type: 2}
   icon: {fileID: 11734}
   subCategory: {fileID: 14663}
 --- !u!114 &14161
@@ -173149,7 +173149,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9d8cf1e009e9bb844988e3a804f12b21, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14182
@@ -173317,9 +173317,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 12189}
-  actionToListen: {fileID: 0}
+  actionToListen: {fileID: 11400000, guid: d89b6613bc27f564f9d54b7357e14ecb, type: 2}
 --- !u!114 &14197
 MonoBehaviour:
   m_GameObject: {fileID: 2410}
@@ -173519,7 +173519,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: a3a9ce105a467804abcc997f5bc4206c, type: 2}
   invertImage: {fileID: 12679}
   button: {fileID: 11687}
 --- !u!114 &14220
@@ -173564,7 +173564,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 4bcefbf620e956148bb506ebf514b4b0, type: 2}
   invertImage: {fileID: 11747}
   button: {fileID: 14394}
 --- !u!114 &14224
@@ -173639,7 +173639,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 28ba48eee1ab79746b19fc7328027fb6, type: 2}
   invertImage: {fileID: 12606}
   button: {fileID: 12329}
 --- !u!114 &14232
@@ -173669,7 +173669,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 23c938a45d9eaaa42b0d0e76033e4ef2, type: 2}
   invertImage: {fileID: 12366}
   button: {fileID: 12249}
 --- !u!114 &14236
@@ -173784,7 +173784,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: dba38c299ff6e6c468cf8ae2b70cf60b, type: 2}
   invertImage: {fileID: 14175}
   button: {fileID: 10786}
 --- !u!114 &14247
@@ -174002,7 +174002,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 71d4abfa1dacc9d4d8d9700231bb88cb, type: 2}
   invertImage: {fileID: 14162}
   button: {fileID: 12239}
 --- !u!114 &14265
@@ -174012,7 +174012,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 11016}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3df565db28cc18b45a43dadae75b830d, type: 2}
   icon: {fileID: 14935}
   verticalParent: {fileID: 2407}
 --- !u!114 &14266
@@ -174088,7 +174088,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 3050ddb9019b0a441b5a68b9999b6b85, type: 2}
   invertImage: {fileID: 10864}
   button: {fileID: 11939}
 --- !u!114 &14272
@@ -174313,7 +174313,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: d501be3479cd2da4b88e64bc868f72f1, type: 2}
   icon: {fileID: 13139}
   subCategory: {fileID: 0}
 --- !u!114 &14289
@@ -174626,7 +174626,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 40c5986a811f8c849ae5bad02d6d98d4, type: 2}
   invertImage: {fileID: 12368}
   button: {fileID: 13720}
 --- !u!114 &14316
@@ -174785,7 +174785,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 861875db0bd972441a7a62712a97d081, type: 2}
   icon: {fileID: 12783}
   subCategory: {fileID: 14552}
 --- !u!114 &14330
@@ -175096,7 +175096,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 842192b06deb0af419f98ff33423fa83, type: 2}
   icon: {fileID: 12661}
   subCategory: {fileID: 10941}
 --- !u!114 &14356
@@ -175167,7 +175167,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: dea4368af637a9241920c53299f0332b, type: 2}
   icon: {fileID: 13045}
   subCategory: {fileID: 13950}
 --- !u!114 &14366
@@ -175330,7 +175330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: a2f46f4b011bac84d8eccd5c91eafdbd, type: 2}
   icon: {fileID: 10949}
   verticalParent: {fileID: 1177}
 --- !u!114 &14378
@@ -175372,7 +175372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e41f0f9143f89ba4c9512afffab950ca, type: 3}
   m_Name: ''
   dialogue: {fileID: 13831}
-  inputCancel: {fileID: 0}
+  inputCancel: {fileID: 11400000, guid: c787e7bc8f5a4f44fb04ce6a4f98dfa5, type: 2}
 --- !u!114 &14380
 MonoBehaviour:
   m_GameObject: {fileID: 2497}
@@ -175407,7 +175407,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: a8bf7bfbc77b5a34aa5ca5055fdb1f18, type: 2}
   invertImage: {fileID: 10957}
   button: {fileID: 14006}
 --- !u!114 &14385
@@ -175618,7 +175618,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 52ed0c82547f77d42bd729c1d42111f1, type: 2}
   icon: {fileID: 10698}
   subCategory: {fileID: 11862}
 --- !u!114 &14405
@@ -175627,7 +175627,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 6eb6a0a76efe7674f87262fc6f1c2cb4, type: 2}
   icon: {fileID: 12256}
   subCategory: {fileID: 13707}
 --- !u!114 &14406
@@ -175869,7 +175869,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14435
@@ -175952,7 +175952,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 81daf4a748a0d254497df718a64e766e, type: 2}
   icon: {fileID: 12058}
   subCategory: {fileID: 14552}
 --- !u!114 &14444
@@ -176273,7 +176273,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: e35cebd681e94b543a38a742f793af20, type: 2}
   icon: {fileID: 13407}
   subCategory: {fileID: 11739}
 --- !u!114 &14474
@@ -176282,7 +176282,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 51a4538616b0729469d9b6b86b7d5b83, type: 2}
   invertImage: {fileID: 12856}
   button: {fileID: 12828}
 --- !u!114 &14475
@@ -176361,7 +176361,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: eb20c3b63fed2fa4a94189e47b78e5b6, type: 2}
   invertImage: {fileID: 14478}
   button: {fileID: 14498}
 --- !u!114 &14486
@@ -176400,7 +176400,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 2ae6eb5f8b7c44548bc9d69eaaaedb3f, type: 2}
   invertImage: {fileID: 14483}
   button: {fileID: 14480}
 --- !u!114 &14491
@@ -176440,7 +176440,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 94b76069f0334844d868b7d9767baada, type: 2}
   invertImage: {fileID: 14477}
   button: {fileID: 14479}
 --- !u!114 &14496
@@ -176487,7 +176487,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 01382c4f4e25df746b4afc21dd8c9d1c, type: 2}
   icon: {fileID: 11206}
   subCategory: {fileID: 10974}
 --- !u!114 &14502
@@ -176884,7 +176884,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1ec1c6e8de046214d8b701dd2ef36c63, type: 2}
   icon: {fileID: 12383}
   subCategory: {fileID: 14265}
 --- !u!114 &14533
@@ -177005,7 +177005,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 91761788e5fa2114eb172a7deccb1169, type: 2}
   icon: {fileID: 10822}
   subCategory: {fileID: 11721}
 --- !u!114 &14548
@@ -177043,7 +177043,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13807}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 861875db0bd972441a7a62712a97d081, type: 2}
   icon: {fileID: 12979}
   verticalParent: {fileID: 1122}
 --- !u!114 &14553
@@ -177112,7 +177112,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14560
@@ -177201,7 +177201,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 759d1a0b096690842ae740eb68a921cd, type: 2}
   invertImage: {fileID: 12822}
   button: {fileID: 14108}
 --- !u!114 &14570
@@ -177252,7 +177252,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 1b894e36991750b43bfa659a28535209, type: 2}
   icon: {fileID: 13899}
   subCategory: {fileID: 12623}
 --- !u!114 &14577
@@ -177268,7 +177268,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 73fdfa4606350ed4881d7d4280a7d844, type: 2}
   icon: {fileID: 12284}
   subCategory: {fileID: 14377}
 --- !u!114 &14579
@@ -177812,7 +177812,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 5769d571789e83b4e8c4fa1f583dcc66, type: 2}
   icon: {fileID: 14891}
   subCategory: {fileID: 14928}
 --- !u!114 &14627
@@ -177918,7 +177918,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: afb436d872e65db43bfb729706f73d48, type: 2}
   invertImage: {fileID: 13464}
   button: {fileID: 11094}
 --- !u!114 &14635
@@ -178037,7 +178037,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 9d8cf1e009e9bb844988e3a804f12b21, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14646
@@ -178224,7 +178224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 7913fb691e65110438f0163fd0ad8c1d, type: 2}
   icon: {fileID: 11555}
   verticalParent: {fileID: 1524}
 --- !u!114 &14664
@@ -178801,7 +178801,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 698bef9510fac6d418105e9b6f0ae134, type: 2}
   icon: {fileID: 11751}
   subCategory: {fileID: 12623}
 --- !u!114 &14712
@@ -178912,7 +178912,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 3ee060b9ce1658543a1db8346f246e4c, type: 2}
   icon: {fileID: 12225}
   subCategory: {fileID: 11721}
 --- !u!114 &14723
@@ -178970,7 +178970,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: b93ceb4015333af45a051e389c635ce0, type: 2}
   icon: {fileID: 13165}
   subCategory: {fileID: 10952}
 --- !u!114 &14731
@@ -178987,7 +178987,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 13557}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 924360e89abfb85489057eff61d96931, type: 2}
   icon: {fileID: 12883}
   verticalParent: {fileID: 2963}
 --- !u!114 &14733
@@ -179072,8 +179072,8 @@ MonoBehaviour:
   controllerImage: {fileID: 12394}
   controllerImage1: {fileID: 11500}
   controllerImage2: {fileID: 11195}
-  xboxControllerActions: {fileID: 0}
-  ps5ControllerActions: {fileID: 0}
+  xboxControllerActions: {fileID: 11400000, guid: 28ae435862566b544987f19405444008, type: 2}
+  ps5ControllerActions: {fileID: 11400000, guid: 5af5d4f3f23037c4e913476bcf30732c, type: 2}
   hide: 0
 --- !u!114 &14739
 MonoBehaviour:
@@ -179095,7 +179095,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: be23488618c686a42b09eba05308b3f1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14742
@@ -179214,7 +179214,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 2d03f6a01e4bc49409d1ef8ff3319288, type: 2}
   icon: {fileID: 14114}
   subCategory: {fileID: 13707}
 --- !u!114 &14755
@@ -179517,7 +179517,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 991266fcf3462264a9bbf53432a060f2, type: 2}
   icon: {fileID: 14943}
   subCategory: {fileID: 11673}
 --- !u!114 &14793
@@ -179691,7 +179691,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 9329}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 81ef0a0c7344ea84d89800695ba6d622, type: 2}
   icon: {fileID: 12087}
   verticalParent: {fileID: 1322}
 --- !u!114 &14816
@@ -179997,7 +179997,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: be23488618c686a42b09eba05308b3f1, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14843
@@ -180076,7 +180076,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 827b081f44a2afb41be38ee0dec43445, type: 2}
   invertImage: {fileID: 14159}
   button: {fileID: 12728}
 --- !u!114 &14854
@@ -180179,7 +180179,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 43c53a36618d6a4ebb6593583bdb0d5d, type: 3}
   m_Name: ''
-  colorValues: {fileID: 0}
+  colorValues: {fileID: 11400000, guid: 5188ba9c37b32d64ea87a4b651f0d4b3, type: 2}
   invertImage: {fileID: 14331}
   button: {fileID: 11032}
 --- !u!114 &14858
@@ -180274,7 +180274,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 11400000, guid: 9d722a66ef3e12e4dbb05377e04e07f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14870
@@ -180617,7 +180617,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: ffcd8add6930b9bb9a6ddef2ad678a71, type: 3}
   m_Name: ''
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: cb2979b26f60c884f98202d57d236bb1, type: 2}
   icon: {fileID: 12226}
   subCategory: {fileID: 10941}
 --- !u!114 &14898
@@ -180794,7 +180794,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: d601720005e5503339dab34c025bd9ec, type: 3}
   m_Name: ''
-  ps5Sprite: {fileID: 0}
+  ps5Sprite: {fileID: 21300000, guid: 56850563aa62d4549943001b2fc590f5, type: 2}
   btnToPress: {fileID: 0}
   actionToListen: {fileID: 0}
 --- !u!114 &14920
@@ -180899,7 +180899,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d6626943ff248b5964e6900730469b, type: 3}
   m_Name: ''
   mainCategory: {fileID: 10916}
-  buildableItem: {fileID: 0}
+  buildableItem: {fileID: 11400000, guid: 98ad2ce884dc6f14f98b5db4cc027589, type: 2}
   icon: {fileID: 12312}
   verticalParent: {fileID: 1972}
 --- !u!114 &14929

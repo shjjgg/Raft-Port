@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ea3289bfe75974190ff4a4d64b41791, type: 3}
+  m_Name: SO_TerrainType_Gravel
+  m_EditorClassIdentifier:
+  idsToConvert: 04000000
+  tagIdentifiers: a4739cce
+  terrainID: 3
+  hasCustomFriction: 0
+  terrainWalkSoundID: 0
+  normalMovementControll: 0.8
+  externalVelocityAcceleration: 3.5
+  externalVelocityGroundedDamping: 0.8
+  maxExternalVelocity: 3

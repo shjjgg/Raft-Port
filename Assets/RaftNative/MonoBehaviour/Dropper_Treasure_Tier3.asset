@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_Treasure_Tier3
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 0}
+      weight: 2
+      spawnChance: 9,302325%
+    - obj: {fileID: 11400000, guid: b2b676e91ae589945a36650bd82e4db3, type: 2}
+      weight: 3
+      spawnChance: 13,95349%
+    - obj: {fileID: 11400000, guid: 9e578e61f3374664cab07b5a0caeeac9, type: 2}
+      weight: 3
+      spawnChance: 13,95349%
+    - obj: {fileID: 11400000, guid: d6ea188f67f462e4b8913dc24edcda88, type: 2}
+      weight: 3
+      spawnChance: 13,95349%
+    - obj: {fileID: 11400000, guid: fb316b13f763f334a9b87d170b2b5fa4, type: 2}
+      weight: 2
+      spawnChance: 9,302325%
+    - obj: {fileID: 11400000, guid: d1c81179e7c3e6b44adfaf027c054f1e, type: 2}
+      weight: 2
+      spawnChance: 9,302325%
+    - obj: {fileID: 11400000, guid: 854092dccc1543343b4cd884383e28d2, type: 2}
+      weight: 2
+      spawnChance: 9,302325%
+    - obj: {fileID: 11400000, guid: 60e568397d466b14683490be38ab03c1, type: 2}
+      weight: 2
+      spawnChance: 9,302325%
+    - obj: {fileID: 11400000, guid: 6a3287e5f403a834e912c0a126ef1837, type: 2}
+      weight: 1
+      spawnChance: 4,651163%
+    - obj: {fileID: 11400000, guid: e220667c96d12e1468fcf456b962f990, type: 2}
+      weight: 0.5
+      spawnChance: 2,325581%
+    - obj: {fileID: 11400000, guid: dabab945043d5be4683a800e24116f56, type: 2}
+      weight: 1
+      spawnChance: 4,651163%
+    lastRandomizedIndex: 0
+    totalWeight: 21.5

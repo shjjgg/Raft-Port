@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_Specific_CookingJuicerRecipe_MediumHard
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 0}
+      weight: 12
+      spawnChance: 75%
+    - obj: {fileID: 11400000, guid: 1ff3e525cb406d34a9dc4e33da28af0e, type: 2}
+      weight: 1
+      spawnChance: 6.25%
+    - obj: {fileID: 11400000, guid: 0ca4388f3c44ae4429d6b38785999df3, type: 2}
+      weight: 1
+      spawnChance: 6.25%
+    - obj: {fileID: 11400000, guid: 008ee97b8a3f9f6469a1176a70eb7f5d, type: 2}
+      weight: 1
+      spawnChance: 6.25%
+    - obj: {fileID: 11400000, guid: cff0b31dc50075a4ebbc120b5aad0dff, type: 2}
+      weight: 1
+      spawnChance: 6.25%
+    lastRandomizedIndex: 0
+    totalWeight: 16

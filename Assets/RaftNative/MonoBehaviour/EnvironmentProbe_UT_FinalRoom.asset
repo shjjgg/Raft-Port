@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8751b4e1edba4699294cd043464dcd42, type: 3}
+  m_Name: EnvironmentProbe_UT_FinalRoom
+  m_EditorClassIdentifier:
+  customAmbientColors: 1
+  skyGradient:
+    serializedVersion: 2
+    key0: {r: 0.26808268, g: 0.20392157, b: 0.3019608, a: 0.7921569}
+    key1: {r: 0.34173897, g: 0.3210662, b: 0.3679245, a: 0.7921569}
+    key2: {r: 0.26808268, g: 0.20392157, b: 0.3019608, a: 0}
+    key3: {r: 0.32535943, g: 0.3009078, b: 0.3962264, a: 0}
+    key4: {r: 0.5742702, g: 0.7362386, b: 0.8396226, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 33346
+    ctime2: 65535
+    ctime3: 65535
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 65535
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  equatorGradient:
+    serializedVersion: 2
+    key0: {r: 0.14368388, g: 0.038314342, b: 0.1981132, a: 0.83137256}
+    key1: {r: 0.23584908, g: 0.21248667, b: 0.21438092, a: 0.83137256}
+    key2: {r: 0.14368388, g: 0.038314342, b: 0.1981132, a: 1}
+    key3: {r: 0.08720889, g: 0.031372547, b: 0.14901961, a: 0.41568628}
+    key4: {r: 0.04550063, g: 0.032039877, b: 0.1509434, a: 0}
+    key5: {r: 0.04550063, g: 0.032039877, b: 0.1509434, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 6554
+    ctime1: 33731
+    ctime2: 56283
+    ctime3: 58403
+    ctime4: 65535
+    ctime5: 65535
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 65535
+    atime3: 65535
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  groundGradient:
+    serializedVersion: 2
+    key0: {r: 0.1981132, g: 0.1981132, b: 0.1981132, a: 1}
+    key1: {r: 0.1981132, g: 0.1981132, b: 0.1981132, a: 1}
+    key2: {r: 0.41568628, g: 0.74509805, b: 0.9411765, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 65535
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  ambientModifier: 0.53
+  particleIntensityModifier: 0.045
+  reflectionMultiplier: 0.8
+  reflectionMultiplierNone: 0.2

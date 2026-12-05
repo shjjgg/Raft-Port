@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_LandmarkDirtPickup
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 0}
+      weight: 6
+      spawnChance: 30%
+    - obj: {fileID: 11400000, guid: c2ee4091948332043a8a9bda10220da3, type: 2}
+      weight: 6
+      spawnChance: 30%
+    - obj: {fileID: 11400000, guid: c5805d38a41076a4fae9108f0c89ed15, type: 2}
+      weight: 3
+      spawnChance: 15%
+    - obj: {fileID: 11400000, guid: 24ee29eaa3b01f54298a415a07eb90ef, type: 2}
+      weight: 3
+      spawnChance: 15%
+    - obj: {fileID: 11400000, guid: 9e578e61f3374664cab07b5a0caeeac9, type: 2}
+      weight: 1
+      spawnChance: 5%
+    - obj: {fileID: 11400000, guid: d6ea188f67f462e4b8913dc24edcda88, type: 2}
+      weight: 1
+      spawnChance: 5%
+    lastRandomizedIndex: 0
+    totalWeight: 20

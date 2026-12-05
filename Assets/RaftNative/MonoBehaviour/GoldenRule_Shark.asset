@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68f4c5cd226a4bab1f2266045341adbd, type: 3}
+  m_Name: GoldenRule_Shark
+  m_EditorClassIdentifier:
+  rotationSpeed: 120
+  lerpRotation: 0
+  maxSteerForce: 3
+  targetWeight: 1
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 268500992
+  boundsRadius: 0.6
+  avoidCollisionWeight: 2.5
+  collisionAvoidDst: 6
+  surfaceHeightLevel: 0
+  avoidSurfaceDistance: 3
+  rayOffset: -1

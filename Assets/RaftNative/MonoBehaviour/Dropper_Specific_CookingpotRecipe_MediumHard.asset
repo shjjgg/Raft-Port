@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_Specific_CookingpotRecipe_MediumHard
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 0}
+      weight: 21
+      spawnChance: 75%
+    - obj: {fileID: 11400000, guid: 5905f89c506326a409fb307c87323337, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    - obj: {fileID: 11400000, guid: 9f2ff6883bf288e43a998fdf262bc368, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    - obj: {fileID: 11400000, guid: 03187e94989f0264399392784ba6b759, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    - obj: {fileID: 11400000, guid: 71dc247b3abea0a41af243038824f7eb, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    - obj: {fileID: 11400000, guid: c2abcd8ecb034014c864ca1753ee09ea, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    - obj: {fileID: 11400000, guid: 4b413699ee6c3204586870fb36d142d3, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    - obj: {fileID: 11400000, guid: 76ad6da0faa033c4db8c5487970d68bd, type: 2}
+      weight: 1
+      spawnChance: 3.571429%
+    lastRandomizedIndex: 0
+    totalWeight: 28

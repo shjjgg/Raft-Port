@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e1fc87df9890dcdfb181358d905638, type: 3}
+  m_Name: Weather_Default
+  m_EditorClassIdentifier:
+  uniqueWeatherType: 0
+  weatherDuration:
+    minValue: 10
+    maxValue: 15
+  waterProfile: {fileID: 11400000, guid: 040bc6c8d40729147b68a832ebf5f058, type: 2}
+  waterTransitionDuration: 60
+  skyProfile: {fileID: 11400000, guid: 22e1a5de3308f6340a3b229971271835, type: 2}
+  skyTransitionDuration: 60

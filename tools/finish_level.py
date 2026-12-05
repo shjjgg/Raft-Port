@@ -49,6 +49,20 @@ def one(level):
     code, sec = run([sys.executable, "tools/fix_go_sections.py",
                      str(d / f"{level}.unity")], log)
     steps["go_fix"] = {"code": code, "s": sec}
+    # 孤儿组件回填：components 的 m_GameObject 被写成 0 时（typetree 读不出），
+    # 按宿主 GO 的 m_Component 反推回去；SkyManager.skyController 这类指针全靠它
+    code, sec = run([sys.executable, "tools/fix_orphans.py", str(d / f"{level}.unity")], log)
+    steps["orphans"] = {"code": code, "s": sec}
+    # 主菜单字体：原版主菜单标题是 ChineseRocks（艺术字），移植版全退化成 Arial，
+    # 观感直接不对。按 GameObject 层级路径把原版字体指回去。
+    if level == "level0":
+        code, sec = run([sys.executable, "tools/apply_l0_font.py", str(d / f"{level}.unity")], log)
+        steps["font"] = {"code": code, "s": sec}
+    # level1 的外部引用：m_FileID>=2 的 PPtr（sharedassets0/1、resources）在
+    # m_Script 之外全被写成 0，导致 SO_ObjectSpawner/Effect/Item_Base 全是 null。
+    if level == "level1":
+        code, sec = run([sys.executable, "tools/apply_l1_refs.py", str(d / f"{level}.unity")], log)
+        steps["extrefs"] = {"code": code, "s": sec}
     steps["done"] = all(v.get("code") == 0 for v in steps.values())
     return steps
 

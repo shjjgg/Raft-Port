@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a54755009285e8eeb54b7913a3f7fa84, type: 3}
+  m_Name: ItemSpawner
+  m_EditorClassIdentifier:
+  settings:
+  - fallback: 0
+    playerCount:
+      minValue: 1
+      maxValue: 2
+    spawnRateInterval:
+      minValue: 25
+      maxValue: 25
+    spawnAmount:
+      minValue: 4
+      maxValue: 6
+  - fallback: 0
+    playerCount:
+      minValue: 3
+      maxValue: 4
+    spawnRateInterval:
+      minValue: 25
+      maxValue: 25
+    spawnAmount:
+      minValue: 6
+      maxValue: 8
+  - fallback: 1
+    playerCount:
+      minValue: 0
+      maxValue: 0
+    spawnRateInterval:
+      minValue: 25
+      maxValue: 25
+    spawnAmount:
+      minValue: 8
+      maxValue: 10

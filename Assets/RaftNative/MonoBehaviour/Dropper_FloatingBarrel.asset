@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_FloatingBarrel
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 11400000, guid: 4b6bc5deb33825f45807b022b6d0d8fb, type: 2}
+      weight: 80
+      spawnChance: 37.73585%
+    - obj: {fileID: 11400000, guid: d14ec60d3aac35c44b7cd2f9ec549f93, type: 2}
+      weight: 30
+      spawnChance: 14.15094%
+    - obj: {fileID: 11400000, guid: 39fb4c25c502c6e48a6d8e0d6c2d3f33, type: 2}
+      weight: 40
+      spawnChance: 18.86792%
+    - obj: {fileID: 11400000, guid: c2ee4091948332043a8a9bda10220da3, type: 2}
+      weight: 20
+      spawnChance: 9.433962%
+    - obj: {fileID: 11400000, guid: 38ec071b2b02e4444bc58446dbb0e972, type: 2}
+      weight: 15
+      spawnChance: 7.075472%
+    - obj: {fileID: 11400000, guid: 24ee29eaa3b01f54298a415a07eb90ef, type: 2}
+      weight: 13
+      spawnChance: 6.132075%
+    - obj: {fileID: 11400000, guid: 6bab03c4a28332944934b712f71a2214, type: 2}
+      weight: 7
+      spawnChance: 3.301887%
+    - obj: {fileID: 11400000, guid: 4bd920d569a7dff41a10ef3856c0e9aa, type: 2}
+      weight: 7
+      spawnChance: 3.301887%
+    lastRandomizedIndex: 0
+    totalWeight: 212

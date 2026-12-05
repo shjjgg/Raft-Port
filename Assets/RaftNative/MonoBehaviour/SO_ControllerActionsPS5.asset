@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e464d2e7d9368f9ff52909973cc4709, type: 3}
+  m_Name: SO_ControllerActionsPS5
+  m_EditorClassIdentifier:
+  ActionSprites:
+  - bindingString: Cross
+    sprite: {fileID: 21300000, guid: c34249d78fab9a142b712e363bdc57ae, type: 2}
+  - bindingString: Circle
+    sprite: {fileID: 21300000, guid: e1b0d1da93373d545a7695c47c8c1ee6, type: 2}
+  - bindingString: D-Pad
+    sprite: {fileID: 21300000, guid: 52b6ee2fd72f6ae42a3bc1d901165191, type: 2}
+  - bindingString: D-Pad Down
+    sprite: {fileID: 21300000, guid: ac96856e83f9c2e448a466fffc50e7d5, type: 2}
+  - bindingString: D-Pad Left
+    sprite: {fileID: 21300000, guid: 1f531441a82bcc04a87513f4133bf8bf, type: 2}
+  - bindingString: D-Pad Right
+    sprite: {fileID: 21300000, guid: 31d4161d74084a249b2d99750fbd142b, type: 2}
+  - bindingString: D-Pad Up
+    sprite: {fileID: 21300000, guid: 4fe2f4ef285fdfe4e925fda7bb5dcb5d, type: 2}
+  - bindingString: Home
+    sprite: {fileID: 21300000, guid: a9af7a82afdcfae42b07aa4138c6c17f, type: 2}
+  - bindingString: LB
+    sprite: {fileID: 21300000, guid: 9fdf05bbddeb63f4a9b3f616838ce4bf, type: 2}
+  - bindingString: LS
+    sprite: {fileID: 21300000, guid: a0f8ea75deeacbc48b86359d98679ee0, type: 2}
+  - bindingString: L2
+    sprite: {fileID: 21300000, guid: f0b99f4ec2cc04a4d9325f0ce57189a9, type: 2}
+  - bindingString: Menu
+    sprite: {fileID: 21300000, guid: d299527e68b94e94d8747a78f6355861, type: 2}
+  - bindingString: RB
+    sprite: {fileID: 21300000, guid: 9d8cf1e009e9bb844988e3a804f12b21, type: 2}
+  - bindingString: RS
+    sprite: {fileID: 21300000, guid: 00c2f3f6a8c15e34396d8192315a1c53, type: 2}
+  - bindingString: R2
+    sprite: {fileID: 21300000, guid: 4fcefb4c59f0cdd4dbea38790e140800, type: 2}
+  - bindingString: Square
+    sprite: {fileID: 21300000, guid: 9182f0755ed3d1f478ce1881e4de8a68, type: 2}
+  - bindingString: Triangle
+    sprite: {fileID: 21300000, guid: db187e33dbba500468e2ccc8f09975c6, type: 2}
+  - bindingString: RSH
+    sprite: {fileID: 21300000, guid: f2495dd8f9bf3a94fbef7052982e5add, type: 2}
+  - bindingString: R3
+    sprite: {fileID: 21300000, guid: 07c4ccf5d08dc7f40a396003c8e26773, type: 2}

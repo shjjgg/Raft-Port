@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd31811c5f20a1612365270f7576bb68, type: 3}
+  m_Name: SO_TerrainGroup_Arctic
+  m_EditorClassIdentifier:
+  groupName: Arctic
+  terrainTypes:
+  - {fileID: 11400000, guid: e02297ae507597e429b837034bf64ce4, type: 2}
+  - {fileID: 11400000, guid: 610c5f610d8867241a3385c067037afa, type: 2}
+  - {fileID: 11400000, guid: ea78088bb401821418c978831a22e168, type: 2}
+  - {fileID: 11400000, guid: 610c5f610d8867241a3385c067037afa, type: 2}
+  - {fileID: 11400000, guid: 5ff0ec3c256ee1f4eb9de24c7381fec7, type: 2}

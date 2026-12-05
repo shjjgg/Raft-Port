@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88752e62fdc3dd9765f38d356c2e617b, type: 3}
+  m_Name: Puddle
+  m_EditorClassIdentifier:
+  _TransparencyMode: 1
+  _ReflectionProbeUsage: 2
+  _PlanarReflections: 1
+  _ReceiveShadows: 0
+  _WindWavesMode: 0
+  _DynamicSmoothnessMode: 0
+  _LocalEffectsSupported: 0
+  _LocalEffectsDebug: 0
+  _Foam: 0
+  _ForwardRenderMode: 1
+  _DeferredRenderMode: 0
+  _ProjectionGrid: 0
+  _CustomTriangularGeometry: 1
+  _DisplayOnlyInAdditiveVolumes: 0
+  _WavesAlign: 0
+  _NormalMappingMode: 1
+  _SupportEmission: 0
+  _SurfaceShaders:
+  - {fileID: 4800000, guid: e99a7cb8637230142a50765959a1fec7, type: 3}
+  _VolumeShaders:
+  - {fileID: 4800000, guid: 4d143f251ad4dce48a8c38789a488ec5, type: 3}
+  _UtilityShaders:
+  - {fileID: 4800000, guid: 32627ee19cfcc6b4aa85690880ca7ba0, type: 3}
+  - {fileID: 4800000, guid: 3b9ec336050c77d49adfe1d9e93fcf8d, type: 3}
+  - {fileID: 4800000, guid: 315ff4c25144dca48b1a3aa0b6bd5ade, type: 3}
+  - {fileID: 4800000, guid: 64c60fad07364cb4da6e78ff968067f0, type: 3}
+  _ComputeShaders:
+  - {fileID: 7200000, guid: 554f6580fa9743a41b42f89cfe947cd9, type: 2}

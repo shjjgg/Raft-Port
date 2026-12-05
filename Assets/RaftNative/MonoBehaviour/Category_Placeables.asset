@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b14711a8acd9b26a252cf8538d1cca, type: 3}
+  m_Name: Category_Placeables
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 11400000, guid: 0ccbf6f74e879d74888301e013c3de89, type: 2}
+      weight: 1
+      spawnChance: 94,78674%
+    - obj: {fileID: 11400000, guid: ee99390e56f763344aafd0efee71e28e, type: 2}
+      weight: 0.055
+      spawnChance: 5,21327%
+    lastRandomizedIndex: 0
+    totalWeight: 1.055

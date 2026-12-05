@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b14711a8acd9b26a252cf8538d1cca, type: 3}
+  m_Name: Category_Tikipieces
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 114372920208702427, guid: 78d9a9dea5fcba84ea9ad606d77815a6, type: 2}
+      weight: 1
+      spawnChance: 25%
+    - obj: {fileID: 114372920208702427, guid: b7838f50fa104a943a76e22e0135c8c1, type: 2}
+      weight: 1
+      spawnChance: 25%
+    - obj: {fileID: 114372920208702427, guid: 73e4061475e736f49b06f59f034eb9b8, type: 2}
+      weight: 1
+      spawnChance: 25%
+    - obj: {fileID: 114372920208702427, guid: d9f4de4a38049ee4cac8c340f2c0ce6f, type: 2}
+      weight: 1
+      spawnChance: 25%
+    lastRandomizedIndex: 0
+    totalWeight: 4

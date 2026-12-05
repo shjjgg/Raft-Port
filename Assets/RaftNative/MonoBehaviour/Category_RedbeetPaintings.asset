@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b14711a8acd9b26a252cf8538d1cca, type: 3}
+  m_Name: Category_RedbeetPaintings
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 11400000, guid: 05195dc178debf343936c9337a27f0bb, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: e4a9a089fd702da4e94f2adb09fdba0d, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: bf92f9774cbdeae4dbf1e0c29be0d43b, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: 71abadc053e488247b9752ac2ffdd0db, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: c362cff374d8d24428f4dfc121258306, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: e181ce887cf4e904ebda57ef3e34513b, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: 18ec0c9e5b8d93440b4efa2fff9f06a9, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    - obj: {fileID: 11400000, guid: f588f41a4962f1647bd242906381a06f, type: 2}
+      weight: 1
+      spawnChance: 12.5%
+    lastRandomizedIndex: 0
+    totalWeight: 8

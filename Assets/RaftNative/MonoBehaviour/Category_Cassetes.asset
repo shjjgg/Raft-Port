@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b14711a8acd9b26a252cf8538d1cca, type: 3}
+  m_Name: Category_Cassetes
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 11400000, guid: e1a90bce1a54b9f45b57ad46338331f0, type: 2}
+      weight: 1
+      spawnChance: 25%
+    - obj: {fileID: 11400000, guid: 4583e4d6fc5b262458dc6bc97d3cda8a, type: 2}
+      weight: 1
+      spawnChance: 25%
+    - obj: {fileID: 11400000, guid: 3aed2a5303b09bf499cfa8ee08e5ccc0, type: 2}
+      weight: 1
+      spawnChance: 25%
+    - obj: {fileID: 11400000, guid: 02a9892968d0e8a43aba7001d8457140, type: 2}
+      weight: 1
+      spawnChance: 25%
+    lastRandomizedIndex: 0
+    totalWeight: 4

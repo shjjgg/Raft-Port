@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_Landmark_RandomLoot_Tools
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 11400000, guid: c2ee4091948332043a8a9bda10220da3, type: 2}
+      weight: 8
+      spawnChance: 34.04255%
+    - obj: {fileID: 11400000, guid: e2501c4c307cab24092be8d38f1d6295, type: 2}
+      weight: 6
+      spawnChance: 25.53192%
+    - obj: {fileID: 11400000, guid: 9fa3ddad74213454285ddb6e6885824a, type: 2}
+      weight: 5
+      spawnChance: 21.2766%
+    - obj: {fileID: 11400000, guid: 3bfa32a4182a89045868dcc6d9b477fa, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: 1e26147ff65f2ae45bab51d9bbb04f7a, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: 14314c8c763079c4bb097a2fcc8dac39, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: 6290e8339b8374848ad712bcd66ab8bd, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: 44fe073aadd49794c851ab70e4f7118d, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: fe72ebb8f8eaba44c9ad03c06adfa269, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: f5967a0c439015c448dfd99a0cb0da26, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: d119b6b3b910cb741943e77da0db7965, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    - obj: {fileID: 11400000, guid: 888c91c6d02bf2e43b4e1428c1ad7609, type: 2}
+      weight: 0.5
+      spawnChance: 2.12766%
+    lastRandomizedIndex: 0
+    totalWeight: 23.5

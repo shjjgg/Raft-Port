@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd31811c5f20a1612365270f7576bb68, type: 3}
+  m_Name: SO_TerrainGroup_Balboa
+  m_EditorClassIdentifier:
+  groupName: Balboa
+  terrainTypes:
+  - {fileID: 11400000, guid: 1d8352e81763e3c44bbfb8a60d32deef, type: 2}
+  - {fileID: 11400000, guid: 610c5f610d8867241a3385c067037afa, type: 2}
+  - {fileID: 11400000, guid: 256fe6a0c2f8f0a43832bf0ae0cbe698, type: 2}
+  - {fileID: 11400000, guid: e02297ae507597e429b837034bf64ce4, type: 2}
+  - {fileID: 11400000, guid: 650b5c693ecb304428a83c0d8b6200d2, type: 2}
+  - {fileID: 11400000, guid: 1d8352e81763e3c44bbfb8a60d32deef, type: 2}
+  - {fileID: 11400000, guid: 1d8352e81763e3c44bbfb8a60d32deef, type: 2}
+  - {fileID: 11400000, guid: dbd49a255f57e9c40a16e52fe46ed4f8, type: 2}

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817736b101768d12cd984ffd8e8f149b, type: 3}
+  m_Name: SO_PipeColliderInfo
+  m_EditorClassIdentifier:
+  pipeColliderConnections:
+  - bitmaskValues: 00000000
+    colliderPrefab: {fileID: 1709254077376921, guid: f65e9e2cccc94f14998d843fae50dc9d, type: 2}
+  - bitmaskValues: 01000000020000000400000008000000
+    colliderPrefab: {fileID: 1709254077376921, guid: fd22de9f25aeb0e47a9da72c01ef44ee, type: 2}
+  - bitmaskValues: 0600000009000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 5ef8b2aa5cc7a0a42a05e87b4bbbe800, type: 2}
+  - bitmaskValues: 1000000020000000
+    colliderPrefab: {fileID: 1709254077376921, guid: edd632f9bb21e1944b0dfba2cc9ae27d, type: 2}
+  - bitmaskValues: 30000000
+    colliderPrefab: {fileID: 1709254077376921, guid: b4eb457f297ec1946832e507249544b3, type: 2}
+  - bitmaskValues: 03000000050000000a0000000c000000
+    colliderPrefab: {fileID: 1709254077376921, guid: d8a62f7382df85547a7282408151cc2b, type: 2}
+  - bitmaskValues: 1100000012000000140000001800000021000000220000002400000028000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 7c13cfe75f7fa324d9057a25708fcbbe, type: 2}
+  - bitmaskValues: 070000000d0000000b0000000e000000
+    colliderPrefab: {fileID: 1709254077376921, guid: bbf58795318d74343a64a838055de9ed, type: 2}
+  - bitmaskValues: 13000000150000001a0000001c000000250000002c0000002a00000023000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 198422e440dc68747aa40071c127a4d2, type: 2}
+  - bitmaskValues: 19000000160000002900000026000000
+    colliderPrefab: {fileID: 1709254077376921, guid: b6208f723500a8a4a8bb38eddb53554c, type: 2}
+  - bitmaskValues: 31000000320000003400000038000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 8e4e3403cc3740c4cb2bba4376d1ea80, type: 2}
+  - bitmaskValues: 0f000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 33c80f39566188546b15b201c19ac155, type: 2}
+  - bitmaskValues: 33000000350000003a0000003c000000
+    colliderPrefab: {fileID: 1709254077376921, guid: e0f92ea55f844e9419ae2c9b16e5ae5d, type: 2}
+  - bitmaskValues: 170000001b0000001d0000001e000000270000002d0000002e0000002b000000
+    colliderPrefab: {fileID: 1709254077376921, guid: fa0ddbfb5bb24e749b05b02ca796eacf, type: 2}
+  - bitmaskValues: 1f0000002f000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 031b47cb724384c42ab6a4e6f57ea48e, type: 2}
+  - bitmaskValues: 370000003d0000003e0000003b000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 4a99e9b8e03797c4aa1ea186085759f4, type: 2}
+  - bitmaskValues: 3f000000
+    colliderPrefab: {fileID: 1709254077376921, guid: 5b73ddedf2c950b4293a2271b838ade2, type: 2}

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8569b728dc6cb1a25b5ed4be72259a6c, type: 3}
+  m_Name: Dropper_Landmark_RandomLoot_Food
+  m_EditorClassIdentifier:
+  randomizer:
+    componentType: {fileID: 0}
+    items:
+    - obj: {fileID: 11400000, guid: 251854521a768c645a6a95a73f1875a9, type: 2}
+      weight: 25
+      spawnChance: 24,27184%
+    - obj: {fileID: 11400000, guid: 87afad8f6267b294080e4802f18f1ef5, type: 2}
+      weight: 25
+      spawnChance: 24,27184%
+    - obj: {fileID: 11400000, guid: 1fd73b3628874f641a7494c134a07fe5, type: 2}
+      weight: 15
+      spawnChance: 14,56311%
+    - obj: {fileID: 11400000, guid: 3ff3af6564d68ec4c98a0faf7e4e14da, type: 2}
+      weight: 10
+      spawnChance: 9,708738%
+    - obj: {fileID: 11400000, guid: 4287d0bd8001cfd4f838980a9f05aef0, type: 2}
+      weight: 6
+      spawnChance: 5,825243%
+    - obj: {fileID: 11400000, guid: ca92ecd5cbcbf744b8a2d4c414abd663, type: 2}
+      weight: 6
+      spawnChance: 5,825243%
+    - obj: {fileID: 11400000, guid: 3067f7bb777644b4483d452619d7e734, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: 9aa8b28915866bd459290ee923ad986a, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: be794ab110062e442b4d72da7db789a9, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: 43dc6b8117b8a794fb3248daf81116a3, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: e7e8cb9e28cb2274b9ae9739bc2f6714, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: f207149cf3799b44b890b1ec7bd1841d, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: b500b3cbe36c9fd45ba2523b1c655e79, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    - obj: {fileID: 11400000, guid: 8a2c82b93a1e9c74a90d5d3d45472e5e, type: 2}
+      weight: 2
+      spawnChance: 1,941748%
+    lastRandomizedIndex: 0
+    totalWeight: 103
