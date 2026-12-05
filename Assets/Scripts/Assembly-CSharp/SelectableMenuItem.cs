@@ -8,12 +8,31 @@ public class SelectableMenuItem : MonoBehaviour, ISelectHandler, IEventSystemHan
 
 	private bool keepActive;
 
+	private GameObject ResolveSelected()
+	{
+		// Port: 场景导出后 parent 下的 "Selected" 子物体可能丢失，
+		// 原版直接 .gameObject 会 NRE（Settings.Open 一次刷 26 条）。
+		if (selected != null) return selected;
+		Transform parent = base.transform.parent;
+		if (parent != null)
+		{
+			Transform t = parent.Find("Selected");
+			if (t != null)
+			{
+				selected = t.gameObject;
+				return selected;
+			}
+		}
+		// 仍找不到：建一个空占位，保证后续 SetActive 不炸（视觉上等于无高亮）
+		selected = new GameObject("Selected");
+		selected.transform.SetParent(base.transform.parent, false);
+		selected.SetActive(false);
+		return selected;
+	}
+
 	private void OnEnable()
 	{
-		if (selected == null)
-		{
-			selected = base.gameObject.transform.parent.Find("Selected").gameObject;
-		}
+		ResolveSelected();
 		if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == base.gameObject)
 		{
 			selected.SetActive(value: true);
@@ -22,17 +41,17 @@ public class SelectableMenuItem : MonoBehaviour, ISelectHandler, IEventSystemHan
 
 	private void OnDisable()
 	{
-		selected.SetActive(value: false);
+		if (selected != null) selected.SetActive(value: false);
 	}
 
 	public void OnSelect(BaseEventData eventData)
 	{
-		selected.SetActive(value: true);
+		if (ResolveSelected() != null) selected.SetActive(value: true);
 	}
 
 	public void OnDeselect(BaseEventData eventData)
 	{
-		if (!keepActive)
+		if (!keepActive && selected != null)
 		{
 			selected.SetActive(value: false);
 		}
@@ -40,7 +59,7 @@ public class SelectableMenuItem : MonoBehaviour, ISelectHandler, IEventSystemHan
 
 	public void KeepActive()
 	{
-		selected.SetActive(value: true);
+		if (ResolveSelected() != null) selected.SetActive(value: true);
 		keepActive = true;
 	}
 

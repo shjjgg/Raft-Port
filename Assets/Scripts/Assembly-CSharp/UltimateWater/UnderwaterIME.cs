@@ -214,7 +214,7 @@ public sealed class UnderwaterIME : MonoBehaviour, IWaterImageEffect
 		{
 			int width = Mathf.RoundToInt((float)current.pixelWidth * _MaskResolution);
 			int height = Mathf.RoundToInt((float)current.pixelHeight * _MaskResolution);
-			_UnderwaterMask = new RenderTexture(width, height, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear)
+			_UnderwaterMask = new RenderTexture(width < 1 ? 1 : width, height < 1 ? 1 : height, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear)
 			{
 				filterMode = FilterMode.Bilinear,
 				name = "[UWS] UnderwaterIME - Mask"

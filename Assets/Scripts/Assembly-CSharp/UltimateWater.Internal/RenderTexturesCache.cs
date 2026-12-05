@@ -73,8 +73,10 @@ public class RenderTexturesCache
 	public RenderTexturesCache(ulong hash, int width, int height, int depthBuffer, RenderTextureFormat format, bool linear, bool uav, bool mipMaps)
 	{
 		_Hash = hash;
-		_Width = width;
-		_Height = height;
+		// Port: 场景导出后部分组件 [SerializeField] 尺寸字段为 0，
+		// 直接 new RenderTexture 会报 "width & height must be larger than 0"。
+		_Width = width < 1 ? 1 : width;
+		_Height = height < 1 ? 1 : height;
 		_DepthBuffer = depthBuffer;
 		_Format = format;
 		_Linear = linear;

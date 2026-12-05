@@ -271,7 +271,7 @@ public class WaterDropsIME : MonoBehaviour, IWaterImageEffect
 
 	private static RenderTexture CreateMaskRt()
 	{
-		RenderTexture obj = new RenderTexture(Screen.width >> 2, Screen.height >> 2, 0, RenderTextureFormat.RHalf, RenderTextureReadWrite.Linear)
+		RenderTexture obj = new RenderTexture(Mathf.Max(1, Screen.width >> 2), Mathf.Max(1, Screen.height >> 2), 0, RenderTextureFormat.RHalf, RenderTextureReadWrite.Linear)
 		{
 			hideFlags = HideFlags.DontSave,
 			filterMode = FilterMode.Bilinear,
