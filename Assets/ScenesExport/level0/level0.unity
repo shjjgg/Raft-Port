@@ -80,7 +80,7 @@ GameObject:
   - component: {fileID: 19695}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -639,7 +639,7 @@ GameObject:
   - component: {fileID: 19714}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -732,7 +732,7 @@ GameObject:
   - component: {fileID: 19718}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -751,7 +751,7 @@ GameObject:
   - component: {fileID: 19719}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -844,7 +844,7 @@ GameObject:
   - component: {fileID: 19725}
   m_Layer: 11
   m_Name: Plant_Flower_Black(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1275,7 +1275,7 @@ GameObject:
   - component: {fileID: 7098}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1332,7 +1332,7 @@ GameObject:
   - component: {fileID: 19747}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1535,7 +1535,7 @@ GameObject:
   - component: {fileID: 19750}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1742,7 +1742,7 @@ GameObject:
   - component: {fileID: 19761}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Scarecrow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1798,7 +1798,7 @@ GameObject:
   - component: {fileID: 19765}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1952,7 +1952,7 @@ GameObject:
   - component: {fileID: 19771}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2010,7 +2010,7 @@ GameObject:
   - component: {fileID: 7136}
   m_Layer: 0
   m_Name: Placeable_Storage_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2239,7 +2239,7 @@ GameObject:
   - component: {fileID: 19789}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2428,7 +2428,7 @@ GameObject:
   - component: {fileID: 19798}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2447,7 +2447,7 @@ GameObject:
   - component: {fileID: 19799}
   m_Layer: 10
   m_Name: Pillar1
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2652,7 +2652,7 @@ GameObject:
   - component: {fileID: 19807}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2971,7 +2971,7 @@ GameObject:
   - component: {fileID: 19823}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3122,7 +3122,7 @@ GameObject:
   - component: {fileID: 15091}
   m_Layer: 15
   m_Name: Collider
-  m_TagString: Untagged
+  m_TagString: Tree
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3554,7 +3554,7 @@ GameObject:
   - component: {fileID: 19847}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3592,7 +3592,7 @@ GameObject:
   - component: {fileID: 19848}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3629,7 +3629,7 @@ GameObject:
   - component: {fileID: 7222}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3839,7 +3839,7 @@ GameObject:
   - component: {fileID: 19863}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3857,7 +3857,7 @@ GameObject:
   - component: {fileID: 19864}
   m_Layer: 11
   m_Name: Plant_Flower_Black(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3931,7 +3931,7 @@ GameObject:
   - component: {fileID: 19868}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4464,7 +4464,7 @@ GameObject:
   - component: {fileID: 19893}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4691,7 +4691,7 @@ GameObject:
   - component: {fileID: 19905}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5268,7 +5268,7 @@ GameObject:
   - component: {fileID: 19934}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5460,7 +5460,7 @@ GameObject:
   - component: {fileID: 19949}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5589,7 +5589,7 @@ GameObject:
   - component: {fileID: 19955}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5738,7 +5738,7 @@ GameObject:
   - component: {fileID: 19962}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5792,7 +5792,7 @@ GameObject:
   - component: {fileID: 7337}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6072,7 +6072,7 @@ GameObject:
   - component: {fileID: 19976}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6375,7 +6375,7 @@ GameObject:
   - component: {fileID: 7367}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6486,7 +6486,7 @@ GameObject:
   - component: {fileID: 19993}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6505,7 +6505,7 @@ GameObject:
   - component: {fileID: 19994}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6524,7 +6524,7 @@ GameObject:
   - component: {fileID: 19995}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7032,7 +7032,7 @@ GameObject:
   - component: {fileID: 20023}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7439,7 +7439,7 @@ GameObject:
   - component: {fileID: 20042}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7753,7 +7753,7 @@ GameObject:
   - component: {fileID: 7441}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7842,7 +7842,7 @@ GameObject:
   - component: {fileID: 7446}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7934,7 +7934,7 @@ GameObject:
   - component: {fileID: 20058}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8030,7 +8030,7 @@ GameObject:
   - component: {fileID: 20061}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8127,7 +8127,7 @@ GameObject:
   - component: {fileID: 20072}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8280,7 +8280,7 @@ GameObject:
   - component: {fileID: 20081}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8882,7 +8882,7 @@ GameObject:
   - component: {fileID: 20108}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8901,7 +8901,7 @@ GameObject:
   - component: {fileID: 20109}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8976,7 +8976,7 @@ GameObject:
   - component: {fileID: 7506}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9037,7 +9037,7 @@ GameObject:
   - component: {fileID: 20120}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9155,7 +9155,7 @@ GameObject:
   - component: {fileID: 20132}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9217,7 +9217,7 @@ GameObject:
   - component: {fileID: 20136}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9336,7 +9336,7 @@ GameObject:
   - component: {fileID: 20147}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9393,7 +9393,7 @@ GameObject:
   - component: {fileID: 20152}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9450,7 +9450,7 @@ GameObject:
   - component: {fileID: 20153}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9540,7 +9540,7 @@ GameObject:
   - component: {fileID: 20155}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9691,7 +9691,7 @@ GameObject:
   - component: {fileID: 20163}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9971,7 +9971,7 @@ GameObject:
   - component: {fileID: 20180}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10028,7 +10028,7 @@ GameObject:
   - component: {fileID: 20183}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10352,7 +10352,7 @@ GameObject:
   - component: {fileID: 20198}
   m_Layer: 10
   m_Name: Placeable_Bed_Wood_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Bed
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10375,7 +10375,7 @@ GameObject:
   - component: {fileID: 20202}
   m_Layer: 10
   m_Name: Placeable_CookingStand_Purifier_One(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10433,7 +10433,7 @@ GameObject:
   - component: {fileID: 20208}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10450,7 +10450,7 @@ GameObject:
   - component: {fileID: 7582}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10619,7 +10619,7 @@ GameObject:
   - component: {fileID: 20215}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10693,7 +10693,7 @@ GameObject:
   - component: {fileID: 20220}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11025,7 +11025,7 @@ GameObject:
   - component: {fileID: 20247}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11675,7 +11675,7 @@ GameObject:
   - component: {fileID: 7647}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11731,7 +11731,7 @@ GameObject:
   - component: {fileID: 20279}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11748,7 +11748,7 @@ GameObject:
   - component: {fileID: 7651}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12157,7 +12157,7 @@ GameObject:
   - component: {fileID: 7673}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12571,7 +12571,7 @@ GameObject:
   - component: {fileID: 20309}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12684,7 +12684,7 @@ GameObject:
   - component: {fileID: 20319}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12779,7 +12779,7 @@ GameObject:
   - component: {fileID: 20324}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13040,7 +13040,7 @@ GameObject:
   - component: {fileID: 20339}
   m_Layer: 11
   m_Name: Plant_Flower_Black(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13155,7 +13155,7 @@ GameObject:
   - component: {fileID: 20343}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13495,7 +13495,7 @@ GameObject:
   - component: {fileID: 7743}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13954,7 +13954,7 @@ GameObject:
   - component: {fileID: 20385}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14124,7 +14124,7 @@ GameObject:
   - component: {fileID: 20393}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14309,7 +14309,7 @@ GameObject:
   - component: {fileID: 15245}
   m_Layer: 15
   m_Name: Collider
-  m_TagString: Untagged
+  m_TagString: Tree
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14421,7 +14421,7 @@ GameObject:
   - component: {fileID: 20404}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14669,7 +14669,7 @@ GameObject:
   - component: {fileID: 20423}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15106,7 +15106,7 @@ GameObject:
   - component: {fileID: 7828}
   m_Layer: 11
   m_Name: Placeable_Anchor_Throwable(Clone)
-  m_TagString: Untagged
+  m_TagString: ThrowableAnchor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15406,7 +15406,7 @@ GameObject:
   - component: {fileID: 20456}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15463,7 +15463,7 @@ GameObject:
   - component: {fileID: 20458}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15556,7 +15556,7 @@ GameObject:
   - component: {fileID: 20464}
   m_Layer: 11
   m_Name: Plant_Flower_Black(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15692,7 +15692,7 @@ GameObject:
   - component: {fileID: 20470}
   m_Layer: 10
   m_Name: Placeable_Bed_Hammock_Ceiling(Clone)
-  m_TagString: Untagged
+  m_TagString: Bed
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15734,7 +15734,7 @@ GameObject:
   - component: {fileID: 20475}
   m_Layer: 10
   m_Name: Placeable_CookingStand_Food_One_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15810,7 +15810,7 @@ GameObject:
   - component: {fileID: 20485}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16034,7 +16034,7 @@ GameObject:
   - component: {fileID: 7877}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16057,7 +16057,7 @@ GameObject:
   - component: {fileID: 20500}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16168,7 +16168,7 @@ GameObject:
   - component: {fileID: 20506}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16280,7 +16280,7 @@ GameObject:
   - component: {fileID: 20512}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16527,7 +16527,7 @@ GameObject:
   - component: {fileID: 20528}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16695,7 +16695,7 @@ GameObject:
   - component: {fileID: 15278}
   m_Layer: 0
   m_Name: climb collider
-  m_TagString: Untagged
+  m_TagString: Ladder
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16943,7 +16943,7 @@ GameObject:
   - component: {fileID: 20553}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17017,7 +17017,7 @@ GameObject:
   - component: {fileID: 20555}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17280,7 +17280,7 @@ GameObject:
   - component: {fileID: 20569}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17805,7 +17805,7 @@ GameObject:
   - component: {fileID: 20592}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18371,7 +18371,7 @@ GameObject:
   - component: {fileID: 20625}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18483,7 +18483,7 @@ GameObject:
   - component: {fileID: 20627}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18632,7 +18632,7 @@ GameObject:
   - component: {fileID: 8015}
   m_Layer: 10
   m_Name: Placeable_CookingStand_Food_One_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18650,7 +18650,7 @@ GameObject:
   - component: {fileID: 20638}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19009,7 +19009,7 @@ GameObject:
   - component: {fileID: 20648}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19379,7 +19379,7 @@ GameObject:
   - component: {fileID: 20659}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19515,7 +19515,7 @@ GameObject:
   - component: {fileID: 20668}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19627,7 +19627,7 @@ GameObject:
   - component: {fileID: 20672}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19744,7 +19744,7 @@ GameObject:
   - component: {fileID: 20676}
   m_Layer: 0
   m_Name: Plant_Tree_Palm(Clone)
-  m_TagString: Untagged
+  m_TagString: NotPickupable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20041,7 +20041,7 @@ GameObject:
   - component: {fileID: 20691}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20096,7 +20096,7 @@ GameObject:
   - component: {fileID: 20693}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20134,7 +20134,7 @@ GameObject:
   - component: {fileID: 12694}
   m_Layer: 21
   m_Name: Firebillboard02
-  m_TagString: Untagged
+  m_TagString: OccupyingComponentExclude
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20505,7 +20505,7 @@ GameObject:
   - component: {fileID: 20707}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20696,7 +20696,7 @@ GameObject:
   - component: {fileID: 20718}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -21307,7 +21307,7 @@ GameObject:
   - component: {fileID: 20745}
   m_Layer: 11
   m_Name: Plant_Flower_Yellow(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -21827,7 +21827,7 @@ GameObject:
   - component: {fileID: 8184}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -22485,7 +22485,7 @@ GameObject:
   - component: {fileID: 20793}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -22839,7 +22839,7 @@ GameObject:
   - component: {fileID: 20807}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -22988,7 +22988,7 @@ GameObject:
   - component: {fileID: 20812}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -23347,7 +23347,7 @@ GameObject:
   - component: {fileID: 8265}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -23387,7 +23387,7 @@ GameObject:
   - component: {fileID: 20836}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -23746,7 +23746,7 @@ GameObject:
   - component: {fileID: 20846}
   m_Layer: 10
   m_Name: Placeable_CookingStand_Purifier_One(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -23763,7 +23763,7 @@ GameObject:
   - component: {fileID: 8286}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -23819,7 +23819,7 @@ GameObject:
   - component: {fileID: 20853}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -23895,7 +23895,7 @@ GameObject:
   - component: {fileID: 20855}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24193,7 +24193,7 @@ GameObject:
   - component: {fileID: 20871}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24397,7 +24397,7 @@ GameObject:
   - component: {fileID: 20883}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24472,7 +24472,7 @@ GameObject:
   - component: {fileID: 8324}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24604,7 +24604,7 @@ GameObject:
   - component: {fileID: 20897}
   m_Layer: 11
   m_Name: Plant_Flower_Black(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24831,7 +24831,7 @@ GameObject:
   - component: {fileID: 20906}
   m_Layer: 11
   m_Name: Placeable_ScareCrow(Clone)
-  m_TagString: Untagged
+  m_TagString: Scarecrow
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25040,7 +25040,7 @@ GameObject:
   - component: {fileID: 20917}
   m_Layer: 10
   m_Name: Pillar3
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25131,7 +25131,7 @@ GameObject:
   - component: {fileID: 20919}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25449,7 +25449,7 @@ GameObject:
   - component: {fileID: 20930}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25953,7 +25953,7 @@ GameObject:
   - component: {fileID: 8403}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26067,7 +26067,7 @@ GameObject:
   - component: {fileID: 8409}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26438,7 +26438,7 @@ GameObject:
   - component: {fileID: 20977}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26854,7 +26854,7 @@ GameObject:
   - component: {fileID: 20994}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27577,7 +27577,7 @@ GameObject:
   - component: {fileID: 21015}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27596,7 +27596,7 @@ GameObject:
   - component: {fileID: 21018}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28042,7 +28042,7 @@ GameObject:
   - component: {fileID: 8514}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28119,7 +28119,7 @@ GameObject:
   - component: {fileID: 21044}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28353,7 +28353,7 @@ GameObject:
   - component: {fileID: 21064}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28487,7 +28487,7 @@ GameObject:
   - component: {fileID: 21073}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28522,7 +28522,7 @@ GameObject:
   - component: {fileID: 8539}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28615,7 +28615,7 @@ GameObject:
   - component: {fileID: 21078}
   m_Layer: 0
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28727,7 +28727,7 @@ GameObject:
   - component: {fileID: 21082}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28783,7 +28783,7 @@ GameObject:
   - component: {fileID: 21087}
   m_Layer: 11
   m_Name: Plant_Watermelon(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28894,7 +28894,7 @@ GameObject:
   - component: {fileID: 21092}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29044,7 +29044,7 @@ GameObject:
   - component: {fileID: 21097}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29079,7 +29079,7 @@ GameObject:
   - component: {fileID: 8569}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29098,7 +29098,7 @@ GameObject:
   - component: {fileID: 21099}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29208,7 +29208,7 @@ GameObject:
   - component: {fileID: 8576}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29919,7 +29919,7 @@ GameObject:
   - component: {fileID: 21134}
   m_Layer: 11
   m_Name: Plant_Watermelon(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30108,7 +30108,7 @@ GameObject:
   - component: {fileID: 21149}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30127,7 +30127,7 @@ GameObject:
   - component: {fileID: 21150}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30146,7 +30146,7 @@ GameObject:
   - component: {fileID: 21151}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30369,7 +30369,7 @@ GameObject:
   - component: {fileID: 8638}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30427,7 +30427,7 @@ GameObject:
   - component: {fileID: 21162}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30665,7 +30665,7 @@ GameObject:
   - component: {fileID: 21168}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30778,7 +30778,7 @@ GameObject:
   - component: {fileID: 21175}
   m_Layer: 11
   m_Name: Plant_Pineapple(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31177,7 +31177,7 @@ GameObject:
   - component: {fileID: 8681}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Shoe(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31923,7 +31923,7 @@ GameObject:
   - component: {fileID: 21232}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31942,7 +31942,7 @@ GameObject:
   - component: {fileID: 21233}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32393,7 +32393,7 @@ GameObject:
   - component: {fileID: 21249}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32485,7 +32485,7 @@ GameObject:
   - component: {fileID: 21251}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32558,7 +32558,7 @@ GameObject:
   - component: {fileID: 8755}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32670,7 +32670,7 @@ GameObject:
   - component: {fileID: 21258}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32689,7 +32689,7 @@ GameObject:
   - component: {fileID: 21259}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33009,7 +33009,7 @@ GameObject:
   - component: {fileID: 21273}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33311,7 +33311,7 @@ GameObject:
   - component: {fileID: 21287}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33330,7 +33330,7 @@ GameObject:
   - component: {fileID: 21288}
   m_Layer: 10
   m_Name: Pillar2
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33459,7 +33459,7 @@ GameObject:
   - component: {fileID: 21292}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33516,7 +33516,7 @@ GameObject:
   - component: {fileID: 21294}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33664,7 +33664,7 @@ GameObject:
   - component: {fileID: 8813}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33683,7 +33683,7 @@ GameObject:
   - component: {fileID: 21301}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33853,7 +33853,7 @@ GameObject:
   - component: {fileID: 21307}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34026,7 +34026,7 @@ GameObject:
   - component: {fileID: 8832}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Large(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34420,7 +34420,7 @@ GameObject:
   - component: {fileID: 21336}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34784,7 +34784,7 @@ GameObject:
   - component: {fileID: 21361}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -34875,7 +34875,7 @@ GameObject:
   - component: {fileID: 21363}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -35234,7 +35234,7 @@ GameObject:
   - component: {fileID: 21385}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -35497,7 +35497,7 @@ GameObject:
   - component: {fileID: 21397}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -35684,7 +35684,7 @@ GameObject:
   - component: {fileID: 21409}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -35703,7 +35703,7 @@ GameObject:
   - component: {fileID: 21410}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -35834,7 +35834,7 @@ GameObject:
   - component: {fileID: 8927}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36095,7 +36095,7 @@ GameObject:
   - component: {fileID: 21421}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36841,7 +36841,7 @@ GameObject:
   - component: {fileID: 21463}
   m_Layer: 10
   m_Name: Pillar4
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36933,7 +36933,7 @@ GameObject:
   - component: {fileID: 12941}
   m_Layer: 21
   m_Name: Firebillboard02
-  m_TagString: Untagged
+  m_TagString: OccupyingComponentExclude
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37089,7 +37089,7 @@ GameObject:
   - component: {fileID: 21480}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37349,7 +37349,7 @@ GameObject:
   - component: {fileID: 21488}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37500,7 +37500,7 @@ GameObject:
   - component: {fileID: 9016}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Shoe(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37577,7 +37577,7 @@ GameObject:
   - component: {fileID: 21498}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37596,7 +37596,7 @@ GameObject:
   - component: {fileID: 21499}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37878,7 +37878,7 @@ GameObject:
   - component: {fileID: 21512}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37935,7 +37935,7 @@ GameObject:
   - component: {fileID: 12959}
   m_Layer: 21
   m_Name: GlowPlane
-  m_TagString: Untagged
+  m_TagString: OccupyingComponentExclude
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37971,7 +37971,7 @@ GameObject:
   - component: {fileID: 9041}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37990,7 +37990,7 @@ GameObject:
   - component: {fileID: 21514}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38085,7 +38085,7 @@ GameObject:
   - component: {fileID: 21521}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38104,7 +38104,7 @@ GameObject:
   - component: {fileID: 21522}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38176,7 +38176,7 @@ GameObject:
   - component: {fileID: 21525}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38564,7 +38564,7 @@ GameObject:
   - component: {fileID: 21545}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38601,7 +38601,7 @@ GameObject:
   - component: {fileID: 21546}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39095,7 +39095,7 @@ GameObject:
   - component: {fileID: 21580}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39146,7 +39146,7 @@ GameObject:
   - component: {fileID: 9104}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39163,7 +39163,7 @@ GameObject:
   - component: {fileID: 9105}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39277,7 +39277,7 @@ GameObject:
   - component: {fileID: 9111}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39332,7 +39332,7 @@ GameObject:
   - component: {fileID: 9114}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39351,7 +39351,7 @@ GameObject:
   - component: {fileID: 21591}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40174,7 +40174,7 @@ GameObject:
   - component: {fileID: 9159}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40193,7 +40193,7 @@ GameObject:
   - component: {fileID: 21633}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40252,7 +40252,7 @@ GameObject:
   - component: {fileID: 21639}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40558,7 +40558,7 @@ GameObject:
   - component: {fileID: 21649}
   m_Layer: 10
   m_Name: Placeable_Bed_Hammock_Ceiling(Clone)
-  m_TagString: Untagged
+  m_TagString: Bed
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40596,7 +40596,7 @@ GameObject:
   - component: {fileID: 9180}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -41281,7 +41281,7 @@ GameObject:
   - component: {fileID: 9217}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -41716,7 +41716,7 @@ GameObject:
   - component: {fileID: 9240}
   m_Layer: 11
   m_Name: Plant_Watermelon(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -41833,7 +41833,7 @@ GameObject:
   - component: {fileID: 9246}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -41946,7 +41946,7 @@ GameObject:
   - component: {fileID: 21721}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -42471,7 +42471,7 @@ GameObject:
   - component: {fileID: 21745}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -42645,7 +42645,7 @@ GameObject:
   - component: {fileID: 21758}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -42812,7 +42812,7 @@ GameObject:
   - component: {fileID: 9298}
   m_Layer: 11
   m_Name: Bird landing
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43131,7 +43131,7 @@ GameObject:
   - component: {fileID: 21785}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43205,7 +43205,7 @@ GameObject:
   - component: {fileID: 21786}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43356,7 +43356,7 @@ GameObject:
   - component: {fileID: 21794}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43431,7 +43431,7 @@ GameObject:
   - component: {fileID: 21796}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43467,7 +43467,7 @@ GameObject:
   - component: {fileID: 21797}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43732,7 +43732,7 @@ GameObject:
   - component: {fileID: 21807}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -43844,7 +43844,7 @@ GameObject:
   - component: {fileID: 21812}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44044,7 +44044,7 @@ GameObject:
   - component: {fileID: 21817}
   m_Layer: 11
   m_Name: Plant_Watermelon(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44206,7 +44206,7 @@ GameObject:
   - component: {fileID: 9373}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Large(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44754,7 +44754,7 @@ GameObject:
   - component: {fileID: 21847}
   m_Layer: 10
   m_Name: Placeable_Bed_Basic_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Bed
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44922,7 +44922,7 @@ GameObject:
   - component: {fileID: 21857}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44978,7 +44978,7 @@ GameObject:
   - component: {fileID: 21861}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -45451,7 +45451,7 @@ GameObject:
   - component: {fileID: 21878}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -45926,7 +45926,7 @@ GameObject:
   - component: {fileID: 21909}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46045,7 +46045,7 @@ GameObject:
   - component: {fileID: 21921}
   m_Layer: 10
   m_Name: Placeable_CookingStand_Food_Two(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46101,7 +46101,7 @@ GameObject:
   - component: {fileID: 21922}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46119,7 +46119,7 @@ GameObject:
   - component: {fileID: 21923}
   m_Layer: 11
   m_Name: Plant_Flower_Yellow(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46139,7 +46139,7 @@ GameObject:
   - component: {fileID: 21924}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46179,7 +46179,7 @@ GameObject:
   - component: {fileID: 21931}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46423,7 +46423,7 @@ GameObject:
   - component: {fileID: 21946}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46610,7 +46610,7 @@ GameObject:
   - component: {fileID: 21954}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46629,7 +46629,7 @@ GameObject:
   - component: {fileID: 21955}
   m_Layer: 10
   m_Name: Pillar4
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46874,7 +46874,7 @@ GameObject:
   - component: {fileID: 21966}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46891,7 +46891,7 @@ GameObject:
   - component: {fileID: 9514}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46910,7 +46910,7 @@ GameObject:
   - component: {fileID: 21967}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46946,7 +46946,7 @@ GameObject:
   - component: {fileID: 21968}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47269,7 +47269,7 @@ GameObject:
   - component: {fileID: 21984}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47344,7 +47344,7 @@ GameObject:
   - component: {fileID: 21985}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47380,7 +47380,7 @@ GameObject:
   - component: {fileID: 9540}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47510,7 +47510,7 @@ GameObject:
   - component: {fileID: 21992}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47621,7 +47621,7 @@ GameObject:
   - component: {fileID: 21999}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48395,7 +48395,7 @@ GameObject:
   - component: {fileID: 22033}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48447,7 +48447,7 @@ GameObject:
   - component: {fileID: 9596}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48663,7 +48663,7 @@ GameObject:
   - component: {fileID: 22049}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48682,7 +48682,7 @@ GameObject:
   - component: {fileID: 22050}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48778,7 +48778,7 @@ GameObject:
   - component: {fileID: 22058}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48907,7 +48907,7 @@ GameObject:
   - component: {fileID: 22061}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48962,7 +48962,7 @@ GameObject:
   - component: {fileID: 22062}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49207,7 +49207,7 @@ GameObject:
   - component: {fileID: 22076}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49226,7 +49226,7 @@ GameObject:
   - component: {fileID: 22077}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49300,7 +49300,7 @@ GameObject:
   - component: {fileID: 9640}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49411,7 +49411,7 @@ GameObject:
   - component: {fileID: 9646}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49447,7 +49447,7 @@ GameObject:
   - component: {fileID: 9648}
   m_Layer: 10
   m_Name: Placeable_Storage_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49466,7 +49466,7 @@ GameObject:
   - component: {fileID: 22088}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49656,7 +49656,7 @@ GameObject:
   - component: {fileID: 13118}
   m_Layer: 21
   m_Name: Firebillboard02
-  m_TagString: Untagged
+  m_TagString: OccupyingComponentExclude
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50157,7 +50157,7 @@ GameObject:
   - component: {fileID: 22119}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50283,7 +50283,7 @@ GameObject:
   - component: {fileID: 9692}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50321,7 +50321,7 @@ GameObject:
   - component: {fileID: 22121}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50582,7 +50582,7 @@ GameObject:
   - component: {fileID: 22129}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50656,7 +50656,7 @@ GameObject:
   - component: {fileID: 22134}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50750,7 +50750,7 @@ GameObject:
   - component: {fileID: 22136}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -51301,7 +51301,7 @@ GameObject:
   - component: {fileID: 9745}
   m_Layer: 0
   m_Name: NetworkSpawnPoint
-  m_TagString: Untagged
+  m_TagString: NetworkSpawnPoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -51338,7 +51338,7 @@ GameObject:
   - component: {fileID: 22164}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52168,7 +52168,7 @@ GameObject:
   - component: {fileID: 22205}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52244,7 +52244,7 @@ GameObject:
   - component: {fileID: 22211}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52282,7 +52282,7 @@ GameObject:
   - component: {fileID: 22212}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52318,7 +52318,7 @@ GameObject:
   - component: {fileID: 9799}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52426,7 +52426,7 @@ GameObject:
   - component: {fileID: 22215}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52616,7 +52616,7 @@ GameObject:
   - component: {fileID: 22231}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52688,7 +52688,7 @@ GameObject:
   - component: {fileID: 9819}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52760,7 +52760,7 @@ GameObject:
   - component: {fileID: 9823}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52869,7 +52869,7 @@ GameObject:
   - component: {fileID: 9829}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52887,7 +52887,7 @@ GameObject:
   - component: {fileID: 22236}
   m_Layer: 11
   m_Name: Plant_Flower_Yellow(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52962,7 +52962,7 @@ GameObject:
   - component: {fileID: 22238}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53107,7 +53107,7 @@ GameObject:
   - component: {fileID: 22245}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53218,7 +53218,7 @@ GameObject:
   - component: {fileID: 22249}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53294,7 +53294,7 @@ GameObject:
   - component: {fileID: 22250}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53462,7 +53462,7 @@ GameObject:
   - component: {fileID: 22254}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53500,7 +53500,7 @@ GameObject:
   - component: {fileID: 22255}
   m_Layer: 10
   m_Name: Pillar2
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53817,7 +53817,7 @@ GameObject:
   - component: {fileID: 9880}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53877,7 +53877,7 @@ GameObject:
   - component: {fileID: 22270}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53988,7 +53988,7 @@ GameObject:
   - component: {fileID: 22277}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54062,7 +54062,7 @@ GameObject:
   - component: {fileID: 9893}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54118,7 +54118,7 @@ GameObject:
   - component: {fileID: 22280}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54137,7 +54137,7 @@ GameObject:
   - component: {fileID: 22283}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54328,7 +54328,7 @@ GameObject:
   - component: {fileID: 22295}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54497,7 +54497,7 @@ GameObject:
   - component: {fileID: 9916}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54797,7 +54797,7 @@ GameObject:
   - component: {fileID: 22320}
   m_Layer: 11
   m_Name: Plant_Strawberry(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54909,7 +54909,7 @@ GameObject:
   - component: {fileID: 22326}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54966,7 +54966,7 @@ GameObject:
   - component: {fileID: 22327}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54985,7 +54985,7 @@ GameObject:
   - component: {fileID: 22328}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55079,7 +55079,7 @@ GameObject:
   - component: {fileID: 22335}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55208,7 +55208,7 @@ GameObject:
   - component: {fileID: 22338}
   m_Layer: 11
   m_Name: Plant_Flower_White(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55376,7 +55376,7 @@ GameObject:
   - component: {fileID: 22345}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55508,7 +55508,7 @@ GameObject:
   - component: {fileID: 22355}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55864,7 +55864,7 @@ GameObject:
   - component: {fileID: 22372}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56790,7 +56790,7 @@ GameObject:
   - component: {fileID: 22406}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56865,7 +56865,7 @@ GameObject:
   - component: {fileID: 22410}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56901,7 +56901,7 @@ GameObject:
   - component: {fileID: 10044}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Shoe(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57012,7 +57012,7 @@ GameObject:
   - component: {fileID: 22411}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57221,7 +57221,7 @@ GameObject:
   - component: {fileID: 10061}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57469,7 +57469,7 @@ GameObject:
   - component: {fileID: 22436}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57488,7 +57488,7 @@ GameObject:
   - component: {fileID: 22437}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58192,7 +58192,7 @@ GameObject:
   - component: {fileID: 22464}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58248,7 +58248,7 @@ GameObject:
   - component: {fileID: 10115}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58267,7 +58267,7 @@ GameObject:
   - component: {fileID: 22469}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58286,7 +58286,7 @@ GameObject:
   - component: {fileID: 22470}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58584,7 +58584,7 @@ GameObject:
   - component: {fileID: 22480}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58752,7 +58752,7 @@ GameObject:
   - component: {fileID: 10142}
   m_Layer: 0
   m_Name: Plant_Tree_Palm(Clone)
-  m_TagString: Untagged
+  m_TagString: NotPickupable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59033,7 +59033,7 @@ GameObject:
   - component: {fileID: 22501}
   m_Layer: 11
   m_Name: Plant_Flower_Black(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59294,7 +59294,7 @@ GameObject:
   - component: {fileID: 22513}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59330,7 +59330,7 @@ GameObject:
   - component: {fileID: 10173}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59951,7 +59951,7 @@ GameObject:
   - component: {fileID: 15001}
   m_Layer: 10
   m_Name: Meshcollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -60140,7 +60140,7 @@ GameObject:
   - component: {fileID: 22552}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -60731,7 +60731,7 @@ GameObject:
   - component: {fileID: 22579}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -61028,7 +61028,7 @@ GameObject:
   - component: {fileID: 22589}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -61588,7 +61588,7 @@ GameObject:
   - component: {fileID: 22618}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -61720,7 +61720,7 @@ GameObject:
   - component: {fileID: 22624}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -62056,7 +62056,7 @@ GameObject:
   - component: {fileID: 10315}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -62075,7 +62075,7 @@ GameObject:
   - component: {fileID: 22639}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -62447,7 +62447,7 @@ GameObject:
   - component: {fileID: 22652}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -62711,7 +62711,7 @@ GameObject:
   - component: {fileID: 22663}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63098,7 +63098,7 @@ GameObject:
   - component: {fileID: 22676}
   m_Layer: 11
   m_Name: Plant_Pineapple(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63134,7 +63134,7 @@ GameObject:
   - component: {fileID: 22677}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63377,7 +63377,7 @@ GameObject:
   - component: {fileID: 10385}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Shoe(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63603,7 +63603,7 @@ GameObject:
   - component: {fileID: 22698}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63717,7 +63717,7 @@ GameObject:
   - component: {fileID: 22704}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63850,7 +63850,7 @@ GameObject:
   - component: {fileID: 22712}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63869,7 +63869,7 @@ GameObject:
   - component: {fileID: 22713}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64035,7 +64035,7 @@ GameObject:
   - component: {fileID: 22719}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64276,7 +64276,7 @@ GameObject:
   - component: {fileID: 22726}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64521,7 +64521,7 @@ GameObject:
   - component: {fileID: 10445}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64597,7 +64597,7 @@ GameObject:
   - component: {fileID: 22738}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64761,7 +64761,7 @@ GameObject:
   - component: {fileID: 10457}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64797,7 +64797,7 @@ GameObject:
   - component: {fileID: 10459}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65017,7 +65017,7 @@ GameObject:
   - component: {fileID: 10471}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65370,7 +65370,7 @@ GameObject:
   - component: {fileID: 15910}
   m_Layer: 10
   m_Name: SteeringWheelRudderPipeCollision
-  m_TagString: Untagged
+  m_TagString: IgnoreRemovePlaceables
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65429,7 +65429,7 @@ GameObject:
   - component: {fileID: 22770}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65472,7 +65472,7 @@ GameObject:
   - component: {fileID: 22778}
   m_Layer: 11
   m_Name: Plant_Watermelon(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65920,7 +65920,7 @@ GameObject:
   - component: {fileID: 22795}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -66091,7 +66091,7 @@ GameObject:
   - component: {fileID: 22803}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -66954,7 +66954,7 @@ GameObject:
   - component: {fileID: 22839}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -67087,7 +67087,7 @@ GameObject:
   - component: {fileID: 22848}
   m_Layer: 10
   m_Name: Pillar1
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -67106,7 +67106,7 @@ GameObject:
   - component: {fileID: 22849}
   m_Layer: 10
   m_Name: BlockCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -67490,7 +67490,7 @@ GameObject:
   - component: {fileID: 22870}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68192,7 +68192,7 @@ GameObject:
   - component: {fileID: 22908}
   m_Layer: 10
   m_Name: Placeable_Bed_Hammock_Ceiling(Clone)
-  m_TagString: Untagged
+  m_TagString: Bed
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68397,7 +68397,7 @@ GameObject:
   - component: {fileID: 22922}
   m_Layer: 11
   m_Name: Plant_Flower_Blue(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68529,7 +68529,7 @@ GameObject:
   - component: {fileID: 22928}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68625,7 +68625,7 @@ GameObject:
   - component: {fileID: 10662}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68811,7 +68811,7 @@ GameObject:
   - component: {fileID: 22944}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68925,7 +68925,7 @@ GameObject:
   - component: {fileID: 22951}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -69298,7 +69298,7 @@ GameObject:
   - component: {fileID: 22971}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -70124,7 +70124,7 @@ GameObject:
   - component: {fileID: 23022}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -70922,7 +70922,7 @@ GameObject:
   - component: {fileID: 13413}
   m_Layer: 21
   m_Name: Firebillboard02
-  m_TagString: Untagged
+  m_TagString: OccupyingComponentExclude
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71343,7 +71343,7 @@ GameObject:
   - component: {fileID: 23089}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71418,7 +71418,7 @@ GameObject:
   - component: {fileID: 23092}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71510,7 +71510,7 @@ GameObject:
   - component: {fileID: 23095}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71584,7 +71584,7 @@ GameObject:
   - component: {fileID: 10820}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71720,7 +71720,7 @@ GameObject:
   - component: {fileID: 23107}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71778,7 +71778,7 @@ GameObject:
   - component: {fileID: 23113}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71851,7 +71851,7 @@ GameObject:
   - component: {fileID: 10834}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71910,7 +71910,7 @@ GameObject:
   - component: {fileID: 23119}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71965,7 +71965,7 @@ GameObject:
   - component: {fileID: 23120}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71984,7 +71984,7 @@ GameObject:
   - component: {fileID: 23121}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -72093,7 +72093,7 @@ GameObject:
   - component: {fileID: 10847}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -72825,7 +72825,7 @@ GameObject:
   - component: {fileID: 23167}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -73163,7 +73163,7 @@ GameObject:
   - component: {fileID: 16012}
   m_Layer: 0
   m_Name: climb collider
-  m_TagString: Untagged
+  m_TagString: Ladder
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -73180,7 +73180,7 @@ GameObject:
   - component: {fileID: 10902}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -73309,7 +73309,7 @@ GameObject:
   - component: {fileID: 23186}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -73821,7 +73821,7 @@ GameObject:
   - component: {fileID: 23212}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -73933,7 +73933,7 @@ GameObject:
   - component: {fileID: 23217}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74103,7 +74103,7 @@ GameObject:
   - component: {fileID: 10951}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74143,7 +74143,7 @@ GameObject:
   - component: {fileID: 13457}
   m_Layer: 21
   m_Name: Firebillboard02
-  m_TagString: Untagged
+  m_TagString: OccupyingComponentExclude
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74237,7 +74237,7 @@ GameObject:
   - component: {fileID: 10958}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74335,7 +74335,7 @@ GameObject:
   - component: {fileID: 23243}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: BlockFence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74354,7 +74354,7 @@ GameObject:
   - component: {fileID: 23244}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74392,7 +74392,7 @@ GameObject:
   - component: {fileID: 10966}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Wall(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74841,7 +74841,7 @@ GameObject:
   - component: {fileID: 23273}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -75590,7 +75590,7 @@ GameObject:
   - component: {fileID: 23304}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -75926,7 +75926,7 @@ GameObject:
   - component: {fileID: 11048}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -76094,7 +76094,7 @@ GameObject:
   - component: {fileID: 23322}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -76411,7 +76411,7 @@ GameObject:
   - component: {fileID: 23334}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -76557,7 +76557,7 @@ GameObject:
   - component: {fileID: 11082}
   m_Layer: 10
   m_Name: Placeable_Storage_Medium_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -77359,7 +77359,7 @@ GameObject:
   - component: {fileID: 23396}
   m_Layer: 11
   m_Name: Plant_Flower_Red(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -77658,7 +77658,7 @@ GameObject:
   - component: {fileID: 23412}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -77789,7 +77789,7 @@ GameObject:
   - component: {fileID: 23417}
   m_Layer: 11
   m_Name: Plant_Pineapple(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -78327,7 +78327,7 @@ GameObject:
   - component: {fileID: 11176}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -78854,7 +78854,7 @@ GameObject:
   - component: {fileID: 23465}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -78892,7 +78892,7 @@ GameObject:
   - component: {fileID: 23467}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79055,7 +79055,7 @@ GameObject:
   - component: {fileID: 23470}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79192,7 +79192,7 @@ GameObject:
   - component: {fileID: 23483}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79337,7 +79337,7 @@ GameObject:
   - component: {fileID: 11229}
   m_Layer: 11
   m_Name: Bird landing spot
-  m_TagString: Untagged
+  m_TagString: BirdLanding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79375,7 +79375,7 @@ GameObject:
   - component: {fileID: 23487}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79599,7 +79599,7 @@ GameObject:
   - component: {fileID: 11243}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80353,7 +80353,7 @@ GameObject:
   - component: {fileID: 11283}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80447,7 +80447,7 @@ GameObject:
   - component: {fileID: 23529}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80618,7 +80618,7 @@ GameObject:
   - component: {fileID: 11297}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80674,7 +80674,7 @@ GameObject:
   - component: {fileID: 23544}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80992,7 +80992,7 @@ GameObject:
   - component: {fileID: 11317}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81387,7 +81387,7 @@ GameObject:
   - component: {fileID: 23592}
   m_Layer: 11
   m_Name: Plant_Flower_Yellow(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81541,7 +81541,7 @@ GameObject:
   - component: {fileID: 23599}
   m_Layer: 10
   m_Name: Placeable_Bed_Hammock_Ceiling(Clone)
-  m_TagString: Untagged
+  m_TagString: Bed
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81951,7 +81951,7 @@ GameObject:
   - component: {fileID: 11368}
   m_Layer: 11
   m_Name: Plant_Potato(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81988,7 +81988,7 @@ GameObject:
   - component: {fileID: 23623}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -82737,7 +82737,7 @@ GameObject:
   - component: {fileID: 23663}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83184,7 +83184,7 @@ GameObject:
   - component: {fileID: 11434}
   m_Layer: 0
   m_Name: Placeable_Storage_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: CookingStand
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83276,7 +83276,7 @@ GameObject:
   - component: {fileID: 11439}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Small_Floor(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83350,7 +83350,7 @@ GameObject:
   - component: {fileID: 23683}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83367,7 +83367,7 @@ GameObject:
   - component: {fileID: 11444}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83403,7 +83403,7 @@ GameObject:
   - component: {fileID: 11446}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Shoe(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83857,7 +83857,7 @@ GameObject:
   - component: {fileID: 11470}
   m_Layer: 11
   m_Name: Plant_Beet(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83876,7 +83876,7 @@ GameObject:
   - component: {fileID: 23704}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84026,7 +84026,7 @@ GameObject:
   - component: {fileID: 23708}
   m_Layer: 11
   m_Name: Placeable_Cropplot_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84119,7 +84119,7 @@ GameObject:
   - component: {fileID: 23717}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84233,7 +84233,7 @@ GameObject:
   - component: {fileID: 23726}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84345,7 +84345,7 @@ GameObject:
   - component: {fileID: 23732}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84476,7 +84476,7 @@ GameObject:
   - component: {fileID: 23739}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -84679,7 +84679,7 @@ GameObject:
   - component: {fileID: 23746}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -85504,7 +85504,7 @@ GameObject:
   - component: {fileID: 11558}
   m_Layer: 10
   m_Name: Placeable_Cropplot_Shoe(Clone)
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -85690,7 +85690,7 @@ GameObject:
   - component: {fileID: 23805}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -85878,7 +85878,7 @@ GameObject:
   - component: {fileID: 23812}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -86235,7 +86235,7 @@ GameObject:
   - component: {fileID: 23826}
   m_Layer: 10
   m_Name: block collider triangular
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -86494,7 +86494,7 @@ GameObject:
   - component: {fileID: 23836}
   m_Layer: 11
   m_Name: Plant_Flower_Yellow(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -86644,7 +86644,7 @@ GameObject:
   - component: {fileID: 23844}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -86943,7 +86943,7 @@ GameObject:
   - component: {fileID: 23853}
   m_Layer: 10
   m_Name: block quad
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87171,7 +87171,7 @@ GameObject:
   - component: {fileID: 23870}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87190,7 +87190,7 @@ GameObject:
   - component: {fileID: 23871}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87453,7 +87453,7 @@ GameObject:
   - component: {fileID: 23887}
   m_Layer: 10
   m_Name: Pillar3
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87847,7 +87847,7 @@ GameObject:
   - component: {fileID: 23906}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87926,7 +87926,7 @@ GameObject:
   - component: {fileID: 23913}
   m_Layer: 10
   m_Name: Block collider
-  m_TagString: Untagged
+  m_TagString: Cropplot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -87981,7 +87981,7 @@ GameObject:
   - component: {fileID: 11689}
   m_Layer: 11
   m_Name: Plant_Grass(Clone)
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -88484,7 +88484,7 @@ GameObject:
   - component: {fileID: 23933}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -88709,7 +88709,7 @@ GameObject:
   - component: {fileID: 23940}
   m_Layer: 10
   m_Name: block collider
-  m_TagString: Untagged
+  m_TagString: Foundation
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

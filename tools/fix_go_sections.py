@@ -9,7 +9,39 @@ m_Name 读成空 —— 结果是 APK 里 7031 个 GameObject 的 m_Name 全是�
 名字全空会连带毁掉：按名找按钮、按名补 sprite、I2 的 GameObject name 本地化、
 以及一切 gameObject.name 的原版逻辑。所以必须从 YAML 层修。
 """
-import re, sys, os
+import re, sys, os, json
+
+_TAGS = None
+_BUILTIN = {1: 'Respawn', 2: 'Finish', 3: 'EditorOnly', 4: 'MainCamera',
+            5: 'Player', 6: 'GameController'}
+
+
+def tags():
+    global _TAGS
+    if _TAGS is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pc_tags.json')
+        try:
+            _TAGS = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            _TAGS = []
+    return _TAGS
+
+
+def tag_name(raw):
+    """Unity GameObject.m_Tag：0=Untagged，1..6 内置，>=20000 为自定义 tag
+    （值 = 20000 + TagManager.tags 索引）。"""
+    try:
+        n = int(str(raw).strip())
+    except Exception:
+        return 'Untagged'
+    if n == 0:
+        return 'Untagged'
+    if n >= 20000:
+        t = tags()
+        i = n - 20000
+        return t[i] if 0 <= i < len(t) else 'Untagged'
+    return _BUILTIN.get(n, 'Untagged')
+
 
 SPECIAL = set(':#{}[],&*!|>%@`\'"\\')
 
@@ -39,6 +71,7 @@ def fix(path):
         comp_lines = re.findall(r'- component: \{fileID: (\d+)\}', body)
         layer = re.search(r'm_Layer:\s*(-?\d+)', body)
         name = re.search(r'm_Name:(.*)', body)
+        tag = re.search(r'm_Tag:(.*)', body)
         active = re.search(r'm_IsActive:\s*(\d+)', body)
         layer_v = layer.group(1) if layer else '0'
         name_raw = name.group(1).strip() if name else "''"
@@ -62,7 +95,7 @@ def fix(path):
         lines += [
             f'  m_Layer: {layer_v}',
             f'  m_Name: {name_v}',
-            '  m_TagString: Untagged',
+            "  m_TagString: " + yaml_str(tag_name(tag.group(1))) if tag else '  m_TagString: Untagged',
             '  m_Icon: {fileID: 0}',
             '  m_NavMeshLayer: 0',
             '  m_StaticEditorFlags: 0',
