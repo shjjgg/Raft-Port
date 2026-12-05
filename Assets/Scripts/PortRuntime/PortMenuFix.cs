@@ -110,6 +110,22 @@ public class PortMenuFix : MonoBehaviour
                     }
                     catch (Exception e) { nm = "ERR " + e.GetType().Name; }
                     PortLog.Stage("MENUFIX click CREATE name=" + nm);
+                    // 原版 Button_CreateNewGame 第一句就是「名字为空就什么都不做」，
+                    // 而移植版里输入框既没有键盘也没有默认文案，玩家点下去就是
+                    // 一点动静都没有。这里在调原方法之前补一个默认名，只在端口层
+                    // 兜底，不改 Assembly-CSharp 里的原逻辑。
+                    try
+                    {
+                        var fi2 = typeof(NewGameBox).GetField("inputfield_GameName",
+                            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        var fld2 = (InputField)fi2.GetValue(box);
+                        if (fld2 != null && string.IsNullOrEmpty(fld2.text))
+                        {
+                            fld2.text = "World";
+                            PortLog.Stage("MENUFIX filled default name 'World'");
+                        }
+                    }
+                    catch (Exception e) { PortLog.Stage("MENUFIX fill name err " + e.GetType().Name); }
                     var mi = typeof(NewGameBox).GetMethod("Button_CreateNewGame",
                         BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                     if (mi == null) { PortLog.Stage("MENUFIX CREATE method not found"); return; }
