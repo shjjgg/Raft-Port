@@ -43,6 +43,12 @@ def one(level):
     code, sec = run([sys.executable, "tools/patch_scene_materials.py",
                      "--scene", str(d / f"{level}.unity"), "--refs", str(d / "refs_intended.json")], log)
     steps["patch"] = {"code": code, "s": sec}
+    # GO 段必须在所有写 YAML 的步骤之后跑：gen_scene_yaml 写出的 GameObject 段是
+    # UnityPy 的简化老格式（m_Tag / 缺 serializedVersion），Unity 2021 导入时会把
+    # m_Name 读空。这一步把它重写成标准格式，幂等。
+    code, sec = run([sys.executable, "tools/fix_go_sections.py",
+                     str(d / f"{level}.unity")], log)
+    steps["go_fix"] = {"code": code, "s": sec}
     steps["done"] = all(v.get("code") == 0 for v in steps.values())
     return steps
 
