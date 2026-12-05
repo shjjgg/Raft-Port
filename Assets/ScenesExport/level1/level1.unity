@@ -118723,162 +118723,162 @@ MonoBehaviour:
   objectPools:
   - name: Plank
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: a2c7b94822526dd4380cf239e6042690, type: 3}
     initialPoolSize: 40
     canGrow: 1
   - name: Thatch
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 0a708d258c709b449a0015743797b770, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Thatch
     poolDuplicateIndex: 1
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 9c710344b38793f4a8c81364ae4aadcc, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Thatch
     poolDuplicateIndex: 2
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 78587de6ae0059144bcc7083b4819814, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Thatch
     poolDuplicateIndex: 3
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 142ad177442ee5a4fb4775476d7f2d6b, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Plastic
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 6a1cfe3defcc8944fae86b1e889ceed8, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Plastic
     poolDuplicateIndex: 1
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: b8e8b79362d50664eaaeebb92ddd4485, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Plastic
     poolDuplicateIndex: 2
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: d9f4339294a56204e9ffbb3c89646461, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Barrel
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: e74fa34a1315d854ca2556ab4689512c, type: 3}
     initialPoolSize: 10
     canGrow: 1
   - name: Box
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 2a58e8971cd6e784caec09fdc6ccbe93, type: 3}
     initialPoolSize: 5
     canGrow: 1
   - name: PufferFish_Explode
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 2a11c139cfb31154caa6f58945a3cab3, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Vulture_Land
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: f1421ff2d9eaa12409b69d8f25c952d1, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Vulture_PullStone
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 9c2be93143bbaa74eacaea9c9bc8c47a, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Vulture_StoneBreak
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 0129de44a0f0ebf43b5fe40a412da0c9, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Vulture_StoneBreakHead
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 676717719df270c4096e7018be162efa, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: WaterSplash_Player
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 3e28d5292a98d6e4bae366058f855836, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: WaterPlant
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: e785f13a3e1e0ef41941d64cd7040754, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: ReefPick
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 7c9d6058470429944a2e09564880015c, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: WaterSplash_Paddle
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 8d70bb62767f8c84b8690b44d06c9225, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: WaterSplash_Hook
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: c78df382451c49d4fb96f8d6be912e7c, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: WaterSplash_Hook_Pulling
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 734a576dde9ffbe498aebbaec4e02001, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: WaterSplash_Shark
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: e1952de9496d58b48b30c12007e117ee, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Blood_Roach
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 32dd959e8cec3a941b6e192bea9967c1, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: HyenaBoss
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: e895baf1a59edcf4187732cc28f63113, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Blood_Spear
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 1725cf9b3cd86be41b4d4647d9896291, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Particle_DamageDeflect
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 648f28c1c75dc26499048a1a74f1d37e, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: BotHit
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: c02d22ab228d7bc4c8d9e2afef1f8ed0, type: 3}
     initialPoolSize: 1
     canGrow: 1
   - name: Particle_ProjectileHit
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 2fd2b4f33bf56a2428aeaf94be47ae5e, type: 3}
     initialPoolSize: 3
     canGrow: 1
   - name: Particle_TreeBreak
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 9865e1d07945f6248a7997e462f5ef58, type: 3}
     initialPoolSize: 3
     canGrow: 1
   - name: FoundationCollider
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 49bea6ef228deda45b788ffcc4f4640b, type: 3}
     initialPoolSize: 20
     canGrow: 1
   - name: Ocean_Event
     poolDuplicateIndex: 0
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 1232fd607eab27343934c54674ef4b9b, type: 3}
     initialPoolSize: 2
     canGrow: 1
   - name: Ocean_Event
     poolDuplicateIndex: 1
-    objectPrefab: {fileID: 0}
+    objectPrefab: {fileID: 100100000, guid: 4770db0c31b602a4badf2cbfc7e4b446, type: 3}
     initialPoolSize: 2
     canGrow: 1
 --- !u!114 &9058

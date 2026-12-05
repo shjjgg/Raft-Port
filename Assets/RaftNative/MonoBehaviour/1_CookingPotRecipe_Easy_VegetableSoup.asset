@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d536c48cdc0a5128ca96feae7e7a007c, type: 3}
+  m_Name: 1_CookingPotRecipe_Easy_VegetableSoup
+  m_EditorClassIdentifier:
+  recipeType: 0
+  recipeIndex: 1
+  result: {fileID: 11400000, guid: 3067f7bb777644b4483d452619d7e734, type: 2}
+  isBuff: 0
+  portions: 1
+  cookTime: 60
+  recipeCost:
+  - items:
+    - {fileID: 11400000, guid: 4bd920d569a7dff41a10ef3856c0e9aa, type: 2}
+    - {fileID: 11400000, guid: 6bab03c4a28332944934b712f71a2214, type: 2}
+    amount: 4

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d536c48cdc0a5128ca96feae7e7a007c, type: 3}
+  m_Name: 11_CookingPotRecipe_Easy_SimpleFishStew
+  m_EditorClassIdentifier:
+  recipeType: 0
+  recipeIndex: 11
+  result: {fileID: 11400000, guid: 11d0b64905d27824cb9a174d7a810748, type: 2}
+  isBuff: 0
+  portions: 1
+  cookTime: 60
+  recipeCost:
+  - items:
+    - {fileID: 11400000, guid: 4bd920d569a7dff41a10ef3856c0e9aa, type: 2}
+    - {fileID: 11400000, guid: 6bab03c4a28332944934b712f71a2214, type: 2}
+    amount: 2
+  - items:
+    - {fileID: 11400000, guid: e1e1a74c9eb516b489449491cccb4da2, type: 2}
+    - {fileID: 11400000, guid: 8cfc786a4a57fc642a7e8ec729d99697, type: 2}
+    amount: 2

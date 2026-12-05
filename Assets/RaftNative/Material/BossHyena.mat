@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BossHyena
+  m_Shader: {fileID: 4800000, guid: f1691c686b35596489a57df36e3219b7, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 0
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _Diffuse:
+        m_Texture: {fileID: 2800000, guid: 1b3d8a8aefea26b4798e3f972a20c81e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Diffuse_Damaged:
+        m_Texture: {fileID: 2800000, guid: a9759b53fd7364242a02e57ee5385062, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Emission:
+        m_Texture: {fileID: 2800000, guid: d1913e8ab76f9a84dad704930aa8dffb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Emission_Damaged:
+        m_Texture: {fileID: 2800000, guid: c3e37b42c18cc3c44a241ec94bf1e468, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MetallicRSmoothnesA:
+        m_Texture: {fileID: 2800000, guid: 3416dcbb16ee1c3418135acffe88d562, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MetallicRSmoothnesA_Damaged:
+        m_Texture: {fileID: 2800000, guid: a3c5730aeecd1be47bfb042e38153455, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Normal:
+        m_Texture: {fileID: 2800000, guid: dd428ae04076e414e9a165b0b0a2627d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Normal_Damaged:
+        m_Texture: {fileID: 2800000, guid: f0c897e44d64c7d45aa190d0334b091d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _texcoord:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _BumpScale: 1
+      _Cutoff: 0.5
+      _Damaged_HP: 1
+      _DetailNormalMapScale: 1
+      _Dissolve: 1
+      _Dither: 1
+      _DstBlend: 0
+      _EmissionIntensity: 5
+      _GlossMapScale: 1
+      _Glossiness: 0.5
+      _GlossyReflections: 1
+      _Invulnarable_Intensity: 0
+      _Invulnarable_Speed: 2
+      _Metallic: 0
+      _Mode: 0
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _SmoothnessTextureChannel: 0
+      _Smoothness_Multiplyer: 1
+      _SpecularHighlights: 1
+      _SrcBlend: 1
+      _UVSec: 0
+      _VertexOffset_Amount: 0.0305
+      _ZWrite: 1
+      __dirty: 0
+    m_Colors:
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _Invulnarable_Color: {r: 0.80927837, g: 1, b: 0, a: 1}
+      _Invulnarable_Color2: {r: 0.9199569, g: 1, b: 0.5490196, a: 1}
+  m_BuildTextureStacks: []

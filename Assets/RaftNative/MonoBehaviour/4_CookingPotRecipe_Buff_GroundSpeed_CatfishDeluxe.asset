@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d536c48cdc0a5128ca96feae7e7a007c, type: 3}
+  m_Name: 4_CookingPotRecipe_Buff_GroundSpeed_CatfishDeluxe
+  m_EditorClassIdentifier:
+  recipeType: 0
+  recipeIndex: 4
+  result: {fileID: 11400000, guid: 47bb60a83710f3f40ba6d2e3118516b1, type: 2}
+  isBuff: 1
+  portions: 1
+  cookTime: 120
+  recipeCost:
+  - items:
+    - {fileID: 11400000, guid: 4bd920d569a7dff41a10ef3856c0e9aa, type: 2}
+    - {fileID: 11400000, guid: 6bab03c4a28332944934b712f71a2214, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: a8c1fd161a0fd1a4db5d158f0358b8de, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: 72d2befdc8b9f394296fa6eb4bb72999, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: 053f2721f800a404b8cb64b07ef5ea75, type: 2}
+    amount: 1

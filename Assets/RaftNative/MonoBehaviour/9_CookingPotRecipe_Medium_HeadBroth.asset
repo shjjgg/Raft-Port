@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d536c48cdc0a5128ca96feae7e7a007c, type: 3}
+  m_Name: 9_CookingPotRecipe_Medium_HeadBroth
+  m_EditorClassIdentifier:
+  recipeType: 0
+  recipeIndex: 9
+  result: {fileID: 11400000, guid: 9aa8b28915866bd459290ee923ad986a, type: 2}
+  isBuff: 0
+  portions: 1
+  cookTime: 90
+  recipeCost:
+  - items:
+    - {fileID: 11400000, guid: 4bd920d569a7dff41a10ef3856c0e9aa, type: 2}
+    - {fileID: 11400000, guid: 6bab03c4a28332944934b712f71a2214, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: 66f2c59b2b7aa3d428fb1c86b1703065, type: 2}
+    amount: 2
+  - items:
+    - {fileID: 11400000, guid: 30e354c569d338744830aacba7a4667d, type: 2}
+    amount: 1

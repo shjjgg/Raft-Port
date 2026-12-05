@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Deco_WoodenBathtub_Waterplane
+  m_Shader: {fileID: 4800000, guid: 4fe258203189cb44d8185eed0da7cb73, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 0
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _ElectricityTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _FoamTexture:
+        m_Texture: {fileID: 2800000, guid: 3a0ef2dce3202404cb90285edd75a352, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Normal:
+        m_Texture: {fileID: 2800000, guid: a679e366d661de045be521f21043d1cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _WarpTexture:
+        m_Texture: {fileID: 2800000, guid: 3a0ef2dce3202404cb90285edd75a352, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _texcoord:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _ChromaticAberration: 0
+      _DepthFadeDistance: 1.91
+      _DistanceFadeDistance: -0.76
+      _EdgeFadeDistance: 0.39
+      _ElectricityAmount: 0
+      _ElectricityEmissionAmount: 3
+      _ElectricityMaskTiling: 1
+      _ElectricityTiling: 1
+      _EmissionAmount: 0
+      _Falloff: 0.5
+      _Float2: 0.495
+      _FoamDistance: 0.18
+      _FoamHardness: 2.25
+      _FoamStrength: 0.902
+      _FoamTiling: 3.35
+      _Fresnel: 1
+      _FresnelPower: 3.17
+      _FresnelScale: 1.11
+      _FresnelTransparencyBias: 0.633
+      _Metallic: 0
+      _NormalStrength: 0.279
+      _NormalTiling: 0.35
+      _Opacity: 0.93
+      _OpacityMinClamp: 0.3
+      _Refraction: 1.118
+      _Smoothness: 0.951
+      _Tiling: 1
+      _TransitionDistance: 10
+      _Warp_Distance: 0.121
+      _Warp_Intensity: 0.114
+      _Warp_Tiling: 0.59
+      _WorldPosition0_UV1: 1
+      __dirty: 0
+    m_Colors:
+      _Color: {r: 0.094339214, g: 0.2927169, b: 0.37735808, a: 0}
+      _ColorAlpha: {r: 0.491278, g: 0.76392466, b: 0.9056604, a: 1}
+      _ElectricityColor: {r: 1, g: 1, b: 1, a: 0}
+      _Emission: {r: 0, g: 0, b: 0, a: 0}
+      _FoamColor: {r: 1, g: 0.9412376, b: 0.8349056, a: 0}
+      _FresnelColor: {r: 0.32475927, g: 0.6815182, b: 0.7735849, a: 0}
+  m_BuildTextureStacks: []
