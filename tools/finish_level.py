@@ -58,6 +58,8 @@ def one(level):
     if level == "level0":
         code, sec = run([sys.executable, "tools/apply_l0_font.py", str(d / f"{level}.unity")], log)
         steps["font"] = {"code": code, "s": sec}
+        code, sec = run([sys.executable, "tools/apply_l0_sprite.py", str(d / f"{level}.unity")], log)
+        steps["sprite"] = {"code": code, "s": sec}
     # level1 的外部引用：m_FileID>=2 的 PPtr（sharedassets0/1、resources）在
     # m_Script 之外全被写成 0，导致 SO_ObjectSpawner/Effect/Item_Base 全是 null。
     if level == "level1":
