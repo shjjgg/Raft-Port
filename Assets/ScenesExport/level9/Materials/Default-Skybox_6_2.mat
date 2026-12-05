@@ -19,7 +19,7 @@ Material:
   disabledInstancing: 0
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
+    m_TexEnvs: {}
     m_Ints: []
     m_Floats:
     - _AtmosphereThickness: 1.0

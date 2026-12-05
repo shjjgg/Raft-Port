@@ -150,7 +150,7 @@ SubShader
 		t5 = t2.y * (float3(t27.x, t27.y, 1 - t3) * ((t19 * (_Azure_Pi14 * _pad_cb0[8].xyz) * _pad_cb0[12].xyz * t2.y + t18) / t20 * _Azure_Scattering));
 		}
         	float t28 = t3 * saturate(1000 * t0.y);
-        	float4 t29;
+        	float3 t29;
         	float2 t30;
         	if (_pad_cb0[5].x < 25) {
         		float3 t31 = float3(pow(_pad_cb0[16].xyz, 2.20000005));
