@@ -1,0 +1,42 @@
+using System;
+
+[Serializable]
+public enum HapticEvent
+{
+	SharkBitesRaft_0 = 0,
+	SharkBitesRaft_1 = 1,
+	SharkBitesRaft_2 = 2,
+	SharkBitesRaft_3 = 3,
+	SharkBitesRaft_4 = 4,
+	TakeDamage = 5,
+	FishOnHook = 6,
+	DamageEnemy = 7,
+	Hit = 8,
+	Hungry = 9,
+	Thirsty = 10,
+	Drowning = 11,
+	LowAir = 12,
+	Zipline = 13,
+	VasagatanBomb = 14,
+	BalboaBridge = 15,
+	CaravanRocket = 16,
+	VarunaBossSmashWall = 17,
+	VarunaBossRumble = 18,
+	UtopiaHookLaunch = 19,
+	TangaroaLidOpen = 20,
+	ContainerDropped = 21,
+	TangaroaDoor = 22,
+	TangaroaCockpitLaunch = 23,
+	IceBreak = 24,
+	SeleneDoor = 25,
+	ReactorError = 26,
+	Snowmobile = 27,
+	AlfaLand = 28,
+	Dynamite_0 = 29,
+	Dynamite_1 = 30,
+	Dynamite_2 = 31,
+	HookHit = 32,
+	Splash = 33,
+	Build = 34,
+	Rumble = 35
+}

@@ -1,0 +1,9 @@
+public enum FuelValue_FiltrationType
+{
+	FV_WATERTANK = 0,
+	FV_MOTORTANK = 1,
+	FV_FUELTANK = 2,
+	FV_COMPOSTHONEYTANK = 3,
+	FV_COMPOSTCOMPOSTTANK = 4,
+	FV_RECYCLER = 5
+}

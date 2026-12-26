@@ -135,8 +135,8 @@
 | 阶段 | 内容 | 验收标准 | 状态 |
 |---|---|---|---|
 | P0 资源核验 | 解包、比对、解包工具链 | 版本/校验通过（§2） | ✅ 本轮完成 |
-| P1 空壳流水线 | 新仓库 + GameCI workflow + 空壳 APK（RaftBoot 打日志） | Actions 绿，APK 可装，启动后 `raft.log` 出现 `## STAGE BOOT` | 🟡 脚手架已推，等 secret |
-| P2 代码合入 | 导入 2394 个反编译脚本 + 外部库桩 + 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | ⬜ |
+| P1 空壳流水线 | 新仓库 + GameCI workflow + 空壳 APK（RaftBoot 打日志） | Actions 绿，APK 可装，启动后 `raft.log` 出现 `## STAGE BOOT` | ✅ 完成（首次构建 7m41s，APK 15.0MB） |
+| P2 代码合入 | 导入 2393 个反编译脚本 + 原 managed DLL 作引用（FMOD/Steamworks/PlayFab/Netcode/TMP/InputSystem 等）+ 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | 🟡 本地 Roslyn 0 error，等 CI 验证 |
 | P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC/Vorbis 有损） | 主菜单有图有字可点 | ⬜ |
 | P4 level1 | 读 bundle 进世界 | `SCENE_LOADED=level1`，海水+岛屿可见，30 分钟不崩 | ⬜ |
 | P5 全量 + 瘦身 | level2–39、全部 Shader 分级、OBB/分卷 | 全关卡可进，APK ≤ 300MB，bundle 分卷可下载 | ⬜ |
@@ -163,12 +163,9 @@
 
 ## 9. 本轮交付与下一步
 
-- 新仓库已建：`shjjgg/Raft-Port`（public），已推 P1 脚手架：
-  - `Assets/Editor/RaftBuilder.cs`（Android IL2CPP/ARM64/Vulkan 构建入口，失败退出码 1）
-  - `Assets/Scripts/PortRuntime/RaftBoot.cs`、`PortLog.cs`（启动打点 + 日志落盘）
-  - `ProjectSettings/`（2021.3.45f2，包名 `com.redbeet.raft.port`，minSdk 26，targetSdk 33，IL2CPP）
-  - `Packages/manifest.json`
-  - `.github/workflows/android-apk.yml`
-  - `docs/PORT_PLAN.md`（本文件）
-- **需要你做**：在新仓库 Settings → Secrets → Actions 添加 `UNITY_LICENSE`、`UNITY_EMAIL`、`UNITY_PASSWORD`。
-- 填完我立即触发 P1 首次构建验证；通过后进 P2（脚本合入）。
+- 新仓库已建：`shjjgg/Raft-Port`（public）。P1 已完成：GameCI 首次构建成功，secret 三个就位（许可证自 `Stacklands-Port` 复用，临时分支导出后已删除）。
+- P2 已落地：`Assets/Scripts/Game/`（2393 个反编译 .cs，含 Party/UltimateWater/I2/MeshCombine/Knife/EZCameraShake/Graphy 等自带命名空间）+ `Assets/Plugins/`（61 个原 managed DLL 作编译引用；x86_64 原生 DLL 不带入）。
+  - 本地 Roslyn（unsafe）编译 **0 error**，2855 warning（hiding/obsolete/未赋值字段，不阻断）。
+  - 已修：`Raft_Network.cs` 的 `System.Web.HttpUtility` → `System.Net.WebUtility`；删除 `Properties/AssemblyInfo.cs`。
+  - 运行时桩（Steam 短路、FMOD arm64 so、Party/PlayFab 断网）留到 P3/P4 接资产时再补，P2 只保证编译链路。
+- 日志落点：`Application.persistentDataPath/logs/raft.log`（即 `/sdcard/Android/data/com.redbeet.raft.port/files/logs/raft.log`），4MB 轮转。

@@ -1,0 +1,25 @@
+internal enum LandmarkItemType
+{
+	Carry = 0,
+	ChallengePipe = 1,
+	CharacterUnlock = 2,
+	ClawChallenge = 3,
+	ComputerChallenge = 4,
+	Container = 5,
+	Elevator = 6,
+	JusticeScale = 7,
+	Keypad = 8,
+	PickupItem = 9,
+	QuestEvent = 10,
+	QuestEventOneWay = 11,
+	SeleneFight = 12,
+	SnowmobileShed = 13,
+	StarChallenge = 14,
+	TangaroaCockpitLaunch = 15,
+	TradingPost = 16,
+	VendingMachine = 17,
+	WaterLoggedHatch = 18,
+	WaterWell = 19,
+	AchievementUnlocker = 20,
+	Normal = 21
+}
