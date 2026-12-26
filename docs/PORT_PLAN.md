@@ -137,7 +137,7 @@
 | P0 资源核验 | 解包、比对、解包工具链 | 版本/校验通过（§2） | ✅ 本轮完成 |
 | P1 空壳流水线 | 新仓库 + GameCI workflow + 空壳 APK（RaftBoot 打日志） | Actions 绿，APK 可装，启动后 `raft.log` 出现 `## STAGE BOOT` | ✅ 完成（首次构建 7m41s，APK 15.0MB） |
 | P2 代码合入 | 导入 2393 个反编译脚本 + 原 managed DLL 作引用（FMOD/Steamworks/PlayFab/Netcode/TMP/InputSystem 等）+ 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | ✅ 完成（run 51964116354，CI 0 error/3 warning，APK 34.4MB，il2cpp.so 65MB，metadata 13MB） |
-| P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC 有损） | 主菜单有图有字可点 | ⏳ 进行中（见 §10） |
+| P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC 有损） | 主菜单有图有字可点 | ⏳ core bundle 已产出（见 §10），待 P4 读入验证 |
 | P4 level1 | 读 bundle 进世界 | `SCENE_LOADED=level1`，海水+岛屿可见，30 分钟不崩 | ⬜ |
 | P5 全量 + 瘦身 | level2–39、全部 Shader 分级、OBB/分卷 | 全关卡可进，APK ≤ 300MB，bundle 分卷可下载 | ⬜ |
 
@@ -205,3 +205,9 @@
   这类资产共 88 个（全是 `I2.Loc.LocalizeTarget_UnityUI_Text` 的 ScriptableObject 实例），`mTarget` 指向 `MainMenuScene.unity` 里的 UI Text。
 - 修法：`tools/fix_scene_ref_monobehaviours.py` 把 88 个资产的 `mTarget` 改 `{fileID: 0}`；运行时 I2 `LocalizeTarget<T>.IsValid()` 会 `GetComponent<T>()` 自动重绑，行为不变。
 - 资产分卷已重打包并覆盖上传到 Release `assets-v1`（part-aa 524,288,000 / part-ab 410,491,541），重新触发 bundle 构建。
+
+### bundle 首次成功（2026-12-27，run 51983422398 · commit 91e7568）
+- Build 步骤：激活 40s → 工程导入 ~8min（1114 贴图 ASTC 6x6 + 344 动画）→ `BuildAssetBundles` 3m13s → exit 0。
+- 产物：`build/Android/bundles/raft_core.bundle` **610,301,736 字节**（582MB）+ `.manifest`（38KB）+ `Evidence/bundle_report.json`（`{"name":"raft_core.bundle","size":610301736,"deps":[]}`），artifact `raft-core-bundle`（580MB）。
+- 日志中 `BuildReporting::LogRecordedErrorsToConsole` 记录到若干 `NullReferenceException`（Bundle 构建内记录型错误，不阻断产出）；后续进 P4 读入时按缺失/粉红材质逐项修。
+- 下一步（P4）：APK 端把 `raft_core.bundle` 作为 OBB/外置资产下载（不进 APK，APK 保持 ~152MB）；`RaftBoot`/`SceneLoader` 从 bundle 载入 `MainMenuScene` 并做 `SCENE_LOADED=MainMenu` 日志打点。
