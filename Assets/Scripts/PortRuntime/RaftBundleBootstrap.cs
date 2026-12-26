@@ -24,7 +24,8 @@ namespace RaftPort
         // 按顺序尝试：CDN 优先、GitHub Release 回退（可在构建前替换为可用链接）
         public static readonly string[] BundleUrls =
         {
-            "https://github.com/shjjgg/Raft-Port/releases/download/bundles-v1/raft_core.bundle",
+            "https://aka.doubaocdn.com/s/rHKnEklNm0", // 国内 CDN（FileBatchUpload）
+            "https://github.com/shjjgg/Raft-Port/releases/download/bundles-v1/raft_core.bundle", // GitHub Release 回退
         };
 
         static float _lastLogTime;
@@ -151,7 +152,13 @@ namespace RaftPort
                         try
                         {
                             int code = (int)req.responseCode;
-                            if (req.result == UnityWebRequest.Result.Success || (code == 206 && have > 0))
+                            if (code == 200 && have > 0)
+                            {
+                                // 服务端忽略 Range 返回了整个文件并 append 到旧分片后面：清掉重下
+                                try { File.Delete(part); } catch { }
+                                err = "200_ignored_range_reset";
+                            }
+                            else if (req.result == UnityWebRequest.Result.Success || (code == 206 && have > 0))
                             {
                                 long cur = File.Exists(part) ? new FileInfo(part).Length : 0;
                                 if (cur == BundleSize)
