@@ -66,6 +66,8 @@ jobs:
           unityVersion: ${{ env.UNITY_VERSION }}
           targetPlatform: Android
           buildMethod: RaftPort.EditorTools.RaftBuilder.Build
+          # StreamingAssets 由 audio-v1 Release 拉取（工作树变脏），跳过 Semantic 版本校验；versionName/Code 由 RaftBuilder 设定
+          versioning: None
           androidExportType: androidPackage
           buildsPath: build
           buildName: Raft
