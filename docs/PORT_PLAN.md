@@ -196,3 +196,12 @@
 - 镜像 `unityci/editor:ubuntu-2021.3.45f2-android-3` 内：从 `UNITY_LICENSE` 提取序列号 → `unity-editor -serial … -projectPath /tmp/BlankProject` 激活 → `Unity -batchmode -nographics -projectPath … -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore`（`timeout 5400`，日志 `tail -F` 实时流出）。
 - 产物：`build/Android/bundles/raft_core.bundle` + `Evidence/bundle_report.json` → artifact `raft-core-bundle`。
 - 状态：run 51976011070（commit 9d95920）构建中（ASTC 压缩 1114 张贴图耗时较长）。
+
+### bundle 卡死根因与修复（2026-12-27）
+- 现象：run 51976011070 的 Build 步骤 46 分钟不出结果，实时日志已涨到 ~490MB。
+- 读进行中日志的方法：`gh api repos/<o>/<r>/actions/jobs/<job_id>/logs -H "Range: bytes=<off>-<end>"`。
+- 根因：Unity 2021.3 导入 `Assets/MonoBehaviour/MonoBehaviour_102.asset` 时进入死循环：
+  `NativeFormatImporter::EndImport → PersistentManager::ReadAndActivateObjectThreaded → "Do not use ReadObjectThreaded on scene objects!"`
+  这类资产共 88 个（全是 `I2.Loc.LocalizeTarget_UnityUI_Text` 的 ScriptableObject 实例），`mTarget` 指向 `MainMenuScene.unity` 里的 UI Text。
+- 修法：`tools/fix_scene_ref_monobehaviours.py` 把 88 个资产的 `mTarget` 改 `{fileID: 0}`；运行时 I2 `LocalizeTarget<T>.IsValid()` 会 `GetComponent<T>()` 自动重绑，行为不变。
+- 资产分卷已重打包并覆盖上传到 Release `assets-v1`（part-aa 524,288,000 / part-ab 410,491,541），重新触发 bundle 构建。
