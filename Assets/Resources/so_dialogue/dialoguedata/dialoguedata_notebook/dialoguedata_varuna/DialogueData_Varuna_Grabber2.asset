@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Varuna_Grabber2
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 2bf0e9c83587aeb458f84e9cc4020441, type: 2}
+  - {fileID: 11400000, guid: 3b982806c82497446800bb4d0ef615b4, type: 2}
+  - {fileID: 11400000, guid: df9d66da96a14554a9020ec2fa1a4871, type: 2}
+  - {fileID: 11400000, guid: 597aa9b40f5152740ac893ae3623bc4e, type: 2}
+  totalVoiceLineDuration: 23.858002

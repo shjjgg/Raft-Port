@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d536c48cdc0a5128ca96feae7e7a007c, type: 3}
+  m_Name: 3_CookingPotRecipe_Buff_Oxygen_SalmonSalad
+  m_EditorClassIdentifier:
+  recipeType: 0
+  recipeIndex: 3
+  result: {fileID: 11400000, guid: 556fef06cd230ea4d843e97673549985, type: 2}
+  isBuff: 1
+  portions: 1
+  cookTime: 120
+  recipeCost:
+  - items:
+    - {fileID: 11400000, guid: bd4e21473a3492047b91339f495d6c94, type: 2}
+    - {fileID: 11400000, guid: a277adab766798745a1492677ae6de30, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: f560a5d10cfbf7646a20fc7cd2800f53, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: db9db76b3ec07ec4385d4046753058f9, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: 2c9804dd189f1b64b947be9788e3dc46, type: 2}
+    amount: 1

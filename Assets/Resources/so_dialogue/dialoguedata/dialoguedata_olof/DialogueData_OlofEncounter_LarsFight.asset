@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_OlofEncounter_LarsFight
+  m_EditorClassIdentifier:
+  priority: 2
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 3
+  voiceLines:
+  - {fileID: 11400000, guid: 32e460a6021171140bf7359e5c305103, type: 2}
+  - {fileID: 11400000, guid: 56846d6425a759e4786ca8ac13864de5, type: 2}
+  - {fileID: 11400000, guid: 3ceff8fecacff9b4386e632746f72e05, type: 2}
+  - {fileID: 11400000, guid: 929451fd8b8a5de448becfa4d735005d, type: 2}
+  - {fileID: 11400000, guid: b1f77719ed9ea524bb3abf48c328b22b, type: 2}
+  - {fileID: 11400000, guid: e594fa02404703b4b8d88650e7811b63, type: 2}
+  - {fileID: 11400000, guid: 5197b99de8179474a94c6bf6c7a9f864, type: 2}
+  - {fileID: 11400000, guid: 360d1a809fe391d44b85fc231dc8d449, type: 2}
+  - {fileID: 11400000, guid: 6320d9b9b2d6a5b4982b9113b49225c7, type: 2}
+  - {fileID: 11400000, guid: 37a5ef09a9758de47ae01bb20dc3095c, type: 2}
+  - {fileID: 11400000, guid: 2bb1bfd94fb6c5d4db1c974b4d8bd4d0, type: 2}
+  - {fileID: 11400000, guid: afb8cf757db69d84c92e84eff6c41a27, type: 2}
+  - {fileID: 11400000, guid: e495ca1e10ed6ff44af48bcff3a831e2, type: 2}
+  - {fileID: 11400000, guid: 31f6e6211bdf9874f8c573ccb4d2e1d3, type: 2}
+  - {fileID: 11400000, guid: 47d5a0c5f5c21084b85e46e599ba0bc4, type: 2}
+  - {fileID: 11400000, guid: b127114586eac4c499c87c51648bf8fe, type: 2}
+  totalVoiceLineDuration: 56.690002

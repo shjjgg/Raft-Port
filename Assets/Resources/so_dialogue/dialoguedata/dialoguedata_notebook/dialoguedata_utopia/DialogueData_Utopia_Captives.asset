@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Utopia_Captives
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 0825cd49d1979e349b1360696a717c5d, type: 2}
+  - {fileID: 11400000, guid: ba97ff5e93e711e44803f6980c1adac7, type: 2}
+  - {fileID: 11400000, guid: 205bf809489d0b04487a2581339eb0e4, type: 2}
+  - {fileID: 11400000, guid: 02ebe4b5613c944409eb2a57e42cba9b, type: 2}
+  - {fileID: 11400000, guid: e503910d419d1524b9c18937ed9e84a2, type: 2}
+  - {fileID: 11400000, guid: 73fc74c12b8159e45be212a2bdb46b6f, type: 2}
+  totalVoiceLineDuration: 28.734

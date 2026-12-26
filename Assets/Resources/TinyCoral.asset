@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90df2f987f18ae1393e4ee8350ce4e4e, type: 3}
+  m_Name: TinyCoral
+  m_EditorClassIdentifier:
+  prefabs:
+  - {fileID: 4724804207875695, guid: 695005444a2d2b44e8f599a020a64f16, type: 2}
+  paintParentName: TinyCoral
+  followTerrain: 1
+  terrainOffset: 0
+  minDistanceCheck: 1
+  minRotation: {x: -5, y: 0, z: -5}
+  maxRotation: {x: 5, y: 365, z: 5}
+  minScale: 1.124875
+  maxScale: 1.624375
+  paintParent: {fileID: 0}
+  tmpName: TinyCoral
+  ghostScale: 1
+  ghostEuler: {x: 0, y: 0, z: 0}
+  brushRadius: 0
+  paintedObjects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Tangaroa_Ruben5
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 20e556a0d67ec6941ad1436cc22b6d00, type: 2}
+  - {fileID: 11400000, guid: 6e90ded2d62ef1c41b2d4b69c5e0ce3f, type: 2}
+  - {fileID: 11400000, guid: 52f03721d6630f040aa9e5aad7842596, type: 2}
+  - {fileID: 11400000, guid: b40aa5b3ca9690944af16f916f537cdb, type: 2}
+  - {fileID: 11400000, guid: b3e04932531a44a4b83e9f5eef530fd1, type: 2}
+  - {fileID: 11400000, guid: 86cbb7d19f08eac4ebc22b07b85c0e18, type: 2}
+  - {fileID: 11400000, guid: 674a65e3421e1c448ad110dd8735f5a2, type: 2}
+  - {fileID: 11400000, guid: e4eae20d72e5a1248b76d41f63f91ce8, type: 2}
+  - {fileID: 11400000, guid: 90e091dc2ef8f8c42990b0294d223d24, type: 2}
+  totalVoiceLineDuration: 39.078003

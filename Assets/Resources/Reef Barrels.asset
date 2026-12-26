@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90df2f987f18ae1393e4ee8350ce4e4e, type: 3}
+  m_Name: Reef Barrels
+  m_EditorClassIdentifier:
+  prefabs:
+  - {fileID: 4618682377417806, guid: 140b552647790d444a3bfd0d4ed2adf7, type: 2}
+  - {fileID: 4618682377417806, guid: d5c6c6ec483913345aab32402d32126d, type: 2}
+  - {fileID: 4618682377417806, guid: f72a181d8b29db34aa2b3497fe37ba6f, type: 2}
+  - {fileID: 4618682377417806, guid: b609c8e0ff2c47a4ab3cfa2df371d63b, type: 2}
+  - {fileID: 4618682377417806, guid: 14994e955c2529b489f04db79bf74502, type: 2}
+  paintParentName: Barrel Reef
+  followTerrain: 0
+  terrainOffset: 0.07
+  minDistanceCheck: 0.1
+  minRotation: {x: 0, y: 0, z: 0}
+  maxRotation: {x: 360, y: 360, z: 360}
+  minScale: 1
+  maxScale: 1.2913749
+  paintParent: {fileID: 0}
+  tmpName: Reef Barrels
+  ghostScale: 1.1293
+  ghostEuler: {x: -105, y: 390, z: 0}
+  brushRadius: 0.22
+  paintedObjects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

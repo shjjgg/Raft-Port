@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461ee0e252fb127380d774bcc5e4b466, type: 3}
+  m_Name: SO_TradingPost_Sellable_6_TrophyFish_T3_Pentapus_0
+  m_EditorClassIdentifier:
+  sortingOrder: 6
+  sellableItem: {fileID: 11400000, guid: 726b3c06ede16c448a796aaad2c6e06a, type: 2}
+  reputationReward: 0
+  reward:
+    item: {fileID: 11400000, guid: 7c25dc30d53f975498da032afa8d79d3, type: 2}
+    amount: 2

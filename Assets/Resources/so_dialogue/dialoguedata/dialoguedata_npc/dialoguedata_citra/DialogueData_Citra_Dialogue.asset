@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Citra_Dialogue
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: b137a897650b67c44908ad691ef32466, type: 2}
+  - {fileID: 11400000, guid: ce9b62c50d94cff4d9a495791938b4f5, type: 2}
+  - {fileID: 11400000, guid: 87dd187c1eb5b3a449c25f9cbe40d367, type: 2}
+  - {fileID: 11400000, guid: 9140a5d3154e7c34aa5045bb3f1cd185, type: 2}
+  - {fileID: 11400000, guid: ba735933824d02b41a6325f6fed2ce8f, type: 2}
+  totalVoiceLineDuration: 14.016002

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Caravan_RaftTownArticle
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 7ac0037068f64964eab4a816953c13a6, type: 2}
+  - {fileID: 11400000, guid: 70ed3520b895e3d4799314dcb5f91249, type: 2}
+  - {fileID: 11400000, guid: 01c5f2042c114e949bfec5bc4852685e, type: 2}
+  - {fileID: 11400000, guid: 73776338b7a60054695d161d11aa39f8, type: 2}
+  - {fileID: 11400000, guid: e2c5a68f7945cc94297fe96bbb5dc939, type: 2}
+  - {fileID: 11400000, guid: de168ecf643c90b4d9d09d73c11e2c0b, type: 2}
+  - {fileID: 11400000, guid: 605bd21a8b721864c84db330a6ae03f9, type: 2}
+  - {fileID: 11400000, guid: 5014755919b60f54e87f3380217548e2, type: 2}
+  totalVoiceLineDuration: 49.593002

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Zayana_Dialogue
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 2af65a99c08c36f49a44acc386fbf37c, type: 2}
+  - {fileID: 11400000, guid: 34834ba9cd1b30b4ba00b00b0e5f51bb, type: 2}
+  - {fileID: 11400000, guid: 261ac189d92a35347ad9fe5e02adf8ec, type: 2}
+  - {fileID: 11400000, guid: fbb6ac3359c02914fb7ba7d9f93b04df, type: 2}
+  totalVoiceLineDuration: 6.7760005

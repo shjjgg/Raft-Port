@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_OlofEncounter_OlofFinal
+  m_EditorClassIdentifier:
+  priority: 2
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 0
+  voiceLines:
+  - {fileID: 11400000, guid: 38bc89d44c4581c4b8542948aad7c5ec, type: 2}
+  - {fileID: 11400000, guid: ee24239e7141af34a9d92320632638c5, type: 2}
+  - {fileID: 11400000, guid: 23c13effe581c234a8cae29ad78fa1bb, type: 2}
+  - {fileID: 11400000, guid: 381db100d78d76f4a9f7f95482f9ba8c, type: 2}
+  - {fileID: 11400000, guid: 37d9f0b3c43ebfd468c1e64a61bd95ef, type: 2}
+  - {fileID: 11400000, guid: d16720e8790f817488d532faecf32b3f, type: 2}
+  totalVoiceLineDuration: 16.98

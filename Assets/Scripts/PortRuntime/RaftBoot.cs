@@ -35,6 +35,10 @@ namespace RaftPort
             {
                 try { PortLog.Error("UNHANDLED " + e.ExceptionObject); } catch { }
             };
+
+            // P4：外置 bundle 引导（检查/下载 raft_core.bundle → 载入 MainMenuScene）
+            try { gameObject.AddComponent<RaftBundleBootstrap>(); }
+            catch (Exception e) { PortLog.Error("BOOTSTRAP_ADD_FAIL " + e); }
         }
 
         void Update()

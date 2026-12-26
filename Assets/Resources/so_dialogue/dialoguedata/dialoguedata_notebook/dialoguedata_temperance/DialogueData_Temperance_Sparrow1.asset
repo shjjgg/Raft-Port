@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Temperance_Sparrow1
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 62b84fea9b0b2bc49ac4a27222afbdb6, type: 2}
+  - {fileID: 11400000, guid: 87a7ba7a1eb4df743b97e3e92b520587, type: 2}
+  - {fileID: 11400000, guid: e3d9637691fae7a41ac0847925ad56af, type: 2}
+  - {fileID: 11400000, guid: c55743b131c11a840bd6cba9aa24adcf, type: 2}
+  - {fileID: 11400000, guid: e8137da587e6f7844a73840f9c43f820, type: 2}
+  - {fileID: 11400000, guid: afb21d935ca3c9a4ca215d27edd9da69, type: 2}
+  totalVoiceLineDuration: 38.543003

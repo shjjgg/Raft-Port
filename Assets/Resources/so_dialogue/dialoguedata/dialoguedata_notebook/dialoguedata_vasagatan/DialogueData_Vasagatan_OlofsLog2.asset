@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Vasagatan_OlofsLog2
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: d62ce751bd6f2dc4bbb5f93c3a560284, type: 2}
+  - {fileID: 11400000, guid: a1804a10768258d41a103d4c0b7be6fc, type: 2}
+  - {fileID: 11400000, guid: 8224ae724f3411a48a62130f4c649fff, type: 2}
+  - {fileID: 11400000, guid: a8b8ec887e2595241865fea23fad6c10, type: 2}
+  - {fileID: 11400000, guid: c4c87b7a5f360db439d9f939acd5afd4, type: 2}
+  totalVoiceLineDuration: 28.422

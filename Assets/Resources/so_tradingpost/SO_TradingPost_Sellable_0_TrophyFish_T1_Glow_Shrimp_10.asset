@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461ee0e252fb127380d774bcc5e4b466, type: 3}
+  m_Name: SO_TradingPost_Sellable_0_TrophyFish_T1_Glow_Shrimp_10
+  m_EditorClassIdentifier:
+  sortingOrder: 0
+  sellableItem: {fileID: 11400000, guid: d2181ed00e351ec4bad31701b69e25e6, type: 2}
+  reputationReward: 10
+  reward:
+    item: {fileID: 11400000, guid: 7c25dc30d53f975498da032afa8d79d3, type: 2}
+    amount: 1

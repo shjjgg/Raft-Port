@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b275b9853de0fe667f530c0a7f8f3b6, type: 3}
+  m_Name: CraftingCategoryOrder_FoodWater
+  m_EditorClassIdentifier:
+  craftingCategory: 6
+  itemsInOrder:
+  - {fileID: 11400000, guid: 960397e8b80a2424bb71271ecb171658, type: 2}
+  - {fileID: 11400000, guid: 55b19f2f1a5efd140accffaf30b045e5, type: 2}
+  - {fileID: 11400000, guid: 83bf9bc334bfb274b932a5b9ea2799f8, type: 2}
+  - {fileID: 11400000, guid: bb245c89f5aac974c9195f01acf40508, type: 2}
+  - {fileID: 11400000, guid: ca896811762ed4e41969ec0aacddaec8, type: 2}
+  - {fileID: 11400000, guid: bb8b097f17d74c9428df10653e3abfd4, type: 2}
+  - {fileID: 11400000, guid: 14413b253da5e3c46ba9f367020da227, type: 2}
+  - {fileID: 11400000, guid: 5b0166cd2f7145d4cb48ad955afae066, type: 2}
+  - {fileID: 11400000, guid: d06a2557e3f7e3f44b871bc1240d004e, type: 2}
+  - {fileID: 11400000, guid: 722e54e234bc8024abdb14aa86eceb01, type: 2}

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb8da9e2344c4c4400f0ae1487c88d4, type: 3}
+  m_Name: Character_Scientist
+  m_EditorClassIdentifier:
+  index: 5
+  displayName: Shogo
+  sprite: {fileID: 21300000, guid: 0e6a0277ad8c6fc48836f2fba11f3a0f, type: 2}
+  modelPrefab: {fileID: 114228214996573471, guid: da8620facb2ee7c449c60ea272ce33ad, type: 2}

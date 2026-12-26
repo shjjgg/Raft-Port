@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Tangaroa_GardenerDiary
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 2003ded89c17a50459a4ed9f051f92c1, type: 2}
+  - {fileID: 11400000, guid: ec225b66900becd49bd392dcb830bb81, type: 2}
+  - {fileID: 11400000, guid: bc8ce731d97737547ab749a317ef5686, type: 2}
+  - {fileID: 11400000, guid: 5f2c14a2f86a6f142b63309721d68ae5, type: 2}
+  - {fileID: 11400000, guid: 569dde2894a1f944d88e99208e0a423a, type: 2}
+  totalVoiceLineDuration: 29.658

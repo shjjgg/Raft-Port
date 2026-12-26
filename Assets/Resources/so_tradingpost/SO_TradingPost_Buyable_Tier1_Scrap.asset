@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349708fb3af5bfc5c435664a18db0daa, type: 3}
+  m_Name: SO_TradingPost_Buyable_Tier1_Scrap
+  m_EditorClassIdentifier:
+  sortingOrder: 3
+  startStock: 3
+  tier: 0
+  reward:
+    item: {fileID: 11400000, guid: c2ee4091948332043a8a9bda10220da3, type: 2}
+    amount: 5
+  cost:
+  - item: {fileID: 11400000, guid: 1a7132940d817c74a8dc54a54cc8b28e, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 7c25dc30d53f975498da032afa8d79d3, type: 2}
+    amount: 1

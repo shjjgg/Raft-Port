@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e78b5f13690fb31207c62a6300fb49, type: 3}
+  m_Name: VL_DettoDialogue_10_3
+  m_EditorClassIdentifier:
+  localizationTerm: Story/Utopia/Voiceline/DettoDialogue10_3
+  endDelay: 0
+  duration: 2.0730002
+  eventRef:
+    Guid:
+      Data1: -1147916760
+      Data2: 1253144263
+      Data3: -1440389989
+      Data4: -18860874
+  eventKey: Eng_Utopia_DettoDialogue10_3

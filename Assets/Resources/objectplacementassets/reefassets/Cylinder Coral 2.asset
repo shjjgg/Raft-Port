@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbc0647297d182dfdf6e1316523bff28, type: 3}
+  m_Name: Cylinder Coral 2
+  m_EditorClassIdentifier:
+  sortingOrder: 10
+  assetName: Cylinder Coral 2
+  tmpAssetName: Cylinder Coral 2
+  parentName: Decoration Coral
+  prefabs: []
+  alignToNormal: 0
+  offsetFromSurface: 0
+  randomizePrefab: 0
+  defaultPrefab: {fileID: 1709254077376921, guid: f5727817c384b524b8c19677cb64ee65, type: 2}
+  manipulateRotation: 1
+  minRotationOffset: {x: 0, y: 0, z: 0}
+  maxRotationOffset: {x: 0, y: 360, z: 0}
+  manipulateScale: 1
+  uniformScale: 1
+  minScale: {x: 1, y: 1, z: 1}
+  maxScale: {x: 2, y: 2, z: 2}
+  minUniformScale: 1
+  maxUniformScale: 1.3
+  Custom_YRotation: 0
+  Custom_ZRotation: 0
+  Custom_Scale: {x: 1, y: 1, z: 1}

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_OlofEncounter_ThrowBomb
+  m_EditorClassIdentifier:
+  priority: 2
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 2
+  voiceLines:
+  - {fileID: 11400000, guid: 44aa42411ff21d9479306cfe681e0775, type: 2}
+  - {fileID: 11400000, guid: 512445e4f02fc0a4a9357b3de1527625, type: 2}
+  - {fileID: 11400000, guid: 576a873d8670ff04ea7d692b035eddb2, type: 2}
+  - {fileID: 11400000, guid: f82dcc89ac138e049b809662fc54103b, type: 2}
+  - {fileID: 11400000, guid: ee5daeca438cb734785eb148f1d56c5a, type: 2}
+  - {fileID: 11400000, guid: 08fb3cc46a11a89478cd09b9bb7f6bbf, type: 2}
+  - {fileID: 11400000, guid: d4be5f0ac81c6e240bbac67cad8a7f1d, type: 2}
+  - {fileID: 11400000, guid: 759e0f9497fad7b41bc907ffdcb0e206, type: 2}
+  - {fileID: 11400000, guid: dc9f3ae392850f44ab2bd30446858dc9, type: 2}
+  - {fileID: 11400000, guid: bbda5f80e13d31749becb242f093141b, type: 2}
+  - {fileID: 11400000, guid: 3d00c14ba183d084481823202a624ef3, type: 2}
+  - {fileID: 11400000, guid: 277f8d63e318a0c488a862bdd917a817, type: 2}
+  - {fileID: 11400000, guid: 06dcc24fc2b52994e806f0bdafe2b578, type: 2}
+  - {fileID: 11400000, guid: 334feb05a3b885d438905937ecb62e63, type: 2}
+  - {fileID: 11400000, guid: 849b4bf31d0532f4b9b6c7c4fceb4f09, type: 2}
+  - {fileID: 11400000, guid: bdd2c62650115c24c8253de5d4ec1655, type: 2}
+  - {fileID: 11400000, guid: 3d9c4bd989f0bd9469b4a206af3a29c6, type: 2}
+  - {fileID: 11400000, guid: 5c9f6f23dbb88b848b04b1aa2c3dfbac, type: 2}
+  totalVoiceLineDuration: 49.767006

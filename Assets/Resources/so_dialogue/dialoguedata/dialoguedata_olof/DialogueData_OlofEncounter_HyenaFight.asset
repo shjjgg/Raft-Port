@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_OlofEncounter_HyenaFight
+  m_EditorClassIdentifier:
+  priority: 2
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 2
+  voiceLines:
+  - {fileID: 11400000, guid: 75586f439fcca9148adbf8d444a9888a, type: 2}
+  - {fileID: 11400000, guid: 22dcffc8fcd57c04dbba4f7785d0e1b9, type: 2}
+  - {fileID: 11400000, guid: 14abcd51600dbab488c10c9f939edadb, type: 2}
+  - {fileID: 11400000, guid: 468e439da20dc93439c5fe34329d69ff, type: 2}
+  - {fileID: 11400000, guid: ff52b9d6a8bf2df41895ab734c010295, type: 2}
+  - {fileID: 11400000, guid: 7c5f3ebdb07749b468152cf04a1f7588, type: 2}
+  - {fileID: 11400000, guid: 4189f6fbec6ef37459387ca3f583474c, type: 2}
+  - {fileID: 11400000, guid: 72170ef53ce5c3443a7acbd9e049cea7, type: 2}
+  - {fileID: 11400000, guid: cda9897e697fe37438ddcc89b8cb389d, type: 2}
+  - {fileID: 11400000, guid: 26277e869b96389468f0e2c19b391b38, type: 2}
+  - {fileID: 11400000, guid: 1958ed16376c5bf4d8f055df194b9e39, type: 2}
+  - {fileID: 11400000, guid: 18a8effb613280041a7668b050dd4430, type: 2}
+  - {fileID: 11400000, guid: de29d32d37d4751439d28ace5538fd9f, type: 2}
+  - {fileID: 11400000, guid: 43d25d381c8632a4ab7fce90a249b3d8, type: 2}
+  - {fileID: 11400000, guid: 07a9726535bcc7b47b9891d41c28fade, type: 2}
+  - {fileID: 11400000, guid: 9923a76f64a318f45a4faab337993a58, type: 2}
+  - {fileID: 11400000, guid: 6aecb7cbae5e40441965b5e9b6c11c0c, type: 2}
+  - {fileID: 11400000, guid: 36132593fa026b9469f91a9f80757b8b, type: 2}
+  totalVoiceLineDuration: 48.922005

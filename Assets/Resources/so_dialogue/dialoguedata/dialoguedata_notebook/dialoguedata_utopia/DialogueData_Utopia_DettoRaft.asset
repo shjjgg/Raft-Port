@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Utopia_DettoRaft
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 6069a8140c3d8024c914d0ecf3fbb332, type: 2}
+  - {fileID: 11400000, guid: e261be4f6be12134195cc7a5ab80d5b7, type: 2}
+  - {fileID: 11400000, guid: 379d1b37110923a4694ce939e3c4d58a, type: 2}
+  - {fileID: 11400000, guid: 1e7dcaf3816f81845b4313a896a723e8, type: 2}
+  - {fileID: 11400000, guid: 6f6415e59b0de9b42bb1c8ba933682d5, type: 2}
+  - {fileID: 11400000, guid: f606d90b6327d8d43a62c8d94f2d362e, type: 2}
+  - {fileID: 11400000, guid: 04fd15f9fa7aa0040b85616389b463e7, type: 2}
+  - {fileID: 11400000, guid: 86b10b3909c36eb47956d6113b235db5, type: 2}
+  - {fileID: 11400000, guid: 4011dea80863bd4408b37ed3d1505e20, type: 2}
+  totalVoiceLineDuration: 39.446

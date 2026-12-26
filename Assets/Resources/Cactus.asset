@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90df2f987f18ae1393e4ee8350ce4e4e, type: 3}
+  m_Name: Cactus
+  m_EditorClassIdentifier:
+  prefabs:
+  - {fileID: 4618682377417806, guid: 9dc013af8ab826b4aa3cb6c36a347880, type: 2}
+  - {fileID: 4618682377417806, guid: 1123714e890b7ca47a0fb630d6a44e42, type: 2}
+  - {fileID: 4618682377417806, guid: 2cee8380bea51a840aca91f48120c94e, type: 2}
+  - {fileID: 4618682377417806, guid: c534a465784938844ad09bc2e291b0bd, type: 2}
+  - {fileID: 4618682377417806, guid: 566453099fec278439bc9f9f74c2e85f, type: 2}
+  - {fileID: 4618682377417806, guid: 924ff0b9a7bbf824684fa0b19f1c3b57, type: 2}
+  - {fileID: 4618682377417806, guid: f47b78264426d2f41bfc65388de6b17b, type: 2}
+  - {fileID: 4618682377417806, guid: 14246d1981d3d8a45b14aceebdb8bb42, type: 2}
+  - {fileID: 4618682377417806, guid: ffca35a98f00a854fa65e5b5f1ef1533, type: 2}
+  - {fileID: 4618682377417806, guid: aff08223e5f807f44845c0248e615f83, type: 2}
+  - {fileID: 4618682377417806, guid: 3ff36f4ad97020643854d9c4af4e8195, type: 2}
+  - {fileID: 4618682377417806, guid: afd25561b44df4946b5079c83bff5af8, type: 2}
+  paintParentName: Cactus
+  followTerrain: 0
+  terrainOffset: 0.1
+  minDistanceCheck: 0.1
+  minRotation: {x: -3, y: 0, z: -3}
+  maxRotation: {x: 3, y: 365, z: 3}
+  minScale: 1
+  maxScale: 1.1678991
+  paintParent: {fileID: 0}
+  tmpName: Cactus
+  ghostScale: 1
+  ghostEuler: {x: 0, y: 0, z: 0}
+  brushRadius: 0.52
+  paintedObjects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

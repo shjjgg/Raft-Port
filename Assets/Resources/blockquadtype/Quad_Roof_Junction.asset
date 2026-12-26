@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab23e268ed034272f0255ed1fecc5b50, type: 3}
+  m_Name: Quad_Roof_Junction
+  m_EditorClassIdentifier:
+  acceptableBlockTypes:
+  - {fileID: 11400000, guid: 70395d7475a468740a22a4d5d4e86156, type: 2}
+  - {fileID: 11400000, guid: ec4919c7948a6ea4c83ebd167d322c3c, type: 2}
+  - {fileID: 11400000, guid: 20eb1c5ad5209614f9e1cc414664c1b5, type: 2}
+  - {fileID: 11400000, guid: a4225137a0b9da34684c48bb2c2c57d3, type: 2}
+  - {fileID: 11400000, guid: 2c1b0e58779c0344c95fd3c86bc1f39e, type: 2}
+  - {fileID: 11400000, guid: 7820636a3b4e36a40842811a589e26b0, type: 2}
+  - {fileID: 11400000, guid: 77178817477e4894bb537ffcc92b9a55, type: 2}
+  - {fileID: 11400000, guid: bd0d4998080d1c743aff126d12ea0c86, type: 2}
+  - {fileID: 11400000, guid: ea1d6d79c80380d47b55722a57e4c44a, type: 2}
+  - {fileID: 11400000, guid: b4f06cc32cb7bca4f866246284744e79, type: 2}
+  - {fileID: 11400000, guid: ce59a2fd386dd034cb3712e22a05bb79, type: 2}
+  - {fileID: 11400000, guid: 47a68b9871b0686489c2b4c25634966f, type: 2}
+  - {fileID: 11400000, guid: 18af0657e170e2d4698f4d4ce5e742c8, type: 2}
+  - {fileID: 11400000, guid: d21461e265a87d54fb3a3a180e05deb0, type: 2}
+  - {fileID: 11400000, guid: 4461721dbae3e3547832cb4a756e6ac3, type: 2}

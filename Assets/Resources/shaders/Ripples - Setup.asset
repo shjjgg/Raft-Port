@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!72 &7200000
+ComputeShader:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Ripples - Setup
+  variants:
+  - serializedVersion: 2
+    targetRenderer: 2
+    targetLevel: 0
+    kernels:
+    - serializedVersion: 2
+      name: Setup
+      variantMap:
+        :
+          serializedVersion: 2
+          cbVariantIndices: 00000000
+          cbs:
+          - name: $Globals
+            generatedName:
+            bindPoint: 0
+            samplerBindPoint: -1
+            texDimension: -1
+          textures: []
+          builtinSamplers: []
+          inBuffers: []
+          outBuffers:
+          - name: Current
+            generatedName:
+            bindPoint: 0
+            samplerBindPoint: -1
+            texDimension: 2
+          code: 44584243174d46fdd84d17218ed480381aaa5df4010000000c030000030000002c0000003c0000004c0000004953474e0800000000000000080000004f53474e08000000000000000800000053484558b802000050000500ae0000006a08000159000004468e200000000000040000009c18000400e01100000000005555000068000002030000009b0000040100000001000000010000002800000612001000000000001a80200000000000030000002600000a00d0000022001000000000001a80200000000000030000001a80200000000000030000003600000542001000000000000a00100000000000300000012200000882001000000000001a80200000000000030000002a00100000000000030004033a001000000000002b00000582001000000000002a001000000000000000000882001000000000003a001000000000000a80200000000000020000001c00000512001000010000003a001000000000003600000582001000000000000a00100000000000300000012200000812001000020000001a80200000000000030000003a00100000000000030004030a001000020000002600000800d0000012001000020000003a001000000000003a001000000000002300000912001000020000002a001000000000002a001000000000000a001000020000002100000712001000020000001a001000000000000a001000020000001f0004030a001000020000002b00000512001000020000003a001000000000000000000812001000020000000a001000020000001a80200000000000020000001c000005e2001000010000000600100002000000a3000089c2000080435515001200100002000000c60f10000100000046ee1100000000003200000a12001000020000000a8020000000000003000000014000000ad7233c0a00100002000000a4000007f2e0110000000000460e1000010000000600100002000000150000011e00000782001000000000003a001000000000000140000001000000160000011e00000742001000000000002a001000000000000140000001000000160000013e000001
+          threadGroupSize: 010000000100000001000000
+          requirements: 16385
+          keywords: []
+          isCompiled: 0
+      globalKeywords: []
+      localKeywords: []
+    - serializedVersion: 2
+      name: MultiSetup
+      variantMap:
+        :
+          serializedVersion: 2
+          cbVariantIndices: 01000000
+          cbs:
+          - name: $Globals
+            generatedName:
+            bindPoint: 0
+            samplerBindPoint: -1
+            texDimension: -1
+          textures: []
+          builtinSamplers: []
+          inBuffers: []
+          outBuffers:
+          - name: Current
+            generatedName:
+            bindPoint: 0
+            samplerBindPoint: -1
+            texDimension: 2
+          code: 44584243977f7b32440b86e3fd5b65ff4f6231bd01000000a8010000030000002c0000003c0000004c0000004953474e0800000000000000080000004f53474e080000000000000008000000534845585401000050000500550000006a08000159080004468e200000000000040200009c18000400e0110000000000555500005f0000021200020068000002020000009b0000040100000001000000010000003600000412001000000000000a0002003100000d62001000000000000681200600000000040000000a0010000000000002400000000000000000000000000000000000003c00000722001000000000002a001000000000001a001000000000001f0004031a001000000000003e000001150000011c000008f2001000010000004685200600000000040000000a00100000000000a3000089c2000080435515002200100000000000c60f10000100000016ee1100000000003200000c12001000000000002a80200600000000040000000a00100000000000014000000ad7233c1a00100000000000a4000007f2e0110000000000460e10000100000006001000000000003e000001
+          threadGroupSize: 010000000100000001000000
+          requirements: 16385
+          keywords: []
+          isCompiled: 0
+      globalKeywords: []
+      localKeywords: []
+    constantBuffers:
+    - name: $Globals
+      byteSize: 8256
+      params:
+      - name: Position
+        type: 0
+        offset: 32
+        arraySize: 0
+        rowCount: 1
+        colCount: 4
+      - name: Force
+        type: 0
+        offset: 48
+        arraySize: 0
+        rowCount: 1
+        colCount: 1
+      - name: _Scale
+        type: 1
+        offset: 52
+        arraySize: 0
+        rowCount: 1
+        colCount: 1
+    - name: $Globals
+      byteSize: 8256
+      params:
+      - name: data
+        type: 0
+        offset: 64
+        arraySize: 512
+        rowCount: 1
+        colCount: 4
+    resourcesResolved: 1
+    compilerPlatform: 0
+    needsReflectionData: 0
+  m_CompilationContext:
+    buildTarget:
+      platform: 0
+      subTarget: 0
+      extendedPlatform: 0
+      isEditor: 0
+    platformGroup: 0
+    sourceFileName:
+    source:
+    sourceFile:
+    kernels: []
+    kernelMacros: []
+    compilationFlags: 0
+    supportedAPIs: 0
+    useDxcAPIs: 0
+    neverUseDxcAPIs: 0
+    includeHash0: 0
+    includeHash1: 0
+    includeHash2: 0
+    includeHash3: 0
+  errors: []
+  m_PreprocessorOverride: 0

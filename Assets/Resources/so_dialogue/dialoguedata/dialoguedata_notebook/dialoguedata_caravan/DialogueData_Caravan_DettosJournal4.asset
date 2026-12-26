@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Caravan_DettosJournal4
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 1dd13ba2c42e33e46bd8fd68cffed508, type: 2}
+  - {fileID: 11400000, guid: 299a2165daa33d242949469cdcff4d01, type: 2}
+  - {fileID: 11400000, guid: 2eb8a0ad51ca71b47ac0276fe71ec5b2, type: 2}
+  - {fileID: 11400000, guid: b3a9fa8874ee0314d8bb212759b1a6d2, type: 2}
+  - {fileID: 11400000, guid: af4373dec29812145b0f14f92c3c7f79, type: 2}
+  - {fileID: 11400000, guid: ca48112afe53eae4aa01b774c297a5ca, type: 2}
+  - {fileID: 11400000, guid: eff1b62a831850546a87edddc69f46b2, type: 2}
+  - {fileID: 11400000, guid: 7885c1f3421754b418c81183b9958a65, type: 2}
+  - {fileID: 11400000, guid: 9906a9681f6ab4244bc5755f5c49b08f, type: 2}
+  - {fileID: 11400000, guid: 2339325370979ec49b964c483b71e918, type: 2}
+  totalVoiceLineDuration: 45.634003

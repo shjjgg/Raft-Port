@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90df2f987f18ae1393e4ee8350ce4e4e, type: 3}
+  m_Name: Pillar Coral
+  m_EditorClassIdentifier:
+  prefabs:
+  - {fileID: 4730242686860875, guid: 6c01dd4722994a347a19adb4371abd68, type: 2}
+  - {fileID: 4730242686860875, guid: 7929676d6229eeb46a16cc9fee965b1a, type: 2}
+  paintParentName: PillarCoral
+  followTerrain: 1
+  terrainOffset: 0
+  minDistanceCheck: 0.1
+  minRotation: {x: 0, y: 360, z: 0}
+  maxRotation: {x: 0, y: 0, z: 0}
+  minScale: 1.0506248
+  maxScale: 1.2587498
+  paintParent: {fileID: 0}
+  tmpName: Pillar Coral
+  ghostScale: 1.2586
+  ghostEuler: {x: -15, y: 75, z: 0}
+  brushRadius: 0
+  paintedObjects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

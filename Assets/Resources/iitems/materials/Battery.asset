@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 018aef4dc867039371e511c62a337a5e, type: 3}
+  m_Name: Battery
+  m_EditorClassIdentifier:
+  uniqueName: Battery
+  uniqueIndex: 176
+  maxUses: 50
+  barGradient:
+    serializedVersion: 2
+    key0: {r: 0.86764705, g: 0.22329153, b: 0.22329153, a: 1}
+    key1: {r: 0.875, g: 0.7631846, b: 0.2959559, a: 1}
+    key2: {r: 0.65615094, g: 0.8161765, b: 0.2400519, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 32768
+    ctime2: 65535
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  settings_cookable:
+    cookTime: 0
+    cookingResult:
+      item: {fileID: 0}
+      amount: 0
+    cookingSlotsRequired: 0
+  settings_consumeable:
+    foodType: 0
+    foodForm: 0
+    oxygenYield: 0
+    hungerYield: 0
+    bonusHungerYield: 0
+    thirstYield: 0
+    bonusThirstYield: 0
+    isRaw: 0
+    eventRef_consumeSound:
+    itemAfterUse:
+      item: {fileID: 0}
+      amount: 0
+  settings_usable:
+    isUsable: 1
+    allowHoldButton: 0
+    useButtonName: LMB
+    useButtonCooldown: 0.2
+    animationOnSelect: 23
+    animationOnUse: 14
+    forceAnimationIndex: 0
+    setTriggering: 0
+    lockItemDuringCooldown: 0
+    resetTriggerOnDeselect:
+    consumeUseAmount: 0
+    eventRef_break:
+  settings_Inventory:
+    sprite: {fileID: 21300000, guid: 8f7d654272bee54488772f0c656bee4d, type: 2}
+    localizationTerm: Item/Simple_Battery
+    displayName: Simple Battery
+    description: Used to power electrical machines.
+    stackSize: 1
+  settings_buildable:
+    blockPrefabs: []
+    mirroredVersion: {fileID: 0}
+    upgrades:
+      woodVersion: {fileID: 0}
+      thatchVersion: {fileID: 0}
+      tier3Version: {fileID: 0}
+    primaryPaintAxis: 7
+    paintMode: 0
+    decorationPaint: 0
+    reselectOnBuild: 0
+    placeable: 0
+    hideWhenOverlapSamePos: 0
+    playParticlesWhenRemoved: 0
+    returnPlaceablesWhenUpgraded: 0
+    returnItemWhenRemovedRecursively: 0
+    unstableCheckDistance: 3.5
+  settings_equipment:
+    slotType: 0
+  settings_recipe:
+    craftingCategory: 2
+    categoryOrder: 6
+    subCategory: Batteries
+    subCatergoryOrder: 0
+    baseSkinItem: {fileID: 0}
+    skins: []
+    selectedSkin: {fileID: 0}
+    newCostToCraft:
+    - items:
+      - {fileID: 11400000, guid: 1a87cdb1f0ef13b4aad4bdeb9ba3bfe0, type: 2}
+      amount: 1
+    - items:
+      - {fileID: 11400000, guid: c2ee4091948332043a8a9bda10220da3, type: 2}
+      amount: 3
+    - items:
+      - {fileID: 11400000, guid: d14ec60d3aac35c44b7cd2f9ec549f93, type: 2}
+      amount: 6
+    amountToCraft: 1
+    learned: 1
+    learnedFromBeginning: 0
+    _hiddenInResearchTable: 0
+    blueprintItem: {fileID: 0}
+    extraBlueprintItems: []
+    learnedViaBlueprint: 0

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89fdf67afcbd95f8f35fad466885303b, type: 3}
+  m_Name: ChunkSpawnerRule_Utopia
+  m_EditorClassIdentifier:
+  isFrequencyPoint: 1
+  chunkPointType: 14
+  biomeZoneID: 0
+  biomeZoneRadius: 0
+  spawnsPerChunk:
+    minValue: 1
+    maxValue: 1
+  spawnChance: 100
+  collisionOverlapRadius: 500
+  viewDistance: 650
+  useMinDistance: 1
+  others: 0400000008000000090000000a0000000b0000000c0000000d0000000e000000
+  minDistanceToOthers: 1250
+  spawnDistanceFromRaft:
+    minValue: 1800
+    maxValue: 2000
+  spawnAngle:
+    minValue: 40
+    maxValue: 140
+  chunkPointGizmoColor: {r: 1, g: 0.740566, b: 0.95549786, a: 1}

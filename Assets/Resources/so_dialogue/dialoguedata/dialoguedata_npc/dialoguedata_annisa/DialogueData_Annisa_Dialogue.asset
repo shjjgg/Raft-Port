@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Annisa_Dialogue
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 9b0dd1ec3c824924c9179044c300df37, type: 2}
+  - {fileID: 11400000, guid: 8d663bad0e27818479b7f4b8831ab589, type: 2}
+  - {fileID: 11400000, guid: db92a1d183f544743aa7cb17cd7635d5, type: 2}
+  - {fileID: 11400000, guid: 6fa7828873f0de744898db2e7ac1839b, type: 2}
+  totalVoiceLineDuration: 8.7960005

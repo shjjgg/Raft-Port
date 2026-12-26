@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 253f7bcb384ebde03cf8f9adf032c18f, type: 3}
+  m_Name: BuffAsset_2_HealingSalve_Good
+  m_EditorClassIdentifier:
+  uniqueBuffIndex: 2
+  enemyBuffScriptType: {fileID: 11500000, guid: 3ecddf5a362f330f243ea0640aae86cb, type: 3}
+  playerBuffScriptType: {fileID: 11500000, guid: eb3462596e50f7393fc5351603b4d83c, type: 3}
+  buffType: 2
+  buffDisplayType: 0
+  buffDuration: 10
+  canStack: 1
+  resetDurationOnSameBuffType: 0
+  modifyMovementSpeed: 0
+  groundMovementModifier: -0.5
+  waterMovementModifier: -0.5
+  applyInvurnerability: 0
+  applyDeathPrevention: 0
+  modifyOxygen: 0
+  oxygenModifier: 0
+  er_sound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+  tickDamage: -10
+  tickRate: 2

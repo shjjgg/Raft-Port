@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461ee0e252fb127380d774bcc5e4b466, type: 3}
+  m_Name: SO_TradingPost_Sellable_5_TrophyFish_T2_TrapSnapper_100
+  m_EditorClassIdentifier:
+  sortingOrder: 5
+  sellableItem: {fileID: 11400000, guid: d961b9997794c3147b0b8d865c9e6c50, type: 2}
+  reputationReward: 100
+  reward:
+    item: {fileID: 11400000, guid: 7c25dc30d53f975498da032afa8d79d3, type: 2}
+    amount: 1

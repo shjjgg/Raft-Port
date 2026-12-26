@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b275b9853de0fe667f530c0a7f8f3b6, type: 3}
+  m_Name: CraftingCategoryOrder_Equipment
+  m_EditorClassIdentifier:
+  craftingCategory: 4
+  itemsInOrder:
+  - {fileID: 11400000, guid: b85d554f63959cc43809737a9ee00507, type: 2}
+  - {fileID: 11400000, guid: 5e896809a7cd94d458e89da9c5ea6de9, type: 2}
+  - {fileID: 11400000, guid: fd05822a810c4cc4c8d4331366681d32, type: 2}
+  - {fileID: 11400000, guid: a9d13c253878f2a4f82e632c5f414fcd, type: 2}
+  - {fileID: 11400000, guid: e7db200a8e4d1c641a9d7d8d5e42a913, type: 2}
+  - {fileID: 11400000, guid: 2a9412855d7cce841b7a88bbfbffe8f3, type: 2}

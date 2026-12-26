@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90df2f987f18ae1393e4ee8350ce4e4e, type: 3}
+  m_Name: FirTree
+  m_EditorClassIdentifier:
+  prefabs:
+  - {fileID: 4099118695303065, guid: 9bd5aefacb920ed4683b45217f91de92, type: 2}
+  - {fileID: 4099118695303065, guid: 49432c32d6a50474d8d68e0c6a9201d4, type: 2}
+  paintParentName: Tree Fir
+  followTerrain: 0
+  terrainOffset: 0
+  minDistanceCheck: 4.2
+  minRotation: {x: 0, y: 0, z: 0}
+  maxRotation: {x: 0, y: 360, z: 0}
+  minScale: 0.9999999
+  maxScale: 1.1664996
+  paintParent: {fileID: 0}
+  tmpName: FirTree
+  ghostScale: 1
+  ghostEuler: {x: 0, y: 0, z: 0}
+  brushRadius: 1.07
+  paintedObjects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

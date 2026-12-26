@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab23e268ed034272f0255ed1fecc5b50, type: 3}
+  m_Name: Quad_ItemNet_Empty
+  m_EditorClassIdentifier:
+  acceptableBlockTypes:
+  - {fileID: 11400000, guid: d670b9498d6db2c4886e7bf2e00e4929, type: 2}
+  - {fileID: 11400000, guid: 52ed0c82547f77d42bd729c1d42111f1, type: 2}
+  - {fileID: 11400000, guid: d109fdaeec44fc848bda16e5e3bf5b34, type: 2}
+  - {fileID: 11400000, guid: b99bda98e3362a94dbbca1fa086a961b, type: 2}
+  - {fileID: 11400000, guid: 4fb8579e89d2aae4c92a1f1cd0f034b8, type: 2}
+  - {fileID: 11400000, guid: a9c1a6bbe6ff4de448988b90e84c21f8, type: 2}

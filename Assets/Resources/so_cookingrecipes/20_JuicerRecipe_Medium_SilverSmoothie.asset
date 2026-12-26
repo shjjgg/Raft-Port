@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d536c48cdc0a5128ca96feae7e7a007c, type: 3}
+  m_Name: 20_JuicerRecipe_Medium_SilverSmoothie
+  m_EditorClassIdentifier:
+  recipeType: 1
+  recipeIndex: 20
+  result: {fileID: 11400000, guid: e7e8cb9e28cb2274b9ae9739bc2f6714, type: 2}
+  isBuff: 0
+  portions: 1
+  cookTime: 90
+  recipeCost:
+  - items:
+    - {fileID: 11400000, guid: 155f3c12a774ce14d9a82abe8d4db42f, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: a277adab766798745a1492677ae6de30, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: 30e354c569d338744830aacba7a4667d, type: 2}
+    amount: 1
+  - items:
+    - {fileID: 11400000, guid: db9db76b3ec07ec4385d4046753058f9, type: 2}
+    amount: 1

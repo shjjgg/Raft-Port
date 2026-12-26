@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Caravan_OlofsSpeech
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 18683734c3aed414c994102bfabcc98c, type: 2}
+  - {fileID: 11400000, guid: dc2c586d2db14b046bc8c553259144c3, type: 2}
+  - {fileID: 11400000, guid: 041af37f61ef3e840b79bbff3e81d3eb, type: 2}
+  - {fileID: 11400000, guid: 00f4cc0e26fb08143888bb31ebce818e, type: 2}
+  - {fileID: 11400000, guid: f2dd4fc45001838438d5545f276b5748, type: 2}
+  - {fileID: 11400000, guid: 13a565f6f7429684596f2dc9df52f3bc, type: 2}
+  totalVoiceLineDuration: 46.058002

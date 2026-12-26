@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Isac_Dialogue
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 2cace4421e08b834f8152a8619f17303, type: 2}
+  - {fileID: 11400000, guid: 1cee4556fd34aed4c91e783061ce94e5, type: 2}
+  - {fileID: 11400000, guid: 9b6faa5d09511e940a30c11e7d2be7a6, type: 2}
+  - {fileID: 11400000, guid: 02c8acf43b38da44faefdce5c31fb27e, type: 2}
+  - {fileID: 11400000, guid: 5d5ccd135d621ba42b0d367e1ec54fb8, type: 2}
+  totalVoiceLineDuration: 13.988001

@@ -1,0 +1,272 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1447c440e462a682dec6ace0367e116d, type: 3}
+  m_Name: SO_TileBitmaskAsset_Pipe_Water
+  m_EditorClassIdentifier:
+  bitmaskType: 3
+  bitmaskMeshes:
+  - bitmaskIndex: 0
+    meshes:
+    - {fileID: 4300000, guid: 5e31085e7c127864db7abb38b9d07eed, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 1
+    meshes:
+    - {fileID: 4300000, guid: 0eea9f3992b9e624f8a4919dfcc97cd0, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 2
+    meshes:
+    - {fileID: 4300000, guid: 0eea9f3992b9e624f8a4919dfcc97cd0, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 3
+    meshes:
+    - {fileID: 4300000, guid: 1d200bbad7da2cd498d6cab516deca52, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 4
+    meshes:
+    - {fileID: 4300000, guid: 0eea9f3992b9e624f8a4919dfcc97cd0, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 5
+    meshes:
+    - {fileID: 4300000, guid: 1d200bbad7da2cd498d6cab516deca52, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 6
+    meshes:
+    - {fileID: 4300000, guid: dd9406f6a0bce054c86f8a04376e734c, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 7
+    meshes:
+    - {fileID: 4300000, guid: 1e5c6a5f64ae60e4fa6cbdbdc50967bd, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 8
+    meshes:
+    - {fileID: 4300000, guid: 0eea9f3992b9e624f8a4919dfcc97cd0, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 9
+    meshes:
+    - {fileID: 4300000, guid: dd9406f6a0bce054c86f8a04376e734c, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 10
+    meshes:
+    - {fileID: 4300000, guid: 1d200bbad7da2cd498d6cab516deca52, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 11
+    meshes:
+    - {fileID: 4300000, guid: 1e5c6a5f64ae60e4fa6cbdbdc50967bd, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 12
+    meshes:
+    - {fileID: 4300000, guid: 1d200bbad7da2cd498d6cab516deca52, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 13
+    meshes:
+    - {fileID: 4300000, guid: 1e5c6a5f64ae60e4fa6cbdbdc50967bd, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 14
+    meshes:
+    - {fileID: 4300000, guid: 1e5c6a5f64ae60e4fa6cbdbdc50967bd, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 15
+    meshes:
+    - {fileID: 4300000, guid: f8eb5c831b328174aa33ca44cebc532e, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 16
+    meshes:
+    - {fileID: 4300000, guid: 9ef29db8cdd0b4c4bb8c8838c7b69254, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 17
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 18
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 19
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 20
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 21
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 22
+    meshes:
+    - {fileID: 4300000, guid: 5cd3500846cd1d747bdebdbaa6718de5, type: 2}
+    eulerRotation: {x: 90, y: 0, z: 0}
+  - bitmaskIndex: 23
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 24
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 25
+    meshes:
+    - {fileID: 4300000, guid: 5cd3500846cd1d747bdebdbaa6718de5, type: 2}
+    eulerRotation: {x: 90, y: 90, z: 0}
+  - bitmaskIndex: 26
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 27
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 28
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 29
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 30
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 31
+    meshes:
+    - {fileID: 4300000, guid: 6e2971ff7fb0f464cbc51df654eb7b2e, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 32
+    meshes:
+    - {fileID: 4300000, guid: 9ef29db8cdd0b4c4bb8c8838c7b69254, type: 2}
+    eulerRotation: {x: 180, y: 0, z: 0}
+  - bitmaskIndex: 33
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 180, y: 270, z: 0}
+  - bitmaskIndex: 34
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 180, y: 180, z: 0}
+  - bitmaskIndex: 35
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 180}
+  - bitmaskIndex: 36
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 180, y: 0, z: 0}
+  - bitmaskIndex: 37
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 180}
+  - bitmaskIndex: 38
+    meshes:
+    - {fileID: 4300000, guid: 5cd3500846cd1d747bdebdbaa6718de5, type: 2}
+    eulerRotation: {x: 270, y: 0, z: 0}
+  - bitmaskIndex: 39
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 180, y: 0, z: 0}
+  - bitmaskIndex: 40
+    meshes:
+    - {fileID: 4300000, guid: ccb4c9bbf16e3a147a380fca4b0388a0, type: 2}
+    eulerRotation: {x: 180, y: 90, z: 0}
+  - bitmaskIndex: 41
+    meshes:
+    - {fileID: 4300000, guid: 5cd3500846cd1d747bdebdbaa6718de5, type: 2}
+    eulerRotation: {x: 270, y: 0, z: 90}
+  - bitmaskIndex: 42
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 180}
+  - bitmaskIndex: 43
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 180}
+  - bitmaskIndex: 44
+    meshes:
+    - {fileID: 4300000, guid: fd67250391b537a4cbd2f82ab6483920, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 180}
+  - bitmaskIndex: 45
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 180}
+  - bitmaskIndex: 46
+    meshes:
+    - {fileID: 4300000, guid: c2fbf1824c323e14f84543e4996c46e5, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 180}
+  - bitmaskIndex: 47
+    meshes:
+    - {fileID: 4300000, guid: 6e2971ff7fb0f464cbc51df654eb7b2e, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 180}
+  - bitmaskIndex: 48
+    meshes:
+    - {fileID: 4300000, guid: 210fc1c4d59f93f4e81d594d1fdafa39, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 49
+    meshes:
+    - {fileID: 4300000, guid: 8099178ee6c35bb44821bddc7324ebb3, type: 2}
+    eulerRotation: {x: 180, y: 0, z: 90}
+  - bitmaskIndex: 50
+    meshes:
+    - {fileID: 4300000, guid: 8099178ee6c35bb44821bddc7324ebb3, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 90}
+  - bitmaskIndex: 51
+    meshes:
+    - {fileID: 4300000, guid: dbf6864418bf111469d498c26216228f, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 52
+    meshes:
+    - {fileID: 4300000, guid: 8099178ee6c35bb44821bddc7324ebb3, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 90}
+  - bitmaskIndex: 53
+    meshes:
+    - {fileID: 4300000, guid: dbf6864418bf111469d498c26216228f, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 54
+    meshes:
+    - {fileID: 4300000, guid: f68cf015983bf5349be10030deabe1d1, type: 2}
+    eulerRotation: {x: 90, y: 0, z: 0}
+  - bitmaskIndex: 55
+    meshes:
+    - {fileID: 4300000, guid: f8658626770a3da409e851442c58cd23, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 56
+    meshes:
+    - {fileID: 4300000, guid: 8099178ee6c35bb44821bddc7324ebb3, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 90}
+  - bitmaskIndex: 57
+    meshes:
+    - {fileID: 4300000, guid: f68cf015983bf5349be10030deabe1d1, type: 2}
+    eulerRotation: {x: 90, y: 90, z: 0}
+  - bitmaskIndex: 58
+    meshes:
+    - {fileID: 4300000, guid: dbf6864418bf111469d498c26216228f, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 59
+    meshes:
+    - {fileID: 4300000, guid: f8658626770a3da409e851442c58cd23, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 60
+    meshes:
+    - {fileID: 4300000, guid: dbf6864418bf111469d498c26216228f, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 61
+    meshes:
+    - {fileID: 4300000, guid: f8658626770a3da409e851442c58cd23, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 62
+    meshes:
+    - {fileID: 4300000, guid: f8658626770a3da409e851442c58cd23, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 63
+    meshes:
+    - {fileID: 4300000, guid: 57bff3b206b529e46a76cff2f04ac630, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}

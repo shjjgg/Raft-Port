@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Vasagatan_Recording2
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: ac3d6dcb0389a804cb8d029c70efcb94, type: 2}
+  - {fileID: 11400000, guid: 8bc2b6a1926125f48a1b75f25dd21af9, type: 2}
+  - {fileID: 11400000, guid: 86696ae76a7548a48a1b1810c6c5ea49, type: 2}
+  - {fileID: 11400000, guid: 653ae94fc9d68484bbbd243e1e4bb508, type: 2}
+  totalVoiceLineDuration: 30.339

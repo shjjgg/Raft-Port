@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90df2f987f18ae1393e4ee8350ce4e4e, type: 3}
+  m_Name: TreeCoconut
+  m_EditorClassIdentifier:
+  prefabs:
+  - {fileID: 4243736805655561, guid: ac3f732d42fa02c4fbb2cd9752542ac1, type: 2}
+  - {fileID: 4061268324235159, guid: 2ec1450f857ec2541bf0d353ae6a6c2c, type: 2}
+  - {fileID: 4243736805655561, guid: a3fcf447ef1e37b4ca0fe1c911333bd0, type: 2}
+  - {fileID: 4099118695303065, guid: 5ecc4c5beffeb364dbaba3a64e3d9ce4, type: 2}
+  paintParentName: Palm
+  followTerrain: 0
+  terrainOffset: 0
+  minDistanceCheck: 1
+  minRotation: {x: 0, y: 0, z: 0}
+  maxRotation: {x: 0, y: 360, z: 0}
+  minScale: 1.1665
+  maxScale: 1.457875
+  paintParent: {fileID: 0}
+  tmpName: TreeCoconut
+  ghostScale: 1
+  ghostEuler: {x: 0, y: 0, z: 0}
+  brushRadius: 3.28
+  paintedObjects: []

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Balboa_CorreasDiary3
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 82f965f15764f3a4697c56aedf6b6181, type: 2}
+  - {fileID: 11400000, guid: 7264545f6f9cde04e84b91671984f85b, type: 2}
+  - {fileID: 11400000, guid: 192a0ea26fd76c945802e761465a009f, type: 2}
+  - {fileID: 11400000, guid: 820d08d94d6af2540ae72fdfc991c3d9, type: 2}
+  - {fileID: 11400000, guid: 7d6192568e32d3748b9d7defdf48f18a, type: 2}
+  totalVoiceLineDuration: 32.331

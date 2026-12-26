@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_OlofEncounter_HyenaIntro
+  m_EditorClassIdentifier:
+  priority: 2
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 43e6241cec4049640b63d63dbe3c8720, type: 2}
+  - {fileID: 11400000, guid: 9524b2e8269cd154d8c26f7f74fb22ca, type: 2}
+  - {fileID: 11400000, guid: 9208c3bf424343a4fa77d22fecdfd0b5, type: 2}
+  - {fileID: 11400000, guid: 6ea1c4012c636864388c5aff5067e522, type: 2}
+  totalVoiceLineDuration: 22.652

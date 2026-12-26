@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Suit
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 0
+  canBeCanceled: 0
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 8eb9bd5a0fa364f4aa135f6a3ee93b0b, type: 2}
+  - {fileID: 11400000, guid: f06c80f7d77520241a16b00e7f22a181, type: 2}
+  - {fileID: 11400000, guid: a72866df223596346835ec3606c2d287, type: 2}
+  - {fileID: 11400000, guid: 7dea67e6fc4a3d44398fb533feaca0f7, type: 2}
+  - {fileID: 11400000, guid: 2c8e14378bfe00a47a38480f093f1bb2, type: 2}
+  - {fileID: 11400000, guid: 31fd60f5859d58147a7bee01a3e7d1a5, type: 2}
+  totalVoiceLineDuration: 34.324

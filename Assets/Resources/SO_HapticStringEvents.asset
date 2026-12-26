@@ -1,0 +1,260 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576113e2d4e294c50a17da9240f2f184, type: 3}
+  m_Name: SO_HapticStringEvents
+  m_EditorClassIdentifier:
+  hapticEvents:
+  - hapticEvent: 0
+    hapticAudio:
+      filepath: SharkBiteRaftHaptics
+      loop: 1
+      rangeSqr: 625
+      scale: 1
+      volume: 1
+  - hapticEvent: 1
+    hapticAudio:
+      filepath: SharkBiteRaftHaptics
+      loop: 1
+      rangeSqr: 625
+      scale: 1
+      volume: 1
+  - hapticEvent: 2
+    hapticAudio:
+      filepath: SharkBiteRaftHaptics
+      loop: 1
+      rangeSqr: 625
+      scale: 1
+      volume: 1
+  - hapticEvent: 3
+    hapticAudio:
+      filepath: SharkBiteRaftHaptics
+      loop: 1
+      rangeSqr: 625
+      scale: 1
+      volume: 1
+  - hapticEvent: 4
+    hapticAudio:
+      filepath: SharkBiteRaftHaptics
+      loop: 1
+      rangeSqr: 625
+      scale: 1
+      volume: 1
+  - hapticEvent: 5
+    hapticAudio:
+      filepath: TakeDamageHaptics
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 6
+    hapticAudio:
+      filepath: FishBobHaptics
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 7
+    hapticAudio:
+      filepath: SharkStabbed
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 8
+    hapticAudio:
+      filepath: AxeHit
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 9
+    hapticAudio:
+      filepath: HungryHaptics
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 10
+    hapticAudio:
+      filepath: ThirstyHaptics
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 11
+    hapticAudio:
+      filepath: DrowningHaptics
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 12
+    hapticAudio:
+      filepath: LowAir
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 13
+    hapticAudio:
+      filepath: Zipline
+      loop: 1
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 14
+    hapticAudio:
+      filepath: DoorExplosion
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 15
+    hapticAudio:
+      filepath: BalboaBridge
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 16
+    hapticAudio:
+      filepath: CaravanRocket
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 17
+    hapticAudio:
+      filepath: BossSmashWall
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 18
+    hapticAudio:
+      filepath: BossRumble
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 19
+    hapticAudio:
+      filepath: Harpoon
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 20
+    hapticAudio:
+      filepath: TangaroaFlood
+      loop: 1
+      rangeSqr: 625
+      scale: 1
+      volume: 1
+  - hapticEvent: 21
+    hapticAudio:
+      filepath: ContainerDrop
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 22
+    hapticAudio:
+      filepath: TangaroaDoor
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 23
+    hapticAudio:
+      filepath: TangaroaLaunch
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 24
+    hapticAudio:
+      filepath: IceBreak
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 25
+    hapticAudio:
+      filepath: SeleneDoor
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 26
+    hapticAudio:
+      filepath: ReactorError
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 27
+    hapticAudio:
+      filepath: Snowmobile
+      loop: 1
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 28
+    hapticAudio:
+      filepath: AlfaLand
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 29
+    hapticAudio:
+      filepath: Dynamite
+      loop: 0
+      rangeSqr: 250
+      scale: 1
+      volume: 1
+  - hapticEvent: 30
+    hapticAudio:
+      filepath: Dynamite
+      loop: 0
+      rangeSqr: 250
+      scale: 1
+      volume: 1
+  - hapticEvent: 31
+    hapticAudio:
+      filepath: Dynamite
+      loop: 0
+      rangeSqr: 250
+      scale: 1
+      volume: 1
+  - hapticEvent: 32
+    hapticAudio:
+      filepath: HookHit
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1
+  - hapticEvent: 33
+    hapticAudio:
+      filepath: Splash
+      loop: 0
+      rangeSqr: 0
+      scale: 0.5
+      volume: 1
+  - hapticEvent: 34
+    hapticAudio:
+      filepath: Build
+      loop: 0
+      rangeSqr: 0
+      scale: 1
+      volume: 1

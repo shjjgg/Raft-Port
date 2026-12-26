@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_Caravan_DettosJournal5
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: e7f7a9bc1ae50e84c9a291535eeb6253, type: 2}
+  - {fileID: 11400000, guid: 215f1862d45bdf446ab57b1061b9349b, type: 2}
+  - {fileID: 11400000, guid: 061432eabf29a93409bc4401010fd717, type: 2}
+  - {fileID: 11400000, guid: 9c15b813a7c204040ba2360569563b7e, type: 2}
+  - {fileID: 11400000, guid: 57a2a4b41dba18240bd023ff791dea9a, type: 2}
+  - {fileID: 11400000, guid: 99087370933ce87418c2908a2fa15f4c, type: 2}
+  - {fileID: 11400000, guid: 8c26d0e306342b24b9c73b3148ef87da, type: 2}
+  totalVoiceLineDuration: 33.707

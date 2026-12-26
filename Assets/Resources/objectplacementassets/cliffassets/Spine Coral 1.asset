@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbc0647297d182dfdf6e1316523bff28, type: 3}
+  m_Name: Spine Coral 1
+  m_EditorClassIdentifier:
+  sortingOrder: 19
+  assetName: Spine Coral 1
+  tmpAssetName: Spine Coral 1
+  parentName: Decoration Coral
+  prefabs: []
+  alignToNormal: 0
+  offsetFromSurface: -0.01
+  randomizePrefab: 0
+  defaultPrefab: {fileID: 1709254077376921, guid: 61c78446f2407cf48a02e7a5e04e9391, type: 2}
+  manipulateRotation: 1
+  minRotationOffset: {x: 0, y: 0, z: 0}
+  maxRotationOffset: {x: 0, y: 360, z: 0}
+  manipulateScale: 1
+  uniformScale: 1
+  minScale: {x: 1, y: 1, z: 1}
+  maxScale: {x: 2, y: 2, z: 2}
+  minUniformScale: 0.8
+  maxUniformScale: 1.2
+  Custom_YRotation: 0
+  Custom_ZRotation: 0
+  Custom_Scale: {x: 1, y: 1, z: 1}

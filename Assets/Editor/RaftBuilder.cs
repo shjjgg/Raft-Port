@@ -98,8 +98,8 @@ namespace RaftPort.EditorTools
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.Vulkan });
             PlayerSettings.Android.blitType = AndroidBlitType.Never;
 
-            // 权限：先不强制网络 / 存储
-            PlayerSettings.Android.forceInternetPermission = false;
+            // 权限：P4 起需要网络（首次启动从 Release 下载 raft_core.bundle），不强制外部存储
+            PlayerSettings.Android.forceInternetPermission = true;
             PlayerSettings.Android.forceSDCardPermission = false;
             PlayerSettings.Android.useAPKExpansionFiles = false;
 

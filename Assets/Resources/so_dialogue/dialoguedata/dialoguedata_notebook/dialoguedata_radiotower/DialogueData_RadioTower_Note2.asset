@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4911853716201d090b2d173fea87fd, type: 3}
+  m_Name: DialogueData_RadioTower_Note2
+  m_EditorClassIdentifier:
+  priority: 0
+  startDelay: 0
+  endDelay: 0
+  twoDimensional: 1
+  canBeCanceled: 1
+  considerNPCBusyDuringDialogue: 1
+  playMode: 1
+  voiceLines:
+  - {fileID: 11400000, guid: 6223c5f01513ddc4aa21411da2dd0ba8, type: 2}
+  - {fileID: 11400000, guid: 2d402aefabd93c24f933c1de8f8dfa40, type: 2}
+  - {fileID: 11400000, guid: 4e755bdf696e81c468107a906724f0e7, type: 2}
+  - {fileID: 11400000, guid: eae456f40b94baf4196342d62d0fd21e, type: 2}
+  - {fileID: 11400000, guid: 8dbac94afd33f8549b5e982874616dde, type: 2}
+  - {fileID: 11400000, guid: 7901bae3ec64f9e45a8c743c74db7b4a, type: 2}
+  totalVoiceLineDuration: 39.215004

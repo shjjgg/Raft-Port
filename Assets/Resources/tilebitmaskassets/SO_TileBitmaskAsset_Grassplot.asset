@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1447c440e462a682dec6ace0367e116d, type: 3}
+  m_Name: SO_TileBitmaskAsset_Grassplot
+  m_EditorClassIdentifier:
+  bitmaskType: 1
+  bitmaskMeshes:
+  - bitmaskIndex: 0
+    meshes:
+    - {fileID: 4300000, guid: 862df2ccb525f8744890bdf7d68c1158, type: 2}
+    - {fileID: 4300000, guid: d057f16f788467642971a800e68dc984, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 1
+    meshes:
+    - {fileID: 4300000, guid: b2bea0aef4a784844a3f77bb94033e17, type: 2}
+    - {fileID: 4300000, guid: dedd42ed569b31946855616110184f33, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 2
+    meshes:
+    - {fileID: 4300000, guid: b2bea0aef4a784844a3f77bb94033e17, type: 2}
+    - {fileID: 4300000, guid: dedd42ed569b31946855616110184f33, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 3
+    meshes:
+    - {fileID: 4300000, guid: e4fcc8c484d643c4a9da0f6eaacde5c1, type: 2}
+    - {fileID: 4300000, guid: fb2d2a4ff39c4ed4a839072747a257c5, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 4
+    meshes:
+    - {fileID: 4300000, guid: b2bea0aef4a784844a3f77bb94033e17, type: 2}
+    - {fileID: 4300000, guid: dedd42ed569b31946855616110184f33, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 5
+    meshes:
+    - {fileID: 4300000, guid: e4fcc8c484d643c4a9da0f6eaacde5c1, type: 2}
+    - {fileID: 4300000, guid: fb2d2a4ff39c4ed4a839072747a257c5, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 6
+    meshes:
+    - {fileID: 4300000, guid: 46944caae34bc014c9d1606165279409, type: 2}
+    - {fileID: 4300000, guid: 168a43c2bb1eeeb4f9ac7cac9ec76616, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 7
+    meshes:
+    - {fileID: 4300000, guid: 1a649b36cc30a3e48b2cdc85fd577a30, type: 2}
+    - {fileID: 4300000, guid: f698273b06c32f84cbfd6ecd43d19172, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}
+  - bitmaskIndex: 8
+    meshes:
+    - {fileID: 4300000, guid: b2bea0aef4a784844a3f77bb94033e17, type: 2}
+    - {fileID: 4300000, guid: dedd42ed569b31946855616110184f33, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 9
+    meshes:
+    - {fileID: 4300000, guid: 46944caae34bc014c9d1606165279409, type: 2}
+    - {fileID: 4300000, guid: 168a43c2bb1eeeb4f9ac7cac9ec76616, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 10
+    meshes:
+    - {fileID: 4300000, guid: e4fcc8c484d643c4a9da0f6eaacde5c1, type: 2}
+    - {fileID: 4300000, guid: fb2d2a4ff39c4ed4a839072747a257c5, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 11
+    meshes:
+    - {fileID: 4300000, guid: 1a649b36cc30a3e48b2cdc85fd577a30, type: 2}
+    - {fileID: 4300000, guid: f698273b06c32f84cbfd6ecd43d19172, type: 2}
+    eulerRotation: {x: 0, y: 270, z: 0}
+  - bitmaskIndex: 12
+    meshes:
+    - {fileID: 4300000, guid: e4fcc8c484d643c4a9da0f6eaacde5c1, type: 2}
+    - {fileID: 4300000, guid: fb2d2a4ff39c4ed4a839072747a257c5, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 13
+    meshes:
+    - {fileID: 4300000, guid: 1a649b36cc30a3e48b2cdc85fd577a30, type: 2}
+    - {fileID: 4300000, guid: f698273b06c32f84cbfd6ecd43d19172, type: 2}
+    eulerRotation: {x: 0, y: 90, z: 0}
+  - bitmaskIndex: 14
+    meshes:
+    - {fileID: 4300000, guid: 1a649b36cc30a3e48b2cdc85fd577a30, type: 2}
+    - {fileID: 4300000, guid: f698273b06c32f84cbfd6ecd43d19172, type: 2}
+    eulerRotation: {x: 0, y: 180, z: 0}
+  - bitmaskIndex: 15
+    meshes:
+    - {fileID: 4300000, guid: 31c263d0e56ff6745ab984b3d881953a, type: 2}
+    - {fileID: 4300000, guid: 7a27955bbf8cc294085b0b39eae9462b, type: 2}
+    eulerRotation: {x: 0, y: 0, z: 0}

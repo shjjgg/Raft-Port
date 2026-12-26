@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b58b6ad6267fe42eb1ecdf0dfa4600b5, type: 3}
+  m_Name: TreasureLootSettings_LandmarkBig
+  m_EditorClassIdentifier:
+  lootTable:
+    componentType: {fileID: 11500000, guid: 98ccdc6368731303699f23333b1e1d75, type: 3}
+    items:
+    - obj: {fileID: 114372920208702427, guid: 82cf8e3cec8175249ae9e2ca36027ec7, type: 2}
+      weight: 8.5
+      spawnChance: 42,5%
+    - obj: {fileID: 114025901758691103, guid: 70dfeab826b59954e93199775791ffd2, type: 2}
+      weight: 6
+      spawnChance: 30%
+    - obj: {fileID: 114025901758691103, guid: 263e5f87e03fdda498175d160e30796d, type: 2}
+      weight: 4
+      spawnChance: 20%
+    - obj: {fileID: 11400000, guid: 374e170ed22a718428360b3c5c41abd4, type: 2}
+      weight: 1.5
+      spawnChance: 7,5%
+    lastRandomizedIndex: 0
+    totalWeight: 20
+  numberOfTreasures:
+    minValue: 2
+    maxValue: 3
