@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Scenes/Semih/Latest/MainMenuScene.unity
+    guid: 9b6f4f900d7b51146aef21a68a04e44a
+  - enabled: 1
+    path: Assets/_Scenes/Semih/Latest/MainScene.unity
+    guid: e09d3c77c93a7954283d01a7da0f6aec
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft.unity
+    guid: da23ffd0de2923e4596e44f8e2efb7b0
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft.unity
+    guid: f67e3d6fbeb4a35498f506d808293277
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft.unity
+    guid: 1ce2107589169a4499f3cd12dfdbe58a
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft.unity
+    guid: 0e76c364d1dc52345820a783d4525413
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower.unity
+    guid: 93ce088f18c54154e987868874caa1a8
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/21#Landmark_Raft#Floating raft.unity
+    guid: b5552d63aec4df94d8b7ec1c6fc79739
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/28#Landmark_Big#OG.unity
+    guid: fd050c3bbf7e5df4aa8fbfc71600f2d8
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/29#Landmark_Big#Cresent.unity
+    guid: 260bd476209378c4d9e0858fd23495e4
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/30#Landmark_Big#Twin peak.unity
+    guid: d40f87d1e91386840b32b48d3d8e5a11
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/31#Landmark_Pilot#.unity
+    guid: 395fc8cc8e210f04ca93afcbced82878
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/32#Landmark_Big#.unity
+    guid: aea1fc92125f1994eae4b053b4cae407
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/33#Landmark_Boat#.unity
+    guid: d6b5acedd5c885f4aacccb1c13cbca9a
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/34#Landmark_Small#1.unity
+    guid: 066586ec98e73f24cac516f609156c70
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/35#Landmark_Small#2.unity
+    guid: c6cc6af8eaeea9d49b66c17ca3d84461
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/36#Landmark_Small#3.unity
+    guid: 5680f4102f25458439a81782e8bacf5c
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/37#Landmark_Small#4.unity
+    guid: 847f45ee48e817d4195a683d75af7bc6
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/38#Landmark_Small#5.unity
+    guid: 683f99154c159b547b4d8f45dc486847
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/39#Landmark_Small#6.unity
+    guid: 3f8afadcdeea4c44da8b8f1020443bb7
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/40#Landmark_Small#7.unity
+    guid: e3e05ae798eb65f47a9aa0814e7936eb
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity
+    guid: 4356bfeeb85c0ac4f9994f0f8d8ce20b
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity
+    guid: 94d3d9b6dcf48a84faad24935f5bc0d7
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity
+    guid: 754804674b77b3c4bb84f7b59675ea87
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity
+    guid: 28d377d2bf434d7409e152e8fa548a4f
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/45#Landmark_BalboaIsland.unity
+    guid: e4a53a225f6794c4ea7aeea36e5f4a44
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1.unity
+    guid: 3709e650667f08b44bf28329e8ee5192
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2.unity
+    guid: f41b51615363e8a49a234f8461fd0a09
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3.unity
+    guid: 6648113cca1cdbe4d8c1018d98c2feb9
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/49#Landmark_CaravanIsland#RealDeal.unity
+    guid: e3af44ee949185c4ba128b565edb904c
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/50#Landmark_Tangaroa#.unity
+    guid: d6316d7a89cca32459bc687a4fd7183f
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1.unity
+    guid: c5080229286690b4181d8e0c2b7b9bdb
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity
+    guid: 07e081b789d72214e8559e26ef1386f1
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity
+    guid: 43e98d2ac1fa42a428f082509a8f341b
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity
+    guid: 38f69446b9312d043b1e5deade3d2d59
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/55#Landmark_Temperance#.unity
+    guid: 4b7fe002a5c29384790fe4f893e4bf22
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/56#Landmark_Utopia#.unity
+    guid: 29cd7f9a93764354383cdec1843bdcc0
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/57#Landmark_TemperanceSmall#1.unity
+    guid: d67e0f520817db3468cd402a22577806
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/58#Landmark_TemperanceSmall#2.unity
+    guid: 945538a08897a934995ca644a7e761c7
+  - enabled: 1
+    path: Assets/_Scenes/Landmarks/59#Landmark_TemperanceSmall#3.unity
+    guid: 21788f815f79a2d43880ea44db6a07cf
+  m_configObjects: {}

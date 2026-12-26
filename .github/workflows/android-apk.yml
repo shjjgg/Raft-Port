@@ -1,0 +1,82 @@
+name: Android APK (GameCI · Unity 2021.3.45f2)
+
+# 与资源同版本的官方 Unity（非团结）：ProjectSettings/ProjectVersion.txt = 2021.3.45f2
+# 镜像由 GameCI 自动选择：unityci/editor:ubuntu-2021.3.45f2-android-3
+# 构建入口：Assets/Editor/RaftBuilder.cs → RaftPort.EditorTools.RaftBuilder.Build
+# 目标：IL2CPP / ARM64 / Vulkan-only / minSdk 26 / targetSdk 33
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+env:
+  UNITY_VERSION: 2021.3.45f2
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Android · ARM64 · IL2CPP · Vulkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: true
+          android: false
+          dotnet: false
+          haskell: true
+          large-packages: false
+          swap-storage: false
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-2021.3.45f2-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-2021.3.45f2-
+
+      - name: Build Android (GameCI unity-builder v4)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          buildMethod: RaftPort.EditorTools.RaftBuilder.Build
+          androidExportType: androidPackage
+          buildsPath: build
+          buildName: Raft
+
+      - name: Upload APK + Evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-android-apk
+          path: |
+            build/**/*.apk
+            Evidence/**
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Raft Android build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Unity: ${{ env.UNITY_VERSION }}" >> "$GITHUB_STEP_SUMMARY"
+          ls -la build/Android 2>/dev/null | head -20 >> "$GITHUB_STEP_SUMMARY" || true

@@ -1,0 +1,174 @@
+# Raft → Android 移植方案 v2（推翻重建版）
+
+版本：v2 · 2026-12-26
+基线资源：`Raft.rar`（本轮上传的「资源2」，25 个分卷拼合后解压）
+状态：**推翻旧工程重来**。新仓库 `shjjgg/Raft-Port`（旧仓库已不存在），旧方案文档与本方案冲突处一律以本方案为准。
+
+---
+
+## 1. 为什么推翻，以及新的效率原则
+
+旧工程（IL2CPP 线，跑了 100+ 轮构建）的教训有三条：
+
+1. **把 7.3GB 美术资产全塞进 Unity 工程**：991 张纹理、3000+ 材质、40 个场景每次 CI 都要重新导入/压缩，首轮构建 60–75 分钟，迭代成本极高。
+2. **拿 CI 当调试器**：每改一行就推一次，等 1 小时看结果。
+3. **全靠手工重建与台账**：YAML/材质/Shader 逐条补，问题越滚越多，自动化程度低。
+
+新方案的四条硬原则：
+
+| 原则 | 做法 |
+|---|---|
+| **资产与代码分离** | CI 只编译代码（分钟级）；美术/场景/材质/Shader 离线打成 Android AssetBundle，产物走 GitHub Release |
+| **本地先验证再推** | 本地有同版本 Unity 2021.3.45f2（`/home/user/unityci2021` 镜像 rootfs，可 chroot）；CI 只做验证过的提交 |
+| **构建自带体检** | 每次构建产出 `Evidence/*.json` + 运行日志，随 artifact 上传，减少来回问日志 |
+| **有损编码控体积** | 纹理 ASTC（有损）、音频 Vorbis（有损）、能降分辨率的降分辨率；不追求无损搬运 PC 原始资产 |
+
+---
+
+## 2. 资源基线（本轮实测）
+
+| 项 | 值 |
+|---|---|
+| 压缩包 | 分卷 ZIP 25 卷（`z01`–`z24` + `.zip`，共 2.57GB）→ `Raft.rar`（2.57GB）→ 解压 **7.77GB / 357 文件** |
+| 游戏 | Raft（Redbeet Interactive，Steam appid `648800`，版本号 `1.1.01`） |
+| 引擎 | **Unity 2021.3.45f2**（`globalgamemanagers` 实测），官方版，**非团结** |
+| 脚本后端 | PC 原版是 **Mono x64**（`MonoBleedingEdge` 8.9MB + `Raft_Data/Managed` 151 个 DLL；`Assembly-CSharp.dll` 3.21MB） |
+| 场景 | `level0`–`level39` 共 **40 个** + `sharedassets0`–`sharedassets36` |
+| StreamingAssets | 150MB：`Data.rgd`（物品/配方数据）、`MasterBank.bank`、`MasterBank.strings.bank`、`VO_*.bank` ×3、`Haptics/` |
+| 体积大头 | `sharedassets0.assets.resS` 1.7GB、`sharedassets35/36` ~700MB、`resources.assets.resS` 514MB |
+| 与旧副本比对 | `Raft.exe`、`Assembly-CSharp.dll`、`globalgamemanagers`、`app.info`、`Data.rgd` 的 MD5 **完全一致** → 同一版本 |
+
+> 解包工具链备注：分卷 ZIP 需按 `z01..z24+.zip` 顺序拼接后解压；该 RAR5 只有 7-Zip 25.01 能解（已装 `/home/user/tools/7z/7zz`），系统自带 `unar 1.10.1` 和 `libarchive 3.6` 均报错。
+> 解压位置：`/home/user/RaftRes2/extract/Raft`。
+
+---
+
+## 3. 技术架构
+
+```
+┌────────── 资产层（离线做，低频） ───────────────────────────┐
+│ PC 原始数据 7.3GB                                           │
+│   ├─ AssetRipper 导出工程（已有 /home/user/arproj，7.6GB）    │
+│   ├─ 2394 个反编译 .cs 源码（Assembly-CSharp）               │
+│   ├─ 场景 240 / 材质 3054 / 纹理 7800 / Mesh 9416 / Shader 214│
+│   ├─ 纹理 → ASTC 有损；音频 → Vorbis 有损；丢弃无关/LOD 资产   │
+│   └─ Unity 2021.3.45f2 -batchmode -buildTarget Android       │
+│          └→ raft_core.bundle + raft_level1..39.bundle        │
+│             → GitHub Release（assets-v1 分卷）                 │
+└─────────────────────────────────────────────────────────────┘
+                          ↓
+┌────────── APK 层（GameCI，每次提交，5–20 分钟） ────────────┐
+│ 仓库 shjjgg/Raft-Port：只有代码 + 配置 + 工具（<100MB）        │
+│  game-ci/unity-builder@v4 · unityVersion: 2021.3.45f2        │
+│  反编译游戏脚本 + PortRuntime 移植层 + RaftBuilder            │
+│   → IL2CPP / ARM64 / Vulkan-only / minSdk 26 / targetSdk 33  │
+│   → build/Android/Raft.apk + Evidence/build_report.json      │
+└─────────────────────────────────────────────────────────────┘
+                          ↓
+运行时：APK 启动 → RaftBoot 解析 bundle 目录（OBB 或 app 私有目录）→ 加载 bundle → 进 level0/level1
+```
+
+**为什么 APK 不直接装资产**：APK 里只有代码 + IL2CPP 运行时，预计 100–200MB；美术放 bundle / OBB，更新资产不用重编 IL2CPP，也不用重装 APK。
+
+**为什么仍是 IL2CPP**：Unity 官方 Android ARM64 没有 Mono 播放器（Mono 只有 32 位 armeabi-v7a，现代设备基本淘汰）。GameCI 只能出 IL2CPP → 走 IL2CPP + ARM64 + Vulkan-only。
+
+---
+
+## 4. GitHub GameCI 流水线
+
+- 仓库：`shjjgg/Raft-Port`（新建，public）
+- Unity 版本：`2021.3.45f2`，已确认 Docker Hub 存在镜像 `unityci/editor:ubuntu-2021.3.45f2-android-3`
+- 需要在新仓库 **Settings → Secrets → Actions** 添加：
+
+| Secret | 说明 |
+|---|---|
+| `UNITY_LICENSE` | Unity 个人版 `.ulf` 内容（必须含 2021.3.45f2 授权） |
+| `UNITY_EMAIL` | Unity 账号邮箱 |
+| `UNITY_PASSWORD` | Unity 账号密码 |
+
+  > GitHub 的 secret 不能跨仓库读取；`Stacklands-Port` 里 2026-11-20 设过同名 secret，需要在新仓库重新填一次。
+
+- Workflow：`.github/workflows/android-apk.yml`
+  - 触发：`push main` + `workflow_dispatch`；同分支并发取消旧任务
+  - `game-ci/unity-builder@v4` → `buildMethod: RaftPort.EditorTools.RaftBuilder.Build`
+  - 参数：`targetPlatform: Android`、`androidExportType: androidPackage`、`buildsPath: build`、`buildName: Raft`
+  - 缓存 `Library`（key 含 Unity 版本 + Assets/Packages/ProjectSettings 哈希）
+  - timeout 120 分钟；上传 `build/**/*.apk` + `Evidence/**`
+  - 失败即退出码 1（RaftBuilder 里 `EditorApplication.Exit(1)`，不出现假绿）
+
+- 第二个 workflow（P3 阶段加）：`android-bundles.yml`，仅手动触发，用同版本 Unity 打 AssetBundle → 上传 Release，不占日常构建时间。
+
+---
+
+## 5. 资产「有损编码」口径
+
+| 类型 | 处理 | 说明 |
+|---|---|---|
+| 纹理（7800 张 / 3.6GB） | **ASTC 6x6**（按需 8x8） | 有损块压缩，GPU 直接采样，安卓原生支持；UI/字体图集可 ASTC 4x4 保清晰 |
+| 贴图降分辨率 | 非核心 ≤ 1024，超大场景贴图 2048 上限 | 先按引用数/尺寸分级，不一律死压 |
+| 音频（4 个 FMOD bank + VO） | **Vorbis q4–q5**（有损） | VO 可降采样到 32–44.1k；bank 里未压缩 PCM 转 Vorbis |
+| Mesh（9416 个 / 2GB） | 顶点属性精简 + 量化（Low 压缩） | 不走有损形态破坏，只压数值精度 |
+| 场景/材质/Shader | 不压缩，文本/二进制原样 | Shader 需反编译重建后再进 bundle |
+| 动画 | 关键帧精度从 1e-5 降到 1e-3（可选项） | 按收益决定 |
+
+目标体积：APK ≤ 300MB（代码+il2cpp+主菜单资源），bundle/OBB 分卷 ≤ 1.2GB。
+
+---
+
+## 6. 移植层改动清单（最小侵入）
+
+| 模块 | 改动 |
+|---|---|
+| Steamworks.NET | Android 下全桩：`SteamManager` 短路、`GetSteamID` 返回 Nil、成就/统计 no-op、`steam_appid` 不读 |
+| FMOD | 放 `libfmod.so` / `libfmodstudio.so`（arm64）进 `Assets/Plugins/Android`；bank 从 StreamingAssets 读取 |
+| 存档/路径 | 统一走 `Application.persistentDataPath`（`/sdcard/Android/data/com.redbeet.raft.port/files`） |
+| 触摸输入 | `PortInput`：虚拟鼠标 + UGUI raycast（沿用 `activeInputHandler: 2`） |
+| 日志 | `PortLog` 双写 logcat + `files/logs/raft.log`，`## STAGE` 打点，超 4MB 轮转（已落地） |
+| TMP 字体 | 从 PC 包直导 LiberationSans SDF 等资产，手写兼容 shader（旧经验） |
+| Shader 分级 | A 档核心 1:1（水面/地形/天空/植被/后处理）；B 档近似；C 档替身（不粉红、不报错） |
+| Manifest | 按需网络（Steam 桩掉后可关）、应用私有目录存储；横屏锁定 |
+
+---
+
+## 7. 阶段与验收（里程碑）
+
+| 阶段 | 内容 | 验收标准 | 状态 |
+|---|---|---|---|
+| P0 资源核验 | 解包、比对、解包工具链 | 版本/校验通过（§2） | ✅ 本轮完成 |
+| P1 空壳流水线 | 新仓库 + GameCI workflow + 空壳 APK（RaftBoot 打日志） | Actions 绿，APK 可装，启动后 `raft.log` 出现 `## STAGE BOOT` | 🟡 脚手架已推，等 secret |
+| P2 代码合入 | 导入 2394 个反编译脚本 + 外部库桩 + 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | ⬜ |
+| P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC/Vorbis 有损） | 主菜单有图有字可点 | ⬜ |
+| P4 level1 | 读 bundle 进世界 | `SCENE_LOADED=level1`，海水+岛屿可见，30 分钟不崩 | ⬜ |
+| P5 全量 + 瘦身 | level2–39、全部 Shader 分级、OBB/分卷 | 全关卡可进，APK ≤ 300MB，bundle 分卷可下载 | ⬜ |
+
+每轮固定动作：
+1. 改动 → 本地/CI 构建 → 看 `Evidence/build_report.json`
+2. 真机装 APK → 取 `raft.log`（无需用户手动回传，日志在 app 私有目录）
+3. 确认一个断点修掉才进下一轮；**不做没验证的提交**
+
+---
+
+## 8. 风险与预案（来自旧账，不重踩）
+
+| 风险 | 预案 |
+|---|---|
+| 反编译脚本引用的第三方库（FMODUnity、Steamworks、Sirenix、PlayFab 等）缺桩 | 只做编译所需的最薄桩；优先查原 DLL 是否可作 managed 插件直接引用 |
+| Shader 是 D3D11 编译产物、没有 ShaderLab 源码 | 按引用数分级：只对 A 档做 HLSL 反编译 1:1，其余用替身 —— 不再追求 2898 材质全量手工重建 |
+| CI 首次构建慢 | 资产不进 APK 工程，Library 小；缓存命中后 5–20 分钟 |
+| Unity 许可证失效 | 三个 secret 填入后首轮验证；若 `.ulf` 过期需重新激活 |
+| 资产 bundle 与脚本类名绑定失败 | 脚本与 bundle 同一次 commit 生成、同一 `assets-v1` 标签绑定，禁止跨版本混用 |
+| 有损压缩导致画面偏差 | ASTC 6x6 + 关键 UI 4x4，与 PC 对照抽检 |
+
+---
+
+## 9. 本轮交付与下一步
+
+- 新仓库已建：`shjjgg/Raft-Port`（public），已推 P1 脚手架：
+  - `Assets/Editor/RaftBuilder.cs`（Android IL2CPP/ARM64/Vulkan 构建入口，失败退出码 1）
+  - `Assets/Scripts/PortRuntime/RaftBoot.cs`、`PortLog.cs`（启动打点 + 日志落盘）
+  - `ProjectSettings/`（2021.3.45f2，包名 `com.redbeet.raft.port`，minSdk 26，targetSdk 33，IL2CPP）
+  - `Packages/manifest.json`
+  - `.github/workflows/android-apk.yml`
+  - `docs/PORT_PLAN.md`（本文件）
+- **需要你做**：在新仓库 Settings → Secrets → Actions 添加 `UNITY_LICENSE`、`UNITY_EMAIL`、`UNITY_PASSWORD`。
+- 填完我立即触发 P1 首次构建验证；通过后进 P2（脚本合入）。

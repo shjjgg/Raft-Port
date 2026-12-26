@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.unity text eol=lf
+*.asset text eol=lf
+*.mat text eol=lf
+*.prefab text eol=lf
+*.shader text eol=lf
+*.cs text eol=lf
+*.png binary
+*.jpg binary
+*.so binary
+*.dll binary
+*.aar binary
+*.jar binary
+*.bundle binary

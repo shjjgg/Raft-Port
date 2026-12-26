@@ -1,0 +1,56 @@
+using System;
+using UnityEngine;
+
+namespace RaftPort
+{
+    /// <summary>
+    /// 引导脚本（挂在 Boot.unity 的 RaftBoot 物体上）。
+    /// 当前阶段（P1 空壳流水线）：只做日志 / 设备信息 / 生命周期打点，
+    /// 用于验证 APK 可装、可启动、日志落盘。后续阶段再挂 AssetBundle 与场景加载。
+    /// </summary>
+    public class RaftBoot : MonoBehaviour
+    {
+        float _heartbeat;
+        int _frames;
+
+        void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+            Application.targetFrameRate = 60;
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
+
+            PortLog.Init();
+            string info = "unity=" + Application.unityVersion
+                          + " platform=" + Application.platform
+                          + " device=" + SystemInfo.deviceModel
+                          + " gpu=" + SystemInfo.graphicsDeviceName
+                          + " gfx=" + SystemInfo.graphicsDeviceType
+                          + " api=" + SystemInfo.graphicsDeviceVersion
+                          + " ram=" + SystemInfo.systemMemorySize + "MB"
+                          + " persistent=" + Application.persistentDataPath;
+            PortLog.Stage("BOOT", info);
+            PortLog.Info("log file: " + PortLog.LogPath);
+
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+            {
+                try { PortLog.Error("UNHANDLED " + e.ExceptionObject); } catch { }
+            };
+        }
+
+        void Update()
+        {
+            _frames++;
+            _heartbeat += Time.unscaledDeltaTime;
+            if (_heartbeat >= 10f)
+            {
+                PortLog.Info("HEARTBEAT frames=" + _frames + " fps=" + Mathf.RoundToInt(_frames / _heartbeat) + " scene=" + gameObject.scene.name);
+                _heartbeat = 0f;
+                _frames = 0;
+            }
+        }
+
+        void OnApplicationPause(bool paused) { PortLog.Stage(paused ? "APP_PAUSE" : "APP_RESUME", ""); }
+        void OnApplicationFocus(bool focused) { PortLog.Stage(focused ? "APP_FOCUS" : "APP_BLUR", ""); }
+        void OnApplicationQuit() { PortLog.Stage("APP_QUIT", ""); }
+    }
+}
