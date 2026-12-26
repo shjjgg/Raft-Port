@@ -137,7 +137,7 @@
 | P0 资源核验 | 解包、比对、解包工具链 | 版本/校验通过（§2） | ✅ 本轮完成 |
 | P1 空壳流水线 | 新仓库 + GameCI workflow + 空壳 APK（RaftBoot 打日志） | Actions 绿，APK 可装，启动后 `raft.log` 出现 `## STAGE BOOT` | ✅ 完成（首次构建 7m41s，APK 15.0MB） |
 | P2 代码合入 | 导入 2393 个反编译脚本 + 原 managed DLL 作引用（FMOD/Steamworks/PlayFab/Netcode/TMP/InputSystem 等）+ 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | ✅ 完成（run 51964116354，CI 0 error/3 warning，APK 34.4MB，il2cpp.so 65MB，metadata 13MB） |
-| P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC/Vorbis 有损） | 主菜单有图有字可点 | ⬜ |
+| P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC 有损） | 主菜单有图有字可点 | ⏳ 进行中（见 §10） |
 | P4 level1 | 读 bundle 进世界 | `SCENE_LOADED=level1`，海水+岛屿可见，30 分钟不崩 | ⬜ |
 | P5 全量 + 瘦身 | level2–39、全部 Shader 分级、OBB/分卷 | 全关卡可进，APK ≤ 300MB，bundle 分卷可下载 | ⬜ |
 
@@ -169,3 +169,30 @@
   - 已修：`Raft_Network.cs` 的 `System.Web.HttpUtility` → `System.Net.WebUtility`；删除 `Properties/AssemblyInfo.cs`。
   - 运行时桩（Steam 短路、FMOD arm64 so、Party/PlayFab 断网）留到 P3/P4 接资产时再补，P2 只保证编译链路。
 - 日志落点：`Application.persistentDataPath/logs/raft.log`（即 `/sdcard/Android/data/com.redbeet.raft.port/files/logs/raft.log`），4MB 轮转。
+---
+
+## 10. P3 进展记录（原生库 / 声音 / bundle）
+
+### 原生库与声音（FMOD 2.02.15）
+- 来源：fmod.com 账号登录后下载官方 `fmodstudio20215.unitypackage`（2.02.15 Unity Verified，与游戏 `fmodstudio.dll` 版本串 `2.2.15 (build 134211)` 一致）。
+- 已入库（`Assets/Plugins/FMOD/platforms/android/lib/`，均带原 PluginImporter meta，Android ARM64）：
+  `arm64-v8a/libfmod.so`（1.16MB）、`arm64-v8a/libfmodstudio.so`（1.11MB）、`arm64-v8a/libresonanceaudio.so`（0.83MB）、`fmod.jar`（10KB）。
+- 设置资产：从导出工程 `Assets/Resources/` 取回 `FMODStudioSettings.asset` + 15 个 `FMODStudioSettingsPlatform*.asset`（Resources.Load 按名加载，GUID 闭包扫不到）。
+  其中 `FMODStudioSettingsPlatform.asset`（identifier `2fea114e74ecf3c4f920e1d5cc1c4c40` = FMOD `PlatformAndroid`）`active: 0 → 1`，其余继承 `default`。
+  `BanksToLoad` = MasterBank, MasterBank.strings, VO_logs_english, VO_npc_english, VO_olof_english。
+- bank：`MasterBank.bank` 97MB + VO×3 21MB + `MasterBank.strings.bank` + `Data.rgd` 打包 121MB → GitHub Release **audio-v1**（`fmod_banks.tar.gz`），APK workflow 构建前拉到 `Assets/StreamingAssets/`（`versioning: None` 关掉 unity-builder 的脏树版本校验）。Haptics/*.wav 32MB 暂不带。
+
+### 其他 PC x86_64 原生 DLL 处置
+| DLL | 处置 |
+|---|---|
+| steam_api64.dll | `SteamManager.Awake` 加 `#if UNITY_ANDROID && !UNITY_EDITOR` 短路（离线运行，不 Quit） |
+| lz4unity.dll | `LZ4Unity.cs` 改为纯托管标准 LZ4 block 编解码（API 不变），本地往返 + 与参考 lz4 双向互操作通过 |
+| PartyWin32.dll / PartyXboxLiveWin32.dll | 仅进多人 PlayFab 网络路径，单机不触发；缺库时仅在这些调用处 DllNotFound，后续按需做 `PlayFabMultiplayerManager` 断网桩 |
+| gvraudio.dll / resonanceaudio.dll | 由 FMOD 包 `libresonanceaudio.so` 覆盖（FMODUnityResonance.dll 走 `resonanceaudio`） |
+| lib_burst_generated.dll | Unity Burst 在 IL2CPP 构建时自生成，不需要 |
+
+### bundle 构建（android-bundles.yml）
+- 资产：`assets-v1` Release 分卷 `core_v1.tar.gz.part-aa/ab`（主菜单闭包 5416 文件 / 1774MB）→ 解包到 `Assets/`。
+- 镜像 `unityci/editor:ubuntu-2021.3.45f2-android-3` 内：从 `UNITY_LICENSE` 提取序列号 → `unity-editor -serial … -projectPath /tmp/BlankProject` 激活 → `Unity -batchmode -nographics -projectPath … -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore`（`timeout 5400`，日志 `tail -F` 实时流出）。
+- 产物：`build/Android/bundles/raft_core.bundle` + `Evidence/bundle_report.json` → artifact `raft-core-bundle`。
+- 状态：run 51976011070（commit 9d95920）构建中（ASTC 压缩 1114 张贴图耗时较长）。
