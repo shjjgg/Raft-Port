@@ -211,3 +211,14 @@
 - 产物：`build/Android/bundles/raft_core.bundle` **610,301,736 字节**（582MB）+ `.manifest`（38KB）+ `Evidence/bundle_report.json`（`{"name":"raft_core.bundle","size":610301736,"deps":[]}`），artifact `raft-core-bundle`（580MB）。
 - 日志中 `BuildReporting::LogRecordedErrorsToConsole` 记录到若干 `NullReferenceException`（Bundle 构建内记录型错误，不阻断产出）；后续进 P4 读入时按缺失/粉红材质逐项修。
 - 下一步（P4）：APK 端把 `raft_core.bundle` 作为 OBB/外置资产下载（不进 APK，APK 保持 ~152MB）；`RaftBoot`/`SceneLoader` 从 bundle 载入 `MainMenuScene` 并做 `SCENE_LOADED=MainMenu` 日志打点。
+
+### P4 首版（2026-12-27，commit fb53f4e · run 51989378576）
+- 仓库改动：
+  - `Assets/Scripts/PortRuntime/RaftBundleBootstrap.cs`：启动后检查 `persistentDataPath/bundles/raft_core.bundle`（期望 610,301,736 字节）→ 缺失/不完整用 UnityWebRequest + Range 断点续传下载（CDN 优先 `aka.doubaocdn.com/s/rHKnEklNm0`，GitHub Release `bundles-v1` 回退；服务端忽略 Range 返回 200 时清分片重下）→ `AssetBundle.LoadFromFile` → `SceneManager.LoadSceneAsync("Assets/_Scenes/Semih/Latest/MainMenuScene.unity")`；打点 `BUNDLE_CHECK/BUNDLE_DL/BUNDLE_DL_PROGRESS/BUNDLE_READY/BUNDLE_LOADED/SCENE_LOADING/SCENE_LOADED`。
+  - 游戏完整 `Resources/`（23MB / 2140 资产：TMP Settings、I2Languages、TMP shader、fonts & materials、iitems、dialoguedata…）合入仓库 `Assets/Resources/` → 进 APK 的 resources（Resources.Load 才能命中）。
+  - `Assets/link.xml`：Assembly-CSharp + 61 个插件 DLL 全部 `preserve="all"`（APK 里没有场景直接引用游戏脚本，否则 IL2CPP 会裁剪 MonoBehaviour 类）。
+  - `RaftBuilder`：`forceInternetPermission = true`（首次启动要下 bundle）。
+  - 预检：MainMenuScene 里 128 个 m_Script GUID 全部能在仓库脚本/插件 meta 中解析。
+- bundle 产物已上传 Release **bundles-v1**（raft_core.bundle 610,301,736 + manifest + bundle_report.json + SHA256SUMS；sha256 `bb30c82f…`），并上传豆包 CDN。
+- APK：`Raft-Port-P4-bundle-load.apk`（163,436,700 字节）：libfmod/libfmodstudio/libresonanceaudio + 5 个 bank + FMODStudioSettings + TMP Settings/I2Languages 均在包内；libil2cpp 67.7MB（link.xml 生效后变大 ~2.6MB）。
+- 待真机验证：`raft.log` 中 `## STAGE BUNDLE_DL_PROGRESS` → `BUNDLE_READY` → `BUNDLE_LOADED` → `SCENE_LOADED`；缺失 shader 的材质预计粉红，按 P5 Shader 分级处理。
