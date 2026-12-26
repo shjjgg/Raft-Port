@@ -53,19 +53,42 @@ jobs:
       - name: Pull Unity image
         run: docker pull unityci/editor:ubuntu-2021.3.45f2-android-3
 
-      - name: Build AssetBundles (batchmode)
+      - name: Build AssetBundles (serial activation + batchmode)
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
           set -e
-          mkdir -p "$RUNNER_TEMP/unitylic" Evidence
-          printf '%s' "$UNITY_LICENSE" > "$RUNNER_TEMP/unitylic/Unity_lic.ulf"
+          mkdir -p Evidence
+          # 与 GameCI unity-builder 相同做法：从 UNITY_LICENSE(ulf) 的 DeveloperData 里取序列号，
+          # 在容器内用 serial + 账号激活，不直接把 ulf 当文件丢给 LicensingClient。
+          SERIAL=$(python3 - <<'PY'
+          import os, re, base64
+          lic = os.environ["UNITY_LICENSE"]
+          m = re.search(r'<DeveloperData Value="([^"]+)"/>', lic)
+          assert m, "UNITY_LICENSE 里找不到 DeveloperData"
+          print(base64.b64decode(m.group(1)).decode("latin1")[4:])
+          PY
+          )
+          echo "::add-mask::$SERIAL"
           docker run --rm \
             -v "$PWD:/github/workspace" \
             -w /github/workspace \
-            -v "$RUNNER_TEMP/unitylic:/tmp/unitylic:ro" \
+            -e UNITY_SERIAL="$SERIAL" \
+            -e UNITY_EMAIL="$UNITY_EMAIL" \
+            -e UNITY_PASSWORD="$UNITY_PASSWORD" \
             unityci/editor:ubuntu-2021.3.45f2-android-3 \
-            bash -lc 'mkdir -p /root/.local/share/unity3d/Unity && cp /tmp/unitylic/Unity_lic.ulf /root/.local/share/unity3d/Unity/Unity_lic.ulf && /opt/unity/Editor/Unity -batchmode -nographics -projectPath /github/workspace -buildTarget Android -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore -logFile /github/workspace/Evidence/unity-bundle-build.log'
+            bash -c '
+              set -e
+              mkdir -p /tmp/BlankProject/Assets
+              echo "== activate =="
+              unity-editor -logFile /github/workspace/Evidence/unity-activate.log -quit -serial "$UNITY_SERIAL" -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /tmp/BlankProject
+              echo "== activate exit=$? =="
+              ls -la /root/.local/share/unity3d/Unity/ || true
+              echo "== bundle build =="
+              /opt/unity/Editor/Unity -batchmode -nographics -projectPath /github/workspace -buildTarget Android -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore -logFile /github/workspace/Evidence/unity-bundle-build.log
+            '
           echo "---- bundle_report ----"
           cat Evidence/bundle_report.json || true
           ls -la build/Android/bundles || true
