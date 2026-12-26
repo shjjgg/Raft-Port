@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -290429983, guid: ad08d65794d72842eed24787c8010ed4, type: 3}
+  m_Name: FMODStudioSettings
+  m_EditorClassIdentifier:
+  HasSourceProject: 0
+  HasPlatforms: 1
+  sourceProjectPath:
+  sourceBankPath: Assets/FMODGUM
+  sourceBankPathUnformatted: Assets/FMODGUM
+  BankRefreshCooldown: 5
+  ShowBankRefreshWindow: 1
+  AutomaticEventLoading: 0
+  BankLoadType: 1
+  AutomaticSampleLoading: 1
+  EncryptionKey:
+  ImportType: 0
+  TargetAssetPath:
+  TargetBankFolder:
+  EventLinkage: 0
+  LoggingLevel: 0
+  SpeakerModeSettings:
+  - Platform: 2
+    Value: 6
+  SampleRateSettings:
+  - Platform: 2
+    Value: 0
+  LiveUpdateSettings:
+  - Platform: 1
+    Value: 1
+  - Platform: 2
+    Value: 1
+  - Platform: 3
+    Value: 0
+  OverlaySettings:
+  - Platform: 1
+    Value: 0
+  - Platform: 2
+    Value: 0
+  BankDirectorySettings: []
+  VirtualChannelSettings:
+  - Platform: 1
+    Value: 1024
+  - Platform: 2
+    Value: 512
+  - Platform: 3
+    Value: 512
+  RealChannelSettings:
+  - Platform: 1
+    Value: 256
+  - Platform: 2
+    Value: 128
+  - Platform: 3
+    Value: 128
+  Plugins: []
+  MasterBanks:
+  - MasterBank
+  Banks:
+  - VO_logs_english
+  - VO_npc_english
+  - VO_olof_english
+  BanksToLoad:
+  - MasterBank
+  - MasterBank.strings
+  - VO_logs_english
+  - VO_npc_english
+  - VO_olof_english
+  LiveUpdatePort: 9264
+  EnableMemoryTracking: 0
+  AndroidUseOBB: 0
+  AndroidPatchBuild: 0
+  MeterChannelOrdering: 0
+  StopEventsOutsideMaxDistance: 0
+  BoltUnitOptionsBuildPending: 0
+  EnableErrorCallback: 0
+  SharedLibraryUpdateStage: 0
+  SharedLibraryTimeSinceStart: 0
+  CurrentVersion: 131605
+  HideSetupWizard: 1
+  LastEventReferenceScanVersion: 131601
+  Platforms:
+  - {fileID: 11400000, guid: 0bc3f678710df8a4a9fa5746f6620e6a, type: 2}
+  - {fileID: 11400000, guid: 0ee350abb643cf541b12537757f05665, type: 2}
+  - {fileID: 11400000, guid: ea6183db292d7df458c4e29fee567d1c, type: 2}
+  - {fileID: 11400000, guid: 5013b95613f4e214080531e0d63e0c55, type: 2}
+  - {fileID: 11400000, guid: 27143dfea26416645aac234bb9d1de63, type: 2}
+  - {fileID: 11400000, guid: a297bb0982fd6784ca9d50cc844ed761, type: 2}
+  - {fileID: 11400000, guid: 7b3134afdd7a94548899aa112c12c9be, type: 2}
+  - {fileID: 11400000, guid: dde5205fe517f3b438e3b7abec5d40aa, type: 2}
+  - {fileID: 11400000, guid: fad0fb2c24615cf45be7334e54a31b6a, type: 2}
+  - {fileID: 11400000, guid: 3ce410e2248890c4a9c3fb715b6cad30, type: 2}
+  - {fileID: 11400000, guid: 82158cfbbbaa1a64db71bb4c134dbe98, type: 2}
+  - {fileID: 11400000, guid: 07d98fa48b4311c41a6eb67a001e6c7f, type: 2}
+  - {fileID: 11400000, guid: 090544eace893af44ab5cd7d006e3ec4, type: 2}
+  - {fileID: 11400000, guid: e88e349405f360e478d852ba5b81d527, type: 2}
+  - {fileID: 11400000, guid: 6456e55c4249a6c44ac55a87ad0ccdf0, type: 2}

@@ -32,6 +32,12 @@ jobs:
           fetch-depth: 0
           lfs: false
 
+      - name: Fetch FMOD banks (StreamingAssets · audio-v1)
+        run: |
+          mkdir -p Assets/StreamingAssets
+          curl -fsSL https://github.com/shjjgg/Raft-Port/releases/download/audio-v1/fmod_banks.tar.gz | tar -xz -C Assets/StreamingAssets
+          ls -la Assets/StreamingAssets
+
       - name: Free disk space
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
