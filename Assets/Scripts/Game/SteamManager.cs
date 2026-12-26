@@ -60,6 +60,12 @@ public class SteamManager : MonoBehaviour
 			return;
 		}
 		s_instance = this;
+#if UNITY_ANDROID && !UNITY_EDITOR
+		// RaftPort: Android 无 steam_api64 原生库，直接离线运行（不调用 SteamAPI_Init，不退出）。
+		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+		m_bInitialized = false;
+		return;
+#endif
 		if (s_EverInitialized)
 		{
 			throw new Exception("Tried to Initialize the SteamAPI twice in one session!");
