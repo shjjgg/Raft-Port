@@ -222,3 +222,12 @@
 - bundle 产物已上传 Release **bundles-v1**（raft_core.bundle 610,301,736 + manifest + bundle_report.json + SHA256SUMS；sha256 `bb30c82f…`），并上传豆包 CDN。
 - APK：`Raft-Port-P4-bundle-load.apk`（163,436,700 字节）：libfmod/libfmodstudio/libresonanceaudio + 5 个 bank + FMODStudioSettings + TMP Settings/I2Languages 均在包内；libil2cpp 67.7MB（link.xml 生效后变大 ~2.6MB）。
 - 待真机验证：`raft.log` 中 `## STAGE BUNDLE_DL_PROGRESS` → `BUNDLE_READY` → `BUNDLE_LOADED` → `SCENE_LOADED`；缺失 shader 的材质预计粉红，按 P5 Shader 分级处理。
+
+### P4.1 真机日志（vivo V2571A / Adreno 735 / Vulkan）分析与修复
+- 用户上传 `raft.zip`（`files/logs/raft.log`）显示：BOOT 正常 → BUNDLE_CHECK 不存在 → CDN 下载 610,301,736 字节约 25s → BUNDLE_READY → BUNDLE_LOADED assets=0 → SCENE_DEBUG? → SCENE_LOADED MainMenuScene active=MainMenuScene roots=6 → 心跳 40fps → 用户 13s 后 APP_PAUSE。日志里没有任何报错。
+- 诊断：`assets=0` 是 `GetAllAssetNames()` 不返回场景资产（改为记录 `GetAllScenePaths()` 并用其返回值作首选加载路径）；roots=6（原场景 14 个根）是 Settings/SteamManager/Raft_Network 等单例 Awake 里 `DontDestroyOnLoad` 把自己挪出活动场景，属预期，快照会打出根对象名单确认；无报错是因为 PortLog 之前只记显式打点，没接 `Application.logMessageReceivedThreaded`，引擎/脚本异常、缺失脚本、Shader 报错全部丢失。
+- 修复（本版）：
+  1. `PortLog`：接入 `Application.logMessageReceivedThreaded`，`[UI]/[UW]/[UE]` 把 Unity 全量日志+堆栈落进 `raft.log`（防递归、单条截断、4MB 不截断现场）。
+  2. `RaftBundleBootstrap`：记录 `scenes=/scenePath0=`；场景候选路径 `bundle 返回路径 → Assets/_Scenes/... → MainMenuScene`；`SCENE_LOADED` 后跑 `PostSceneDiagnostics`：t0/t1.5/t5/t8/t20 快照（场景 rootNames、sceneCount、Camera.main 状态/clearFlags/背景/cullingMask、Canvas 列表 renderMode/order/cam、GraphicRaycaster、EventSystem），并在 8s、20s `ScreenCapture.CaptureScreenshot` 到 `files/screens/menu_t8s.png`、`menu_t20s.png`。
+  3. `tools/compile_check.sh`：本地 Roslyn 编译检查 PortRuntime。
+- 待下一步：装新 APK 后再传 `logs/raft.log` + `screens/menu_t8s.png`。

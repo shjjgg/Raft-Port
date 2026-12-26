@@ -8,13 +8,22 @@ namespace RaftPort
     /// <summary>
     /// 统一日志：同时写 Debug.Log（logcat）和 Application.persistentDataPath/logs/raft.log。
     /// 真机路径：/sdcard/Android/data/com.redbeet.raft.port/files/logs/raft.log
+    ///
+    /// P4.1：通过 Application.logMessageReceivedThreaded 把引擎/第三方脚本的
+    /// Debug.Log / LogWarning / LogError / Exception / Assert 全部落到同一文件，
+    /// 标记为 [UI]（Unity Info）/ [UW]（Warning）/ [UE]（Error/Exception/Assert）。
+    /// 这样脚本异常、缺失脚本、Shader 报错等都能随 raft.log 一起回传。
     /// </summary>
     public static class PortLog
     {
         const string Tag = "RaftPort";
+        const int MaxConditionChars = 4000;
+        const int MaxStackChars = 3000;
         static string _path;
         static bool _inited;
+        static bool _hooked;
         static readonly object Gate = new object();
+        [ThreadStatic] static bool _inWrite;
 
         public static string LogPath { get { return _path; } }
 
@@ -42,6 +51,13 @@ namespace RaftPort
             {
                 Debug.LogWarning("[" + Tag + "] PortLog init failed: " + e.Message);
             }
+
+            if (!_hooked)
+            {
+                _hooked = true;
+                try { Application.logMessageReceivedThreaded += OnUnityLog; }
+                catch { /* ignore */ }
+            }
         }
 
         public static void Info(string msg) { Write("I", msg); }
@@ -53,19 +69,90 @@ namespace RaftPort
             Write("S", "## STAGE " + stage + " " + (detail ?? string.Empty));
         }
 
+        static void OnUnityLog(string condition, string stackTrace, LogType type)
+        {
+            try
+            {
+                if (_inWrite) return; // PortLog 自己调到 Debug.Log*，不重复记、不递归
+                if (condition != null && condition.IndexOf("[RaftPort]", StringComparison.Ordinal) >= 0) return;
+                string lvl;
+                int prio; // 0=info 1=warn 2=error
+                switch (type)
+                {
+                    case LogType.Error:
+                    case LogType.Exception:
+                    case LogType.Assert:
+                        lvl = "UE"; prio = 2; break;
+                    case LogType.Warning:
+                        lvl = "UW"; prio = 1; break;
+                    default:
+                        lvl = "UI"; prio = 0; break;
+                }
+                string c = condition ?? "(null)";
+                if (c.Length > MaxConditionChars) c = c.Substring(0, MaxConditionChars) + "…(truncated)";
+                string s = stackTrace ?? string.Empty;
+                if (s.Length > MaxStackChars) s = s.Substring(0, MaxStackChars) + "…(truncated)";
+                Append(lvl, prio, c + (s.Length > 0 ? "\n" + s : string.Empty));
+            }
+            catch { /* 日志钩子永不抛 */ }
+        }
+
         static void Write(string level, string msg)
         {
             string line = DateTime.Now.ToString("HH:mm:ss.fff") + " [" + level + "][" + Tag + "] " + msg;
-            if (level == "E") Debug.LogError(line);
-            else if (level == "W") Debug.LogWarning(line);
-            else Debug.Log(line);
+            if (_inWrite)
+            {
+                // 正在从 Debug.Log 的回调里重入：只写文件，不再调 Debug
+                AppendPlain(line);
+                return;
+            }
+            _inWrite = true;
+            try
+            {
+                if (level == "E") Debug.LogError(line);
+                else if (level == "W") Debug.LogWarning(line);
+                else Debug.Log(line);
+            }
+            catch { }
+            finally { _inWrite = false; }
 
+            if (!_inited) Init();
+            AppendPlain(line);
+        }
+
+        static void AppendPlain(string line)
+        {
             if (!_inited) Init();
             if (string.IsNullOrEmpty(_path)) return;
             lock (Gate)
             {
                 try { File.AppendAllText(_path, line + "\n", Encoding.UTF8); }
                 catch { /* 忽略磁盘写失败，logcat 仍有 */ }
+            }
+        }
+
+        static void Append(string level, int prio, string body)
+        {
+            if (!_inited) Init();
+            if (string.IsNullOrEmpty(_path)) return;
+            string head = DateTime.Now.ToString("HH:mm:ss.fff") + " [" + level + "][" + Tag + "] ";
+            // 多行缩进，方便人看/机器切
+            StringBuilder sb = new StringBuilder();
+            sb.Append(head).Append(body.Replace("\r", "").Replace("\n", "\n    ")).Append("\n");
+            lock (Gate)
+            {
+                try
+                {
+                    if (File.Exists(_path) && new FileInfo(_path).Length > 4 * 1024 * 1024) return; // 不在这里轮转，避免打断关键现场
+                    File.AppendAllText(_path, sb.ToString(), Encoding.UTF8);
+                }
+                catch { }
+            }
+            if (prio >= 2 && !_inWrite)
+            {
+                _inWrite = true;
+                try { Debug.LogError(head + "(unity) " + body); } catch { }
+                finally { _inWrite = false; }
             }
         }
     }
