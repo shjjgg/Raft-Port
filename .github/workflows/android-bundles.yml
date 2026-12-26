@@ -1,0 +1,82 @@
+name: Android AssetBundles (core · Unity 2021.3.45f2)
+
+# P3：资产与代码分离 —— 资产不入库，从 Release（assets-v1）下载解包到 Assets/，
+# 在 2021.3.45f2 官方镜像里离线打 Android AssetBundle（ASTC 有损纹理 + LZ4 块压缩）。
+# 手动触发；不占日常 APK 构建时间。
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_tag:
+        description: '资产 Release 标签（含 core_v1.tar.gz.part-*）'
+        required: true
+        default: 'assets-v1'
+
+permissions:
+  contents: read
+
+env:
+  UNITY_VERSION: 2021.3.45f2
+
+jobs:
+  build-core-bundle:
+    name: AssetBundle · core (MainMenuScene)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: true
+          android: false
+          dotnet: false
+          haskell: true
+          large-packages: false
+          swap-storage: false
+
+      - name: Download asset payload (Release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/raftassets
+          gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
+            -p 'core_v1.tar.gz.part-*' -D /tmp/raftassets
+          ls -la /tmp/raftassets
+          cat /tmp/raftassets/core_v1.tar.gz.part-* | tar -xzf - -C Assets
+          echo "---- extracted ----"
+          du -sh Assets
+          ls Assets | head -30
+
+      - name: Pull Unity image
+        run: docker pull unityci/editor:ubuntu-2021.3.45f2-android-3
+
+      - name: Build AssetBundles (batchmode)
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/unitylic" Evidence
+          printf '%s' "$UNITY_LICENSE" > "$RUNNER_TEMP/unitylic/Unity_lic.ulf"
+          docker run --rm \
+            -v "$PWD:/github/workspace" \
+            -w /github/workspace \
+            -v "$RUNNER_TEMP/unitylic:/tmp/unitylic:ro" \
+            unityci/editor:ubuntu-2021.3.45f2-android-3 \
+            bash -lc 'mkdir -p /root/.local/share/unity3d/Unity && cp /tmp/unitylic/Unity_lic.ulf /root/.local/share/unity3d/Unity/Unity_lic.ulf && /opt/unity/Editor/Unity -batchmode -nographics -projectPath /github/workspace -buildTarget Android -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore -logFile /github/workspace/Evidence/unity-bundle-build.log'
+          echo "---- bundle_report ----"
+          cat Evidence/bundle_report.json || true
+          ls -la build/Android/bundles || true
+
+      - name: Upload bundles + Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-core-bundle
+          path: |
+            build/Android/bundles/**
+            Evidence/**
+          if-no-files-found: warn
+          retention-days: 14
