@@ -136,7 +136,7 @@
 |---|---|---|---|
 | P0 资源核验 | 解包、比对、解包工具链 | 版本/校验通过（§2） | ✅ 本轮完成 |
 | P1 空壳流水线 | 新仓库 + GameCI workflow + 空壳 APK（RaftBoot 打日志） | Actions 绿，APK 可装，启动后 `raft.log` 出现 `## STAGE BOOT` | ✅ 完成（首次构建 7m41s，APK 15.0MB） |
-| P2 代码合入 | 导入 2393 个反编译脚本 + 原 managed DLL 作引用（FMOD/Steamworks/PlayFab/Netcode/TMP/InputSystem 等）+ 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | 🟡 本地 Roslyn 0 error，等 CI 验证 |
+| P2 代码合入 | 导入 2393 个反编译脚本 + 原 managed DLL 作引用（FMOD/Steamworks/PlayFab/Netcode/TMP/InputSystem 等）+ 编译通过 | 0 error；APK 体积 < 250MB；CI 缓存命中后 ≤ 15 分钟 | ✅ 完成（run 51964116354，CI 0 error/3 warning，APK 34.4MB，il2cpp.so 65MB，metadata 13MB） |
 | P3 资产 bundle | 离线构建 core + level0/1 bundle（ASTC/Vorbis 有损） | 主菜单有图有字可点 | ⬜ |
 | P4 level1 | 读 bundle 进世界 | `SCENE_LOADED=level1`，海水+岛屿可见，30 分钟不崩 | ⬜ |
 | P5 全量 + 瘦身 | level2–39、全部 Shader 分级、OBB/分卷 | 全关卡可进，APK ≤ 300MB，bundle 分卷可下载 | ⬜ |
