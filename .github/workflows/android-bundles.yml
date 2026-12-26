@@ -82,12 +82,26 @@ jobs:
             bash -c '
               set -e
               mkdir -p /tmp/BlankProject/Assets
+              touch /github/workspace/Evidence/unity-bundle-build.log
+              # 实时把 Unity 日志流到 job 输出，避免只能等步骤结束才看到卡在哪
+              tail -F -n +1 /github/workspace/Evidence/unity-bundle-build.log &
+              TAIL_PID=$!
               echo "== activate =="
-              unity-editor -logFile /github/workspace/Evidence/unity-activate.log -quit -serial "$UNITY_SERIAL" -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /tmp/BlankProject
-              echo "== activate exit=$? =="
+              set +e
+              timeout 600 unity-editor -logFile /github/workspace/Evidence/unity-activate.log -quit -serial "$UNITY_SERIAL" -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /tmp/BlankProject
+              RC=$?
+              set -e
+              echo "== activate exit=$RC =="
+              if [ "$RC" != "0" ]; then echo "---- activate log tail ----"; tail -40 /github/workspace/Evidence/unity-activate.log || true; kill $TAIL_PID 2>/dev/null || true; exit 1; fi
               ls -la /root/.local/share/unity3d/Unity/ || true
               echo "== bundle build =="
-              /opt/unity/Editor/Unity -batchmode -nographics -projectPath /github/workspace -buildTarget Android -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore -logFile /github/workspace/Evidence/unity-bundle-build.log
+              set +e
+              timeout 5400 /opt/unity/Editor/Unity -batchmode -nographics -projectPath /github/workspace -buildTarget Android -executeMethod RaftPort.EditorTools.RaftBundleBuilder.BuildCore -logFile /github/workspace/Evidence/unity-bundle-build.log
+              RC=$?
+              set -e
+              echo "== bundle build exit=$RC =="
+              kill $TAIL_PID 2>/dev/null || true
+              exit $RC
             '
           echo "---- bundle_report ----"
           cat Evidence/bundle_report.json || true
