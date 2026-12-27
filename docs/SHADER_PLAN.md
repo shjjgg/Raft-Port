@@ -39,3 +39,9 @@
 - Raft PC 仅导出 D3D11 DXBC（无 SPIR-V/GLES 变体）：Unity Android 用 HLSL→SPIR-V 编译，反编译 HLSL 里 D3D11 专有指令（如 `Texture2DArray.Sample`、`clip`）需保持 HLSL 写法不要转 GLSL。
 - `m_SubProgramBlob` 的 LZ4 分块格式与 Unity 版本相关，需按 2021.3.45f2 的 `decompressedLengths` 表解析；失败回退用 AssetStudio/AssetRipper ShaderDecompiler 直接导出。
 - UltimateWater/AzureSky 的 keyword 组合多（Variations/* 是运行时拼名字），直译要按每个 variation 独立回填，工作量最大，排最后。
+
+## 5. P5 摸底（2026-12-27，raft7 之后）
+- 原版 `Raft_Data` 扫描（UnityPy 1.25.4，`tools/shader_direct/inventory_original.py`）：148 个唯一 Shader，`platforms=[4]`（D3D11 DXBC），`compressedBlob` 完整；另有 8 个 ComputeShader（DX11 FFT / ConvertDepthToArray / Blurs / RenderTextureToBuffer / Gauss / Ripples×3 / EyeHistogram）。
+- 107 个占位 shader 按规范化名对齐：**84 个可在原版 DXBC 找回**，23 个不在原版数据（AzureSky×10、Hidden/BilateralBlur、Hidden/BlitAdd、Sandbox/VolumetricLight、MicroSplat 重复项、UltimateWater Volumes×3、Refraction/Collect Light、Utilities/Blur (Subsurface)、Vegetation、Water_Overlay×3）——这些需走意译/内置兜底，或在其它资源文件里再找。
+- 真机 raft7 残留报错对应：UltimateWater Depth Copy / Foam Global / Spectrum / Utilities Blur / FFT 计算着色器（DX11 FFT .asset 占位 0 kernel，kernelIndex 6<0）；BilateralBlur / VolumetricLight / Unknown material 属 23 个未对齐项。
+- core_v1 暂存集计算着色器缺 7 个（仅 DX11 FFT 在场），属资产闭包缺口，需随 P5 一并补回 bundle。
