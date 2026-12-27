@@ -65,6 +65,63 @@ jobs:
           echo "scene files: $(find Assets -name '*.unity' | wc -l)"
           ls -lh Assets/StreamingAssets/*.bank Assets/StreamingAssets/Data.rgd
 
+      - name: Start live Unity log heartbeat mirror (no-login public branch)
+        shell: bash
+        run: |
+          cat > /tmp/mirror_unity_log.sh <<'EOF2'
+          #!/bin/bash
+          export GIT_TERMINAL_PROMPT=0
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
+          WORK=/tmp/live-log-work
+          rm -rf "$WORK"
+          git clone --depth 1 --branch ci-live-status "$REPO_URL" "$WORK" 2>/dev/null || {
+            mkdir -p "$WORK"
+            cd "$WORK"
+            git init -q
+            git remote add origin "$REPO_URL"
+            git config user.name "ci-live-mirror"
+            git config user.email "ci@users.noreply.github.com"
+            git checkout -q --orphan ci-live-status
+          }
+          cd "$WORK"
+          git config user.name "ci-live-mirror"
+          git config user.email "ci@users.noreply.github.com"
+          while [ ! -f /tmp/stop_unity_log_mirror ]; do
+            NOW=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+            NOW_E=$(date -u +%s)
+            LOG=$(ls "$RUNNER_TEMP/_github_home/.local/share/unity3d/Editor/Editor.log" 2>/dev/null | head -1)
+            {
+              echo "updated_utc: $NOW"
+              echo "runner_host_utc_epoch: $NOW_E"
+              echo "workspace: $GITHUB_WORKSPACE"
+              echo "library_size: $(du -sh "$GITHUB_WORKSPACE/Library" 2>/dev/null | cut -f1) | files: $(find "$GITHUB_WORKSPACE/Library" -type f 2>/dev/null | wc -l)"
+              echo "project_log: $(ls -lh "$GITHUB_WORKSPACE"/unity*.log 2>/dev/null | tr '\n' ' ')"
+              if [ -n "$LOG" ] && [ -f "$LOG" ]; then
+                SZ=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
+                MT=$(stat -c %Y "$LOG" 2>/dev/null || echo 0)
+                echo "editor_log_path: $LOG"
+                echo "editor_log_bytes: $SZ"
+                echo "editor_log_mtime_utc: $(date -u -d "@$MT" '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null)"
+                echo "seconds_since_last_log_write: $((NOW_E - MT))"
+                echo "===== last 60 log lines ====="
+                tail -60 "$LOG" 2>/dev/null | tr -cd '\11\12\15\40-\176' | cut -c1-260
+              else
+                echo "editor_log_status: not found yet under _github_home"
+                find "$RUNNER_TEMP" -maxdepth 6 -name 'Editor.log' 2>/dev/null | head -3
+              fi
+            } > LIVE.txt.tmp
+            mv LIVE.txt.tmp LIVE.txt
+            git add LIVE.txt 2>/dev/null || true
+            git commit -q -m "live $NOW" 2>/dev/null || true
+            git push -q origin HEAD:ci-live-status 2>/dev/null || git push -qf origin HEAD:ci-live-status 2>/dev/null || true
+            sleep 45
+          done
+          EOF2
+          sed -i 's/^          //' /tmp/mirror_unity_log.sh
+          chmod +x /tmp/mirror_unity_log.sh
+          GH_TOKEN="${{ github.token }}" GH_REPO="${{ github.repository }}" nohup /tmp/mirror_unity_log.sh > /tmp/mirror_unity_log.out 2>&1 &
+          echo "live mirror started pid $!"
+
       - name: Build Android offline full APK (GameCI unity-builder v4)
         uses: game-ci/unity-builder@v4
         env:
@@ -79,6 +136,10 @@ jobs:
           androidExportType: androidPackage
           buildsPath: build
           buildName: RaftOfflineFull
+
+      - name: Stop live Unity log mirror
+        if: always()
+        run: touch /tmp/stop_unity_log_mirror
 
       - name: Inspect APK contents & manifest permissions
         if: always()
