@@ -1,29 +1,11 @@
-updated_utc: 2026-12-27T10:35:28Z
-runner_host_utc_epoch: 1798367728
+updated_utc: 2026-12-27T10:35:59Z
+runner_host_utc_epoch: 1798367759
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #49 gtk_main
- #50 main
- #51 __libc_init_first
- #52 __libc_start_main
- #53 _start
-
-Compiling shader "Legacy Shaders/Transparent/VertexLit" pass "" (vp)
-    Full variant space:         12
-    After settings filtering:   12
-    After built-in stripping:   9
-    After scriptable stripping: 9
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.23 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.81s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Legacy Shaders/Transparent/VertexLit" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
@@ -64,5 +46,23 @@ Compiling shader "Standard" pass "DEFERRED" (vp)
     After settings filtering:   1444
     After built-in stripping:   456
     After scriptable stripping: 456
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 13.70 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 456 variants (54.76s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.01s
+Compiling shader "Standard" pass "FORWARD" (vp)
+    Full variant space:         3952
+    After settings filtering:   3952
+    After built-in stripping:   456
+    After scriptable stripping: 456
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 15.63 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 456 variants (62.36s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.01s
+Compiling shader "Standard" pass "FORWARD_DELTA" (vp)
+    Full variant space:         1820
+    After settings filtering:   1820
+    After built-in stripping:   390
+    After scriptable stripping: 390
     Processed in 0.00 seconds
     starting compilation...
