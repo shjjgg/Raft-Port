@@ -26,16 +26,16 @@ float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
 float4 _bitnot(float4 a){ return asfloat(~asuint(a)); }
 int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
 float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
-float4 _cmplt(float4 a, float4 b){ return asfloat((int4)(a.x<b.x?-1:0, a.y<b.y?-1:0, a.z<b.z?-1:0, a.w<b.w?-1:0)); }
-float4 _cmpge(float4 a, float4 b){ return asfloat((int4)(a.x>=b.x?-1:0, a.y>=b.y?-1:0, a.z>=b.z?-1:0, a.w>=b.w?-1:0)); }
-float4 _cmpgt(float4 a, float4 b){ return asfloat((int4)(a.x>b.x?-1:0, a.y>b.y?-1:0, a.z>b.z?-1:0, a.w>b.w?-1:0)); }
-float4 _cmple(float4 a, float4 b){ return asfloat((int4)(a.x<=b.x?-1:0, a.y<=b.y?-1:0, a.z<=b.z?-1:0, a.w<=b.w?-1:0)); }
-float4 _cmpeq(float4 a, float4 b){ return asfloat((int4)(a.x==b.x?-1:0, a.y==b.y?-1:0, a.z==b.z?-1:0, a.w==b.w?-1:0)); }
-float4 _cmpne(float4 a, float4 b){ return asfloat((int4)(a.x!=b.x?-1:0, a.y!=b.y?-1:0, a.z!=b.z?-1:0, a.w!=b.w?-1:0)); }
-float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x<y.x?-1:0, x.y<y.y?-1:0, x.z<y.z?-1:0, x.w<y.w?-1:0)); }
-float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x>=y.x?-1:0, x.y>=y.y?-1:0, x.z>=y.z?-1:0, x.w>=y.w?-1:0)); }
-float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x==y.x?-1:0, x.y==y.y?-1:0, x.z==y.z?-1:0, x.w==y.w?-1:0)); }
-float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x!=y.x?-1:0, x.y!=y.y?-1:0, x.z!=y.z?-1:0, x.w!=y.w?-1:0)); }
+float4 _cmplt(float4 a, float4 b){ return float4((a.x<b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<b.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _cmpge(float4 a, float4 b){ return float4((a.x>=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>=b.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _cmpgt(float4 a, float4 b){ return float4((a.x>b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>b.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _cmple(float4 a, float4 b){ return float4((a.x<=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<=b.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _cmpeq(float4 a, float4 b){ return float4((a.x==b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y==b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z==b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w==b.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _cmpne(float4 a, float4 b){ return float4((a.x!=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y!=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z!=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w!=b.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x<y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y<y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z<y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w<y.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x>=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y>=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z>=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w>=y.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x==y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y==y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z==y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w==y.w)?asfloat(0xFFFFFFFFu):0.0); }
+float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x!=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y!=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z!=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w!=y.w)?asfloat(0xFFFFFFFFu):0.0); }
 float4 _frc(float4 a){ return frac(a); }
 float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
 
@@ -81,7 +81,12 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 
 
 						float4 _LightColor0;
+			#if !defined(UNITY_LIGHT_PROBE_PROXY_VOLUME) || !UNITY_LIGHT_PROBE_PROXY_VOLUME
+			float4 unity_ProbeVolumeParams;
 			float4x4 unity_ProbeVolumeWorldToObject;
+			float3 unity_ProbeVolumeSizeInv;
+			float3 unity_ProbeVolumeMin;
+			#endif
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
@@ -1029,7 +1034,12 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			sampler2D _UnboundT4;
 			#define _T4 _UnboundT4
 
+						#if !defined(UNITY_LIGHT_PROBE_PROXY_VOLUME) || !UNITY_LIGHT_PROBE_PROXY_VOLUME
+						float4 unity_ProbeVolumeParams;
 						float4x4 unity_ProbeVolumeWorldToObject;
+						float3 unity_ProbeVolumeSizeInv;
+						float3 unity_ProbeVolumeMin;
+						#endif
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;

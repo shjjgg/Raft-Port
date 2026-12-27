@@ -22,7 +22,7 @@ jobs:
   build-core-bundle:
     name: AssetBundle · core (MainMenuScene)
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,7 +48,13 @@ jobs:
           cat /tmp/raftassets/core_v1.tar.gz.part-* | tar -xzf - -C Assets
           echo "---- extracted ----"
           du -sh Assets
-          ls Assets | head -30
+          # P5: overlay delta asset payload (MainScene + 291 missing prefab closure) from assets-v2-delta
+          mkdir -p /tmp/raftassets_delta
+          gh release download "assets-v2-delta" -R "${{ github.repository }}" -p 'core_v2_delta.tar.gz' -D /tmp/raftassets_delta
+          ls -la /tmp/raftassets_delta
+          tar -xzf /tmp/raftassets_delta/core_v2_delta.tar.gz -C .
+          ls -la "Assets/_Scenes/Semih/Latest/MainScene.unity"
+          echo "delta GameObject prefabs:" $(ls Assets/GameObject/*.prefab | wc -l)
 
       - name: Restore patched shaders from repo (override asset payload placeholders)
         run: |

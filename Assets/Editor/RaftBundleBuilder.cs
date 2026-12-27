@@ -36,12 +36,24 @@ namespace RaftPort.EditorTools
                     throw new FileNotFoundException("资产未解包：缺少 " + MainMenuScene);
                 }
 
+                // Complete closure: MainMenuScene + MainScene + all GameObject prefabs explicitly included
+                // so dynamic prefab/SO references (characters, items, entities) resolve inside raft_core.bundle.
+                var entryList = new List<string> { MainMenuScene };
+                string mainWorldScene = "Assets/_Scenes/Semih/Latest/MainScene.unity";
+                if (File.Exists(mainWorldScene)) entryList.Add(mainWorldScene);
+                if (Directory.Exists("Assets/GameObject"))
+                {
+                    entryList.AddRange(Directory.GetFiles("Assets/GameObject", "*.prefab")
+                        .Select(f => f.Replace('\\', '/')).OrderBy(f => f));
+                }
+                var entryAssets = entryList.Distinct().ToList();
+                Debug.Log("[RaftPort] BUNDLE_ENTRIES count=" + entryAssets.Count + " mainSceneIncluded=" + entryAssets.Contains(mainWorldScene));
                 var builds = new[]
                 {
                     new AssetBundleBuild
                     {
                         assetBundleName = "raft_core.bundle",
-                        assetNames = new[] { MainMenuScene },
+                        assetNames = entryAssets.ToArray(),
                     },
                 };
 

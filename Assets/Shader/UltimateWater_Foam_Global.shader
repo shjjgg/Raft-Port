@@ -29,6 +29,7 @@ Shader "UltimateWater/Foam/Global"
 	#include "UnityCG.cginc"
 
 	sampler2D _MainTex;
+	float4 _MainTex_TexelSize;
 	float4 _FoamParameters;
 	float4 _FoamIntensity;
 	float4 _WaterOffsetDelta;
