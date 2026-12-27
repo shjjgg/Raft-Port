@@ -4,14 +4,14 @@ using UnityEngine;
 namespace RaftPort.EditorTools
 {
     /// <summary>
-    /// 全量离线 APK 的纹理有损编码规则（仅 Android 平台覆盖）：
-    /// - 法线贴图：ASTC 6x6（保法线精度），上限 2048
-    /// - UI / Sprite：ASTC 4x4（保 UI 清晰），上限 2048；SDF 字体图集保原分辨率（上限 4096）
-    /// - 其余 3D 颜色贴图：ASTC 10x10（每像素 1.28 bit，比 8x8 再省 36%，分辨率不变），上限 2048
+    /// 全量离线 APK 的纹理有损编码规则（仅 Android 平台覆盖，分辨率不降级、不砍任何贴图）：
+    /// - UI / Sprite / SDF 字体图集 / 物品图标 / Logo：ASTC 4x4（保文字与图标绝对锐利）
+    /// - 法线贴图：ASTC 8x8（保凹凸细节，较 6x6 省 44% 体积）
+    /// - 其余 3D 世界颜色贴图：ASTC 12x12（每像素 0.89 bit，2K/1K 分辨率原样保留）
     /// </summary>
     public class RaftFullTextureRules : AssetPostprocessor
     {
-        public override uint GetVersion() { return 3; }
+        public override uint GetVersion() { return 4; }
 
         void OnPreprocessTexture()
         {
@@ -21,28 +21,30 @@ namespace RaftPort.EditorTools
 
             var s = ti.GetPlatformTextureSettings("Android");
             s.overridden = true;
+            string lower = assetPath.ToLowerInvariant();
+
+            bool isUiOrIcon =
+                assetPath.Contains("SDF Atlas") || assetPath.Contains("SDF-Atlas") ||
+                ti.textureType == TextureImporterType.Sprite ||
+                assetPath.StartsWith("Assets/Sprite/") ||
+                lower.Contains("icon") || lower.Contains("hud") || lower.Contains("logo") ||
+                lower.Contains("/ui/") || lower.StartsWith("assets/ui/");
 
             if (ti.textureType == TextureImporterType.NormalMap)
             {
-                s.format = TextureImporterFormat.ASTC_6x6;
+                s.format = TextureImporterFormat.ASTC_8x8;
                 s.maxTextureSize = 2048;
-                s.compressionQuality = 50;
+                s.compressionQuality = 40;
             }
-            else if (assetPath.Contains("SDF Atlas") || assetPath.Contains("SDF-Atlas"))
+            else if (isUiOrIcon)
             {
                 s.format = TextureImporterFormat.ASTC_4x4;
-                s.maxTextureSize = 4096;
-                s.compressionQuality = 50;
-            }
-            else if (ti.textureType == TextureImporterType.Sprite || assetPath.StartsWith("Assets/Sprite/"))
-            {
-                s.format = TextureImporterFormat.ASTC_4x4;
-                s.maxTextureSize = 2048;
+                s.maxTextureSize = assetPath.Contains("SDF Atlas") || assetPath.Contains("SDF-Atlas") ? 4096 : 2048;
                 s.compressionQuality = 50;
             }
             else
             {
-                s.format = TextureImporterFormat.ASTC_10x10;
+                s.format = TextureImporterFormat.ASTC_12x12;
                 s.maxTextureSize = 2048;
                 s.compressionQuality = 40;
             }
