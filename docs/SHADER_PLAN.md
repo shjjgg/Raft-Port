@@ -82,3 +82,9 @@
 ## 11. 资产与 GUID 审计（2026-12-27）
 - core_v1 内部 GUID 闭包扫描（4240 个 prefab/mat/asset/controller/anim/unity 文件、16168 条 guid 引用）：悬空仅 2 个，均为 Unity 内置 `0000000000000000e000000000000000`(45 次)/`...f000...`(135 次)，**没有缺失的外部资产引用**。
 - 真机上"Can't find sprite from soCharacter / CharacterBox.RefreshOutfitSprites" 的根因仍是 **bundle 集合缺口**：core_v1 未含 291 个 prefab（含 6 个 `Character_*.prefab`），`Assets/Resources/so_character/*.asset` 的 `modelPrefab` 因此断连；这些 prefab 都在 arproj（`Assets/GameObject/`），补齐需把其依赖闭包一并打进 `core_v2`（assets-v2 tarball → android-bundles workflow → 新 bundle → APK）。
+
+## 12. DXBC→HLSL 自动 lifter（2026-12-27）
+- 新增 `tools/shader_direct/lift_hlsl.py`：把 `dxbc_disasm` 的结构化指令流（Op.base/sel4/write/imm/raw/idx）提升为可编译 HLSL —— 完整处理 dst mask / src swizzle、立即数按 bit 精确（`asfloat(0x..u)`）、整数域运算（iadd/imad/ige/icmp…）、比较结果按 DXBC 语义产出位掩码、`and/or/xor/not` 用 `asuint` 位运算、dp2/3/4、movc、sincos、sample/ld、if/else/endif、loop/breakc/endloop、ret/discard、ICB 立即常量表（`icb[(int)(r0.w)]`）。
+- 反汇编器再修 1 处：opcode token bit31（extended token，如 saturate 修饰）后要多跳 1 个 dword；不跳会把 extended token 误当第一个操作数（BilateralBlur 的 SM5 式 sample）。
+- 已 lift + glslangValidator 生成 SPIR-V 通过（0 unknown）：`Depth Copy` 7/7、`Blur (Subsurface Scattering)` 4/4、`Hidden/BilateralBlur` 14/14（最大 187 条指令的 PS）、`UltimateWater/Spectrum/Water Spectrum` 18/18、`UltimateWater/Foam/Global` 4/4。
+- 待办：cb0[k]/t# 仍需按调用侧（Blur Subsurface：cb0[2]=采样半径/强度、cb0[3]=颜色衰减、ICB=22 tap 偏移表；Foam/Global：cb0[6]/[7]/[9]）映射回 Unity uniform 名并写成 ShaderLab；全量 163 个原版 shader 的批量 lift 统计在跑（`lift_hlsl.py --all`）。

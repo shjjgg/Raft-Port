@@ -73,6 +73,12 @@ class Op:
         self.text = text
         self.rtype = rtype
         self.masked = masked
+        self.kind = "reg"      # reg | imm | icb | null
+        self.base = None       # 寄存器基名，如 r0 / v1 / cb0[2] / o0 / oDepth
+        self.sel4 = "xyzw"     # 4 通道选择（swizzle 或由 mask 推得）
+        self.write = None      # mask 模式下有效通道序号列表；None 表示 4 通道
+        self.idx = []          # 索引 dword
+        self.imm = None        # 立即数 float 列表
 
     def __repr__(self):
         return self.text
@@ -121,31 +127,47 @@ def decode_operand(dw, i, dwords, ptype):
             idx.append("[%s]" % rop.text if base == 0 else "[%s+%d]" % (rop.text, base))
     # immediate values
     vals = []
+    raws = []
     if rtype == 4:  # IMMEDIATE32
         ncomp = {0: 1, 1: 1, 2: 4}.get(num, 1)
         for _ in range(ncomp):
             raw = dwords[i]; i += 1
+            raws.append(raw)
             vals.append(struct.unpack("<f", struct.pack("<I", raw))[0])
     # rtype == 9 (IMMEDIATE_CONSTANT_BUFFER): 数据在 ICB 块里，操作数本身无额外 dword
 
     if rtype == 4:
         txt = "float4(%s)" % ", ".join("%g" % v for v in vals)
-        return Op(txt, tname, False), i
+        op = Op(txt, tname, False); op.kind = "imm"; op.imm = vals; op.raw = raws
+        return op, i
     if rtype == 9:
-        return Op("icb[%s]" % ",".join(str(x) for x in idx), tname, False), i
+        op = Op("icb[%s]" % ",".join(str(x) for x in idx), tname, False)
+        op.kind = "icb"; op.idx = idx
+        return op, i
     if tname == "CONSTANT_BUFFER" and len(idx) == 2:
         base = "cb%d[%d]" % (idx[0], idx[1])
     else:
         prefix = REG_PREFIX.get(tname, tname)
         base = prefix + "".join("[]" if False else (str(x) if isinstance(x, int) else x) for x in idx)
+    write = None
+    sel4 = "xyzw"
     if mask is not None:
         m = "".join(COMP[k] for k in range(4) if mask & (1 << k))
         txt = base + ("." + m if m and m != "xyzw" else "")
+        if m:
+            comps = [COMP.index(c) for c in m]
+            write = comps
+            sel4 = (m + m[-1] * 4)[:4]
     elif swz is not None:
         txt = base + "." + swz
+        sel4 = swz
+        if base == "oDepth" or tname == "OUTPUT_DEPTH":
+            write = [0]
     else:
         txt = base
-    return Op(txt, tname, mask is not None), i
+    op = Op(txt, tname, mask is not None)
+    op.base = base; op.sel4 = sel4; op.write = write
+    return op, i
 
 
 # 输出操作数数量（第一个操作数之后是源）— 只列常用，缺省 1 dst + 其余 src
@@ -182,6 +204,8 @@ def disasm_program(shex, sig_in, sig_out):
         ln = (tok >> 24) & 0x7F if is_sm4 else 0
         start = i
         i += 1
+        if tok & 0x80000000:
+            i += 1  # extended opcode token（saturate 等修饰）
         # 特殊指令
         if name == "CUSTOMDATA":
             # 立即常量表（ICB）：dwords[start] = 总长（含 token 本身），随后是 1 个 count/首值 dword + float4 数组
