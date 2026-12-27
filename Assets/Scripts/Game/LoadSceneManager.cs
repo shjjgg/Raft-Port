@@ -68,6 +68,14 @@ public class LoadSceneManager : MonoBehaviour
 
 	public void LoadScene(string sceneName, bool loadAdditively)
 	{
+		// RaftPort: ignore duplicate/re-entrant load requests (e.g. touch double-taps on menu buttons)
+		// so MainScene and the 38 additive landmark scenes can never be loaded twice on top of each other.
+		if (IsLoadingScene)
+		{
+			Debug.LogWarning("[RaftPort] Ignored duplicate LoadScene request while already loading: " + sceneName);
+			return;
+		}
+		IsLoadingScene = true;
 		leaveOptionPanel.SetActive(value: false);
 		showLeaveButtonTime = -1f;
 		showTryingToConnectPanelTime = -1f;

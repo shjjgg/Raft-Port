@@ -57,6 +57,8 @@ public class SceneLoader : MonoBehaviour
 
 	private int scenesToLoadCount;
 
+	private bool landmarksLoadStarted;
+
 	public float LoadSceneProgressNormalized
 	{
 		get
@@ -138,6 +140,12 @@ public class SceneLoader : MonoBehaviour
 			Raft_Network.IsAllLandmarksLoaded = true;
 			return;
 		}
+		// RaftPort: idempotency guard - never load the same 38 landmark scenes Additive twice.
+		if (landmarksLoadStarted)
+		{
+			return;
+		}
+		landmarksLoadStarted = true;
 		for (int i = 2; i < scenesToLoadCount + 2; i++)
 		{
 			string sceneName = NameFromIndex(i);
