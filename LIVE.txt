@@ -1,68 +1,68 @@
-updated_utc: 2026-12-27T10:21:43Z
-runner_host_utc_epoch: 1798366903
+updated_utc: 2026-12-27T10:22:14Z
+runner_host_utc_epoch: 1798366934
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.5G
+library_size: 1.6G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Material/UT_Drawbridge.mat using Guid(031256266fb674d43a36b814605834d6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7b1a563da23a1b51f912c6a3f0a8ed17') in 0.001061 seconds 
-Start importing Assets/AnimationClip/Plate_Idle.anim using Guid(03a4335b1e66b904d8d5a80f9a2defc5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '150cb5331b363365e0c67f1d44cae4b6') in 0.043958 seconds 
-Start importing Assets/AnimationClip/Searchable_CabinetClosed.anim using Guid(03a674402154bbb4c93693c203691dc4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f506f6dc70b2f309e37e839259427a84') in 0.001172 seconds 
-Start importing Assets/Material/TP_WeatherStationFloorMetal.mat using Guid(03b615638cfc0da46bb53ab1489760a5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '519323a8fc58f972be7f1d74b734bff2') in 0.001086 seconds 
-Start importing Assets/AnimationClip/FP_Hammer_Idle.anim using Guid(03c7c0102ea73634f9d914de54db1677) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f788d46f01581b34d8384df6de1d3dfe') in 0.028272 seconds 
-Start importing Assets/Material/BalboaBP_Metal.mat using Guid(0338d0592edb38e478ba8922adc0b366) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '85b16c04658e70660609da589c87545a') in 0.001765 seconds 
-Start importing Assets/Material/Male_Hair.mat using Guid(039af9a91db79624a8b20ee53f13a59e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '98527d6eacf3ee4ad01098efb3185735') in 0.001690 seconds 
-Start importing Assets/Material/NPC_MaleHead_03_a1.mat using Guid(030daae2ace7be345ae6856f2d7740b0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd4e1d97f62504ed03b1e6c7d1df113a1') in 0.001115 seconds 
-Start importing Assets/TerrainLayer/microsplat_layer_Rock_Stylized_basecolor_5.terrainlayer using Guid(1351cdb7323cd7044a753bc3c7f1c2b1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '54e558aa4ee513c85ac7d78cff4244ae') in 0.001039 seconds 
-Start importing Assets/AnimationClip/FP_Idle_Seeds.anim using Guid(1372eadfc73d50741bcaeac7db2fbaab) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ad9007f625a91007b9b7ac52d0c9d926') in 0.027971 seconds 
-Start importing Assets/Material/Fronds_2.mat using Guid(13d21fc1f8ced044f8fc87925b1ef37e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '88bd91bb3357ffbf4259c2e1e93ad860') in 0.001232 seconds 
-Start importing Assets/Material/VP_Stall_ShowerWDrapes_DinnerChair.mat using Guid(13646bb8891ff9a4da0a9a9a639b1b3b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9bdac9a7d289d15d08fd2ff46baf9f63') in 0.001157 seconds 
-Start importing Assets/Material/Radiotower_Glass_Opaque.mat using Guid(13e5c4b6f602dc3448fbe2bdca64120c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '98f58548e4bad45577d457c38c07af0e') in 0.001054 seconds 
-Start importing Assets/Material/FirTree_Big1_LOD1.mat using Guid(13583d59addcd3f4994111f67468a4e2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8d991e9d9c084f445a7ee3d536079702') in 0.001063 seconds 
-Start importing Assets/AnimationClip/FP_Fishing_Load.anim using Guid(1388150a50bf52845bd07ca451a32af6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ed37cd3bb1daf4083633c5207e1c088') in 0.051457 seconds 
-Start importing Assets/AnimationClip/root|NPC_Lean_Leave.anim using Guid(139a2d8b857666140a89ed2a08a66ac3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b270b048da0763828d98ee4ecb265a9') in 0.018113 seconds 
-Start importing Assets/Material/NPC_MaleShirt_03_01.mat using Guid(13abc9c96ae66d443a00b392da85c928) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3f3456b3bf26c542d540d261301c30d4') in 0.001197 seconds 
-Start importing Assets/AnimationClip/FP_Plant.anim using Guid(132c96ad711460d4c9773e3a65c69ab0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5d840e96f65d10011dae5b1cebd0bbf1') in 0.030399 seconds 
-Start importing Assets/Material/TangaroaBayDoors.mat using Guid(136c26a35571cec4e8ba70e3375182d6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1b6acc8d1d4099e13c1fdc916728b30a') in 0.001460 seconds 
-Start importing Assets/AnimationClip/Armature|Idle_3.anim using Guid(13dcb629f666f30429947d097febc1da) Importer(-1,00000000000000000000000000000000) Main Object Name 'Armature|Idle' does not match filename 'Armature|Idle_3'
- -> (artifact id: '06ae890d75ad538a68841b595a7d7808') in 0.003729 seconds 
-Start importing Assets/AnimationClip/Crane_Drop.anim using Guid(136ed720c6f2c2d469754c2243955e72) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5d94f50bc7e234df6595e88924f66068') in 0.002130 seconds 
-Start importing Assets/Material/RaftTrail.mat using Guid(23e18c04a7cee284d9dccc7d2d2bff0a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '902f8091ddbdd96a7b10f2b98816eaf1') in 0.001247 seconds 
-Start importing Assets/AnimationClip/DrawBridgeLong_Close.anim using Guid(23f2e97d666f441478a2ba95ed910d5d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '67c8268ea55192d70293c6091f8e9190') in 0.001250 seconds 
-Start importing Assets/Material/WaterCanteen.mat using Guid(23c67608a34e8784ba3475511d71d2b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '074c262a95ac78e28a69b895e0115bb3') in 0.001172 seconds 
-Start importing Assets/Material/UT_Generator.mat using Guid(2397c0b99d0e981438843740d0c946cb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8acf2040c10438d45f442a14ef30ee65') in 0.001270 seconds 
-Start importing Assets/Material/LightCircle.mat using Guid(23f705e9d503b22429d548c12857fe9b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bb4aabe389d88766bd09c0b47f3dfa9f') in 0.001829 seconds 
-Start importing Assets/Material/BikerGuy_Hair_P1.mat using Guid(238b57756c01a8a4ba6068741d0a6507) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '76446f719ce431618674d30b898c1f4e') in 0.001185 seconds 
-Start importing Assets/Material/NPC_FemaleHead_02_a4.mat using Guid(232ec959656fe374295253f0b0348762) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6cf02c6985c63fb51aaebb21744d870f') in 0.001533 seconds 
-Start importing Assets/Material/TradingPost01_Snowy.mat using Guid(333a9f0d5a23d5447a8f64915ea1f971) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '39e1d7783ff3ade41c95c0ccab0f330f') in 0.002154 seconds 
-Start importing Assets/Material/NPC_MaleHead_02_a2.mat using Guid(338b3ca7f870e8843992d7dd8a506818) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '86d1573275452879f9d873040a574c7f') in 0.001436 seconds 
-Start importing Assets/Material/TP_TelephoneAntenna.mat using Guid(33cb173ee8162b74e9b8bae5663f9524) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0ff88eb4894e8664fc5591a12ec7d290') in 0.002146 seconds 
-Start importing Assets/Material/TP_SeleneMainRoomDeco.mat using Guid(33fd79e9f1129454ea445f80875edc40) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5866205aeba9001a84777a99cd79c0b2') in 0.001439 seconds 
-Start importing Assets/AnimationClip/Armature|NetGun_Shoot.anim using Guid(336e733f993a9a949a4dd171475925fa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1b147fc2c812e66c4781d8f7d8c5b8ee') in 0.001275 seconds 
-Start importing Assets/Material/NPC_FemalePants_04_03.mat using Guid(334f136b50349874896eb675b644d1ed) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c25d246ccaa0af03c25f63b0892db54c') in 0.001325 seconds 
-Start importing Assets/Material/ToyRobot_Golden.mat using Guid(53c088e11599c1f4ab689edc0f0401d5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'af111d2d40c7d86509e207efcbd8f422') in 0.001333 seconds 
-Start importing Assets/AnimationClip/TP_WeatherStation_Open.anim using Guid(53e1daf057493644ab6f43a0ac6b51a9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '88b77727e843e2e6b3292a56045c9fdf') in 0.001353 seconds 
-Start importing Assets/AnimationClip/NoteBook_Rig|_Opened.anim using Guid(5372ada0797d8984a8f18e1e0f5948fd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c43d64058bc7a8ca9e18f2f71868f4f8') in 0.002244 seconds 
-Start importing Assets/AnimationClip/Run_Backwards.anim using Guid(533331a1d5abb0e408dee5bf4a152640) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fc9a3c7891f47276a106742c8341bb7d') in 0.049746 seconds 
-Start importing Assets/Material/TMP EXPLOSIVE MATERIAL.mat using Guid(53c3f1a31f8de6047bf4e18c4be1ff51) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bbedc270acdb8342159077ea7b042012') in 0.001338 seconds 
-Start importing Assets/Material/BikerGuy_Body_Amplify_P4.mat using Guid(5325c70f20eb6a94a94f3bc8723c54f1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f07cc8cfe4123ad2151381a8e4eeba39') in 0.001370 seconds 
-Start importing Assets/Material/Rouhi_Body_Amplify_P3.mat using Guid(5346d55d4661e4949bf65d9b41d3fe8c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '35dc324ac2b813d55abb73a4fb944f02') in 0.001185 seconds 
-Start importing Assets/Material/UT_HangingGoods01.mat using Guid(53170a9cd76b967409294191da561385) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '79b325c6019f0d5819b7e5b014285a18') in 0.001165 seconds 
-Start importing Assets/Material/TP_LifeStatusMonitor.mat using Guid(53b75b9a6f8fe564a92593399bc1116e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0f076c234c53d2c18c3189ea623b43a5') in 0.001125 seconds 
-Start importing Assets/AnimationClip/Armature|Fishing_Fighting.anim using Guid(53eccf2d5aaa5a444a9101afdb87ae90) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bdfeae7759194406a8bce7660feabff9') in 0.002063 seconds 
-Start importing Assets/Material/Machete.mat using Guid(6370c665ba554154fad3e0c124b5b95b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5454ead9bbd1c02d37f52d774996a939') in 0.001151 seconds 
-Start importing Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1/Settings.lighting.lighting using Guid(6362592b00d355849bec8b83c59398e1) Importer(-1,00000000000000000000000000000000) LightingSettings: switching bake backend from 1 to 0.
- -> (artifact id: 'e1feb9674c6176376780321f1ef4376a') in 0.000729 seconds 
-Start importing Assets/Material/Stairwell_Stairs.mat using Guid(6354e57c900f1d247a54c50189358e68) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ec077fdc66fc90f9d70866c8d763dd48') in 0.001649 seconds 
-Start importing Assets/Material/Poisonlake_FloatingBoxes.mat using Guid(6399bd2b2c84ded43a991448b18494c8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '22217886127f2793de43db33a81ce404') in 0.001400 seconds 
-Start importing Assets/Material/HeadLight02.mat using Guid(63990fcb566209d4d8c01de0a107e673) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4c5706b2544c8f21f3815bf20eb52683') in 0.001197 seconds 
-Start importing Assets/Material/VG_LoungeProps.mat using Guid(636ba7055e6c635469b737f674392134) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7f8841d24415e126711620eb6c160075') in 0.001741 seconds 
-Start importing Assets/AnimationClip/Armature|SwimHard.anim using Guid(63fb8f8c2c4a9fe48bd8ab48c866b83f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '51ad0198f5034bffc5299a0ac221c0c1') in 0.001977 seconds 
-Start importing Assets/Material/Turtle.mat using Guid(638ca1a9b3229aa41992e7f5e68752ec) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dd148c08d84e046f013ed7a5a751fa80') in 0.001218 seconds 
-Start importing Assets/AnimationClip/TP_CryoEngineFlicker.anim using Guid(631d57e084dad0546b7d3c8592487a90) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c95a8ab3b5f6cf0184b2ba638b0a3f01') in 0.001344 seconds 
-Start importing Assets/Material/Smelter2.mat using Guid(633ece31e133dbb4bbcd2785c6dd58a1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9fd9e60e18f47247b49bea24f175ac8d') in 0.002336 seconds 
-Start importing Assets/Material/NPC_MaleHair_04_02.mat using Guid(633f1348954140243a75d5962ef11ea9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ea1a3aabb4537355c5421c4681f5a212') in 0.001367 seconds 
-Start importing Assets/Material/Branches_1_1.mat using Guid(7330ac62c310b5f41abf45418ab466c0) Importer(-1,00000000000000000000000000000000) Main Object Name 'Branches_1' does not match filename 'Branches_1_1'
- -> (artifact id: '17ba31744e7e49a1d5fcdf78eec858c3') in 0.002273 seconds 
-Start importing Assets/Material/PilotHat_Shimmer.mat using Guid(733154236a3bea543bfec4ac43701c5b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8f11d3012c281c473428080ceab42346') in 0.001394 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_scientist/vl_scientist/VL_Scientist2.asset using Guid(b85a73d5747182844937ad93b15550ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e394
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/vl_dettodialogue/VL_DettoDialogue_12_1.asset using Guid(b84b93196de72ca4aa6634c740f6236b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b5e22994e4feda17f92dc7c2ad3a
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_balboa/DialogueData_Balboa_DollNote5.asset using Guid(b85b3b73f41255943a6246f01fbe1578) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e1a41ef62195c
+Start importing Assets/Mesh/Stairwell_Stairs_7.asset using Guid(b8cb884b7dff40f47ad99b540a863989) Importer(-1,00000000000000000000000000000000) Main Object Name 'Stairwell_Stairs' does not match filename 'Stairwell_Stairs_7'
+ -> (artifact id: 'b7ef60c58de11c866f1ce27ec6679537') in 0.028270 seconds 
+Start importing Assets/MonoBehaviour/Dropper_Plant_Tree_AcaciaBig.asset using Guid(b81d29c249d783f4baa55dfc1d2888f1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1e3059b8828673b98fedb1eea6c545b1') in 0.001152 seconds 
+Start importing Assets/Resources/iitems/equipment/OxygenBottle.asset using Guid(b85d554f63959cc43809737a9ee00507) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f1c01b32b501e3c08a3d5be3784a61e8') in 0.000842 seconds 
+Start importing Assets/Mesh/TP_ComputerChallenge_Poster_RB.asset using Guid(b87d46fbddbe2dc44bc421e8d005471c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '27256e89c81ab120295578c1d53d5ffa') in 0.001164 seconds 
+Start importing Assets/Mesh/TP_PictureFrame04.asset using Guid(b87e2bf1b1f81b448882de559f6be8b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f9ad8d169e0f9e06316e122e9375003b') in 0.001171 seconds 
+Start importing Assets/Mesh/EngineControls.asset using Guid(b84ff95cbfe713242aa469cd91c028c9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5b3a9a6fc5842f949989f02a3195cd1a') in 0.002698 seconds 
+Start importing Assets/Mesh/TangaroaBushes.asset using Guid(b8afc11c0bf5dca4f8493fe7c4ef7178) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c92d6c52c4b3d77adebf8bb1aa835fda') in 0.030046 seconds 
+Start importing Assets/Mesh/BoardWithPapers.asset using Guid(c8f02648c9c659f46b050a062ff6e8f6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ec6c752877db76e0f0141b968c5913b') in 0.001237 seconds 
+Start importing Assets/Mesh/RT_Duct.asset using Guid(c8528584256863443a8a57d2b354e6f7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a86272d9bd8c2f9ce8f4cf6db6a7e3d3') in 0.001412 seconds 
+Start importing Assets/Sprite/s02_01_w.asset using Guid(c862fc1972447f04cb86934baec06489) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '66a243c243b6976013316e2ec498cfd1') in 0.001267 seconds 
+Start importing Assets/Sprite/Item_Recipe_DrinkRedbeetShot.asset using Guid(c8626e67876246c41b0a1bdf8400cafe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fec54ba5d23385cd499ff496d9892e81') in 0.000788 seconds 
+Start importing Assets/Mesh/TP_SeleneDrawers.asset using Guid(c8c2703fb7066c94ba487041b64eb512) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1663d0e0f8e546dce6add48b23b879fc') in 0.001993 seconds 
+Start importing Assets/Mesh/Block_Wall_Door_Tier3_Long_DoorL.asset using Guid(c823d1700ba0e344590d9158a1bf3f62) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1d8f5e9ca81464ffe4c04eb914b92f6e') in 0.001514 seconds 
+Start importing Assets/Mesh/TangaroaUndergroundWalls_0.asset using Guid(c863505d1fecf114db495e723a8ad2be) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaUndergroundWalls' does not match filename 'TangaroaUndergroundWalls_0'
+ -> (artifact id: '4d5561a26b5ec01dc8f9d83e77357817') in 0.014821 seconds 
+Start importing Assets/Mesh/Rock2.asset using Guid(c804e49ba4e9fdd4aab25f12e6bd8d47) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '74a38b3142de202e5514a13422466c34') in 0.001140 seconds 
+Start importing Assets/Mesh/Painting_William.asset using Guid(c825871131d69f74480870bd7c3563bb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '753cb2a1abec784e6f796d9c0c0c98df') in 0.001431 seconds 
+Start importing Assets/Resources/resourceregenerativeso/ResourceRegenerative_Wool.asset using Guid(c88590cc4d16fe642b0d978523cf9ad3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '35b52e8d14bde3b865b2609a5d762fc7') in 0.001356 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/DialogueData_DettoDialogue_23.asset using Guid(c8b5eca01040a344494846a03449a4bc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b26f936f7d3106b1d7adadd130dedb54') in
+Start importing Assets/Mesh/TangaroaUndergroundCeiling_NoLamp_0.asset using Guid(c88636ac05e3da342a98983181c817ce) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaUndergroundCeiling_NoLamp' does not match filename 'TangaroaUndergroundCe
+ -> (artifact id: '63ad889a1393a2e82d64e324c20ec71a') in 0.005255 seconds 
+Start importing Assets/Sprite/TabBackground.asset using Guid(c81823d61e8deec4389d73241bf0db42) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb83f8227242fb78b0aea6f28740e313') in 0.001185 seconds 
+Start importing Assets/Resources/colors/BluePurple_Normal.asset using Guid(c828ed53c7c203644b4d0529ab452161) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '813405d7c76c29b0e6f54ab0119fc710') in 0.001772 seconds 
+Start importing Assets/Mesh/Sign.asset using Guid(c8281e38ae1d719448e730752a1324ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b1939ea65bceff94c25206130fb68de1') in 0.001551 seconds 
+Start importing Assets/Mesh/Deco_Lantern_DPS_Wall.asset using Guid(c8b829b2b91b2a041ba2465288079800) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1befa272475bd3bbd3176d70b91f4ea0') in 0.002193 seconds 
+Start importing Assets/Resources/iitems/placeable items/Placeable_Chair_Basic.asset using Guid(c869501f3686d0d419df331c51269b2e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '992623ff4b9106bcca03e725e7ce9e06') in 0.000816 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofDialogue_9.asset using Guid(c84a15beb82b4344d89f7dce8d5116f0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c024ab4948ea2c6666b4fe19c9b3dd25') in 0.
+Start importing Assets/Mesh/Clock_Hand.asset using Guid(c86a70231fdec16459ec9fdee3952eb8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f66863b71f16438fab919a0ca0af0de') in 0.001252 seconds 
+Start importing Assets/Mesh/BalboaBridge_Shimmer.asset using Guid(c8ba5702dd9bb264e88190b1fbfb04da) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'befdf77d52d2b9ad26495ec0bcd3d51a') in 0.001486 seconds 
+Start importing Assets/Mesh/und_tunnel_CrossT_Pocket.asset using Guid(c8ea7ea2b3c7e784c85e79fe3697d565) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6fce1e9b42ea98104db0db48fcf4f454') in 0.002798 seconds 
+Start importing Assets/Mesh/Scarecrow_Separate.asset using Guid(c83b2b61db68b8945b68fc5b08e42a52) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '63c8469565be188b7e832979123faef9') in 0.002381 seconds 
+Start importing Assets/Mesh/CaravanIntPropsVariant1_2.asset using Guid(c8bbbb699b98f7345b0e016fdfce504e) Importer(-1,00000000000000000000000000000000) Main Object Name 'CaravanIntPropsVariant1' does not match filename 'CaravanIntPropsVariant1_2'
+ -> (artifact id: '5525b33f6b81c19788c4991d4efb2e48') in 0.033748 seconds 
+Start importing Assets/Mesh/UT_HutSmall01_col.asset using Guid(c89c232d1270d1642b0b8ab7cf1662d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b0f937f23b8111c9c9cfb72ffa7fbea') in 0.002109 seconds 
+Start importing Assets/Mesh/VP_Folder03.asset using Guid(c82d4505ded14cc4bacd21c014a4d473) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bd1e5c3ebd4a3b6ba0ff092bceb7c11d') in 0.001615 seconds 
+Start importing Assets/Mesh/Tangaroa_Apartment_Glass_6.asset using Guid(c8ad87b532eb02148a59a24df6c33de0) Importer(-1,00000000000000000000000000000000) Main Object Name 'Tangaroa_Apartment_Glass' does not match filename 'Tangaroa_Apartment_Glass_6'
+ -> (artifact id: '338f9bc339e25534ee209669ebcbdf63') in 0.001703 seconds 
+Start importing Assets/MonoBehaviour/ItemYield_Pickup_Landmark_RadioPickup.asset using Guid(c83e9659c27078642a514eeb8a9bca99) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da365c543d12176a956dba60f4b01c8e') in 0.001086 seconds 
+Start importing Assets/Sprite/TP_Note04_Bruno4.asset using Guid(c8ae866f9f1c90644a51edfc192fd196) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da38f1f75ef752b81c6329c886e4fc47') in 0.001160 seconds 
+Start importing Assets/Mesh/StorageProps_Medium3.asset using Guid(c84f12f02489cd84692e2a013bc7cb74) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3f87648a0df46943760d6939eaa7cca5') in 0.002018 seconds 
+Start importing Assets/Mesh/VP_Ext_FloorBrokenSmall01.asset using Guid(c88fd2e75ec436c4fa5e644e46521006) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f8b3f661d718d8100e592dc619cc288b') in 0.001285 seconds 
+Start importing Assets/Mesh/Clay2Low.asset using Guid(d830efa5948e0ac4d92be97624d18b44) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f0b0bc43c569e70ad01e749390cf57f') in 0.001379 seconds 
+Start importing Assets/Resources/previous_remoted_steamusers/SteamUser_Joe.asset using Guid(d8507d65fbcce134d9b7af40646d443f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '82e23197df8ff172bdd9169b41cf57c4') in 0.001079 seconds 
+Start importing Assets/Mesh/Pillars.asset using Guid(d80202f57f3b958469fe3462303d6e5a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'efe37a81d1a95b5ac7550b893d8b45b6') in 0.010768 seconds 
+Start importing Assets/Mesh/UT_MarketCrateSmall02_Mango.asset using Guid(d822bfc34afe06a44bd3be10b6af8a18) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f3eeebc7368aaaafd7874007d234e804') in 0.002717 seconds 
+Start importing Assets/Mesh/RT_RadarScreen.asset using Guid(d8338aa5f424a4d4b8ffdefe65afbd22) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a98156e184871bec6ae140b6db1eb1f2') in 0.001818 seconds 
+Start importing Assets/Mesh/Plane.000.asset using Guid(d8a42e28e7665dc44b15c683768ae540) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e77113ef27eed9f91d39a6975d6d9305') in 0.001141 seconds 
+Start importing Assets/Mesh/RT_PipeDownStraight.asset using Guid(d8c45b9abc9240543b0f1cc3e8dff5b9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '532c59d8e7a861e47f51afa1e0aa96e8') in 0.001347 seconds 
+Start importing Assets/Mesh/TangaroaUndergroundCeiling_LampOff.asset using Guid(d8e460a85b09c5e4b81ca9525db32e55) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2c750b9f0cd2f6fa386cde5d06e6b6b2') in 0.003318 seconds 
+Start importing Assets/Mesh/TP_SeleneComputerChallenge_Button0.asset using Guid(d885aa3dfe0b8a347a60aa81009656a1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '25c7d31e297fbf55d325fb7721f95aa1') in 0.001090 seconds 
+Start importing Assets/Sprite/Item_ScareCrow.asset using Guid(d8e685b9287f81c4db4a5a9f299cc1be) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a7a6557e6574fd6fd1ed4d78f6bc7140') in 0.000779 seconds 
+Start importing Assets/Mesh/Block_Roof_Thatch_XJunction.asset using Guid(d807a9b737003cd4e90c9fffc4e4b316) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dc1f2970249711837fa51059de0db11a') in 0.001633 seconds 
+Start importing Assets/Sprite/OutfitButton_Rouhi03.asset using Guid(d8276762265393943943c0059274ebf4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f32207c61a5131af4b7b201467689d0b') in 0.001123 seconds 
+Start importing Assets/Resources/iitems/materials/Head_HyenaBoss.asset using Guid(d857d5b5d3efa794589d14663c9d3251) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8a74f436155d6bdd0074957113d0d417') in 0.000799 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/vl_olofdialogue/VL_OlofDialogue_5_1.asset using Guid(d8485bea08e99624284ca51b9aa19fb9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e7acd91d1bd5c21c88583b7392f4b4d3
+Start importing Assets/Mesh/Deco_TableSmallRound_wall.asset using Guid(d848ab0ab65a9244d944df78ec489648) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3fbbab1839453d4898848f725110be28') in 0.001454 seconds 
