@@ -295,7 +295,9 @@ namespace RaftPort
                   .Append(" scene=").Append(sc.name).Append("(").Append(sc.isLoaded ? "loaded" : "notloaded").Append(")")
                   .Append(" roots=").Append(sc.rootCount)
                   .Append(" focused=").Append(Application.isFocused)
-                  .Append(" screen=").Append(Screen.width).Append("x").Append(Screen.height);
+                  .Append(" orient=").Append(Screen.orientation)
+                  .Append(" screen=").Append(Screen.width).Append("x").Append(Screen.height)
+                  .Append(" curRes=").Append(Screen.currentResolution.width).Append("x").Append(Screen.currentResolution.height);
 
                 // 根对象清单
                 var roots = sc.GetRootGameObjects();

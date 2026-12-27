@@ -288,3 +288,13 @@
   2. RaftBoot 每 0.5s 无条件再置 `Screen.orientation=LandscapeLeft`，并重关竖屏 autorotate。
   3. BOOT 日志补 `Application.version`，便于确认真机安装的是哪一版 APK。
 - 待观察：角色 SO 的 modelPrefab 断连（角色预览/换装素材缺失），列入 P5 资产完整性审计；其余残留仍为 P5 shader 直译链。
+
+### P4.3.5（2026-12-27，commit 待定）— 定位并修掉竖屏尺寸根因：Settings 启动时 SetResolution
+依据 raft6.zip（P4.3.4 真机日志，36KB）：
+- NRE 已消失；FMOD 5 bank loaded；`version=1.1.01` 确认装的是 P4.3.4。
+- 方向：t0 2250x1080 横屏，t1.5/t5 仍被切成 1260x2750。
+- **根因链路**：`Settings.Start()` → `StartBoxes()` → `GraphicsSettingsBox.Load(settings)` → `LoadResolutionAndFullscreenMode` → `ApplyCurrentResolutionAndFullscreenMode` → `Screen.SetResolution(...)`。移动端按 `Screen.resolutions` 选到竖屏原生分辨率，把表面切成竖屏尺寸。
+- 修复：
+  1. `GraphicsSettingsBox.ApplyCurrentResolutionAndFullscreenMode()` 在 `UNITY_ANDROID && !UNITY_EDITOR` 下直接 return，不再 SetResolution（下拉值还原仍保留，仅跳过表面重设）。
+  2. DIAG 快照补 `orient=<enum>` 与 `curRes=w×h`，区分「方向枚举」与「表面尺寸」。
+- P5 资产审计（已记录，非本轮阻塞）：core_v1 暂存集比 arproj 少 291 个 prefab（GameObject 目录）；6 个 `Character_*.prefab` 在内，导致 Resources/so_character 里 SO 的 `modelPrefab` 断连（"Can't find sprite from soCharacter"）。菜单角色预览/换装需要把这些 prefab（含 mesh/animator/material 依赖）纳入 bundle 闭包或 APK Resources。

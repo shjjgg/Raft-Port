@@ -548,6 +548,12 @@ public class GraphicsSettingsBox : OptionsMenuBox
 
 	public void ApplyCurrentResolutionAndFullscreenMode()
 	{
+#if UNITY_ANDROID && !UNITY_EDITOR
+		// P4.3.5: 移动端表面尺寸由系统/Unity 全屏控制，已锁定横屏；
+		// PC 分辨率下拉在手机上会按 Screen.resolutions 选到竖屏分辨率并 SetResolution，
+		// 导致表面被切成竖屏尺寸（真机 1260x2750）。Android 上跳过该调用。
+		return;
+#else
 		Resolution resolution = GetResolutionFromCurrentSettings();
 		if (OverrideScreenWidth > 0 && OverrideScreenHeight > 0)
 		{
@@ -563,6 +569,7 @@ public class GraphicsSettingsBox : OptionsMenuBox
 			fullscreenMode = (FullScreenMode)OverrideFullScreen;
 		}
 		Screen.SetResolution(resolution.width, resolution.height, fullscreenMode, resolution.refreshRate);
+#endif
 	}
 
 	private Resolution GetResolutionFromCurrentSettings()
