@@ -68,6 +68,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			float4 _Normal_ST;
 			float4 _texcoord_ST;
 
+						float4 _LightColor0;
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
@@ -316,7 +317,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o6 = o6;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -995,6 +996,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			sampler2D _UnboundT4;
 			#define _T4 _UnboundT4
 
+						float4 _LightColor0;
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
@@ -1263,7 +1265,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o7 = o7;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -2364,7 +2366,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o1 = o1;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);

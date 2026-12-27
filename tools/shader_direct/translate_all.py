@@ -21,7 +21,7 @@ BMODE = {0: "Zero", 1: "One", 2: "DstColor", 3: "SrcColor", 4: "OneMinusDstColor
 
 UNITY_BUILTIN_VARS = set("""_Time _SinTime _CosTime unity_DeltaTime _ScreenParams _ProjectionParams _ZBufferParams
 _WorldSpaceCameraPos unity_Scale unity_OrthoParams unity_AmbientSky unity_AmbientEquator unity_AmbientGround
-unity_IndirectSpecColor unity_FogColor unity_FogDensity unity_FogStart unity_FogEnd _LightColor0 _LightColor1
+unity_IndirectSpecColor unity_FogColor unity_FogDensity unity_FogStart unity_FogEnd 
 unity_AmbientSky unity_LightColor unity_AmbientMode unity_StereoScale unity_StereoEyeIndex unity_ShadowColor""".split())
 UNITY_BUILTIN_MATS = set("""unity_ObjectToWorld unity_WorldToObject unity_MatrixVP unity_MatrixV unity_MatrixInvV
 unity_MatrixInvVP unity_MatrixMVP unity_WorldToCamera unity_CameraToWorld unity_CameraProjection
@@ -353,7 +353,10 @@ def build_pass(p, ss, chunks, helpers_needed):
             lines.append("\t\t\t#define _T%d %s" % (t, tn))
     # local register variables v0..N are declared inside functions, o registers too
     v_out_fields = []
+    seen_r = set()
     for x in v_non_sv:
+        if x["reg"] in seen_r: continue
+        seen_r.add(x["reg"])
         sem = sem_str(x["name"], x["idx"])
         v_out_fields.append("\t\t\t\tfloat4 o%d : %s;" % (x["reg"], sem))
     lines.append("\t\t\tstruct v2f {")
@@ -447,7 +450,7 @@ def build_pass(p, ss, chunks, helpers_needed):
     lines.append("\t\t\t}")
 
     # fragment shader
-    lines.append("\t\t\t%s frag(p_in input) {" % ("f_out" if multi else "float4"))
+    lines.append("\t\t\t%s frag(p_in input)%s {" % ("f_out" if multi else "float4", "" if multi else " : SV_Target"))
     lines.append("\t\t\t\tbool _retFlag = false;")
     for r in range(max_vreg + 1):
         lines.append("\t\t\t\tfloat4 v%d = float4(0,0,0,0);" % r)

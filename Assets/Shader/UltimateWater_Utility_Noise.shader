@@ -85,7 +85,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o1 = o1;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -576,7 +576,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o1 = o1;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -1064,7 +1064,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o1 = o1;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -1440,7 +1440,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o1 = o1;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);

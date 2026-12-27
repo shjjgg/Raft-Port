@@ -536,7 +536,6 @@ Shader "Hidden/BilateralBlur"
 			#include "UnityCG.cginc"
 
 			sampler2D _Source;
-			sampler2D _HalfResColor;
 			float4 _Source_TexelSize;
 
 			struct v2fComposite
@@ -559,7 +558,7 @@ Shader "Hidden/BilateralBlur"
 				if (_Source_TexelSize.y < 0)
 					uv.y = i.uv.y + 1;
 				float4 src = tex2D(_Source, uv);
-				float4 hrc = tex2D(_HalfResColor, i.uv);
+				float4 hrc = UNITY_SAMPLE_TEX2D(_HalfResColor, i.uv);
 				float4 o;
 				o.w = src.w * hrc.w;
 				o.xyz = src.xyz * hrc.w + hrc.xyz;

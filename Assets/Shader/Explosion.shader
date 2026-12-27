@@ -66,6 +66,8 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 
 
 
+						float4 _LightColor0;
+			float4x4 unity_ProbeVolumeWorldToObject;
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
@@ -251,9 +253,9 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t15 = (r0.zwzz * r0.xyxx);
 				r0.x = _t15.x;
 				r0.y = _t15.y;
-				r0 = tex2D(_T0, (r0.xyxx).xy);
-				r3 = tex2D(_T0, (r2.zwzz).xy);
-				r2 = tex2D(_T0, (r2.xyxx).xy);
+				r0 = tex2Dlod(_T0, float4(r0.xy, 0, 0));
+				r3 = tex2Dlod(_T0, float4(r2.zw, 0, 0));
+				r2 = tex2Dlod(_T0, float4(r2.xy, 0, 0));
 				float4 _t16 = (r1.zzzz + r1.yyyy);
 				r0.y = _t16.x;
 				float4 _t17 = (r1.xxxx + r0.yyyy);
@@ -361,7 +363,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o5 = o5;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -991,6 +993,8 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			sampler2D _UnboundT2;
 			#define _T2 _UnboundT2
 
+						float4 _LightColor0;
+			float4x4 unity_ProbeVolumeWorldToObject;
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
@@ -1186,9 +1190,9 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t15 = (r0.zwzz * r0.xyxx);
 				r0.x = _t15.x;
 				r0.y = _t15.y;
-				r0 = tex2D(_T0, (r0.xyxx).xy);
-				r3 = tex2D(_T0, (r2.zwzz).xy);
-				r2 = tex2D(_T0, (r2.xyxx).xy);
+				r0 = tex2Dlod(_T0, float4(r0.xy, 0, 0));
+				r3 = tex2Dlod(_T0, float4(r2.zw, 0, 0));
+				r2 = tex2Dlod(_T0, float4(r2.xy, 0, 0));
 				float4 _t16 = (r1.zzzz + r1.yyyy);
 				r0.y = _t16.x;
 				float4 _t17 = (r1.xxxx + r0.yyyy);
@@ -1307,7 +1311,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o6 = o6;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -1970,9 +1974,9 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t15 = (r0.zwzz * r0.xyxx);
 				r0.x = _t15.x;
 				r0.y = _t15.y;
-				r0 = tex2D(_T0, (r0.xyxx).xy);
-				r3 = tex2D(_T0, (r2.zwzz).xy);
-				r2 = tex2D(_T0, (r2.xyxx).xy);
+				r0 = tex2Dlod(_T0, float4(r0.xy, 0, 0));
+				r3 = tex2Dlod(_T0, float4(r2.zw, 0, 0));
+				r2 = tex2Dlod(_T0, float4(r2.xy, 0, 0));
 				float4 _t16 = (r1.zzzz + r1.yyyy);
 				r0.y = _t16.x;
 				float4 _t17 = (r1.xxxx + r0.yyyy);

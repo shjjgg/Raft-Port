@@ -79,6 +79,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			float4 _Normal_ST;
 			float4 _texcoord_ST;
 
+						float4 _LightColor0;
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
@@ -247,7 +248,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t5 = mad(v3.xxyx, cb0[4].xxyx, cb0[4].zzwz);
 				r0.y = _t5.x;
 				r0.z = _t5.y;
-				r1 = tex2D(_T0, (r0.yzyy).xy);
+				r1 = tex2Dlod(_T0, float4(r0.yz, 0, 0));
 				float4 _t6 = (r1.yyyy * float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u)));
 				r0.y = _t6.x;
 				float4 _t7 = mad(cb1[0].yyyy, cb4[0].yyyy, r0.yyyy);
@@ -375,7 +376,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o6 = o6;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -1343,7 +1344,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t5 = mad(v3.xxyx, cb0[8].xxyx, cb0[8].zzwz);
 				r0.y = _t5.x;
 				r0.z = _t5.y;
-				r1 = tex2D(_T0, (r0.yzyy).xy);
+				r1 = tex2Dlod(_T0, float4(r0.yz, 0, 0));
 				float4 _t6 = (r1.yyyy * float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u)));
 				r0.y = _t6.x;
 				float4 _t7 = mad(cb1[0].yyyy, cb4[0].yyyy, r0.yyyy);
@@ -1482,7 +1483,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o7 = o7;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
@@ -2243,7 +2244,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t5 = mad(v3.xxyx, cb0[4].xxyx, cb0[4].zzwz);
 				r0.y = _t5.x;
 				r0.z = _t5.y;
-				r1 = tex2D(_T0, (r0.yzyy).xy);
+				r1 = tex2Dlod(_T0, float4(r0.yz, 0, 0));
 				float4 _t6 = (r1.yyyy * float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u)));
 				r0.y = _t6.x;
 				float4 _t7 = mad(cb1[0].yyyy, cb4[0].yyyy, r0.yyyy);
@@ -2833,7 +2834,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				float4 _t5 = mad(v3.xxyx, cb0[4].xxyx, cb0[4].zzwz);
 				r0.y = _t5.x;
 				r0.z = _t5.y;
-				r1 = tex2D(_T0, (r0.yzyy).xy);
+				r1 = tex2Dlod(_T0, float4(r0.yz, 0, 0));
 				float4 _t6 = (r1.yyyy * float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u)));
 				r0.y = _t6.x;
 				float4 _t7 = mad(cb1[0].yyyy, cb6[0].yyyy, r0.yyyy);
@@ -3017,7 +3018,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o4 = o4;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);

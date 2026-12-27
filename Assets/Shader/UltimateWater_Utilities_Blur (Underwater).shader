@@ -48,11 +48,8 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			struct v2f {
 				float4 pos : SV_POSITION;
 				float4 o1 : TEXCOORD0;
-				float4 o1 : TEXCOORD1;
 				float4 o2 : TEXCOORD2;
-				float4 o2 : TEXCOORD3;
 				float4 o3 : TEXCOORD4;
-				float4 o3 : TEXCOORD5;
 				float4 o4 : TEXCOORD6;
 			};
 			struct v_in {
@@ -62,11 +59,8 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 			struct p_in {
 				float4 pos : SV_POSITION;
 				float4 p1 : TEXCOORD0;
-				float4 p1 : TEXCOORD1;
 				float4 p2 : TEXCOORD2;
-				float4 p2 : TEXCOORD3;
 				float4 p3 : TEXCOORD4;
-				float4 p3 : TEXCOORD5;
 				float4 p4 : TEXCOORD6;
 			};
 			v2f vert(v_in input) {
@@ -193,7 +187,7 @@ float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0
 				o.o4 = o4;
 				return o;
 			}
-			float4 frag(p_in input) {
+			float4 frag(p_in input) : SV_Target {
 				bool _retFlag = false;
 				float4 v0 = float4(0,0,0,0);
 				float4 v1 = float4(0,0,0,0);
