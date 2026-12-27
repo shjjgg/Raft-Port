@@ -44,6 +44,11 @@ namespace RaftPort
             PortLog.Stage("BOOT", info);
             PortLog.Info("log file: " + PortLog.LogPath);
 
+            // P4.3.2: PC 版 FMODUnity.dll 编译时未启用 UNITY_ANDROID 分支，
+            // 不会调用 org.fmod.FMOD.init(activity) 注册 Android AssetManager，
+            // 导致 bank 路径 file:///android_asset/xxx.bank 报 ERR_FILE_NOTFOUND。这里手动补上。
+            FmodAndroidInit.TryInit();
+
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
             {
                 try { PortLog.Error("UNHANDLED " + e.ExceptionObject); } catch { }

@@ -252,7 +252,10 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 	private void Start()
 	{
 		settings = ComponentManager<Settings>.Value;
-		SteamUserStats.RequestCurrentStats();
+		if (SteamManager.Initialized)
+		{
+			SteamUserStats.RequestCurrentStats();
+		}
 		if (GameManager.QuickStartGame)
 		{
 			ComponentManager<SceneLoader>.Value.LoadScenes();

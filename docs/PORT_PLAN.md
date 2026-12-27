@@ -260,3 +260,10 @@
 - 二进制核对：3 个失败事件 GUID 都在 `MasterBank.bank` 内（多种字节序），即事件本身存在，运行时没加载到 MasterBank。`Settings.LoggingLevel=0(NONE)` 会把 `DebugLogException/Error/Warning` 全部静默，bank 加载失败的异常被吞掉；已置 `LoggingLevel=1(ERROR)`，下一轮日志应能看到 `BankLoadException` 的 bankPath 与 RESULT。
 - 残留 Steam 异常：`Settings.Start() → SteamApps.GetAppBuildId()`，已按 `SteamManager.Initialized` 短路。
 - 仍待 P5：UltimateWater 占位 shader 报错（`Depth Copy` pass index、`Utilities/Blur (Subsurface Scattering)`、`Foam/Global`、`Spectrum/Water Spectrum`、`Invalid kernelIndex 6 < 0` 即 compute shader 缺失）、`Sandbox/VolumetricLight`、`Hidden/BilateralBlur`、Unknown material。
+
+### P4.3.2（2026-12-27，commit 待定）— FMOD bank 加载根因修复
+依据 P4.3.1 真机日志（41KB）：`FMOD_PROBE initialized=True`，但 `BankLoadException: [FMOD] Could not load bank 'file:///android_asset/MasterBank.bank' : ERR_FILE_NOTFOUND`，随后 `VCANotFoundException: vca:/master`、EventNotFound 全是 bank 未加载的连带。
+- 根因：`Assets/Plugins/FMODUnity.dll` 是 PC 构建产物（DLL 内无 `org.fmod`/`AndroidJavaClass`/`com.unity3d.player` 字符串），`RuntimeManager.Initialize()` 里的 `#if UNITY_ANDROID && !UNITY_EDITOR` 代码块（`org.fmod.FMOD.init(activity)` + EnforceLibraryOrder）**没有被编译进 DLL**。而 `PlatformAndroid.GetBankFolder()` 返回 `file:///android_asset`，该路径要靠 Java 层 `org.fmod.FMOD.gContext` 提供的 AssetManager 才能读 APK 内 bank；未初始化 → native 按普通文件打开失败。
+- 修复：新增 `Assets/Scripts/PortRuntime/FmodAndroidInit.cs`，在 `RaftBoot.Awake()` 里用 `AndroidJavaClass` 取 `UnityPlayer.currentActivity` 并调用 `org.fmod.FMOD.init(activity)`（fmod.jar 内 `init(Context)` 只保存 gContext 并注册耳机广播，`getAssetManager()` 供 native 取 AssetManager），失败打 `FMOD_JAVA_INIT_FAIL`；成功打 `FMOD_JAVA_INIT ok`。`tools/compile_check.sh` 加 `-define:UNITY_ANDROID` + `UnityEngine.AndroidJNIModule.dll` 以本地编译校验该分支。
+- 另修：`Raft_Network.Start()` 的 `SteamUserStats.RequestCurrentStats()` 按 `SteamManager.Initialized` 短路（上轮唯一 Steam 残留异常）。
+- 待验证：`FMOD_JAVA_INIT ok`、`FMOD_PROBE[t4/t12]` 5 个 bank 全 loaded、EventNotFound / VCA / BankLoadException 消失。
