@@ -65,3 +65,20 @@
 - 调用侧（DepthModule.Process / DepthModule2 / WaterCamera 延迟混合）用 `DrawMesh(mesh, I, new Material(shader), 0, passIndex)` 直接指定 passIndex 0/1/2/3/4/5，且 `new Material` 不设任何属性 → 纹理只能来自全局：`t0=_CameraDepthTexture`，`t1=_WaterDepthTexture`（UWS 运行时 GetTemporaryRT/SetGlobalTexture 注册）。
 - 回填文件：`Assets/Shader/UltimateWater_Depth_Depth Copy.shader`（保留原 .meta/guid）。`CGINCLUDE` 共享 `vert_depthcopy` + 4 个片元入口；SubShader0 6 pass 完整，SubShader1 3 pass 镜像颜色输出（原 blob 无对应子程序）。
 - 校验：`glslangValidator -D -V` 对 5 个入口（vert/frag_copy_color/frag_copy_depth/frag_max_color/frag_max_depth）全部生成 SPIR-V 0 error 0 warning。本机 Unity 只带 LinuxStandalone 模块，Android 变体编译由 CI 验证。
+
+## 9. 重大更正：之前判定"原版没有"的 23 个 shader 全部找得到（2026-12-27）
+- 之前只扫了 `sharedassets0.assets + resources.assets`（148 个 Shader）。实际全量扫 `Raft_Data/*.assets` 共 **163 个唯一 Shader**，多出的 58 个分布在 `globalgamemanagers.assets` 与 `sharedassets1..36.assets`。
+- 其中正是之前"未对齐 23 个"里的 15 个：`globalgamemanagers.assets` 里躺着 `Hidden/BilateralBlur`、`Hidden/BlitAdd`、`Sandbox/VolumetricLight`、`UltimateWater/Refraction/Collect Light`、`UltimateWater/Utilities/Blur (Subsurface Scattering)` 以及 Azure[Sky] ×10（另有 MicroSplat/Terrain 在 sharedassets1/29/35）。
+- 结论：**107/107 占位 shader 均有原版 DXBC 可直译**，不需要意译兜底。`tools/shader_direct/extract_dxbc.py` 已改为遍历全部 `*.assets`；新增 `tools/shader_direct/dump_parsed.py`（打印 SubShader/Pass/State/Keywords/Props + 切 DXBC）。
+
+## 10. 反汇编器修正（2026-12-27）
+- `DCL_CONSTANT_BUFFER`：SM4 无单独的 size dword（cb[slot][size] 都在操作数里），之前多读一个 dword 造成后续错位；cb 打印为 `cb0[4].xyzw`。
+- 循环边界改为 `2 + programLength`；`parse_sig` 寄存器字段改为 32 位。
+- `CUSTOMDATA` = 立即常量表（ICB）：`dwords[start]` 为总长（含 token 自身），不是"后续长度"。
+- `IMMEDIATE_CONSTANT_BUFFER` 操作数不再多读 4 个 dword（数据在 ICB 块中，操作数只为偏移/相对寄存器）。
+- 回归结果：`Hidden/BilateralBlur` 14 段（1 VS + 13 PS，最大 187 行伪汇编）0 个未知 opcode；`UltimateWater/Utilities/Blur (Subsurface Scattering)` pass1 的 `loop/breakc/endloop + icb 相对偏移 + 22 次迭代` 完整还原；`UltimateWater/Foam/Global`、`UltimateWater/Spectrum/Water Spectrum`(18 段) 全部可解。
+- 待做：把"伪汇编 → HLSL 语句"的 lifter 做出来（含 mask/swizzle/ICB/if/loop 结构化），再把 cb0[k]/t# 映射回 Unity uniform 名（Blur Subsurface：cb0[2]≈模糊强度参数、cb0[3]=衰减/颜色权重、ICB=22 tap 偏移表；BilateralBlur 13 pass；Foam/Global：cb0[6]/cb0[7]/cb0[9]）。
+
+## 11. 资产与 GUID 审计（2026-12-27）
+- core_v1 内部 GUID 闭包扫描（4240 个 prefab/mat/asset/controller/anim/unity 文件、16168 条 guid 引用）：悬空仅 2 个，均为 Unity 内置 `0000000000000000e000000000000000`(45 次)/`...f000...`(135 次)，**没有缺失的外部资产引用**。
+- 真机上"Can't find sprite from soCharacter / CharacterBox.RefreshOutfitSprites" 的根因仍是 **bundle 集合缺口**：core_v1 未含 291 个 prefab（含 6 个 `Character_*.prefab`），`Assets/Resources/so_character/*.asset` 的 `modelPrefab` 因此断连；这些 prefab 都在 arproj（`Assets/GameObject/`），补齐需把其依赖闭包一并打进 `core_v2`（assets-v2 tarball → android-bundles workflow → 新 bundle → APK）。

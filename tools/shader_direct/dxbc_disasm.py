@@ -54,7 +54,7 @@ def parse_sig(b):
     out = []
     for i in range(count):
         o = off + i * 24
-        name_off, sem_idx, sysval, ctype, reg, mask, rw, stream = struct.unpack_from("<IIIIBBBB", b, o)
+        name_off, sem_idx, sysval, ctype, reg, mask, rw, stream = struct.unpack_from("<IIIIIBBB", b, o)
         out.append({"name": rdstr(b, name_off), "idx": sem_idx, "sys": sysval, "reg": reg, "mask": mask})
     return out
 
@@ -126,16 +126,18 @@ def decode_operand(dw, i, dwords, ptype):
         for _ in range(ncomp):
             raw = dwords[i]; i += 1
             vals.append(struct.unpack("<f", struct.pack("<I", raw))[0])
-    elif rtype == 9:  # IMMEDIATE_CONSTANT_BUFFER: 4 dwords
-        vals = list(dwords[i:i + 4]); i += 4
+    # rtype == 9 (IMMEDIATE_CONSTANT_BUFFER): 数据在 ICB 块里，操作数本身无额外 dword
 
     if rtype == 4:
         txt = "float4(%s)" % ", ".join("%g" % v for v in vals)
         return Op(txt, tname, False), i
     if rtype == 9:
-        return Op("icb[%s]" % ",".join("0x%08x" % v for v in vals), tname, False), i
-    prefix = REG_PREFIX.get(tname, tname)
-    base = prefix + "".join(str(x) if isinstance(x, int) else x for x in idx)
+        return Op("icb[%s]" % ",".join(str(x) for x in idx), tname, False), i
+    if tname == "CONSTANT_BUFFER" and len(idx) == 2:
+        base = "cb%d[%d]" % (idx[0], idx[1])
+    else:
+        prefix = REG_PREFIX.get(tname, tname)
+        base = prefix + "".join("[]" if False else (str(x) if isinstance(x, int) else x) for x in idx)
     if mask is not None:
         m = "".join(COMP[k] for k in range(4) if mask & (1 << k))
         txt = base + ("." + m if m and m != "xyzw" else "")
@@ -172,7 +174,7 @@ def disasm_program(shex, sig_in, sig_out):
     i = 2
     out = []
     temps_decl = None
-    while i < len(dwords) and len(out) - 2 < length + 2:
+    while i < min(len(dwords), 2 + length):
         tok = dwords[i]
         opcode = tok & 0x7FF
         name = OPCODES.get(opcode, "OP%d" % opcode)
@@ -182,9 +184,10 @@ def disasm_program(shex, sig_in, sig_out):
         i += 1
         # 特殊指令
         if name == "CUSTOMDATA":
-            # 自定义数据块长度在下一个 DWORD
-            n = dwords[i]; i += 1 + n
-            out.append("; customdata %d dwords" % n)
+            # 立即常量表（ICB）：dwords[start] = 总长（含 token 本身），随后是 1 个 count/首值 dword + float4 数组
+            n = dwords[i]
+            i = start + n if n > 1 else i + 1
+            out.append("; icb(immediate constant buffer) total=%d dwords" % n)
             continue
         if name == "DCL_TEMPS":
             temps_decl = dwords[i]; i += 1
@@ -196,8 +199,7 @@ def disasm_program(shex, sig_in, sig_out):
             continue
         if name == "DCL_CONSTANT_BUFFER":
             op, i = decode_operand(dwords[i], i, dwords, ptype)
-            cnt = dwords[i]; i += 1
-            out.append("dcl_constantbuffer %s, %d" % (op.text, cnt))
+            out.append("dcl_constantbuffer %s" % op.text)
             continue
         if name == "DCL_RESOURCE":
             op, i = decode_operand(dwords[i], i, dwords, ptype)

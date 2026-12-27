@@ -5,8 +5,8 @@
 import os, sys, struct, lz4.block, UnityPy
 
 DATA = "/home/user/RaftRes2/extract/Raft/Raft_Data"
-FILES = [os.path.join(DATA, "sharedassets0.assets"),
-         os.path.join(DATA, "resources.assets")]
+import glob as _glob
+FILES = sorted(_glob.glob(os.path.join(DATA, "*.assets")))
 
 
 def iter_shaders():
