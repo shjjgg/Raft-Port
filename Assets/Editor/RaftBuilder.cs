@@ -107,7 +107,7 @@ namespace RaftPort.EditorTools
             // 版本号：用 CI 的 run number，缺失时为 1
             int code = 1;
             int.TryParse(Environment.GetEnvironmentVariable("GITHUB_RUN_NUMBER"), out code);
-            PlayerSettings.Android.bundleVersionCode = code < 1 ? 1 : code;
+            PlayerSettings.Android.bundleVersionCode = 10000 + (code < 1 ? 1 : code);
 
             // 屏幕方向：manifest 直接锁定横屏（landscape），运行时再兜底；P4.3.3 竖屏翻转兜底
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
