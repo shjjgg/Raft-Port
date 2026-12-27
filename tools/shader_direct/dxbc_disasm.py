@@ -145,7 +145,15 @@ def decode_operand(dw, i, dwords, ptype):
         op.kind = "icb"; op.idx = idx
         return op, i
     if tname == "CONSTANT_BUFFER" and len(idx) == 2:
-        base = "cb%d[%d]" % (idx[0], idx[1])
+        cslot = idx[0] if isinstance(idx[0], int) else 0
+        cidx = idx[1]
+        if isinstance(cidx, int):
+            base = "cb%d[%d]" % (cslot, cidx)
+        else:
+            inner = str(cidx)
+            if inner.startswith("[") and inner.endswith("]"):
+                inner = inner[1:-1]
+            base = "cb%d[REL:%s]" % (cslot, inner)
     else:
         prefix = REG_PREFIX.get(tname, tname)
         base = prefix + "".join("[]" if False else (str(x) if isinstance(x, int) else x) for x in idx)

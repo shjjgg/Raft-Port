@@ -6,43 +6,974 @@ Shader "Hidden/UltimateWater-Internal-DeferredShading" {
 		_SrcBlend ("", Float) = 1
 		_DstBlend ("", Float) = 1
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType" = "Opaque" }
-		LOD 200
+	SubShader {
+		Tags { "RenderType"="Opaque"  }
+		LOD 100
+		CGINCLUDE
+			#include "UnityCG.cginc"
+			float4 colOf(float4x4 m, int c) { return float4(m[0][c], m[1][c], m[2][c], m[3][c]); }
 
-		Pass
-		{
-			HLSLPROGRAM
+float4 _bitand(float4 a, float4 b){ return asfloat(asuint(a) & asuint(b)); }
+float4 _bitor(float4 a, float4 b){ return asfloat(asuint(a) | asuint(b)); }
+float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
+float4 _bitnot(float4 a){ return asfloat(~asuint(a)); }
+int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
+float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
+float4 _cmplt(float4 a, float4 b){ return asfloat((int4)(a.x<b.x?-1:0, a.y<b.y?-1:0, a.z<b.z?-1:0, a.w<b.w?-1:0)); }
+float4 _cmpge(float4 a, float4 b){ return asfloat((int4)(a.x>=b.x?-1:0, a.y>=b.y?-1:0, a.z>=b.z?-1:0, a.w>=b.w?-1:0)); }
+float4 _cmpgt(float4 a, float4 b){ return asfloat((int4)(a.x>b.x?-1:0, a.y>b.y?-1:0, a.z>b.z?-1:0, a.w>b.w?-1:0)); }
+float4 _cmple(float4 a, float4 b){ return asfloat((int4)(a.x<=b.x?-1:0, a.y<=b.y?-1:0, a.z<=b.z?-1:0, a.w<=b.w?-1:0)); }
+float4 _cmpeq(float4 a, float4 b){ return asfloat((int4)(a.x==b.x?-1:0, a.y==b.y?-1:0, a.z==b.z?-1:0, a.w==b.w?-1:0)); }
+float4 _cmpne(float4 a, float4 b){ return asfloat((int4)(a.x!=b.x?-1:0, a.y!=b.y?-1:0, a.z!=b.z?-1:0, a.w!=b.w?-1:0)); }
+float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x<y.x?-1:0, x.y<y.y?-1:0, x.z<y.z?-1:0, x.w<y.w?-1:0)); }
+float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x>=y.x?-1:0, x.y>=y.y?-1:0, x.z>=y.z?-1:0, x.w>=y.w?-1:0)); }
+float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x==y.x?-1:0, x.y==y.y?-1:0, x.z==y.z?-1:0, x.w==y.w?-1:0)); }
+float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x!=y.x?-1:0, x.y!=y.y?-1:0, x.z!=y.z?-1:0, x.w!=y.w?-1:0)); }
+float4 _frc(float4 a){ return frac(a); }
+float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
+
+		ENDCG
+		Pass {
+			Cull Back
+			ZTest LEqual
+			ZWrite Off
+			Lighting Off
+			Blend Zero Zero
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
-
-			struct Vertex_Stage_Output
-			{
+			#pragma target 3.5
+			sampler2D _CameraDepthTexture;
+			#define _T0 _CameraDepthTexture
+			sampler2D _UnboundT1;
+			#define _T1 _UnboundT1
+			sampler2D _UnboundT2;
+			#define _T2 _UnboundT2
+			sampler2D _UnboundT3;
+			#define _T3 _UnboundT3
+			sampler2D _UnboundT4;
+			#define _T4 _UnboundT4
+			sampler2D _UnboundT5;
+			#define _T5 _UnboundT5
+			sampler2D _UnboundT6;
+			#define _T6 _UnboundT6
+			float _LightAsQuad;
+			float4 _LightColor;
+			float4 _LightPos;
+			struct v2f {
 				float4 pos : SV_POSITION;
+				float4 o1 : TEXCOORD0;
+				float4 o2 : TEXCOORD1;
 			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
+			struct v_in {
+				float4 f0 : POSITION;
+				float4 f1 : NORMAL;
+			};
+			struct p_in {
+				float4 pos : SV_POSITION;
+				float4 p1 : TEXCOORD0;
+				float4 p2 : TEXCOORD1;
+			};
+			v2f vert(v_in input) {
+				bool _retFlag = false;
+				float4 v0 = float4(0,0,0,0);
+				float4 v1 = float4(0,0,0,0);
+				float4 v2 = float4(0,0,0,0);
+				float4 r0 = float4(0,0,0,0);
+				float4 r1 = float4(0,0,0,0);
+				float4 r2 = float4(0,0,0,0);
+				float4 r3 = float4(0,0,0,0);
+				float4 o0 = float4(0,0,0,0);
+				float4 o1 = float4(0,0,0,0);
+				float4 o2 = float4(0,0,0,0);
+				float oDepth = 0;
+				float4 cb0[63];
+				float4 cb1[8];
+				float4 cb2[22];
+				float4 cb3[21];
+				v0 = input.f0;
+				v1 = input.f1;
+				    cb0[0] = float4(0,0,0,0);
+				    cb0[1] = float4(0,0,0,0);
+				    cb0[2] = float4(0,0,0,0);
+				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[2] = float4(_LightAsQuad, 0.0, 0.0, 0.0);
+				    cb1[0] = float4(0,0,0,0);
+				    cb1[1] = float4(0,0,0,0);
+				    cb1[2] = float4(0,0,0,0);
+				    cb1[3] = float4(0,0,0,0);
+				    cb1[4] = float4(0,0,0,0);
+				    cb1[5] = float4(0,0,0,0);
+				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[4] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+				    cb2[0] = float4(0,0,0,0);
+				    cb2[1] = float4(0,0,0,0);
+				    cb2[2] = float4(0,0,0,0);
+				    cb2[3] = float4(0,0,0,0);
+				    cb2[0] = colOf(unity_ObjectToWorld, 0);
+				    cb2[1] = colOf(unity_ObjectToWorld, 1);
+				    cb2[2] = colOf(unity_ObjectToWorld, 2);
+				    cb2[3] = colOf(unity_ObjectToWorld, 3);
+				    cb3[0] = float4(0,0,0,0);
+				    cb3[1] = float4(0,0,0,0);
+				    cb3[2] = float4(0,0,0,0);
+				    cb3[3] = float4(0,0,0,0);
+				    cb3[4] = float4(0,0,0,0);
+				    cb3[5] = float4(0,0,0,0);
+				    cb3[6] = float4(0,0,0,0);
+				    cb3[7] = float4(0,0,0,0);
+				    cb3[8] = float4(0,0,0,0);
+				    cb3[9] = float4(0,0,0,0);
+				    cb3[10] = float4(0,0,0,0);
+				    cb3[11] = float4(0,0,0,0);
+				    cb3[12] = float4(0,0,0,0);
+				    cb3[13] = float4(0,0,0,0);
+				    cb3[14] = float4(0,0,0,0);
+				    cb3[15] = float4(0,0,0,0);
+				    cb3[16] = float4(0,0,0,0);
+				    cb3[17] = float4(0,0,0,0);
+				    cb3[18] = float4(0,0,0,0);
+				    cb3[19] = float4(0,0,0,0);
+				    cb3[20] = float4(0,0,0,0);
+				    cb3[9] = colOf(unity_MatrixV, 0);
+				    cb3[10] = colOf(unity_MatrixV, 1);
+				    cb3[11] = colOf(unity_MatrixV, 2);
+				    cb3[12] = colOf(unity_MatrixV, 3);
+				    cb3[17] = colOf(unity_MatrixVP, 0);
+				    cb3[18] = colOf(unity_MatrixVP, 1);
+				    cb3[19] = colOf(unity_MatrixVP, 2);
+				    cb3[20] = colOf(unity_MatrixVP, 3);
+				    cb3[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[4] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[5] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[6] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[7] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[8] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[13] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[14] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[15] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[16] = float4(0.0, 0.0, 0.0, 0.0);
+				do {
+				r0 = (v0.yyyy * cb2[1]);
+				r0 = mad(cb2[0], v0.xxxx, r0);
+				r0 = mad(cb2[2], v0.zzzz, r0);
+				r0 = (r0 + cb2[3]);
+				r1 = (r0.yyyy * cb3[18]);
+				r1 = mad(cb3[17], r0.xxxx, r1);
+				r1 = mad(cb3[19], r0.zzzz, r1);
+				r1 = mad(cb3[20], r0.wwww, r1);
+				o0 = r1;
+				float4 _t0 = (r1.yyyy * cb1[5].xxxx);
+				r1.y = _t0.x;
+				float4 _t1 = (r1.xxwy * float4(asfloat(0x3f000000u), asfloat(0x00000000u), asfloat(0x3f000000u), asfloat(0x3f000000u)));
+				r2.x = _t1.x;
+				r2.z = _t1.y;
+				r2.w = _t1.z;
+				float4 _t2 = r1.zzzw;
+				o1.z = _t2.x;
+				o1.w = _t2.y;
+				float4 _t3 = (r2.zzzz + r2.xwxx);
+				o1.x = _t3.x;
+				o1.y = _t3.y;
+				float4 _t4 = (r0.yyyy * cb3[10].xyzx);
+				r1.x = _t4.x;
+				r1.y = _t4.y;
+				r1.z = _t4.z;
+				float4 _t5 = mad(cb3[9].xyzx, r0.xxxx, r1.xyzx);
+				r1.x = _t5.x;
+				r1.y = _t5.y;
+				r1.z = _t5.z;
+				float4 _t6 = mad(cb3[11].xyzx, r0.zzzz, r1.xyzx);
+				r0.x = _t6.x;
+				r0.y = _t6.y;
+				r0.z = _t6.z;
+				float4 _t7 = mad(cb3[12].xyzx, r0.wwww, r0.xyzx);
+				r0.x = _t7.x;
+				r0.y = _t7.y;
+				r0.z = _t7.z;
+				float4 _t8 = (r0.xyzx * float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
+				r1.x = _t8.x;
+				r1.y = _t8.y;
+				r1.z = _t8.z;
+				float4 _t9 = mad(r0.xyzx, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x00000000u)), v1.xyzx);
+				r0.x = _t9.x;
+				r0.y = _t9.y;
+				r0.z = _t9.z;
+				float4 _t10 = mad(cb0[2].xxxx, r0.xyzx, r1.xyzx);
+				o2.x = _t10.x;
+				o2.y = _t10.y;
+				o2.z = _t10.z;
+				_retFlag = true; break;
+				} while (false);
+				v2f o;
+				o.pos = o0;
+				o.o1 = o1;
+				o.o2 = o2;
+				return o;
 			}
-
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
+			float4 frag(p_in input) {
+				bool _retFlag = false;
+				float4 v0 = float4(0,0,0,0);
+				float4 v1 = float4(0,0,0,0);
+				float4 v2 = float4(0,0,0,0);
+				float4 r0 = float4(0,0,0,0);
+				float4 r1 = float4(0,0,0,0);
+				float4 r2 = float4(0,0,0,0);
+				float4 r3 = float4(0,0,0,0);
+				float4 r4 = float4(0,0,0,0);
+				float4 r5 = float4(0,0,0,0);
+				float4 r6 = float4(0,0,0,0);
+				float4 r7 = float4(0,0,0,0);
+				float4 r8 = float4(0,0,0,0);
+				float4 r9 = float4(0,0,0,0);
+				float4 r10 = float4(0,0,0,0);
+				float4 r11 = float4(0,0,0,0);
+				float4 r12 = float4(0,0,0,0);
+				float4 o0 = float4(0,0,0,0);
+				float oDepth = 0;
+				float4 cb0[63];
+				float4 cb1[8];
+				float4 cb2[22];
+				float4 cb3[21];
+				v0 = input.pos;
+				v1 = input.p1;
+				v2 = input.p2;
+				    cb0[0] = float4(0,0,0,0);
+				    cb0[1] = float4(0,0,0,0);
+				    cb0[2] = float4(0,0,0,0);
+				    cb0[3] = float4(0,0,0,0);
+				    cb0[4] = float4(0,0,0,0);
+				    cb0[5] = float4(0,0,0,0);
+				    cb0[6] = float4(0,0,0,0);
+				    cb0[7] = float4(0,0,0,0);
+				    cb0[8] = float4(0,0,0,0);
+				    cb0[9] = float4(0,0,0,0);
+				    cb0[10] = float4(0,0,0,0);
+				    cb0[11] = float4(0,0,0,0);
+				    cb0[12] = float4(0,0,0,0);
+				    cb0[13] = float4(0,0,0,0);
+				    cb0[14] = float4(0,0,0,0);
+				    cb0[15] = float4(0,0,0,0);
+				    cb0[16] = float4(0,0,0,0);
+				    cb0[17] = float4(0,0,0,0);
+				    cb0[18] = float4(0,0,0,0);
+				    cb0[19] = float4(0,0,0,0);
+				    cb0[20] = float4(0,0,0,0);
+				    cb0[21] = float4(0,0,0,0);
+				    cb0[22] = float4(0,0,0,0);
+				    cb0[23] = float4(0,0,0,0);
+				    cb0[24] = float4(0,0,0,0);
+				    cb0[25] = float4(0,0,0,0);
+				    cb0[26] = float4(0,0,0,0);
+				    cb0[27] = float4(0,0,0,0);
+				    cb0[28] = float4(0,0,0,0);
+				    cb0[29] = float4(0,0,0,0);
+				    cb0[30] = float4(0,0,0,0);
+				    cb0[31] = float4(0,0,0,0);
+				    cb0[32] = float4(0,0,0,0);
+				    cb0[33] = float4(0,0,0,0);
+				    cb0[34] = float4(0,0,0,0);
+				    cb0[35] = float4(0,0,0,0);
+				    cb0[36] = float4(0,0,0,0);
+				    cb0[37] = float4(0,0,0,0);
+				    cb0[38] = float4(0,0,0,0);
+				    cb0[39] = float4(0,0,0,0);
+				    cb0[40] = float4(0,0,0,0);
+				    cb0[41] = float4(0,0,0,0);
+				    cb0[42] = float4(0,0,0,0);
+				    cb0[43] = float4(0,0,0,0);
+				    cb0[44] = float4(0,0,0,0);
+				    cb0[45] = float4(0,0,0,0);
+				    cb0[46] = float4(0,0,0,0);
+				    cb0[47] = float4(0,0,0,0);
+				    cb0[48] = float4(0,0,0,0);
+				    cb0[49] = float4(0,0,0,0);
+				    cb0[50] = float4(0,0,0,0);
+				    cb0[51] = float4(0,0,0,0);
+				    cb0[52] = float4(0,0,0,0);
+				    cb0[53] = float4(0,0,0,0);
+				    cb0[54] = float4(0,0,0,0);
+				    cb0[55] = float4(0,0,0,0);
+				    cb0[56] = float4(0,0,0,0);
+				    cb0[57] = float4(0,0,0,0);
+				    cb0[58] = float4(0,0,0,0);
+				    cb0[59] = float4(0,0,0,0);
+				    cb0[60] = float4(0,0,0,0);
+				    cb0[61] = float4(0,0,0,0);
+				    cb0[62] = float4(0,0,0,0);
+				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[4] = float4(_LightPos.x, _LightPos.y, _LightPos.z, _LightPos.w);
+				    cb0[5] = float4(_LightColor.x, _LightColor.y, _LightColor.z, _LightColor.w);
+				    cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[22] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[23] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[24] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[25] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[26] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[27] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[28] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[29] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[30] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[31] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[32] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[33] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[34] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[35] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[36] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[37] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[38] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[39] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[40] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[41] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[42] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[43] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[44] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[45] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[46] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[47] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[48] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[49] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[50] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[51] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[52] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[53] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[54] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[55] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[56] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[57] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[58] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[59] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[60] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[61] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[62] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[0] = float4(0,0,0,0);
+				    cb1[1] = float4(0,0,0,0);
+				    cb1[2] = float4(0,0,0,0);
+				    cb1[3] = float4(0,0,0,0);
+				    cb1[4] = float4(0,0,0,0);
+				    cb1[5] = float4(0,0,0,0);
+				    cb1[6] = float4(0,0,0,0);
+				    cb1[7] = float4(0,0,0,0);
+				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+				    cb1[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+				    cb1[6] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+				    cb2[0] = float4(0,0,0,0);
+				    cb2[1] = float4(0,0,0,0);
+				    cb2[2] = float4(0,0,0,0);
+				    cb2[3] = float4(0,0,0,0);
+				    cb2[4] = float4(0,0,0,0);
+				    cb2[5] = float4(0,0,0,0);
+				    cb2[6] = float4(0,0,0,0);
+				    cb2[7] = float4(0,0,0,0);
+				    cb2[8] = float4(0,0,0,0);
+				    cb2[9] = float4(0,0,0,0);
+				    cb2[10] = float4(0,0,0,0);
+				    cb2[11] = float4(0,0,0,0);
+				    cb2[12] = float4(0,0,0,0);
+				    cb2[13] = float4(0,0,0,0);
+				    cb2[14] = float4(0,0,0,0);
+				    cb2[15] = float4(0,0,0,0);
+				    cb2[16] = float4(0,0,0,0);
+				    cb2[17] = float4(0,0,0,0);
+				    cb2[18] = float4(0,0,0,0);
+				    cb2[19] = float4(0,0,0,0);
+				    cb2[20] = float4(0,0,0,0);
+				    cb2[21] = float4(0,0,0,0);
+				    cb2[18] = colOf(unity_CameraToWorld, 0);
+				    cb2[19] = colOf(unity_CameraToWorld, 1);
+				    cb2[20] = colOf(unity_CameraToWorld, 2);
+				    cb2[21] = colOf(unity_CameraToWorld, 3);
+				    cb2[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[4] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[5] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[6] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[7] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[8] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[9] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[10] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[11] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[12] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[13] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[14] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[15] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[16] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb2[17] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[0] = float4(0,0,0,0);
+				    cb3[1] = float4(0,0,0,0);
+				    cb3[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb3[1] = float4(0.0, 0.0, 0.0, 0.0);
+				do {
+				float4 _t0 = (cb1[5].zzzz / v2.zzzz);
+				r0.x = _t0.x;
+				float4 _t1 = (r0.xxxx * v2.xyzx);
+				r0.x = _t1.x;
+				r0.y = _t1.y;
+				r0.z = _t1.z;
+				float4 _t2 = (v1.xyxx / v1.wwww);
+				r1.x = _t2.x;
+				r1.y = _t2.y;
+				r2 = tex2D(_T0, (r1.xyxx).xy);
+				float4 _t3 = mad(cb1[7].xxxz, r2.xxxx, cb1[7].yyyw);
+				r1.z = _t3.x;
+				r1.w = _t3.y;
+				float4 _t4 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r1.zzzw);
+				r1.z = _t4.x;
+				r1.w = _t4.y;
+				float4 _t5 = (r0.xyzx * r1.zzzz);
+				r0.x = _t5.x;
+				r0.y = _t5.y;
+				r0.z = _t5.z;
+				float4 _t6 = (r0.yyyy * cb2[19].xyzx);
+				r2.x = _t6.x;
+				r2.y = _t6.y;
+				r2.z = _t6.z;
+				float4 _t7 = mad(cb2[18].xyxz, r0.xxxx, r2.xyxz);
+				r0.x = _t7.x;
+				r0.y = _t7.y;
+				r0.w = _t7.z;
+				float4 _t8 = mad(cb2[20].xyzx, r0.zzzz, r0.xywx);
+				r0.x = _t8.x;
+				r0.y = _t8.y;
+				r0.z = _t8.z;
+				float4 _t9 = (r0.xyzx + cb2[21].xyzx);
+				r0.x = _t9.x;
+				r0.y = _t9.y;
+				r0.z = _t9.z;
+				float4 _t10 = (r0.xyzx + cb1[4].xyzx);
+				r2.x = _t10.x;
+				r2.y = _t10.y;
+				r2.z = _t10.z;
+				float4 _t11 = (r0.xyzx + cb0[4].xyzx);
+				r0.x = _t11.x;
+				r0.y = _t11.y;
+				r0.z = _t11.z;
+				float4 _t12 = float4(((r2.xyzx.x * r2.xyzx.x) + (r2.xyzx.y * r2.xyzx.y) + (r2.xyzx.z * r2.xyzx.z)), ((r2.xyzx.x * r2.xyzx.x) + (r2.xyzx.y * r2.xyzx.y) + (r2.xyzx.z * r2.xyzx.z)), ((r2.xyzx.x * r2.xyzx.x) + (r2.xyzx.y * r2.xyzx.y) + (r2.xyzx.z * r2.xyzx.z)), ((r2.xyzx.x * r2.xyzx.x) + (r2.xyzx.y * r2.xyzx.y) + (r2.xyzx.z * r2.xyzx.z)));
+				r0.w = _t12.x;
+				float4 _t13 = rsqrt(r0.wwww);
+				r0.w = _t13.x;
+				float4 _t14 = (r0.wwww * r2.xyzx);
+				r2.x = _t14.x;
+				r2.y = _t14.y;
+				r2.z = _t14.z;
+				float4 _t15 = float4(((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)));
+				r0.w = _t15.x;
+				float4 _t16 = rsqrt(r0.wwww);
+				r1.z = _t16.x;
+				float4 _t17 = (r0.wwww * cb0[4].wwww);
+				r0.w = _t17.x;
+				r3 = tex2D(_T1, (r0.wwww).xy);
+				float4 _t18 = (r3.xxxx * cb0[5].xyzx);
+				r3.x = _t18.x;
+				r3.y = _t18.y;
+				r3.z = _t18.z;
+				float4 _t19 = (r0.xyzx * r1.zzzz);
+				r4.x = _t19.x;
+				r4.y = _t19.y;
+				r4.z = _t19.z;
+				float4 _t20 = mad(r0.xyzx, r1.zzzz, r2.xyzx);
+				r0.x = _t20.x;
+				r0.y = _t20.y;
+				r0.z = _t20.z;
+				float4 _t21 = float4(((r4.xyzx.x * r2.xyzx.x) + (r4.xyzx.y * r2.xyzx.y) + (r4.xyzx.z * r2.xyzx.z)), ((r4.xyzx.x * r2.xyzx.x) + (r4.xyzx.y * r2.xyzx.y) + (r4.xyzx.z * r2.xyzx.z)), ((r4.xyzx.x * r2.xyzx.x) + (r4.xyzx.y * r2.xyzx.y) + (r4.xyzx.z * r2.xyzx.z)), ((r4.xyzx.x * r2.xyzx.x) + (r4.xyzx.y * r2.xyzx.y) + (r4.xyzx.z * r2.xyzx.z)));
+				r0.w = _t21.x;
+				float4 _t22 = _cmplt(r0.wwww, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
+				r1.z = _t22.x;
+				float4 _t23 = (r0.wwww * float4(asfloat(0xbe800000u), asfloat(0xbe800000u), asfloat(0xbe800000u), asfloat(0xbe800000u)));
+				r2.w = _t23.x;
+				float4 _t24 = _movc(r1.zzzz, r2.wwww, r0.wwww);
+				r0.w = _t24.x;
+				float4 _t25 = (r0.wwww * r0.wwww);
+				r1.z = _t25.x;
+				float4 _t26 = (r0.wwww * r1.zzzz);
+				r0.w = _t26.x;
+				float4 _t27 = mad(r0.wwww, float4(asfloat(0x3f5c28f6u), asfloat(0x3f5c28f6u), asfloat(0x3f5c28f6u), asfloat(0x3f5c28f6u)), float4(asfloat(0x3e0f5c29u), asfloat(0x3e0f5c29u), asfloat(0x3e0f5c29u), asfloat(0x3e0f5c29u)));
+				r0.w = _t27.x;
+				r5 = tex2D(_T4, (r1.xyxx).xy);
+				float4 _t28 = mad(r5.xyzx, float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x00000000u)), float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x00000000u)));
+				r5.x = _t28.x;
+				r5.y = _t28.y;
+				r5.z = _t28.z;
+				float4 _t29 = _cmplt(r5.wwww, float4(asfloat(0x3f000000u), asfloat(0x3f000000u), asfloat(0x3f000000u), asfloat(0x3f000000u)));
+				r1.z = _t29.x;
+				float4 _t30 = float4(((r5.xyzx.x * r5.xyzx.x) + (r5.xyzx.y * r5.xyzx.y) + (r5.xyzx.z * r5.xyzx.z)), ((r5.xyzx.x * r5.xyzx.x) + (r5.xyzx.y * r5.xyzx.y) + (r5.xyzx.z * r5.xyzx.z)), ((r5.xyzx.x * r5.xyzx.x) + (r5.xyzx.y * r5.xyzx.y) + (r5.xyzx.z * r5.xyzx.z)), ((r5.xyzx.x * r5.xyzx.x) + (r5.xyzx.y * r5.xyzx.y) + (r5.xyzx.z * r5.xyzx.z)));
+				r2.w = _t30.x;
+				float4 _t31 = rsqrt(r2.wwww);
+				r2.w = _t31.x;
+				float4 _t32 = (r2.wwww * r5.xyzx);
+				r5.x = _t32.x;
+				r5.y = _t32.y;
+				r5.z = _t32.z;
+				float4 _t33 = float4(((r5.xyzx.x * r4.xyzx.x) + (r5.xyzx.y * r4.xyzx.y) + (r5.xyzx.z * r4.xyzx.z)), ((r5.xyzx.x * r4.xyzx.x) + (r5.xyzx.y * r4.xyzx.y) + (r5.xyzx.z * r4.xyzx.z)), ((r5.xyzx.x * r4.xyzx.x) + (r5.xyzx.y * r4.xyzx.y) + (r5.xyzx.z * r4.xyzx.z)), ((r5.xyzx.x * r4.xyzx.x) + (r5.xyzx.y * r4.xyzx.y) + (r5.xyzx.z * r4.xyzx.z)));
+				r2.w = _t33.x;
+				float4 _t34 = mad(r2.wwww, float4(asfloat(0x3f066666u), asfloat(0x3f066666u), asfloat(0x3f066666u), asfloat(0x3f066666u)), float4(asfloat(0x3f9ccccdu), asfloat(0x3f9ccccdu), asfloat(0x3f9ccccdu), asfloat(0x3f9ccccdu)));
+				r3.w = _t34.x;
+				float4 _t35 = max(r2.wwww, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
+				r2.w = _t35.x;
+				float4 _t36 = (r2.wwww + cb0[62].zzzz);
+				r2.w = _t36.x;
+				float4 _t37 = (r0.wwww * r3.wwww);
+				r0.w = _t37.x;
+				float4 _t38 = float4(asfloat(0x00000000u), asfloat(0x3f600000u), asfloat(0x3ec00000u), asfloat(0x3e000000u));
+				r6.y = _t38.x;
+				r6.z = _t38.y;
+				r6.w = _t38.z;
+				r7 = tex2D(_T2, (r1.xyxx).xy);
+				float4 _t39 = r7.wwww;
+				r6.x = _t39.x;
+				r8 = tex2D(_T5, (r6.xwxx).xy);
+				r8 = (r8 * float4(asfloat(0xc038aa3bu), asfloat(0xc038aa3bu), asfloat(0xc038aa3bu), asfloat(0x3d23d70au)));
+				float4 _t40 = exp(r8.xyzx);
+				r8.x = _t40.x;
+				r8.y = _t40.y;
+				r8.z = _t40.z;
+				float4 _t41 = (r0.wwww * r8.xyzx);
+				r8.x = _t41.x;
+				r8.y = _t41.y;
+				r8.z = _t41.z;
+				float4 _t42 = (r3.xyzx * r8.xyzx);
+				r8.x = _t42.x;
+				r8.y = _t42.y;
+				r8.z = _t42.z;
+				r9 = tex2D(_T5, (r6.xyxx).xy);
+				r6 = tex2D(_T5, (r6.xzxx).xy);
+				float4 _t43 = (r7.yyyy * r9.xxxx);
+				r0.w = _t43.x;
+				float4 _t44 = (r0.wwww / r9.yyyy);
+				r6.x = _t44.x;
+				float4 _t45 = r7.yyzy;
+				r6.y = _t45.x;
+				r6.z = _t45.y;
+				float4 _t46 = (r8.xxyz * r6.xxyz);
+				r7.y = _t46.x;
+				r7.z = _t46.y;
+				r7.w = _t46.z;
+				float4 _t47 = (r3.xyzx * r6.xyzx);
+				r6.x = _t47.x;
+				r6.y = _t47.y;
+				r6.z = _t47.z;
+				float4 _t48 = (r6.wwww * r7.yyzw);
+				r7.y = _t48.x;
+				r7.z = _t48.y;
+				r7.w = _t48.z;
+				float4 _t49 = float4(((r5.xyzx.x * r2.xyzx.x) + (r5.xyzx.y * r2.xyzx.y) + (r5.xyzx.z * r2.xyzx.z)), ((r5.xyzx.x * r2.xyzx.x) + (r5.xyzx.y * r2.xyzx.y) + (r5.xyzx.z * r2.xyzx.z)), ((r5.xyzx.x * r2.xyzx.x) + (r5.xyzx.y * r2.xyzx.y) + (r5.xyzx.z * r2.xyzx.z)), ((r5.xyzx.x * r2.xyzx.x) + (r5.xyzx.y * r2.xyzx.y) + (r5.xyzx.z * r2.xyzx.z)));
+				r0.w = _t49.x;
+				float4 _t50 = max(r0.wwww, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
+				r10.x = _t50.x;
+				float4 _t51 = mad(r10.xxxx, r10.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.w = _t51.x;
+				float4 _t52 = mad(r0.wwww, float4(asfloat(0x3fe38e32u), asfloat(0x3fe38e32u), asfloat(0x3fe38e32u), asfloat(0x3fe38e32u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r2.x = _t52.x;
+				float4 _t53 = _cmpge(float4(asfloat(0x3f100004u), asfloat(0x3f100004u), asfloat(0x3f100004u), asfloat(0x3f100004u)), r0.wwww);
+				r0.w = _t53.x;
+				float4 _t54 = sqrt(r2.xxxx);
+				r2.x = _t54.x;
+				float4 _t55 = _movc(r0.wwww, r2.xxxx, r10.xxxx);
+				r11.x = _t55.x;
+				float4 _t56 = _bitnot(r0.wwww);
+				r0.w = _t56.x;
+				float4 _t57 = _bitand(r0.wwww, r1.zzzz);
+				r0.w = _t57.x;
+				float4 _t58 = float4(asfloat(0x00000000u), asfloat(0x3ca71de7u), asfloat(0x3ca71de7u), asfloat(0x3ca71de7u));
+				r11.y = _t58.x;
+				r11.z = _t58.y;
+				r11.w = _t58.z;
+				r12 = tex2D(_T3, (r1.xyxx).xy);
+				float4 _t59 = r12.xxyz;
+				r10.y = _t59.x;
+				r10.z = _t59.y;
+				r10.w = _t59.z;
+				r11 = _movc(r1.zzzz, r11, r10);
+				float4 _t60 = max(r12.yyyy, r12.xxxx);
+				r2.x = _t60.x;
+				float4 _t61 = max(r12.zzzz, r2.xxxx);
+				r2.x = _t61.x;
+				float4 _t62 = (r2.xxxx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r2.x = _t62.x;
+				float4 _t63 = mad(r12.wwww, r9.wwww, r2.xxxx);
+				r2.x = _t63.x;
+				float4 _t64 = mad(r12.wwww, r9.wwww, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r2.y = _t64.x;
+				float4 _t65 = (r2.xxxx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r2.x = _t65.x;
+				float4 _t66 = (r11.yzwy + r2.xxxx);
+				r8.x = _t66.x;
+				r8.y = _t66.y;
+				r8.z = _t66.z;
+				float4 _t67 = (r11.xxxx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r2.x = _t67.x;
+				float4 _t68 = (r2.xxxx * r2.xxxx);
+				r2.z = _t68.x;
+				float4 _t69 = (r2.zzzz * r2.zzzz);
+				r2.z = _t69.x;
+				float4 _t70 = (r2.xxxx * r2.zzzz);
+				r2.x = _t70.x;
+				float4 _t71 = mad(r2.xxxx, r8.xyzx, r11.yzwy);
+				r8.x = _t71.x;
+				r8.y = _t71.y;
+				r8.z = _t71.z;
+				float4 _t72 = (r8.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
+				r8.x = _t72.x;
+				r8.y = _t72.y;
+				r8.z = _t72.z;
+				float4 _t73 = _movc(r0.wwww, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)), r8.xyzx);
+				r8.x = _t73.x;
+				r8.y = _t73.y;
+				r8.z = _t73.z;
+				float4 _t74 = (r7.yyzw * r8.xxyz);
+				r7.y = _t74.x;
+				r7.z = _t74.y;
+				r7.w = _t74.z;
+				float4 _t75 = mad(r5.xxzx, r8.wwww, r1.xxyx);
+				r2.x = _t75.x;
+				r2.z = _t75.y;
+				float4 _t76 = (r5.xzxx * r8.wwww);
+				r8.x = _t76.x;
+				r8.y = _t76.y;
+				r9 = tex2D(_T6, (r2.xzxx).xy);
+				float4 _t77 = mad(cb1[7].zzzz, r9.xxxx, cb1[7].wwww);
+				r0.w = _t77.x;
+				float4 _t78 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r0.wwww);
+				r0.w = _t78.x;
+				float4 _t79 = (r1.wwww + r0.wwww);
+				r0.w = _t79.x;
+				float4 _t80 = (r0.wwww * float4(asfloat(0x40800000u), asfloat(0x40800000u), asfloat(0x40800000u), asfloat(0x40800000u)));
+				r0.w = _t80.x;
+				float4 _t81 = mad(r8.xyxx, r0.wwww, r1.xyxx);
+				r1.x = _t81.x;
+				r1.y = _t81.y;
+				r8 = tex2D(_T6, (r1.xyxx).xy);
+				float4 _t82 = mad(cb1[7].zzzz, r8.xxxx, cb1[7].wwww);
+				r0.w = _t82.x;
+				float4 _t83 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r0.wwww);
+				r0.w = _t83.x;
+				float4 _t84 = (r1.wwww + r0.wwww);
+				r0.w = _t84.x;
+				float4 _t85 = (r0.wwww * cb3[1].xyxz);
+				r1.x = _t85.x;
+				r1.y = _t85.y;
+				r1.w = _t85.z;
+				float4 _t86 = (r1.xyxw * float4(asfloat(0x3fb8aa3bu), asfloat(0x3fb8aa3bu), asfloat(0x00000000u), asfloat(0x3fb8aa3bu)));
+				r1.x = _t86.x;
+				r1.y = _t86.y;
+				r1.w = _t86.z;
+				float4 _t87 = exp(r1.xyxw);
+				r1.x = _t87.x;
+				r1.y = _t87.y;
+				r1.w = _t87.z;
+				float4 _t88 = min(r1.xyxw, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x3f800000u)));
+				r1.x = _t88.x;
+				r1.y = _t88.y;
+				r1.w = _t88.z;
+				float4 _t89 = (r1.xyxw + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x3f800000u)));
+				r1.x = _t89.x;
+				r1.y = _t89.y;
+				r1.w = _t89.z;
+				float4 _t90 = mad(r2.wwww, cb0[62].wwww, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.w = _t90.x;
+				float4 _t91 = (r2.wwww * cb0[62].wwww);
+				r2.x = _t91.x;
+				float4 _t92 = (r0.wwww * r0.wwww);
+				r2.z = _t92.x;
+				float4 _t93 = (r2.zzzz * r2.zzzz);
+				r2.z = _t93.x;
+				float4 _t94 = (r0.wwww * r2.zzzz);
+				r0.w = _t94.x;
+				float4 _t95 = float4(((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)));
+				r2.z = _t95.x;
+				float4 _t96 = rsqrt(r2.zzzz);
+				r2.z = _t96.x;
+				float4 _t97 = (r0.xyzx * r2.zzzz);
+				r0.x = _t97.x;
+				r0.y = _t97.y;
+				r0.z = _t97.z;
+				float4 _t98 = float4(((r4.xyzx.x * r0.xyzx.x) + (r4.xyzx.y * r0.xyzx.y) + (r4.xyzx.z * r0.xyzx.z)), ((r4.xyzx.x * r0.xyzx.x) + (r4.xyzx.y * r0.xyzx.y) + (r4.xyzx.z * r0.xyzx.z)), ((r4.xyzx.x * r0.xyzx.x) + (r4.xyzx.y * r0.xyzx.y) + (r4.xyzx.z * r0.xyzx.z)), ((r4.xyzx.x * r0.xyzx.x) + (r4.xyzx.y * r0.xyzx.y) + (r4.xyzx.z * r0.xyzx.z)));
+				r2.z = _t98.x;
+				float4 _t99 = float4(((r5.xyzx.x * r0.xyzx.x) + (r5.xyzx.y * r0.xyzx.y) + (r5.xyzx.z * r0.xyzx.z)), ((r5.xyzx.x * r0.xyzx.x) + (r5.xyzx.y * r0.xyzx.y) + (r5.xyzx.z * r0.xyzx.z)), ((r5.xyzx.x * r0.xyzx.x) + (r5.xyzx.y * r0.xyzx.y) + (r5.xyzx.z * r0.xyzx.z)), ((r5.xyzx.x * r0.xyzx.x) + (r5.xyzx.y * r0.xyzx.y) + (r5.xyzx.z * r0.xyzx.z)));
+				r0.x = _t99.x;
+				float4 _t100 = max(r0.xxxx, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
+				r0.x = _t100.x;
+				float4 _t101 = log(r0.xxxx);
+				r0.x = _t101.x;
+				float4 _t102 = max(r2.zzzz, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
+				r0.y = _t102.x;
+				float4 _t103 = (r0.yyyy * r0.yyyy);
+				r0.z = _t103.x;
+				float4 _t104 = (r0.yyyy + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.y = _t104.x;
+				float4 _t105 = float4(((r0.zzzz.x * r2.yyyy.x) + (r0.zzzz.y * r2.yyyy.y)), ((r0.zzzz.x * r2.yyyy.x) + (r0.zzzz.y * r2.yyyy.y)), ((r0.zzzz.x * r2.yyyy.x) + (r0.zzzz.y * r2.yyyy.y)), ((r0.zzzz.x * r2.yyyy.x) + (r0.zzzz.y * r2.yyyy.y)));
+				r0.z = _t105.x;
+				float4 _t106 = (r0.zzzz + float4(asfloat(0xbf000000u), asfloat(0xbf000000u), asfloat(0xbf000000u), asfloat(0xbf000000u)));
+				r0.z = _t106.x;
+				float4 _t107 = mad(r0.zzzz, r0.wwww, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.w = _t107.x;
+				float4 _t108 = (r10.xxxx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r2.z = _t108.x;
+				float4 _t109 = (r2.zzzz * r2.zzzz);
+				r2.w = _t109.x;
+				float4 _t110 = (r2.wwww * r2.wwww);
+				r2.w = _t110.x;
+				float4 _t111 = (r2.zzzz * r2.wwww);
+				r2.z = _t111.x;
+				float4 _t112 = mad(r0.zzzz, r2.zzzz, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.z = _t112.x;
+				float4 _t113 = (r0.zzzz * r0.wwww);
+				r0.z = _t113.x;
+				float4 _t114 = (r2.xxxx * r0.zzzz);
+				r0.z = _t114.x;
+				float4 _t115 = (r0.zzzz * r6.xyzx);
+				r4.x = _t115.x;
+				r4.y = _t115.y;
+				r4.z = _t115.z;
+				float4 _t116 = mad(r7.yzyw, r1.xyxw, r4.xyxz);
+				r1.x = _t116.x;
+				r1.y = _t116.y;
+				r1.w = _t116.z;
+				float4 _t117 = mad(r7.xxxx, r1.xyxw, r4.xyxz);
+				r1.x = _t117.x;
+				r1.y = _t117.y;
+				r1.w = _t117.z;
+				float4 _t118 = (r2.yyyy * float4(asfloat(0x3f4c422au), asfloat(0x3f4c422au), asfloat(0x3f4c422au), asfloat(0x3f4c422au)));
+				r0.z = _t118.x;
+				float4 _t119 = mad(r2.yyyy, float4(asfloat(0x3f4c422au), asfloat(0x3f4c422au), asfloat(0x3f4c422au), asfloat(0x3f4c422au)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.w = _t119.x;
+				float4 _t120 = (r2.yyyy * r2.yyyy);
+				r2.y = _t120.x;
+				float4 _t121 = (r2.yyyy * r2.yyyy);
+				r2.y = _t121.x;
+				float4 _t122 = max(r2.yyyy, float4(asfloat(0x38d1b717u), asfloat(0x38d1b717u), asfloat(0x38d1b717u), asfloat(0x38d1b717u)));
+				r2.y = _t122.x;
+				float4 _t123 = (float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x40000000u)) / r2.yyyy);
+				r2.y = _t123.x;
+				float4 _t124 = (r2.yyyy + float4(asfloat(0xc0000000u), asfloat(0xc0000000u), asfloat(0xc0000000u), asfloat(0xc0000000u)));
+				r2.y = _t124.x;
+				float4 _t125 = max(r2.yyyy, float4(asfloat(0x38d1b717u), asfloat(0x38d1b717u), asfloat(0x38d1b717u), asfloat(0x38d1b717u)));
+				r2.y = _t125.x;
+				float4 _t126 = mad(r10.xxxx, r0.wwww, r0.zzzz);
+				r2.z = _t126.x;
+				float4 _t127 = mad(r2.xxxx, r0.wwww, r0.zzzz);
+				r0.z = _t127.x;
+				float4 _t128 = mad(r0.zzzz, r2.zzzz, float4(asfloat(0x3727c5acu), asfloat(0x3727c5acu), asfloat(0x3727c5acu), asfloat(0x3727c5acu)));
+				r0.z = _t128.x;
+				float4 _t129 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r0.zzzz);
+				r0.z = _t129.x;
+				float4 _t130 = (r0.xxxx * r2.yyyy);
+				r0.x = _t130.x;
+				float4 _t131 = (r2.yyyy + float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x40000000u)));
+				r0.w = _t131.x;
+				float4 _t132 = (r0.zzzw * float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x3e800000u), asfloat(0x3e22f983u)));
+				r0.z = _t132.x;
+				r0.w = _t132.y;
+				float4 _t133 = exp(r0.xxxx);
+				r0.x = _t133.x;
+				float4 _t134 = (r0.wwww * r0.xxxx);
+				r0.x = _t134.x;
+				float4 _t135 = (r0.xxxx * r0.zzzz);
+				r0.x = _t135.x;
+				float4 _t136 = (r0.xxxx * float4(asfloat(0x3da2f983u), asfloat(0x3da2f983u), asfloat(0x3da2f983u), asfloat(0x3da2f983u)));
+				r0.x = _t136.x;
+				float4 _t137 = (r2.xxxx * r0.xxxx);
+				r0.x = _t137.x;
+				float4 _t138 = max(r0.xxxx, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
+				r0.x = _t138.x;
+				float4 _t139 = _movc(r1.zzzz, float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u)), r0.xxxx);
+				r0.x = _t139.x;
+				float4 _t140 = (r3.xxyz * r0.xxxx);
+				r0.x = _t140.x;
+				r0.z = _t140.y;
+				r0.w = _t140.z;
+				float4 _t141 = (r0.yyyy * r0.yyyy);
+				r1.z = _t141.x;
+				float4 _t142 = (r1.zzzz * r1.zzzz);
+				r1.z = _t142.x;
+				float4 _t143 = (r0.yyyy * r1.zzzz);
+				r0.y = _t143.x;
+				float4 _t144 = (r12.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
+				r2.x = _t144.x;
+				r2.y = _t144.y;
+				r2.z = _t144.z;
+				float4 _t145 = mad(r2.xyzx, r0.yyyy, r12.xyzx);
+				r2.x = _t145.x;
+				r2.y = _t145.y;
+				r2.z = _t145.z;
+				float4 _t146 = mad(r0.xzwx, r2.xyzx, r1.xywx);
+				r0.x = _t146.x;
+				r0.y = _t146.y;
+				r0.z = _t146.z;
+				float4 _t147 = float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u));
+				r0.w = _t147.x;
+				o0 = exp(r0);
+				_retFlag = true; break;
+				} while (false);
+				return o0;
 			}
-
-			ENDHLSL
+			ENDCG
+		}
+		Pass {
+			Cull Off
+			ZTest Always
+			ZWrite Off
+			Lighting Off
+			Blend Off
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			#pragma target 3.5
+			sampler2D _LightBuffer;
+			#define _T0 _LightBuffer
+			struct v2f {
+				float4 pos : SV_POSITION;
+				float4 o1 : TEXCOORD0;
+			};
+			struct v_in {
+				float4 f0 : POSITION;
+				float4 f1 : TEXCOORD0;
+			};
+			struct p_in {
+				float4 pos : SV_POSITION;
+				float4 p1 : TEXCOORD0;
+			};
+			v2f vert(v_in input) {
+				bool _retFlag = false;
+				float4 v0 = float4(0,0,0,0);
+				float4 v1 = float4(0,0,0,0);
+				float4 r0 = float4(0,0,0,0);
+				float4 r1 = float4(0,0,0,0);
+				float4 r2 = float4(0,0,0,0);
+				float4 r3 = float4(0,0,0,0);
+				float4 o0 = float4(0,0,0,0);
+				float4 o1 = float4(0,0,0,0);
+				float oDepth = 0;
+				float4 cb0[4];
+				float4 cb1[21];
+				v0 = input.f0;
+				v1 = input.f1;
+				    cb0[0] = float4(0,0,0,0);
+				    cb0[1] = float4(0,0,0,0);
+				    cb0[2] = float4(0,0,0,0);
+				    cb0[3] = float4(0,0,0,0);
+				    cb0[0] = colOf(unity_ObjectToWorld, 0);
+				    cb0[1] = colOf(unity_ObjectToWorld, 1);
+				    cb0[2] = colOf(unity_ObjectToWorld, 2);
+				    cb0[3] = colOf(unity_ObjectToWorld, 3);
+				    cb1[0] = float4(0,0,0,0);
+				    cb1[1] = float4(0,0,0,0);
+				    cb1[2] = float4(0,0,0,0);
+				    cb1[3] = float4(0,0,0,0);
+				    cb1[4] = float4(0,0,0,0);
+				    cb1[5] = float4(0,0,0,0);
+				    cb1[6] = float4(0,0,0,0);
+				    cb1[7] = float4(0,0,0,0);
+				    cb1[8] = float4(0,0,0,0);
+				    cb1[9] = float4(0,0,0,0);
+				    cb1[10] = float4(0,0,0,0);
+				    cb1[11] = float4(0,0,0,0);
+				    cb1[12] = float4(0,0,0,0);
+				    cb1[13] = float4(0,0,0,0);
+				    cb1[14] = float4(0,0,0,0);
+				    cb1[15] = float4(0,0,0,0);
+				    cb1[16] = float4(0,0,0,0);
+				    cb1[17] = float4(0,0,0,0);
+				    cb1[18] = float4(0,0,0,0);
+				    cb1[19] = float4(0,0,0,0);
+				    cb1[20] = float4(0,0,0,0);
+				    cb1[17] = colOf(unity_MatrixVP, 0);
+				    cb1[18] = colOf(unity_MatrixVP, 1);
+				    cb1[19] = colOf(unity_MatrixVP, 2);
+				    cb1[20] = colOf(unity_MatrixVP, 3);
+				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[4] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[5] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[6] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[7] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[8] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[9] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[10] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[11] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[12] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[13] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[14] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[15] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[16] = float4(0.0, 0.0, 0.0, 0.0);
+				do {
+				r0 = (v0.yyyy * cb0[1]);
+				r0 = mad(cb0[0], v0.xxxx, r0);
+				r0 = mad(cb0[2], v0.zzzz, r0);
+				r0 = (r0 + cb0[3]);
+				r1 = (r0.yyyy * cb1[18]);
+				r1 = mad(cb1[17], r0.xxxx, r1);
+				r1 = mad(cb1[19], r0.zzzz, r1);
+				o0 = mad(cb1[20], r0.wwww, r1);
+				float4 _t0 = v1.xyxx;
+				o1.x = _t0.x;
+				o1.y = _t0.y;
+				_retFlag = true; break;
+				} while (false);
+				v2f o;
+				o.pos = o0;
+				o.o1 = o1;
+				return o;
+			}
+			float4 frag(p_in input) {
+				bool _retFlag = false;
+				float4 v0 = float4(0,0,0,0);
+				float4 v1 = float4(0,0,0,0);
+				float4 r0 = float4(0,0,0,0);
+				float4 r1 = float4(0,0,0,0);
+				float4 r2 = float4(0,0,0,0);
+				float4 r3 = float4(0,0,0,0);
+				float4 o0 = float4(0,0,0,0);
+				float oDepth = 0;
+				float4 cb0[4];
+				float4 cb1[21];
+				v0 = input.pos;
+				v1 = input.p1;
+				do {
+				r0 = tex2D(_T0, (v1.xyxx).xy);
+				r0 = log(r0);
+				o0 = r0;
+				_retFlag = true; break;
+				} while (false);
+				return o0;
+			}
+			ENDCG
 		}
 	}
+	Fallback Off
 }

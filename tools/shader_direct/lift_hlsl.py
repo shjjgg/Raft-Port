@@ -57,6 +57,15 @@ class Lifter:
 
     # ---------- 读取 ----------
     def sx(self, op):
+        expr = self._sx_raw(op)
+        if isinstance(expr, str) and (len(expr) > 160 or expr.count("(") > 16):
+            t = "_sx%d" % self.tmp
+            self.tmp += 1
+            self.lines.append("float4 %s = %s;" % (t, expr))
+            return t
+        return expr
+
+    def _sx_raw(self, op):
         if op.kind == "imm":
             raw = op.raw
             vals = ["asfloat(0x%08xu)" % r for r in raw]
@@ -75,10 +84,28 @@ class Lifter:
             return "icb[%d]" % idx
         if op.kind == "null" or op.base in (None, "null"):
             return "float4(0,0,0,0)"
-        if op.base.startswith("cb"):
+        s = op.sel4
+        if op.base.startswith("cb") and "[" in op.base:
             slot = int(op.base[2:].split("[")[0])
-            reg = int(op.base.split("[")[1].rstrip("]"))
-            self.cb_max[slot] = max(self.cb_max.get(slot, 0), reg + 1)
+            inner = op.base.split("[", 1)[1][:-1]
+            if inner.isdigit():
+                reg = int(inner)
+                self.cb_max[slot] = max(self.cb_max.get(slot, 0), reg + 1)
+            else:
+                self.cb_max[slot] = max(self.cb_max.get(slot, 0), 48)
+                # 动态 cb 下标：计算 HLSL 整数下标表达式
+                import re as _re
+                parts = inner.split("+")
+                expr_parts = []
+                for pp in parts:
+                    pp = pp.strip()
+                    if pp.isdigit() or (pp.startswith("-") and pp[1:].isdigit()):
+                        expr_parts.append(pp)
+                    else:
+                        swz = pp.split(".")[1] if "." in pp else "x"
+                        expr_parts.append("(int)(%s.%s)" % (pp.split(".")[0], swz[0]))
+                dyn = "cb%d[%s]" % (slot, "+".join(expr_parts))
+                return "%s.%s" % (dyn, s) if s != "xyzw" else dyn
         if op.base.startswith("t") and op.base[1:].isdigit():
             self.tex.add(int(op.base[1:]))
         s = op.sel4
@@ -113,6 +140,8 @@ class Lifter:
         return out
 
     def assign(self, dst, expr):
+        if dst.base in (None, "null") or (dst.text and dst.text.startswith("null")):
+            return
         w = self.wlanes(dst)
         if dst.base == "oDepth":
             self.lines.append("oDepth = (%s).x;" % expr)
@@ -253,8 +282,32 @@ class Lifter:
                 self.tmp += 1
                 self.lines.append("float %s_s, %s_c;" % (t, t))
                 self.lines.append("sincos((%s).%s, %s_s, %s_c);" % (s, COMP[lane], t, t))
-                self.lines.append("%s.%s = %s_s;" % (d0.base, ch, t))
-                self.lines.append("%s.%s = %s_c;" % (d1.base, ch1, t))
+                if d0.base not in (None, "null") and not str(d0.text).startswith("null"):
+                    self.lines.append("%s.%s = %s_s;" % (d0.base, ch, t))
+                if d1.base not in (None, "null") and not str(d1.text).startswith("null"):
+                    self.lines.append("%s.%s = %s_c;" % (d1.base, ch1, t))
+            return
+        if name in ("deriv_rtx", "ddx"):
+            self.assign(ops[0], "ddx(%s)" % self.sx(ops[1]))
+            return
+        if name in ("deriv_rty", "ddy"):
+            self.assign(ops[0], "ddy(%s)" % self.sx(ops[1]))
+            return
+        if name in ("deriv_rtx_coarse", "ddx_coarse"):
+            self.assign(ops[0], "ddx(%s)" % self.sx(ops[1]))
+            return
+        if name in ("sample_c_lz", "sample_c"):
+            res = ops[2].base if ops[2].base else "t0"
+            ti = int(res[1:]) if res[1:].isdigit() else 0
+            self.tex.add(ti)
+            self.assign(ops[0], "tex2D(_T%d, (%s).xy)" % (ti, self.sx(ops[1])))
+            return
+        if name == "ishl":
+            a, b = self.ix(ops[1]), self.ix(ops[2])
+            self.assign(ops[0], "_fromI(_toI(%s) << (_toI(%s) & 31))" % (a, b))
+            return
+        if name == "ftou":
+            self.assign(ops[0], "_fromI(max(_toI(%s), 0))" % self.sx(ops[1]))
             return
         if name in ("sample", "sample_l", "sample_b", "sample_d"):
             res = ops[2].base

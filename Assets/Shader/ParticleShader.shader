@@ -13,56 +13,281 @@ Shader "ParticleShader" {
 		_MultiplyByLightColor ("MultiplyByLightColor", Range(0, 1)) = 0
 		[HideInInspector] _texcoord ("", 2D) = "white" {}
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType"="Opaque" }
-		LOD 200
+	SubShader {
+		Tags { "RenderType"="Transparent" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" }
+		LOD 100
+		CGINCLUDE
+			#include "UnityCG.cginc"
+			float4 colOf(float4x4 m, int c) { return float4(m[0][c], m[1][c], m[2][c], m[3][c]); }
 
-		Pass
-		{
-			HLSLPROGRAM
+float4 _bitand(float4 a, float4 b){ return asfloat(asuint(a) & asuint(b)); }
+float4 _bitor(float4 a, float4 b){ return asfloat(asuint(a) | asuint(b)); }
+float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
+float4 _bitnot(float4 a){ return asfloat(~asuint(a)); }
+int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
+float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
+float4 _cmplt(float4 a, float4 b){ return asfloat((int4)(a.x<b.x?-1:0, a.y<b.y?-1:0, a.z<b.z?-1:0, a.w<b.w?-1:0)); }
+float4 _cmpge(float4 a, float4 b){ return asfloat((int4)(a.x>=b.x?-1:0, a.y>=b.y?-1:0, a.z>=b.z?-1:0, a.w>=b.w?-1:0)); }
+float4 _cmpgt(float4 a, float4 b){ return asfloat((int4)(a.x>b.x?-1:0, a.y>b.y?-1:0, a.z>b.z?-1:0, a.w>b.w?-1:0)); }
+float4 _cmple(float4 a, float4 b){ return asfloat((int4)(a.x<=b.x?-1:0, a.y<=b.y?-1:0, a.z<=b.z?-1:0, a.w<=b.w?-1:0)); }
+float4 _cmpeq(float4 a, float4 b){ return asfloat((int4)(a.x==b.x?-1:0, a.y==b.y?-1:0, a.z==b.z?-1:0, a.w==b.w?-1:0)); }
+float4 _cmpne(float4 a, float4 b){ return asfloat((int4)(a.x!=b.x?-1:0, a.y!=b.y?-1:0, a.z!=b.z?-1:0, a.w!=b.w?-1:0)); }
+float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x<y.x?-1:0, x.y<y.y?-1:0, x.z<y.z?-1:0, x.w<y.w?-1:0)); }
+float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x>=y.x?-1:0, x.y>=y.y?-1:0, x.z>=y.z?-1:0, x.w>=y.w?-1:0)); }
+float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x==y.x?-1:0, x.y==y.y?-1:0, x.z==y.z?-1:0, x.w==y.w?-1:0)); }
+float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return asfloat((int4)(x.x!=y.x?-1:0, x.y!=y.y?-1:0, x.z!=y.z?-1:0, x.w!=y.w?-1:0)); }
+float4 _frc(float4 a){ return frac(a); }
+float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
+
+		ENDCG
+		Pass {
+			Cull Off
+			ZTest LEqual
+			ZWrite Off
+			Lighting Off
+			Blend SrcAlpha OneMinusSrcAlpha
+			ColorMask RGB
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
+			#pragma target 3.5
+			sampler2D _UnboundT0;
+			#define _T0 _UnboundT0
+			float LightMultiply;
+			float _Falloff;
+			float _MultiplyByLightColor;
+			float _TransitionDistance;
+			float _UseGlobalLight;
 			float4 _MainTex_ST;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-				float2 uv : TEXCOORD0;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float2 uv : TEXCOORD0;
+			float4 _TintColor;
+			struct v2f {
 				float4 pos : SV_POSITION;
+				float4 o1 : COLOR;
+				float4 o2 : TEXCOORD0;
+				float4 o3 : TEXCOORD3;
 			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.uv = (input.uv.xy * _MainTex_ST.xy) + _MainTex_ST.zw;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
-			}
-
-			Texture2D<float4> _MainTex;
-			SamplerState sampler_MainTex;
-
-			struct Fragment_Stage_Input
-			{
-				float2 uv : TEXCOORD0;
+			struct v_in {
+				float4 f0 : POSITION;
+				float4 f1 : COLOR;
+				float4 f2 : TEXCOORD0;
 			};
-
-			float4 frag(Fragment_Stage_Input input) : SV_TARGET
-			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy);
+			struct p_in {
+				float4 pos : SV_POSITION;
+				float4 p1 : COLOR;
+				float4 p2 : TEXCOORD0;
+				float4 p3 : TEXCOORD3;
+			};
+			v2f vert(v_in input) {
+				bool _retFlag = false;
+				float4 v0 = float4(0,0,0,0);
+				float4 v1 = float4(0,0,0,0);
+				float4 v2 = float4(0,0,0,0);
+				float4 v3 = float4(0,0,0,0);
+				float4 r0 = float4(0,0,0,0);
+				float4 r1 = float4(0,0,0,0);
+				float4 r2 = float4(0,0,0,0);
+				float4 r3 = float4(0,0,0,0);
+				float4 o0 = float4(0,0,0,0);
+				float4 o1 = float4(0,0,0,0);
+				float4 o2 = float4(0,0,0,0);
+				float4 o3 = float4(0,0,0,0);
+				float oDepth = 0;
+				float4 cb0[9];
+				float4 cb1[21];
+				v0 = input.f0;
+				v1 = input.f1;
+				v2 = input.f2;
+				    cb0[0] = float4(0,0,0,0);
+				    cb0[1] = float4(0,0,0,0);
+				    cb0[2] = float4(0,0,0,0);
+				    cb0[3] = float4(0,0,0,0);
+				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[0] = float4(0,0,0,0);
+				    cb1[1] = float4(0,0,0,0);
+				    cb1[2] = float4(0,0,0,0);
+				    cb1[3] = float4(0,0,0,0);
+				    cb1[4] = float4(0,0,0,0);
+				    cb1[5] = float4(0,0,0,0);
+				    cb1[6] = float4(0,0,0,0);
+				    cb1[7] = float4(0,0,0,0);
+				    cb1[8] = float4(0,0,0,0);
+				    cb1[9] = float4(0,0,0,0);
+				    cb1[10] = float4(0,0,0,0);
+				    cb1[11] = float4(0,0,0,0);
+				    cb1[12] = float4(0,0,0,0);
+				    cb1[13] = float4(0,0,0,0);
+				    cb1[14] = float4(0,0,0,0);
+				    cb1[15] = float4(0,0,0,0);
+				    cb1[16] = float4(0,0,0,0);
+				    cb1[17] = float4(0,0,0,0);
+				    cb1[18] = float4(0,0,0,0);
+				    cb1[19] = float4(0,0,0,0);
+				    cb1[20] = float4(0,0,0,0);
+				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[4] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[5] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[6] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[7] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[8] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[9] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[10] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[11] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[12] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[13] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[14] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[15] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[16] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[17] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[18] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[19] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[20] = float4(0.0, 0.0, 0.0, 0.0);
+				do {
+				r0 = (v0.yyyy * cb0[1]);
+				r0 = mad(cb0[0], v0.xxxx, r0);
+				r0 = mad(cb0[2], v0.zzzz, r0);
+				r0 = (r0 + cb0[3]);
+				r1 = (r0.yyyy * cb1[18]);
+				r1 = mad(cb1[17], r0.xxxx, r1);
+				r1 = mad(cb1[19], r0.zzzz, r1);
+				o0 = mad(cb1[20], r0.wwww, r1);
+				o1 = v1;
+				o2 = v2;
+				float4 _t0 = (v0.yyyy * cb0[1].xyzx);
+				r0.x = _t0.x;
+				r0.y = _t0.y;
+				r0.z = _t0.z;
+				float4 _t1 = mad(cb0[0].xyzx, v0.xxxx, r0.xyzx);
+				r0.x = _t1.x;
+				r0.y = _t1.y;
+				r0.z = _t1.z;
+				float4 _t2 = mad(cb0[2].xyzx, v0.zzzz, r0.xyzx);
+				r0.x = _t2.x;
+				r0.y = _t2.y;
+				r0.z = _t2.z;
+				float4 _t3 = mad(cb0[3].xyzx, v0.wwww, r0.xyzx);
+				o3.x = _t3.x;
+				o3.y = _t3.y;
+				o3.z = _t3.z;
+				float4 _t4 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
+				o3.w = _t4.x;
+				_retFlag = true; break;
+				} while (false);
+				v2f o;
+				o.pos = o0;
+				o.o1 = o1;
+				o.o2 = o2;
+				o.o3 = o3;
+				return o;
 			}
-
-			ENDHLSL
+			float4 frag(p_in input) {
+				bool _retFlag = false;
+				float4 v0 = float4(0,0,0,0);
+				float4 v1 = float4(0,0,0,0);
+				float4 v2 = float4(0,0,0,0);
+				float4 v3 = float4(0,0,0,0);
+				float4 r0 = float4(0,0,0,0);
+				float4 r1 = float4(0,0,0,0);
+				float4 r2 = float4(0,0,0,0);
+				float4 r3 = float4(0,0,0,0);
+				float4 o0 = float4(0,0,0,0);
+				float oDepth = 0;
+				float4 cb0[9];
+				float4 cb1[21];
+				v0 = input.pos;
+				v1 = input.p1;
+				v2 = input.p2;
+				v3 = input.p3;
+				    cb0[0] = float4(0,0,0,0);
+				    cb0[1] = float4(0,0,0,0);
+				    cb0[2] = float4(0,0,0,0);
+				    cb0[3] = float4(0,0,0,0);
+				    cb0[4] = float4(0,0,0,0);
+				    cb0[5] = float4(0,0,0,0);
+				    cb0[6] = float4(0,0,0,0);
+				    cb0[7] = float4(0,0,0,0);
+				    cb0[8] = float4(0,0,0,0);
+				    cb0[0] = float4(_LightColor0.x, _LightColor0.y, _LightColor0.z, _LightColor0.w);
+				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb0[4] = float4(_TintColor.x, _TintColor.y, _TintColor.z, _TintColor.w);
+				    cb0[5] = float4(_MainTex_ST.x, _MainTex_ST.y, _MainTex_ST.z, _MainTex_ST.w);
+				    cb0[6] = float4(0.0, 0.0, 0.0, _TransitionDistance);
+				    cb0[7] = float4(_Falloff, LightMultiply, _UseGlobalLight, 0.0);
+				    cb0[8] = float4(_MultiplyByLightColor, 0.0, 0.0, 0.0);
+				    cb1[0] = float4(0,0,0,0);
+				    cb1[1] = float4(0,0,0,0);
+				    cb1[2] = float4(0,0,0,0);
+				    cb1[3] = float4(0,0,0,0);
+				    cb1[4] = float4(0,0,0,0);
+				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
+				    cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+				do {
+				float4 _t0 = (v3.xyzx + cb1[4].xyzx);
+				r0.x = _t0.x;
+				r0.y = _t0.y;
+				r0.z = _t0.z;
+				float4 _t1 = float4(((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)));
+				r0.x = _t1.x;
+				float4 _t2 = sqrt(r0.xxxx);
+				r0.x = _t2.x;
+				float4 _t3 = (r0.xxxx / cb0[6].wwww);
+				r0.x = _t3.x;
+				float4 _t4 = log(r0.xxxx);
+				r0.x = _t4.x;
+				float4 _t5 = (r0.xxxx * cb0[7].xxxx);
+				r0.x = _t5.x;
+				float4 _t6 = exp(r0.xxxx);
+				r0.x = _t6.x;
+				float4 _t7 = min(r0.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.x = _t7.x;
+				float4 _t8 = (r0.xxxx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.x = _t8.x;
+				float4 _t9 = (cb0[0].yyyy + cb0[0].xxxx);
+				r0.y = _t9.x;
+				float4 _t10 = (r0.yyyy + cb0[0].zzzz);
+				r0.y = _t10.x;
+				float4 _t11 = (r0.yyyy * float4(asfloat(0x3eaaaaabu), asfloat(0x3eaaaaabu), asfloat(0x3eaaaaabu), asfloat(0x3eaaaaabu)));
+				r0.y = _t11.x;
+				float4 _t12 = max(r0.yyyy, cb0[6].yyyy);
+				r0.y = _t12.x;
+				float4 _t13 = min(r0.yyyy, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.y = _t13.x;
+				float4 _t14 = (r0.yyyy * cb0[6].zzzz);
+				r0.y = _t14.x;
+				float4 _t15 = mad(v2.xxxy, cb0[5].xxxy, cb0[5].zzzw);
+				r0.z = _t15.x;
+				r0.w = _t15.y;
+				r1 = tex2D(_T0, (r0.zwzz).xy);
+				float4 _t16 = (r0.yyyy * r1.wwww);
+				r0.y = _t16.x;
+				float4 _t17 = (r0.xxxx * r0.yyyy);
+				r0.x = _t17.x;
+				float4 _t18 = (cb0[7].yyyy + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
+				r0.y = _t18.x;
+				float4 _t19 = mad(cb0[7].zzzz, r0.yyyy, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
+				r0.y = _t19.x;
+				float4 _t20 = (r0.yyyy * r0.xxxx);
+				r1.w = _t20.x;
+				r0 = (r1 * v1);
+				r0 = (r0 * cb0[4]);
+				r1 = mad(cb0[0], r0, r0);
+				o0 = mad(cb0[8].xxxx, r1, r0);
+				_retFlag = true; break;
+				} while (false);
+				return o0;
+			}
+			ENDCG
 		}
 	}
-	//CustomEditor "ASEMaterialInspector"
+	Fallback Off
 }
