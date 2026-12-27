@@ -54,9 +54,9 @@ jobs:
           set -e
           mkdir -p /tmp/fullassets
           gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
-            -p 'full_assets_clean.tar.gz.part_*' -D /tmp/fullassets
+            -p 'full_clean_300m.part_*' -D /tmp/fullassets
           ls -lh /tmp/fullassets
-          cat /tmp/fullassets/full_assets_clean.tar.gz.part_* | tar -xzpf - -C .
+          cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
           rm -rf /tmp/fullassets
           # 确保仓库直译/补丁 shader 不被覆盖
           git checkout -- Assets/Resources/shaders Assets/Shader || true
