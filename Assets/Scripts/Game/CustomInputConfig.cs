@@ -96,7 +96,7 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 		{
 			return action.WasPressedThisFrame();
 		}
-		return Input.GetKeyDown(key);
+		return Input.GetKeyDown(key) || RaftPort.TouchInputState.KeyDown(key);
 	}
 
 	public bool WasReleasedThisFrame(InputAction action, string key)
@@ -123,7 +123,7 @@ public class CustomInputConfig : SimpleMonoBehaviourSingleton<CustomInputConfig>
 		{
 			return action.IsPressed();
 		}
-		return Input.GetKey(key);
+		return Input.GetKey(key) || RaftPort.TouchInputState.KeyHeld(key);
 	}
 
 	public float GetXAxis(InputAction action, string key)

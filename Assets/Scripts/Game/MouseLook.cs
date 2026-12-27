@@ -105,7 +105,7 @@ public class MouseLook : MonoBehaviour
 		}
 		else
 		{
-			vector2 = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
+			vector2 = new Vector2(Input.GetAxis("Mouse X") + RaftPort.TouchInputState.ConsumeLookX(), Input.GetAxis("Mouse Y") + RaftPort.TouchInputState.ConsumeLookY());
 		}
 		if (axes == RotationAxes.MouseX)
 		{

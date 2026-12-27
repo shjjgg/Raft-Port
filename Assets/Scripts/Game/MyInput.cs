@@ -13,6 +13,10 @@ public class MyInput : MonoBehaviour
 		{
 			return false;
 		}
+		if (RaftPort.TouchInputState.GetButtonDown(identifier))
+		{
+			return true;
+		}
 		Keybind keybind = IdentifierToKeybind(identifier);
 		if (keybind == null)
 		{
@@ -34,6 +38,10 @@ public class MyInput : MonoBehaviour
 		if (!CanGetInput)
 		{
 			return false;
+		}
+		if (RaftPort.TouchInputState.GetButtonUp(identifier))
+		{
+			return true;
 		}
 		Keybind keybind = IdentifierToKeybind(identifier);
 		if (keybind == null)
@@ -57,6 +65,10 @@ public class MyInput : MonoBehaviour
 		{
 			return false;
 		}
+		if (RaftPort.TouchInputState.GetButton(identifier))
+		{
+			return true;
+		}
 		Keybind keybind = IdentifierToKeybind(identifier);
 		if (keybind == null)
 		{
@@ -78,6 +90,11 @@ public class MyInput : MonoBehaviour
 		if (!CanGetInput)
 		{
 			return 0f;
+		}
+		float tAxis = RaftPort.TouchInputState.GetAxis(identifier);
+		if (Mathf.Abs(tAxis) > 0.001f)
+		{
+			return tAxis;
 		}
 		Keybind keybind = IdentifierToKeybind(identifier);
 		if (keybind == null)
