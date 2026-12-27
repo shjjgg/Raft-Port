@@ -298,3 +298,9 @@
   1. `GraphicsSettingsBox.ApplyCurrentResolutionAndFullscreenMode()` 在 `UNITY_ANDROID && !UNITY_EDITOR` 下直接 return，不再 SetResolution（下拉值还原仍保留，仅跳过表面重设）。
   2. DIAG 快照补 `orient=<enum>` 与 `curRes=w×h`，区分「方向枚举」与「表面尺寸」。
 - P5 资产审计（已记录，非本轮阻塞）：core_v1 暂存集比 arproj 少 291 个 prefab（GameObject 目录）；6 个 `Character_*.prefab` 在内，导致 Resources/so_character 里 SO 的 `modelPrefab` 断连（"Can't find sprite from soCharacter"）。菜单角色预览/换装需要把这些 prefab（含 mesh/animator/material 依赖）纳入 bundle 闭包或 APK Resources。
+
+### P4.3.6（2026-12-27，commit 待定）— 日志瘦身
+依据 raft6 字节占比：36KB 单会话里 26.5KB（73%）是无前缀的堆栈行（C# 帧 + libunity/libil2cpp 原生地址帧）。
+- 每次启动把上一次 raft.log 转 raft.prev.log（单份备份），当前会话从干净文件开始，不再跨运行累积。
+- 堆栈清洗：丢弃 `#0 0x… *.so` 原生地址帧，最多保留 3 个托管帧，上限 1200 字符。
+- P5 占位 shader / 计算着色器类报错（Invalid pass / kernelIndex / Unknown material / UltimateWater / BilateralBlur / VolumetricLight 等）首现消息记一条，不带堆栈。

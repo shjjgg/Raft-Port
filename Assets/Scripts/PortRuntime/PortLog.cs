@@ -19,7 +19,8 @@ namespace RaftPort
     {
         const string Tag = "RaftPort";
         const int MaxConditionChars = 4000;
-        const int MaxStackChars = 3000;
+        const int MaxStackChars = 1200;
+        const int MaxManagedFrames = 3;
         static string _path;
         static bool _inited;
         static bool _hooked;
@@ -39,7 +40,9 @@ namespace RaftPort
                 _path = Path.Combine(dir, "raft.log");
                 try
                 {
-                    if (File.Exists(_path) && new FileInfo(_path).Length > 4 * 1024 * 1024)
+                    // P4.3.6: 每次启动把上一次运行的日志转成 raft.prev.log（单份备份），
+                    // 避免多次运行累积；当前会话从干净文件开始。
+                    if (File.Exists(_path))
                     {
                         string prev = Path.Combine(dir, "raft.prev.log");
                         if (File.Exists(prev)) File.Delete(prev);
@@ -73,6 +76,44 @@ namespace RaftPort
         static readonly Dictionary<string, int> _lastMs = new Dictionary<string, int>();
         static readonly Dictionary<string, int> _foldCount = new Dictionary<string, int>();
         const int SameLogIntervalMs = 5000; // 相同消息 2 秒内只记 1 条，其余折叠计数（防刷屏写爆日志/卡顿）
+
+        // P5 占位 shader / 计算着色器类报错：首现消息即可，不带堆栈（堆栈几乎全是原生 so 地址帧）。
+        static readonly string[] ShaderMarkers =
+        {
+            "Invalid pass number", "kernelIndex", "RenderingCommandBuffer", "Unknown material",
+            "subshader", "UltimateWater", "BilateralBlur", "VolumetricLight", "Spectrum",
+            "Foam/Global", "Depth Copy", "Subsurface", "Water Spectrum",
+        };
+
+        static bool IsShaderIssue(string condition)
+        {
+            if (string.IsNullOrEmpty(condition)) return false;
+            foreach (var m in ShaderMarkers)
+            {
+                if (condition.IndexOf(m, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            }
+            return false;
+        }
+
+        static string SanitizeStack(string condition, string stack)
+        {
+            if (string.IsNullOrEmpty(stack)) return string.Empty;
+            if (IsShaderIssue(condition)) return string.Empty;
+            var kept = new List<string>();
+            int frames = 0;
+            foreach (var raw in stack.Split('\n'))
+            {
+                string ln = raw.Trim();
+                if (ln.Length == 0) continue;
+                if (ln.StartsWith("#") && ln.Contains("0x")) continue; // 原生 so 地址帧
+                if (ln.Contains(".so")) continue;
+                kept.Add(ln);
+                if (++frames >= MaxManagedFrames) break;
+            }
+            string s = string.Join("\n", kept);
+            if (s.Length > MaxStackChars) s = s.Substring(0, MaxStackChars) + "…(truncated)";
+            return s;
+        }
 
         static void OnUnityLog(string condition, string stackTrace, LogType type)
         {
@@ -123,8 +164,7 @@ namespace RaftPort
                 }
                 string c = c0;
                 if (c.Length > MaxConditionChars) c = c.Substring(0, MaxConditionChars) + "…(truncated)";
-                string s = stackTrace ?? string.Empty;
-                if (s.Length > MaxStackChars) s = s.Substring(0, MaxStackChars) + "…(truncated)";
+                string s = SanitizeStack(c0, stackTrace ?? string.Empty);
                 string suffix = folded > 0 ? " (同类消息折叠了 " + folded + " 次)" : string.Empty;
                 Append(lvl, prio, c + suffix + (s.Length > 0 ? "\n" + s : string.Empty));
             }
