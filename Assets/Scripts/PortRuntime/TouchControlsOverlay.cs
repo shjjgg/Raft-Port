@@ -74,6 +74,10 @@ namespace RaftPort
         int _lookFinger = -1;
         Vector2 _lookLastPos;
         int _hotbarFinger = -1;
+        readonly HashSet<int> _uiTapFingers = new HashSet<int>();
+        Hotbar _cachedHotbar;
+        float _nextHotbarFind;
+        readonly List<KeyValuePair<int, Rect>> _hotbarRects = new List<KeyValuePair<int, Rect>>();
         Btn _hotbarCurrent;
 
         Keyboard _vKeyboard;
@@ -457,11 +461,7 @@ namespace RaftPort
             MakeBtn(null, "drop", new Vector2(tx + 4 * gap, ty), new Vector2(90, 90), "Drop", 0, null, true, KeyCode.None, false, true);
             MakeBtn(null, "run", new Vector2(tx + 5 * gap, ty), new Vector2(90, 90), "AutoRun", 5, null, true, KeyCode.None, true, true);
 
-            // 底部快捷栏 1-8（位于原版物品图标正上方，避免遮挡原版格子图标）
-            for (int i = 0; i < 8; i++)
-            {
-                MakeBtn((i + 1).ToString(), null, new Vector2(690 + i * 78f, 128), new Vector2(70, 52), "Hotbar" + i, 7, null, true, KeyCode.None, false, true);
-            }
+            // 快捷栏直接复用游戏原版 10 格 Hotbar：手指直接点原版物品槽切格，不再自绘遮挡
 
             // 常驻顶角按钮：左上收起、右上聊天气泡、右上暂停双竖条
             _hideBtn = MakeBtn("HIDE", null, new Vector2(98, 1022), new Vector2(116, 58), null, 4, null, false, KeyCode.None, false, true);
@@ -509,6 +509,7 @@ namespace RaftPort
             if (_joyFinger >= 0 && !active.Contains(_joyFinger)) { _joyFinger = -1; _joyAxis = Vector2.zero; _joyFloating = false; }
             if (_lookFinger >= 0 && !active.Contains(_lookFinger)) _lookFinger = -1;
             if (_hotbarFinger >= 0 && !active.Contains(_hotbarFinger)) { _hotbarFinger = -1; SetHotbarVisual(null); }
+            _uiTapFingers.RemoveWhere(fid => !active.Contains(fid));
             foreach (var b in _allBtns)
             {
                 if (b.fingerId >= 0 && (!active.Contains(b.fingerId) || (menuOpen && !b.pinned)))
@@ -573,6 +574,24 @@ namespace RaftPort
                 if (hitPinned) continue;
 
                 if (menuOpen) continue; // 菜单期间其余触摸交还原版 UI（系统模拟鼠标已开启）
+
+                // 已命中原版快捷栏的手指全程占用，避免后续帧滑出格子触发转视角
+                if (_uiTapFingers.Contains(t.fingerId))
+                {
+                    if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) _uiTapFingers.Remove(t.fingerId);
+                    continue;
+                }
+                // 直接点击原版快捷栏图标切格（走原版 Hotbar0..Hotbar9 路径）
+                if (t.phase == TouchPhase.Began)
+                {
+                    int hIdx = HitOriginalHotbar(p);
+                    if (hIdx >= 0)
+                    {
+                        _uiTapFingers.Add(t.fingerId);
+                        TouchInputState.PulseId("Hotbar" + hIdx, 0.14f);
+                        continue;
+                    }
+                }
 
                 // 可折叠游戏按钮命中
                 bool hitBtn = false;
@@ -706,6 +725,48 @@ namespace RaftPort
             }
             Vector2 ancTarget = new Vector2(210 + insetLeft, 210 + insetBottom);
             _joyAnchor.anchoredPosition = ancTarget;
+        }
+
+        int HitOriginalHotbar(Vector2 screenPos)
+        {
+            try
+            {
+                if (_cachedHotbar == null || Time.unscaledTime >= _nextHotbarFind)
+                {
+                    _nextHotbarFind = Time.unscaledTime + 2f;
+                    if (_cachedHotbar == null) _cachedHotbar = Object.FindObjectOfType<Hotbar>();
+                }
+                if (_cachedHotbar == null || !_cachedHotbar.isActiveAndEnabled) return -1;
+
+                Slot[] slots = _cachedHotbar.GetComponentsInChildren<Slot>(false);
+                _hotbarRects.Clear();
+                foreach (var sl in slots)
+                {
+                    if (sl == null || !sl.gameObject.activeInHierarchy) continue;
+                    if (!_cachedHotbar.ContainsSlot(sl)) continue;
+                    var rt = sl.transform as RectTransform;
+                    if (rt == null) continue;
+                    var canvas = rt.GetComponentInParent<Canvas>();
+                    Canvas rc = canvas != null ? canvas.rootCanvas : null;
+                    Camera cam = (rc != null && rc.renderMode != RenderMode.ScreenSpaceOverlay) ? rc.worldCamera : null;
+                    Vector3[] c = new Vector3[4];
+                    rt.GetWorldCorners(c);
+                    Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, c[0]);
+                    Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, c[2]);
+                    if (max.x - min.x < 2f) continue;
+                    Rect r = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+                    _hotbarRects.Add(new KeyValuePair<int, Rect>(_hotbarRects.Count, r));
+                }
+                if (_hotbarRects.Count == 0) return -1;
+                // 按屏幕横向从左到右排序，对应原版 Hotbar0（第1格）..Hotbar9（第10格）
+                _hotbarRects.Sort((a, b) => a.Value.center.x.CompareTo(b.Value.center.x));
+                for (int i = 0; i < _hotbarRects.Count && i < 10; i++)
+                {
+                    if (_hotbarRects[i].Value.Contains(screenPos)) return i;
+                }
+            }
+            catch { }
+            return -1;
         }
 
         void OnHotbarEnter(Btn b)
@@ -1218,7 +1279,6 @@ namespace RaftPort
             Vector2[] arr = {
                 new Vector2(1770,200), new Vector2(1765,408), new Vector2(1558,180), new Vector2(1565,345),
                 new Vector2(1060,612), new Vector2(1162,612), new Vector2(1264,612), new Vector2(1366,612), new Vector2(1468,612), new Vector2(1570,612),
-                new Vector2(690,128), new Vector2(768,128), new Vector2(846,128), new Vector2(924,128), new Vector2(1002,128), new Vector2(1080,128), new Vector2(1158,128), new Vector2(1236,128),
                 new Vector2(98,1022), new Vector2(200,1022), new Vector2(1630,1020), new Vector2(1838,1022)
             };
             var d = new Dictionary<string, Vector2>();
