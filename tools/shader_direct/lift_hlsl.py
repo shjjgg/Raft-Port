@@ -333,12 +333,23 @@ def glslang(src, outspv):
 
 
 def run_batch(outdir="/tmp/lift_all"):
-    import extract_dxbc as EX
+    import extract_dxbc as EX, re
     os.makedirs(outdir, exist_ok=True)
+    needed = set()
+    for f in glob.glob("/home/user/RaftPort/Assets/Shader/*.shader"):
+        t = open(f, encoding="utf-8", errors="ignore").read()
+        if "DummyShaderTextExporter" not in t:
+            continue
+        m = re.search(r'^Shader\s+"([^"]+)"', t, re.M)
+        if m:
+            needed.add(m.group(1))
+    print("placeholders still needing translation:", len(needed))
     tot = ok = bad = unk_progs = 0
     fails = []
     unknown_ops = {}
     for name, d in EX.iter_shaders():
+        if name not in needed:
+            continue
         try:
             raw = EX.decompress(d)
         except Exception:
