@@ -66,6 +66,7 @@ jobs:
           for f in Blurs "Ripples - Setup" "Ripples - Simulation" "Ripples - Transfer" Gauss EyeHistogram; do
             rm -f "Assets/Resources/shaders/$f.asset" "Assets/Resources/shaders/$f.asset.meta"
           done
+          python3 tools/ci_preimport_clean.py Assets
           df -h .
           du -sh Assets
           echo "scene files: $(find Assets -name '*.unity' | wc -l)"

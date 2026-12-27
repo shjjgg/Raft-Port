@@ -68,7 +68,7 @@ namespace RaftPort
             public string HostName = "Host";
             public string Ip = "";
             public int Players = 1;
-            public int MaxPlayers = MaxPlayers;
+            public int MaxPlayers = 10;
             public float LastSeenRealtime;
         }
 

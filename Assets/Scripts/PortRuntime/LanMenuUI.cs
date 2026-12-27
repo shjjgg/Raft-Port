@@ -414,7 +414,7 @@ namespace RaftPort
             {
                 Raft_Network net = FindObjectOfType<Raft_Network>();
                 if (net == null) { SetManualStatus("未找到 Raft_Network 实例，请稍后再试"); return; }
-                if (!net.IsHost)
+                if (!Raft_Network.IsHost)
                 {
                     SetManualStatus("当前不是世界主机，无法把世界开为房间（请以单机世界进入后再开房）");
                     return;
@@ -481,7 +481,7 @@ namespace RaftPort
                 Raft_Network net = FindObjectOfType<Raft_Network>();
                 ClosePanel();
                 if (net != null)
-                    net.LeaveGame(DisconnectReason.SelfDisconnected, SceneName.Lobby, net.IsHost, true);
+                    net.LeaveGame(DisconnectReason.SelfDisconnected, SceneName.Lobby, Raft_Network.IsHost, true);
             }
             catch (Exception e)
             {

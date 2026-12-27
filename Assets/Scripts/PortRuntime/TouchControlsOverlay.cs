@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
+using TouchPhase = UnityEngine.TouchPhase;
 
 namespace RaftPort
 {

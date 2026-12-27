@@ -2193,7 +2193,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		}
 		lanSessionActive = true;
 		GameManager.Crossplay = false;
-		PortLog.Stage("LAN_HOST_READY", "room=" + roomName + " hostId=" + localSteamID.Id + " ip=" + RaftPort.LanTransport.LocalIpAddress);
+		RaftPort.PortLog.Stage("LAN_HOST_READY", "room=" + roomName + " hostId=" + localSteamID.Id + " ip=" + RaftPort.LanTransport.LocalIpAddress);
 		return true;
 	}
 
@@ -2219,7 +2219,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		catch { }
 		RaftPort.LanTransport.StatusText = "正在连接 " + hostIp + " ...";
 		RaftPort.LanTransport.ConnectClient(hostIp, pName);
-		PortLog.Stage("LAN_JOIN_START", "ip=" + hostIp);
+		RaftPort.PortLog.Stage("LAN_JOIN_START", "ip=" + hostIp);
 	}
 
 	private void LanStopSession()
@@ -2230,7 +2230,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		else localSteamID = new Network_UserId(1uL);
 		_hasPreLanLocalId = false;
 		_lanJoinCallback = null;
-		PortLog.Stage("LAN_SESSION_STOPPED", "clean");
+		RaftPort.PortLog.Stage("LAN_SESSION_STOPPED", "clean");
 	}
 
 	private void LanSendOne(Network_UserId targetId, Message message, EP2PSend sendType)
@@ -2287,7 +2287,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		GameManager.IsInNewGame = false;
 		GameModeValueManager.SelectCurrentGameMode((GameMode)gameMode);
 		GameManager.Crossplay = false;
-		PortLog.Stage("LAN_WELCOME", "myId=" + assignedId + " hostId=" + hostId + " gm=" + gameMode);
+		RaftPort.PortLog.Stage("LAN_WELCOME", "myId=" + assignedId + " hostId=" + hostId + " gm=" + gameMode);
 		LoadScene(GameSceneName);
 		Action<bool, string> cb = _lanJoinCallback;
 		_lanJoinCallback = null;
@@ -2349,7 +2349,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 	public void OnLanConnectFailed(string error)
 	{
 		Debug.LogWarning("[LAN] Connect failed: " + error);
-		PortLog.Warn("LAN_CONNECT_FAILED " + error);
+		RaftPort.PortLog.Warn("LAN_CONNECT_FAILED " + error);
 		RaftPort.LanTransport.LeaveSession();
 		Action<bool, string> cb = _lanJoinCallback;
 		_lanJoinCallback = null;
