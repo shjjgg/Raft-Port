@@ -1,0 +1,141 @@
+name: Offline Full APK (all 40 scenes, zero network)
+
+# 全量完整版资源直打进单个离线 APK。仅手动触发，不随 push 重跑数小时的全量导入。
+# 资产来源：Release assets-full-v1（已完成 129 个场景内嵌 ScriptableObject 无损内嵌，不会触发导入死锁）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_tag:
+        description: '全量资产 Release 标签'
+        required: true
+        default: 'assets-full-v1'
+
+permissions:
+  contents: write
+
+env:
+  UNITY_VERSION: 2021.3.45f2
+
+jobs:
+  build-offline-full:
+    name: Offline Full APK (40 scenes + all assets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 420
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+
+      - name: Free disk space aggressively
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          swap-storage: false
+
+      - name: Cache Unity Library (full assets import)
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-OfflineFull-2021.3.45f2-v1
+          restore-keys: |
+            Library-OfflineFull-2021.3.45f2-
+
+      - name: Download & extract full asset payload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p /tmp/fullassets
+          gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
+            -p 'full_assets.tar.gz.part_*' -D /tmp/fullassets
+          ls -lh /tmp/fullassets
+          cat /tmp/fullassets/full_assets.tar.gz.part_* | tar -xzpf - -C .
+          rm -rf /tmp/fullassets
+          # 确保仓库直译/补丁 shader 不被覆盖
+          git checkout -- Assets/Resources/shaders Assets/Shader || true
+          df -h .
+          du -sh Assets
+          echo "scene files: $(find Assets -name '*.unity' | wc -l)"
+          ls -lh Assets/StreamingAssets/*.bank Assets/StreamingAssets/Data.rgd
+
+      - name: Build Android offline full APK (GameCI unity-builder v4)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          buildMethod: RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull
+          versioning: None
+          androidExportType: androidPackage
+          buildsPath: build
+          buildName: RaftOfflineFull
+
+      - name: Inspect APK contents & manifest permissions
+        if: always()
+        run: |
+          ls -lh build/Android/ || true
+          cat Evidence/build_report.json 2>/dev/null || true
+          python3 - <<'PY'
+          import zipfile, glob, os
+          apks = sorted(glob.glob('build/**/*.apk', recursive=True), key=os.path.getsize, reverse=True)
+          if not apks:
+              print('NO APK FOUND')
+              raise SystemExit(0)
+          apk = apks[0]
+          print('APK =', apk, 'bytes =', os.path.getsize(apk))
+          z = zipfile.ZipFile(apk)
+          infos = z.infolist()
+          total_unc = sum(i.file_size for i in infos)
+          total_c = sum(i.compress_size for i in infos)
+          print('entries =', len(infos), 'uncompressed =', total_unc, 'zip_compressed =', total_c)
+          for prefix in ['assets/bin/Data/', 'lib/', 'assets/']:
+              sub = [i for i in infos if i.filename.startswith(prefix)]
+              print(prefix, 'count=', len(sub), 'unc_GB=%.3f' % (sum(i.file_size for i in sub)/1e9), 'zip_GB=%.3f' % (sum(i.compress_size for i in sub)/1e9))
+          print('top 15 largest entries:')
+          for i in sorted(infos, key=lambda x: x.file_size, reverse=True)[:15]:
+              print(' ', i.filename, i.file_size, i.compress_size, 'method=', i.compress_type)
+          # binary AndroidManifest INTERNET check (string pool contains android.permission.INTERNET)
+          manifest = z.read('AndroidManifest.xml')
+          print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
+          PY
+
+      - name: Upload split APK parts to Release offline-full-apk
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          APK=$(ls -S build/**/*.apk build/*.apk 2>/dev/null | head -1 || true)
+          if [ -z "$APK" ]; then echo "no apk produced"; exit 0; fi
+          mkdir -p /tmp/apkparts
+          cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+          split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
+          (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+          ls -lh /tmp/apkparts
+          gh release view offline-full-apk -R "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create offline-full-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}" \
+              --title "Raft Offline Full APK (all assets embedded)" \
+              --notes "Single offline APK (no runtime network download, all 40 scenes + all assets inside). Download all RaftOfflineFull.apk.part_* and SHA256SUMS.txt into one folder, merge in sorted order (Windows: copy /b RaftOfflineFull.apk.part_* RaftOfflineFull.apk ; Linux/macOS: cat RaftOfflineFull.apk.part_* > RaftOfflineFull.apk), then install the merged APK."
+          gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+
+      - name: Upload Evidence & APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-offline-full-apk
+          compression-level: 0
+          path: |
+            build/**/*.apk
+            Evidence/**
+          if-no-files-found: warn
+          retention-days: 7
