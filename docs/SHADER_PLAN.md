@@ -45,3 +45,9 @@
 - 107 个占位 shader 按规范化名对齐：**84 个可在原版 DXBC 找回**，23 个不在原版数据（AzureSky×10、Hidden/BilateralBlur、Hidden/BlitAdd、Sandbox/VolumetricLight、MicroSplat 重复项、UltimateWater Volumes×3、Refraction/Collect Light、Utilities/Blur (Subsurface)、Vegetation、Water_Overlay×3）——这些需走意译/内置兜底，或在其它资源文件里再找。
 - 真机 raft7 残留报错对应：UltimateWater Depth Copy / Foam Global / Spectrum / Utilities Blur / FFT 计算着色器（DX11 FFT .asset 占位 0 kernel，kernelIndex 6<0）；BilateralBlur / VolumetricLight / Unknown material 属 23 个未对齐项。
 - core_v1 暂存集计算着色器缺 7 个（仅 DX11 FFT 在场），属资产闭包缺口，需随 P5 一并补回 bundle。
+
+## 6. 无 wine 方案（2026-12-27，用户确认不走 wine）
+- 切 DXBC：`tools/shader_direct/extract_dxbc.py`（纯 Python + UnityPy + lz4，已跑通：Depth Copy 3208B raw → 7 段 DXBC，SM4 SHDR）。
+- 本地已装原生 Linux 工具（aliyun 镜像）：`spirv-cross` / `glslangValidator` / `spirv-tools`，用于 HLSL/GLSL 离线编译与 SPIR-V 合法性校验。
+- 反汇编：自写纯 Python SM4/SM5 DXBC 反汇编器（`tools/shader_direct/dxbc_disasm.py`）读 SHDR/SHEX + RDEF/ISGN/OSGN 签名还原寄存器/常量缓冲名 → 输出伪 HLSL，再整理为 ShaderLab Pass。
+- 编译验收：本地 Unity 2021.3.45f2（/home/user/Unity2021）batchmode 编译校验，不依赖真机。

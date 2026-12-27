@@ -117,7 +117,7 @@ namespace RaftPort
                 string url = BundleUrls[u];
                 PortLog.Stage("BUNDLE_DL", "url[" + u + "]=" + url);
                 bool ok = false;
-                for (int attempt = 1; attempt <= 3 && !ok; attempt++)
+                for (int attempt = 1; attempt <= 6 && !ok; attempt++)
                 {
                     long have = 0;
                     try { have = File.Exists(part) ? new FileInfo(part).Length : 0; } catch { }
@@ -130,7 +130,9 @@ namespace RaftPort
                     try
                     {
                         req = UnityWebRequest.Get(url);
-                        req.timeout = 30;
+                        // P5: 不再用 req.timeout（整体 30s 会在大文件中途掐断连接）；
+                        // 改为下面的「无进度 25s 才 Abort」停滞检测，然后断点续传。
+                        req.timeout = 0;
                         if (have > 0) req.SetRequestHeader("Range", "bytes=" + have + "-");
                         req.downloadHandler = new DownloadHandlerFile(part, have > 0);
                         op = req.SendWebRequest();
@@ -143,6 +145,9 @@ namespace RaftPort
                     if (op != null)
                     {
                         float lastBeat = Time.realtimeSinceStartup;
+                        long lastBytes = -1;
+                        float lastProgressTime = Time.realtimeSinceStartup;
+                        bool stalled = false;
                         while (!op.isDone)
                         {
                             float now = Time.realtimeSinceStartup;
@@ -153,8 +158,29 @@ namespace RaftPort
                                 try { cur = File.Exists(part) ? new FileInfo(part).Length : 0; } catch { }
                                 int pct = BundleSize > 0 ? (int)(cur * 100 / BundleSize) : 0;
                                 PortLog.Info("BUNDLE_DL_PROGRESS pct=" + pct + " bytes=" + cur + "/" + BundleSize);
+                                if (cur != lastBytes)
+                                {
+                                    lastBytes = cur;
+                                    lastProgressTime = now;
+                                }
+                                else if (now - lastProgressTime >= 25f)
+                                {
+                                    // 无进度 25 秒：认为连接死掉，主动 Abort 走下一轮断点续传
+                                    stalled = true;
+                                    try { req.Abort(); } catch { }
+                                    break;
+                                }
                             }
                             yield return null;
+                        }
+                        if (stalled)
+                        {
+                            // 等一帧让 Abort 生效，然后走失败分支（不清 .part）
+                            yield return null;
+                            try { req.Dispose(); } catch { }
+                            PortLog.Warn("BUNDLE_DL_STALL url=" + u + " attempt=" + attempt + " have=" + (File.Exists(part) ? new FileInfo(part).Length : 0));
+                            yield return new WaitForSecondsRealtime(2f);
+                            continue;
                         }
 
                         try
@@ -205,7 +231,7 @@ namespace RaftPort
                     if (!ok)
                     {
                         PortLog.Warn("BUNDLE_DL_FAIL url=" + u + " attempt=" + attempt + " " + err);
-                        yield return new WaitForSecondsRealtime(attempt >= 3 ? 1f : 3f);
+                        yield return new WaitForSecondsRealtime(attempt >= 6 ? 1f : 3f);
                     }
                 }
                 if (ok) yield break;
