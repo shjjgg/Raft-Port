@@ -39,11 +39,11 @@ jobs:
           large-packages: true
           swap-storage: false
 
-      - name: Cache Unity Library (full assets import)
-        uses: actions/cache@v4
+      - name: Restore Unity Library cache
+        uses: actions/cache/restore@v4
         with:
           path: Library
-          key: Library-OfflineFull-2021.3.45f2-v1
+          key: Library-OfflineFull-2021.3.45f2-${{ github.run_id }}
           restore-keys: |
             Library-OfflineFull-2021.3.45f2-
 
@@ -200,3 +200,11 @@ jobs:
             Evidence/**
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Save Unity Library cache (even on build failure)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: Library
+          key: Library-OfflineFull-2021.3.45f2-${{ github.run_id }}
