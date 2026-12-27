@@ -1,20 +1,11 @@
-updated_utc: 2026-12-27T10:41:17Z
-runner_host_utc_epoch: 1798368077
+updated_utc: 2026-12-27T10:41:48Z
+runner_host_utc_epoch: 1798368108
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 1.32 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 60 variants (5.20s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
-    Full variant space:         4
-    After settings filtering:   4
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
-    starting compilation...
     finished in 0.20 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.79s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
 Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
@@ -66,3 +57,12 @@ Compiling shader "Nature/SpeedTree8" pass "DEFERRED" (vp)
     Processed in 0.00 seconds
     starting compilation...
     [ 60s] 501 / 960 variants ready
+    finished in 86.95 seconds. Local cache hits 235 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 725 variants (347.30s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.01s
+Compiling shader "Nature/SpeedTree8" pass "ShadowCaster" (vp)
+    Full variant space:         160
+    After settings filtering:   160
+    After built-in stripping:   480
+    After scriptable stripping: 480
+    Processed in 0.00 seconds
+    starting compilation...
