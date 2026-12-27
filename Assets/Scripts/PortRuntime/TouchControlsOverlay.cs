@@ -510,7 +510,7 @@ namespace RaftPort
         static bool SameKeys(Key[] a, Key[] b)
         {
             if (a.Length != b.Length) return false;
-            for (int i = 0; i < a.Length; i++) if (!b.Contains(a[i])) return false;
+            for (int i = 0; i < a.Length; i++) if (Array.IndexOf(b, a[i]) < 0) return false;
             return true;
         }
 
