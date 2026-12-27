@@ -243,3 +243,13 @@
 7. **`shader is missing / Shader.Find null`（Hidden/BlitAdd、Sandbox/VolumetricLight、UltimateWater/Spectrum/Water Spectrum 等）**：`Assets/Shader/` 从完整导出拷入 107 个 `.shader`+meta；`RaftBuilder.EnsureAlwaysIncludedShaders()` 在 `Configure()` 里通过 SerializedObject 把 `Assets/Shader` 下全部 shader 追加进 `GraphicsSettings.m_AlwaysIncludedShaders`（去重、失败只 Warn）。
 8. 已知遗留：`ripples - depth/simulation/velocity.shader`、`translate.shader` 仍为占位；23 个 UltimateWater 可选特性 shader（Caustics/Particles/Spray/Raindrops 等）不在导出中，按需在 P5 处理；TMP/PostFX 官方版本与游戏 DLL 的一致性待真机验证。
 - 同步改 `android-bundles.yml`：解包资产包后再 `git checkout -- Assets/Resources/shaders Assets/Shader`，确保 bundle 用仓库内真实 shader 而非资产包内的占位版。
+
+### P4.3 真机二轮日志修复（2026-12-27，commit 待定）
+依据用户回传 P4.2 日志（`files/logs/raft.log` 26.8KB，横屏 2250x1080）：
+- 已验证：横屏生效（`orient=Landscape`）、日志折叠生效（26.8KB vs 上轮 3.6MB）、FMOD NRE 消失、`steam_api64`/`PartyWin32` DllNotFound 消失、PostFX/TMP 占位 shader 不再刷屏。
+- 残留问题与处理：
+  1. **`InvalidOperationException: Steamworks is not initialized`（折叠 166/222 次）**：SteamManager 安卓短路只置 `m_bInitialized=false`，但游戏脚本仍直接访问 `SteamUser.GetSteamID()`/`SteamNetworking.IsP2PPacketAvailable()`，被 `InteropHelp.TestIfAvailableClient` 抛异常。`SteamManager` 新增 `OfflineSteamID` 常量与 `GetSteamID()` 离线兜底；`SaveAndLoad`/`RGD_User`/`RGD_Users` 的 SteamID 改走兜底；`Raft_Network.ReadP2P_Channel_Connecting()` 未初始化时早退；`PlayFabManager.GetSteamAuthTicket()` 未初始化返回空串。
+  2. **`Called to quick or not logged on`**：来自 `PlayFabManager.Start()` 的 else 分支 `Debug.LogError`，离线时改为普通 Info 日志（跳过 Steam 登录路径）。
+  3. **FMOD `EventNotFoundException`（3 次）**：`RuntimeManager.IsInitialized` 已正常、bank 列表含 5 个 bank；新增 `FmodProbe`（反射调 `RuntimeManager.HasBankLoaded`）在启动 4s 上报 `FMOD_PROBE initialized=... MasterBank=loaded/missing ...`，下一轮据此区分“bank 未加载”还是“事件 GUID 不匹配”。
+  4. **`Invalid pass number` 残留**：`Sandbox/VolumetricLight` pass 4、`Hidden/BilateralBlur` pass 2/3/12、Unknown material pass 4 —— 均为占位 1-pass 自定义 shader，按 `docs/SHADER_PLAN.md` 走 P5 直译链。
+- bundle 重建（run 52029463120，18m37s）：内嵌官方 PostFX/TMP 真实 shader，新 bundle **610,371,114 字节**（sha256 `403872c0…`），Release **bundles-v2** + 豆包 CDN `DJjUqegL0t`；`RaftBundleBootstrap.BundleSize` 与 `BundleUrls` 已切到 v2。

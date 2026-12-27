@@ -39,6 +39,18 @@ public class SteamManager : MonoBehaviour
 		}
 	}
 
+	// RaftPort: 离线运行时使用的固定本地 SteamID，避免未初始化时访问 SteamUser 抛异常。
+	public const ulong OfflineSteamID = 76561197000000001UL;
+
+	public static ulong GetSteamID()
+	{
+		if (!Initialized)
+		{
+			return OfflineSteamID;
+		}
+		return SteamUser.GetSteamID().m_SteamID;
+	}
+
 	[MonoPInvokeCallback(typeof(SteamAPIWarningMessageHook_t))]
 	protected static void SteamAPIDebugTextHook(int nSeverity, StringBuilder pchDebugText)
 	{

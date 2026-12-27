@@ -2033,6 +2033,10 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	private void ReadP2P_Channel_Connecting()
 	{
+		if (!SteamManager.Initialized)
+		{
+			return;
+		}
 		if (!SteamNetworking.IsP2PPacketAvailable(out var pcubMsgSize, 1))
 		{
 			return;

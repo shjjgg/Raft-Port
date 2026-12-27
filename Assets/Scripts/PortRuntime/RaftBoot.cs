@@ -52,6 +52,10 @@ namespace RaftPort
             // P4：外置 bundle 引导（检查/下载 raft_core.bundle → 载入 MainMenuScene）
             try { gameObject.AddComponent<RaftBundleBootstrap>(); }
             catch (Exception e) { PortLog.Error("BOOTSTRAP_ADD_FAIL " + e); }
+
+            // P4.3：FMOD bank 加载状态探针
+            try { gameObject.AddComponent<FmodProbe>(); }
+            catch (Exception e) { PortLog.Warn("FMOD_PROBE_ADD_FAIL " + e.Message); }
         }
 
         void Update()

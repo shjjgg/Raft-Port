@@ -17,15 +17,15 @@ namespace RaftPort
     public class RaftBundleBootstrap : MonoBehaviour
     {
         public const string BundleFileName = "raft_core.bundle";
-        public const long BundleSize = 610301736L; // run 51983422398 产物（字节）
+        public const long BundleSize = 610371114L; // run 52029463120 产物（字节）
         public const string SceneAssetPath = "Assets/_Scenes/Semih/Latest/MainMenuScene.unity";
         public const string SceneName = "MainMenuScene";
 
         // 按顺序尝试：CDN 优先、GitHub Release 回退（可在构建前替换为可用链接）
         public static readonly string[] BundleUrls =
         {
-            "https://aka.doubaocdn.com/s/rHKnEklNm0", // 国内 CDN（FileBatchUpload）
-            "https://github.com/shjjgg/Raft-Port/releases/download/bundles-v1/raft_core.bundle", // GitHub Release 回退
+            "https://aka.doubaocdn.com/s/DJjUqegL0t", // 国内 CDN（FileBatchUpload）
+            "https://github.com/shjjgg/Raft-Port/releases/download/bundles-v2/raft_core.bundle", // GitHub Release 回退
         };
 
         static float _lastLogTime;

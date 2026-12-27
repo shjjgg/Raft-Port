@@ -98,7 +98,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	public static string GetSettingsPath()
 	{
-		ulong steamID = SteamUser.GetSteamID().m_SteamID;
+		ulong steamID = SteamManager.GetSteamID();
 		return Application.persistentDataPath + "\\User\\User_" + steamID + "\\Player\\";
 	}
 
@@ -124,7 +124,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	private void Start()
 	{
-		ulong steamID = SteamUser.GetSteamID().m_SteamID;
+		ulong steamID = SteamManager.GetSteamID();
 		AppPath = Application.persistentDataPath + "\\User\\User_" + steamID + "\\";
 		WorldPath = AppPath + "World\\";
 		PlayerPath = AppPath + "Player\\";
@@ -194,7 +194,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		}
 		if (rgd_users != null)
 		{
-			return rgd_users.GetUser(WorldGuid, SteamUser.GetSteamID().m_SteamID) != null;
+			return rgd_users.GetUser(WorldGuid, SteamManager.GetSteamID()) != null;
 		}
 		return false;
 	}
@@ -761,7 +761,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			LoadRGDUsers();
 		}
 		Network_Player value = ComponentManager<Network_Player>.Value;
-		rgd_users.GetUser(WorldGuid, SteamUser.GetSteamID().m_SteamID)?.rgdPlayer.RestorePlayer(value);
+		rgd_users.GetUser(WorldGuid, SteamManager.GetSteamID())?.rgdPlayer.RestorePlayer(value);
 	}
 
 	private IEnumerator LoadTextWriterLate(RGD_TextWriterObject rgdTextWriter, float delay)

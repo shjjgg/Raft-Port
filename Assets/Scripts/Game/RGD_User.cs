@@ -13,7 +13,7 @@ public class RGD_User : SerializableBehaviour
 
 	public RGD_User(string worldGuid, Network_Player player)
 	{
-		steamID = SteamUser.GetSteamID().m_SteamID;
+		steamID = SteamManager.GetSteamID();
 		this.worldGuid = worldGuid;
 		rgdPlayer = new RGD_Player(player);
 	}
