@@ -57,3 +57,11 @@
 - `tools/shader_direct/dxbc_disasm.py`：解析 DXBC chunk（RDEF/ISGN/OSGN/SHDR），按位域解 operand（num_components / mask / swizzle / type / index_dim / index_rep / extended），按 SM4 指令长度字段顺序切指令。
 - 实测 `UltimateWater/Depth/Depth Copy`：7 段 DXBC 全部正确还原 —— 1 个 VS（`mov o0.xyz,v0.xyzx; mov o0.w,1; mov o1.xy,v1.xy`）+ 6 个 PS 变体（`sample r0,v1,t0,s0; sample r1,v1,t1,s1; max o0/oDepth,r0,r1`，4 个输出 SV_Target（单/双源取 max），3 个输出 SV_Depth）。
 - 下一步：按 Pass 顺序（VS+PS 成对）写回 `Assets/Shader/UltimateWater_Depth_Depth Copy.shader` 并本地 Unity 编译校验。
+
+## 8. 第 1 个直译回填：UltimateWater/Depth/Depth Copy（2026-12-27）
+- 原版结构（UnityPy）：2 个 SubShader；SubShader0 6 个 pass（zWrite 0/0/0/1/1/1），SubShader1 3 个 pass（zWrite 0）；全部 Cull Off、ZTest Always、Blend Off、ZClip On、Lighting Off，Properties 为空。
+- DXBC 7 段子程序与 pass 一一对应：`__0`=共享 VS（顶点直通：`o0=float4(v0.xyz,1)`、`o1.xy=v1.xy`，不读任何常量缓冲）；`__1..__6` = pass0..5 的 PS。
+  - pass0 `__1` 单纹理→SV_Target（tex2D 全 4 通道）；pass1 `__2` 双纹理 max→4 通道广播；pass2 `__3` 同 pass1（sampler 对调）；pass3 `__4` 单纹理→SV_Depth；pass4 `__5` 双纹理 max→SV_Depth；pass5 `__6` 同 pass4。
+- 调用侧（DepthModule.Process / DepthModule2 / WaterCamera 延迟混合）用 `DrawMesh(mesh, I, new Material(shader), 0, passIndex)` 直接指定 passIndex 0/1/2/3/4/5，且 `new Material` 不设任何属性 → 纹理只能来自全局：`t0=_CameraDepthTexture`，`t1=_WaterDepthTexture`（UWS 运行时 GetTemporaryRT/SetGlobalTexture 注册）。
+- 回填文件：`Assets/Shader/UltimateWater_Depth_Depth Copy.shader`（保留原 .meta/guid）。`CGINCLUDE` 共享 `vert_depthcopy` + 4 个片元入口；SubShader0 6 pass 完整，SubShader1 3 pass 镜像颜色输出（原 blob 无对应子程序）。
+- 校验：`glslangValidator -D -V` 对 5 个入口（vert/frag_copy_color/frag_copy_depth/frag_max_color/frag_max_depth）全部生成 SPIR-V 0 error 0 warning。本机 Unity 只带 LinuxStandalone 模块，Android 变体编译由 CI 验证。
