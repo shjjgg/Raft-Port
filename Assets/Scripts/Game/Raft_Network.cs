@@ -16,7 +16,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-public class Raft_Network : MonoBehaviour, SceneEventInterface
+public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTransport.IEventSink
 {
 	public delegate void JoinResult(CSteamID remoteID, InitiateResult result);
 
@@ -264,6 +264,10 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	private void Update()
 	{
+		if (RaftPort.LanTransport.HasPendingEvents)
+		{
+			RaftPort.LanTransport.PumpMainThread(this);
+		}
 		Platform_Update();
 	}
 
@@ -1403,6 +1407,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	private void Platform_Shutdown()
 	{
+		if (lanSessionActive) LanStopSession();
 		PlayFabMultiplayerManager.Get().LeaveNetwork();
 	}
 
@@ -1459,6 +1464,13 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	private void Platform_LeaveGame()
 	{
+		if (lanSessionActive)
+		{
+			LanStopSession();
+			Debug.Log("[LAN] LAN session leave -> CleanupState");
+			CleanupState();
+			return;
+		}
 		if (PlayFabMultiplayerManager.Get().State == PlayFabMultiplayerManagerState.ConnectedToNetwork)
 		{
 			PlayFabMultiplayerManager.Get().LeaveNetwork();
@@ -1696,6 +1708,14 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	private IEnumerator SendWorld(Network_UserId id)
 	{
+		while (lanSessionActive && !IsAllLandmarksLoaded && !GameManager.IsLeavingGame)
+		{
+			yield return null;
+		}
+		if (lanSessionActive && GameManager.IsLeavingGame)
+		{
+			yield break;
+		}
 		bool allInitialized = false;
 		while (!allInitialized)
 		{
@@ -1718,6 +1738,11 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 	}
 
 	private void ParseRemoteMessage(Message message, PlayFabPlayer from)
+	{
+		ParseRemoteMessageFromId(message, new Network_UserId(from.EntityKey.Id));
+	}
+
+	private void ParseRemoteMessageFromId(Message message, Network_UserId fromNetId)
 	{
 		switch (message.Type)
 		{
@@ -1745,7 +1770,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 					return;
 				}
 				connectedToHost = true;
-				hostID = from.EntityKey.Id;
+				hostID = fromNetId;
 			}
 			break;
 		}
@@ -1765,7 +1790,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 					return;
 				}
 				connectedToHost = true;
-				hostID = from.EntityKey.Id;
+				hostID = fromNetId;
 			}
 			break;
 		}
@@ -1773,7 +1798,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 			if (isHost)
 			{
 				Debug.Log("Received a world request");
-				StartCoroutine(SendWorld(from.EntityKey.Id));
+				StartCoroutine(SendWorld(fromNetId));
 			}
 			break;
 		case Messages.PlayerJoined:
@@ -1782,20 +1807,20 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 			Message_PlayerJoined message_PlayerJoined = message as Message_PlayerJoined;
 			if (message_PlayerJoined.characterSettings.Unlocks != byte.MaxValue)
 			{
-				SendP2P(from.EntityKey.Id, new Message(Messages.KickUser), EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
+				SendP2P(fromNetId, new Message(Messages.KickUser), EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Game);
 				return;
 			}
-			SendP2P(from.EntityKey.Id, new Message_NetworkVersion(Messages.NetworkVersion, 1), EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Session);
+			SendP2P(fromNetId, new Message_NetworkVersion(Messages.NetworkVersion, 1), EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Session);
 			if (SceneManager.GetActiveScene().name == GameSceneName)
 			{
-				OnIncommingConnection(from.EntityKey.Id, message_PlayerJoined.characterSettings);
+				OnIncommingConnection(fromNetId, message_PlayerJoined.characterSettings);
 			}
 			break;
 		}
 		}
 		bool worldReceived = false;
-		HandleMessage(message, from.EntityKey.Id, ref worldReceived);
-		NetworkUpdateManager.DeserializeSingleMessage(message, from.EntityKey.Id);
+		HandleMessage(message, fromNetId, ref worldReceived);
+		NetworkUpdateManager.DeserializeSingleMessage(message, fromNetId);
 		if ((!IsHost & worldReceived) && worldLoadedCoroutine == null)
 		{
 			Debug.Log("Start the post world load coroutine");
@@ -1866,6 +1891,11 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	public void SendP2P(Network_UserId steamID, Message message, EP2PSend sendType, NetworkChannel channel)
 	{
+		if (lanSessionActive)
+		{
+			LanSendOne(steamID, message, sendType);
+			return;
+		}
 		if (steamID == LocalSteamID)
 		{
 			ParseLocalMessage(message, steamID);
@@ -1916,6 +1946,15 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	public void RPC(Message message, Target target, EP2PSend sendType, NetworkChannel channel)
 	{
+		if (lanSessionActive)
+		{
+			if (target == Target.All)
+			{
+				ParseLocalMessage(message, localSteamID);
+			}
+			LanBroadcastMessage(message, sendType, 0uL);
+			return;
+		}
 		if (target == Target.All)
 		{
 			ParseLocalMessage(message, localSteamID);
@@ -1949,6 +1988,11 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 
 	public void RPCExclude(Message message, Target target, Network_UserId excludeID, EP2PSend sendType, NetworkChannel channel)
 	{
+		if (lanSessionActive)
+		{
+			LanBroadcastMessage(message, sendType, excludeID);
+			return;
+		}
 		if (PlayFabMultiplayerManager.Get().State != PlayFabMultiplayerManagerState.ConnectedToNetwork)
 		{
 			return;
@@ -2118,4 +2162,208 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface
 			Debug.LogError($"Failed to receive message size: {pcubMsgSize2}");
 		}
 	}
+
+	// ==================== LAN (offline local Wi-Fi) session support ====================
+	private bool lanSessionActive;
+	public bool IsLanSessionActive => lanSessionActive;
+
+	private bool _hasPreLanLocalId;
+	private Network_UserId _preLanLocalId;
+	private Action<bool, string> _lanJoinCallback;
+
+	public bool LanOpenRoomOnCurrentWorld(string roomName)
+	{
+		if (!IsHost)
+		{
+			Debug.LogWarning("[LAN] Cannot open LAN room when not host of the world.");
+			return false;
+		}
+		if (lanSessionActive) return true;
+		if (!localSteamID.IsValid()) localSteamID = new Network_UserId(1uL);
+		if (!_hasPreLanLocalId)
+		{
+			_preLanLocalId = localSteamID;
+			_hasPreLanLocalId = true;
+		}
+		hostID = localSteamID;
+		connectedToHost = true;
+		if (!RaftPort.LanTransport.StartHost(roomName, (int)GameManager.GameMode, localSteamID.Id))
+		{
+			return false;
+		}
+		lanSessionActive = true;
+		GameManager.Crossplay = false;
+		PortLog.Stage("LAN_HOST_READY", "room=" + roomName + " hostId=" + localSteamID.Id + " ip=" + RaftPort.LanTransport.LocalIpAddress);
+		return true;
+	}
+
+	public void LanJoinGame(string hostIp, Action<bool, string> callback)
+	{
+		if (lanSessionActive || RaftPort.LanTransport.SessionActive)
+		{
+			callback?.Invoke(false, "已经在局域网会话中，请先退出当前会话");
+			return;
+		}
+		if (!_hasPreLanLocalId)
+		{
+			_preLanLocalId = localSteamID;
+			_hasPreLanLocalId = true;
+		}
+		_lanJoinCallback = callback;
+		string pName = "Player";
+		try
+		{
+			if (settings != null && settings.Current != null && !string.IsNullOrEmpty(settings.Current.character.Name))
+				pName = settings.Current.character.Name;
+		}
+		catch { }
+		RaftPort.LanTransport.StatusText = "正在连接 " + hostIp + " ...";
+		RaftPort.LanTransport.ConnectClient(hostIp, pName);
+		PortLog.Stage("LAN_JOIN_START", "ip=" + hostIp);
+	}
+
+	private void LanStopSession()
+	{
+		lanSessionActive = false;
+		RaftPort.LanTransport.LeaveSession();
+		if (_hasPreLanLocalId && _preLanLocalId.IsValid()) localSteamID = _preLanLocalId;
+		else localSteamID = new Network_UserId(1uL);
+		_hasPreLanLocalId = false;
+		_lanJoinCallback = null;
+		PortLog.Stage("LAN_SESSION_STOPPED", "clean");
+	}
+
+	private void LanSendOne(Network_UserId targetId, Message message, EP2PSend sendType)
+	{
+		if (targetId == localSteamID)
+		{
+			ParseLocalMessage(message, localSteamID);
+			return;
+		}
+		byte[] raw = SerializeMessageRaw(message);
+		if (raw == null) return;
+		bool reliable = sendType == EP2PSend.k_EP2PSendReliable;
+		RaftPort.LanTransport.SendGameMessage(localSteamID.Id, targetId.Id, 0uL, raw, reliable);
+	}
+
+	private void LanBroadcastMessage(Message message, EP2PSend sendType, Network_UserId excludeId)
+	{
+		byte[] raw = SerializeMessageRaw(message);
+		if (raw == null) return;
+		bool reliable = sendType == EP2PSend.k_EP2PSendReliable;
+		RaftPort.LanTransport.SendGameMessage(localSteamID.Id, 0uL, excludeId.Id, raw, reliable);
+	}
+
+	private byte[] SerializeMessageRaw(Message message)
+	{
+		using (FastBufferWriter writer = new FastBufferWriter(256, Allocator.Temp, 10485760))
+		{
+			message.SerializeFast(writer);
+			int len = writer.Length;
+			byte[] full = writer.ToArray();
+			if (full == null) return null;
+			if (full.Length == len) return full;
+			byte[] exact = new byte[len];
+			Array.Copy(full, exact, len);
+			return exact;
+		}
+	}
+
+	// LanTransport.IEventSink implementations (all invoked on Unity main thread)
+	public void OnLanWelcome(ulong assignedId, ulong hostId, int gameMode, int maxPlayers)
+	{
+		if (lanSessionActive) return; // ignore duplicate welcome
+		lanSessionActive = true;
+		localSteamID = new Network_UserId(assignedId);
+		hostID = new Network_UserId(hostId);
+		isHost = false;
+		connectedToHost = false;
+		gameManagerStartCalled = false;
+		if (worldLoadedCoroutine != null)
+		{
+			StopCoroutine(worldLoadedCoroutine);
+			worldLoadedCoroutine = null;
+		}
+		GameManager.IsInNewGame = false;
+		GameModeValueManager.SelectCurrentGameMode((GameMode)gameMode);
+		GameManager.Crossplay = false;
+		PortLog.Stage("LAN_WELCOME", "myId=" + assignedId + " hostId=" + hostId + " gm=" + gameMode);
+		LoadScene(GameSceneName);
+		Action<bool, string> cb = _lanJoinCallback;
+		_lanJoinCallback = null;
+		cb?.Invoke(true, "握手成功！正在加载主场景与 38 个地标岛屿，完成后自动同步房主世界…");
+	}
+
+	public void OnLanPeerConnected(ulong peerId)
+	{
+		if (!lanSessionActive || !isHost) return;
+		Network_UserId remoteId = new Network_UserId(peerId);
+		Debug.Log("[LAN] Peer TCP connected: " + peerId + ", sending InitiateConnectionResult");
+		SendP2P(remoteId, new Message_InitiateConnectionResult(Messages.InitiateResult, InitiateResult.Success, GameManager.GameMode), EP2PSend.k_EP2PSendReliable, NetworkChannel.Channel_Session);
+	}
+
+	public void OnLanPeerDisconnected(ulong peerId)
+	{
+		if (!lanSessionActive) return;
+		Network_UserId remoteId = new Network_UserId(peerId);
+		playerInfos.Remove(remoteId);
+		Debug.Log("[LAN] Peer disconnected: " + peerId);
+		if (!GameManager.IsLeavingGame)
+		{
+			bool saveGame = remoteId != hostID;
+			OnDisconnect(remoteId, DisconnectReason.SelfDisconnected, saveGame);
+		}
+	}
+
+	public void OnLanData(ulong fromId, byte[] messageBytes)
+	{
+		if (!lanSessionActive || messageBytes == null || messageBytes.Length == 0) return;
+		Network_UserId fromNet = new Network_UserId(fromId);
+		using (FastBufferReader reader = new FastBufferReader(messageBytes, Allocator.Temp, messageBytes.Length))
+		{
+			if (reader.TryBeginRead(messageBytes.Length))
+			{
+				Message message = FastMessageDeserializer.DeserializeMessage<Message>(reader);
+				if (message == null) return;
+				if (message.Type == Messages.Compound)
+				{
+					Message_Compound comp = message as Message_Compound;
+					if (comp != null && comp.messages != null)
+					{
+						foreach (Message m in comp.messages)
+						{
+							if (m != null) ParseRemoteMessageFromId(m, fromNet);
+						}
+					}
+					return;
+				}
+				ParseRemoteMessageFromId(message, fromNet);
+			}
+			else
+			{
+				Debug.LogError("[LAN] Failed to begin FastBufferReader for " + messageBytes.Length + " bytes");
+			}
+		}
+	}
+
+	public void OnLanConnectFailed(string error)
+	{
+		Debug.LogWarning("[LAN] Connect failed: " + error);
+		PortLog.Warn("LAN_CONNECT_FAILED " + error);
+		RaftPort.LanTransport.LeaveSession();
+		Action<bool, string> cb = _lanJoinCallback;
+		_lanJoinCallback = null;
+		cb?.Invoke(false, error);
+	}
+
+	public void OnLanHostDisconnected()
+	{
+		if (!lanSessionActive || isHost) return;
+		Debug.Log("[LAN] Host connection lost");
+		if (!GameManager.IsLeavingGame)
+		{
+			ForceLeaveSession(LeaveSessionReason.ConnectionLoss, 0);
+		}
+	}
+
 }

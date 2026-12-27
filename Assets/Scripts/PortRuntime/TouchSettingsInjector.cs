@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,6 +46,9 @@ namespace RaftPort
                     var le = clone.GetComponent<LayoutElement>();
                     if (le != null) Destroy(le);
                     btn = clone.GetComponent<Button>();
+                    // 剥离 I2 本地化组件，避免克隆按钮的文本在 Localize 事件时被覆盖回原文案
+                    var locs = clone.GetComponentsInChildren<I2.Loc.Localize>(true);
+                    foreach (var l in locs) if (l != null) Destroy(l);
                     btn.onClick.RemoveAllListeners();
                     btn.interactable = true;
 
@@ -52,7 +56,7 @@ namespace RaftPort
                     Text label = clone.GetComponentInChildren<Text>(true);
                     if (label != null)
                     {
-                        label.text = "Touch Layout";
+                        label.text = (label.font != null && label.font.HasCharacter('\u81ea')) ? "\u81ea\u5b9a\u4e49\u6309\u952e\u5e03\u5c40" : "Custom Touch Layout";
                         label.fontSize = Mathf.Max(18, Mathf.Min(label.fontSize, 24));
                     }
                     else

@@ -37,7 +37,8 @@ namespace RaftPort.EditorTools
             try
             {
                 RaftBuilder.Configure();
-                PlayerSettings.Android.forceInternetPermission = false;
+                // 局域网联机需要 Android INTERNET 权限才能收发本地 socket 数据包（APK 本身完全离线、零网络下载）。
+                PlayerSettings.Android.forceInternetPermission = true;
                 PlayerSettings.Android.useAPKExpansionFiles = false;
 
                 RaftBuilder.EnsureAlwaysIncludedShaders();
