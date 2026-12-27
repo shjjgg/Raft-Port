@@ -1,0 +1,41 @@
+# Shader 保真方案：直译（decompile）与意译（replace/rewrite）
+
+背景：AssetRipper 导出的 107 个 `Assets/Shader/*.shader` 全部是 `//DummyShaderTextExporter` 单 pass 占位（只保留 Properties/Pass 骨架），直接跑会 `Shader.Find` 为空或渲染错误；P4.2 先把它们全部塞进 Always Included 止住缺 shader 报错，真正实现分两条线补。
+
+## 0. 分类与路线（107 个占位 + 25 个已处理）
+| 类别 | 数量 | 路线 | 说明 |
+|---|---|---|---|
+| PostProcessing v1（Bloom/Uber/DOF…） | 14 | **意译·已完成** | 官方 v1 源码替换（P4.2），另带 14 cginc + EyeHistogram.compute |
+| TextMeshPro 3.0.6 | 11 | **意译·已完成** | 官方 essential resources 替换（P4.2） |
+| 自研/其它（BlockPaint、BuildingShader、Grass、Sandbox/VolumetricLight、Hidden/BlitAdd、Water_Overlay_* …） | 38 | **直译（优先）** | 无公开源码，只能从原始 DXBC 反编译 |
+| UltimateWater（33）+ AzureSky（10）+ MicroSplat（8） | 51 | **直译（闭源商店包）** | 无法取得源码；UltimateWater/AzureSky 可选特性 23 个强依赖项按需降级 |
+| Amplify（7）/ Shader Forge（3）/ Particle（4）/ Graphy（4） | 18 | **直译，可退意译** | Amplify/Shader Forge 生成的 HLSL 结构规整，反编译成功率高；Graphy 调试图表可退化为纯色意译 |
+| ripples - depth/simulation/velocity、translate | 4 | **直译** | Resources/shaders 下仍是占位 |
+
+## 1. 直译链（机器可读优先，保真 1:1）
+已验证前提：
+- 原始 PC 包 `/home/user/RaftRes2/extract/Raft/Raft_Data/sharedassets*.assets` 中 Shader 对象完整保留 `compressedBlob`（LZ4 子程序表）+ `m_ParsedForm`（Properties、Pass render state、Tags、keyword 名）。UnityPy 1.25.4 可读取（实测 sharedassets0 有 58 个 Shader，`BlockPaint` 4 pass；`platforms=[4]` 即 D3D11，blob 以 DXBC 打包）。
+- `HLSLDecompiler/HLSLDecompiler/cmd_Decompiler.exe`（3Dmigoto，PE32）已在本地，wine64 6.0.3 已装可跑；`glslang`/`spirv-tools` 已安装可做 Vulkan 离线编译校验。
+
+步骤（P5 实施，脚本 `tools/shader_direct/`）：
+1. **抽取**：UnityPy 扫 `Raft_Data/*.assets` 收集全部 Shader（按 `m_ParsedForm.m_Name` 对齐 107 个导出名）→ 保存每个 shader 的 `m_ParsedForm`（YAML/JSON）+ `compressedBlob` + `compressedLengths/decompressedLengths/offsets/stageCounts`。
+2. **解子程序**：按 Unity 2021 Shader blob 表解 LZ4 块 → 按 pass/stage 切出 DXBC（vs/fs/gs/hs/ds 与 multi_compile variant）。
+3. **反编译**：DXBC → `cmd_Decompiler.exe`（wine）→ HLSL；失败时用 DXBC 反汇编做手工语义映射（tex2D/sample→SAMPLE_TEXTURE2D、cbuffer `$Globals` 字段名取自 m_ParsedForm 的 m_PropInfo）。
+4. **回填 ShaderLab**：以 AssetRipper 占位文件为骨架（Properties、SubShader/Pass/Blend/ZTest/Cull/Tags/Stencil 全保留），把 HLSL 填进 `CGPROGRAM/HLSLPROGRAM`，补 `#pragma multi_compile`（keyword 列表从 `m_ParsedForm` 的 m_ShaderParams/m_Keywords 读），`#include "UnityCG.cginc"` / `HLSLSupport.cginc`，`$Globals` cbuffer 用 Unity 自动生成（保留 `CBUFFER_START(UnityPerMaterial)` 结构或直接声明 uniform 与 Properties 同名即可被材质属性块绑定）。
+5. **验收**：① 离线编译（glslangValidator -V 或 Unity batch 导出一个空场景编译）0 error；② 真机截屏与 PC 原版逐像素/局部区域对照（水体/天空/建筑漆面/粒子各取 1 帧），逐条核对合批、`_MainTex_ST` 等属性块纹理是否绑定；③ 每完成 5~8 个 shader 一提交，不要一次全换。
+
+## 2. 意译链（标准/可替代 shader）
+- **已做**：PostFX v1、TMP 3.0.6 官方替换。
+- **缺失 23 个 UltimateWater 可选 shader**（Caustics/Particles/Raindrops/Spray/Refraction 等）：游戏场景若不启用对应功能则无需实现，保持“找不到”分支（先确认 `Shader.Find` 为空处有判空，否则给 tiny 占位 shader 同名兜底）。
+- **Graphy / 调试类**（4 个）：简化为 Unlit 纯色/透明图即可。
+- **Hidden/BlitAdd、Hidden/BilateralBlur、Sandbox/VolumetricLight**：只有 1~3 pass，直接用可读 HLSL 重写（VolumetricLight 是体积光，重写时按原 cbuffer 名称/公式对齐，保证属性块一致）。
+
+## 3. 优先级
+1. P4.2 真机日志验收（先确认 log 折叠、横屏、FMOD、steam 桩、缺失 shader 报错消失）。
+2. 先直译主菜单/海面可见的 8 个高频 shader：BlockPaint、BuildingShader、Grass、Sandbox/VolumetricLight、UltimateWater Variations（2 个实测变体）+ Spectrum/Water Spectrum、Hidden/BlitAdd。
+3. 其余按真机缺失/粉色材质清单逐个推进。
+
+## 4. 风险
+- Raft PC 仅导出 D3D11 DXBC（无 SPIR-V/GLES 变体）：Unity Android 用 HLSL→SPIR-V 编译，反编译 HLSL 里 D3D11 专有指令（如 `Texture2DArray.Sample`、`clip`）需保持 HLSL 写法不要转 GLSL。
+- `m_SubProgramBlob` 的 LZ4 分块格式与 Unity 版本相关，需按 2021.3.45f2 的 `decompressedLengths` 表解析；失败回退用 AssetStudio/AssetRipper ShaderDecompiler 直接导出。
+- UltimateWater/AzureSky 的 keyword 组合多（Variations/* 是运行时拼名字），直译要按每个 variation 独立回填，工作量最大，排最后。
