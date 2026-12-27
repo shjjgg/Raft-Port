@@ -1,68 +1,68 @@
-updated_utc: 2026-12-27T10:29:07Z
-runner_host_utc_epoch: 1798367347
+updated_utc: 2026-12-27T10:29:39Z
+runner_host_utc_epoch: 1798367379
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 0.22 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.77s CPU time), skipped 0 variants
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Bitmap in 0.00s
-    vulkan (total internal programs: 12, unique: 4)
-Compiling compute shader "RenderTextureToBuffer"
-    starting stripping...
-    finished in 0.00 seconds. 1 of 1 variants left
-    1 variants, starting compilation...
-    finished in 0.01 seconds. Local cache hits 0, remote cache hits 0, compiled 1 variants
-Compiling shader "Hidden/DepthToTarget" pass "" (vp)
+Serialized binary data for shader Hidden/Post FX/Temporal Anti-aliasing in 0.00s
+    vulkan (total internal programs: 18, unique: 3)
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.03s CPU time), skipped 0 variants
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/DepthToTarget in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling compute shader "Gauss"
-    starting stripping...
-    finished in 0.00 seconds. 2 of 2 variants left
-    2 variants, starting compilation...
-    finished in 0.01 seconds. Local cache hits 0, remote cache hits 0, compiled 2 variants
-Request Asset Garbage Collect because used heap size increased from 0.74 GB to 0.99 GB, exceeding the threshold of 256.0 MB.
-Unloading 1534 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 5738 unused Assets / (55.0 MB). Loaded Objects now: 25791.
-Memory consumption went from 0.99 GB to 0.93 GB.
-Total: 41.513550 ms (FindLiveObjects: 1.276217 ms CreateObjectMapping: 0.765098 ms MarkObjects: 27.695273 ms  DeleteObjects: 11.775718 ms)
-
-Compiling shader "Hidden/Knife/GPURaycastPackedInfoShader" pass "" (vp)
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   6
+    After scriptable stripping: 6
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.26s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.03s CPU time), skipped 0 variants
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Knife/GPURaycastPackedInfoShader in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "UltimateWater/Dynamic/Velocity" pass "" (vp)
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   6
+    After scriptable stripping: 6
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.36s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.03s CPU time), skipped 0 variants
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader UltimateWater/Dynamic/Velocity in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "Hidden/Post FX/FXAA" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
+Serialized binary data for shader Hidden/Post FX/Builtin Debug Views in 0.00s
+    vulkan (total internal programs: 21, unique: 7)
+Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
+    Full variant space:         2592
+    After settings filtering:   2592
+    After built-in stripping:   7776
+    After scriptable stripping: 7776
+    Processed in 0.02 seconds
     starting compilation...
