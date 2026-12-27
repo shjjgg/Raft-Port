@@ -1,68 +1,68 @@
-updated_utc: 2026-12-27T10:22:46Z
-runner_host_utc_epoch: 1798366966
+updated_utc: 2026-12-27T10:23:18Z
+runner_host_utc_epoch: 1798366998
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.6G
+library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #25 g_io_channel_new_file
- #26 g_main_loop_run
- #27 gtk_main
- #28 main
- #29 __libc_init_first
- #30 __libc_start_main
- #31 _start
-
-The following files have the same name as another file, but only differ in casing and will be ignored:
-	Assets/Mesh/TrashCan.asset
-	Assets/Mesh/TrashCan.asset.meta
-	Assets/Mesh/Trashcan.asset.meta
-	Assets/AnimationClip/Armature|T-Pose.anim.meta
-	Assets/AnimationClip/Armature|T-pose.anim.meta
-	Assets/AnimationClip/Armature|T-pose.anim
-	Assets/AnimationClip/Armature|T-Pose.anim
-	Assets/Mesh/Trashcan.asset
-Case sensitive file systems are not fully supported, please move or rename these files.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
- #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
- #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
- #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
- #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
- #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
- #8 Scan(ScanFilter const&)
- #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
- #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
- #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
- #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
- #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
- #15 ColorSpaceLiveSwitch(bool)
- #16 PlayerSettings::SyncCurrentColorSpace(bool)
- #17 CheckPlayerSettingsChanged(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_
- #18 Postprocess(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> >
- #19 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #20 InitialRefreshV2(bool)
- #21 Application::InitializeProject()
- #22 InitializeUnity(void*)
- #23 g_main_context_check
- #24 g_main_context_dispatch
- #25 g_io_channel_new_file
- #26 g_main_loop_run
- #27 gtk_main
- #28 main
- #29 __libc_init_first
- #30 __libc_start_main
- #31 _start
+ #20  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #21  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #22  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #23  (Mono JIT Code) [RaftOfflineFullBuilder.cs:80] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #24  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+ #25 mono_get_runtime_build_info
+ #26 mono_runtime_invoke
+ #27 mono_runtime_invoke
+ #28 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #30 Application::ParseARGVCommands()
+ #31 Application::FinishLoadingProject()
+ #32 InitializeUnity(void*)
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
 
 Registering precompiled user dll's ...
-Registered in 0.007061 seconds.
-Loading style catalogs (6)
-	StyleSheets/Extensions/base/common.uss
-	UIPackageResources/StyleSheets/Default/Variables/Public/common.uss
-	StyleSheets/Northstar/common.uss
-	StyleSheets/Extensions/fonts/inter.uss
-	StyleSheets/Extensions/base/dark.uss
-	UIPackageResources/StyleSheets/Default/Northstar/Palette/dark.uss
+Registered in 0.004727 seconds.
+Asset Pipeline Refresh: Total: 0.294 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Failed to load '/github/workspace/Assets/ComputeShader/DX11 FFT.compute'. File may be corrupted or was serialized with a newer version of Unity.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 LogRepeatingStringWithFlags(core::basic_string<char, core::StringStorageDefault<char> > const&, LogMessageFlags, int)
+ #3 PrintSerializedFileLoadError(core::basic_string<char, core::StringStorageDefault<char> > const&, unsigned long, SerializedFileLoadError)
+ #4 SerializedFile::InitializeRead(core::basic_string<char, core::StringStorageDefault<char> > const&, ResourceImageGroup&, unsigned long, bool, TransferInstructionFlags, VFS::FileSize, VFS::FileSize, CacheReaderBase*)
+ #5 PersistentManager::GetStreamNameSpaceInternal(int)
+ #6 PersistentManager::GetSerializedFileIfObjectAvailable(int, long, PersistentManager::LockFlags)
+ #7 PersistentManager::PreallocateObjectThreaded(int, PersistentManager::LockFlags)
+ #8 TransferPPtrToMonoObject(int, ScriptingClassPtr, DataToCreateNullWrapper*, TransferInstructionFlags)
+ #9 NativeBuffer<Converter_UnityEngineObject>::ProcessAfterReading(ArrayInfo&, ScriptingClassPtr)
+ #10 void TransferField_Array<YAMLRead, Converter_UnityEngineObject>(StaticTransferFieldInfo const&, RuntimeSerializationCommandInfo&, Converter_UnityEngineObject&)
+ #11 void Transfer_UnityEngineObject<YAMLRead, true>(SerializationCommandArguments const&, RuntimeSerializationCommandInfo&)
+ #12 void TransferField_LinearCollection<YAMLRead>(SerializationCommandArguments const&, RuntimeSerializationCommandInfo&)
+ #13 TransferScriptingObject<YAMLRead>(YAMLRead&, ScriptingObjectPtr, ScriptingClassPtr, SerializationCache::Data*&)::{lambda(bool, bool)#1}::operator()(bool, bool) const
+ #14 void TransferScriptingObject<YAMLRead>(YAMLRead&, ScriptingObjectPtr, ScriptingClassPtr, SerializationCache::Data*&)
+ #15 void SerializableManagedRefTransfer::TransferScriptingObjectWithSerializedRefSupport<YAMLRead>(Object*, SerializableManagedRef&, YAMLRead&)
+ #16 void SerializableManagedRefTransfer::TransferTextBased<SerializableManagedRefBackupGenerator, YAMLRead>(Object*, SerializableManagedRef&, YAMLRead&, bool)
+ #17 ManagedObjectHostTransferRedirect<MonoBehaviour>::Transfer(MonoBehaviour&, YAMLRead&)
+ #18 SerializedFile::ReadObject(long, ObjectCreationMode, bool, TypeTree const**, bool*, Object&)
+ #19 PersistentManager::ReadAndActivateObjectThreaded(int, SerializedObjectIdentifier const&, SerializedFile*, bool, bool, PersistentManager::LockFlags)
+ #20 PersistentManager::LoadRemainingPreallocatedObjects(PersistentManager::LockFlags)
+ #21 PersistentManager::LoadFileCompletelyThreaded(core::basic_string_ref<char>, long*, int*, int, PersistentManager::LoadFlags, LoadProgress&, PersistentManager::LockFlags)
+ #22 LoadSceneOperation::Perform()
+ #23 PreloadManager::ProcessSingleOperation()
+ #24 PreloadManager::Run()
+ #25 PreloadManager::Run(void*)
+ #26 Thread::RunThreadWrapper(void*)
+ #27 pthread_condattr_setpshared
+ #28 clone
+
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
