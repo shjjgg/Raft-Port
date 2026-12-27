@@ -180,7 +180,9 @@ namespace UltimateWater
 			{
 				if (_InvertMaterial == null)
 				{
-					_InvertMaterial = new Material(Shader.Find("Hidden/InvertY"));
+					Shader invertShader = Shader.Find("Hidden/InvertY");
+					if (invertShader != null) _InvertMaterial = new Material(invertShader);
+					else return;
 				}
 				RenderTexture renderTexture = source.CreateTemporary();
 				Graphics.Blit(source, renderTexture);
