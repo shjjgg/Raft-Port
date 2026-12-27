@@ -1,15 +1,11 @@
-updated_utc: 2026-12-27T10:58:51Z
-runner_host_utc_epoch: 1798369131
+updated_utc: 2026-12-27T10:59:24Z
+runner_host_utc_epoch: 1798369164
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 15G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[4259/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIModule_CodeGen.c
-[4280/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule__1.cpp
-[4284/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__47.cpp
-[4285/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Core__2.cpp
 [4289/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/mscorlib__23.cpp
 [4303/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.IMGUIModule_CodeGen.c
 [4309/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__18.cpp
@@ -66,3 +62,7 @@ library_size: 15G
 [4661/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCodeRegistration.cpp
 [4663/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/com.rlabrecque.steamworks.net__2.cpp
 [4674/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/PlayFab_CodeGen.c
+[4675/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CpDisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
+Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 17.0856 ms
+Android PostProcess task "Performance Reporting Symbol Upload" took 2.0947 ms
+DisplayProgressbar: Building Gradle project
