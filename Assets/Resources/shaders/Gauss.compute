@@ -1,0 +1,45 @@
+#pragma kernel Gaussian_Horizontal
+#pragma kernel Gaussian_Vertical
+
+Texture2D<float4> Input;
+RWTexture2D<float4> Output;
+
+float k0; // weight for offset -1 (GaussianTerms[0])
+float k1; // center weight       (GaussianTerms[1])
+float k2; // weight for offset +1 (GaussianTerms[2])
+
+[numthreads(8, 8, 1)]
+void Gaussian_Horizontal(uint2 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    Input.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+
+    int x = (int)id.x;
+    int y = (int)id.y;
+    int xm1 = max(x - 1, 0);
+    int xp1 = min(x + 1, (int)w - 1);
+
+    float4 c  = Input.Load(int3(x, y, 0));
+    float4 lm = Input.Load(int3(xm1, y, 0));
+    float4 rp = Input.Load(int3(xp1, y, 0));
+    Output[uint2(x, y)] = c * k1 + (lm + rp) * ((k0 + k2) * 0.5);
+}
+
+[numthreads(8, 8, 1)]
+void Gaussian_Vertical(uint2 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    Input.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+
+    int x = (int)id.x;
+    int y = (int)id.y;
+    int ym1 = max(y - 1, 0);
+    int yp1 = min(y + 1, (int)h - 1);
+
+    float4 c  = Input.Load(int3(x, y, 0));
+    float4 up = Input.Load(int3(x, ym1, 0));
+    float4 dn = Input.Load(int3(x, yp1, 0));
+    Output[uint2(x, y)] = c * k1 + (up + dn) * ((k0 + k2) * 0.5);
+}

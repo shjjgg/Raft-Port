@@ -60,6 +60,12 @@ jobs:
           rm -rf /tmp/fullassets
           # 确保仓库直译/补丁 shader 不被覆盖
           git checkout -- Assets/Resources/shaders Assets/Shader || true
+          # Remove old DXBC-only ComputeShader .asset files; repository provides same-GUID text .compute sources.
+          rm -f "Assets/ComputeShader/DX11 FFT.asset" "Assets/ComputeShader/DX11 FFT.asset.meta" \
+                "Assets/ComputeShader/ConvertDepthToArray.asset" "Assets/ComputeShader/ConvertDepthToArray.asset.meta"
+          for f in Blurs "Ripples - Setup" "Ripples - Simulation" "Ripples - Transfer" Gauss EyeHistogram; do
+            rm -f "Assets/Resources/shaders/$f.asset" "Assets/Resources/shaders/$f.asset.meta"
+          done
           df -h .
           du -sh Assets
           echo "scene files: $(find Assets -name '*.unity' | wc -l)"

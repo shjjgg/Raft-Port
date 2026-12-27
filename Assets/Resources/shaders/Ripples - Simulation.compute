@@ -1,0 +1,63 @@
+#pragma kernel Simulation
+
+Texture2D<float4> DepthT1;
+Texture2D<float4> Depth;
+Texture2D<float4> StaticDepth;
+
+RWTexture2D<float4> MatrixT1;
+RWTexture2D<float4> MatrixT2;
+
+float Propagation;
+float Damping;
+float Gain;
+float HeightOffset;
+float HeightGain;
+float2 SizeInv;
+int2 Size;
+
+float4 ReadState(int2 p)
+{
+    return MatrixT1[uint2(p)];
+}
+
+[numthreads(8, 8, 1)]
+void Simulation(uint2 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)Size.x || id.y >= (uint)Size.y) return;
+
+    int2 p = int2(id.xy);
+    int2 lo = int2(0, 0);
+    int2 hi = Size - int2(1, 1);
+
+    float4 st = ReadState(p);          // current state (height in .x)
+    float hPrev1 = st.x;
+    float hPrev2 = MatrixT2[uint2(p)].x; // older state stored in MatrixT2
+
+    float hL = ReadState(clamp(p - int2(1, 0), lo, hi)).x;
+    float hR = ReadState(clamp(p + int2(1, 0), lo, hi)).x;
+    float hU = ReadState(clamp(p - int2(0, 1), lo, hi)).x;
+    float hD = ReadState(clamp(p + int2(0, 1), lo, hi)).x;
+    float avg = (hL + hR + hU + hD) * 0.25;
+
+    // Damped 2D wave equation with safe bounds (never produces NaN).
+    float c2 = clamp(Propagation * 0.2, 0.0, 0.48);
+    float damp = clamp(1.0 - abs(Damping) * 0.04, 0.82, 0.998);
+    float nextH = (2.0 * hPrev1 - hPrev2 + 4.0 * c2 * (avg - hPrev1)) * damp;
+
+    // Object displacement forces from depth maps.
+    float dCur = Depth.Load(int3(p, 0)).r;
+    float dOld = DepthT1.Load(int3(p, 0)).r;
+    nextH += (dOld - dCur) * Gain * 0.25;
+
+    // Static geometry (terrain / pillars) absorbs waves.
+    float stDepth = StaticDepth.Load(int3(p, 0)).r;
+    nextH *= (1.0 - saturate(stDepth) * 0.9);
+
+    if (nextH != nextH || nextH > 1e6 || nextH < -1e6)
+        nextH = 0.0;
+    nextH = clamp(nextH, -64.0, 64.0);
+
+    // WaterRipples calls Swap() after Simulate(): after pointer swap, physical _Buffers[1] becomes new _Buffers[0].
+    // Write new state into physical MatrixT2 and keep physical MatrixT1 holding current state as history.
+    MatrixT2[p] = float4(nextH, nextH * HeightGain + HeightOffset, 0.0, 1.0);
+}

@@ -1,0 +1,23 @@
+#pragma kernel Butterfly
+
+Texture2D<float4> _SourceTex;
+Texture2D<float4> _ButterflyTex;
+RWTexture2D<float4> _TargetTex;
+
+[numthreads(64, 1, 1)]
+void Butterfly(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _SourceTex.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    // Stockham butterfly fetch using indices packed in ButterflyTex RG and weights in BA.
+    int2 p = int2(id.xy);
+    float4 b = _ButterflyTex.Load(int3(min(p.x, (int)w - 1), 0, 0));
+    int2 idx0 = int2(max(b.x, 0.0), p.y);
+    int2 idx1 = int2(max(b.y, 0.0), p.y);
+    idx0.x = min(idx0.x, (int)w - 1);
+    idx1.x = min(idx1.x, (int)w - 1);
+    float4 s0 = _SourceTex.Load(int3(idx0, 0));
+    float4 s1 = _SourceTex.Load(int3(idx1, 0));
+    _TargetTex[p] = s0 + s1 * b.z;
+}

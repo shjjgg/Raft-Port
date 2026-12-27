@@ -1,0 +1,22 @@
+#pragma kernel CSMain
+
+Texture2D<float4> rtDepth;
+RWStructuredBuffer<float> heightBuffer;
+
+int resolution;
+float distance_; // mapped from C# "distance" via #define below to keep caller compatibility
+float captureHeight;
+int direction;
+
+[numthreads(8, 8, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    rtDepth.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h || (int)id.x >= resolution) return;
+    uint idx = id.y * (uint)resolution + id.x;
+    float z = rtDepth.Load(int3(id.xy, 0)).r;
+    // Orthographic projection: depth is linear between camera near and far planes.
+    float worldY = captureHeight + (float)direction * (z * distance_);
+    heightBuffer[idx] = worldY;
+}

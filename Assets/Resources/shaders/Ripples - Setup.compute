@@ -1,0 +1,66 @@
+#pragma kernel Setup
+#pragma kernel MultiSetup
+
+Texture2D<float4> Previous;
+RWTexture2D<float4> Current;
+
+float4 Position;
+float Force;
+int _Scale;
+float4 data[512];
+
+void AddRippleImpulse(uint2 centerPix, float strength)
+{
+    uint w, h;
+    Current.GetDimensions(w, h);
+    if (w == 0 || h == 0) return;
+
+    const int R = 4;
+    for (int dy = -R; dy <= R; dy++)
+    {
+        for (int dx = -R; dx <= R; dx++)
+        {
+            int x = (int)centerPix.x + dx;
+            int y = (int)centerPix.y + dy;
+            if (x < 0 || y < 0 || x >= (int)w || y >= (int)h) continue;
+
+            float d2 = (float)(dx * dx + dy * dy);
+            float falloff = exp(-d2 / 5.5);
+            float4 oldVal = Current[uint2(x, y)];
+            Current[uint2(x, y)] = float4(oldVal.x + strength * falloff, oldVal.y, oldVal.z, 1.0);
+        }
+    }
+}
+
+[numthreads(1, 1, 1)]
+void Setup(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    Current.GetDimensions(w, h);
+    if (w == 0 || h == 0) return;
+
+    float2 px = Position.xy;
+    // If Position is normalized UV (<=1.5 in both axes) map to pixels, else treat as pixel coords.
+    if (px.x <= 1.5 && px.y <= 1.5 && px.x >= -0.1 && px.y >= -0.1)
+        px *= float2((float)w, (float)h);
+
+    uint2 cp = uint2(clamp((int)px.x, 0, (int)w - 1), clamp((int)px.y, 0, (int)h - 1));
+    AddRippleImpulse(cp, Force * 0.5);
+}
+
+[numthreads(1, 1, 1)]
+void MultiSetup(uint3 id : SV_DispatchThreadID)
+{
+    float4 d = data[id.x];
+    float2 px = d.xy;
+    uint w, h;
+    Current.GetDimensions(w, h);
+    if (w == 0 || h == 0) return;
+
+    if (px.x <= 1.5 && px.y <= 1.5 && px.x >= -0.1 && px.y >= -0.1)
+        px *= float2((float)w, (float)h);
+
+    uint2 cp = uint2(clamp((int)px.x, 0, (int)w - 1), clamp((int)px.y, 0, (int)h - 1));
+    // d.z was Force*500 on CPU; scale back to heightfield units.
+    AddRippleImpulse(cp, d.z * 0.001);
+}

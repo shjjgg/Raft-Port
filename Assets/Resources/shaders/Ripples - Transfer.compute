@@ -1,0 +1,52 @@
+#pragma kernel HorizontalTransfer
+#pragma kernel VerticalTransfer
+
+Texture2D<float4> SourceA;
+Texture2D<float4> SourceB;
+RWTexture2D<float4> DestinationA;
+RWTexture2D<float4> DestinationB;
+
+int From;
+int To;
+float InvWidth;
+float InvHeight;
+
+float4 SampleBilinear(Texture2D<float4> tex, float2 uv)
+{
+    uint w, h;
+    tex.GetDimensions(w, h);
+    uv = saturate(uv);
+    float2 pos = uv * float2((float)w - 1.0, (float)h - 1.0);
+    int2 p0 = int2(floor(pos));
+    int2 p1 = min(p0 + int2(1, 1), int2((int)w - 1, (int)h - 1));
+    float2 f = frac(pos);
+    float4 a = lerp(tex.Load(int3(p0.x, p0.y, 0)), tex.Load(int3(p1.x, p0.y, 0)), f.x);
+    float4 b = lerp(tex.Load(int3(p0.x, p1.y, 0)), tex.Load(int3(p1.x, p1.y, 0)), f.x);
+    return lerp(a, b, f.y);
+}
+
+[numthreads(8, 1, 1)]
+void HorizontalTransfer(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    SourceA.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    float u = (float)id.x * InvWidth;
+    float v = (float)id.y * InvHeight;
+    float2 shift = float2((float)From / max((float)w, 1.0), 0.0);
+    DestinationA[id.xy] = SampleBilinear(SourceA, float2(u, v) + shift);
+    DestinationB[id.xy] = SampleBilinear(SourceB, float2(u, v) + shift);
+}
+
+[numthreads(1, 8, 1)]
+void VerticalTransfer(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    SourceA.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    float u = (float)id.x * InvWidth;
+    float v = (float)id.y * InvHeight;
+    float2 shift = float2(0.0, (float)From / max((float)h, 1.0));
+    DestinationA[id.xy] = SampleBilinear(SourceA, float2(u, v) + shift);
+    DestinationB[id.xy] = SampleBilinear(SourceB, float2(u, v) + shift);
+}

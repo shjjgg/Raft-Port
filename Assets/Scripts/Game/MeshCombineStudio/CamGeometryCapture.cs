@@ -128,7 +128,7 @@ namespace MeshCombineStudio
 			computeDepthToArray.SetBuffer(0, "heightBuffer", computeBuffer);
 			computeDepthToArray.SetInt("resolution", resolution.x);
 			computeDepthToArray.SetFloat("captureHeight", t.position.y);
-			computeDepthToArray.SetFloat("distance", bounds.size.y + 256f);
+			computeDepthToArray.SetFloat("distance_", bounds.size.y + 256f);
 			computeDepthToArray.SetInt("direction", (direction.y == 1f) ? 1 : (-1));
 			computeDepthToArray.Dispatch(0, Mathf.CeilToInt(resolution.x / 8), Mathf.CeilToInt(resolution.y / 8), 1);
 			if (heights == null || heights.Length != num)

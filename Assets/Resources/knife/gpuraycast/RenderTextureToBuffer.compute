@@ -1,0 +1,19 @@
+#pragma kernel Full
+
+Texture2D<float4> posTex;
+Texture2D<float4> normalTex;
+RWStructuredBuffer<float4> positions;
+RWStructuredBuffer<float4> normals;
+
+int buffersWidth;
+
+[numthreads(8, 8, 1)]
+void Full(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    posTex.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    uint idx = id.y * (uint)max(buffersWidth, (int)w) + id.x;
+    positions[idx] = posTex.Load(int3(id.xy, 0));
+    normals[idx] = normalTex.Load(int3(id.xy, 0));
+}

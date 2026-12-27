@@ -40,7 +40,18 @@ namespace UltimateWater
 
 		public int Iterations => _Iterations;
 
-		public ShaderModes ShaderMode => _ShaderMode;
+		public ShaderModes ShaderMode
+		{
+			get
+			{
+#if UNITY_ANDROID && !UNITY_EDITOR
+				// 原版 Resources 里的像素波纹 shader 是 AssetRipper 占位白图，安卓统一走已补全的 ComputeShader 波纹管线。
+				return ShaderModes.ComputeShader;
+#else
+				return _ShaderMode;
+#endif
+			}
+		}
 
 		public LayerMask StaticDepthMask => _StaticDepthMask;
 

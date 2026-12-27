@@ -26,6 +26,7 @@ namespace RaftPort
         int _perfFrames;
         float _perfWorstDelta;
         long _lastGcMem;
+        float _peakRssMb;
 
         void Awake()
         {
@@ -34,6 +35,7 @@ namespace RaftPort
             QualitySettings.vSyncCount = 0;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             PortLog.Init();
+            Application.lowMemory += OnLowMemory;
             EnforceLandscape();
             ApplyPerformanceTuning();
 
@@ -94,9 +96,42 @@ namespace RaftPort
                 Screen.autorotateToPortraitUpsideDown = false;
                 Screen.autorotateToLandscapeLeft = true;
                 Screen.autorotateToLandscapeRight = true;
-                Screen.orientation = ScreenOrientation.LandscapeLeft;
+                // 只在处于竖屏时纠正方向，避免每 0.5s 重写 Screen.orientation 触发 Surface 横竖屏重建抖动。
+                if (Screen.orientation != ScreenOrientation.LandscapeLeft && Screen.orientation != ScreenOrientation.LandscapeRight)
+                    Screen.orientation = ScreenOrientation.LandscapeLeft;
             }
             catch (Exception e) { PortLog.Warn("ORIENT_FAIL " + e.Message); }
+        }
+
+        static float ReadProcessRssMb()
+        {
+            try
+            {
+                if (System.IO.File.Exists("/proc/self/status"))
+                {
+                    foreach (string line in System.IO.File.ReadLines("/proc/self/status"))
+                    {
+                        if (line.StartsWith("VmRSS:"))
+                        {
+                            long kb;
+                            if (long.TryParse(line.Substring(6).Replace("kB", "").Trim(), out kb)) return kb / 1024f;
+                        }
+                    }
+                }
+            }
+            catch { }
+            return 0f;
+        }
+
+        void OnLowMemory()
+        {
+            try
+            {
+                PortLog.Warn("LOW_MEMORY_CALLBACK -> UnloadUnusedAssets + GC.Collect");
+                Resources.UnloadUnusedAssets();
+                GC.Collect();
+            }
+            catch { }
         }
 
         void Update()
@@ -126,9 +161,13 @@ namespace RaftPort
                     long mem = GC.GetTotalMemory(false);
                     long memDeltaMb = _lastGcMem != 0 ? (mem - _lastGcMem) / (1024 * 1024) : 0;
                     _lastGcMem = mem;
+                    float rssMb = ReadProcessRssMb();
+                    if (rssMb > _peakRssMb) _peakRssMb = rssMb;
                     string qname = "";
                     try { qname = QualitySettings.names[QualitySettings.GetQualityLevel()]; } catch { }
                     PortLog.Stage("FPS_STAT", "avgFps=" + avgFps.ToString("F1") + " worstFrameMs=" + worstMs.ToString("F1")
+                        + " rssMb=" + rssMb.ToString("F0") + " peakRssMb=" + _peakRssMb.ToString("F0")
+                        + " scenes=" + SceneManager.sceneCount
                         + " monoHeapMb=" + (mem / (1024 * 1024)) + " memDeltaMb=" + memDeltaMb
                         + " quality=" + qname);
                 }

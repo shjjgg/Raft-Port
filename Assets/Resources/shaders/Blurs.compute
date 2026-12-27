@@ -1,0 +1,65 @@
+#pragma kernel BlurX
+#pragma kernel BlurY
+#pragma kernel BlurSSSX
+#pragma kernel BlurSSSY
+Texture2D<float4> _MainTex;
+RWTexture2D<float4> _Output;
+StructuredBuffer<float4> weights;
+float4 _AbsorptionColorPerPixel;
+float _DensityWeight;
+int _FilterSize;
+
+[numthreads(128, 1, 1)]
+void BlurX(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _MainTex.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    int2 p = int2(id.xy);
+    float4 acc = _MainTex.Load(int3(p, 0)) * weights[0].x;
+    [unroll] for (int k = 1; k < 4; k++)
+    {
+        int off = k * 1;
+        float wt = weights[k].x;
+        int2 pa = clamp(p + int2(int2(1, 0)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
+        int2 pb = clamp(p - int2(int2(1, 0)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
+        acc += (_MainTex.Load(int3(pa, 0)) + _MainTex.Load(int3(pb, 0))) * wt;
+    }
+    _Output[id.xy] = acc;
+}
+
+[numthreads(1, 128, 1)]
+void BlurY(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _MainTex.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    int2 p = int2(id.xy);
+    float4 acc = _MainTex.Load(int3(p, 0)) * weights[0].x;
+    [unroll] for (int k = 1; k < 4; k++)
+    {
+        int off = k * 1;
+        float wt = weights[k].x;
+        int2 pa = clamp(p + int2(int2(0, 1)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
+        int2 pb = clamp(p - int2(int2(0, 1)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
+        acc += (_MainTex.Load(int3(pa, 0)) + _MainTex.Load(int3(pb, 0))) * wt;
+    }
+    _Output[id.xy] = acc;
+}
+
+[numthreads(128, 1, 1)]
+void BlurSSSX(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _MainTex.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    _Output[id.xy] = _MainTex.Load(int3(id.xy, 0));
+}
+[numthreads(1, 128, 1)]
+void BlurSSSY(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _MainTex.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    _Output[id.xy] = _MainTex.Load(int3(id.xy, 0));
+}
