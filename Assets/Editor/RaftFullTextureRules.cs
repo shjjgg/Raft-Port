@@ -7,10 +7,12 @@ namespace RaftPort.EditorTools
     /// 全量离线 APK 的纹理有损编码规则（仅 Android 平台覆盖）：
     /// - 法线贴图：ASTC 6x6（保法线精度），上限 2048
     /// - UI / Sprite：ASTC 4x4（保 UI 清晰），上限 2048；SDF 字体图集保原分辨率（上限 4096）
-    /// - 其余 3D 颜色贴图：ASTC 8x8（体积比 6x6 少 44%、编码更快），上限 2048
+    /// - 其余 3D 颜色贴图：ASTC 10x10（每像素 1.28 bit，比 8x8 再省 36%，分辨率不变），上限 2048
     /// </summary>
     public class RaftFullTextureRules : AssetPostprocessor
     {
+        public override uint GetVersion() { return 3; }
+
         void OnPreprocessTexture()
         {
             var ti = (TextureImporter)assetImporter;
@@ -40,7 +42,7 @@ namespace RaftPort.EditorTools
             }
             else
             {
-                s.format = TextureImporterFormat.ASTC_8x8;
+                s.format = TextureImporterFormat.ASTC_10x10;
                 s.maxTextureSize = 2048;
                 s.compressionQuality = 40;
             }

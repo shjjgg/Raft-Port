@@ -65,6 +65,7 @@ namespace RaftPort.EditorTools
                 };
 
                 Debug.Log("[OfflineFull] BUILD_START scenes=" + scenes.Length + " unity=" + Application.unityVersion);
+                EditorUserBuildSettings.SetCompressionType(BuildTargetGroup.Android, Compression.Lz4HC);
                 BuildReport report = BuildPipeline.BuildPlayer(opts);
                 BuildSummary s = report.summary;
 
