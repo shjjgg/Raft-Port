@@ -1,68 +1,68 @@
-updated_utc: 2026-12-27T10:22:14Z
-runner_host_utc_epoch: 1798366934
+updated_utc: 2026-12-27T10:22:46Z
+runner_host_utc_epoch: 1798366966
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.6G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_scientist/vl_scientist/VL_Scientist2.asset using Guid(b85a73d5747182844937ad93b15550ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e394
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/vl_dettodialogue/VL_DettoDialogue_12_1.asset using Guid(b84b93196de72ca4aa6634c740f6236b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b5e22994e4feda17f92dc7c2ad3a
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_balboa/DialogueData_Balboa_DollNote5.asset using Guid(b85b3b73f41255943a6246f01fbe1578) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e1a41ef62195c
-Start importing Assets/Mesh/Stairwell_Stairs_7.asset using Guid(b8cb884b7dff40f47ad99b540a863989) Importer(-1,00000000000000000000000000000000) Main Object Name 'Stairwell_Stairs' does not match filename 'Stairwell_Stairs_7'
- -> (artifact id: 'b7ef60c58de11c866f1ce27ec6679537') in 0.028270 seconds 
-Start importing Assets/MonoBehaviour/Dropper_Plant_Tree_AcaciaBig.asset using Guid(b81d29c249d783f4baa55dfc1d2888f1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1e3059b8828673b98fedb1eea6c545b1') in 0.001152 seconds 
-Start importing Assets/Resources/iitems/equipment/OxygenBottle.asset using Guid(b85d554f63959cc43809737a9ee00507) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f1c01b32b501e3c08a3d5be3784a61e8') in 0.000842 seconds 
-Start importing Assets/Mesh/TP_ComputerChallenge_Poster_RB.asset using Guid(b87d46fbddbe2dc44bc421e8d005471c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '27256e89c81ab120295578c1d53d5ffa') in 0.001164 seconds 
-Start importing Assets/Mesh/TP_PictureFrame04.asset using Guid(b87e2bf1b1f81b448882de559f6be8b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f9ad8d169e0f9e06316e122e9375003b') in 0.001171 seconds 
-Start importing Assets/Mesh/EngineControls.asset using Guid(b84ff95cbfe713242aa469cd91c028c9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5b3a9a6fc5842f949989f02a3195cd1a') in 0.002698 seconds 
-Start importing Assets/Mesh/TangaroaBushes.asset using Guid(b8afc11c0bf5dca4f8493fe7c4ef7178) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c92d6c52c4b3d77adebf8bb1aa835fda') in 0.030046 seconds 
-Start importing Assets/Mesh/BoardWithPapers.asset using Guid(c8f02648c9c659f46b050a062ff6e8f6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ec6c752877db76e0f0141b968c5913b') in 0.001237 seconds 
-Start importing Assets/Mesh/RT_Duct.asset using Guid(c8528584256863443a8a57d2b354e6f7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a86272d9bd8c2f9ce8f4cf6db6a7e3d3') in 0.001412 seconds 
-Start importing Assets/Sprite/s02_01_w.asset using Guid(c862fc1972447f04cb86934baec06489) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '66a243c243b6976013316e2ec498cfd1') in 0.001267 seconds 
-Start importing Assets/Sprite/Item_Recipe_DrinkRedbeetShot.asset using Guid(c8626e67876246c41b0a1bdf8400cafe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fec54ba5d23385cd499ff496d9892e81') in 0.000788 seconds 
-Start importing Assets/Mesh/TP_SeleneDrawers.asset using Guid(c8c2703fb7066c94ba487041b64eb512) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1663d0e0f8e546dce6add48b23b879fc') in 0.001993 seconds 
-Start importing Assets/Mesh/Block_Wall_Door_Tier3_Long_DoorL.asset using Guid(c823d1700ba0e344590d9158a1bf3f62) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1d8f5e9ca81464ffe4c04eb914b92f6e') in 0.001514 seconds 
-Start importing Assets/Mesh/TangaroaUndergroundWalls_0.asset using Guid(c863505d1fecf114db495e723a8ad2be) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaUndergroundWalls' does not match filename 'TangaroaUndergroundWalls_0'
- -> (artifact id: '4d5561a26b5ec01dc8f9d83e77357817') in 0.014821 seconds 
-Start importing Assets/Mesh/Rock2.asset using Guid(c804e49ba4e9fdd4aab25f12e6bd8d47) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '74a38b3142de202e5514a13422466c34') in 0.001140 seconds 
-Start importing Assets/Mesh/Painting_William.asset using Guid(c825871131d69f74480870bd7c3563bb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '753cb2a1abec784e6f796d9c0c0c98df') in 0.001431 seconds 
-Start importing Assets/Resources/resourceregenerativeso/ResourceRegenerative_Wool.asset using Guid(c88590cc4d16fe642b0d978523cf9ad3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '35b52e8d14bde3b865b2609a5d762fc7') in 0.001356 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/DialogueData_DettoDialogue_23.asset using Guid(c8b5eca01040a344494846a03449a4bc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b26f936f7d3106b1d7adadd130dedb54') in
-Start importing Assets/Mesh/TangaroaUndergroundCeiling_NoLamp_0.asset using Guid(c88636ac05e3da342a98983181c817ce) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaUndergroundCeiling_NoLamp' does not match filename 'TangaroaUndergroundCe
- -> (artifact id: '63ad889a1393a2e82d64e324c20ec71a') in 0.005255 seconds 
-Start importing Assets/Sprite/TabBackground.asset using Guid(c81823d61e8deec4389d73241bf0db42) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb83f8227242fb78b0aea6f28740e313') in 0.001185 seconds 
-Start importing Assets/Resources/colors/BluePurple_Normal.asset using Guid(c828ed53c7c203644b4d0529ab452161) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '813405d7c76c29b0e6f54ab0119fc710') in 0.001772 seconds 
-Start importing Assets/Mesh/Sign.asset using Guid(c8281e38ae1d719448e730752a1324ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b1939ea65bceff94c25206130fb68de1') in 0.001551 seconds 
-Start importing Assets/Mesh/Deco_Lantern_DPS_Wall.asset using Guid(c8b829b2b91b2a041ba2465288079800) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1befa272475bd3bbd3176d70b91f4ea0') in 0.002193 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_Chair_Basic.asset using Guid(c869501f3686d0d419df331c51269b2e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '992623ff4b9106bcca03e725e7ce9e06') in 0.000816 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofDialogue_9.asset using Guid(c84a15beb82b4344d89f7dce8d5116f0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c024ab4948ea2c6666b4fe19c9b3dd25') in 0.
-Start importing Assets/Mesh/Clock_Hand.asset using Guid(c86a70231fdec16459ec9fdee3952eb8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f66863b71f16438fab919a0ca0af0de') in 0.001252 seconds 
-Start importing Assets/Mesh/BalboaBridge_Shimmer.asset using Guid(c8ba5702dd9bb264e88190b1fbfb04da) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'befdf77d52d2b9ad26495ec0bcd3d51a') in 0.001486 seconds 
-Start importing Assets/Mesh/und_tunnel_CrossT_Pocket.asset using Guid(c8ea7ea2b3c7e784c85e79fe3697d565) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6fce1e9b42ea98104db0db48fcf4f454') in 0.002798 seconds 
-Start importing Assets/Mesh/Scarecrow_Separate.asset using Guid(c83b2b61db68b8945b68fc5b08e42a52) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '63c8469565be188b7e832979123faef9') in 0.002381 seconds 
-Start importing Assets/Mesh/CaravanIntPropsVariant1_2.asset using Guid(c8bbbb699b98f7345b0e016fdfce504e) Importer(-1,00000000000000000000000000000000) Main Object Name 'CaravanIntPropsVariant1' does not match filename 'CaravanIntPropsVariant1_2'
- -> (artifact id: '5525b33f6b81c19788c4991d4efb2e48') in 0.033748 seconds 
-Start importing Assets/Mesh/UT_HutSmall01_col.asset using Guid(c89c232d1270d1642b0b8ab7cf1662d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b0f937f23b8111c9c9cfb72ffa7fbea') in 0.002109 seconds 
-Start importing Assets/Mesh/VP_Folder03.asset using Guid(c82d4505ded14cc4bacd21c014a4d473) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bd1e5c3ebd4a3b6ba0ff092bceb7c11d') in 0.001615 seconds 
-Start importing Assets/Mesh/Tangaroa_Apartment_Glass_6.asset using Guid(c8ad87b532eb02148a59a24df6c33de0) Importer(-1,00000000000000000000000000000000) Main Object Name 'Tangaroa_Apartment_Glass' does not match filename 'Tangaroa_Apartment_Glass_6'
- -> (artifact id: '338f9bc339e25534ee209669ebcbdf63') in 0.001703 seconds 
-Start importing Assets/MonoBehaviour/ItemYield_Pickup_Landmark_RadioPickup.asset using Guid(c83e9659c27078642a514eeb8a9bca99) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da365c543d12176a956dba60f4b01c8e') in 0.001086 seconds 
-Start importing Assets/Sprite/TP_Note04_Bruno4.asset using Guid(c8ae866f9f1c90644a51edfc192fd196) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da38f1f75ef752b81c6329c886e4fc47') in 0.001160 seconds 
-Start importing Assets/Mesh/StorageProps_Medium3.asset using Guid(c84f12f02489cd84692e2a013bc7cb74) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3f87648a0df46943760d6939eaa7cca5') in 0.002018 seconds 
-Start importing Assets/Mesh/VP_Ext_FloorBrokenSmall01.asset using Guid(c88fd2e75ec436c4fa5e644e46521006) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f8b3f661d718d8100e592dc619cc288b') in 0.001285 seconds 
-Start importing Assets/Mesh/Clay2Low.asset using Guid(d830efa5948e0ac4d92be97624d18b44) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f0b0bc43c569e70ad01e749390cf57f') in 0.001379 seconds 
-Start importing Assets/Resources/previous_remoted_steamusers/SteamUser_Joe.asset using Guid(d8507d65fbcce134d9b7af40646d443f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '82e23197df8ff172bdd9169b41cf57c4') in 0.001079 seconds 
-Start importing Assets/Mesh/Pillars.asset using Guid(d80202f57f3b958469fe3462303d6e5a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'efe37a81d1a95b5ac7550b893d8b45b6') in 0.010768 seconds 
-Start importing Assets/Mesh/UT_MarketCrateSmall02_Mango.asset using Guid(d822bfc34afe06a44bd3be10b6af8a18) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f3eeebc7368aaaafd7874007d234e804') in 0.002717 seconds 
-Start importing Assets/Mesh/RT_RadarScreen.asset using Guid(d8338aa5f424a4d4b8ffdefe65afbd22) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a98156e184871bec6ae140b6db1eb1f2') in 0.001818 seconds 
-Start importing Assets/Mesh/Plane.000.asset using Guid(d8a42e28e7665dc44b15c683768ae540) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e77113ef27eed9f91d39a6975d6d9305') in 0.001141 seconds 
-Start importing Assets/Mesh/RT_PipeDownStraight.asset using Guid(d8c45b9abc9240543b0f1cc3e8dff5b9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '532c59d8e7a861e47f51afa1e0aa96e8') in 0.001347 seconds 
-Start importing Assets/Mesh/TangaroaUndergroundCeiling_LampOff.asset using Guid(d8e460a85b09c5e4b81ca9525db32e55) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2c750b9f0cd2f6fa386cde5d06e6b6b2') in 0.003318 seconds 
-Start importing Assets/Mesh/TP_SeleneComputerChallenge_Button0.asset using Guid(d885aa3dfe0b8a347a60aa81009656a1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '25c7d31e297fbf55d325fb7721f95aa1') in 0.001090 seconds 
-Start importing Assets/Sprite/Item_ScareCrow.asset using Guid(d8e685b9287f81c4db4a5a9f299cc1be) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a7a6557e6574fd6fd1ed4d78f6bc7140') in 0.000779 seconds 
-Start importing Assets/Mesh/Block_Roof_Thatch_XJunction.asset using Guid(d807a9b737003cd4e90c9fffc4e4b316) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dc1f2970249711837fa51059de0db11a') in 0.001633 seconds 
-Start importing Assets/Sprite/OutfitButton_Rouhi03.asset using Guid(d8276762265393943943c0059274ebf4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f32207c61a5131af4b7b201467689d0b') in 0.001123 seconds 
-Start importing Assets/Resources/iitems/materials/Head_HyenaBoss.asset using Guid(d857d5b5d3efa794589d14663c9d3251) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8a74f436155d6bdd0074957113d0d417') in 0.000799 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/vl_olofdialogue/VL_OlofDialogue_5_1.asset using Guid(d8485bea08e99624284ca51b9aa19fb9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e7acd91d1bd5c21c88583b7392f4b4d3
-Start importing Assets/Mesh/Deco_TableSmallRound_wall.asset using Guid(d848ab0ab65a9244d944df78ec489648) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3fbbab1839453d4898848f725110be28') in 0.001454 seconds 
+ #25 g_io_channel_new_file
+ #26 g_main_loop_run
+ #27 gtk_main
+ #28 main
+ #29 __libc_init_first
+ #30 __libc_start_main
+ #31 _start
+
+The following files have the same name as another file, but only differ in casing and will be ignored:
+	Assets/Mesh/TrashCan.asset
+	Assets/Mesh/TrashCan.asset.meta
+	Assets/Mesh/Trashcan.asset.meta
+	Assets/AnimationClip/Armature|T-Pose.anim.meta
+	Assets/AnimationClip/Armature|T-pose.anim.meta
+	Assets/AnimationClip/Armature|T-pose.anim
+	Assets/AnimationClip/Armature|T-Pose.anim
+	Assets/Mesh/Trashcan.asset
+Case sensitive file systems are not fully supported, please move or rename these files.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
+ #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
+ #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
+ #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
+ #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
+ #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
+ #8 Scan(ScanFilter const&)
+ #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
+ #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
+ #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
+ #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
+ #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
+ #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
+ #15 ColorSpaceLiveSwitch(bool)
+ #16 PlayerSettings::SyncCurrentColorSpace(bool)
+ #17 CheckPlayerSettingsChanged(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_
+ #18 Postprocess(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> >
+ #19 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
+ #20 InitialRefreshV2(bool)
+ #21 Application::InitializeProject()
+ #22 InitializeUnity(void*)
+ #23 g_main_context_check
+ #24 g_main_context_dispatch
+ #25 g_io_channel_new_file
+ #26 g_main_loop_run
+ #27 gtk_main
+ #28 main
+ #29 __libc_init_first
+ #30 __libc_start_main
+ #31 _start
+
+Registering precompiled user dll's ...
+Registered in 0.007061 seconds.
+Loading style catalogs (6)
+	StyleSheets/Extensions/base/common.uss
+	UIPackageResources/StyleSheets/Default/Variables/Public/common.uss
+	StyleSheets/Northstar/common.uss
+	StyleSheets/Extensions/fonts/inter.uss
+	StyleSheets/Extensions/base/dark.uss
+	UIPackageResources/StyleSheets/Default/Northstar/Palette/dark.uss
