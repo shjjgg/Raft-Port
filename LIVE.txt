@@ -1,68 +1,68 @@
-updated_utc: 2026-12-27T10:48:10Z
-runner_host_utc_epoch: 1798368490
+updated_utc: 2026-12-27T10:48:41Z
+runner_host_utc_epoch: 1798368521
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 4.5G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    starting compilation...
-    finished in 4.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 156 variants (16.25s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         4
     After settings filtering:   4
     After built-in stripping:   12
     After scriptable stripping: 12
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.24 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.92s CPU time), skipped 0 variants
+    finished in 0.36 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (1.44s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         240
-    After settings filtering:   240
-    After built-in stripping:   48
-    After scriptable stripping: 48
+Serialized binary data for shader Hidden/Internal-ScreenSpaceShadows in 0.00s
+    vulkan (total internal programs: 48, unique: 16)
+Compiling shader "Hidden/Internal-CombineDepthNormals" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 1.10 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (4.29s CPU time), skipped 0 variants
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "DEFERRED" (vp)
-    Full variant space:         60
-    After settings filtering:   60
-    After built-in stripping:   48
-    After scriptable stripping: 48
+Serialized binary data for shader Hidden/Internal-CombineDepthNormals in 0.00s
+    vulkan (total internal programs: 3, unique: 1)
+Compiling shader "Hidden/BlitCopy" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 1.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (4.20s CPU time), skipped 0 variants
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "" (vp)
-    Full variant space:         8
-    After settings filtering:   8
-    After built-in stripping:   24
-    After scriptable stripping: 24
+Serialized binary data for shader Hidden/BlitCopy in 0.00s
+    vulkan (total internal programs: 3, unique: 1)
+Compiling shader "Hidden/BlitCopyDepth" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.33 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.24s CPU time), skipped 0 variants
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "" (vp)
-    Full variant space:         16
-    After settings filtering:   16
-    After built-in stripping:   12
-    After scriptable stripping: 12
+Serialized binary data for shader Hidden/BlitCopyDepth in 0.00s
+    vulkan (total internal programs: 3, unique: 1)
+Compiling shader "Hidden/ConvertTexture" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.22 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.86s CPU time), skipped 0 variants
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Nature/SpeedTree in 0.00s
-    vulkan (total internal programs: 3528, unique: 915)
-Shader warning in 'Nature/SpeedTree': Automatically setting target of LOD_FADE_CROSSFADE to 3.0 at line 29
-Compressed shader 'Nature/SpeedTree' on vulkan from 10.67MB to 2.49MB
-Compressed shader 'Nature/SpeedTree' in 0.21s
-Compiling shader "Nature/SpeedTree Billboard" pass "FORWARD" (vp)
-    Full variant space:         1088
-    After settings filtering:   1088
-    After built-in stripping:   192
-    After scriptable stripping: 192
+Serialized binary data for shader Hidden/ConvertTexture in 0.00s
+    vulkan (total internal programs: 3, unique: 1)
+Compiling shader "Hidden/Internal-DeferredShading" pass "" (vp)
+    Full variant space:         94
+    After settings filtering:   94
+    After built-in stripping:   78
+    After scriptable stripping: 78
     Processed in 0.00 seconds
     starting compilation...
