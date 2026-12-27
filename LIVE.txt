@@ -1,12 +1,11 @@
-updated_utc: 2026-12-27T10:43:24Z
-runner_host_utc_epoch: 1798368204
+updated_utc: 2026-12-27T10:43:56Z
+runner_host_utc_epoch: 1798368236
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 3.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    Prepared data for serialisation in 0.00s
 Serialized binary data for shader Hidden/TerrainEngine/CrossBlendNeighbors in 0.00s
     vulkan (total internal programs: 3, unique: 1)
 Asset 'Rat_Animator': Transition 'AnyState -> MoveBlendTree' in state 'AnyState' doesn't have an Exit Time or any condition, transition will be ignored
@@ -66,3 +65,4 @@ Compiling shader "Particles/Standard Surface" pass "FORWARD" (vp)
     After scriptable stripping: 192
     Processed in 0.00 seconds
     starting compilation...
+    [ 61s] 112 / 192 variants ready
