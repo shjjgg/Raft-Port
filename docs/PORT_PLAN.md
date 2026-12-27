@@ -267,3 +267,13 @@
 - 修复：新增 `Assets/Scripts/PortRuntime/FmodAndroidInit.cs`，在 `RaftBoot.Awake()` 里用 `AndroidJavaClass` 取 `UnityPlayer.currentActivity` 并调用 `org.fmod.FMOD.init(activity)`（fmod.jar 内 `init(Context)` 只保存 gContext 并注册耳机广播，`getAssetManager()` 供 native 取 AssetManager），失败打 `FMOD_JAVA_INIT_FAIL`；成功打 `FMOD_JAVA_INIT ok`。`tools/compile_check.sh` 加 `-define:UNITY_ANDROID` + `UnityEngine.AndroidJNIModule.dll` 以本地编译校验该分支。
 - 另修：`Raft_Network.Start()` 的 `SteamUserStats.RequestCurrentStats()` 按 `SteamManager.Initialized` 短路（上轮唯一 Steam 残留异常）。
 - 待验证：`FMOD_JAVA_INIT ok`、`FMOD_PROBE[t4/t12]` 5 个 bank 全 loaded、EventNotFound / VCA / BankLoadException 消失。
+
+### P4.3.3（2026-12-27，commit 待定）— 竖屏翻转兜底 + 菜单 Steam 名短路
+依据 raft4.zip（P4.3.2 真机日志，36KB）：
+- **FMOD 已修复**：`FMOD_JAVA_INIT ok`，两次探针 5 个 bank（MasterBank / strings / VO_logs / VO_npc / VO_olof）全部 `loaded`；EventNotFound、VCANotFound、BankLoadException 全部消失。
+- 残留非渲染错误 1 条：`SteamFriends.GetPersonaName()`（`RGD_Settings_Character.get_Name` ← `CharacterBox.Open` ← `StartMenuScreen.LateStart`）未初始化抛 InvalidOperationException。
+- 方向：t0 为 2250x1080 横屏，t1.5 / t5 被翻成 1260x2750 竖屏；manifest `screenOrientation=fullUser(11)`，运行时 AutoRotation 未挡住竖屏。
+- 修复：
+  1. `RGD_Settings_Character.Name` getter 与 `SteamKeyJumper.Start` 按 `SteamManager.Initialized` 短路，未初始化回退 "Player" / STEAMKEY。
+  2. RaftBuilder `defaultInterfaceOrientation=LandscapeLeft`（manifest 锁定横屏）；RaftBoot 运行时 `Screen.orientation=LandscapeLeft`，Update 检测到竖屏/高>宽时再次拉回。
+- 渲染残留（P5 直译链，非阻塞）：UltimateWater（Spectrum/Depth Copy/Utilities Blur/Foam Global）、Hidden/BilateralBlur、Sandbox/VolumetricLight、Unknown material、kernelIndex 6<0 计算着色器缺失。

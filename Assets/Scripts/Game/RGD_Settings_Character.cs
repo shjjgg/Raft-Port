@@ -30,7 +30,14 @@ public class RGD_Settings_Character : SerializableBehaviour
 		{
 			if (string.IsNullOrEmpty(name))
 			{
-				name = SteamFriends.GetPersonaName();
+				if (SteamManager.Initialized)
+				{
+					name = SteamFriends.GetPersonaName();
+				}
+				else
+				{
+					name = "Player";
+				}
 			}
 			return name;
 		}

@@ -19,7 +19,7 @@ public class SteamKeyJumper : MonoBehaviour
 
 	private void Start()
 	{
-		if (useSteamName)
+		if (useSteamName && SteamManager.Initialized)
 		{
 			textComponent.text = SteamFriends.GetPersonaName();
 		}

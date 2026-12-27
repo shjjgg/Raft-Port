@@ -109,8 +109,8 @@ namespace RaftPort.EditorTools
             int.TryParse(Environment.GetEnvironmentVariable("GITHUB_RUN_NUMBER"), out code);
             PlayerSettings.Android.bundleVersionCode = code < 1 ? 1 : code;
 
-            // 屏幕方向：强制横屏（两侧横屏可自动翻转；禁止竖屏）。P4.2
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            // 屏幕方向：manifest 直接锁定横屏（landscape），运行时再兜底；P4.3.3 竖屏翻转兜底
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.useAnimatedAutorotation = false;
             PlayerSettings.allowedAutorotateToPortrait = false;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;

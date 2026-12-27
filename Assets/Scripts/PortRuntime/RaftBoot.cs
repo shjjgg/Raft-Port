@@ -19,14 +19,15 @@ namespace RaftPort
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
-            // 强制横屏（P4.2）：不允许竖屏，仅左右两个横屏方向随传感器翻转
+            // 强制横屏（P4.2 / P4.3.3）：manifest 锁定 LandscapeLeft，运行时再兜底；
+            // 竖屏被传感器或场景脚本翻出来时，Update 里会再次强制拉回。
             try
             {
                 Screen.autorotateToPortrait = false;
                 Screen.autorotateToPortraitUpsideDown = false;
                 Screen.autorotateToLandscapeLeft = true;
                 Screen.autorotateToLandscapeRight = true;
-                Screen.orientation = ScreenOrientation.AutoRotation;
+                Screen.orientation = ScreenOrientation.LandscapeLeft;
             }
             catch (Exception e) { PortLog.Warn("ORIENT_FAIL " + e.Message); }
 
@@ -67,6 +68,16 @@ namespace RaftPort
         {
             _frames++;
             _heartbeat += Time.unscaledDeltaTime;
+
+            // 横屏兜底：一旦被翻成竖屏就立刻拉回 LandscapeLeft
+            if (Screen.orientation == ScreenOrientation.Portrait
+                || Screen.orientation == ScreenOrientation.PortraitUpsideDown
+                || (Screen.height > Screen.width && Screen.orientation != ScreenOrientation.LandscapeLeft
+                    && Screen.orientation != ScreenOrientation.LandscapeRight))
+            {
+                try { Screen.orientation = ScreenOrientation.LandscapeLeft; } catch { }
+            }
+
             if (_heartbeat >= 10f)
             {
                 PortLog.Info("HEARTBEAT frames=" + _frames + " fps=" + Mathf.RoundToInt(_frames / _heartbeat) + " scene=" + gameObject.scene.name);
