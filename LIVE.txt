@@ -1,21 +1,11 @@
-updated_utc: 2026-12-27T10:39:09Z
-runner_host_utc_epoch: 1798367949
+updated_utc: 2026-12-27T10:39:41Z
+runner_host_utc_epoch: 1798367981
 container_id: 1328a0f4dd4b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 0.53 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.98s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Particles/Standard Unlit in 0.00s
-    vulkan (total internal programs: 48, unique: 16)
-Compiling shader "Sprites/Diffuse" pass "FORWARD" (vp)
-    Full variant space:         44
-    After settings filtering:   44
-    After built-in stripping:   96
-    After scriptable stripping: 96
-    Processed in 0.00 seconds
     starting compilation...
     finished in 2.34 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (9.22s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
@@ -66,3 +56,13 @@ Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
     starting compilation...
     [ 60s] 440 / 1920 variants ready
     [120s] 868 / 1920 variants ready
+    [181s] 1550 / 1920 variants ready
+    finished in 199.39 seconds. Local cache hits 474 (0.02s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1446 variants (796.73s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.03s
+Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
+    Full variant space:         800
+    After settings filtering:   800
+    After built-in stripping:   600
+    After scriptable stripping: 600
+    Processed in 0.00 seconds
+    starting compilation...
