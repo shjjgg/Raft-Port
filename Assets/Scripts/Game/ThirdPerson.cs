@@ -262,7 +262,7 @@ public class ThirdPerson : MonoBehaviour
 			}
 			else
 			{
-				vector4 = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
+				vector4 = new Vector2(Input.GetAxis("Mouse X") + RaftPort.TouchInputState.ConsumeLookX(), Input.GetAxis("Mouse Y") + RaftPort.TouchInputState.ConsumeLookY());
 			}
 			float x = (InvertMouseY ? vector4.y : (0f - vector4.y));
 			localCameraRotation += new Vector3(x, vector4.x, 0f) * Sensitivity;

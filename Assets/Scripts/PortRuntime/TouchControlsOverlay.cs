@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -9,12 +8,8 @@ using UnityEngine.UI;
 namespace RaftPort
 {
     /// <summary>
-    /// 原版风格极简触屏控制层（半透明暗底 + 细描边圆形/圆角感按钮 + 简洁键位短标签）。
-    /// - UI 纯显示（raycastTarget=false），直接通过 Input.touches 做多点触控命中与 fingerId 跟踪，
-    ///   不依赖游戏 EventSystem / InputSystemUIInputModule 配置，支持多指同时摇杆+滑视角+按键。
-    /// - 菜单打开时自动开启 simulateMouseWithTouches（原版 UGUI 按钮/输入框可直接点按并唤起系统软键盘）；
-    ///   回到游戏后自动关闭，防止拖动摇杆/视角触发误攻击。
-    /// - 三路输入同时注入：MyInput identifier、CustomInputConfig KeyCode、以及从游戏自身绑定反查 Key 的 InputSystem 虚拟键盘/鼠标。
+    /// Raft 风格全功能触屏 UI（海木暖色系 · 矢量线稿图标 · 圆角面板 · 菜单自动避让）。
+    /// UI 纯显示（raycastTarget=false），由 Input.touches 直接做多点触控命中与 fingerId 跟踪。
     /// </summary>
     [DefaultExecutionOrder(10000)]
     public class TouchControlsOverlay : MonoBehaviour
@@ -32,42 +27,50 @@ namespace RaftPort
             catch (Exception e) { Debug.LogError("[TouchOverlay] bootstrap fail: " + e); }
         }
 
-        class TouchBtn
+        class Btn
         {
-            public string label;
+            public string label;          // 非空则显示文字；为空则显示线稿图标
+            public string iconKey;        // 线稿图标键
             public string id;             // MyInput identifier
-            public KeyCode keyCode = KeyCode.None; // 附加 KeyCode 脉冲（用于菜单开关等）
-            public string inputAction;    // 用于自动反查键盘绑定的 InputAction 名
-            public int special;           // 0 普通, 1 左键鼠标, 2 右键鼠标, 3 暂停, 4 收起/展开切换, 5 AutoRun 开关
+            public KeyCode keyCode = KeyCode.None;
+            public string inputAction;    // 自动反查 InputAction 键盘绑定
+            public int special;           // 0 普通, 1 左键鼠标, 2 右键鼠标, 3 暂停, 4 折叠开关, 5 疾跑开关, 6 下蹲/下潜, 7 快捷栏格, 8 换视角
+            public int hotbarIndex = -1;  // special==7 时对应 Hotbar0..7
             public RectTransform rt;
-            public Image fill;
+            public Image bgFill;
+            public Image iconImg;
             public Text text;
+            public CanvasGroup group;
             public int fingerId = -1;
             public bool isToggle;
             public bool toggledOn;
-            public float w, h;            // 参考分辨率尺寸
+            public bool pinned;           // 菜单打开时仍显示（暂停/收起按钮）
+            public Vector2 basePos;
+            public Vector2 curPos;        // 用于安全区偏移平滑跟随
+            public bool isRoundedRect = true;
         }
 
         Canvas _canvas;
         RectTransform _canvasRt;
         Font _font;
-        Sprite _circleSprite;
-        Sprite _ringSprite;
+        Sprite _circleSprite, _ringSprite, _roundRectSprite;
+        readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
 
-        RectTransform _joyBase;
-        RectTransform _joyKnob;
-        Image _joyBaseImg;
+        readonly List<Btn> _allBtns = new List<Btn>();
+        Btn _menuBtn, _hideBtn, _chatBtn;
+
+        RectTransform _joyAnchor, _joyBase, _joyKnob;
+        Image _joyBaseFill, _joyKnobImg;
+        CanvasGroup _joyBaseGroup, _joyKnobGroup;
         int _joyFinger = -1;
         Vector2 _joyAxis;
+        Vector2 _joyScreenCenter;
+        bool _joyFloating;
 
-        RectTransform _lookArea;
         int _lookFinger = -1;
         Vector2 _lookLastPos;
-
-        readonly List<TouchBtn> _buttons = new List<TouchBtn>();
-        readonly List<TouchBtn> _collapsible = new List<TouchBtn>();
-        TouchBtn _hideBtn;
-        bool _collapsed;
+        int _hotbarFinger = -1;
+        Btn _hotbarCurrent;
 
         Keyboard _vKeyboard;
         Mouse _vMouse;
@@ -77,22 +80,24 @@ namespace RaftPort
         bool _mouseLeftHeld, _mouseRightHeld;
         readonly Dictionary<string, Key> _actionKeyCache = new Dictionary<string, Key>();
 
-        static readonly Color ColBg = new Color(0.08f, 0.11f, 0.14f, 0.52f);
-        static readonly Color ColBgActive = new Color(0.78f, 0.86f, 0.88f, 0.72f);
-        static readonly Color ColText = new Color(0.95f, 0.96f, 0.94f, 0.92f);
-        static readonly Color ColTextActive = new Color(0.06f, 0.09f, 0.12f, 0.95f);
+        // 视觉配色：Raft 深海蓝黑 + 象牙白 + 暖沙金
+        static readonly Color ColPanel = new Color(0.078f, 0.129f, 0.157f, 0.60f);
+        static readonly Color ColRim = new Color(0.93f, 0.90f, 0.82f, 0.36f);
+        static readonly Color ColIvory = new Color(0.96f, 0.94f, 0.88f, 0.94f);
+        static readonly Color ColGold = new Color(0.88f, 0.78f, 0.55f, 0.88f);
+        static readonly Color ColDarkIcon = new Color(0.10f, 0.14f, 0.17f, 0.96f);
 
         void Awake()
         {
             try
             {
-                BuildSpritesAndFont();
+                BuildAssets();
                 BuildCanvas();
                 BuildLayout();
                 TouchInputState.MoveAxis = Vector2.zero;
                 try { _vKeyboard = InputSystem.AddDevice<Keyboard>("TouchVirtualKeyboard"); } catch { }
                 try { _vMouse = InputSystem.AddDevice<Mouse>("TouchVirtualMouse"); } catch { }
-                PortLog.Info("TOUCH_OVERLAY init ok buttons=" + _buttons.Count);
+                PortLog.Info("TOUCH_OVERLAY_V2 init ok buttons=" + _allBtns.Count);
             }
             catch (Exception e)
             {
@@ -100,41 +105,206 @@ namespace RaftPort
             }
         }
 
-        void BuildSpritesAndFont()
+        #region Procedural Sprites & Vector Icons
+
+        void BuildAssets()
         {
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            _circleSprite = MakeCircleSprite(false);
+            _ringSprite = MakeCircleSprite(true);
+            _roundRectSprite = MakeRoundRectSprite();
 
-            const int S = 96;
-            // 实心圆（带抗锯齿边缘）
-            var texC = new Texture2D(S, S, TextureFormat.RGBA32, false);
-            texC.wrapMode = TextureWrapMode.Clamp;
-            var px = new Color[S * S];
-            float r = S * 0.5f - 1f;
-            Vector2 c = new Vector2(S * 0.5f - 0.5f, S * 0.5f - 0.5f);
-            for (int y = 0; y < S; y++)
-                for (int x = 0; x < S; x++)
-                {
-                    float d = Vector2.Distance(new Vector2(x, y), c);
-                    float a = Mathf.Clamp01(r - d + 0.5f);
-                    px[y * S + x] = new Color(1, 1, 1, a);
-                }
-            texC.SetPixels(px); texC.Apply();
-            _circleSprite = Sprite.Create(texC, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f));
-
-            // 细描边圆环
-            var texR = new Texture2D(S, S, TextureFormat.RGBA32, false);
-            texR.wrapMode = TextureWrapMode.Clamp;
-            for (int y = 0; y < S; y++)
-                for (int x = 0; x < S; x++)
-                {
-                    float d = Vector2.Distance(new Vector2(x, y), c);
-                    float a = Mathf.Clamp01(r - d + 0.5f) * Mathf.Clamp01(d - (r - 3f) + 0.5f);
-                    px[y * S + x] = new Color(1, 1, 1, a);
-                }
-            texR.SetPixels(px); texR.Apply();
-            _ringSprite = Sprite.Create(texR, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f));
+            _icons["crosshair"] = MakeIcon("crosshair");
+            _icons["jump"] = MakeIcon("jump");
+            _icons["crouch"] = MakeIcon("crouch");
+            _icons["view"] = MakeIcon("view");
+            _icons["rotate"] = MakeIcon("rotate");
+            _icons["bag"] = MakeIcon("bag");
+            _icons["drop"] = MakeIcon("drop");
+            _icons["run"] = MakeIcon("run");
+            _icons["pause"] = MakeIcon("pause");
+            _icons["chat"] = MakeIcon("chat");
+            _icons["rbtn"] = MakeIcon("rbtn");
         }
+
+        Sprite MakeCircleSprite(bool ring)
+        {
+            const int S = 96;
+            var tex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color[S * S];
+            Vector2 c = new Vector2(S * 0.5f - 0.5f, S * 0.5f - 0.5f);
+            float r = S * 0.5f - 1.5f;
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), c);
+                    float outer = Mathf.Clamp01(r - d + 0.6f);
+                    float a = ring ? outer * Mathf.Clamp01(d - (r - 3.2f) + 0.6f) : outer;
+                    px[y * S + x] = new Color(1, 1, 1, a);
+                }
+            tex.SetPixels(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f));
+        }
+
+        Sprite MakeRoundRectSprite()
+        {
+            const int S = 64;
+            float rad = 20f;
+            var tex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color[S * S];
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float qx = Mathf.Abs(x + 0.5f - S * 0.5f) - (S * 0.5f - rad);
+                    float qy = Mathf.Abs(y + 0.5f - S * 0.5f) - (S * 0.5f - rad);
+                    float dist = Vector2.Max(new Vector2(qx, qy), Vector2.zero).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0f) - rad;
+                    float a = Mathf.Clamp01(0.5f - dist);
+                    px[y * S + x] = new Color(1, 1, 1, a);
+                }
+            tex.SetPixels(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(22, 22, 22, 22));
+        }
+
+        static float SegDist(Vector2 p, Vector2 a, Vector2 b)
+        {
+            Vector2 pa = p - a, ba = b - a;
+            float h = Mathf.Clamp01(Vector2.Dot(pa, ba) / Mathf.Max(0.0001f, Vector2.Dot(ba, ba)));
+            return (pa - ba * h).magnitude;
+        }
+
+        static void DrawSeg(Color[] px, int size, Vector2 a, Vector2 b, float halfThick)
+        {
+            int x0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.x, b.x) - halfThick - 3));
+            int x1 = Mathf.Min(size - 1, Mathf.CeilToInt(Mathf.Max(a.x, b.x) + halfThick + 3));
+            int y0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.y, b.y) - halfThick - 3));
+            int y1 = Mathf.Min(size - 1, Mathf.CeilToInt(Mathf.Max(a.y, b.y) + halfThick + 3));
+            for (int y = y0; y <= y1; y++)
+                for (int x = x0; x <= x1; x++)
+                {
+                    float d = SegDist(new Vector2(x + 0.5f, y + 0.5f), a, b);
+                    float cov = Mathf.Clamp01(halfThick + 0.6f - d);
+                    int i = y * size + x;
+                    float na = Mathf.Max(px[i].a, cov);
+                    px[i] = new Color(1, 1, 1, na);
+                }
+        }
+
+        static void DrawArc(Color[] px, int size, Vector2 center, float radius, float degStart, float degEnd, float halfThick)
+        {
+            int steps = Mathf.Max(8, Mathf.CeilToInt(Mathf.Abs(degEnd - degStart) / 3f));
+            Vector2 prev = center + new Vector2(Mathf.Cos(degStart * Mathf.Deg2Rad), Mathf.Sin(degStart * Mathf.Deg2Rad)) * radius;
+            for (int i = 1; i <= steps; i++)
+            {
+                float ang = Mathf.Lerp(degStart, degEnd, (float)i / steps) * Mathf.Deg2Rad;
+                Vector2 cur = center + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * radius;
+                DrawSeg(px, size, prev, cur, halfThick);
+                prev = cur;
+            }
+        }
+
+        Sprite MakeIcon(string kind)
+        {
+            const int S = 128;
+            var px = new Color[S * S];
+            float ht = 3.6f; // 圆头线段半粗
+            Vector2 c = new Vector2(64, 64);
+
+            switch (kind)
+            {
+                case "crosshair":
+                    DrawArc(px, S, c, 34, 0, 360, 2.8f);
+                    DrawSeg(px, S, new Vector2(64, 94), new Vector2(64, 110), 2.8f);
+                    DrawSeg(px, S, new Vector2(64, 34), new Vector2(64, 18), 2.8f);
+                    DrawSeg(px, S, new Vector2(34, 64), new Vector2(18, 64), 2.8f);
+                    DrawSeg(px, S, new Vector2(94, 64), new Vector2(110, 64), 2.8f);
+                    DrawArc(px, S, c, 4.5f, 0, 360, 3.6f);
+                    break;
+                case "jump":
+                    DrawSeg(px, S, new Vector2(64, 24), new Vector2(64, 100), ht + 0.4f);
+                    DrawSeg(px, S, new Vector2(64, 100), new Vector2(38, 74), ht + 0.4f);
+                    DrawSeg(px, S, new Vector2(64, 100), new Vector2(90, 74), ht + 0.4f);
+                    break;
+                case "crouch":
+                    DrawSeg(px, S, new Vector2(64, 98), new Vector2(64, 40), ht + 0.4f);
+                    DrawSeg(px, S, new Vector2(64, 40), new Vector2(40, 64), ht + 0.4f);
+                    DrawSeg(px, S, new Vector2(64, 40), new Vector2(88, 64), ht + 0.4f);
+                    DrawSeg(px, S, new Vector2(30, 24), new Vector2(98, 24), ht);
+                    break;
+                case "view":
+                    // 四角取景框 + 中心圆
+                    float l = 22, m = 28, M = 100;
+                    DrawSeg(px, S, new Vector2(m, M), new Vector2(m + l, M), ht);
+                    DrawSeg(px, S, new Vector2(m, M), new Vector2(m, M - l), ht);
+                    DrawSeg(px, S, new Vector2(M, M), new Vector2(M - l, M), ht);
+                    DrawSeg(px, S, new Vector2(M, M), new Vector2(M, M - l), ht);
+                    DrawSeg(px, S, new Vector2(m, m), new Vector2(m + l, m), ht);
+                    DrawSeg(px, S, new Vector2(m, m), new Vector2(m, m + l), ht);
+                    DrawSeg(px, S, new Vector2(M, m), new Vector2(M - l, m), ht);
+                    DrawSeg(px, S, new Vector2(M, m), new Vector2(M, m + l), ht);
+                    DrawArc(px, S, c, 13, 0, 360, 3f);
+                    break;
+                case "rotate":
+                    DrawArc(px, S, c, 34, -35, 225, 3.4f);
+                    float endAng = 225 * Mathf.Deg2Rad;
+                    Vector2 tip = c + new Vector2(Mathf.Cos(endAng), Mathf.Sin(endAng)) * 34;
+                    Vector2 dir = new Vector2(-Mathf.Sin(endAng), Mathf.Cos(endAng));
+                    Vector2 nrm = new Vector2(Mathf.Cos(endAng), Mathf.Sin(endAng));
+                    DrawSeg(px, S, tip, tip - dir * 18 + nrm * 12, 3.2f);
+                    DrawSeg(px, S, tip, tip - dir * 6 - nrm * 18, 3.2f);
+                    break;
+                case "bag":
+                    // 圆角几何背包：包身 + 提手 + 前袋横线
+                    DrawSeg(px, S, new Vector2(36, 30), new Vector2(36, 86), 3.2f);
+                    DrawSeg(px, S, new Vector2(92, 30), new Vector2(92, 86), 3.2f);
+                    DrawSeg(px, S, new Vector2(36, 30), new Vector2(92, 30), 3.2f);
+                    DrawSeg(px, S, new Vector2(36, 86), new Vector2(92, 86), 3.2f);
+                    DrawSeg(px, S, new Vector2(48, 86), new Vector2(48, 100), 3f);
+                    DrawSeg(px, S, new Vector2(80, 86), new Vector2(80, 100), 3f);
+                    DrawSeg(px, S, new Vector2(48, 100), new Vector2(80, 100), 3f);
+                    DrawSeg(px, S, new Vector2(48, 56), new Vector2(80, 56), 2.8f);
+                    DrawSeg(px, S, new Vector2(48, 44), new Vector2(48, 56), 2.6f);
+                    DrawSeg(px, S, new Vector2(80, 44), new Vector2(80, 56), 2.6f);
+                    DrawSeg(px, S, new Vector2(48, 44), new Vector2(80, 44), 2.6f);
+                    break;
+                case "drop":
+                    DrawSeg(px, S, new Vector2(42, 98), new Vector2(84, 52), 4f);
+                    DrawSeg(px, S, new Vector2(84, 52), new Vector2(56, 54), 4f);
+                    DrawSeg(px, S, new Vector2(84, 52), new Vector2(82, 80), 4f);
+                    DrawSeg(px, S, new Vector2(30, 28), new Vector2(72, 28), 3.2f);
+                    break;
+                case "run":
+                    DrawSeg(px, S, new Vector2(28, 38), new Vector2(52, 64), 4f);
+                    DrawSeg(px, S, new Vector2(52, 64), new Vector2(28, 90), 4f);
+                    DrawSeg(px, S, new Vector2(64, 38), new Vector2(88, 64), 4f);
+                    DrawSeg(px, S, new Vector2(88, 64), new Vector2(64, 90), 4f);
+                    break;
+                case "pause":
+                    DrawSeg(px, S, new Vector2(48, 30), new Vector2(48, 98), 6.2f);
+                    DrawSeg(px, S, new Vector2(80, 30), new Vector2(80, 98), 6.2f);
+                    break;
+                case "chat":
+                    DrawSeg(px, S, new Vector2(28, 44), new Vector2(100, 44), 2.8f);
+                    DrawSeg(px, S, new Vector2(28, 96), new Vector2(100, 96), 2.8f);
+                    DrawSeg(px, S, new Vector2(28, 44), new Vector2(28, 96), 2.8f);
+                    DrawSeg(px, S, new Vector2(100, 44), new Vector2(100, 96), 2.8f);
+                    DrawSeg(px, S, new Vector2(44, 44), new Vector2(36, 26), 3f);
+                    DrawSeg(px, S, new Vector2(36, 26), new Vector2(62, 44), 3f);
+                    DrawSeg(px, S, new Vector2(44, 78), new Vector2(84, 78), 2.6f);
+                    DrawSeg(px, S, new Vector2(44, 62), new Vector2(70, 62), 2.6f);
+                    break;
+                case "rbtn":
+                    DrawArc(px, S, c, 26, 0, 360, 3.6f);
+                    DrawArc(px, S, c, 4f, 0, 360, 4f);
+                    break;
+            }
+
+            var tex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            tex.SetPixels(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f));
+        }
+
+        #endregion
 
         void BuildCanvas()
         {
@@ -151,7 +321,7 @@ namespace RaftPort
             _canvasRt = go.GetComponent<RectTransform>();
         }
 
-        RectTransform MakeCircleImg(string name, Transform parent, Vector2 pos, Vector2 size, Color color, bool ring)
+        Image MakeImgObj(string name, Transform parent, Vector2 pos, Vector2 size, Sprite sprite, Color col, bool sliced = false)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             var rt = go.GetComponent<RectTransform>();
@@ -161,105 +331,105 @@ namespace RaftPort
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
             var img = go.GetComponent<Image>();
-            img.sprite = ring ? _ringSprite : _circleSprite;
-            img.color = color;
+            img.sprite = sprite;
+            if (sliced && sprite == _roundRectSprite) img.type = Image.Type.Sliced;
+            img.color = col;
             img.raycastTarget = false;
-            return rt;
+            return img;
         }
 
-        RectTransform MakeLabel(string name, Transform parent, Vector2 pos, Vector2 size, string content, int fontSize)
+        Btn MakeBtn(string label, string iconKey, Vector2 pos, Vector2 size, string id = null, int special = 0,
+            string inputAction = null, bool collapsible = true, KeyCode keyCode = KeyCode.None, bool toggle = false, bool rounded = false)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
-            var rt = go.GetComponent<RectTransform>();
-            rt.SetParent(parent, false);
-            rt.anchorMin = rt.anchorMax = new Vector2(0, 0);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = pos;
-            rt.sizeDelta = size;
-            var t = go.GetComponent<Text>();
-            t.font = _font;
-            t.text = content;
-            t.fontSize = fontSize;
-            t.fontStyle = FontStyle.Bold;
-            t.alignment = TextAnchor.MiddleCenter;
-            t.color = ColText;
-            t.raycastTarget = false;
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
-            t.verticalOverflow = VerticalWrapMode.Overflow;
-            return rt;
-        }
+            Sprite bgSprite = rounded ? _roundRectSprite : _circleSprite;
+            var rimImg = MakeImgObj("BtnRim_" + (label ?? iconKey), _canvasRt, pos, size, bgSprite, ColRim, rounded);
+            var bgImg = MakeImgObj("Bg", rimImg.transform, Vector2.zero, size - new Vector2(3.2f, 3.2f), bgSprite, ColPanel, rounded);
+            var rt = rimImg.rectTransform;
+            var cg = rimImg.gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false; cg.interactable = false;
 
-        void MakeBtn(string label, Vector2 pos, Vector2 size, string id = null, int special = 0, string inputAction = null, bool collapsible = true, KeyCode keyCode = KeyCode.None, bool toggle = false)
-        {
-            var rt = MakeCircleImg("Btn_" + label, _canvasRt, pos, size, ColBg, false);
-            MakeCircleImg("Rim", rt, Vector2.zero, size, new Color(0.9f, 0.95f, 0.95f, 0.38f), true);
-            var txtRt = MakeLabel("Txt", rt, Vector2.zero, size, label, Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.30f));
-            var b = new TouchBtn
+            Image iconImg = null;
+            Text txt = null;
+            if (!string.IsNullOrEmpty(iconKey))
             {
-                label = label, id = id, special = special, inputAction = inputAction, keyCode = keyCode,
-                rt = rt, fill = rt.GetComponent<Image>(), text = txtRt.GetComponent<Text>(),
-                w = size.x, h = size.y, isToggle = toggle
+                iconImg = MakeImgObj("Icon", rt, Vector2.zero, size * 0.58f, _icons[iconKey], ColIvory);
+            }
+            else if (!string.IsNullOrEmpty(label))
+            {
+                var go = new GameObject("Txt", typeof(RectTransform), typeof(Text));
+                var trt = go.GetComponent<RectTransform>();
+                trt.SetParent(rt, false);
+                trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
+                trt.pivot = new Vector2(0.5f, 0.5f);
+                trt.anchoredPosition = Vector2.zero;
+                trt.sizeDelta = size;
+                txt = go.GetComponent<Text>();
+                txt.font = _font;
+                txt.text = label;
+                txt.fontSize = label.Length >= 4 ? Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.24f) : Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.34f);
+                txt.fontStyle = FontStyle.Bold;
+                txt.alignment = TextAnchor.MiddleCenter;
+                txt.color = ColIvory;
+                txt.raycastTarget = false;
+                txt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                txt.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+
+            var b = new Btn
+            {
+                label = label, iconKey = iconKey, id = id, special = special, inputAction = inputAction,
+                keyCode = keyCode, rt = rt, bgFill = bgImg, iconImg = iconImg, text = txt, group = cg,
+                isToggle = toggle, isRoundedRect = rounded, pinned = !collapsible, basePos = pos, curPos = pos
             };
-            _buttons.Add(b);
-            if (collapsible) _collapsible.Add(b);
+            if (special == 7 && id != null && id.StartsWith("Hotbar") && int.TryParse(id.Substring(6), out int hi)) b.hotbarIndex = hi;
+
+            _allBtns.Add(b);
+            return b;
         }
 
         void BuildLayout()
         {
-            // 左下虚拟摇杆（圆心 210,205，半径 128）
-            _joyBase = MakeCircleImg("JoyBase", _canvasRt, new Vector2(210, 205), new Vector2(256, 256), ColBg, false);
-            _joyBaseImg = _joyBase.GetComponent<Image>();
-            MakeCircleImg("JoyRim", _joyBase, Vector2.zero, new Vector2(256, 256), new Color(0.92f, 0.95f, 0.95f, 0.35f), true);
-            _joyKnob = MakeCircleImg("JoyKnob", _canvasRt, new Vector2(210, 205), new Vector2(100, 100), new Color(0.9f, 0.94f, 0.95f, 0.55f), false);
+            // 左下摇杆锚点与视觉（外圈 248，细描边；摇杆球 96）
+            var anc = new GameObject("JoyAnchor", typeof(RectTransform)).GetComponent<RectTransform>();
+            anc.SetParent(_canvasRt, false);
+            anc.anchorMin = anc.anchorMax = new Vector2(0, 0);
+            anc.anchoredPosition = new Vector2(210, 210);
+            _joyAnchor = anc;
 
-            // 右半屏透明滑视角区域（位置放最底层，仅作坐标参考不依赖射线）
-            var lookGo = new GameObject("LookZone", typeof(RectTransform));
-            _lookArea = lookGo.GetComponent<RectTransform>();
-            _lookArea.SetParent(_canvasRt, false);
-            _lookArea.anchorMin = _lookArea.anchorMax = new Vector2(0, 0);
-            _lookArea.pivot = new Vector2(0.5f, 0.5f);
-            _lookArea.anchoredPosition = new Vector2(1920f * 0.72f, 540);
-            _lookArea.sizeDelta = new Vector2(1920f * 0.56f, 1080);
+            _joyBase = MakeImgObj("JoyBase", _canvasRt, new Vector2(210, 210), new Vector2(248, 248), _circleSprite, ColPanel).rectTransform;
+            _joyBaseGroup = _joyBase.gameObject.AddComponent<CanvasGroup>(); _joyBaseGroup.blocksRaycasts = false;
+            _joyBaseFill = _joyBase.GetComponent<Image>();
+            MakeImgObj("JoyOuterRing", _joyBase, Vector2.zero, new Vector2(248, 248), _ringSprite, ColRim);
+            MakeImgObj("JoyInnerRing", _joyBase, Vector2.zero, new Vector2(132, 132), _ringSprite, new Color(0.93f, 0.90f, 0.82f, 0.18f));
+            _joyKnob = MakeImgObj("JoyKnob", _canvasRt, new Vector2(210, 210), new Vector2(96, 96), _circleSprite, new Color(0.94f, 0.91f, 0.84f, 0.62f)).rectTransform;
+            _joyKnobGroup = _joyKnob.gameObject.AddComponent<CanvasGroup>(); _joyKnobGroup.blocksRaycasts = false;
+            _joyKnobImg = _joyKnob.GetComponent<Image>();
 
-            // 右下主操作区（简洁字母标签，贴合原版键位命名）
-            MakeBtn("E", new Vector2(1760, 220), new Vector2(166, 166), "Interact", 0, "Interact");       // 交互
-            MakeBtn("LMB", new Vector2(1550, 195), new Vector2(154, 154), null, 1, null);                   // 左键：使用/攻击/放置
-            MakeBtn("RMB", new Vector2(1760, 420), new Vector2(134, 134), "RMB", 2, null);                  // 右键：取消/副手
-            MakeBtn("JMP", new Vector2(1545, 385), new Vector2(138, 118), "Jump", 0, "Jump");               // 跳跃
-            MakeBtn("TAB", new Vector2(1345, 175), new Vector2(122, 100), "Inventory", 0, "Inventory");     // 背包
-            MakeBtn("DROP", new Vector2(1355, 318), new Vector2(112, 92), "Drop", 0, null);                 // 丢弃
-            MakeBtn("RUN", new Vector2(1355, 452), new Vector2(112, 92), "AutoRun", 5, null, true, KeyCode.None, true); // 疾跑开关
+            // 右下主操作区（准星主用最大；E 交互圆徽；跳跃箭头；副用 RMB 小圆钮）
+            MakeBtn(null, "crosshair", new Vector2(1770, 200), new Vector2(162, 162), null, 1);
+            MakeBtn("E", null, new Vector2(1765, 408), new Vector2(118, 118), "Interact", 0, "Interact");
+            MakeBtn(null, "jump", new Vector2(1558, 180), new Vector2(138, 138), "Jump", 0, "Jump");
+            MakeBtn(null, "rbtn", new Vector2(1565, 345), new Vector2(104, 104), "RMB", 2);
 
-            // 底部快捷栏 1-8（对应 MyInput Hotbar0..Hotbar7）
+            // 右中工具条：整齐一排 6 个圆角小方钮（下蹲/下潜、换视角、建造旋转、背包、丢弃、疾跑开关）
+            float tx = 1060f, ty = 612f, gap = 102f;
+            MakeBtn(null, "crouch", new Vector2(tx + 0 * gap, ty), new Vector2(90, 90), "Crouch", 6, "Crouch", true, KeyCode.None, false, true);
+            MakeBtn(null, "view", new Vector2(tx + 1 * gap, ty), new Vector2(90, 90), "Thirdperson", 8, null, true, KeyCode.None, false, true);
+            MakeBtn(null, "rotate", new Vector2(tx + 2 * gap, ty), new Vector2(90, 90), "Rotate", 0, "Rotate", true, KeyCode.None, false, true);
+            MakeBtn(null, "bag", new Vector2(tx + 3 * gap, ty), new Vector2(90, 90), "Inventory", 0, "Inventory", true, KeyCode.None, false, true);
+            MakeBtn(null, "drop", new Vector2(tx + 4 * gap, ty), new Vector2(90, 90), "Drop", 0, null, true, KeyCode.None, false, true);
+            MakeBtn(null, "run", new Vector2(tx + 5 * gap, ty), new Vector2(90, 90), "AutoRun", 5, null, true, KeyCode.None, true, true);
+
+            // 底部快捷栏 1-8（位于原版物品图标正上方，避免遮挡原版格子图标）
             for (int i = 0; i < 8; i++)
             {
-                string actionName = "Hotbar" + i;
-                MakeBtn((i + 1).ToString(), new Vector2(560 + i * 94, 50), new Vector2(84, 66), actionName, 0, null, true, KeyCode.None, false);
+                MakeBtn((i + 1).ToString(), null, new Vector2(690 + i * 78f, 128), new Vector2(70, 52), "Hotbar" + i, 7, null, true, KeyCode.None, false, true);
             }
 
-            // 顶角常驻按钮：收起/展开、聊天、暂停（暂停键不折叠，保证随时可暂停）
-            _hideBtn = CreateStandaloneBtn("HIDE", new Vector2(100, 1022), new Vector2(130, 62));
-            MakeBtn("CHAT", new Vector2(1645, 1020), new Vector2(130, 62), "Chat", 0, null, false);
-            MakeBtn("MENU", new Vector2(1835, 1020), new Vector2(148, 68), null, 3, null, false);
-        }
-
-        TouchBtn CreateStandaloneBtn(string label, Vector2 pos, Vector2 size)
-        {
-            var rt = MakeCircleImg("Btn_" + label, _canvasRt, pos, size, ColBg, false);
-            MakeCircleImg("Rim", rt, Vector2.zero, size, new Color(0.9f, 0.95f, 0.95f, 0.38f), true);
-            var txtRt = MakeLabel("Txt", rt, Vector2.zero, size, label, 24);
-            return new TouchBtn { label = label, rt = rt, fill = rt.GetComponent<Image>(), text = txtRt.GetComponent<Text>(), w = size.x, h = size.y };
-        }
-
-        static bool HitCircle(RectTransform rt, Vector2 screenPos, float padding = 1.0f)
-        {
-            var c = new Vector3[4];
-            rt.GetWorldCorners(c);
-            float cx = (c[0].x + c[2].x) * 0.5f;
-            float cy = (c[0].y + c[2].y) * 0.5f;
-            float r = Mathf.Max(c[2].x - c[0].x, c[2].y - c[0].y) * 0.5f * padding;
-            float dx = screenPos.x - cx, dy = screenPos.y - cy;
-            return dx * dx + dy * dy <= r * r;
+            // 常驻顶角按钮：左上收起、右上聊天气泡、右上暂停双竖条
+            _hideBtn = MakeBtn("HIDE", null, new Vector2(98, 1022), new Vector2(116, 58), null, 4, null, false, KeyCode.None, false, true);
+            _chatBtn = MakeBtn(null, "chat", new Vector2(1630, 1020), new Vector2(66, 66), "Chat", 0, null, false);
+            _menuBtn = MakeBtn(null, "pause", new Vector2(1838, 1022), new Vector2(76, 76), null, 3, null, false, KeyCode.None, false, true);
         }
 
         bool IsMenuOpen()
@@ -268,77 +438,152 @@ namespace RaftPort
             catch { return false; }
         }
 
+        static bool HitRect(Btn b, Vector2 p, float scale = 1.05f)
+        {
+            Vector3[] c = new Vector3[4];
+            b.rt.GetWorldCorners(c);
+            float minX = c[0].x, maxX = c[2].x, minY = c[0].y, maxY = c[2].y;
+            float cx = (minX + maxX) * 0.5f, cy = (minY + maxY) * 0.5f;
+            float hw = (maxX - minX) * 0.5f * scale, hh = (maxY - minY) * 0.5f * scale;
+            return Mathf.Abs(p.x - cx) <= hw && Mathf.Abs(p.y - cy) <= hh;
+        }
+
         void Update()
         {
-            // 清理上一帧的边沿事件：本脚本执行顺序 10000（在游戏普通 Update 之后），
-            // 在这里清能保证游戏的下一次 Update（order 0）已经完整消费过上一帧的按下/抬起事件。
             TouchInputState.EndFrame();
 
-            try { Input.simulateMouseWithTouches = IsMenuOpen(); } catch { }
+            bool menuOpen = IsMenuOpen();
+            try { Input.simulateMouseWithTouches = menuOpen; } catch { }
             TouchInputState.TickPulses(Time.unscaledDeltaTime);
 
-            // 清理已结束手指的占用
-            var activeIds = new HashSet<int>();
-            for (int i = 0; i < Input.touchCount; i++) activeIds.Add(Input.GetTouch(i).fingerId);
-            if (!activeIds.Contains(_joyFinger)) _joyFinger = -1;
-            if (!activeIds.Contains(_lookFinger)) _lookFinger = -1;
-            foreach (var b in _buttons) if (!activeIds.Contains(b.fingerId)) { if (!b.isToggle) OnBtnRelease(b); b.fingerId = -1; }
-            if (!activeIds.Contains(_hideBtn.fingerId)) { _hideBtn.fingerId = -1; }
+            UpdateSafeAreaOffsets();
 
-            bool menuOpen = IsMenuOpen();
+            // 清理失效手指绑定
+            var active = new HashSet<int>();
+            for (int i = 0; i < Input.touchCount; i++) active.Add(Input.GetTouch(i).fingerId);
+            if (_joyFinger >= 0 && !active.Contains(_joyFinger)) { _joyFinger = -1; _joyAxis = Vector2.zero; _joyFloating = false; }
+            if (_lookFinger >= 0 && !active.Contains(_lookFinger)) _lookFinger = -1;
+            if (_hotbarFinger >= 0 && !active.Contains(_hotbarFinger)) { _hotbarFinger = -1; SetHotbarVisual(null); }
+            foreach (var b in _allBtns)
+            {
+                if (b.fingerId >= 0 && (!active.Contains(b.fingerId) || (menuOpen && !b.pinned)))
+                {
+                    b.fingerId = -1;
+                    if (!b.isToggle && b.special != 6 && b.special != 7) OnBtnRelease(b);
+                    if (b.special == 6) OnCrouchRelease();
+                }
+            }
+
+            // 菜单自动平滑淡出 / 游玩淡入
+            float targetA = menuOpen ? 0f : 1f;
+            float dt = Time.unscaledDeltaTime;
+            foreach (var b in _allBtns)
+            {
+                float t = b.pinned ? (b == _menuBtn || b == _hideBtn ? 0.92f : (menuOpen ? 0f : 0.92f)) : targetA;
+                b.group.alpha = Mathf.MoveTowards(b.group.alpha, t, dt * 6f);
+                // 按压弹性缩放反馈
+                bool pressed = b.fingerId >= 0 || b.toggledOn;
+                Vector3 want = pressed ? Vector3.one * 0.93f : Vector3.one;
+                b.rt.localScale = Vector3.Lerp(b.rt.localScale, want, Mathf.Clamp01(dt * 18f));
+            }
+            _joyBaseGroup.alpha = Mathf.MoveTowards(_joyBaseGroup.alpha, menuOpen ? 0f : 1f, dt * 6f);
+            _joyKnobGroup.alpha = _joyBaseGroup.alpha;
+
+            // 非浮空时摇杆底座平滑回位
+            if (!_joyFloating)
+            {
+                Vector3 home = _joyAnchor.position;
+                _joyBase.position = Vector3.Lerp(_joyBase.position, home, Mathf.Clamp01(dt * 14f));
+                _joyKnob.position = _joyBase.position;
+            }
 
             for (int i = 0; i < Input.touchCount; i++)
             {
                 Touch t = Input.GetTouch(i);
                 Vector2 p = t.position;
 
-                // 常驻折叠/展开按钮
-                if (t.phase == TouchPhase.Began && _hideBtn.fingerId < 0 && HitCircle(_hideBtn.rt, p, 1.15f))
+                // 常驻 MENU / HIDE 按钮优先
+                bool hitPinned = false;
+                foreach (var b in _allBtns)
                 {
-                    _hideBtn.fingerId = t.fingerId;
-                    ToggleCollapse();
-                    continue;
-                }
-                if (t.fingerId == _hideBtn.fingerId) continue;
-
-                // 按钮优先判定（游玩和菜单中都可按，例如菜单中点 MENU 关闭暂停）
-                bool consumed = false;
-                foreach (var b in _buttons)
-                {
-                    if (!b.rt.gameObject.activeSelf) continue;
-                    if (t.phase == TouchPhase.Began && b.fingerId < 0 && HitCircle(b.rt, p, 1.05f))
+                    if (!b.pinned || b.group.alpha < 0.3f) continue;
+                    if (t.phase == TouchPhase.Began && b.fingerId < 0 && HitRect(b, p, 1.1f))
                     {
                         b.fingerId = t.fingerId;
                         OnBtnPress(b);
-                        consumed = true;
+                        hitPinned = true;
                         break;
                     }
                     if (t.fingerId == b.fingerId)
                     {
-                        consumed = true;
+                        hitPinned = true;
                         if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
                         {
                             b.fingerId = -1;
-                            if (!b.isToggle) OnBtnRelease(b);
+                            OnBtnRelease(b);
                         }
                         break;
                     }
                 }
-                if (consumed) continue;
+                if (hitPinned) continue;
 
-                if (menuOpen) continue; // 菜单期间剩余触摸交给游戏原生 UI（模拟鼠标）
+                if (menuOpen) continue; // 菜单期间其余触摸交还原版 UI（系统模拟鼠标已开启）
 
-                // 左下摇杆判定
-                if (!menuOpen && _joyBase.gameObject.activeSelf)
+                // 可折叠游戏按钮命中
+                bool hitBtn = false;
+                foreach (var b in _allBtns)
                 {
-                    var jc = new Vector3[4];
-                    _joyBase.GetWorldCorners(jc);
-                    Vector2 center = new Vector2((jc[0].x + jc[2].x) * 0.5f, (jc[0].y + jc[2].y) * 0.5f);
-                    float baseR = (jc[2].x - jc[0].x) * 0.5f;
-                    float joyR = baseR * 1.35f;
-                    if (t.phase == TouchPhase.Began && _joyFinger < 0 && Vector2.Distance(p, center) <= joyR)
+                    if (b.pinned || !b.rt.gameObject.activeSelf || b.group.alpha < 0.5f) continue;
+                    if (t.phase == TouchPhase.Began && b.fingerId < 0 && HitRect(b, p, 1.02f))
+                    {
+                        b.fingerId = t.fingerId;
+                        if (b.special == 7) { _hotbarFinger = t.fingerId; OnHotbarEnter(b); }
+                        else OnBtnPress(b);
+                        hitBtn = true;
+                        break;
+                    }
+                    if (t.fingerId == b.fingerId)
+                    {
+                        hitBtn = true;
+                        if (b.special == 7)
+                        {
+                            // 快捷栏手指滑动切格：找离手指最近的格子
+                            Btn near = FindNearestHotbar(p);
+                            if (near != _hotbarCurrent && near != null) OnHotbarEnter(near);
+                            if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                            {
+                                b.fingerId = -1;
+                                _hotbarFinger = -1;
+                                SetHotbarVisual(_hotbarCurrent);
+                            }
+                        }
+                        else
+                        {
+                            if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                            {
+                                b.fingerId = -1;
+                                if (b.special == 6) OnCrouchRelease();
+                                else if (!b.isToggle) OnBtnRelease(b);
+                            }
+                        }
+                        break;
+                    }
+                }
+                if (hitBtn) continue;
+
+                // 左下浮动摇杆区域（左 34% 宽、下 62% 高）
+                if (p.x < Screen.width * 0.34f && p.y < Screen.height * 0.62f)
+                {
+                    if (t.phase == TouchPhase.Began && _joyFinger < 0)
                     {
                         _joyFinger = t.fingerId;
+                        _joyFloating = true;
+                        Vector3[] bc = new Vector3[4];
+                        _joyBase.GetWorldCorners(bc);
+                        float br = (bc[2].x - bc[0].x) * 0.5f;
+                        _joyScreenCenter = p;
+                        _joyBase.position = new Vector3(p.x, p.y, _joyBase.position.z);
+                        _joyKnob.position = new Vector3(p.x, p.y, _joyKnob.position.z);
                     }
                     if (t.fingerId == _joyFinger)
                     {
@@ -346,137 +591,238 @@ namespace RaftPort
                         {
                             _joyFinger = -1;
                             _joyAxis = Vector2.zero;
+                            _joyFloating = false;
+                            _joyKnob.position = _joyBase.position;
                         }
                         else
                         {
-                            Vector2 d = p - center;
-                            float maxR = baseR * 0.76f;
+                            Vector2 d = p - _joyScreenCenter;
+                            Vector3[] bc = new Vector3[4];
+                            _joyBase.GetWorldCorners(bc);
+                            float maxR = (bc[2].x - bc[0].x) * 0.36f;
                             if (d.magnitude > maxR) d = d.normalized * maxR;
                             _joyAxis = new Vector2(d.x / maxR, d.y / maxR);
+                            _joyKnob.position = new Vector3(_joyScreenCenter.x + _joyAxis.x * maxR, _joyScreenCenter.y + _joyAxis.y * maxR, _joyKnob.position.z);
                         }
-                        _joyKnob.anchoredPosition = new Vector2(210f, 205f) + _joyAxis * 98f;
                         continue;
                     }
+                }
 
-                    // 右半屏滑动视角
-                    if (p.x >= Screen.width * 0.36f)
+                // 右半屏滑动视角（第一与第三人称通用）
+                if (p.x >= Screen.width * 0.34f)
+                {
+                    if (t.phase == TouchPhase.Began && _lookFinger < 0)
                     {
-                        if (t.phase == TouchPhase.Began && _lookFinger < 0)
+                        _lookFinger = t.fingerId;
+                        _lookLastPos = p;
+                    }
+                    else if (t.fingerId == _lookFinger)
+                    {
+                        if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) _lookFinger = -1;
+                        else
                         {
-                            _lookFinger = t.fingerId;
+                            Vector2 delta = p - _lookLastPos;
                             _lookLastPos = p;
-                        }
-                        else if (t.fingerId == _lookFinger)
-                        {
-                            if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) _lookFinger = -1;
-                            else
-                            {
-                                Vector2 delta = p - _lookLastPos;
-                                _lookLastPos = p;
-                                TouchInputState.AddLook(delta.x * 0.55f * (1080f / Screen.height), delta.y * 0.55f * (1080f / Screen.height));
-                            }
+                            TouchInputState.AddLook(delta.x * 0.5f * (1080f / Screen.height), delta.y * 0.5f * (1080f / Screen.height));
                         }
                     }
                 }
-            }
-
-            if (_joyFinger < 0 || menuOpen)
-            {
-                _joyAxis = Vector2.Lerp(_joyAxis, Vector2.zero, 0.6f);
-                if (_joyAxis.sqrMagnitude < 0.0004f) _joyAxis = Vector2.zero;
-                _joyKnob.anchoredPosition = new Vector2(210f, 205f) + _joyAxis * 98f;
             }
 
             TouchInputState.MoveAxis = menuOpen ? Vector2.zero : _joyAxis;
             UpdateVirtualDevices();
         }
 
-        void ToggleCollapse()
+        void UpdateSafeAreaOffsets()
         {
-            _collapsed = !_collapsed;
-            foreach (var b in _collapsible) b.rt.gameObject.SetActive(!_collapsed);
-            _joyBase.gameObject.SetActive(!_collapsed);
-            _joyKnob.gameObject.SetActive(!_collapsed);
-            if (_collapsed)
+            float scale = _canvasRt.localScale.x;
+            if (scale <= 0.001f) return;
+            float padL = (Screen.width - Screen.safeArea.xMax) > 0 ? 0 : 0;
+            Rect sa = Screen.safeArea;
+            float insetLeft = sa.xMin / scale;
+            float insetRight = (Screen.width - sa.xMax) / scale;
+            float insetBottom = sa.yMin / scale;
+            float insetTop = (Screen.height - sa.yMax) / scale;
+            if (insetLeft < 1f) insetLeft = 0f;
+            if (insetRight < 1f) insetRight = 0f;
+            if (insetBottom < 1f) insetBottom = 0f;
+            if (insetTop < 1f) insetTop = 0f;
+
+            foreach (var b in _allBtns)
             {
-                _joyAxis = Vector2.zero; TouchInputState.MoveAxis = Vector2.zero;
-                foreach (var b in _collapsible) { OnBtnRelease(b); b.fingerId = -1; }
+                Vector2 target = b.basePos;
+                // 靠边按钮按安全区内缩
+                if (b.basePos.x < 250) target.x += insetLeft;
+                if (b.basePos.x > 1700) target.x -= insetRight;
+                if (b.basePos.y < 180) target.y += insetBottom;
+                if (b.basePos.y > 970) target.y -= insetTop;
+                if (Vector2.Distance(target, b.rt.anchoredPosition) > 0.5f)
+                    b.rt.anchoredPosition = Vector2.Lerp(b.rt.anchoredPosition, target, Time.unscaledDeltaTime * 10f);
             }
-            _hideBtn.text.text = _collapsed ? "UI" : "HIDE";
+            Vector2 ancTarget = new Vector2(210 + insetLeft, 210 + insetBottom);
+            _joyAnchor.anchoredPosition = ancTarget;
         }
 
-        void OnBtnPress(TouchBtn b)
+        void OnHotbarEnter(Btn b)
         {
-            b.fill.color = ColBgActive;
-            b.text.color = ColTextActive;
+            if (b == _hotbarCurrent && _hotbarFinger == b.fingerId) return;
+            _hotbarCurrent = b;
+            // 快捷栏点按切格同时解除疾跑（贴近手游直觉）
+            TouchInputState.PulseId("Hotbar" + Mathf.Clamp(b.hotbarIndex, 0, 7), 0.14f);
+            if (b.hotbarIndex >= 0) TouchInputState.PulseKey(KeyCode.Alpha0 + b.hotbarIndex, 0.14f);
+            SetHotbarVisual(b);
+        }
+
+        Btn FindNearestHotbar(Vector2 p)
+        {
+            Btn best = null; float bestD = float.MaxValue;
+            foreach (var b in _allBtns)
+            {
+                if (b.special != 7) continue;
+                float d = Mathf.Abs(b.rt.position.x - p.x);
+                if (d < bestD) { bestD = d; best = b; }
+            }
+            return best;
+        }
+
+        void SetHotbarVisual(Btn active)
+        {
+            foreach (var b in _allBtns)
+            {
+                if (b.special != 7) continue;
+                bool on = (b == active);
+                b.bgFill.color = on ? ColGold : ColPanel;
+                if (b.text != null) b.text.color = on ? ColDarkIcon : ColIvory;
+            }
+        }
+
+        void OnBtnPress(Btn b)
+        {
+            SetBtnVisual(b, true);
             switch (b.special)
             {
                 case 1: _mouseLeftHeld = true; return;
                 case 2: _mouseRightHeld = true; return;
-                case 3: // 暂停/菜单开关
+                case 3: // 暂停菜单开/关
                     if (!IsMenuOpen()) { TouchInputState.PulseId("UIState"); TouchInputState.PulseKey(KeyCode.Escape); }
                     else { TouchInputState.PulseId("Cancel"); TouchInputState.PulseKey(KeyCode.Escape); }
                     return;
-                case 4: return;
-                case 5: // AutoRun 开关切换
+                case 4: // 收起/展开
+                    ToggleCollapse();
+                    return;
+                case 5: // 疾跑开关
                     b.toggledOn = !b.toggledOn;
                     TouchInputState.SetIdHeld(b.id, b.toggledOn);
+                    SetBtnVisual(b, b.toggledOn);
+                    return;
+                case 6: // 下蹲/下潜（自适应 CrouchToggle 设置）
+                    if (IsCrouchToggleSetting())
+                    {
+                        TouchInputState.PulseId("Crouch");
+                        TouchInputState.PulseKey(KeyCode.LeftControl, 0.16f);
+                    }
+                    else
+                    {
+                        TouchInputState.SetIdHeld("Crouch", true);
+                        TouchInputState.SetKeyHeld(KeyCode.LeftControl, true);
+                    }
+                    // 同时注入 Crouch 动作的键盘绑定键
+                    InjectActionKeyHeld("Crouch", true);
+                    return;
+                case 8: // 第一/第三人称切换（原版 Player.cs:140 路径）
+                    TouchInputState.PulseId("Thirdperson");
                     return;
             }
             if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, true);
             if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, true);
-            if (b.inputAction != null)
-            {
-                var k = ResolveActionKey(b.inputAction);
-                if (k.HasValue) { b.keyCode = MapToLegacyKeyCode(k.Value); if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, true); }
-            }
         }
 
-        void OnBtnRelease(TouchBtn b)
+        void OnBtnRelease(Btn b)
         {
-            b.fill.color = ColBg;
-            b.text.color = ColText;
+            if (b.isToggle) return;
+            SetBtnVisual(b, false);
             switch (b.special)
             {
                 case 1: _mouseLeftHeld = false; return;
                 case 2: _mouseRightHeld = false; return;
-                case 5: return;
+                case 4: case 3: case 8: return;
             }
             if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, false);
             if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, false);
-            // 释放虚拟键盘按键缓存状态
-            Key k = ResolveActionKey(b.inputAction);
-            if (k.HasValue) _vKeys.Remove(k.Value);
-            KeyCode fromId = ResolveKeyCodeForId(b.id);
-            if (fromId != KeyCode.None) TouchInputState.SetKeyHeld(fromId, false);
+            KeyCode map = MapIdToKeyCode(b.id);
+            if (map != KeyCode.None) TouchInputState.SetKeyHeld(map, false);
+        }
+
+        void OnCrouchRelease()
+        {
+            if (!IsCrouchToggleSetting())
+            {
+                TouchInputState.SetIdHeld("Crouch", false);
+                TouchInputState.SetKeyHeld(KeyCode.LeftControl, false);
+                InjectActionKeyHeld("Crouch", false);
+            }
+        }
+
+        void InjectActionKeyHeld(string actionName, bool held)
+        {
+            var k = ResolveActionKey(actionName);
+            if (!k.HasValue) return;
+            KeyCode lk = MapUnityKeyToLegacy(k.Value);
+            if (lk != KeyCode.None) TouchInputState.SetKeyHeld(lk, held);
+        }
+
+        bool IsCrouchToggleSetting()
+        {
+            try { return ComponentManager<Settings>.Value.controls.CrouchToggle; }
+            catch { return false; }
+        }
+
+        void SetBtnVisual(Btn b, bool active)
+        {
+            Color fill = active ? ColGold : ColPanel;
+            Color fg = active ? ColDarkIcon : ColIvory;
+            b.bgFill.color = fill;
+            if (b.iconImg != null) b.iconImg.color = fg;
+            if (b.text != null) b.text.color = fg;
+        }
+
+        void ToggleCollapse()
+        {
+            foreach (var b in _allBtns)
+            {
+                if (!b.pinned) b.group.gameObject.SetActive(_hideBtn.text.text == "UI");
+            }
+            bool toExpand = _hideBtn.text.text == "UI";
+            _joyBase.gameObject.SetActive(toExpand);
+            _joyKnob.gameObject.SetActive(toExpand);
+            _joyAxis = Vector2.zero;
+            TouchInputState.MoveAxis = Vector2.zero;
+            _joyFloating = false;
+            _joyFinger = -1;
+            if (!toExpand)
+            {
+                foreach (var b in _allBtns) if (!b.pinned && !b.isToggle) { b.fingerId = -1; OnBtnRelease(b); }
+                _mouseLeftHeld = false; _mouseRightHeld = false;
+            }
+            _hideBtn.text.text = toExpand ? "HIDE" : "UI";
+            _hideBtn.text.fontSize = toExpand ? 20 : 24;
         }
 
         void UpdateVirtualDevices()
         {
-            // 从游戏自身 InputAction 绑定解析当前按住的动作对应的键盘键
             _vKeys.Clear();
-            foreach (var b in _buttons)
+            foreach (var b in _allBtns)
             {
-                bool active = b.isToggle ? b.toggledOn : (b.fingerId >= 0);
+                bool active = b.special == 6 ? false : (b.isToggle ? b.toggledOn : (b.fingerId >= 0));
                 if (!active) continue;
-                string actName = b.inputAction;
-                if (string.IsNullOrEmpty(actName))
+                string act = b.inputAction;
+                if (string.IsNullOrEmpty(act) && b.id == "Jump") act = "Jump";
+                if (string.IsNullOrEmpty(act) && b.id == "Interact") act = "Interact";
+                if (!string.IsNullOrEmpty(act))
                 {
-                    if (b.id == "Jump") actName = "Jump";
-                    else if (b.id == "Interact") actName = "Interact";
-                    else if (b.id == "Inventory") actName = "Inventory";
-                }
-                if (!string.IsNullOrEmpty(actName))
-                {
-                    var k = ResolveActionKey(actName);
+                    var k = ResolveActionKey(act);
                     if (k.HasValue) _vKeys.Add(k.Value);
                 }
-            }
-            // 数字键快捷栏同时喂 Digit1..Digit8 给 InputAction 路径
-            for (int i = 0; i < 8; i++)
-            {
-                var hb = _buttons.Find(x => x.label == (i + 1).ToString());
-                if (hb != null && hb.fingerId >= 0) _vKeys.Add((Key)((int)Key.Digit1 + i));
             }
 
             try
@@ -558,7 +904,7 @@ namespace RaftPort
             return false;
         }
 
-        static KeyCode MapToLegacyKeyCode(Key k)
+        static KeyCode MapUnityKeyToLegacy(Key k)
         {
             if (k >= Key.Digit0 && k <= Key.Digit9) return KeyCode.Alpha0 + ((int)k - (int)Key.Digit0);
             switch (k)
@@ -569,18 +915,20 @@ namespace RaftPort
                 case Key.R: return KeyCode.R;
                 case Key.Tab: return KeyCode.Tab;
                 case Key.Escape: return KeyCode.Escape;
-                case Key.F: return KeyCode.F;
+                case Key.LeftCtrl: return KeyCode.LeftControl;
+                case Key.C: return KeyCode.C;
             }
             return KeyCode.None;
         }
 
-        KeyCode ResolveKeyCodeForId(string id)
+        static KeyCode MapIdToKeyCode(string id)
         {
             switch (id)
             {
                 case "Interact": return KeyCode.E;
                 case "Inventory": return KeyCode.Tab;
                 case "Jump": return KeyCode.Space;
+                case "Rotate": return KeyCode.R;
             }
             return KeyCode.None;
         }
