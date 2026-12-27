@@ -277,3 +277,14 @@
   1. `RGD_Settings_Character.Name` getter 与 `SteamKeyJumper.Start` 按 `SteamManager.Initialized` 短路，未初始化回退 "Player" / STEAMKEY。
   2. RaftBuilder `defaultInterfaceOrientation=LandscapeLeft`（manifest 锁定横屏）；RaftBoot 运行时 `Screen.orientation=LandscapeLeft`，Update 检测到竖屏/高>宽时再次拉回。
 - 渲染残留（P5 直译链，非阻塞）：UltimateWater（Spectrum/Depth Copy/Utilities Blur/Foam Global）、Hidden/BilateralBlur、Sandbox/VolumetricLight、Unknown material、kernelIndex 6<0 计算着色器缺失。
+
+### P4.3.4（2026-12-27，commit 待定）— 角色换装 NRE 判空 + 横屏定时再强制 + 版本号打点
+依据 raft5.zip（P4.3.3 真机日志，36KB）：
+- Steam 初始化异常已消失；FMOD 5 bank 保持 loaded。
+-  latent NRE 暴露：上一版 Name getter 短路后，`CharacterBox.Open` 继续走到 `TabButton_ColorScheme.ApplyColorScheme()`，`characterFromIndex.modelPrefab` 断连（伴随 UI 警告 "Can't find sprite from soCharacter in character box"），访问 `.outfits` 抛 NullReferenceException。
+- 方向：t0 2250x1080 横屏，t1.5/t5 仍报 1260x2750 竖屏（manifest 已锁 landscape=0，运行时单次兜底未挡住）。
+- 修复：
+  1. `ApplyColorScheme` 全链判空（characterBox / SO / modelPrefab / outfits / tabGroupCharacter / outfit 元素），try-catch 兜底。
+  2. RaftBoot 每 0.5s 无条件再置 `Screen.orientation=LandscapeLeft`，并重关竖屏 autorotate。
+  3. BOOT 日志补 `Application.version`，便于确认真机安装的是哪一版 APK。
+- 待观察：角色 SO 的 modelPrefab 断连（角色预览/换装素材缺失），列入 P5 资产完整性审计；其余残留仍为 P5 shader 直译链。

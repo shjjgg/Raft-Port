@@ -12,6 +12,7 @@ namespace RaftPort
     {
         float _heartbeat;
         int _frames;
+        float _orientTimer;
 
         void Awake()
         {
@@ -33,6 +34,7 @@ namespace RaftPort
 
             PortLog.Init();
             string info = "unity=" + Application.unityVersion
+                          + " version=" + Application.version
                           + " platform=" + Application.platform
                           + " device=" + SystemInfo.deviceModel
                           + " gpu=" + SystemInfo.graphicsDeviceName
@@ -69,13 +71,19 @@ namespace RaftPort
             _frames++;
             _heartbeat += Time.unscaledDeltaTime;
 
-            // 横屏兜底：一旦被翻成竖屏就立刻拉回 LandscapeLeft
-            if (Screen.orientation == ScreenOrientation.Portrait
-                || Screen.orientation == ScreenOrientation.PortraitUpsideDown
-                || (Screen.height > Screen.width && Screen.orientation != ScreenOrientation.LandscapeLeft
-                    && Screen.orientation != ScreenOrientation.LandscapeRight))
+            // 横屏兜底：每 0.5s 无条件再强制一次 LandscapeLeft（manifest 已锁 landscape，
+            // 这里防场景脚本 / 传感器 / 保存设置把表面翻成竖屏）。
+            _orientTimer += Time.unscaledDeltaTime;
+            if (_orientTimer >= 0.5f)
             {
-                try { Screen.orientation = ScreenOrientation.LandscapeLeft; } catch { }
+                _orientTimer = 0f;
+                try
+                {
+                    Screen.autorotateToPortrait = false;
+                    Screen.autorotateToPortraitUpsideDown = false;
+                    Screen.orientation = ScreenOrientation.LandscapeLeft;
+                }
+                catch (Exception e) { PortLog.Warn("ORIENT_REASSERT " + e.Message); }
             }
 
             if (_heartbeat >= 10f)
