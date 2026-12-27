@@ -51,3 +51,9 @@
 - 本地已装原生 Linux 工具（aliyun 镜像）：`spirv-cross` / `glslangValidator` / `spirv-tools`，用于 HLSL/GLSL 离线编译与 SPIR-V 合法性校验。
 - 反汇编：自写纯 Python SM4/SM5 DXBC 反汇编器（`tools/shader_direct/dxbc_disasm.py`）读 SHDR/SHEX + RDEF/ISGN/OSGN 签名还原寄存器/常量缓冲名 → 输出伪 HLSL，再整理为 ShaderLab Pass。
 - 编译验收：本地 Unity 2021.3.45f2（/home/user/Unity2021）batchmode 编译校验，不依赖真机。
+
+## 7. 纯 Python 反汇编器已跑通（2026-12-27）
+- `tools/shader_direct/sm4_tables.py`：从 Windows SDK `d3d11TokenizedProgramFormat.hpp` 生成的 SM4 opcode / operand type 映射（108 opcodes、41 operand types）。
+- `tools/shader_direct/dxbc_disasm.py`：解析 DXBC chunk（RDEF/ISGN/OSGN/SHDR），按位域解 operand（num_components / mask / swizzle / type / index_dim / index_rep / extended），按 SM4 指令长度字段顺序切指令。
+- 实测 `UltimateWater/Depth/Depth Copy`：7 段 DXBC 全部正确还原 —— 1 个 VS（`mov o0.xyz,v0.xyzx; mov o0.w,1; mov o1.xy,v1.xy`）+ 6 个 PS 变体（`sample r0,v1,t0,s0; sample r1,v1,t1,s1; max o0/oDepth,r0,r1`，4 个输出 SV_Target（单/双源取 max），3 个输出 SV_Depth）。
+- 下一步：按 Pass 顺序（VS+PS 成对）写回 `Assets/Shader/UltimateWater_Depth_Depth Copy.shader` 并本地 Unity 编译校验。
