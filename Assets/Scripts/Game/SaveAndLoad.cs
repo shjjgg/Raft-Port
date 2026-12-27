@@ -96,10 +96,13 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	private List<RGD_Landmark> landmarkCache = new List<RGD_Landmark>(32);
 
+	// P5 修复：原版用 Windows 反斜杠拼路径，在 Android/Linux 会被当成文件名字符，生成 "User\User_xxx\Player\Settings.rgd" 这类字面目录
+	private static readonly string SEP = Path.DirectorySeparatorChar.ToString();
+
 	public static string GetSettingsPath()
 	{
 		ulong steamID = SteamManager.GetSteamID();
-		return Application.persistentDataPath + "\\User\\User_" + steamID + "\\Player\\";
+		return Application.persistentDataPath + SEP + "User" + SEP + "User_" + steamID + SEP + "Player" + SEP;
 	}
 
 	private void Awake()
@@ -125,13 +128,13 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 	private void Start()
 	{
 		ulong steamID = SteamManager.GetSteamID();
-		AppPath = Application.persistentDataPath + "\\User\\User_" + steamID + "\\";
-		WorldPath = AppPath + "World\\";
-		PlayerPath = AppPath + "Player\\";
+		AppPath = Application.persistentDataPath + SEP + "User" + SEP + "User_" + steamID + SEP;
+		WorldPath = AppPath + "World" + SEP;
+		PlayerPath = AppPath + "Player" + SEP;
 		RGDUserPath = PlayerPath + "RGD_Users.rgd";
 		BackupFolderName = "OldSaveSystem-Backup";
-		BackupFolderPath = WorldPath + "\\" + BackupFolderName;
-		CreateDirectory(Application.persistentDataPath + "\\User");
+		BackupFolderPath = WorldPath + BackupFolderName;
+		CreateDirectory(Application.persistentDataPath + SEP + "User");
 		CreateDirectory(AppPath);
 		CreateNecessaryLoadDirectories();
 	}
@@ -307,7 +310,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		if (text != string.Empty)
 		{
 			rgdGameDirInfo = new DirectoryInfo(text);
-			RGD_Game[] rGDGamesFromFolder = GetRGDGamesFromFolder(text + "\\");
+			RGD_Game[] rGDGamesFromFolder = GetRGDGamesFromFolder(text + SEP);
 			if (rGDGamesFromFolder.Length != 0)
 			{
 				flag = true;
@@ -332,7 +335,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			}
 			if (text2 != string.Empty)
 			{
-				RGD_Game[] rGDGamesFromFolder2 = GetRGDGamesFromFolder((rgdGameDirInfo = new DirectoryInfo(text2)).FullName + "\\");
+				RGD_Game[] rGDGamesFromFolder2 = GetRGDGamesFromFolder((rgdGameDirInfo = new DirectoryInfo(text2)).FullName + SEP);
 				if (rGDGamesFromFolder2.Length != 0)
 				{
 					return rGDGamesFromFolder2[0];
@@ -432,7 +435,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 
 	private string CreateSaveDateFolderPath(string rootFolderPath, DateTime time)
 	{
-		return rootFolderPath + "\\" + time.ToString("yyyy.MM.dd-H.mm");
+		return rootFolderPath + SEP + time.ToString("yyyy.MM.dd-H.mm");
 	}
 
 	private void MoveDirectory(string source, string target)
@@ -480,7 +483,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			UnityEngine.Debug.Log("File " + text2 + " has '.'(period symbol) in name");
 			return;
 		}
-		string text3 = fi.DirectoryName + "\\" + text2;
+		string text3 = fi.DirectoryName + SEP + text2;
 		bool flag = false;
 		string[] array = null;
 		string[] array2 = null;
@@ -516,7 +519,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		string text4 = CreateSaveDateFolderPath(text3, DateTime.Now) + "-Latest";
 		try
 		{
-			fi.CopyTo(BackupFolderPath + "\\" + text);
+			fi.CopyTo(BackupFolderPath + SEP + text);
 		}
 		catch (Exception message)
 		{
@@ -525,7 +528,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		CreateDirectory(text4);
 		try
 		{
-			fi.MoveTo(text4 + "\\" + text);
+			fi.MoveTo(text4 + SEP + text);
 		}
 		catch (Exception ex3)
 		{
@@ -750,8 +753,8 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 		}
 		CreateDirectory(text3 + "-Latest");
 		RGD_Game raftgamedata = CreateRGDGame();
-		Save(text3 + "-Latest\\" + text, raftgamedata);
-		CheckSaveLimit(WorldPath + text + "\\", 8);
+		Save(text3 + "-Latest" + SEP + text, raftgamedata);
+		CheckSaveLimit(WorldPath + text + SEP, 8);
 	}
 
 	public void RestoreUser()
