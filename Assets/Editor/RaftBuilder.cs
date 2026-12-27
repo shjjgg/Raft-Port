@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -108,9 +109,68 @@ namespace RaftPort.EditorTools
             int.TryParse(Environment.GetEnvironmentVariable("GITHUB_RUN_NUMBER"), out code);
             PlayerSettings.Android.bundleVersionCode = code < 1 ? 1 : code;
 
+            // 屏幕方向：强制横屏（两侧横屏可自动翻转；禁止竖屏）。P4.2
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.useAnimatedAutorotation = false;
+            PlayerSettings.allowedAutorotateToPortrait = false;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+
+            EnsureAlwaysIncludedShaders();
+
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
             {
                 EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+            }
+        }
+
+        /// <summary>
+        /// 把所有自定义 shader（Assets/Shader 下）加入 GraphicsSettings 的 Always Included Shaders：
+        /// 游戏脚本大量用 Shader.Find("Sandbox/VolumetricLight" / "Hidden/BlitAdd" / "UltimateWater/..." 等按名取，
+        /// 材质闭包没被引用到的 shader 不会进包，Shader.Find 返回 null 就会抛 Critical Error / ArgumentNullException。
+        /// </summary>
+        public static void EnsureAlwaysIncludedShaders()
+        {
+            try
+            {
+                var gs = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset");
+                if (gs == null || gs.Length == 0)
+                {
+                    Debug.LogWarning("[RaftPort] AlwaysIncludedShaders: GraphicsSettings.asset 未找到");
+                    return;
+                }
+                var so = new SerializedObject(gs[0]);
+                var arr = so.FindProperty("m_AlwaysIncludedShaders");
+                if (arr == null)
+                {
+                    Debug.LogWarning("[RaftPort] AlwaysIncludedShaders: 属性 m_AlwaysIncludedShaders 未找到");
+                    return;
+                }
+                var have = new HashSet<int>();
+                for (int i = 0; i < arr.arraySize; i++)
+                {
+                    var s = arr.GetArrayElementAtIndex(i).objectReferenceValue;
+                    if (s != null) have.Add(s.GetInstanceID());
+                }
+                int added = 0;
+                foreach (var guid in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Shader" }))
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(guid);
+                    var sh = AssetDatabase.LoadAssetAtPath<Shader>(path);
+                    if (sh == null || have.Contains(sh.GetInstanceID())) continue;
+                    arr.InsertArrayElementAtIndex(arr.arraySize);
+                    arr.GetArrayElementAtIndex(arr.arraySize - 1).objectReferenceValue = sh;
+                    have.Add(sh.GetInstanceID());
+                    added++;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[RaftPort] AlwaysIncludedShaders added=" + added + " total=" + arr.arraySize);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[RaftPort] EnsureAlwaysIncludedShaders failed: " + e);
             }
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -69,6 +70,10 @@ namespace RaftPort
             Write("S", "## STAGE " + stage + " " + (detail ?? string.Empty));
         }
 
+        static readonly Dictionary<string, int> _lastMs = new Dictionary<string, int>();
+        static readonly Dictionary<string, int> _foldCount = new Dictionary<string, int>();
+        const int SameLogIntervalMs = 5000; // 相同消息 2 秒内只记 1 条，其余折叠计数（防刷屏写爆日志/卡顿）
+
         static void OnUnityLog(string condition, string stackTrace, LogType type)
         {
             try
@@ -88,11 +93,40 @@ namespace RaftPort
                     default:
                         lvl = "UI"; prio = 0; break;
                 }
-                string c = condition ?? "(null)";
+                string c0 = condition ?? "(null)";
+                string key = lvl + "|" + (c0.Length > 160 ? c0.Substring(0, 160) : c0);
+                int nowMs = Environment.TickCount;
+                int folded;
+                int last;
+                bool firstOrExpired;
+                lock (Gate)
+                {
+                    if (_lastMs.Count > 600) { _lastMs.Clear(); _foldCount.Clear(); }
+                    if (!_lastMs.TryGetValue(key, out last)) { firstOrExpired = true; }
+                    else
+                    {
+                        int dt = unchecked(nowMs - last);
+                        firstOrExpired = dt < 0 || dt >= SameLogIntervalMs;
+                    }
+                    if (firstOrExpired)
+                    {
+                        _foldCount.TryGetValue(key, out folded);
+                        _lastMs[key] = nowMs;
+                        _foldCount[key] = 0;
+                    }
+                    else
+                    {
+                        _foldCount.TryGetValue(key, out folded);
+                        _foldCount[key] = folded + 1;
+                        return; // 折叠：不写盘
+                    }
+                }
+                string c = c0;
                 if (c.Length > MaxConditionChars) c = c.Substring(0, MaxConditionChars) + "…(truncated)";
                 string s = stackTrace ?? string.Empty;
                 if (s.Length > MaxStackChars) s = s.Substring(0, MaxStackChars) + "…(truncated)";
-                Append(lvl, prio, c + (s.Length > 0 ? "\n" + s : string.Empty));
+                string suffix = folded > 0 ? " (同类消息折叠了 " + folded + " 次)" : string.Empty;
+                Append(lvl, prio, c + suffix + (s.Length > 0 ? "\n" + s : string.Empty));
             }
             catch { /* 日志钩子永不抛 */ }
         }

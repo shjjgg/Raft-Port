@@ -50,6 +50,12 @@ jobs:
           du -sh Assets
           ls Assets | head -30
 
+      - name: Restore patched shaders from repo (override asset payload placeholders)
+        run: |
+          git checkout -- Assets/Resources/shaders Assets/Shader
+          echo "---- restored ----"
+          grep -m1 -n '^Shader' Assets/Resources/shaders/bloom.shader Assets/Resources/shaders/tmp_sdf.shader || true
+
       - name: Pull Unity image
         run: docker pull unityci/editor:ubuntu-2021.3.45f2-android-3
 

@@ -19,6 +19,17 @@ namespace RaftPort
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
+            // 强制横屏（P4.2）：不允许竖屏，仅左右两个横屏方向随传感器翻转
+            try
+            {
+                Screen.autorotateToPortrait = false;
+                Screen.autorotateToPortraitUpsideDown = false;
+                Screen.autorotateToLandscapeLeft = true;
+                Screen.autorotateToLandscapeRight = true;
+                Screen.orientation = ScreenOrientation.AutoRotation;
+            }
+            catch (Exception e) { PortLog.Warn("ORIENT_FAIL " + e.Message); }
+
             PortLog.Init();
             string info = "unity=" + Application.unityVersion
                           + " platform=" + Application.platform
@@ -27,6 +38,8 @@ namespace RaftPort
                           + " gfx=" + SystemInfo.graphicsDeviceType
                           + " api=" + SystemInfo.graphicsDeviceVersion
                           + " ram=" + SystemInfo.systemMemorySize + "MB"
+                          + " orient=" + Screen.orientation
+                          + " screen=" + Screen.width + "x" + Screen.height
                           + " persistent=" + Application.persistentDataPath;
             PortLog.Stage("BOOT", info);
             PortLog.Info("log file: " + PortLog.LogPath);

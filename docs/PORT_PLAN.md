@@ -224,10 +224,22 @@
 - 待真机验证：`raft.log` 中 `## STAGE BUNDLE_DL_PROGRESS` → `BUNDLE_READY` → `BUNDLE_LOADED` → `SCENE_LOADED`；缺失 shader 的材质预计粉红，按 P5 Shader 分级处理。
 
 ### P4.1 真机日志（vivo V2571A / Adreno 735 / Vulkan）分析与修复
-- 用户上传 `raft.zip`（`files/logs/raft.log`）显示：BOOT 正常 → BUNDLE_CHECK 不存在 → CDN 下载 610,301,736 字节约 25s → BUNDLE_READY → BUNDLE_LOADED assets=0 → SCENE_DEBUG? → SCENE_LOADED MainMenuScene active=MainMenuScene roots=6 → 心跳 40fps → 用户 13s 后 APP_PAUSE。日志里没有任何报错。
+- 用户上传 `raft.zip`（`files/logs/raft.log`）显示：BOOT 正常 → BUNDLE_CHECK 不存在 → CDN 下载 610,301,736 字节约 25s → BUNDLE_READY → BUNDLE_LOADED assets=0 → SCENE_LOADED MainMenuScene active=MainMenuScene roots=6 → 心跳 40fps → 用户 13s 后 APP_PAUSE。日志里没有任何报错。
 - 诊断：`assets=0` 是 `GetAllAssetNames()` 不返回场景资产（改为记录 `GetAllScenePaths()` 并用其返回值作首选加载路径）；roots=6（原场景 14 个根）是 Settings/SteamManager/Raft_Network 等单例 Awake 里 `DontDestroyOnLoad` 把自己挪出活动场景，属预期，快照会打出根对象名单确认；无报错是因为 PortLog 之前只记显式打点，没接 `Application.logMessageReceivedThreaded`，引擎/脚本异常、缺失脚本、Shader 报错全部丢失。
 - 修复（本版）：
   1. `PortLog`：接入 `Application.logMessageReceivedThreaded`，`[UI]/[UW]/[UE]` 把 Unity 全量日志+堆栈落进 `raft.log`（防递归、单条截断、4MB 不截断现场）。
   2. `RaftBundleBootstrap`：记录 `scenes=/scenePath0=`；场景候选路径 `bundle 返回路径 → Assets/_Scenes/... → MainMenuScene`；`SCENE_LOADED` 后跑 `PostSceneDiagnostics`：t0/t1.5/t5/t8/t20 快照（场景 rootNames、sceneCount、Camera.main 状态/clearFlags/背景/cullingMask、Canvas 列表 renderMode/order/cam、GraphicRaycaster、EventSystem），并在 8s、20s `ScreenCapture.CaptureScreenshot` 到 `files/screens/menu_t8s.png`、`menu_t20s.png`。
   3. `tools/compile_check.sh`：本地 Roslyn 编译检查 PortRuntime。
 - 待下一步：装新 APK 后再传 `logs/raft.log` + `screens/menu_t8s.png`。
+
+### P4.2 修复 log 与横屏（2026-12-27，commit 待定）
+依据用户回传 P4.1 两轮日志（07:57 竖屏 1080x2244、07:58 横屏 2250x1080 共 7.8MB）：
+1. **日志刷屏 / 10 秒 76k 行**：`PortLog.OnUnityLog` 增加同 key 5 秒折叠限流（`Dictionary<string,int> _lastMs/_foldCount`，key=级别+消息前 160 字，被折叠条数附在下次输出后，字典 >600 清空）。
+2. **强制横屏**：`RaftBuilder.Configure()` 设 `defaultInterfaceOrientation=AutoRotation`，仅允许 LandscapeLeft/Right；`RaftBoot.Awake()` 再设 `Screen.autorotateToPortrait=false` 等并 `Screen.orientation=AutoRotation`（失败打 `ORIENT_FAIL`），BOOT 行打印 `orient= screen=WxH`。
+3. **`Invalid pass number (n) for Graphics.Blit` ×~9000**：AssetRipper 导出的 `Assets/Resources/shaders/` 全部是 `DummyShaderTextExporter` 单 pass 占位。用官方 PostProcessing v1 源码（GitHub）替换 14 个 PostFX shader + 14 个 cginc + `EyeHistogram.compute`；用 TextMeshPro 3.0.6 essential resources 替换 11 个 TMP shader + 4 个 `TMPro*.cginc`（正确大小写）。`tools/restore_real_shaders.py` 可重放。
+4. **FMOD `NullReferenceException` ×436 + `RuntimeManager.Start` NRE**：`Settings.PopulatePlatformsFromAsset()` 用 `Resources.LoadAll<Platform>("FMODStudioSettings")` 找子资产，AssetRipper 把它们拆成独立文件且 Android 平台 `active: 0` → `FindCurrentPlatform()` 返回 null。`tools/merge_fmod_settings.py` 合并为 `FMODStudioSettings.asset` 内 16 个 `!u!114` 子文档，Android `active=1`、LiveUpdate off、SpeakerMode 3、VC 128、RC 32、AUTODETECT；删除 15 个 `FMODStudioSettingsPlatform*.asset(.meta)`。
+5. **`DllNotFoundException: steam_api64` ×220**：`tools/gen_steam_stub.py` 从 `com.rlabrecque.steamworks.net.dll` 提取 935 个 `SteamAPI_*/SteamInternal_*` 符号生成 C 桩，NDK 27 `aarch64-linux-android26-clang` 编译为 `Assets/Plugins/AndroidSteam/libs/arm64-v8a/libsteam_api64.so`（Android ARM64 启用）。
+6. **`DllNotFoundException: PartyWin32` ×1**：`PlayFabMultiplayerManager.InitializeImpl()` 开头 `#if UNITY_ANDROID && !UNITY_EDITOR` 早退保持 NotInitialized。
+7. **`shader is missing / Shader.Find null`（Hidden/BlitAdd、Sandbox/VolumetricLight、UltimateWater/Spectrum/Water Spectrum 等）**：`Assets/Shader/` 从完整导出拷入 107 个 `.shader`+meta；`RaftBuilder.EnsureAlwaysIncludedShaders()` 在 `Configure()` 里通过 SerializedObject 把 `Assets/Shader` 下全部 shader 追加进 `GraphicsSettings.m_AlwaysIncludedShaders`（去重、失败只 Warn）。
+8. 已知遗留：`ripples - depth/simulation/velocity.shader`、`translate.shader` 仍为占位；23 个 UltimateWater 可选特性 shader（Caustics/Particles/Spray/Raindrops 等）不在导出中，按需在 P5 处理；TMP/PostFX 官方版本与游戏 DLL 的一致性待真机验证。
+- 同步改 `android-bundles.yml`：解包资产包后再 `git checkout -- Assets/Resources/shaders Assets/Shader`，确保 bundle 用仓库内真实 shader 而非资产包内的占位版。
