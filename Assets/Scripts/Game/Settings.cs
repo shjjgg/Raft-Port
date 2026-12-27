@@ -107,7 +107,10 @@ public class Settings : MenuBox, SceneEventInterface
 
 	public void Start()
 	{
-		AppBuildID = SteamApps.GetAppBuildId();
+		if (SteamManager.Initialized)
+		{
+			AppBuildID = SteamApps.GetAppBuildId();
+		}
 		StartBoxes();
 		LoadAllBoxes();
 	}

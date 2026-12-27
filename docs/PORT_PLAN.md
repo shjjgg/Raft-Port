@@ -253,3 +253,10 @@
   3. **FMOD `EventNotFoundException`（3 次）**：`RuntimeManager.IsInitialized` 已正常、bank 列表含 5 个 bank；新增 `FmodProbe`（反射调 `RuntimeManager.HasBankLoaded`）在启动 4s 上报 `FMOD_PROBE initialized=... MasterBank=loaded/missing ...`，下一轮据此区分“bank 未加载”还是“事件 GUID 不匹配”。
   4. **`Invalid pass number` 残留**：`Sandbox/VolumetricLight` pass 4、`Hidden/BilateralBlur` pass 2/3/12、Unknown material pass 4 —— 均为占位 1-pass 自定义 shader，按 `docs/SHADER_PLAN.md` 走 P5 直译链。
 - bundle 重建（run 52029463120，18m37s）：内嵌官方 PostFX/TMP 真实 shader，新 bundle **610,371,114 字节**（sha256 `403872c0…`），Release **bundles-v2** + 豆包 CDN `DJjUqegL0t`；`RaftBundleBootstrap.BundleSize` 与 `BundleUrls` 已切到 v2。
+
+### P4.3 二轮日志跟进（2026-12-27，commit 待定）
+依据 P4.3 真机日志（52.5KB）：
+- `FMOD_PROBE initialized=False` 且 5 个 bank 全 missing：探针当时未触发 RuntimeManager 懒初始化；已改为反射访问 `StudioSystem` 强制初始化，4s/12s 各打一条并捕获初始化异常。
+- 二进制核对：3 个失败事件 GUID 都在 `MasterBank.bank` 内（多种字节序），即事件本身存在，运行时没加载到 MasterBank。`Settings.LoggingLevel=0(NONE)` 会把 `DebugLogException/Error/Warning` 全部静默，bank 加载失败的异常被吞掉；已置 `LoggingLevel=1(ERROR)`，下一轮日志应能看到 `BankLoadException` 的 bankPath 与 RESULT。
+- 残留 Steam 异常：`Settings.Start() → SteamApps.GetAppBuildId()`，已按 `SteamManager.Initialized` 短路。
+- 仍待 P5：UltimateWater 占位 shader 报错（`Depth Copy` pass index、`Utilities/Blur (Subsurface Scattering)`、`Foam/Global`、`Spectrum/Water Spectrum`、`Invalid kernelIndex 6 < 0` 即 compute shader 缺失）、`Sandbox/VolumetricLight`、`Hidden/BilateralBlur`、Unknown material。
