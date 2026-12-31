@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T16:05:07Z
-runner_host_utc_epoch: 1798733107
+updated_utc: 2026-12-31T16:05:38Z
+runner_host_utc_epoch: 1798733139
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 4.5G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:81)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-Compiling shader "Nature/SpeedTree" pass "FORWARD" (vp)
-    Full variant space:         5440
-    After settings filtering:   5440
-    After built-in stripping:   960
-    After scriptable stripping: 960
+    starting compilation...
+    finished in 0.79 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (3.10s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Nature/SpeedTree" pass "" (vp)
+    Full variant space:         8
+    After settings filtering:   8
+    After built-in stripping:   24
+    After scriptable stripping: 24
     Processed in 0.00 seconds
     starting compilation...
-    finished in 34.88 seconds. Local cache hits 234 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 726 variants (139.21s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "FORWARD" (vp)
-    Full variant space:         3760
-    After settings filtering:   3760
-    After built-in stripping:   780
-    After scriptable stripping: 780
+    finished in 0.24 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (0.91s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Nature/SpeedTree" pass "" (vp)
+    Full variant space:         16
+    After settings filtering:   16
+    After built-in stripping:   12
+    After scriptable stripping: 12
     Processed in 0.00 seconds
     starting compilation...
-    finished in 25.48 seconds. Local cache hits 192 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 588 variants (101.71s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         40
-    After settings filtering:   40
+    finished in 0.16 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.63s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Nature/SpeedTree in 0.00s
+    vulkan (total internal programs: 3528, unique: 915)
+Shader warning in 'Nature/SpeedTree': Automatically setting target of LOD_FADE_CROSSFADE to 3.0 at line 29
+Compressed shader 'Nature/SpeedTree' on vulkan from 10.67MB to 2.49MB
+Compressed shader 'Nature/SpeedTree' in 0.17s
+Compiling shader "Nature/SpeedTree Billboard" pass "FORWARD" (vp)
+    Full variant space:         1088
+    After settings filtering:   1088
+    After built-in stripping:   192
+    After scriptable stripping: 192
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 5.30 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 192 variants (21.06s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Nature/SpeedTree Billboard" pass "FORWARD" (vp)
+    Full variant space:         160
+    After settings filtering:   160
     After built-in stripping:   120
     After scriptable stripping: 120
     Processed in 0.00 seconds
     starting compilation...
-    finished in 3.90 seconds. Local cache hits 24 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (15.37s CPU time), skipped 0 variants
+    finished in 3.16 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 120 variants (12.49s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         2400
-    After settings filtering:   2400
-    After built-in stripping:   480
-    After scriptable stripping: 480
+Compiling shader "Nature/SpeedTree Billboard" pass "PREPASS" (vp)
+    Full variant space:         8
+    After settings filtering:   8
+    After built-in stripping:   24
+    After scriptable stripping: 24
     Processed in 0.00 seconds
     starting compilation...
-    finished in 15.50 seconds. Local cache hits 116 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 364 variants (61.82s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "DEFERRED" (vp)
-    Full variant space:         600
-    After settings filtering:   600
-    After built-in stripping:   480
-    After scriptable stripping: 480
+    finished in 0.55 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (2.16s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Nature/SpeedTree Billboard" pass "PREPASS" (vp)
+    Full variant space:         480
+    After settings filtering:   480
+    After built-in stripping:   96
+    After scriptable stripping: 96
     Processed in 0.00 seconds
     starting compilation...
