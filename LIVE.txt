@@ -1,67 +1,68 @@
-updated_utc: 2026-12-31T17:25:32Z
-runner_host_utc_epoch: 1798737932
+updated_utc: 2026-12-31T17:26:04Z
+runner_host_utc_epoch: 1798737964
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 2.7G
+library_size: 3.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    After settings filtering:   4
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.21 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.59s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Distance Field in 0.00s
-    vulkan (total internal programs: 12, unique: 4)
-Compiling shader "TextMeshPro/Distance Field (Surface)" pass "FORWARD" (vp)
-    Full variant space:         24
-    After settings filtering:   24
-    After built-in stripping:   9
-    After scriptable stripping: 9
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.34 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.97s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "TextMeshPro/Distance Field (Surface)" pass "FORWARD" (vp)
-    Full variant space:         20
-    After settings filtering:   20
-    After built-in stripping:   15
-    After scriptable stripping: 15
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.49 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 15 variants (1.35s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "TextMeshPro/Distance Field (Surface)" pass "Caster" (vp)
-    Full variant space:         2
-    After settings filtering:   2
-    After built-in stripping:   6
-    After scriptable stripping: 6
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.13s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Distance Field (Surface) in 0.00s
-    vulkan (total internal programs: 30, unique: 10)
-Compiling shader "TextMeshPro/Mobile/Distance Field" pass "" (vp)
-    Full variant space:         12
-    After settings filtering:   12
-    After built-in stripping:   36
-    After scriptable stripping: 36
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.59 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 36 variants (1.74s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Mobile/Distance Field in 0.00s
-    vulkan (total internal programs: 36, unique: 12)
-Compiling compute shader "DX11 FFT"
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:86)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+Asset 'Scarab_Animator': Transition 'AnyState -> MoveBlendTree' in state 'AnyState' doesn't have an Exit Time or any condition, transition will be ignored
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:86)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+Compiling compute shader "ConvertDepthToArray"
     starting stripping...
     finished in 0.00 seconds. 1 of 1 variants left
     1 variants, starting compilation...
     finished in 0.00 seconds. Local cache hits 0, remote cache hits 0, compiled 1 variants
-Request Asset Garbage Collect because used heap size increased from 0.77 GB to 1.05 GB, exceeding the threshold of 256.0 MB.
-Unloading 2766 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 12150 unused Assets / (27.1 MB). Loaded Objects now: 25807.
-Memory consumption went from 1.05 GB to 1.02 GB.
-Total: 36.402954 ms (FindLiveObjects: 2.229616 ms CreateObjectMapping: 0.907904 ms MarkObjects: 21.477143 ms  DeleteObjects: 11.786149 ms)
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+Compiling shader "Particles/Standard Surface" pass "ShadowCaster" (vp)
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   24
+    After scriptable stripping: 24
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.25 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (0.71s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Particles/Standard Surface" pass "FORWARD" (vp)
+    Full variant space:         1056
+    After settings filtering:   1056
+    After built-in stripping:   192
+    After scriptable stripping: 192
+    Processed in 0.00 seconds
+    starting compilation...
