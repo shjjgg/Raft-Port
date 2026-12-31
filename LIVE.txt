@@ -1,26 +1,14 @@
-updated_utc: 2026-12-31T18:57:08Z
-runner_host_utc_epoch: 1798743428
+updated_utc: 2026-12-31T18:57:39Z
+runner_host_utc_epoch: 1798743459
 container_id: 645e7540527a
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 1.8G
+library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-	Assets/AnimationClip/Armature|T-pose.anim
-	Assets/AnimationClip/Armature|T-Pose.anim
-	Assets/Mesh/TrashCan.asset
-	Assets/Mesh/Trashcan.asset
-	Assets/Mesh/TrashCan.asset.meta
-	Assets/Mesh/Trashcan.asset.meta
-	Assets/AnimationClip/Armature|T-Pose.anim.meta
-Case sensitive file systems are not fully supported, please move or rename these files.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
- #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
  #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
  #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
  #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
@@ -30,10 +18,10 @@ Case sensitive file systems are not fully supported, please move or rename these
  #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
  #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
  #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
- #13 AssetDatabase::Refresh(AssetDatabase::UpdateAssetOptions)
- #14 DoBuildPlayer_PreBuildCleanupAndRecompile(core::basic_string<char, core::StringStorageDefault<char> > const&, BuildPlayerOptions const&, BuildTargetPlatformGroup, BuildTargetPlatform, int, dynamic_array<core::basic_string<char, core::StringStorageDefault<
- #15 RecompileBeforeBuildPlayerOrBundle(BuildTargetPlatformGroup, BuildTargetPlatform, int, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, BuildPlayerOptions, TypeDB const&, TypeDB&, BuildReporting::BuildReport&, core::
- #16 ProducePlayerScriptAssemblies(BuildPlayerSetup const&, BuildReporting::BuildReport&, TypeDB&, core::basic_string<char, core::StringStorageDefault<char> > const&, ScriptCompileFlags const&)
+ #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
+ #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
+ #15 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
+ #16 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
  #17 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
  #18 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
  #19  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
@@ -60,12 +48,23 @@ Case sensitive file systems are not fully supported, please move or rename these
  #40 __libc_start_main
  #41 _start
 
-Asset Pipeline Refresh: Total: 0.128 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
-BuildPlayer: start building target 13
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aP.dag" --continue-on-failure ScriptAssemblies
-WorkingDir: /github/workspace
-ExitCode: 4 Duration: 0s101ms
-[             ] Require frontend run.  Library/Bee/1300b0aP.dag couldn't be loaded
-Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/1300b0aP.dag.json" "Library/Bee/1300b0aP-inputdata.json" "Library/Bee/buildprogram0.traceevents"
-WorkingDir: /github/workspace
+Registering precompiled user dll's ...
+Registered in 0.003288 seconds.
+Asset Pipeline Refresh: Total: 0.233 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 98 unused Assets / (1.3 MB). Loaded Objects now: 3329.
+Memory consumption went from 371.0 MB to 369.7 MB.
+Total: 4.679712 ms (FindLiveObjects: 0.152890 ms CreateObjectMapping: 0.047646 ms MarkObjects: 4.005747 ms  DeleteObjects: 0.472616 ms)
+
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            1557.755 ms
+	Integration:            188.011 ms
+	Integration of assets:  5476.095 ms
+	Thread Wait Time:       -1.696 ms
+	Total Operation Time:   7220.165 ms
+Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60169.
+Memory consumption went from 0.69 GB to 0.69 GB.
+Total: 26.474098 ms (FindLiveObjects: 3.049044 ms CreateObjectMapping: 1.349804 ms MarkObjects: 21.949429 ms  DeleteObjects: 0.124743 ms)
