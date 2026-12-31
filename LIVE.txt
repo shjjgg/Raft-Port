@@ -1,67 +1,68 @@
-updated_utc: 2026-12-31T15:50:56Z
-runner_host_utc_epoch: 1798732256
+updated_utc: 2026-12-31T15:51:27Z
+runner_host_utc_epoch: 1798732287
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.7G
+library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #7 mono_runtime_invoke
- #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
- #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
- #12 MonoBehaviour::WillDestroyComponent()
- #13 GameObject::WillDestroyGameObject()
- #14 PreDestroyRecursive(GameObject&, unsigned long*)
- #15 PreDestroyRecursive(GameObject&, unsigned long*)
- #16 PreDestroyRecursive(GameObject&, unsigned long*)
- #17 PreDestroyRecursive(GameObject&, unsigned long*)
- #18 PreDestroyRecursive(GameObject&, unsigned long*)
- #19 PreDestroyRecursive(GameObject&, unsigned long*)
- #20 PreDestroyRecursive(GameObject&, unsigned long*)
- #21 DestroyObjectHighLevel_Internal(Object*, bool)
- #22 DestroyObjectHighLevel(Object*, bool)
- #23 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
- #24 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
- #25 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
- #26 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
- #27 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #28 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #29 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #30 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #31  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #32  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #33  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #34  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #35  (Mono JIT Code) [RaftOfflineFullBuilder.cs:81] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
- #36  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
- #37 mono_get_runtime_build_info
- #38 mono_runtime_invoke
- #39 mono_runtime_invoke
- #40 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #41 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #42 Application::ParseARGVCommands()
- #43 Application::FinishLoadingProject()
- #44 InitializeUnity(void*)
- #45 g_main_context_check
- #46 g_main_context_dispatch
- #47 g_io_channel_new_file
- #48 g_main_loop_run
- #49 gtk_main
- #50 main
- #51 __libc_init_first
- #52 __libc_start_main
- #53 _start
+ #40 mono_runtime_invoke
+ #41 mono_runtime_invoke
+ #42 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #43 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #44 Application::ParseARGVCommands()
+ #45 Application::FinishLoadingProject()
+ #46 InitializeUnity(void*)
+ #47 g_main_context_check
+ #48 g_main_context_dispatch
+ #49 g_io_channel_new_file
+ #50 g_main_loop_run
+ #51 gtk_main
+ #52 main
+ #53 __libc_init_first
+ #54 __libc_start_main
+ #55 _start
 
-Unloading 1277 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1602 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/50#Landmark_Tangaroa#.unity'
-	Deserialize:            6644.672 ms
-	Integration:            1122.342 ms
-	Integration of assets:  3895.066 ms
-	Thread Wait Time:       -4.355 ms
-	Total Operation Time:   11657.725 ms
-Unloading 1386 unused Assets / (114.3 MB). Loaded Objects now: 282374.
-Memory consumption went from 1.58 GB to 1.47 GB.
-Total: 77.437563 ms (FindLiveObjects: 22.054515 ms CreateObjectMapping: 3.092632 ms MarkObjects: 46.232986 ms  DeleteObjects: 6.056338 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1.unity'
+	Deserialize:            234.518 ms
+	Integration:            513.266 ms
+	Integration of assets:  29.175 ms
+	Thread Wait Time:       -0.118 ms
+	Total Operation Time:   776.842 ms
+Unloading 3869 unused Assets / (114.6 MB). Loaded Objects now: 47901.
+Memory consumption went from 1.42 GB to 1.31 GB.
+Total: 33.410885 ms (FindLiveObjects: 3.731447 ms CreateObjectMapping: 1.170427 ms MarkObjects: 13.063417 ms  DeleteObjects: 15.444781 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
+Unloading 278 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
+	Deserialize:            114.269 ms
+	Integration:            49.012 ms
+	Integration of assets:  17.228 ms
+	Thread Wait Time:       -0.032 ms
+	Total Operation Time:   180.476 ms
+Unloading 66 unused Assets / (5.4 MB). Loaded Objects now: 37875.
+Memory consumption went from 0.83 GB to 0.82 GB.
+Total: 16.641417 ms (FindLiveObjects: 2.295551 ms CreateObjectMapping: 1.152522 ms MarkObjects: 12.721709 ms  DeleteObjects: 0.470223 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
+Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+[Licensing::Client] Successfully resolved entitlement details
+Loaded scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
+	Deserialize:            209.070 ms
+	Integration:            78.168 ms
+	Integration of assets:  19.495 ms
+	Thread Wait Time:       -0.078 ms
+	Total Operation Time:   306.654 ms
+Unloading 43 unused Assets / (5.4 MB). Loaded Objects now: 48888.
+Memory consumption went from 0.83 GB to 0.82 GB.
+Total: 16.472678 ms (FindLiveObjects: 2.569595 ms CreateObjectMapping: 1.176229 ms MarkObjects: 12.412667 ms  DeleteObjects: 0.313291 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
+Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate01" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
+Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate02" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
+Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate03" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
