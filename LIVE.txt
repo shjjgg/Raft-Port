@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T15:47:48Z
-runner_host_utc_epoch: 1798732068
+updated_utc: 2026-12-31T15:48:19Z
+runner_host_utc_epoch: 1798732099
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.6G
+library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/GameObject/Seagull.prefab using Guid(3567ee8f5a1651847a7d7da4c0a229e9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c91c1b97ab0849eb31a16efc9e447df6') in 0.003763 seconds 
-Start importing Assets/GameObject/Block_Wall_Window_Tier3_Half_Long.prefab using Guid(35d9e4a919d5a0c4a9975c1b15c2b26e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2be3debe2899c74fe3f9acc8c2d73c44') in 0.001541 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_Clay 3.prefab using Guid(45e73f8ad1295be42889522544caca06) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '99f6ad78600f752e22f572d77bd384e1') in 0.001482 seconds 
-Start importing Assets/GameObject/Block_Wall_Door_Thatch.prefab using Guid(45d82da692a269649b1afa1f9c80525d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cde10b24f990b0b4a80c22e65ab829a1') in 0.001749 seconds 
-Start importing Assets/GameObject/Cloth.prefab using Guid(4519d0644e158714095d387faabbb99e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7adb7312a90a8401b040c2d87f393377') in 0.001053 seconds 
-Start importing Assets/GameObject/Placeable_TrophyBoard_Small.prefab using Guid(458c32fafc574074cb20275e874b8c98) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9b825bd253f127e30bb1d37afcced1ad') in 0.002690 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Placeable_Table_Square_Tall_Wall.prefab using Guid(6524440609486504e8dec0fc6d694431) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '753a9878caa189f6d43d864f0e36ccd7') in 0.001227 seconds 
-Start importing Assets/GameObject/AI_Puffin.prefab using Guid(65389c2deedeab548ad79a9c59198692) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ff2183af7460175c447c57bf45627095') in 0.006832 seconds 
-Start importing Assets/GameObject/VP_GiganticSeaWeed_Small.prefab using Guid(6509fb59b5c0bb045932ebc40ae4dd7e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '70e2ef3c8ddce759a6c60019be63ec3b') in 0.001165 seconds 
-Start importing Assets/GameObject/Block_Wall_Tier3_Half.prefab using Guid(65ebba5ce36795045b43238baee3e3aa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '95c7d442ad66390363a1339788c440d4') in 0.001353 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_DanglyDecoration_1_Ceiling.prefab using Guid(65bd11b553662754ab67e640da8641b7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd012e01c7280ded77f42b3c149bda8e9') in 0.001405 seconds 
-Start importing Assets/GameObject/Placeable_Cupboard_Medium_Floor.prefab using Guid(75a80ee4840dee24eb1410ee7da15504) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'aafefd31c051ffe2081d25400f24bf7c') in 0.001686 seconds 
-Start importing Assets/GameObject/Placeable_Recipe_Mangonana.prefab using Guid(85f421f1b6e802844ac8eb5243f309f2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1a38646d6984bda180c9b74a8a2a6d50') in 0.002349 seconds 
-Start importing Assets/GameObject/Placeable_Bookpile_Standing.prefab using Guid(85ce55dc2f2de7f4ea64aab40a8d9b68) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2ca3fd9018172a3a39b9852c31c85d8d') in 0.001456 seconds 
-Start importing Assets/GameObject/AI_NPC_Male_Noah.prefab using Guid(859f5c14166e00f48a603312e6631357) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f89ffc671de8065f65330c0865c0f1a3') in 0.006466 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_Clay 2.prefab using Guid(9521c878d070fd148bd8b5c811d274d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '49258e36b6f1a3acb590a8ba96e9cf94') in 0.001488 seconds 
-Start importing Assets/GameObject/Placeable_Figurine_Chicken Variant.prefab using Guid(95d1a101e7bf56041b1a2798cc0e5865) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ebf6d608902415768ad51503e34534c5') in 0.001849 seconds 
-Start importing Assets/GameObject/Placeable_SharkTrophyCopy.prefab using Guid(95c5e3f79cce3b343ad1ef17cb00528a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '86b6aceaf9560a6c4ad734f2342ca716') in 0.001950 seconds 
-Start importing Assets/GameObject/Placeable_Calendar.prefab using Guid(9538ded629de1724b897ebdc98d4f779) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '57c388e50266103135ed44cce203ffb4') in 0.002225 seconds 
-Start importing Assets/GameObject/Placeable_Bed_Hammock_Floor.prefab using Guid(a531d7a6a625e564f909880b52b54326) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f811c9735c0e60f84a5ec1a44fd2da59') in 0.001848 seconds 
-Start importing Assets/GameObject/Fireworks03.prefab using Guid(b5d0194192609d841bbb1ef8087b2158) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '40c608d1d74040573ff1fcc1be2df173') in 0.002535 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Block_Slope_Tier3.prefab using Guid(b514861ab8a14c942a06c20fd9d4a124) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9a74143c0839173d6c0d5720bd250e63') in 0.001208 seconds 
-Start importing Assets/GameObject/ResearchMenuItem.prefab using Guid(b5c542f23a2299840b00033133523ecb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'aedc6c9a8c1a66d48d283d342188a4c5') in 0.003363 seconds 
-Start importing Assets/GameObject/Placeable_TangaroaPlant_3.prefab using Guid(b598b83d96ab42a4e8389182cf86be82) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '01b43e66912ea1dc1892c281c0de285b') in 0.001448 seconds 
-Start importing Assets/GameObject/HyenaBossAcidPool.prefab using Guid(b50da2963a2e58e469a7a44c00265128) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd693121a66784428b69cb851c80d8212') in 0.008024 seconds 
-Start importing Assets/GameObject/Placeable_Flag_03_Ceiling.prefab using Guid(b55f154921ae575469aa0a5b84f0944a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e384af4742b88da7b9a204b296e41f76') in 0.001490 seconds 
-Start importing Assets/GameObject/Placeable_Shelf_Large_Floor.prefab using Guid(c5f0da3b32d79ae48b05f11d555fdde4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f680030e2c6e62443094502deb2ce4fa') in 0.001732 seconds 
-Start importing Assets/GameObject/Cactus2B.prefab using Guid(c534a465784938844ad09bc2e291b0bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '414d17e062838433434acdc8a1334838') in 0.001201 seconds 
-Start importing Assets/GameObject/Block_Roof_Tier3_Straight_45.prefab using Guid(c5e5fdf88533349428a7b36a7830a286) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7144975e41691191f3dcef8077cd069f') in 0.001409 seconds 
-Start importing Assets/GameObject/Block_Floor_Triangular_Tier3.prefab using Guid(c55a64b7156f82d499f111bfa709472d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1a220df3cf076343661a7299b1623854') in 0.001438 seconds 
-Start importing Assets/GameObject/Plant_Tree_Birch.prefab using Guid(c5cc8d348d73f8147927f2a871a8f041) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3ce6ff6ea9d35acd2f954722a1353919') in 0.001850 seconds 
-Start importing Assets/GameObject/Block_HorizontalPillar_Wood.prefab using Guid(d5c5157976983794dac1e022cb434965) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9755fa3ffce61c2951e2bbb9e7ba375f') in 0.001679 seconds 
-Start importing Assets/GameObject/Reef_Barrel2.prefab using Guid(d5c6c6ec483913345aab32402d32126d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '146236d42ad763165aa50b1d0e463673') in 0.001252 seconds 
-Start importing Assets/GameObject/Block_Roof_Wood_InvCorner.prefab using Guid(d5b713cb7a9a79140807658b40ad6f06) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4d9675b0b7374435ed2326b1725b0422') in 0.001426 seconds 
-Start importing Assets/GameObject/Placeable_Recipe_SalmonSalad.prefab using Guid(d5b7644955b4b7246a8a07a0c2dd49fd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'faa2bd99e2b74e0241c07197b9f917ee') in 0.002353 seconds 
-Start importing Assets/GameObject/CaravanIsland_GreenGrass.prefab using Guid(d52a835453075b14d9ad97887f3d10c9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ad1d15cd1f7bc7a99c6265057754a81f') in 0.001076 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_Herb_3_Floor.prefab using Guid(d57b23fe06287a34abfb36d880a770a9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7ae08c85089a796f39e4c8970f99d1e1') in 0.001401 seconds 
-Start importing Assets/GameObject/QuestItemPickup_Balboa_WildBerries.prefab using Guid(e5b67697cde60804f90445aeee609fdb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b1da64e6339565a95e97127aeb28800') in 0.002924 seconds 
-Start importing Assets/GameObject/Block_Wall_Door_Wood_Long.prefab using Guid(f590a6cc7b127dd41a0d0576f45f2ee4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0d4b96f855526c1ab99a2be345a37422') in 0.001674 seconds 
-Start importing Assets/GameObject/Placeable_Anchor_Stationary.prefab using Guid(f5526279320a45f40887ed107b295d51) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3b31cce0b1c3fb2f7ff99eb242ea2230') in 0.003415 seconds 
-Start importing Assets/GameObject/CylinderCoral_2.prefab using Guid(f5727817c384b524b8c19677cb64ee65) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'de43dcb620d61b0bef203be98aa290ba') in 0.001104 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Placeable_ItemNet.prefab using Guid(f5e2488b8eec13f46bac629930ed8db5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb4c8269998c1d73a5f0c6749f881c7a') in 0.001328 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_Mushroom 3.prefab using Guid(f5b394fd87c6cf94e9475fc7fed76d01) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd71c04034a38cd0f2a1305ef66c73b8d') in 0.001601 seconds 
-Start importing Assets/GameObject/LeafCoral_1.prefab using Guid(f5d460e53b309d3478c42de08ce7a260) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c117f5b7fab03f4e28417889cf1db1bd') in 0.001953 seconds 
-Start importing Assets/GameObject/Placeable_Cropplot_Large.prefab using Guid(f58d1f6d41858be408ab4ee3cddd1345) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2a7f49f812fa78bbc742e0a590ce9acf') in 0.002409 seconds 
-Start importing Assets/GameObject/Block_Roof_Tier3_InvCorner.prefab using Guid(067add32fce6999498eb244bf80ac357) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5db0ef8a749042786496318b7b9a4b31') in 0.001592 seconds 
-Start importing Assets/GameObject/AI_NPC_Female_Annisa.prefab using Guid(16d4e5f9ac91b1242af1c64e56ab927d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1fed2deb436f3f21404aa6ba602761a7') in 0.007318 seconds 
-Start importing Assets/GameObject/Plant_Flower_Yellow.prefab using Guid(1678d800a0b2b0049b9ea9cee84f514c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1be038fa6fa32923b23aecf73b4dd25b') in 0.001833 seconds 
-Start importing Assets/GameObject/Placeable_Anchor_Throwable.prefab using Guid(162bbb06a00bd984ba6f11debaf8eb8e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3696ef463e90c878c62f5aecbbd5127b') in 0.002707 seconds 
-Start importing Assets/GameObject/InstantiatePrefab.prefab using Guid(162e454f569104f418a7e04b0995901c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b732e517f3a1c4bbdec92c45d7ddb4b9') in 0.001839 seconds 
-Start importing Assets/GameObject/SmallBush_5.prefab using Guid(2623ba24f399acd478fc43d2e5a477bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6f0d9f3797a1f82197d105972292710e') in 0.001498 seconds 
-Start importing Assets/GameObject/EndCap.prefab using Guid(26aa3e32ec0482c4f88fa571268b5e12) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f008df37053c70f37581979e67b39dee') in 0.001175 seconds 
-Start importing Assets/GameObject/Pickup_Base_Treasure_Index2_Tier3.prefab using Guid(263e5f87e03fdda498175d160e30796d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '122c148b95c24f9ace12cac611ae8a7b') in 0.005920 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Block_Slope.prefab using Guid(26af7526d6df211468b4d7aa90f6f12a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c9e1d418872fd0552b305e7eb0def37d') in 0.001613 seconds 
-Start importing Assets/GameObject/AcaciaTree_Big2.prefab using Guid(36d40f9cc2916334d8145d33b481f551) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b655ee9fdc8fe9aa9e47beefef6d777a') in 0.001470 seconds 
-Start importing Assets/GameObject/Placeable_Recipe_SteakWithJam.prefab using Guid(3617a1f3e0a584a47aebc10084831469) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '48d8b3a975ef125f635286440fc86551') in 0.002538 seconds 
-Start importing Assets/GameObject/Explosive.prefab using Guid(3608ae1f5745ed74982145f0616c31e3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb0b0e7ec9448c4fb22b94063a81e5ae') in 0.027071 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_Flower_Blue.prefab using Guid(36fcc3b7de8bc874c8536a25cf3075bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '79706fa49629caff1ec92ee13090e0d2') in 0.001565 seconds 
-Start importing Assets/GameObject/Bush.prefab using Guid(463024d39f5d6ea40b43a7a2cc7a6403) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4bc8677480a34cf0dd782a02444b8fd9') in 0.001152 seconds 
-Start importing Assets/GameObject/Placeable_CookingStand_Food_Two.prefab using Guid(4642175d26e716647ad5c20adca5faa9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fba9fb032f33bb9cfee2f9336aaf69fc') in 0.019052 seconds 
+Assets/Scripts/Game/RGD_Domestic_Resource.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Resource'
+Assets/Scripts/Game/RGD_Door.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Door'
+Assets/Scripts/Game/RGD_Egg.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Egg'
+Assets/Scripts/Game/RGD_Elevator.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Elevator'
+Assets/Scripts/Game/RGD_Extractor.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Extractor'
+Assets/Scripts/Game/RGD_FloatingItem.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_FloatingItem'
+Assets/Scripts/Game/RGD_Fuel.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Fuel'
+Assets/Scripts/Game/RGD_ItemCollector.cs(40,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ItemCollector'
+Assets/Scripts/Game/RGD_ItemInstance.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ItemInstance'
+Assets/Scripts/Game/RGD_Keypad.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Keypad'
+Assets/Scripts/Game/RGD_LandmarkItem.cs(48,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem'
+Assets/Scripts/Game/RGD_Landmark.cs(59,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Landmark'
+Assets/Scripts/Game/RGD_LandmarkItem_CarryNetworked.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_CarryNetworked'
+Assets/Scripts/Game/RGD_LandmarkItem_ChallengePipe.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ChallengePipe'
+Assets/Scripts/Game/RGD_LandmarkItem_CharacterUnlock.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_CharacterUnlock'
+Assets/Scripts/Game/RGD_LandmarkItem_ClawChallenge.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ClawChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_ComputerChallenge.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ComputerChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_Elevator.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_Elevator'
+Assets/Scripts/Game/RGD_LandmarkItem_JusticeScale.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_JusticeScale'
+Assets/Scripts/Game/RGD_LandmarkItem_Keypad.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_Keypad'
+Assets/Scripts/Game/RGD_LandmarkItem_PickupItem.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_PickupItem'
+Assets/Scripts/Game/RGD_LandmarkItem_QuestEvent.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_QuestEvent'
+Assets/Scripts/Game/RGD_LandmarkItem_QuestEvent_OneWay.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_QuestEvent_OneWay'
+Assets/Scripts/Game/RGD_LandmarkItem_SeleneFightChallenge.cs(30,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_SeleneFightChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_SnowmobileShed.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_SnowmobileShed'
+Assets/Scripts/Game/RGD_LandmarkItem_StarChallenge.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_StarChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_TradingPost.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_TradingPost'
+Assets/Scripts/Game/RGD_LandmarkItem_TangaroaCockpitLaunch.cs(54,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_TangaroaCockpitLaunch'
+Assets/Scripts/Game/RGD_LandmarkItem_VendingMachine.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_VendingMachine'
+Assets/Scripts/Game/RGD_LandmarkSpawner.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkSpawner'
+Assets/Scripts/Game/RGD_Landmark_Raft.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Landmark_Raft'
+Assets/Scripts/Game/RGD_MeshPath.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_MeshPath'
+Assets/Scripts/Game/RGD_MotorWheel.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_MotorWheel'
+Assets/Scripts/Game/RGD_NoteBook.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_NoteBook'
+Assets/Scripts/Game/RGD_PickupItem.cs(82,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_PickupItem'
+Assets/Scripts/Game/RGD_PlantationSlot.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_PlantationSlot'
+Assets/Scripts/Game/RGD_QuestItem.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_QuestItem'
+Assets/Scripts/Game/RGD_RadioPlayer.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RadioPlayer'
+Assets/Scripts/Game/RGD_Reciever.cs(50,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Reciever'
+Assets/Scripts/Game/RGD_RecieverFrequencies.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RecieverFrequencies'
+Assets/Scripts/Game/RGD_Recycler.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Recycler'
+Assets/Scripts/Game/RGD_ResearchTable.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTable'
+Assets/Scripts/Game/RGD_RotationComponent.cs(22,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RotationComponent'
+Assets/Scripts/Game/RGD_ResearchTableWorld.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTableWorld'
+Assets/Scripts/Game/RGD_Sail.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sail'
+Assets/Scripts/Game/RGD_Scarecrow.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Scarecrow'
+Assets/Scripts/Game/RGD_Settings_Character.cs(113,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Settings_Character'
+Assets/Scripts/Game/RGD_Shark_State_BiteRaft.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Shark_State_BiteRaft'
+Assets/Scripts/Game/RGD_SnowmobileSeat.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_SnowmobileSeat'
+Assets/Scripts/Game/RGD_Sprinkler.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sprinkler'
+Assets/Scripts/Game/RGD_StateMachine.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_StateMachine'
+Assets/Scripts/Game/RGD_Tank.cs(22,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Tank'
+Assets/Scripts/Game/RGD_TextWriterObject.cs(27,7): warning CS0253: Possible unint[ApiUpdater] Total time: 4897ms, Parse response file: 42ms, Collect updater configs: 170ms, Update: 4681ms, Save: 4ms Files: 2 modified / 2 visited / 2408 total (Library/Bee/artif
+[API Updater] Updated Files:
+Skipping ScriptUpdater consent dialog. Consent declined based on command line parameters.
+Finished running ScriptUpdaters
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler2.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aP.dag" --continue-on-failure ScriptAssemblies
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 0s98ms
+*** Tundra build success (0.01 seconds), 0 items updated, 118 evaluated
