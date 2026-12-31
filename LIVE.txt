@@ -1,38 +1,11 @@
-updated_utc: 2026-12-31T15:56:11Z
-runner_host_utc_epoch: 1798732571
+updated_utc: 2026-12-31T15:56:43Z
+runner_host_utc_epoch: 1798732603
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    starting compilation...
-    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.19s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.19s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
     starting compilation...
     finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.22s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
@@ -64,5 +37,32 @@ Compiling shader "Standard" pass "FORWARD" (vp)
     After settings filtering:   12616
     After built-in stripping:   912
     After scriptable stripping: 912
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 25.80 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 912 variants (103.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.01s
+Compiling shader "Standard" pass "FORWARD_DELTA" (vp)
+    Full variant space:         2444
+    After settings filtering:   2444
+    After built-in stripping:   507
+    After scriptable stripping: 507
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 11.56 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 507 variants (46.10s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.01s
+Compiling shader "Standard" pass "ShadowCaster" (vp)
+    Full variant space:         32
+    After settings filtering:   32
+    After built-in stripping:   96
+    After scriptable stripping: 96
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 1.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (4.38s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Standard" pass "DEFERRED" (vp)
+    Full variant space:         1444
+    After settings filtering:   1444
+    After built-in stripping:   456
+    After scriptable stripping: 456
     Processed in 0.00 seconds
     starting compilation...
