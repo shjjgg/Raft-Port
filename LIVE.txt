@@ -1,67 +1,67 @@
-updated_utc: 2026-12-31T17:14:25Z
-runner_host_utc_epoch: 1798737265
+updated_utc: 2026-12-31T17:14:56Z
+runner_host_utc_epoch: 1798737296
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-	Integration:            28.938 ms
-	Integration of assets:  4.729 ms
-	Thread Wait Time:       -0.010 ms
-	Total Operation Time:   127.459 ms
-Unloading 25 unused Assets / (1.4 MB). Loaded Objects now: 38115.
-Memory consumption went from 0.73 GB to 0.73 GB.
-Total: 18.945567 ms (FindLiveObjects: 2.782771 ms CreateObjectMapping: 0.986851 ms MarkObjects: 14.817049 ms  DeleteObjects: 0.358234 ms)
+ #54 _start
 
-Opening scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
-Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
-	Deserialize:            116.072 ms
-	Integration:            35.451 ms
-	Integration of assets:  7.425 ms
-	Thread Wait Time:       -0.028 ms
-	Total Operation Time:   158.919 ms
-Unloading 53 unused Assets / (1.4 MB). Loaded Objects now: 39578.
-Memory consumption went from 0.73 GB to 0.73 GB.
-Total: 18.107457 ms (FindLiveObjects: 3.149978 ms CreateObjectMapping: 1.136755 ms MarkObjects: 13.292967 ms  DeleteObjects: 0.527066 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
-Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
-	Deserialize:            110.164 ms
-	Integration:            32.324 ms
-	Integration of assets:  6.372 ms
-	Thread Wait Time:       -0.019 ms
-	Total Operation Time:   148.841 ms
-Unloading 19 unused Assets / (1.4 MB). Loaded Objects now: 40335.
-Memory consumption went from 0.73 GB to 0.73 GB.
-Total: 15.308262 ms (FindLiveObjects: 2.818123 ms CreateObjectMapping: 0.978550 ms MarkObjects: 11.303048 ms  DeleteObjects: 0.207861 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
-Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
-	Deserialize:            100.352 ms
-	Integration:            30.008 ms
-	Integration of assets:  4.972 ms
-	Thread Wait Time:       -0.015 ms
-	Total Operation Time:   135.317 ms
-Unloading 23 unused Assets / (1.4 MB). Loaded Objects now: 39524.
-Memory consumption went from 0.73 GB to 0.73 GB.
-Total: 20.080550 ms (FindLiveObjects: 2.694979 ms CreateObjectMapping: 1.185358 ms MarkObjects: 15.909289 ms  DeleteObjects: 0.290323 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
-Unloading 102 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
-	Deserialize:            253.294 ms
-	Integration:            303.575 ms
-	Integration of assets:  28.649 ms
-	Thread Wait Time:       -0.076 ms
-	Total Operation Time:   585.441 ms
-Unloading 104 unused Assets / (1.4 MB). Loaded Objects now: 51692.
-Memory consumption went from 0.76 GB to 0.76 GB.
-Total: 16.010510 ms (FindLiveObjects: 3.781320 ms CreateObjectMapping: 1.034102 ms MarkObjects: 10.663765 ms  DeleteObjects: 0.530662 ms)
+Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 Scripting::DestroyObjectFromScripting(PPtr<Object>, float, ScriptingExceptionPtr*)
+ #3 Object_CUSTOM_Destroy(ScriptingBackendNativeObjectPtrOpaque*, float)
+ #4  (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Object:Destroy (UnityEngine.Object,single)
+ #5 mono_get_runtime_build_info
+ #6 mono_runtime_invoke
+ #7 mono_runtime_invoke
+ #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
+ #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
+ #12 MonoBehaviour::WillDestroyComponent()
+ #13 GameObject::WillDestroyGameObject()
+ #14 PreDestroyRecursive(GameObject&, unsigned long*)
+ #15 PreDestroyRecursive(GameObject&, unsigned long*)
+ #16 PreDestroyRecursive(GameObject&, unsigned long*)
+ #17 PreDestroyRecursive(GameObject&, unsigned long*)
+ #18 PreDestroyRecursive(GameObject&, unsigned long*)
+ #19 PreDestroyRecursive(GameObject&, unsigned long*)
+ #20 PreDestroyRecursive(GameObject&, unsigned long*)
+ #21 PreDestroyRecursive(GameObject&, unsigned long*)
+ #22 DestroyObjectHighLevel_Internal(Object*, bool)
+ #23 DestroyObjectHighLevel(Object*, bool)
+ #24 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
+ #25 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
+ #26 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
+ #27 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
+ #28 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
+ #29 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
+ #30 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
+ #31 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
+ #32  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+ #33  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #34  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #35  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #36  (Mono JIT Code) [RaftOfflineFullBuilder.cs:86] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #37  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+ #38 mono_get_runtime_build_info
+ #39 mono_runtime_invoke
+ #40 mono_runtime_invoke
+ #41 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #42 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #43 Application::ParseARGVCommands()
+ #44 Application::FinishLoadingProject()
+ #45 InitializeUnity(void*)
+ #46 g_main_context_check
+ #47 g_main_context_dispatch
+ #48 g_io_channel_new_file
+ #49 g_main_loop_run
+ #50 gtk_main
+ #51 main
+ #52 __libc_init_first
+ #53 __libc_start_main
+ #54 _start
