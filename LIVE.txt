@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T16:43:13Z
-runner_host_utc_epoch: 1798735393
+updated_utc: 2026-12-31T16:43:45Z
+runner_host_utc_epoch: 1798735425
 container_id: 2ce09b851ee9
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.6G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Sprite/Notepad3.asset using Guid(2c23bdfc8d698fa42a09709efd875a31) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '63f6d271e4cf49c5b84d8c88d9d270d8') in 0.001014 seconds 
-Start importing Assets/Sprite/AxolotLogo.asset using Guid(2c55682dcc3efc0489e53e7f9e80c02c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '38d392b872bbfa54bea544408cf7df6f') in 0.000996 seconds 
-Start importing Assets/Sprite/BuildingIcon_Pillar.asset using Guid(2cb68d23bd65edd4a911ceb53e697887) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0aaa0d2aa9f6b31d2efce12f1140ecd0') in 0.000814 seconds 
-Start importing Assets/Resources/Caravan BushyTree.asset using Guid(2cf6489b31b21a94cabf7e099f499264) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8c2f0efeca825185402286ce047ec09b') in 0.001092 seconds 
-Start importing Assets/MonoBehaviour/MonoBehaviour_72.asset using Guid(2c97b5e3668783448add0e8996644b43) Importer(-1,00000000000000000000000000000000) Main Object Name '' does not match filename 'MonoBehaviour_72'
- -> (artifact id: '37c11b0169a536875c6a8f7c682e300b') in 0.001070 seconds 
-Start importing Assets/Mesh/TP_SeleneReactorControlsBot.asset using Guid(2ca79705c36640b4ba2281bcd3bf0abe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '50e7bd8fa642453f2c0c97ae2cc66300') in 0.003716 seconds 
-Start importing Assets/Resources/iitems/food/Turmeric.asset using Guid(2c9804dd189f1b64b947be9788e3dc46) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ef1431cb40513904ea0c7a4793e7251f') in 0.000891 seconds 
-Start importing Assets/MonoBehaviour/UI_TabRight.asset using Guid(2c698b2e42212ff4fa562d3161358fd5) Importer(-1,00000000000000000000000000000000) Main Object Name 'UI/TabRight' does not match filename 'UI_TabRight'
- -> (artifact id: '2c4e7c5c39338288a437ba54cca8662f') in 0.000874 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_SpiralStair_Half.asset using Guid(2c890aa635e2efc43a815e2c62ecd403) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4615c1d9a5bd9fb3ac8f05b167142fa7') in 0.000894 seconds 
-Start importing Assets/Resources/iitems/buildable items/Block_Roof_Thatch_TJunction.asset using Guid(2c1b0e58779c0344c95fd3c86bc1f39e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1ddb95960d53162faac73f6edf9c545b') in 0.000926 seconds 
-Start importing Assets/Mesh/TangaroaKitchen_BenchFrontBlank.asset using Guid(2c9b0597e6e338d40a06e17b9855c029) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '00878d57d2976c001cb723bdc891ec48') in 0.000934 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_isac/vl_isac/VL_Isac_Dialogue1.asset using Guid(2cace4421e08b834f8152a8619f17303) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f03ed2d2120e2d1fd74d692c9
-Start importing Assets/Mesh/VP_AngleGrinder.asset using Guid(2c4d70dccfc245244a6b0760570515fc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '431885fc20f9edbc27d3089975772840') in 0.001286 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_suit/vl_suit/VL_Suit5.asset using Guid(2c8e14378bfe00a47a38480f093f1bb2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e91ae584a905200b536
-Start importing Assets/Mesh/VG_EnvironmentProbeMesh.006.asset using Guid(2c6fe8826d7d6ad41a66293f52aa9b39) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b5bac356716443d8300436e6d243593') in 0.001007 seconds 
-Start importing Assets/Mesh/TP_CoolingStation_Monitor_Hatch02.asset using Guid(3cb0b1a3fefea7945ad30e0f6ef0fe90) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cd193b26f74743cd3c8841e870d977df') in 0.001027 seconds 
-Start importing Assets/Mesh/Sphere_0.asset using Guid(3cd0753c941e42249a28ca5f09edb915) Importer(-1,00000000000000000000000000000000) Main Object Name 'Sphere' does not match filename 'Sphere_0'
- -> (artifact id: 'faeac2a4d0762bee4078cc3d9eea4c46') in 0.000994 seconds 
-Start importing Assets/Mesh/Scarecrow_LeftArm.asset using Guid(3c91a14b6c59f044aada18f33ef6d01b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a12c591890bd2cf3b610ca2422a42145') in 0.000655 seconds 
-Start importing Assets/Mesh/Rubble_Plank1.asset using Guid(3c93a6d24bc60774da11a44acf02b8a6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ee884a5ffe531fdb72926c08a7523196') in 0.000633 seconds 
-Start importing Assets/Mesh/FloorLamp.asset using Guid(3cb3950e6402594419b7f8fd9c4c8721) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '532010b8601c82a32c29a9441b3ba3fb') in 0.000772 seconds 
-Start importing Assets/Resources/FMODStudioSettingsPlatform_8.asset using Guid(3ce410e2248890c4a9c3fb715b6cad30) Importer(-1,00000000000000000000000000000000) Main Object Name 'FMODStudioSettingsPlatform' does not match filename 'FMODStudioSettingsPlatform_8'
- -> (artifact id: '9d03f479d514cb9d40d35f9fb7870cf3') in 0.001256 seconds 
-Start importing Assets/Mesh/BigSharpRocks_Sand.asset using Guid(3c1510d5e31ec8e49894ee20c6eff27b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '365e6acb22e47fca0a287e8f2f37f30d') in 0.007515 seconds 
-Start importing Assets/Resources/iitems/blueprints/Blueprint_SmelterElectric.asset using Guid(3c157fa4670a8f44c90b03017c84c029) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2662473129b8dedad733aff8cabcfe71') in 0.001077 seconds 
-Start importing Assets/Mesh/VP_Int_FrameMetal_12.asset using Guid(3c25d90d3987a2e459c53a8b9c96ee72) Importer(-1,00000000000000000000000000000000) Main Object Name 'VP_Int_FrameMetal' does not match filename 'VP_Int_FrameMetal_12'
- -> (artifact id: '222ccf7d95aa7a5200e4e75fd21ad5c9') in 0.008997 seconds 
-Start importing Assets/Resources/so_questitems/so_questitems temperance/Temperance_ControlRod.asset using Guid(3c9531e1fb2c8734fa269230d31ebec1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4f9939a025f2ab13faaf51f0fe129928') in 0.001199 sec
-Start importing Assets/Resources/fuelvalueassets/fuelvaluerecycler/FuelValue_Recycler_Scrap.asset using Guid(3c6615c2427568d4db0c6ed70f1f1f08) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '96e9ada207455502bbb33241639757b3') in 0.001097 secon
-Start importing Assets/Mesh/MetalSheets.asset using Guid(3c862932d05783e48975fd5d09a82533) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a9c64ddcf93ce98d52fbe18663090fe6') in 0.000945 seconds 
-Start importing Assets/Mesh/TangaroaBushes_8.asset using Guid(3cf6ef7633c48d44c93157bc106de28a) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaBushes' does not match filename 'TangaroaBushes_8'
- -> (artifact id: '4b4b5b81b2eeaf1bd4af1e1665c65d07') in 0.025800 seconds 
-Start importing Assets/Mesh/Stairwell_Stairs_Collider.asset using Guid(3c677561e48a97b479389b4e058fb048) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0fc15cf72ad9f777cad5644e1d727fab') in 0.001141 seconds 
-Start importing Assets/Mesh/UT_Set_StairWell_col.asset using Guid(3cc7006ea9059d04a9852f6c183fabf9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0c2bd4ed4a63e0d77259f9002470662e') in 0.002196 seconds 
-Start importing Assets/Mesh/RT_PillarThick.asset using Guid(3cd70ec12df4fc94bb9e472e45ec5838) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b0b2842e43a89cf51e35d295cdcdfc8') in 0.000840 seconds 
-Start importing Assets/Mesh/TP_Telescope_ArrowRight.asset using Guid(3c388b326959c2349bf66dafee52c4f4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f26e14a80c9f5ac6ae8f018228939dc3') in 0.001170 seconds 
-Start importing Assets/Mesh/BigPalm_LOD1.asset using Guid(3ca822ff89cd47c448b724b7f11951b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5ecfe267026c952bec458d9e30843a8b') in 0.004722 seconds 
-Start importing Assets/Mesh/Tangaroa_Generator_Part3.asset using Guid(3c299855a81a07d47b539ebb541ee595) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '80d4e7f8372213f9b51b31e1943ff09d') in 0.000978 seconds 
-Start importing Assets/Mesh/SteeringWheel_Pipe.asset using Guid(3c29ad55cfc6c37498ae180e8b1f348f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7d8b54dc71c9641b88abcd888bbe09c5') in 0.000862 seconds 
-Start importing Assets/Resources/iitems/buildable items/Block_Pillar_Tier3.asset using Guid(3c9907e02ac12e649a0b4abf250ab5a3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8081c1eacf1cfd7e17717175bebe0106') in 0.001124 seconds 
-Start importing Assets/Mesh/CaravanWallVariant06_0.asset using Guid(3c2b55e4e1ee3aa4aaf6c5f5b225c7dd) Importer(-1,00000000000000000000000000000000) Main Object Name 'CaravanWallVariant06' does not match filename 'CaravanWallVariant06_0'
- -> (artifact id: 'b870c26e5daf6548c459242922806056') in 0.001135 seconds 
-Start importing Assets/Mesh/npcfemale_shirt_01.asset using Guid(3ccb4f45188288f479bb7618e400f9a1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a60085756c071df948766530d88cd400') in 0.001872 seconds 
-Start importing Assets/Resources/so_tradingpost/SO_TradingPost_Buyable_Tier2_Hat_Sailor.asset using Guid(3c0d99b32e90b0149bfa338de6508be5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '347beca78a95f94d353ac8e043d517cd') in 0.000844 seconds 
-Start importing Assets/Mesh/AnimalNetCover_Llama.asset using Guid(3c1de8ffc8ce260489ae2601bcafcc8b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '945ec67a74344afd0af2b8c99bc7321a') in 0.001540 seconds 
-Start importing Assets/Resources/objectplacementassets/reefassets/Wave Coral 2.asset using Guid(3c4d52385f152ae4da3cad1a4d8cd2c8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b7d917b79bbd4546e35665c93e6bc0ab') in 0.000895 seconds 
-Start importing Assets/Mesh/VP_ConcretePillars_Smooth_2.asset using Guid(3ceda71743584cb43997b2d3e4c09c38) Importer(-1,00000000000000000000000000000000) Main Object Name 'VP_ConcretePillars_Smooth' does not match filename 'VP_ConcretePillars_Smooth_2'
- -> (artifact id: '62a3502406343b11e300928974b49c54') in 0.019643 seconds 
-Start importing Assets/Mesh/BenchWithDrawers.asset using Guid(3c6fb6710a8ea974384e2463d9b021ee) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6dbdcdf0046e78eb34144c7e6c5241ef') in 0.001048 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/vl_olofencounter/VL_Olof_LarsFight_3.asset using Guid(3ceff8fecacff9b4386e632746f72e05) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6f7fdec08f7404f8561f2a843306866
-Start importing Assets/Sprite/Item_DetailPlank.asset using Guid(4cf0da9a6a437d04985469413cc0bfa3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '80cedc5ab5b401276e2469d580f2ff2f') in 0.001091 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofEncounter_BigJusticeScale.asset using Guid(4c722644894455a4e836d42dfc6d45a5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '626399cd03f5edd4c5dae003a
-Start importing Assets/Mesh/INSIDE_BASE__MID_MID_WINDOW_G.asset using Guid(4c03bfb0c3d87d6428689af00b0395c7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '65d6c4822771eb3c7fa8eb30f1a0e588') in 0.000821 seconds 
-Start importing Assets/Mesh/Chair_1.asset using Guid(4c43ad44131424f46b2bc5e550f084b5) Importer(-1,00000000000000000000000000000000) Main Object Name 'Chair' does not match filename 'Chair_1'
- -> (artifact id: '4afb95e246f9e202fdffed114567062a') in 0.001531 seconds 
-Start importing Assets/Mesh/UT_MainEntranceDoor_Padlock02.asset using Guid(4ca3740dbb298db4d8c157ed66743683) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fe148b68f08ff826a30b40d2bab57d78') in 0.002435 seconds 
-Start importing Assets/Mesh/Turtle.asset using Guid(4c14741ad0418b241ae724fbad2ca2d7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a5bb23ac013a9045f44bb349990cc30e') in 0.003680 seconds 
-Start importing Assets/Mesh/Meal_HeartyStew.asset using Guid(4c3461a467f5f6346bd457937f1c9185) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd2ad9c647b296ad0524f9ca9bb06d976') in 0.001263 seconds 
+
+Registering precompiled user dll's ...
+Registered in 0.008027 seconds.
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '173b9b3501239c84a312d05840137b9f') in 0.001657 seconds 
+Refreshing native plugins compatible for Editor in 1.33 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.054 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[OfflineFull] Splash ensured bg=True bgPropsSet=1 logos=3
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:EnsureBlueSplash () (at Assets/Editor/RaftOfflineFullBuilder.cs:161)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:46)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 161)
+
+[OfflineFull] BUILD_START scenes=40 unity=2021.3.45f2
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:69)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 69)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+[OfflineFull] PREBUILD_MEM rssMb=-1 -> -1 affOrig=0x0 affinityCapped=False
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:PrepareBuildMemoryAndParallelism (intptr&) (at Assets/Editor/RaftOfflineFullBuilder.cs:231)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:82)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 231)
+
+DisplayProgressbar: Checking prerequisites
+PlayerSettings->Active Input Handling is set to Both, this is unsupported on Android and might cause issues with input and application performance. Please choose only one active input handling.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:ValidateInputHandling ()
+UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:Execute (UnityEditor.Android.PostProcessor.PostProcessorContext)
+UnityEditor.Android.PostProcessor.PostProcessRunner:RunAllTasks (UnityEditor.Android.PostProcessor.PostProcessorContext)
+UnityEditor.Android.PostProcessAndroidPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions)
+UnityEditor.Android.AndroidBuildPostprocessor:PrepareForBuild (UnityEditor.BuildPlayerOptions)
+UnityEditor.PostprocessBuildPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs:162)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:86)
+
+(Filename: /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs Line: 162)
+
+Android PostProcess task "Checking prerequisites" took 8.6017 ms
+DisplayProgressbar: Detect Java Development Kit (JDK)
+Android PostProcess task "Detect Java Development Kit (JDK)" took 472.7778 ms
+DisplayProgressbar: Detecting Android SDK
