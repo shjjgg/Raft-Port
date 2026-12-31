@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T11:57:37Z
-runner_host_utc_epoch: 1798718257
+updated_utc: 2026-12-31T11:58:08Z
+runner_host_utc_epoch: 1798718288
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 30G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_7.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
- 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
- 0.1 kb	 0.0% Assets/_Scenes/Landmarks/56#Landmark_Utopia#/56#Landmark_Utopia#Settings.lighting
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/ItemYield_ButlerBot.asset
- 0.1 kb	 0.0% Assets/Resources/BillingMode.json
- 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainScene/MainSceneSettings.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/59#Landmark_TemperanceSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/58#Landmark_TemperanceSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/57#Landmark_TemperanceSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/44#Landmark_Vasagatan/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/43#Landmark_Small#10/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/42#Landmark_Small#9/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/41#Landmark_Small#8/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/40#Landmark_Small#7/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/39#Landmark_Small#6/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/38#Landmark_Small#5/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/37#Landmark_Small#4/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/36#Landmark_Small#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/35#Landmark_Small#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/34#Landmark_Small#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/33#Landmark_Boat#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/32#Landmark_Big#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/31#Landmark_Pilot#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/30#Landmark_Big#Twin peak/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/29#Landmark_Big#Cresent/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/28#Landmark_Big#OG/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/21#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/Resources/Data.asset
- 0.0 kb	 0.0% Assets/PhysicMaterial/Snowmobile.physicMaterial
- 0.0 kb	 0.0% Assets/PhysicMaterial/SlipperyFish.physicMaterial
- 0.0 kb	 0.0% Assets/PhysicMaterial/Cliff.physicMaterial
--------------------------------------------------------------------------------
+
+[OfflineFull] BUILD_RESULT Succeeded apkBytes=1473879663 totalSize=5369753955 errors=656 warnings=3631 time=00:12:27.0641381
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:96)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 96)
+
+Batchmode quit successfully invoked - shutting down!
+Registering precompiled user dll's ...
+Registered in 0.025896 seconds.
+Start importing Assets/Material/MicroSplat.mat using Guid(021586a0c48c21c4cb356c085664cd9f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '850da0e204aa585ea61bd311e4969b0d') in 0.004479 seconds 
+Start importing Assets/Material/MicroSplat_2.mat using Guid(02662514bbea4bf41a886e83e25cb547) Importer(-1,00000000000000000000000000000000) Main Object Name 'MicroSplat' does not match filename 'MicroSplat_2'
+ -> (artifact id: '127072a62cd4ab5d5f560071a1b1ef61') in 0.004423 seconds 
+Start importing Assets/Material/MicroSplat_1.mat using Guid(656b4fed52675434e8c45ed81c356141) Importer(-1,00000000000000000000000000000000) Main Object Name 'MicroSplat' does not match filename 'MicroSplat_1'
+ -> (artifact id: '198efb39a4d792d8df1b9b3d6093968c') in 0.003350 seconds 
+Start importing Assets/Material/MicroSplat_0.mat using Guid(ff8cbee037128ee4dba17fd0557cdc64) Importer(-1,00000000000000000000000000000000) Main Object Name 'MicroSplat' does not match filename 'MicroSplat_0'
+ -> (artifact id: 'aeb962e5e525aa8e01c9e937b045f5a1') in 0.004438 seconds 
+Refreshing native plugins compatible for Editor in 2.29 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.750 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=4 (actual=4, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=692 ms
+		Asset DB Callback time: managed=11 ms, native=46 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2815, non-scripts=16024
+		Asset File Changes: new=0, changed=4, moved=0, deleted=0
+		Scan Filter Count: 6
+	InvokeBeforeRefreshCallbacks: 0.157ms
+	ApplyChangesToAssetFolders: 1.422ms
+	Scan: 50.638ms
+	OnSourceAssetsModified: 0.501ms
+	InitializeImportedAssetsSnapshot: 415.144ms
+	GetAllGuidsForCategorization: 1.189ms
+	CategorizeAssets: 14.692ms
+	ImportOutOfDateAssets: 209.790ms (13.537ms without children)
+		ImportManagerImport: 189.961ms (168.717ms without children)
+			ImportInProcess: 21.192ms
+			UpdateCategorizedAssets: 0.052ms
+		ReloadImportedAssets: 0.003ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.099ms
+		InitializingProgressBar: 0.015ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 1.123ms
+		OnDemandSchedulerStart: 1.052ms
+	ReloadSourceAssets: 11.730ms
+	UnloadImportedAssets: 1.253ms
+	PostProcessAllAssets: 47.616ms
+	Hotreload: 9.450ms
+	GatherAllCurrentPrimaryArtifactRevisions: 28.392ms
+	UnloadStreamsBegin: 12.265ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 1.550ms
+	GetLoadedSourceAssetsIDs: 9.240ms
+	GetLoadedSourceAssetsSnapshot: 8.131ms
+	PersistCurrentRevisions: 0.735ms
+	UnloadStreamsEnd: 0.204ms
+	GenerateScriptTypeHashes: 1.210ms
+	Untracked: -26.571ms
