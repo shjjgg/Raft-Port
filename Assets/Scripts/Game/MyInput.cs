@@ -22,11 +22,11 @@ public class MyInput : MonoBehaviour
 		{
 			return false;
 		}
-		if (keybind.MainKey == KeyCode.None || !(Input.GetKeyDown(keybind.MainKey) || TouchInputState.KeyDown(keybind.MainKey)))
+		if (keybind.MainKey == KeyCode.None || !(Input.GetKeyDown(keybind.MainKey) || RaftPort.TouchInputState.KeyDown(keybind.MainKey)))
 		{
 			if (keybind.AltKey != KeyCode.None)
 			{
-				return (Input.GetKeyDown(keybind.AltKey) || TouchInputState.KeyDown(keybind.AltKey));
+				return (Input.GetKeyDown(keybind.AltKey) || RaftPort.TouchInputState.KeyDown(keybind.AltKey));
 			}
 			return false;
 		}
@@ -48,11 +48,11 @@ public class MyInput : MonoBehaviour
 		{
 			return false;
 		}
-		if (keybind.MainKey == KeyCode.None || !(Input.GetKeyUp(keybind.MainKey) || TouchInputState.KeyUp(keybind.MainKey)))
+		if (keybind.MainKey == KeyCode.None || !(Input.GetKeyUp(keybind.MainKey) || RaftPort.TouchInputState.KeyUp(keybind.MainKey)))
 		{
 			if (keybind.AltKey != KeyCode.None)
 			{
-				return (Input.GetKeyUp(keybind.AltKey) || TouchInputState.KeyUp(keybind.AltKey));
+				return (Input.GetKeyUp(keybind.AltKey) || RaftPort.TouchInputState.KeyUp(keybind.AltKey));
 			}
 			return false;
 		}
@@ -74,11 +74,11 @@ public class MyInput : MonoBehaviour
 		{
 			return false;
 		}
-		if (keybind.MainKey == KeyCode.None || !(Input.GetKey(keybind.MainKey) || TouchInputState.KeyHeld(keybind.MainKey)))
+		if (keybind.MainKey == KeyCode.None || !(Input.GetKey(keybind.MainKey) || RaftPort.TouchInputState.KeyHeld(keybind.MainKey)))
 		{
 			if (keybind.AltKey != KeyCode.None)
 			{
-				return (Input.GetKey(keybind.AltKey) || TouchInputState.KeyHeld(keybind.AltKey));
+				return (Input.GetKey(keybind.AltKey) || RaftPort.TouchInputState.KeyHeld(keybind.AltKey));
 			}
 			return false;
 		}
@@ -101,11 +101,11 @@ public class MyInput : MonoBehaviour
 		{
 			return 0f;
 		}
-		if (keybind.MainKey != KeyCode.None && (Input.GetKey(keybind.MainKey) || TouchInputState.KeyHeld(keybind.MainKey)))
+		if (keybind.MainKey != KeyCode.None && (Input.GetKey(keybind.MainKey) || RaftPort.TouchInputState.KeyHeld(keybind.MainKey)))
 		{
 			return 1f;
 		}
-		if (keybind.AltKey != KeyCode.None && (Input.GetKey(keybind.AltKey) || TouchInputState.KeyHeld(keybind.AltKey)))
+		if (keybind.AltKey != KeyCode.None && (Input.GetKey(keybind.AltKey) || RaftPort.TouchInputState.KeyHeld(keybind.AltKey)))
 		{
 			return -1f;
 		}
