@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T17:30:50Z
-runner_host_utc_epoch: 1798738250
+updated_utc: 2026-12-31T17:31:22Z
+runner_host_utc_epoch: 1798738282
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 5.3G
+library_size: 8.3G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
-    vulkan (total internal programs: 0, unique: 0)
-Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'unity_SpecCube1' at line 75 (on vulkan)
-
-Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER1 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_FULL_STANDARD_SHADER UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_FORWARDBASE UNITY_P
-Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER2 UNI
-Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'glstate_lightmodel_ambient' at line 1439 (on vulkan)
-
-Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_FORWARDADD UNITY_PBS_USE_BRDF2
-Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER1 UNI
-Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'glstate_lightmodel_ambient' at line 2739 (on vulkan)
-
-Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_DEFERRED UNITY_PBS_USE_BRDF2
-Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER1 UNI
-Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'glstate_lightmodel_ambient' at line 3835 (on vulkan)
-
-Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER1 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_FULL_STANDARD_SHADER UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_SHADOWCASTER UNITY_
-Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER2 UNI
-Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:86)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-DisplayProgressbar: Initializing
-Android PostProcess task "Initializing" took 1.5193 ms
-DisplayProgressbar: Check gradle project collisions
-Android PostProcess task "Check gradle project collisions" took 0.6415 ms
-DisplayProgressbar: Preparing banner
-Android PostProcess task "Preparing banner" took 2.3422 ms
-DisplayProgressbar: Incremental Player Build
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
-WorkingDir: /github/workspace
-ExitCode: 4 Duration: 0s663ms
-[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
+[ 533/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/822281c408cb3d0419f3d46a3264c1a3
+[ 534/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/8896a71b887249c49a0bd774e9fd8746
+[ 535/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/654409f3064d66f4d9cfcf4252740d1c
+[ 536/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/58970becd14d2d74d99f200c1585fb06
+[ 537/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/a53f50e2d9d49d9469a7a6407919c5ed
+[ 538/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/9ac7c8dedbbeda342a5fdff52fdfeeb3
+[ 539/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/b954e85d22602ff40b350dbe4b06b451
+[ 540/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/417fb67bf7bf86c468d335b4ad67ea3a
+[ 541/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/84bf25ba2a9cb1d48b20026b5fa21470
+[ 542/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/2bd456fec7efea0428e243bf927f72ac
+[ 543/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/72e564fc1a4d9d743ae9d5d5698003e0
+[ 544/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/e89b86ae64cfc884fa2128573b2017a5
+[ 545/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/ab7651d0894f8704b92523c28d8bd69c
+[ 546/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/bf519a8eabe0d6745b2677a808bcc7e9
+[ 547/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/180ff72411f6c43428d4ad2a1a5e1c98
+[ 548/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/c56c44e4050f069409ea6d961a080af5
+[ 549/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/583e8b0c946be07418c550fe046f295a
+[ 550/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/3d2999c2a6001704e9afee500a8708ac
+[ 551/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/975dda07620bd9b42b7ee5e490e13f40
+[ 552/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/01f063a45100e9d4f8c17d02b9208e91
+[ 553/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/806037aff1f4b974088941d7aba8dc6f
+[ 554/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/d90ef14e86e24f84388789389c6a85fb
+[ 555/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/ea233d9fd3e023645af713b67db3764a
+[ 556/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/36132593fa026b9469f91a9f80757b8b
+[ 557/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/463024d39f5d6ea40b43a7a2cc7a6403
+[ 558/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/e582def8812fd6849a20358d01f8c95e
+[ 559/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/bf4d6e3b8e73f2143addb08f578233ef
+[ 560/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/b49886828f75aae428d0b214f4f45afe
+[ 561/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/4ab7ff5d654152a4f82894d14813d647
+[ 562/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/fdc634966949aac47aa7f85206076a45
+[ 563/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/07a9726535bcc7b47b9891d41c28fade
+[ 564/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/eb6e58605443d194d83956004f34e608
+[ 565/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/61c78446f2407cf48a02e7a5e04e9391
+[ 566/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/10bfda62696710548a7b4aac490d524d
+[ 567/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/b599b381b7127034a8b4c2b0c9bc07d6
+[ 568/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/8b5f399bfa6497f44afad662a9e25016
+[ 569/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/8a2e9edb486301a44a5ad1e6a001ac30
+[ 570/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/cce85b3ab46478746a9fb8339a311175
+[ 571/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/d61bcd249ecf5a1409188ad765a86f08
+[ 572/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/a46a372180da3f145a97419d6e5623ad
+[ 573/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/da4483c4eb6a0ef4fbd0876ce10bc3d6
+[ 574/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/5eca950f195510a459aa30e2db9454ca
+[ 575/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/1a898d61c0623f343b129728365b4a83
+[ 576/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/212e869454a433541ba365d8691af860
+[ 577/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/688dd5579433e1f4b90ae5997cd10f23
+[ 578/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/d3971aa358ff7bf4294be6dd8a33a05a
+[ 579/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/a8ea2223a0bced8489cebc13dcd93352
+[ 580/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/452e107cf6b285646b775f559aafc267
+[ 581/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/6e2971ff7fb0f464cbc51df654eb7b2e
+[ 582/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/2a43a68349c3f9745a799a87d9b2e3e8
+[ 583/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/5f73a5736bcd49943bb4069ba72d1a57
+[ 584/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/8258f96a118c2274895a24a19e834fb9
+[ 585/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/d0cbbc4c53f690140b879a1295b0eb68
+[ 586/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/b176951a1dda6ba4cb9af4c410f9f7e5
+[ 587/2811  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLi
 Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
 WorkingDir: /github/workspace
-ExitCode: 0 Duration: 1s247ms
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+ExitCode: 0 Duration: 1s326ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler2.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
 WorkingDir: /github/workspace
