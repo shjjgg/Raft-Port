@@ -42,7 +42,6 @@ Texture2D _MainTex;
 SamplerState sampler__MainTex;
 
 float4 _MainTex_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -51,7 +50,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -151,7 +149,6 @@ SamplerState sampler__UnderwaterAbsorptionGradient;
 SamplerState sampler__UnderwaterMask;
 
 float4 _MainTex_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -160,17 +157,14 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _Color;
 float4x4 UNITY_MATRIX_VP_INVERSE;
 float4 _LocalMapsCoords;
 float4 _SurfaceOffset;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 float4 _UnderwaterLightFadeScale;
@@ -396,7 +390,6 @@ SamplerState sampler__MainTex;
 SamplerState sampler__UnderwaterMask;
 
 float4 _MainTex_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -405,7 +398,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _DistortionIntensity;
 
 VS_OUT vert(VS_IN i)
@@ -584,7 +576,6 @@ Texture2D _MainTex;
 SamplerState sampler__MainTex;
 
 float4 _MainTex_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -593,7 +584,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -693,7 +683,6 @@ SamplerState sampler__UnderwaterAbsorptionGradient;
 SamplerState sampler__UnderwaterMask;
 
 float4 _MainTex_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -702,17 +691,14 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _Color;
 float4x4 UNITY_MATRIX_VP_INVERSE;
 float4 _LocalMapsCoords;
 float4 _SurfaceOffset;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 float4 _UnderwaterLightFadeScale;
@@ -938,7 +924,6 @@ SamplerState sampler__MainTex;
 SamplerState sampler__UnderwaterMask;
 
 float4 _MainTex_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -947,7 +932,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _DistortionIntensity;
 
 VS_OUT vert(VS_IN i)

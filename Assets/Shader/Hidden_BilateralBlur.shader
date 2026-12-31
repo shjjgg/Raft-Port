@@ -42,7 +42,6 @@ Texture2D _MainTex;
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -51,13 +50,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -361,7 +357,6 @@ Texture2D _MainTex;
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -370,13 +365,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -680,7 +672,6 @@ Texture2D _MainTex;
 SamplerState sampler__HalfResDepthBuffer;
 SamplerState sampler__MainTex;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -689,13 +680,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -942,7 +930,6 @@ Texture2D _MainTex;
 SamplerState sampler__HalfResDepthBuffer;
 SamplerState sampler__MainTex;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -951,13 +938,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -1215,7 +1199,6 @@ Texture2D _CameraDepthTexture;
 SamplerState sampler__CameraDepthTexture;
 
 float4 _CameraDepthTexture_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -1224,7 +1207,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1350,7 +1332,6 @@ SamplerState sampler__HalfResColor;
 SamplerState sampler__HalfResDepthBuffer;
 
 float4 _HalfResDepthBuffer_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -1359,13 +1340,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -1528,7 +1506,6 @@ Texture2D _HalfResDepthBuffer;
 SamplerState sampler__HalfResDepthBuffer;
 
 float4 _HalfResDepthBuffer_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -1537,7 +1514,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1664,7 +1640,6 @@ SamplerState sampler__QuarterResColor;
 SamplerState sampler__QuarterResDepthBuffer;
 
 float4 _QuarterResDepthBuffer_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -1673,13 +1648,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -1832,7 +1804,6 @@ Texture2D _QuarterResDepthBuffer;
 SamplerState sampler__MainTex;
 SamplerState sampler__QuarterResDepthBuffer;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -1841,13 +1812,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -2122,7 +2090,6 @@ Texture2D _QuarterResDepthBuffer;
 SamplerState sampler__MainTex;
 SamplerState sampler__QuarterResDepthBuffer;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -2131,13 +2098,10 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 
@@ -2423,7 +2387,6 @@ Texture2D _CameraDepthTexture;
 SamplerState sampler__CameraDepthTexture;
 
 float4 _CameraDepthTexture_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -2432,7 +2395,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -2562,7 +2524,6 @@ Texture2D _HalfResDepthBuffer;
 SamplerState sampler__HalfResDepthBuffer;
 
 float4 _HalfResDepthBuffer_TexelSize;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -2571,7 +2532,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -2691,7 +2651,6 @@ Texture2D _Source;
 SamplerState sampler__HalfResColor;
 SamplerState sampler__Source;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -2700,7 +2659,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _Source_TexelSize;
 
 VS_OUT vert(VS_IN i)

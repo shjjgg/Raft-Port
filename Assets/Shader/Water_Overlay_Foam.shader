@@ -37,7 +37,6 @@ Texture2D _MainTex;
 SamplerState sampler__MainTex;
 
 float4 _MainTex_ST;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -46,7 +45,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _Amplitude;
 
 VS_OUT vert(VS_IN i)

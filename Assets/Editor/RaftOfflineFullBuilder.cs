@@ -78,7 +78,17 @@ namespace RaftPort.EditorTools
                     }
                 }
                 catch (Exception ce) { Debug.LogWarning("[OfflineFull] SetCompressionType Lz4HC skipped: " + ce.Message); }
-                BuildReport report = BuildPipeline.BuildPlayer(opts);
+                System.IntPtr prevAffinity;
+                bool affinityChanged = PrepareBuildMemoryAndParallelism(out prevAffinity);
+                BuildReport report;
+                try
+                {
+                    report = BuildPipeline.BuildPlayer(opts);
+                }
+                finally
+                {
+                    if (affinityChanged) RestoreAffinity(prevAffinity);
+                }
                 BuildSummary s = report.summary;
 
                 long apkBytes = File.Exists(OutputApk) ? new FileInfo(OutputApk).Length : 0L;
@@ -109,6 +119,7 @@ namespace RaftPort.EditorTools
                     File.WriteAllText(Path.Combine(EvidenceDir, "build_error.txt"), e.ToString());
                 }
                 catch { }
+                try { WriteEditorLogTail(); } catch { }
                 EditorApplication.Exit(1);
             }
         }
@@ -166,6 +177,103 @@ namespace RaftPort.EditorTools
             EditorUtility.SetDirty(so);
             AssetDatabase.SaveAssets();
             Debug.Log("[OfflineFull] PortFullAssetKeeper loaded " + so.assets.Length + " extra assets");
+        }
+
+        static int GetEditorRssMb()
+        {
+            try
+            {
+                foreach (string line in File.ReadAllLines("/proc/self/status"))
+                {
+                    if (line.StartsWith("VmRSS:"))
+                    {
+                        string kb = line.Substring(5).Trim().Split(' ')[0];
+                        return int.Parse(kb) / 1024;
+                    }
+                }
+            }
+            catch { }
+            return -1;
+        }
+
+
+        static bool PrepareBuildMemoryAndParallelism(out System.IntPtr originalAffinity)
+        {
+            originalAffinity = System.IntPtr.Zero;
+            int rssBefore = GetEditorRssMb();
+            // Free unreferenced Editor assets and managed objects before IL2CPP C++ workers spawn.
+            try { Resources.UnloadUnusedAssets(); } catch { }
+            try { GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); } catch { }
+            int rssAfterGc = GetEditorRssMb();
+
+            bool changed = false;
+            try
+            {
+                var proc = System.Diagnostics.Process.GetCurrentProcess();
+                originalAffinity = proc.ProcessorAffinity;
+                long mask = originalAffinity.ToInt64();
+                // Restrict CPU affinity to 2 logical cores for Unity and its Bee/clang child processes
+                // so concurrent C++ translation units stay under the container RAM ceiling.
+                if (mask == 0 || (mask & (mask - 1)) != 0)
+                {
+                    if (mask == 0 || mask > 3)
+                    {
+                        var twoCoreMask = new System.IntPtr(0x3);
+                        proc.ProcessorAffinity = twoCoreMask;
+                        changed = (proc.ProcessorAffinity.ToInt64() != mask);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[OfflineFull] ProcessorAffinity cap skipped: " + ex.Message);
+            }
+            Debug.Log("[OfflineFull] PREBUILD_MEM rssMb=" + rssBefore + " -> " + rssAfterGc
+                + " affOrig=0x" + originalAffinity.ToInt64().ToString("X") + " affinityCapped=" + changed);
+            return changed;
+        }
+
+        static void RestoreAffinity(System.IntPtr originalAffinity)
+        {
+            try
+            {
+                var proc = System.Diagnostics.Process.GetCurrentProcess();
+                proc.ProcessorAffinity = originalAffinity;
+                Debug.Log("[OfflineFull] ProcessorAffinity restored to 0x" + proc.ProcessorAffinity.ToInt64().ToString("X"));
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[OfflineFull] RestoreAffinity warning: " + ex.Message);
+            }
+        }
+
+        static void WriteEditorLogTail()
+        {
+            string home = Environment.GetEnvironmentVariable("HOME") ?? "/root";
+            string[] candidates =
+            {
+                Path.Combine(home, ".local/share/unity3d/Editor/Editor.log"),
+                Path.Combine(home, ".local/share/unity3d/Editor/editor.log"),
+            };
+            foreach (string p in candidates)
+            {
+                if (!File.Exists(p)) continue;
+                using (var fs = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    long take = Math.Min(fs.Length, 128 * 1024);
+                    fs.Seek(-take, SeekOrigin.End);
+                    byte[] buf = new byte[take];
+                    int read = 0;
+                    while (read < take)
+                    {
+                        int n = fs.Read(buf, read, (int)(take - read));
+                        if (n <= 0) break;
+                        read += n;
+                    }
+                    File.WriteAllText(Path.Combine(EvidenceDir, "editor_log_tail.txt"), Encoding.UTF8.GetString(buf, 0, read));
+                }
+                return;
+            }
         }
     }
 }

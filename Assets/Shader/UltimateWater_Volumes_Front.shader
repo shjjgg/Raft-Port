@@ -26,7 +26,6 @@ struct VS_OUT
 	float2 texcoord : TEXCOORD;
 };
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -35,7 +34,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _WaterId;
 
 VS_OUT vert(float4 position : POSITION)
@@ -104,7 +102,6 @@ cb0[2] = float4(_WaterId.x, _WaterId.y, 0.0, 0.0);
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -113,7 +110,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _WaterId;
 
 float4 vert(float4 position : POSITION) : SV_Position

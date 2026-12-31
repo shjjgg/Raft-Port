@@ -55,12 +55,10 @@ SamplerState sampler__CameraGBufferTextureOriginal2;
 SamplerState sampler__CameraGBufferTextureOriginal3;
 SamplerState sampler__WaterlessDepthTexture;
 
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
 

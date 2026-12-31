@@ -46,7 +46,6 @@ SamplerState sampler__MainTex;
 SamplerState sampler__SecondTex;
 
 float4 _MainTex_Texel_Size;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -55,7 +54,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _Intensity1;
 float4 _Intensity2;
 
@@ -181,7 +179,6 @@ SamplerState sampler__DisplacementTex;
 SamplerState sampler__HeightTex;
 
 float4 _Offset;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -190,7 +187,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _HorizontalDisplacementScale;
 
 VS_OUT vert(VS_IN i)
@@ -297,7 +293,6 @@ SamplerState sampler__DisplacementTex;
 SamplerState sampler__HeightTex;
 
 float4 _Offset;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -306,7 +301,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _HorizontalDisplacementScale;
 
 VS_OUT vert(VS_IN i)
@@ -411,7 +405,6 @@ Texture2D _MainTex;
 SamplerState sampler__MainTex;
 
 float4 _Offset;
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -420,7 +413,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {
@@ -678,7 +670,6 @@ Texture2D _Texture2;
 SamplerState sampler__Texture1;
 SamplerState sampler__Texture2;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -687,7 +678,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _BlendFactor;
 
 VS_OUT vert(VS_IN i)

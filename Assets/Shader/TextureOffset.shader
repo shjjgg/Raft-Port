@@ -49,7 +49,6 @@ struct VS_OUT
 
 Texture2D _TextureSample0;
 Texture2D unity_ProbeVolumeSH;
-Texture2D unity_SpecCube0;
 Texture2D unity_SpecCube1;
 
 SamplerState sampler__TextureSample0;
@@ -58,7 +57,6 @@ SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
 
 float4 _texcoord_ST;
-float4x4 unity_ObjectToWorld;
 float4x4 unity_WorldToObject;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
@@ -68,7 +66,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _LightColor0;
 float4 _U_PanSpeed;
 float4 _Offset;
@@ -80,15 +77,12 @@ float4 unity_SpecCube0_BoxMin;
 float4 unity_SpecCube0_ProbePosition;
 float4 unity_SpecCube0_HDR;
 float4 unity_SpecCube1_BoxMax;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 _ZBufferParams;
-float4 _WorldSpaceLightPos0;
 float4 _LightPositionRange;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
@@ -460,7 +454,6 @@ SamplerState sampler_unity_ProbeVolumeSH;
 
 float4x4 unity_WorldToLight;
 float4 _texcoord_ST;
-float4x4 unity_ObjectToWorld;
 float4x4 unity_WorldToObject;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
@@ -470,23 +463,19 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _LightColor0;
 float4 _U_PanSpeed;
 float4 _Offset;
 float4 _V_PanSpeed;
 float4 _Smoothness;
-float4 _WorldSpaceLightPos0;
 float4 _LightPositionRange;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 
 VS_OUT vert(VS_IN i)

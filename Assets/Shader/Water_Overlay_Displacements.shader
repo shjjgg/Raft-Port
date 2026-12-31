@@ -46,7 +46,6 @@ Texture2D _SimulationMatrix;
 
 SamplerState sampler__SimulationMatrix;
 
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -55,7 +54,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _Amplitude;
 float4 _Spread;
 float4 _Multiplier;

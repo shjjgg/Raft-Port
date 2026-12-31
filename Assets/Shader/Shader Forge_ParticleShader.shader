@@ -53,14 +53,11 @@ Texture2D _MainTex;
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 
-float4x4 unity_ObjectToWorld;
 float4x4 unity_WorldToObject;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
 float4 _ScreenParams;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
@@ -70,7 +67,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 float4 _LightColor0;
 float4 _MainTex_ST;
 float4 _TintColor;
@@ -250,13 +246,10 @@ struct VS_OUT
 };
 
 float4x4 unity_WorldToLight;
-float4 _Time;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4 _ProjectionParams;
-float4x4 unity_ObjectToWorld;
 float4x4 unity_WorldToObject;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
@@ -266,7 +259,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 VS_OUT vert(VS_IN i)
 {

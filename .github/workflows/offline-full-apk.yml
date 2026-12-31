@@ -1,327 +1,390 @@
 name: Offline Full APK (all 40 scenes, zero network)
-
-# 全量完整版资源直打进单个离线 APK。仅手动触发，不随 push 重跑数小时的全量导入。
-# 资产来源：Release assets-full-v1（已完成 129 个场景内嵌 ScriptableObject 无损内嵌，不会触发导入死锁）。
-
 on:
   workflow_dispatch:
     inputs:
       asset_tag:
-        description: '全量资产 Release 标签'
+        description: 全量资产 Release 标签
         required: true
-        default: 'assets-full-v1'
-
+        default: assets-full-v1
 permissions:
   contents: write
   actions: write
-
 env:
   UNITY_VERSION: 2021.3.45f2
-
 jobs:
   build-offline-full:
     name: Offline Full APK (40 scenes + all assets)
     runs-on: ubuntu-latest
     timeout-minutes: 420
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          lfs: false
-      - name: Free disk space fast
-        run: |
-          set -x
-          sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell                       /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
-          docker system prune -af --volumes >/dev/null 2>&1 || true
-          df -h .
-      - name: Restore LibImp bdb
-        uses: actions/cache/restore@v4
-        with:
-          path: _ci_cache/bdb
-          key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
-          restore-keys: 'LibImpV4-bdb-2021.3.45f2-
-
-            '
-      - name: Restore LibImp b0
-        uses: actions/cache/restore@v4
-        with:
-          path: _ci_cache/b0
-          key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
-          restore-keys: 'LibImpV4-b0-2021.3.45f2-
-
-            '
-      - name: Restore LibImp b1
-        uses: actions/cache/restore@v4
-        with:
-          path: _ci_cache/b1
-          key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
-          restore-keys: 'LibImpV4-b1-2021.3.45f2-
-
-            '
-      - name: Restore LibImp b2
-        uses: actions/cache/restore@v4
-        with:
-          path: _ci_cache/b2
-          key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
-          restore-keys: 'LibImpV4-b2-2021.3.45f2-
-
-            '
-      - name: Restore LibImp b3
-        uses: actions/cache/restore@v4
-        with:
-          path: _ci_cache/b3
-          key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
-          restore-keys: 'LibImpV4-b3-2021.3.45f2-
-
-            '
-      - name: Restore LibShader cache
-        uses: actions/cache/restore@v4
-        with:
-          path: Library/ShaderCache
-          key: LibShaderV4-2021.3.45f2-${{ github.sha }}
-          restore-keys: 'LibShaderV4-2021.3.45f2-
-
-            '
-      - name: Download & extract full asset payload
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          mkdir -p /tmp/fullassets
-          gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
-            -p 'full_clean_300m.part_*' -D /tmp/fullassets
-          ls -lh /tmp/fullassets
-          cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
-          rm -rf /tmp/fullassets
-          # 确保仓库直译/补丁 shader 不被覆盖
-          git checkout -- Assets/Resources/shaders Assets/Shader || true
-          # Remove old DXBC-only ComputeShader .asset files; repository provides same-GUID text .compute sources.
-          rm -f "Assets/ComputeShader/DX11 FFT.asset" "Assets/ComputeShader/DX11 FFT.asset.meta" \
-                "Assets/ComputeShader/ConvertDepthToArray.asset" "Assets/ComputeShader/ConvertDepthToArray.asset.meta"
-          for f in Blurs "Ripples - Setup" "Ripples - Simulation" "Ripples - Transfer" Gauss EyeHistogram; do
-            rm -f "Assets/Resources/shaders/$f.asset" "Assets/Resources/shaders/$f.asset.meta"
-          done
-          python3 tools/ci_preimport_clean.py Assets
-          df -h .
-          du -sh Assets
-          echo "scene files: $(find Assets -name '*.unity' | wc -l)"
-          ls -lh Assets/StreamingAssets/*.bank Assets/StreamingAssets/Data.rgd
-      - name: Start live Unity log heartbeat mirror (no-login public branch)
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          GH_RUN_ID: ${{ github.run_id }}
-        run: |
-          cat > /tmp/mirror_unity_log.sh <<'EOF2'
-          #!/bin/bash
-          export GIT_TERMINAL_PROMPT=0
-          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
-          WORK=/tmp/live-log-work
-          rm -rf "$WORK"
-          timeout 30 git clone --depth 1 --branch ci-live-status "$REPO_URL" "$WORK" 2>/dev/null || {
-            mkdir -p "$WORK"
-            cd "$WORK"
-            git init -q
-            git remote add origin "$REPO_URL"
-            git checkout -q --orphan ci-live-status
-          }
-          cd "$WORK" || exit 0
-          git config user.name "ci-live-mirror"
-          git config user.email "ci@users.noreply.github.com"
-          git config http.lowSpeedLimit 1000
-          git config http.lowSpeedTime 15
-          STREAK=0
-          PREV_WARNS=0
-          while [ ! -f /tmp/stop_unity_log_mirror ]; do
-            NOW=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
-            NOW_E=$(date -u +%s)
-            CID=$(timeout 5 docker ps -q 2>/dev/null | head -1)
-            DLOG=""
-            TAIL_LINES=""
-            WARNS=0
-            if [ -n "$CID" ]; then
-              LF=$(timeout 8 docker exec "$CID" sh -c 'for p in $(pidof Unity 2>/dev/null || pgrep -f "Editor/Unity" 2>/dev/null); do L=$(tr "\000" "\n" < /proc/$p/cmdline 2>/dev/null | grep -A1 -- "-logFile" | tail -1); if [ -n "$L" ] && [ "$L" != "-" ] && [ -f "$L" ]; then echo "$L"; break; fi; done' 2>/dev/null | head -1)
-              if [ -n "$LF" ]; then
-                TAIL_LINES=$(timeout 10 docker exec "$CID" tail -n 120 "$LF" 2>/dev/null | tr -cd '\11\12\15\40-\176' | cut -c1-260)
-                WARNS=$(timeout 8 docker exec "$CID" grep -c "Do not use ReadObjectThreaded" "$LF" 2>/dev/null || echo 0)
-              fi
-              DLOG=$(timeout 8 docker logs --tail 60 "$CID" 2>&1 | tr -cd '\11\12\15\40-\176' | cut -c1-260)
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 1
+        lfs: false
+    - name: Free disk space fast
+      run: |
+        set -x
+        sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell                       /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
+        docker system prune -af --volumes >/dev/null 2>&1 || true
+        df -h .
+    - name: Restore LibImp bdb
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/bdb
+        key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
+        restore-keys: |
+          LibImpV4-bdb-2021.3.45f2-
+    - name: Restore LibImp b0
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b0
+        key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
+        restore-keys: |
+          LibImpV4-b0-2021.3.45f2-
+    - name: Restore LibImp b1
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b1
+        key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
+        restore-keys: |
+          LibImpV4-b1-2021.3.45f2-
+    - name: Restore LibImp b2
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b2
+        key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
+        restore-keys: |
+          LibImpV4-b2-2021.3.45f2-
+    - name: Restore LibImp b3
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b3
+        key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
+        restore-keys: |
+          LibImpV4-b3-2021.3.45f2-
+    - name: Restore LibShader cache
+      uses: actions/cache/restore@v4
+      with:
+        path: Library/ShaderCache
+        key: LibShaderV4-2021.3.45f2-${{ github.sha }}
+        restore-keys: |
+          LibShaderV4-2021.3.45f2-
+    - name: Download & extract full asset payload
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        mkdir -p /tmp/fullassets
+        gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
+          -p 'full_clean_300m.part_*' -D /tmp/fullassets
+        ls -lh /tmp/fullassets
+        cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
+        rm -rf /tmp/fullassets
+        # 确保仓库直译/补丁 shader 不被覆盖
+        git checkout -- Assets/Resources/shaders Assets/Shader || true
+        # Remove old DXBC-only ComputeShader .asset files; repository provides same-GUID text .compute sources.
+        rm -f "Assets/ComputeShader/DX11 FFT.asset" "Assets/ComputeShader/DX11 FFT.asset.meta" \
+              "Assets/ComputeShader/ConvertDepthToArray.asset" "Assets/ComputeShader/ConvertDepthToArray.asset.meta"
+        for f in Blurs "Ripples - Setup" "Ripples - Simulation" "Ripples - Transfer" Gauss EyeHistogram; do
+          rm -f "Assets/Resources/shaders/$f.asset" "Assets/Resources/shaders/$f.asset.meta"
+        done
+        python3 tools/ci_preimport_clean.py Assets
+        df -h .
+        du -sh Assets
+        echo "scene files: $(find Assets -name '*.unity' | wc -l)"
+        ls -lh Assets/StreamingAssets/*.bank Assets/StreamingAssets/Data.rgd
+    - name: Start live Unity log heartbeat mirror (no-login public branch)
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        GH_RUN_ID: ${{ github.run_id }}
+      run: |
+        cat > /tmp/mirror_unity_log.sh <<'EOF2'
+        #!/bin/bash
+        export GIT_TERMINAL_PROMPT=0
+        REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
+        WORK=/tmp/live-log-work
+        rm -rf "$WORK"
+        timeout 30 git clone --depth 1 --branch ci-live-status "$REPO_URL" "$WORK" 2>/dev/null || {
+          mkdir -p "$WORK"
+          cd "$WORK"
+          git init -q
+          git remote add origin "$REPO_URL"
+          git checkout -q --orphan ci-live-status
+        }
+        cd "$WORK" || exit 0
+        git config user.name "ci-live-mirror"
+        git config user.email "ci@users.noreply.github.com"
+        git config http.lowSpeedLimit 1000
+        git config http.lowSpeedTime 15
+        STREAK=0
+        PREV_WARNS=0
+        while [ ! -f /tmp/stop_unity_log_mirror ]; do
+          NOW=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+          NOW_E=$(date -u +%s)
+          CID=$(timeout 5 docker ps -q 2>/dev/null | head -1)
+          DLOG=""
+          TAIL_LINES=""
+          WARNS=0
+          if [ -n "$CID" ]; then
+            LF=$(timeout 8 docker exec "$CID" sh -c 'for p in $(pidof Unity 2>/dev/null || pgrep -f "Editor/Unity" 2>/dev/null); do L=$(tr "\000" "\n" < /proc/$p/cmdline 2>/dev/null | grep -A1 -- "-logFile" | tail -1); if [ -n "$L" ] && [ "$L" != "-" ] && [ -f "$L" ]; then echo "$L"; break; fi; done' 2>/dev/null | head -1)
+            if [ -n "$LF" ]; then
+              TAIL_LINES=$(timeout 10 docker exec "$CID" tail -n 120 "$LF" 2>/dev/null | tr -cd '\11\12\15\40-\176' | cut -c1-260)
+              WARNS=$(timeout 8 docker exec "$CID" grep -c "Do not use ReadObjectThreaded" "$LF" 2>/dev/null || echo 0)
             fi
-            if [ "${WARNS:-0}" -gt 1000 ] && [ "${WARNS:-0}" -gt "$PREV_WARNS" ]; then
-              STREAK=$((STREAK+1))
-            else
-              STREAK=0
-            fi
-            PREV_WARNS=${WARNS:-0}
-            {
-              echo "updated_utc: $NOW"
-              echo "runner_host_utc_epoch: $NOW_E"
-              echo "container_id: $CID"
-              echo "ReadObjectThreaded_warnings_total: $WARNS (livelock_streak=$STREAK)"
-              echo "library_size: $(timeout 10 du -sh "$GITHUB_WORKSPACE/Library" 2>/dev/null | cut -f1)"
-              echo "===== unity Editor.log tail ====="
-              echo "$TAIL_LINES"
-              echo "===== docker logs tail ====="
-              echo "$DLOG"
-            } > LIVE.txt.tmp
-            mv LIVE.txt.tmp LIVE.txt
-            git add LIVE.txt 2>/dev/null || true
-            timeout 20 git commit -q -m "live $NOW" 2>/dev/null || true
-            timeout 25 git push -q origin HEAD:ci-live-status 2>/dev/null || timeout 25 git push -qf origin HEAD:ci-live-status 2>/dev/null || true
-            if [ "$STREAK" -ge 4 ]; then
-              echo "LIVELOCK DETECTED -> auto-cancelling run $GH_RUN_ID" >> LIVE.txt
-              timeout 15 curl -s -X POST -H "Authorization: token ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GH_REPO}/actions/runs/${GH_RUN_ID}/cancel" >/dev/null 2>&1 || true
-              timeout 25 git push -qf origin HEAD:ci-live-status 2>/dev/null || true
-              touch /tmp/stop_unity_log_mirror
-            fi
-            sleep 30
-          done
-          EOF2
-          sed -i 's/^          //' /tmp/mirror_unity_log.sh
-          chmod +x /tmp/mirror_unity_log.sh
-          nohup /tmp/mirror_unity_log.sh > /tmp/mirror_unity_log.out 2>&1 &
-          echo "live mirror v2 started pid $!"
-      - name: Merge staged Library cache
-        shell: bash
-        run: "set -e\nmkdir -p Library\nfor b in bdb b0 b1 b2 b3; do\n  if [ -d \"_ci_cache/$b/Library\" ]; then\n    cp -al \"_ci_cache/$b/Library/.\" Library/ 2>/dev/null || cp -a \"_ci_cache/$b/Library/.\" Library/\n  fi\ndone\nrm -rf _ci_cache\n"
-      - name: Build Android offline full APK (GameCI unity-builder v4)
-        timeout-minutes: 150
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion: ${{ env.UNITY_VERSION }}
-          targetPlatform: Android
-          buildMethod: RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull
-          versioning: None
-          androidExportType: androidPackage
-          buildsPath: build
-          buildName: RaftOfflineFull
-      - name: Stop live Unity log mirror
-        if: always()
-        run: touch /tmp/stop_unity_log_mirror
-      - name: Inspect APK contents & manifest permissions
-        if: success()
-        run: |
-          ls -lh build/Android/ || true
-          cat Evidence/build_report.json 2>/dev/null || true
-          python3 - <<'PY'
-          import zipfile, glob, os
-          apks = sorted(glob.glob('build/**/*.apk', recursive=True), key=os.path.getsize, reverse=True)
-          if not apks:
-              print('NO APK FOUND')
-              raise SystemExit(0)
-          apk = apks[0]
-          print('APK =', apk, 'bytes =', os.path.getsize(apk))
-          z = zipfile.ZipFile(apk)
-          infos = z.infolist()
-          total_unc = sum(i.file_size for i in infos)
-          total_c = sum(i.compress_size for i in infos)
-          print('entries =', len(infos), 'uncompressed =', total_unc, 'zip_compressed =', total_c)
-          for prefix in ['assets/bin/Data/', 'lib/', 'assets/']:
-              sub = [i for i in infos if i.filename.startswith(prefix)]
-              print(prefix, 'count=', len(sub), 'unc_GB=%.3f' % (sum(i.file_size for i in sub)/1e9), 'zip_GB=%.3f' % (sum(i.compress_size for i in sub)/1e9))
-          print('top 15 largest entries:')
-          for i in sorted(infos, key=lambda x: x.file_size, reverse=True)[:15]:
-              print(' ', i.filename, i.file_size, i.compress_size, 'method=', i.compress_type)
-          # binary AndroidManifest INTERNET check (string pool contains android.permission.INTERNET)
-          manifest = z.read('AndroidManifest.xml')
-          print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
-          PY
-      - name: Upload APK to Release offline-full-apk (success only)
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          APK=$(ls -S build/**/*.apk build/*.apk 2>/dev/null | head -1 || true)
-          if [ -z "$APK" ]; then echo "no apk produced"; exit 1; fi
-          SIZE=$(stat -c%s "$APK")
-          mkdir -p /tmp/apkparts
-          if [ "$SIZE" -lt 1800000000 ]; then
-            # 小于分卷阈值时直接以 .apk 原名上传，下载后免改名安装
-            cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
-            (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
-            gh release view offline-full-apk -R "${{ github.repository }}" >/dev/null 2>&1 ||               gh release create offline-full-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}"                 --title "Raft Offline Full APK (all assets embedded)" --notes "Single offline APK."
-            # 若之前存在旧分卷，一并清掉避免误下旧分卷
-            gh api repos/${{ github.repository }}/releases/tags/offline-full-apk --jq '.assets[].id' | while read AID; do
-              ANAME=$(gh api repos/${{ github.repository }}/releases/assets/$AID --jq '.name')
-              case "$ANAME" in RaftOfflineFull.apk.part_*) gh api -X DELETE repos/${{ github.repository }}/releases/assets/$AID >/dev/null || true;; esac
-            done
-            gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/SHA256SUMS.txt
-          else
-            cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
-            split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
-            (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
-            gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+            DLOG=$(timeout 8 docker logs --tail 60 "$CID" 2>&1 | tr -cd '\11\12\15\40-\176' | cut -c1-260)
           fi
-      - name: Upload Evidence & APK artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: raft-offline-full-apk
-          compression-level: 0
-          path: |
-            build/**/*.apk
-            Evidence/**
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Stage import buckets via hardlinks
-        id: stage_cache
-        if: success()
-        shell: bash
-        run: "set -e\nrm -rf _ci_cache\nmkdir -p _ci_cache/bdb/Library\nfor sub in b0 b1 b2 b3; do mkdir -p \"_ci_cache/$sub/Library/Artifacts\"; done\nfor f in Library/ArtifactDB* Library/SourceAssetDB* Library/ScriptMapper*; do\n  if [ -e \"$f\" ]; then cp -al \"$f\" _ci_cache/bdb/Library/ 2>/dev/null || cp -a \"$f\" _ci_cache/bdb/Library/; fi\ndone\nfor d in Library/Artifacts/*; do\n  if [ -d \"$d\" ]; then\n    case \"$(basename \"$d\")\" in\n      0*|1*|2*|3*) g=b0 ;;\n      4*|5*|6*|7*) g=b1 ;;\n      8*|9*|a*|b*) g=b2 ;;\n      *) g=b3 ;;\n    esac\n    cp -al \"$d\" \"_ci_cache/$g/Library/Artifacts/\" 2>/dev/null || cp -a \"$d\" \"_ci_cache/$g/Library/Artifacts/\"\n  fi\ndone\ndu -sh _ci_cache/* || true\n"
-      - name: Save LibCache bdb
-        if: success() && steps.stage_cache.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: _ci_cache/bdb
-          key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
-      - name: Save LibCache b0
-        if: success() && steps.stage_cache.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: _ci_cache/b0
-          key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
-      - name: Save LibCache b1
-        if: success() && steps.stage_cache.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: _ci_cache/b1
-          key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
-      - name: Save LibCache b2
-        if: success() && steps.stage_cache.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: _ci_cache/b2
-          key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
-      - name: Save LibCache b3
-        if: success() && steps.stage_cache.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: _ci_cache/b3
-          key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
-      - name: Save LibShader cache
-        if: success()
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: Library/ShaderCache
-          key: LibShaderV4-2021.3.45f2-${{ github.sha }}
-      - name: Prune superseded caches to protect 10GB quota
-        if: success()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_SHA: ${{ github.sha }}
-        run: "python3 - <<'PY'\nimport os, json, urllib.request\nU = \"2021.3.45f2\"\nsha = os.environ[\"GH_SHA\"]\nprefixes = [\"LibImpV4-bdb-\", \"LibImpV4-b0-\", \"LibImpV4-b1-\", \"LibImpV4-b2-\", \"LibImpV4-b3-\", \"LibShaderV4-\"]\nkeep = {p + U + \"-\" + sha for p in prefixes}\ndelete_prefixes = (\"LibImpV4-\", \"LibShaderV4-\", \"LibImport-v3-\", \"LibShader-v3-\", \"Library-OfflineFull-\")\nrepo = os.environ[\"GITHUB_REPOSITORY\"]\ntok = os.environ[\"GH_TOKEN\"]\nH = {\"Authorization\": \"Bearer \" + tok, \"Accept\": \"application/vnd.github+json\"}\ndata = json.load(urllib.request.urlopen(urllib.request.Request(f\"https://api.github.com/repos/{repo}/actions/caches?per_page=100\", headers=H), timeout=30))\nfor c in data.get(\"actions_caches\", []):\n    k = c[\"key\"]\n    if k in keep:\n        continue\n    if any(k.startswith(p) for p in delete_prefixes):\n        try:\n            urllib.request.urlopen(urllib.request.Request(f\"https://api.github.com/repos/{repo}/actions/caches/{c['id']}\"\
-          , headers=H, method=\"DELETE\"), timeout=30)\n            print(\"deleted old cache:\", k)\n        except Exception as e:\n            print(\"delete failed\", k, e)\nPY\n"
+          if [ "${WARNS:-0}" -gt 1000 ] && [ "${WARNS:-0}" -gt "$PREV_WARNS" ]; then
+            STREAK=$((STREAK+1))
+          else
+            STREAK=0
+          fi
+          PREV_WARNS=${WARNS:-0}
+          {
+            echo "updated_utc: $NOW"
+            echo "runner_host_utc_epoch: $NOW_E"
+            echo "container_id: $CID"
+            echo "ReadObjectThreaded_warnings_total: $WARNS (livelock_streak=$STREAK)"
+            echo "library_size: $(timeout 10 du -sh "$GITHUB_WORKSPACE/Library" 2>/dev/null | cut -f1)"
+            echo "===== unity Editor.log tail ====="
+            echo "$TAIL_LINES"
+            echo "===== docker logs tail ====="
+            echo "$DLOG"
+          } > LIVE.txt.tmp
+          mv LIVE.txt.tmp LIVE.txt
+          git add LIVE.txt 2>/dev/null || true
+          timeout 20 git commit -q -m "live $NOW" 2>/dev/null || true
+          timeout 25 git push -q origin HEAD:ci-live-status 2>/dev/null || timeout 25 git push -qf origin HEAD:ci-live-status 2>/dev/null || true
+          if [ "$STREAK" -ge 4 ]; then
+            echo "LIVELOCK DETECTED -> auto-cancelling run $GH_RUN_ID" >> LIVE.txt
+            timeout 15 curl -s -X POST -H "Authorization: token ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GH_REPO}/actions/runs/${GH_RUN_ID}/cancel" >/dev/null 2>&1 || true
+            timeout 25 git push -qf origin HEAD:ci-live-status 2>/dev/null || true
+            touch /tmp/stop_unity_log_mirror
+          fi
+          sleep 30
+        done
+        EOF2
+        sed -i 's/^          //' /tmp/mirror_unity_log.sh
+        chmod +x /tmp/mirror_unity_log.sh
+        nohup /tmp/mirror_unity_log.sh > /tmp/mirror_unity_log.out 2>&1 &
+        echo "live mirror v2 started pid $!"
+    - name: Merge staged Library cache
+      shell: bash
+      run: |
+        set -e
+        mkdir -p Library
+        for b in bdb b0 b1 b2 b3; do
+          if [ -d "_ci_cache/$b/Library" ]; then
+            cp -al "_ci_cache/$b/Library/." Library/ 2>/dev/null || cp -a "_ci_cache/$b/Library/." Library/
+          fi
+        done
+        rm -rf _ci_cache
+    - name: Prepare swap for IL2CPP peak memory
+      shell: bash
+      run: |
+        set -e
+        free -m || true
+        SW_KB=$(awk '/SwapTotal:/ {print $2}' /proc/meminfo || echo 0)
+        if [ "${SW_KB:-0}" -lt 8388608 ]; then
+          sudo swapoff -a || true
+          sudo rm -f /swapfile
+          sudo fallocate -l 12G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=12288 status=progress iflag=fullblock 2>/dev/null || true
+          [ -s /swapfile ] || sudo dd if=/dev/zero of=/swapfile bs=1M count=12288 status=none
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+        fi
+        free -m || true
+    - name: Build Android offline full APK (GameCI unity-builder v4)
+      timeout-minutes: 150
+      uses: game-ci/unity-builder@v4
+      env:
+        UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+        UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      with:
+        unityVersion: ${{ env.UNITY_VERSION }}
+        targetPlatform: Android
+        buildMethod: RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull
+        versioning: None
+        androidExportType: androidPackage
+        buildsPath: build
+        buildName: RaftOfflineFull
+        customParameters: -job-worker-count 2
+    - name: Stop live Unity log mirror
+      if: always()
+      run: touch /tmp/stop_unity_log_mirror
+    - name: Inspect APK contents & manifest permissions
+      if: success()
+      run: |
+        ls -lh build/Android/ || true
+        cat Evidence/build_report.json 2>/dev/null || true
+        python3 - <<'PY'
+        import zipfile, glob, os
+        apks = sorted(glob.glob('build/**/*.apk', recursive=True), key=os.path.getsize, reverse=True)
+        if not apks:
+            print('NO APK FOUND')
+            raise SystemExit(0)
+        apk = apks[0]
+        print('APK =', apk, 'bytes =', os.path.getsize(apk))
+        z = zipfile.ZipFile(apk)
+        infos = z.infolist()
+        total_unc = sum(i.file_size for i in infos)
+        total_c = sum(i.compress_size for i in infos)
+        print('entries =', len(infos), 'uncompressed =', total_unc, 'zip_compressed =', total_c)
+        for prefix in ['assets/bin/Data/', 'lib/', 'assets/']:
+            sub = [i for i in infos if i.filename.startswith(prefix)]
+            print(prefix, 'count=', len(sub), 'unc_GB=%.3f' % (sum(i.file_size for i in sub)/1e9), 'zip_GB=%.3f' % (sum(i.compress_size for i in sub)/1e9))
+        print('top 15 largest entries:')
+        for i in sorted(infos, key=lambda x: x.file_size, reverse=True)[:15]:
+            print(' ', i.filename, i.file_size, i.compress_size, 'method=', i.compress_type)
+        # binary AndroidManifest INTERNET check (string pool contains android.permission.INTERNET)
+        manifest = z.read('AndroidManifest.xml')
+        print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
+        PY
+    - name: Upload APK to Release offline-full-apk (success only)
+      if: success()
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        APK=$(ls -S build/**/*.apk build/*.apk 2>/dev/null | head -1 || true)
+        if [ -z "$APK" ]; then echo "no apk produced"; exit 1; fi
+        SIZE=$(stat -c%s "$APK")
+        mkdir -p /tmp/apkparts
+        if [ "$SIZE" -lt 1800000000 ]; then
+          # 小于分卷阈值时直接以 .apk 原名上传，下载后免改名安装
+          cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+          (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+          gh release view offline-full-apk -R "${{ github.repository }}" >/dev/null 2>&1 ||               gh release create offline-full-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}"                 --title "Raft Offline Full APK (all assets embedded)" --notes "Single offline APK."
+          # 若之前存在旧分卷，一并清掉避免误下旧分卷
+          gh api repos/${{ github.repository }}/releases/tags/offline-full-apk --jq '.assets[].id' | while read AID; do
+            ANAME=$(gh api repos/${{ github.repository }}/releases/assets/$AID --jq '.name')
+            case "$ANAME" in RaftOfflineFull.apk.part_*) gh api -X DELETE repos/${{ github.repository }}/releases/assets/$AID >/dev/null || true;; esac
+          done
+          gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/SHA256SUMS.txt
+        else
+          cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+          split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
+          (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+          gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+        fi
+    - name: Upload Evidence & APK artifact
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: raft-offline-full-apk
+        compression-level: 0
+        path: |
+          build/**/*.apk
+          Evidence/**
+        if-no-files-found: warn
+        retention-days: 7
+    - name: Stage import buckets via hardlinks
+      id: stage_cache
+      if: success()
+      shell: bash
+      run: |
+        set -e
+        rm -rf _ci_cache
+        mkdir -p _ci_cache/bdb/Library
+        for sub in b0 b1 b2 b3; do mkdir -p "_ci_cache/$sub/Library/Artifacts"; done
+        for f in Library/ArtifactDB* Library/SourceAssetDB* Library/ScriptMapper*; do
+          if [ -e "$f" ]; then cp -al "$f" _ci_cache/bdb/Library/ 2>/dev/null || cp -a "$f" _ci_cache/bdb/Library/; fi
+        done
+        for d in Library/Artifacts/*; do
+          if [ -d "$d" ]; then
+            case "$(basename "$d")" in
+              0*|1*|2*|3*) g=b0 ;;
+              4*|5*|6*|7*) g=b1 ;;
+              8*|9*|a*|b*) g=b2 ;;
+              *) g=b3 ;;
+            esac
+            cp -al "$d" "_ci_cache/$g/Library/Artifacts/" 2>/dev/null || cp -a "$d" "_ci_cache/$g/Library/Artifacts/"
+          fi
+        done
+        du -sh _ci_cache/* || true
+    - name: Save LibCache bdb
+      if: success() && steps.stage_cache.outcome == 'success'
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: _ci_cache/bdb
+        key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
+    - name: Save LibCache b0
+      if: success() && steps.stage_cache.outcome == 'success'
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: _ci_cache/b0
+        key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
+    - name: Save LibCache b1
+      if: success() && steps.stage_cache.outcome == 'success'
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: _ci_cache/b1
+        key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
+    - name: Save LibCache b2
+      if: success() && steps.stage_cache.outcome == 'success'
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: _ci_cache/b2
+        key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
+    - name: Save LibCache b3
+      if: success() && steps.stage_cache.outcome == 'success'
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: _ci_cache/b3
+        key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
+    - name: Save LibShader cache
+      if: success()
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: Library/ShaderCache
+        key: LibShaderV4-2021.3.45f2-${{ github.sha }}
+    - name: Prune superseded caches to protect 10GB quota
+      if: success()
+      continue-on-error: true
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_SHA: ${{ github.sha }}
+      run: |
+        python3 - <<'PY'
+        import os, json, urllib.request
+        U = "2021.3.45f2"
+        sha = os.environ["GH_SHA"]
+        prefixes = ["LibImpV4-bdb-", "LibImpV4-b0-", "LibImpV4-b1-", "LibImpV4-b2-", "LibImpV4-b3-", "LibShaderV4-"]
+        keep = {p + U + "-" + sha for p in prefixes}
+        delete_prefixes = ("LibImpV4-", "LibShaderV4-", "LibImport-v3-", "LibShader-v3-", "Library-OfflineFull-")
+        repo = os.environ["GITHUB_REPOSITORY"]
+        tok = os.environ["GH_TOKEN"]
+        H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+        data = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches?per_page=100", headers=H), timeout=30))
+        for c in data.get("actions_caches", []):
+            k = c["key"]
+            if k in keep:
+                continue
+            if any(k.startswith(p) for p in delete_prefixes):
+                try:
+                    urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}", headers=H, method="DELETE"), timeout=30)
+                    print("deleted old cache:", k)
+                except Exception as e:
+                    print("delete failed", k, e)
+        PY
+    - name: Upload failure diagnostics (Evidence + crash tail)
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: raft-offline-full-failure-diag
+        compression-level: 6
+        path: |
+          Evidence/**
+          Library/Bee/backend_*.*
+        if-no-files-found: warn
+        retention-days: 7

@@ -17,7 +17,6 @@ Shader "UltimateWater/Utility/ShadowEnforcer"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-float4x4 unity_ObjectToWorld;
 float4 glstate_lightmodel_ambient;
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
@@ -26,7 +25,6 @@ float4 unity_IndirectSpecColor;
 float4x4 glstate_matrix_projection;
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4x4 unity_MatrixVP;
 
 float4 vert(float4 position : POSITION) : SV_Position
 {

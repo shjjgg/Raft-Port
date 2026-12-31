@@ -138,7 +138,6 @@ SamplerState sampler__SubtractiveMask;
 SamplerState sampler__WaterlessDepthTexture;
 SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
-TextureCube unity_SpecCube0;
 TextureCube unity_SpecCube1;
 struct VS_OUT
 {
@@ -164,7 +163,6 @@ float4 _LocalMapsCoords;
 float _PlanarReflectionMipBias;
 float4 _PlanarReflectionPack;
 float4x4 _PlanarReflectionProj;
-float4 _ProjectionParams;
 float3 _ReflectionColor;
 float _RefractionDistortion;
 float4 _SpecColor;
@@ -175,11 +173,8 @@ float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
 float3 _WaterTileSizeScales;
 float3 _WorldSpaceCameraPos;
-float4 _WorldSpaceLightPos0;
 float4 _WrapSubsurfaceScatteringPack;
 float4 _ZBufferParams;
-float4x4 unity_MatrixVP;
-float4x4 unity_ObjectToWorld;
 float4 unity_SpecCube0_BoxMax;
 float4 unity_SpecCube0_BoxMin;
 float4 unity_SpecCube0_HDR;
@@ -406,8 +401,6 @@ float _DetailFadeFactor;
 float4 _SurfaceOffset;
 float4 _WaterTileSizeInv;
 float3 _WorldSpaceCameraPos;
-float4x4 unity_MatrixVP;
-float4x4 unity_ObjectToWorld;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -494,7 +487,6 @@ SamplerState sampler__SubtractiveMask;
 SamplerState sampler__WaterlessDepthTexture;
 SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
-TextureCube unity_SpecCube0;
 TextureCube unity_SpecCube1;
 struct VS_OUT
 {
@@ -520,7 +512,6 @@ float4 _LocalMapsCoords;
 float _PlanarReflectionMipBias;
 float4 _PlanarReflectionPack;
 float4x4 _PlanarReflectionProj;
-float4 _ProjectionParams;
 float3 _ReflectionColor;
 float _RefractionDistortion;
 float4 _SpecColor;
@@ -531,11 +522,8 @@ float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
 float3 _WaterTileSizeScales;
 float3 _WorldSpaceCameraPos;
-float4 _WorldSpaceLightPos0;
 float4 _WrapSubsurfaceScatteringPack;
 float4 _ZBufferParams;
-float4x4 unity_MatrixVP;
-float4x4 unity_ObjectToWorld;
 float4 unity_SpecCube0_BoxMax;
 float4 unity_SpecCube0_BoxMin;
 float4 unity_SpecCube0_HDR;
@@ -763,8 +751,6 @@ float _DetailFadeFactor;
 float4 _SurfaceOffset;
 float4 _WaterTileSizeInv;
 float3 _WorldSpaceCameraPos;
-float4x4 unity_MatrixVP;
-float4x4 unity_ObjectToWorld;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -855,16 +841,12 @@ float _Glossiness;
 float4 _LightColor0;
 float4 _PlanarReflectionPack;
 float4x4 _PlanarReflectionProj;
-float4 _ProjectionParams;
 float3 _ReflectionColor;
 float4 _SpecColor;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
 float3 _WorldSpaceCameraPos;
-float4 _WorldSpaceLightPos0;
-float4x4 unity_MatrixVP;
-float4x4 unity_ObjectToWorld;
 
 VS_OUT vert(float4 position : POSITION)
 {
