@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T11:29:27Z
-runner_host_utc_epoch: 1798716567
+updated_utc: 2026-12-31T11:29:58Z
+runner_host_utc_epoch: 1798716598
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 30G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
--customBuildPath
-/github/workspace/build/Android/RaftOfflineFull.apk
--customBuildProfile
-
--executeMethod
-RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull
--buildVersion
-none
--androidVersionCode
-0
--androidKeystoreName
-
--androidKeystorePass
-
--androidKeyaliasName
-
--androidKeyaliasPass
-
--androidTargetSdkVersion
-
--androidExportType
-androidPackage
--androidSymbolType
-none
-Successfully changed project path to: /github/workspace/.
-/github/workspace
-[UnityMemory] Configuration Parameters - Can be set up in boot.config
-    "memorysetup-bucket-allocator-granularity=16"
-    "memorysetup-bucket-allocator-bucket-count=8"
-    "memorysetup-bucket-allocator-block-size=33554432"
-    "memorysetup-bucket-allocator-block-count=8"
-    "memorysetup-main-allocator-block-size=16777216"
-    "memorysetup-thread-allocator-block-size=16777216"
-    "memorysetup-gfx-main-allocator-block-size=16777216"
-    "memorysetup-gfx-thread-allocator-block-size=16777216"
-    "memorysetup-cache-allocator-block-size=4194304"
-    "memorysetup-typetree-allocator-block-size=2097152"
-    "memorysetup-profiler-bucket-allocator-granularity=16"
-    "memorysetup-profiler-bucket-allocator-bucket-count=8"
-    "memorysetup-profiler-bucket-allocator-block-size=33554432"
-    "memorysetup-profiler-bucket-allocator-block-count=8"
-    "memorysetup-profiler-allocator-block-size=16777216"
-    "memorysetup-profiler-editor-allocator-block-size=1048576"
-    "memorysetup-temp-allocator-size-main=16777216"
-    "memorysetup-job-temp-allocator-block-size=2097152"
-    "memorysetup-job-temp-allocator-block-size-background=1048576"
-    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-    "memorysetup-temp-allocator-size-background-worker=32768"
-    "memorysetup-temp-allocator-size-job-worker=262144"
-    "memorysetup-temp-allocator-size-preload-manager=33554432"
-    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
-    "memorysetup-temp-allocator-size-audio-worker=65536"
-    "memorysetup-temp-allocator-size-cloud-worker=32768"
-    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
-    "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [139790809404288] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1054154974 [EditorId] 1054154974 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined multi-casting on [225.0.
-
-Player connection [139790809404288] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1054154974 [EditorId] 1054154974 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined alternative multi-castin
-
-[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
+Start importing Assets/StreamingAssets/VO_logs_english.bank using Guid(f44200759ea366e6a9ec89b62f8f6b91) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6d59fd7614bb59437b583ec328d410b7') in 0.000830 seconds 
+Start importing Assets/StreamingAssets/VO_olof_english.bank using Guid(e5463084503d02a35a1646adc87d8dc6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5679076f9ff689c1ca0259cf5486e208') in 0.000824 seconds 
+Start importing Assets/StreamingAssets/MasterBank.strings.bank using Guid(d74613246659a1c8c948d8e2400b5719) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd55419d1e3e24732b9899b923f1cdb9d') in 0.000871 seconds 
+Start importing Assets/StreamingAssets/Data.rgd using Guid(fcab476dfdbe0ba3282f82af2421ede4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '16cbe8c717fa0cb6ec880747fd22ab19') in 0.000838 seconds 
+Start importing Assets/StreamingAssets/VO_npc_english.bank using Guid(7d582cf44bf4c2015b9bb6db2c7b4b31) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c888c12040ebaaca37fefdd052eae0f7') in 0.000799 seconds 
+Start importing Assets/StreamingAssets/UnityServicesProjectConfiguration.json using Guid(bdc3ea85d0327400dbae8a24cb7816e7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1e9ef0ffd6dc5059965648188ba4b911') in 0.000833 seconds 
+Start importing Assets/StreamingAssets/Haptics/HookHit.wav using Guid(302949c220472e712adf5bde56911626) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c80b4404614ab4a596c00bd11eb72c49') in 0.000897 seconds 
+Start importing Assets/StreamingAssets/Haptics/AlfaLand.wav using Guid(30c9835c41e9f01aab6edf2609a2e9d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b4bd6b9d3ee33b396da9cf7cae9e2802') in 0.000847 seconds 
+Start importing Assets/StreamingAssets/Haptics/LowAir.wav using Guid(e180214d51b23b8cf8a20be6c8a803dd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3753053b6a700ff25968c930816c6a9e') in 0.000869 seconds 
+Start importing Assets/StreamingAssets/Haptics/ThirstyHaptics.wav using Guid(82405864ac94da25494888596f7c25bc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4d1b91309a6ccdd252131b053f95d851') in 0.000893 seconds 
+Start importing Assets/StreamingAssets/Haptics/Snowmobile.wav using Guid(c23529b906be07574a7994bdc48dfeb6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bafcda3ba939814a8a0d30434324cb67') in 0.000866 seconds 
+Start importing Assets/StreamingAssets/Haptics/Splash.wav using Guid(e2dede268f124309da473570371eb621) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '73461367d2eb3cefc276a9c8d04f9699') in 0.000863 seconds 
+Start importing Assets/StreamingAssets/Haptics/FishBobHaptics.wav using Guid(63db060fefe1ebc13833c1509bb75a0c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f0a1cadeb12ea6e61a90b2f32697d843') in 0.000946 seconds 
+Start importing Assets/_Scenes/Landmarks/49#Landmark_CaravanIsland#RealDeal.unity using Guid(e3af44ee949185c4ba128b565edb904c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '96d210af9c7db87a80d080b212bfef0c') in 0.000488 seconds 
+Start importing Assets/_Scenes/Landmarks/45#Landmark_BalboaIsland.unity using Guid(e4a53a225f6794c4ea7aeea36e5f4a44) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '41117a8141098c4247f69bef2f3ae827') in 0.000504 seconds 
+Start importing Assets/StreamingAssets/Haptics/BossRumble.wav using Guid(15b254b6be1ca42d981df7faeabe3eef) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6524d73494f1af5952de2efe145eae0e') in 0.000947 seconds 
+Start importing Assets/StreamingAssets/Haptics/DrowningHaptics.wav using Guid(154db3a5407934dd2a7d5de967e4fafe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ff0ad777b9333b627cbe470299bb8da5') in 0.000911 seconds 
+Start importing Assets/StreamingAssets/Haptics/TangaroaLaunch.wav using Guid(b5852ad5b412635aea55d4da6c5eaa90) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e841a838947171e69911f74acae26e44') in 0.000954 seconds 
+Start importing Assets/_Scenes/Landmarks/50#Landmark_Tangaroa#.unity using Guid(d6316d7a89cca32459bc687a4fd7183f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '39e6fc2472bac5b1f24ec2ce7172b83d') in 0.000531 seconds 
+Start importing Assets/StreamingAssets/Haptics/SharkBiteRaftHaptics.wav using Guid(e69c6296df8090ac7b77f8445be1e80b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2141ad21d9a60f26ca1e4447e48ce22c') in 0.000968 seconds 
+Start importing Assets/StreamingAssets/Haptics/SharkStabbed.wav using Guid(37cdcbfe99f607d6f8d9f72534a54c29) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f9239d38d53d1721d719ae926ac264b') in 0.000996 seconds 
+Start importing Assets/StreamingAssets/Haptics/TangaroaDoor.wav using Guid(47e7797fd80fb0892abdd4c008a697db) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '757f36b612994c90512bbe3bda143ea4') in 0.001015 seconds 
+Start importing Assets/StreamingAssets/Haptics/BossSmashWall.wav using Guid(0884ebcb5638f783abcefd96434c0888) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'baed17cb91b3354c456c5c8e939efe39') in 0.001034 seconds 
+Start importing Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity using Guid(38f69446b9312d043b1e5deade3d2d59) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '28f258dec2bc91dc2858d96956d1c94c') in 0.000534 seconds 
+Start importing Assets/StreamingAssets/Haptics/TangaroaFlood.wav using Guid(587c151fabec91630939be4576ed0b22) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b302137ad5db7c41859fc7933cb0c42') in 0.000981 seconds 
+Start importing Assets/StreamingAssets/Haptics/TakeDamageHaptics.wav using Guid(d8af2ef186328ee248ac482be95c9aff) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd622d67b4d97b7123be5d79178609547') in 0.000968 seconds 
+Start importing Assets/StreamingAssets/Haptics/Dynamite.wav using Guid(e8692bb6b47d88aafbd60da9dac599f0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0d5c5ebb6f00ff29e6d396cc09b61ed0') in 0.000924 seconds 
+Start importing Assets/StreamingAssets/Haptics/Harpoon.wav using Guid(697e9d53d364c79dab6f81d331a3b86d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '09593cad09e5bf37af6561eeba84a6c9') in 0.000924 seconds 
+Start importing Assets/StreamingAssets/Haptics/ContainerDrop.wav using Guid(7922318be900bfb29b4bed922e908214) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b17bb058994ac37a567270e4aacc6a02') in 0.000905 seconds 
+Start importing Assets/StreamingAssets/Haptics/HungryHaptics.wav using Guid(0ab9deaeb90abaee18e07bca3008776c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '82743199c6c3baf23c4708d8284dcb68') in 0.000895 seconds 
+Start importing Assets/StreamingAssets/Haptics/AxeHit.wav using Guid(4a7674c8607b56156a3402cd8183690a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'aecb8a081ba248d4918cae9a29741f6f') in 0.000900 seconds 
+Start importing Assets/StreamingAssets/Haptics/DoorExplosion.wav using Guid(acc9e0065af9203908e81af4f89f7ce4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0ee01028805b0109ea22318e6ca73dca') in 0.000909 seconds 
+Start importing Assets/StreamingAssets/Haptics/ReactorError.wav using Guid(ccb36299e704c98c0bbe39724a16eae7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dcde5bcdc2211ad34dbd7480e3a800cd') in 0.000908 seconds 
+Start importing Assets/StreamingAssets/Haptics/CaravanRocket.wav using Guid(ecaedff75466948de86e51da6c618282) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd7264aac71ef707110e165808ffcbdab') in 0.000947 seconds 
+Start importing Assets/StreamingAssets/Haptics/SeleneDoor.wav using Guid(6edcef6d7f8fb4cf5a64934474ca7994) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da47c36541ff9bad0c23547214fbe713') in 0.000900 seconds 
+Start importing Assets/StreamingAssets/Haptics/BalboaBridge.wav using Guid(9e11b5713894afb69aa0915ba62be54a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '357a464e443921b677c808e6c5f803c4') in 0.000938 seconds 
+Start importing Assets/StreamingAssets/Haptics/Build.wav using Guid(ce76436c4e0b49200b23cb49775e39a1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '477c0b98d8c49603181d1117e8b6e226') in 0.000998 seconds 
+Start importing Assets/StreamingAssets/Haptics/Zipline.wav using Guid(0fe3895a090d34d988d483c4e4e58011) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f1af0508cd9b21ed8ec91824fb4c4cf4') in 0.001003 seconds 
+Start importing Assets/StreamingAssets/Haptics/IceBreak.wav using Guid(6f331c04d0cedd3f1b53807ebc6c50d9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '94e7fbc3f3cc78fdc296acbd24fe9e51') in 0.000946 seconds 
+Start importing Assets/Texture2D/Tangaroa_OutdoorFurniture_Normal.png using Guid(00a067c87793ca242aef150b31a68214) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fd3469f4c631a8ff94325147b2bb5ebb') in 0.273501 seconds 
+Start importing Assets/Texture2D/CookingPot_Meals02_AlbedoTransparency.png using Guid(00510d22fa67d3245ac727e5ce49626c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '53fafc17bb58d8f7fd2a07f8d3f987de') in 0.156727 seconds 
+Start importing Assets/Texture2D/ButtonLeftStick_0.png using Guid(00143226942b3314a87ce3e33f38bb4b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cc1e25cb3b0540a78230004efff3d17c') in 0.013831 seconds 
+Start importing Assets/Texture2D/ColorPicker_Pattern07.png using Guid(00662b08ce34f814e83f2fe88b715f81) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c531b837518450ab869b66242e2c5ed8') in 0.015647 seconds 
+Start importing Assets/Texture2D/CaravanExtProps_Normal.png using Guid(007627a06b336b346bff40fbd22be42e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2e91913bc8b3811cfc80fd69aac8f682') in 0.182951 seconds 
+Start importing Assets/Texture2D/VP_Note04_Grabber4.png using Guid(0096aa33a83867240a5369e0044b0e0b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e8a738d4dee56a6f2e3b8597232a6d8') in 0.164585 seconds 
+Start importing Assets/Texture2D/Plants_Normal.png using Guid(00f62a79d50d8b6469900bc02e2d2242) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '25bfb01a2546a0980af2500c1fefb12e') in 1.640854 seconds 
+Start importing Assets/Texture2D/TP_GymYogaMat_MetallicSmoothness.png using Guid(00771bf59af32ee429bfea947bae9f1e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ebb44b6ce3beb7e22a19c1273469e815') in 0.086471 seconds 
+Start importing Assets/Texture2D/VG_Doors_MetallicSmoothness.png using Guid(006807b26e59e0749a663f8d8ed20c88) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6ce0f111aaa85cb08a583855e064e082') in 0.086826 seconds 
+Start importing Assets/Texture2D/CaptainsHat_Normal.png using Guid(00b96de58ee5972479315788f3836702) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6571525bf535250e6e564de03614a6e0') in 0.102983 seconds 
+Start importing Assets/Texture2D/Balboa_H_Decal_AlbedoTransparency.png using Guid(00c90b31ae488aa43a7c9f95a1f8b89f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b5ecf9cf55ea280ccb02cd6f6d044065') in 0.083440 seconds 
+Start importing Assets/Texture2D/CaravanIsland_SmallRocks_AlbedoTransparency.png using Guid(001b6113bc8c5044688cbaffd064e94a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '94e2f50a22c1b86106020c5aa7ecd80f') in 0.393104 seconds 
+Start importing Assets/Texture2D/Stairwell_Lamps_MetallicSmoothness.png using Guid(005cd3dcfe83bf14abc33a450d7599ce) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '71764f862c7bedc74ee546042f3d9fe1') in 0.114737 seconds 
+Start importing Assets/Texture2D/VP_BedKingSize_Headboard_Pillow_Pillow2_Normal.png using Guid(009d8ff687667454badbd01f165e6bdb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'de533a664bc2b48aac64a239bdc84afe') in 0.338975 seconds 
+Start importing Assets/Texture2D/Scrap_AlbedoTransparency.png using Guid(00fd08f388335114f818d83e9fc4aadf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '66b6841ffd8f87dabc378c76acef2819') in 0.036210 seconds 
+Start importing Assets/Texture2D/WalldecoLampsfloorFlowerpotsVasesMirrors_AlbedoTransparency.png using Guid(00aef585236d0a24eb57077dab15f259) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2fbef490ac3db633042beae0e40c0c5e') in 0.620391 second
+Start importing Assets/Texture2D/VP_Cables_Normal.png using Guid(00bf4574301976c4da9c10e9e6f2f614) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e29c9325e49f6792ba63fc1389d41ff5') in 0.270764 seconds 
+Start importing Assets/Texture2D/UT_ClothOverhang02_AlbedoTransparency.png using Guid(1072b185bbcce474ab49d30ab704eccf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7a28b61247d1474dc7a9d4c8a32f73f8') in 0.298560 seconds 
+Start importing Assets/Texture2D/ChefHat_SailorHat_AlbedoTransparency.png using Guid(1024f7bee7e0663468b4a9d2cca28349) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8a574a70ca417587ccb034b7e5dc0742') in 0.115906 seconds 
+Start importing Assets/Texture2D/CategoryMaterials.png using Guid(105416a71de686a4f865afdc94abf07d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f525513dafa31218b6ec29afa0923e88') in 0.031041 seconds 
+Start importing Assets/Texture2D/npcmale_shirt_05_01_AlbedoTransparency.png using Guid(1005ad68e9968ca4cb8845bc3665af54) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c0df451d5a4103b4ae63d1488fa867e6') in 0.115028 seconds 
