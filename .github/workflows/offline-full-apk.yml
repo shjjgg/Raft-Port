@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 env:
   UNITY_VERSION: 2021.3.45f2
@@ -29,23 +30,33 @@ jobs:
           fetch-depth: 1
           lfs: false
 
-      - name: Free disk space aggressively
-        uses: jlumbroso/free-disk-space@v1.3.1
-        with:
-          tool-cache: true
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          swap-storage: false
+      - name: Free disk space fast
+        run: |
+          set -x
+          sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell                       /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
+          docker system prune -af --volumes >/dev/null 2>&1 || true
+          df -h .
 
-      - name: Restore Unity Library cache
+      - name: Restore asset import cache (ArtifactDB/SourceAssetDB/Artifacts)
         uses: actions/cache/restore@v4
         with:
-          path: Library
-          key: Library-OfflineFull-2021.3.45f2-${{ github.run_id }}
+          path: |
+            Library/ArtifactDB*
+            Library/SourceAssetDB*
+            Library/ScriptMapper*
+            Library/Artifacts
+          key: LibImport-v3-2021.3.45f2-${{ github.run_id }}
           restore-keys: |
+            LibImport-v3-2021.3.45f2-
             Library-OfflineFull-2021.3.45f2-
+
+      - name: Restore shader variant cache
+        uses: actions/cache/restore@v4
+        with:
+          path: Library/ShaderCache
+          key: LibShader-v3-2021.3.45f2-${{ github.run_id }}
+          restore-keys: |
+            LibShader-v3-2021.3.45f2-
 
       - name: Download & extract full asset payload
         env:
@@ -169,7 +180,7 @@ jobs:
         run: touch /tmp/stop_unity_log_mirror
 
       - name: Inspect APK contents & manifest permissions
-        if: always()
+        if: success()
         run: |
           ls -lh build/Android/ || true
           cat Evidence/build_report.json 2>/dev/null || true
@@ -197,27 +208,36 @@ jobs:
           print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
           PY
 
-      - name: Upload split APK parts to Release offline-full-apk
-        if: always()
+      - name: Upload APK to Release offline-full-apk (success only)
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           APK=$(ls -S build/**/*.apk build/*.apk 2>/dev/null | head -1 || true)
-          if [ -z "$APK" ]; then echo "no apk produced"; exit 0; fi
+          if [ -z "$APK" ]; then echo "no apk produced"; exit 1; fi
+          SIZE=$(stat -c%s "$APK")
           mkdir -p /tmp/apkparts
-          cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
-          split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
-          (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
-          ls -lh /tmp/apkparts
-          gh release view offline-full-apk -R "${{ github.repository }}" >/dev/null 2>&1 || \
-            gh release create offline-full-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}" \
-              --title "Raft Offline Full APK (all assets embedded)" \
-              --notes "Single offline APK (no runtime network download, all 40 scenes + all assets inside). Download all RaftOfflineFull.apk.part_* and SHA256SUMS.txt into one folder, merge in sorted order (Windows: copy /b RaftOfflineFull.apk.part_* RaftOfflineFull.apk ; Linux/macOS: cat RaftOfflineFull.apk.part_* > RaftOfflineFull.apk), then install the merged APK."
-          gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+          if [ "$SIZE" -lt 1800000000 ]; then
+            # 小于分卷阈值时直接以 .apk 原名上传，下载后免改名安装
+            cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+            (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+            gh release view offline-full-apk -R "${{ github.repository }}" >/dev/null 2>&1 ||               gh release create offline-full-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}"                 --title "Raft Offline Full APK (all assets embedded)" --notes "Single offline APK."
+            # 若之前存在旧分卷，一并清掉避免误下旧分卷
+            gh api repos/${{ github.repository }}/releases/tags/offline-full-apk --jq '.assets[].id' | while read AID; do
+              ANAME=$(gh api repos/${{ github.repository }}/releases/assets/$AID --jq '.name')
+              case "$ANAME" in RaftOfflineFull.apk.part_*) gh api -X DELETE repos/${{ github.repository }}/releases/assets/$AID >/dev/null || true;; esac
+            done
+            gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/SHA256SUMS.txt
+          else
+            cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+            split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
+            (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+            gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+          fi
 
       - name: Upload Evidence & APK artifact
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: raft-offline-full-apk
@@ -228,10 +248,56 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Save Unity Library cache (even on build failure)
-        if: always()
+      - name: Save asset import cache (success only, no partial cache poisoning)
+        if: success()
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: Library
-          key: Library-OfflineFull-2021.3.45f2-${{ github.run_id }}
+          path: |
+            Library/ArtifactDB*
+            Library/SourceAssetDB*
+            Library/ScriptMapper*
+            Library/Artifacts
+          key: LibImport-v3-2021.3.45f2-${{ github.run_id }}
+
+      - name: Save shader cache (success only)
+        if: success()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: Library/ShaderCache
+          key: LibShader-v3-2021.3.45f2-${{ github.run_id }}
+
+      - name: Prune superseded cache generations to protect 10GB repo quota
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          repo = os.environ['GITHUB_REPOSITORY']
+          tok = os.environ['GH_TOKEN']
+          H = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}
+          keep = {
+              'LibImport-v3-2021.3.45f2-' + os.environ['GITHUB_RUN_ID'],
+              'LibShader-v3-2021.3.45f2-' + os.environ['GITHUB_RUN_ID'],
+          }
+          try:
+              data = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/caches?per_page=100', headers=H), timeout=30))
+              for c in data.get('actions_caches', []):
+                  k = c['key']
+                  if k in keep:
+                      continue
+                  if k.startswith('LibImport-v3-') or k.startswith('LibShader-v3-') or k.startswith('Library-OfflineFull-'):
+                      cid = c['id']
+                      try:
+                          urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/caches/{cid}', headers=H, method='DELETE'), timeout=30)
+                          print('deleted superseded cache:', cid, k)
+                      except Exception as e:
+                          print('delete failed', cid, e)
+          except Exception as e:
+              print('list caches failed', e)
+          PY
+
