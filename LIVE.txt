@@ -1,67 +1,68 @@
-updated_utc: 2026-12-31T17:16:00Z
-runner_host_utc_epoch: 1798737360
+updated_utc: 2026-12-31T17:16:31Z
+runner_host_utc_epoch: 1798737391
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #50 __libc_init_first
- #51 __libc_start_main
- #52 _start
+Dependency assembly - System.Windows.Forms.DataVisualization.dll
+Dependency assembly - System.Threading.dll
+Dependency assembly - System.ComponentModel.dll
+Dependency assembly - System.Threading.Thread.dll
+Dependency assembly - System.Diagnostics.FileVersionInfo.dll
+Dependency assembly - System.Drawing.Primitives.dll
+Dependency assembly - System.Web.Services.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - System.Xml.Serialization.dll
+Dependency assembly - System.Security.Cryptography.Cng.dll
+Dependency assembly - System.Threading.Overlapped.dll
+Dependency assembly - UnityEngine.UI.dll
+Dependency assembly - System.ServiceModel.Routing.dll
+Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
+Dependency assembly - System.Runtime.Serialization.Json.dll
+Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
+Dependency assembly - System.Design.dll
+Dependency assembly - Newtonsoft.Json.dll
+Dependency assembly - System.ServiceModel.Activation.dll
+Dependency assembly - Unity.Services.Core.Scheduler.dll
+Dependency assembly - System.ComponentModel.Annotations.dll
+Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
+Dependency assembly - System.Reflection.TypeExtensions.dll
+Dependency assembly - mscorlib.dll
+Dependency assembly - System.Runtime.Handles.dll
+Dependency assembly - System.Data.Linq.dll
+Dependency assembly - System.Web.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - Unity.Timeline.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - UnityEngine.Purchasing.AppleCore.dll
+Dependency assembly - Unity.Analytics.StandardEvents.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.Data.Services.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - System.Net.dll
 
-Destroy may not be called from edit mode! Use DestroyImmediate instead.
-Destroying an object in edit mode destroys it permanently.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 Scripting::DestroyObjectFromScripting(PPtr<Object>, float, ScriptingExceptionPtr*)
- #3 Object_CUSTOM_Destroy(ScriptingBackendNativeObjectPtrOpaque*, float)
- #4  (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Object:Destroy (UnityEngine.Object,single)
- #5 mono_get_runtime_build_info
- #6 mono_runtime_invoke
- #7 mono_runtime_invoke
- #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
- #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
- #12 MonoBehaviour::WillDestroyComponent()
- #13 GameObject::WillDestroyGameObject()
- #14 PreDestroyRecursive(GameObject&, unsigned long*)
- #15 PreDestroyRecursive(GameObject&, unsigned long*)
- #16 PreDestroyRecursive(GameObject&, unsigned long*)
- #17 PreDestroyRecursive(GameObject&, unsigned long*)
- #18 PreDestroyRecursive(GameObject&, unsigned long*)
- #19 PreDestroyRecursive(GameObject&, unsigned long*)
- #20 DestroyObjectHighLevel_Internal(Object*, bool)
- #21 DestroyObjectHighLevel(Object*, bool)
- #22 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
- #23 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
- #24 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
- #25 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
- #26 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #27 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #28 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #29 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #30  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #31  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #32  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #33  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #34  (Mono JIT Code) [RaftOfflineFullBuilder.cs:86] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
- #35  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
- #36 mono_get_runtime_build_info
- #37 mono_runtime_invoke
- #38 mono_runtime_invoke
- #39 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #40 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #41 Application::ParseARGVCommands()
- #42 Application::FinishLoadingProject()
- #43 InitializeUnity(void*)
- #44 g_main_context_check
- #45 g_main_context_dispatch
- #46 g_io_channel_new_file
- #47 g_main_loop_run
- #48 gtk_main
- #49 main
- #50 __libc_init_first
- #51 __libc_start_main
- #52 _start
+DisplayProgressbar: Fetching assembly references
