@@ -98,7 +98,11 @@ namespace RaftPort
             _entryMainTxt = _entryMainBtn.GetComponentInChildren<Text>();
 
             // 2) In-game compact LAN pill (top-right)
-            _entryGameBtn = MakeButton(_canvasRt, "InGameLanEntry", "LAN", new Vector2(1f, 1f), new Vector2(-22f, -20f), new Vector2(96f, 50f), OpenPanel, 22);
+            _entryGameBtn = MakeButton(_canvasRt, "InGameLanEntry", "联机", new Vector2(0f, 1f), new Vector2(378f, -58f), new Vector2(108f, 58f), OpenPanel, 24);
+            var igr = _entryGameBtn.GetComponent<RectTransform>();
+            igr.anchorMin = igr.anchorMax = new Vector2(0f, 1f);
+            igr.pivot = new Vector2(0.5f, 0.5f);
+            igr.anchoredPosition = new Vector2(378f, -58f);
             _entryGameTxt = _entryGameBtn.GetComponentInChildren<Text>();
 
             // 3) Modal LAN panel
@@ -185,7 +189,12 @@ namespace RaftPort
 
             // Refresh entry button visibility & main-menu placement
             bool inGame = false;
-            try { inGame = LoadSceneManager.IsGameSceneLoaded; } catch { }
+            try
+            {
+                inGame = LoadSceneManager.IsGameSceneLoaded
+                         && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainMenuScene";
+            }
+            catch { }
 
             if (Time.unscaledTime >= _nextEntryLayoutCheck)
             {
@@ -213,7 +222,7 @@ namespace RaftPort
             bool layoutEditing = false;
             try { if (TouchControlsOverlay.Instance != null && TouchControlsOverlay.Instance.IsEditingLayout) layoutEditing = true; } catch { }
 
-            bool showMain = !inGame && !layoutEditing;
+            bool showMain = false; // 用户要求：主菜单不显示局域网联机按钮，进入游戏后再显示
             if (_entryMainBtn.gameObject.activeSelf != showMain) _entryMainBtn.gameObject.SetActive(showMain);
             if (showMain)
             {
@@ -224,7 +233,10 @@ namespace RaftPort
             bool showGame = inGame && (_panelRoot == null || !_panelRoot.activeSelf) && !layoutEditing;
             if (_entryGameBtn.gameObject.activeSelf != showGame) _entryGameBtn.gameObject.SetActive(showGame);
             if (showGame && _entryGameTxt != null)
-                _entryGameTxt.text = lanActive ? "LAN 房间" : "LAN 开房";
+            {
+                _entryGameTxt.text = lanActive ? "联机中" : "联机";
+                _entryGameTxt.color = lanActive ? ColGold : ColIvory;
+            }
         }
 
         void PositionMainMenuEntry()

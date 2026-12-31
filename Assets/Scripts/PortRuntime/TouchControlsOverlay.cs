@@ -143,8 +143,14 @@ namespace RaftPort
 
         void BuildAssets()
         {
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (_font == null) _font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            try { _font = Resources.GetBuiltinResource<Font>("Arial.ttf"); } catch { }
+            if (_font == null)
+            {
+                foreach (var tx in Resources.FindObjectsOfTypeAll<Text>())
+                {
+                    if (tx != null && tx.font != null) { _font = tx.font; break; }
+                }
+            }
             _circleSprite = MakeCircleSprite(false);
             _ringSprite = MakeCircleSprite(true);
             _roundRectSprite = MakeRoundRectSprite();
@@ -541,6 +547,16 @@ namespace RaftPort
             TouchInputState.EndFrame();
         }
 
+        bool IsInGameWorld()
+        {
+            try
+            {
+                if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "MainMenuScene") return false;
+                return LoadSceneManager.IsGameSceneLoaded;
+            }
+            catch { return false; }
+        }
+
         void Update()
         {
             if (_editMode)
@@ -548,6 +564,25 @@ namespace RaftPort
                 try { Input.simulateMouseWithTouches = false; } catch { }
                 TouchInputState.MoveAxis = Vector2.zero;
                 HandleEditorUpdate();
+                return;
+            }
+
+            if (!IsInGameWorld())
+            {
+                // 主菜单/非世界场景：隐藏全部触屏游戏按钮，触摸完整交还原版 UI
+                try { Input.simulateMouseWithTouches = true; } catch { }
+                _joyAxis = Vector2.zero; _joyFinger = -1; _lookFinger = -1; _hotbarFinger = -1;
+                _mouseLeftHeld = false; _mouseRightHeld = false;
+                _joyFloating = false;
+                _menuRmbArmed = false;
+                TouchInputState.ResetAllInput();
+                foreach (var b in _allBtns)
+                {
+                    if (b.fingerId >= 0) { b.fingerId = -1; if (!b.isToggle) OnBtnRelease(b); }
+                    b.group.alpha = 0f;
+                }
+                _joyBaseGroup.alpha = 0f; _joyKnobGroup.alpha = 0f;
+                UpdateVirtualDevices();
                 return;
             }
 

@@ -24,6 +24,14 @@ namespace RaftPort
         static float _lookX;
         static float _lookY;
 
+        public static void ResetAllInput()
+        {
+            HeldIds.Clear(); DownIds.Clear(); UpIds.Clear(); IdPulseTimers.Clear();
+            HeldKeys.Clear(); DownKeys.Clear(); UpKeys.Clear(); KeyPulseTimers.Clear();
+            MoveAxis = Vector2.zero;
+            _lookX = 0f; _lookY = 0f;
+        }
+
         public static void SetIdHeld(string id, bool held)
         {
             if (string.IsNullOrEmpty(id)) return;
