@@ -1,68 +1,67 @@
-updated_utc: 2026-12-31T16:26:53Z
-runner_host_utc_epoch: 1798734413
+updated_utc: 2026-12-31T16:27:25Z
+runner_host_utc_epoch: 1798734445
 container_id: 2ce09b851ee9
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 4.0K
+library_size: 1.9M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-file:/etc/gitconfig	filter.lfs.required=true
-GIT_PRIVATE_TOKEN unset skipping
----------- git config --list -------------
-filter.lfs.clean=git-lfs clean -- %f
-filter.lfs.smudge=git-lfs smudge -- %f
-filter.lfs.process=git-lfs filter-process
-filter.lfs.required=true
----------- git config --list --show-origin -------------
-file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
-file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
-file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
-file:/etc/gitconfig	filter.lfs.required=true
-Requesting activation
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-CreateDirectory '/root/.cache/unity3d' failed:  (current dir: /github/workspace)
-User 2167720021@qq.com logged in successfully
-[Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
-[Licensing::Module] Successfully launched the LicensingClient (PId: 117)
-[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2026-12-31T16:26:50.169336Z"
-[SignatureVerifier] Application signature verification not supported on this platform.
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.15.4+eee609c
-  Session Id:              74d30c9305f542eb91091062053522e1
-  Correlation Id:          bafda1aa472fb8c3d30cab124baf30fb
-  External correlation Id: 8369189077953861592
-  Machine Id:              qy1/M7wKmMTxGGiWFuABIgFy9mM=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.37s, validation: 0.05s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2026-12-31T16:26:50.219547Z"
-[Licensing::Module] Connected to LicensingClient (PId: 117, launch time: 0.00, total connection time: 0.42s)
-Entitlement-based licensing initiated
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token 5m7og8Nw6O...
-[Licensing::Client] Successfully processed license management request
-[Licensing::Module] Successfully activated the entitlement license
-[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+			BackupInstance (0ms)
+			ReleaseScriptingObjects (0ms)
+			CreateAndSetChildDomain (1ms)
+		EndReloadAssembly (378ms)
+			LoadAssemblies (53ms)
+			RebuildTransferFunctionScriptingTraits (0ms)
+			SetupTypeCache (89ms)
+			ReleaseScriptCaches (0ms)
+			RebuildScriptCaches (25ms)
+			SetupLoadedEditorAssemblies (227ms)
+				LogAssemblyErrors (0ms)
+				InitializePlatformSupportModulesInManaged (109ms)
+				SetLoadedEditorAssemblies (0ms)
+				RefreshPlugins (0ms)
+				BeforeProcessingInitializeOnLoad (1ms)
+				ProcessInitializeOnLoadAttributes (85ms)
+				ProcessInitializeOnLoadMethodAttributes (32ms)
+				AfterProcessingInitializeOnLoad (0ms)
+				EditorAssembliesLoaded (0ms)
+			ExecutionOrderSort2 (0ms)
+			AwakeInstancesAfterBackupRestoration (0ms)
+Platform modules already initialized, skipping
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+The following files have the same name as another file, but only differ in casing and will be ignored:
+	Assets/Mesh/Trashcan.asset
+	Assets/Mesh/TrashCan.asset.meta
+	Assets/Mesh/Trashcan.asset.meta
+	Assets/AnimationClip/Armature|T-pose.anim
+	Assets/AnimationClip/Armature|T-pose.anim.meta
+	Assets/AnimationClip/Armature|T-Pose.anim.meta
+	Assets/AnimationClip/Armature|T-Pose.anim
+	Assets/Mesh/TrashCan.asset
+Case sensitive file systems are not fully supported, please move or rename these files.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
+ #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
+ #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
+ #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
+ #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
+ #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
+ #8 Scan(ScanFilter const&)
+ #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
+ #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
+ #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
+ #12 InitialRefreshV2(bool)
+ #13 Application::InitializeProject()
+ #14 InitializeUnity(void*)
+ #15 g_main_context_check
+ #16 g_main_context_dispatch
+ #17 g_io_channel_new_file
+ #18 g_main_loop_run
+ #19 gtk_main
+ #20 main
+ #21 __libc_init_first
+ #22 __libc_start_main
+ #23 _start
