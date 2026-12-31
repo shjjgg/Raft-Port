@@ -112,7 +112,6 @@ Texture2D _GlobalDisplacementMap3;
 Texture2D _RefractionTex2;
 Texture2D _SubsurfaceScattering;
 Texture2D _WaterlessDepthTexture;
-TextureCube unity_SpecCube1;
 
 SamplerState sampler__GlobalDisplacementMap;
 SamplerState sampler__GlobalDisplacementMap1;
@@ -128,15 +127,15 @@ float4 _DetailFadeFactor;
 float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -160,7 +159,7 @@ float4 unity_SpecCube1_ProbePosition;
 float4 unity_SpecCube1_HDR;
 float4 _ScreenParams;
 float4 _ZBufferParams;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -402,7 +401,7 @@ cb3[7] = _ZBufferParams;
 
 float4 cb4[13];
 cb4[0] = _WorldSpaceLightPos0;
-cb4[1] = _LightPositionRange;
+cb4[1] = _LightPositionRangeLocal;
 cb4[2] = _LightProjectionParams;
 cb4[3] = unity_4LightPosX0;
 cb4[4] = unity_4LightPosY0;
@@ -709,16 +708,14 @@ float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4x4 unity_WorldToLight;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4 _ScreenParams;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -827,7 +824,7 @@ cb3[6] = _ScreenParams;
 
 float4 cb4[21];
 cb4[0] = _WorldSpaceLightPos0;
-cb4[1] = _LightPositionRange;
+cb4[1] = _LightPositionRangeLocal;
 cb4[2] = _LightProjectionParams;
 cb4[3] = unity_4LightPosX0;
 cb4[4] = unity_4LightPosY0;
@@ -1219,18 +1216,20 @@ SamplerState sampler__GlobalDisplacementMap3;
 float4 _DetailFadeFactor;
 float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
+#if defined(SHADER_API_GLCORE) || defined(SHADER_API_GL)
 float4 unity_ShadowSplitSpheres[4];
+#endif
 float4 unity_ShadowSplitSqRadii;
 float4 unity_LightShadowBias;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -1454,16 +1453,16 @@ float4 _DetailFadeFactor;
 float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
-float4x4 unity_WorldToObject;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4 _ScreenParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -1835,14 +1834,14 @@ SamplerState sampler__GlobalDisplacementMap3;
 float4 _DetailFadeFactor;
 float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
-float4x4 unity_WorldToObject;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;

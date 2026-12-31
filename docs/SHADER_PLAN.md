@@ -1,3 +1,5 @@
+> **【路线更新声明】** 本文是早期规划文档，记录的是当时的 Shader 路线背景。其中提到的 `wine64`、`cmd_Decompiler.exe` 等 Windows/wine 反编译路线**已废弃且严格禁用**（本项目硬约束：全程不使用 wine）。当前生效的直译链为纯 Python 解析 + `HlslDecompiler`（.NET 反汇编交叉核验）+ Microsoft `dxc`（SPIR-V 编译验证）+ Khronos `spirv-val`（SPIR-V 规范验证），详见 **`docs/SHADER_AUDIT.md`** 与 `tools/shader_direct_v3/`。
+
 # Shader 保真方案：直译（decompile）与意译（replace/rewrite）
 
 背景：AssetRipper 导出的 107 个 `Assets/Shader/*.shader` 全部是 `//DummyShaderTextExporter` 单 pass 占位（只保留 Properties/Pass 骨架），直接跑会 `Shader.Find` 为空或渲染错误；P4.2 先把它们全部塞进 Always Included 止住缺 shader 报错，真正实现分两条线补。

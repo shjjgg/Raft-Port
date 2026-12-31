@@ -83,6 +83,7 @@ namespace RaftPort.EditorTools
                 BuildReport report;
                 try
                 {
+                    ConfigureFixedSigning();
                     report = BuildPipeline.BuildPlayer(opts);
                 }
                 finally
@@ -126,8 +127,42 @@ namespace RaftPort.EditorTools
 
         static void EnsureBlueSplash()
         {
-            // Restore exact PC SplashScreen background texture (blue sea splash) + 3 logos (3s each).
-            Texture2D bgTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
+            // Exact PC blue splash background + original 3 splash logos as Texture2D (not Sprite subasset).
+            string bgGuid = "fa5a0dc007fb6534595b038463e6b838";
+            string bgPath = AssetDatabase.GUIDToAssetPath(bgGuid);
+            if (string.IsNullOrEmpty(bgPath)) bgPath = "Assets/Texture2D/Texture2D.png";
+            Texture2D bgTex = AssetDatabase.LoadAssetAtPath<Texture2D>(bgPath);
+            if (bgTex == null) bgTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
+
+            string[] logoPaths =
+            {
+                "Assets/Texture2D/LaunchSplashImagesAxolot.png",
+                "Assets/Texture2D/LaunchSplashImagesRedbeet.png",
+                "Assets/Texture2D/LaunchSplashImagesSpeedTree&FMOD.png",
+            };
+            string[] logoNames = { "LaunchSplashImagesAxolot", "LaunchSplashImagesRedbeet", "LaunchSplashImagesSpeedTree&FMOD" };
+            Texture2D[] logoTex = new Texture2D[3];
+            for (int i = 0; i < 3; i++)
+            {
+                logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(logoPaths[i]);
+                if (logoTex[i] == null)
+                {
+                    foreach (string g in AssetDatabase.FindAssets(logoNames[i] + " t:Texture2D"))
+                    {
+                        string p = AssetDatabase.GUIDToAssetPath(g);
+                        if (Path.GetFileNameWithoutExtension(p) == logoNames[i])
+                        {
+                            logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+                            if (logoTex[i] != null) break;
+                        }
+                    }
+                }
+                if (logoTex[i] == null)
+                    Debug.LogError("[OfflineFull] SPLASH_LOGO_NULL idx=" + i + " path=" + logoPaths[i]);
+                else
+                    Debug.Log("[OfflineFull] SPLASH_LOGO_RESOLVED idx=" + i + " guid=" + AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(logoTex[i])));
+            }
+
             var all = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
             if (all == null || all.Length == 0)
             {
@@ -135,30 +170,54 @@ namespace RaftPort.EditorTools
                 return;
             }
             var so = new SerializedObject(all[0]);
-            int changed = 0;
-            string[] bgProps = { "m_SplashScreenBackgroundLandscape", "splashScreenBackgroundSourceLandscape", "m_SplashScreenBackgroundLandscapeSource", "m_SplashScreenBackgroundSourceLandscape" };
+
+            var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
+            if (bgColor != null) bgColor.colorValue = new Color(13f / 255f, 66f / 255f, 86f / 255f, 1f);
+
+            string[] bgProps =
+            {
+                "m_SplashScreenBackgroundLandscape", "m_SplashScreenBackgroundPortrait",
+                "splashScreenBackgroundSourceLandscape", "splashScreenBackgroundSourcePortrait",
+            };
+            int bgSet = 0;
             foreach (string propName in bgProps)
             {
                 var prop = so.FindProperty(propName);
-                if (prop != null && bgTex != null)
+                if (prop != null && prop.propertyType == SerializedPropertyType.ObjectReference && bgTex != null)
                 {
                     prop.objectReferenceValue = bgTex;
-                    changed++;
+                    bgSet++;
                 }
             }
-            var durArr = so.FindProperty("m_SplashScreenLogos");
-            if (durArr != null && durArr.isArray)
+
+            var logos = so.FindProperty("m_SplashScreenLogos");
+            if (logos != null && logos.isArray)
             {
-                for (int i = 0; i < durArr.arraySize; i++)
+                logos.arraySize = 3;
+                for (int i = 0; i < 3; i++)
                 {
-                    var el = durArr.GetArrayElementAtIndex(i);
+                    var el = logos.GetArrayElementAtIndex(i);
+                    var lp = el.FindPropertyRelative("logo");
+                    if (lp != null) lp.objectReferenceValue = logoTex[i];
                     var dur = el.FindPropertyRelative("duration");
-                    if (dur != null) dur.floatValue = 3f;
+                    if (dur != null) dur.floatValue = 1.5f;
                 }
             }
+
             so.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.SaveAssets();
-            Debug.Log("[OfflineFull] Splash ensured bg=" + (bgTex != null) + " bgPropsSet=" + changed + " logos=" + (durArr != null && durArr.isArray ? durArr.arraySize : -1));
+
+            int nonNull = 0;
+            try
+            {
+                var ls = PlayerSettings.SplashScreen.logos;
+                if (ls != null)
+                    foreach (var l in ls) if (l.texture != null) nonNull++;
+            }
+            catch (Exception ex) { Debug.LogWarning("[OfflineFull] Splash readback warning: " + ex.Message); }
+
+            Debug.Log("[OfflineFull] Splash configured bg=" + (bgTex != null) + " bgPropsSet=" + bgSet
+                + " nonNullLogoReadback=" + nonNull + " showSplash=" + PlayerSettings.SplashScreen.show);
         }
 
         static void BuildPortFullAssetKeeper()
@@ -196,6 +255,54 @@ namespace RaftPort.EditorTools
             return -1;
         }
 
+
+        [Serializable]
+        class SignCfg { public string keystorePath; public string storePass; public string alias; public string keyPass; }
+
+        static bool SetAndroidPlayerSetting(string[] propNames, object value)
+        {
+            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static;
+            foreach (string n in propNames)
+            {
+                var pi = typeof(PlayerSettings.Android).GetProperty(n, flags);
+                if (pi != null && pi.CanWrite)
+                {
+                    pi.SetValue(null, value, null);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static void ConfigureFixedSigning()
+        {
+            const string cfgPath = "_ci_keys/sign.json";
+            if (!File.Exists(cfgPath))
+            {
+                Debug.LogError("[OfflineFull] FIXED_SIGN_MISSING: _ci_keys/sign.json not found; refusing to sign with ephemeral debug keystore.");
+                EditorApplication.Exit(3);
+                throw new Exception("Fixed signing config missing (_ci_keys/sign.json)");
+            }
+            var cfg = JsonUtility.FromJson<SignCfg>(File.ReadAllText(cfgPath));
+            if (cfg == null) throw new Exception("Failed to parse _ci_keys/sign.json");
+            string ksAbs = Path.GetFullPath(cfg.keystorePath);
+            if (string.IsNullOrEmpty(cfg.storePass) || string.IsNullOrEmpty(cfg.alias) || string.IsNullOrEmpty(cfg.keyPass) || !File.Exists(ksAbs))
+                throw new Exception("Invalid fixed signing config or missing keystore file at " + ksAbs);
+
+            // Set AFTER SwitchActiveBuildTarget and right before BuildPlayer so custom keystore is never reset to debug.
+            PlayerSettings.Android.useCustomKeystore = true;
+            PlayerSettings.Android.keystoreName = ksAbs;
+            PlayerSettings.Android.keystorePass = cfg.storePass;
+            bool aliasOk = SetAndroidPlayerSetting(new[] { "keyaliasName", "keyAliasName" }, cfg.alias);
+            bool keyPassOk = SetAndroidPlayerSetting(new[] { "keyaliasPass", "keyAliasPass" }, cfg.keyPass);
+            AssetDatabase.SaveAssets();
+
+            bool useCustomRead = PlayerSettings.Android.useCustomKeystore;
+            Debug.Log("[OfflineFull] FIXED_SIGN_APPLIED exists=" + File.Exists(ksAbs) + " useCustom=" + useCustomRead
+                + " aliasPropSet=" + aliasOk + " keyPassPropSet=" + keyPassOk);
+            if (!useCustomRead || !aliasOk || !keyPassOk)
+                throw new Exception("Failed to apply custom keystore settings on PlayerSettings.Android");
+        }
 
         static bool PrepareBuildMemoryAndParallelism(out System.IntPtr originalAffinity)
         {

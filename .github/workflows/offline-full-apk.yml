@@ -22,6 +22,11 @@ jobs:
       with:
         fetch-depth: 1
         lfs: false
+    - name: Shader static preflight
+      shell: bash
+      run: |
+        set -e
+        python3 tools/shader_direct_v3/audit_shaders.py --shader-dir Assets/Shader --static
     - name: Free disk space fast
       run: |
         set -x
@@ -101,75 +106,11 @@ jobs:
         GH_REPO: ${{ github.repository }}
         GH_RUN_ID: ${{ github.run_id }}
       run: |
-        cat > /tmp/mirror_unity_log.sh <<'EOF2'
-        #!/bin/bash
-        export GIT_TERMINAL_PROMPT=0
-        REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
-        WORK=/tmp/live-log-work
-        rm -rf "$WORK"
-        timeout 30 git clone --depth 1 --branch ci-live-status "$REPO_URL" "$WORK" 2>/dev/null || {
-          mkdir -p "$WORK"
-          cd "$WORK"
-          git init -q
-          git remote add origin "$REPO_URL"
-          git checkout -q --orphan ci-live-status
-        }
-        cd "$WORK" || exit 0
-        git config user.name "ci-live-mirror"
-        git config user.email "ci@users.noreply.github.com"
-        git config http.lowSpeedLimit 1000
-        git config http.lowSpeedTime 15
-        STREAK=0
-        PREV_WARNS=0
-        while [ ! -f /tmp/stop_unity_log_mirror ]; do
-          NOW=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
-          NOW_E=$(date -u +%s)
-          CID=$(timeout 5 docker ps -q 2>/dev/null | head -1)
-          DLOG=""
-          TAIL_LINES=""
-          WARNS=0
-          if [ -n "$CID" ]; then
-            LF=$(timeout 8 docker exec "$CID" sh -c 'for p in $(pidof Unity 2>/dev/null || pgrep -f "Editor/Unity" 2>/dev/null); do L=$(tr "\000" "\n" < /proc/$p/cmdline 2>/dev/null | grep -A1 -- "-logFile" | tail -1); if [ -n "$L" ] && [ "$L" != "-" ] && [ -f "$L" ]; then echo "$L"; break; fi; done' 2>/dev/null | head -1)
-            if [ -n "$LF" ]; then
-              TAIL_LINES=$(timeout 10 docker exec "$CID" tail -n 120 "$LF" 2>/dev/null | tr -cd '\11\12\15\40-\176' | cut -c1-260)
-              WARNS=$(timeout 8 docker exec "$CID" grep -c "Do not use ReadObjectThreaded" "$LF" 2>/dev/null || echo 0)
-            fi
-            DLOG=$(timeout 8 docker logs --tail 60 "$CID" 2>&1 | tr -cd '\11\12\15\40-\176' | cut -c1-260)
-          fi
-          if [ "${WARNS:-0}" -gt 1000 ] && [ "${WARNS:-0}" -gt "$PREV_WARNS" ]; then
-            STREAK=$((STREAK+1))
-          else
-            STREAK=0
-          fi
-          PREV_WARNS=${WARNS:-0}
-          {
-            echo "updated_utc: $NOW"
-            echo "runner_host_utc_epoch: $NOW_E"
-            echo "container_id: $CID"
-            echo "ReadObjectThreaded_warnings_total: $WARNS (livelock_streak=$STREAK)"
-            echo "library_size: $(timeout 10 du -sh "$GITHUB_WORKSPACE/Library" 2>/dev/null | cut -f1)"
-            echo "===== unity Editor.log tail ====="
-            echo "$TAIL_LINES"
-            echo "===== docker logs tail ====="
-            echo "$DLOG"
-          } > LIVE.txt.tmp
-          mv LIVE.txt.tmp LIVE.txt
-          git add LIVE.txt 2>/dev/null || true
-          timeout 20 git commit -q -m "live $NOW" 2>/dev/null || true
-          timeout 25 git push -q origin HEAD:ci-live-status 2>/dev/null || timeout 25 git push -qf origin HEAD:ci-live-status 2>/dev/null || true
-          if [ "$STREAK" -ge 4 ]; then
-            echo "LIVELOCK DETECTED -> auto-cancelling run $GH_RUN_ID" >> LIVE.txt
-            timeout 15 curl -s -X POST -H "Authorization: token ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GH_REPO}/actions/runs/${GH_RUN_ID}/cancel" >/dev/null 2>&1 || true
-            timeout 25 git push -qf origin HEAD:ci-live-status 2>/dev/null || true
-            touch /tmp/stop_unity_log_mirror
-          fi
-          sleep 30
-        done
-        EOF2
-        sed -i 's/^          //' /tmp/mirror_unity_log.sh
-        chmod +x /tmp/mirror_unity_log.sh
-        nohup /tmp/mirror_unity_log.sh > /tmp/mirror_unity_log.out 2>&1 &
-        echo "live mirror v2 started pid $!"
+        set -e
+        chmod +x tools/ci/mirror_unity_log.sh
+        bash -n tools/ci/mirror_unity_log.sh
+        nohup bash tools/ci/mirror_unity_log.sh > /tmp/mirror_unity_log.out 2>&1 &
+        echo "live mirror started with cumulative shader_errors_total, pid $!"
     - name: Merge staged Library cache
       shell: bash
       run: |
@@ -197,6 +138,30 @@ jobs:
           sudo swapon /swapfile
         fi
         free -m || true
+    - name: Materialize fixed Android release keystore (never random debug key)
+      shell: bash
+      env:
+        KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        K_PASS: ${{ secrets.ANDROID_KEY_ALIAS_PASS }}
+      run: |
+        set -e
+        mkdir -p _ci_keys
+        printf '%s' "$KS_B64" | base64 -d > _ci_keys/raft.keystore
+        keytool -list -keystore _ci_keys/raft.keystore -storepass "$KS_PASS" -alias "$K_ALIAS" | head -8
+        python3 - <<'PY'
+        import json, os
+        obj = {
+            "keystorePath": "_ci_keys/raft.keystore",
+            "storePass": os.environ["KS_PASS"],
+            "alias": os.environ["K_ALIAS"],
+            "keyPass": os.environ["K_PASS"],
+        }
+        open("_ci_keys/sign.json", "w").write(json.dumps(obj))
+        print("sign.json written bytes=", os.path.getsize("_ci_keys/sign.json"))
+        PY
+
     - name: Build Android offline full APK (GameCI unity-builder v4)
       timeout-minutes: 150
       uses: game-ci/unity-builder@v4
@@ -244,6 +209,47 @@ jobs:
         manifest = z.read('AndroidManifest.xml')
         print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
         PY
+    - name: Verify fixed APK signature (must match pinned release certificate)
+      if: success()
+      shell: bash
+      env:
+        EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
+      run: |
+        set -e
+        APK="build/Android/RaftOfflineFull.apk"
+        if [ ! -f "$APK" ]; then APK=$(ls -S build/**/*.apk 2>/dev/null | head -1); fi
+        APKSIGNER=""
+        for d in "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/* /usr/local/lib/android/sdk/build-tools/*; do
+          [ -x "$d/apksigner" ] && APKSIGNER="$d/apksigner"
+        done
+        if [ -z "$APKSIGNER" ]; then
+          APKSIGNER=$(find /usr /opt /home -maxdepth 7 -name apksigner -type f 2>/dev/null | head -1 || true)
+        fi
+        CERT_OUT=""
+        if [ -n "$APKSIGNER" ]; then
+          echo "Using apksigner: $APKSIGNER"
+          CERT_OUT=$("$APKSIGNER" verify --print-certs "$APK")
+          echo "$CERT_OUT"
+          GOT=$(echo "$CERT_OUT" | grep -i 'SHA-256 digest' | head -1 | sed 's/.*digest://' | tr -d ': ' | tr 'a-f' 'A-F')
+        else
+          echo "apksigner not found, fallback keytool -printcert -jarfile"
+          CERT_OUT=$(keytool -printcert -jarfile "$APK")
+          echo "$CERT_OUT" | head -20
+          GOT=$(echo "$CERT_OUT" | grep -A1 'SHA256:' | head -1 | sed 's/.*SHA256://' | tr -d ': ' | tr 'a-f' 'A-F')
+        fi
+        EXP=$(echo "$EXPECT_FP" | tr -d ': ' | tr 'a-f' 'A-F')
+        echo "Expected cert SHA256=$EXP"
+        echo "Actual   cert SHA256=$GOT"
+        if [ -z "$GOT" ] || [ "$GOT" != "$EXP" ]; then
+          echo "SIGNATURE VERIFY FAILED: refusing to upload an arbitrarily signed APK"
+          exit 1
+        fi
+        echo "SIGNATURE VERIFY OK: fixed release key"
+
+    - name: Clean temporary signing secrets from workspace
+      if: always()
+      run: rm -rf _ci_keys || true
+
     - name: Upload APK to Release offline-full-apk (success only)
       if: success()
       env:

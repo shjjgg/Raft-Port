@@ -46,10 +46,12 @@ SamplerState sampler__MainTex;
 SamplerState sampler__SecondTex;
 
 float4 _MainTex_Texel_Size;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -183,10 +185,12 @@ SamplerState sampler__DisplacementTex;
 SamplerState sampler__HeightTex;
 
 float4 _Offset;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -301,10 +305,12 @@ SamplerState sampler__DisplacementTex;
 SamplerState sampler__HeightTex;
 
 float4 _Offset;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -417,10 +423,12 @@ Texture2D _MainTex;
 SamplerState sampler__MainTex;
 
 float4 _Offset;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -686,10 +694,12 @@ Texture2D _Texture2;
 SamplerState sampler__Texture1;
 SamplerState sampler__Texture2;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;

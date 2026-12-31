@@ -1,14 +1,15 @@
 import sys, os, re, json, subprocess, shutil, time
 
-sys.path.insert(0, '/tmp')
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import gen_shaders_v3 as G
 import shader_asm as SA
 import translate_all as TA
 
 BACKUP = G.BACKUP
 meta = G.meta
-env = dict(os.environ, LD_LIBRARY_PATH='/home/user/tools/dxc22/lib/x64')
-DXC = '/home/user/tools/dxc22/bin/x64/dxc'
+env = dict(os.environ, LD_LIBRARY_PATH=os.environ.get('RAFT_DXC_LIB_DIR', '/home/user/tools/dxc22/lib/x64'))
+DXC = os.environ.get('RAFT_DXC_BIN', '/home/user/tools/dxc22/bin/x64/dxc')
 
 LM_MAP = {
     'FORWARDBASE': 'ForwardBase', 'FORWARDADD': 'ForwardAdd', 'SHADOWCASTER': 'ShadowCaster',
@@ -19,15 +20,6 @@ LM_MAP = {
 }
 orig_state_block = SA.state_block
 
-
-LM_MAP = {
-    'FORWARDBASE': 'ForwardBase', 'FORWARDADD': 'ForwardAdd', 'SHADOWCASTER': 'ShadowCaster',
-    'DEFERRED': 'Deferred', 'PREPASSBASE': 'PrepassBase', 'PREPASSLIGHT': 'PrepassLight',
-    'META': 'Meta', 'VERTEX': 'Vertex', 'VERTEXLM': 'VertexLM', 'VERTEXLMRGBM': 'VertexLMRGBM',
-    'PREPASSFINAL': 'PrepassFinal', 'SHADOWCOLLECTOR': 'ShadowCollector', 'ALWAYS': 'Always',
-    'MOTIONVECTORS': 'MotionVectors', 'SCRIPTABLE_RENDER_PIPELINE': 'SRPDefaultUnlit',
-}
-orig_state_block = SA.state_block
 
 def strip_comments(text):
     text = re.sub(r'/\*.*?\*/', lambda m: ' ' * len(m.group(0)), text, flags=re.S)
@@ -88,9 +80,26 @@ def clean_state_block(st, light_mode, po=None):
     return "\n".join(lines)
 
 
+TEST_ONLY_UNITY_PRELUDE = "\n".join([
+    "float4 _ProjectionParams;",
+    "float4 _Time;",
+    "float4 _WorldSpaceLightPos0;",
+    "float4 _SinTime;",
+    "float4 unity_CameraWorldClipPlanes[6];",
+    "float4x4 unity_MatrixVP;",
+    "float4x4 unity_ObjectToWorld;",
+    "float4x4 unity_WorldToObject;",
+    "TextureCube unity_SpecCube0;",
+    "TextureCube unity_SpecCube1;",
+    "float4 unity_ShadowSplitSpheres[4];",
+]) + "\n"
+
+
 def validate_code(code):
-    ftmp = '/tmp/v3_check_%d.hlsl' % os.getpid()
-    open(ftmp, 'w').write(code)
+    import tempfile
+    fd, ftmp = tempfile.mkstemp(prefix='v3_check_', suffix='.hlsl')
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        fh.write(TEST_ONLY_UNITY_PRELUDE + code)
     errs_all = []
     for en, prof in (('vert', 'vs_5_0'), ('frag', 'ps_5_0')):
         r = subprocess.run([DXC, '-T', prof, '-E', en, ftmp], env=env, capture_output=True, text=True, timeout=60)

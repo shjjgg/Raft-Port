@@ -95,6 +95,11 @@ namespace RaftPort
 
         Keyboard _vKeyboard;
         Mouse _vMouse;
+        Mouse _uiMouse;
+        int _uiFingerId = -1;
+        Vector2 _uiLastPos = Vector2.zero;
+        Vector2 _uiPrevPos = Vector2.zero;
+        float _uiHoldTimer = 0f;
         readonly HashSet<Key> _vAllKeys = new HashSet<Key>();
         readonly Dictionary<Key, float> _vPulseTimers = new Dictionary<Key, float>();
         readonly List<Key> _vPulseKeysTmp = new List<Key>(64);
@@ -160,7 +165,8 @@ namespace RaftPort
                 LoadLayout();
                 gameObject.AddComponent<TouchSettingsInjector>();
                 try { _vKeyboard = InputSystem.AddDevice<Keyboard>("RaftTouchKeyboard"); } catch { }
-                try { _vMouse = InputSystem.AddDevice<Mouse>("RaftTouchMouse"); } catch { }
+                // Do NOT create a second always-idle Mouse device here; its default (0,0) state events hijack Pointer.current.
+                // UI touch mouse is maintained solely by FeedUiPointer() in LateUpdate with real finger coordinates.
                 _playRoot.SetActive(false);
                 PortLog.Info("TOUCH_UI_V5 init buttons=" + _btns.Count);
             }
@@ -861,6 +867,91 @@ namespace RaftPort
             {
                 Debug.LogWarning("[TouchUI] Update err: " + e.Message);
             }
+        }
+
+        void LateUpdate()
+        {
+            if (Application.platform != RuntimePlatform.Android) return;
+            try { FeedUiPointer(); } catch { }
+        }
+
+        bool IsOverlayOwnedFinger(int fid)
+        {
+            if (fid < 0) return false;
+            if (_joyFinger == fid) return true;
+            for (int i = 0; i < _btns.Count; i++)
+            {
+                var b = _btns[i];
+                if (b != null && b.fingerId == fid) return true;
+            }
+            return false;
+        }
+
+        void FeedUiPointer()
+        {
+            // CustomInputConfig uses InputSystemUIInputModule + PlayerInput (activeInputHandler=Both, simulateMouseWithTouches toggled false).
+            // Drive ONE Mouse device with real finger position + guaranteed multi-frame left-button press so UI bindings
+            // (<Mouse>/leftButton, <Pointer>/press, <Pointer>/position) always receive accurate touch clicks.
+            if (_uiMouse == null || !_uiMouse.added)
+            {
+                try { _uiMouse = InputSystem.AddDevice<Mouse>("RaftUiPointerMouse"); } catch { _uiMouse = null; return; }
+                _uiFingerId = -1;
+            }
+
+            bool inGame = IsInGameWorld();
+            bool menuOpen = inGame && IsMenuOpen();
+
+            bool fingerAlive = false;
+            Vector2 fingerPos = _uiLastPos;
+            if (_uiFingerId >= 0)
+            {
+                for (int i = 0; i < Input.touchCount; i++)
+                {
+                    Touch t = Input.GetTouch(i);
+                    if (t.fingerId != _uiFingerId) continue;
+                    if (t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled && !IsOverlayOwnedFinger(t.fingerId))
+                    {
+                        fingerAlive = true;
+                        if (t.position.sqrMagnitude > 1f) fingerPos = t.position;
+                    }
+                    break;
+                }
+                if (!fingerAlive) _uiFingerId = -1;
+            }
+            if (_uiFingerId < 0)
+            {
+                for (int i = 0; i < Input.touchCount; i++)
+                {
+                    Touch t = Input.GetTouch(i);
+                    if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) continue;
+                    if (IsOverlayOwnedFinger(t.fingerId)) continue;
+                    _uiFingerId = t.fingerId;
+                    fingerAlive = true;
+                    if (t.position.sqrMagnitude > 1f) fingerPos = t.position;
+                    break;
+                }
+            }
+
+            bool press = false;
+            if (fingerAlive && !_editMode)
+            {
+                press = !inGame || menuOpen;
+                if (press) _uiHoldTimer = 0.08f;
+            }
+            else if (_uiHoldTimer > 0f)
+            {
+                _uiHoldTimer -= Time.unscaledDeltaTime;
+                press = _uiHoldTimer > 0f;
+            }
+
+            Vector2 delta = fingerPos - _uiPrevPos;
+            _uiPrevPos = fingerPos;
+            _uiLastPos = fingerPos;
+
+            var st = new MouseState { position = fingerPos, delta = delta };
+            st = st.WithButton(MouseButton.Left, press);
+            st = st.WithButton(MouseButton.Right, false);
+            InputState.Change(_uiMouse, st);
         }
 
         void UpdateStaticJoyVJump(bool menuOpen)

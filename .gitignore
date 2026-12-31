@@ -36,3 +36,7 @@ Thumbs.db
 .idea/
 .vscode/
 __pycache__/
+
+# Local staged CI caches and reverse-engineering scratch
+_ci_cache/
+_ci_keys/

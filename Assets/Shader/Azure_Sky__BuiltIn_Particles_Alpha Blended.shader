@@ -42,10 +42,12 @@ SamplerState sampler__MainTex;
 
 float4 _TintColor;
 float4 _MainTex_ST;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -86,7 +88,6 @@ float4 _Azure_HeightFogStart;
 float4 _Azure_HeightFogEnd;
 float4 _Azure_HeightFogDensity;
 float4x4 _Azure_UpMatrix;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;

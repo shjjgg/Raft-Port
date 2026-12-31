@@ -39,7 +39,7 @@ Texture2D _MainTex;
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -58,10 +58,12 @@ float4 unity_SHBb;
 float4 unity_SHC;
 float4 unity_OcclusionMaskSelector;
 float4 unity_ProbesOcclusion;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -102,7 +104,6 @@ float4 _Azure_MieColor;
 float4 _Azure_MoonColor;
 float4 _Azure_MoonBrightColor;
 float4x4 _Azure_UpMatrix;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -113,7 +114,7 @@ VS_OUT vert(VS_IN i)
 {
 float4 cb0[64];
 cb0[0] = _WorldSpaceLightPos0;
-cb0[1] = _LightPositionRange;
+cb0[1] = _LightPositionRangeLocal;
 cb0[2] = _LightProjectionParams;
 cb0[3] = unity_4LightPosX0;
 cb0[4] = unity_4LightPosY0;

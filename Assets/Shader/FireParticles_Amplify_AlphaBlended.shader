@@ -52,10 +52,12 @@ Texture2D _MainTexture;
 SamplerState sampler__MainTex;
 SamplerState sampler__MainTexture;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -74,7 +76,6 @@ float4 _AlphaMultiplier;
 float4 _TransitionDistance;
 float4 _Falloff;
 float4 _OpacityClamp;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;

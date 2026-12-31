@@ -49,7 +49,6 @@ Texture2D _BumpMap;
 Texture2D _Gloss;
 Texture2D _MainTex;
 Texture2D _SSS_Mask;
-TextureCube unity_SpecCube1;
 
 SamplerState sampler__BumpMap;
 SamplerState sampler__Gloss;
@@ -58,11 +57,12 @@ SamplerState sampler__SSS_Mask;
 SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
 
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -80,12 +80,11 @@ float4 _Gloss_Multiplyer;
 float4 _SSS_color;
 float4 _SSS_Mask_ST;
 float4 _SSS_Amount;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
 float4 unity_SpecCube0_BoxMax;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -162,7 +161,7 @@ cb0[11] = float4(_SSS_Amount.x, 0.0, 0.0, 0.0);
 
 float4 cb1[5];
 cb1[0] = _WorldSpaceLightPos0;
-cb1[1] = _LightPositionRange;
+cb1[1] = _LightPositionRangeLocal;
 cb1[2] = _LightProjectionParams;
 cb1[3] = unity_4LightPosX0;
 cb1[4] = unity_4LightPosY0;
@@ -413,11 +412,12 @@ SamplerState sampler__MainTex;
 SamplerState sampler__SSS_Mask;
 
 float4x4 unity_WorldToLight;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -435,7 +435,6 @@ float4 _Gloss_Multiplyer;
 float4 _SSS_color;
 float4 _SSS_Mask_ST;
 float4 _SSS_Amount;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;

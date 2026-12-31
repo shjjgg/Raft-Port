@@ -56,7 +56,6 @@ SamplerState sampler__WaterColorTex;
 SamplerState sampler__WaterlessDepthTexture;
 
 float4x4 UNITY_MATRIX_VP_INVERSE;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -311,7 +310,6 @@ SamplerState sampler__WaterColorTex;
 SamplerState sampler__WaterlessDepthTexture;
 
 float4x4 UNITY_MATRIX_VP_INVERSE;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;

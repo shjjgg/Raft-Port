@@ -70,14 +70,15 @@ SamplerState sampler__EmissionMap;
 SamplerState sampler__MainTex;
 SamplerState sampler__NormalsCopy;
 
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -94,12 +95,11 @@ float4 _EmissionColor;
 float4 _NormalScale;
 float4 _BlendNormals;
 float4 _ClipNormals;
-float4x4 unity_WorldToObject;
 float4x4 unity_CameraProjection;
 float4x4 unity_CameraInvProjection;
 float4x4 unity_WorldToCamera;
 float4x4 unity_CameraToWorld;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -229,7 +229,7 @@ cb2[21] = float4(unity_CameraToWorld[0][3], unity_CameraToWorld[1][3], unity_Cam
 
 float4 cb3[46];
 cb3[0] = _WorldSpaceLightPos0;
-cb3[1] = _LightPositionRange;
+cb3[1] = _LightPositionRangeLocal;
 cb3[2] = _LightProjectionParams;
 cb3[3] = unity_4LightPosX0;
 cb3[4] = unity_4LightPosY0;
@@ -415,14 +415,14 @@ SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 SamplerState sampler__NormalsCopy;
 
-float4x4 unity_WorldToObject;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -734,14 +734,15 @@ SamplerState sampler__MainTex;
 SamplerState sampler__NormalsCopy;
 SamplerState sampler__SpecularMap;
 
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -757,7 +758,6 @@ float4 _NotInstancedUV;
 float4 _ClipNormals;
 float4 _BlendNormals;
 float4 _Smoothness;
-float4x4 unity_WorldToObject;
 float4x4 unity_CameraProjection;
 float4x4 unity_CameraInvProjection;
 float4x4 unity_WorldToCamera;
@@ -994,14 +994,15 @@ SamplerState sampler__NormalsCopy;
 SamplerState sampler__SpecularCopy;
 SamplerState sampler__SpecularMap;
 
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -1019,12 +1020,11 @@ float4 _NormalScale;
 float4 _Smoothness;
 float4 _BlendNormals;
 float4 _ClipNormals;
-float4x4 unity_WorldToObject;
 float4x4 unity_CameraProjection;
 float4x4 unity_CameraInvProjection;
 float4x4 unity_WorldToCamera;
 float4x4 unity_CameraToWorld;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -1154,7 +1154,7 @@ cb2[21] = float4(unity_CameraToWorld[0][3], unity_CameraToWorld[1][3], unity_Cam
 
 float4 cb3[46];
 cb3[0] = _WorldSpaceLightPos0;
-cb3[1] = _LightPositionRange;
+cb3[1] = _LightPositionRangeLocal;
 cb3[2] = _LightProjectionParams;
 cb3[3] = unity_4LightPosX0;
 cb3[4] = unity_4LightPosY0;

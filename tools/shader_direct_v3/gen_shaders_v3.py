@@ -1,16 +1,24 @@
 import sys, os, re, json, struct, subprocess, shutil, time
 
-sys.path.insert(0, '/tmp')
-sys.path.insert(0, '/home/user/RaftPort/tools/shader_direct')
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+for _p in (HERE, os.path.join(REPO_ROOT, 'tools', 'shader_direct')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import shader_asm as SA
 import extract_dxbc as EX
 import translate_all as TA
 import parse_pbi as P
 
-OUT_DIR = '/home/user/RaftPort/Assets/Shader'
-BACKUP = '/tmp/shader_backup_before_v2'
-WORK = '/tmp/raft_dxbc_jobs'
-meta = json.load(open(WORK + '/meta.json'))['shaders']
+OUT_DIR = os.environ.get('RAFT_SHADER_OUT_DIR', os.path.join(REPO_ROOT, 'Assets', 'Shader'))
+BACKUP = os.environ.get('RAFT_SHADER_BACKUP_DIR', '/tmp/shader_backup_before_v2')
+WORK = os.environ.get('RAFT_SHADER_WORK', '/tmp/raft_dxbc_jobs')
+_meta_path = os.path.join(WORK, 'meta.json')
+if os.path.exists(_meta_path):
+    with open(_meta_path, encoding='utf-8') as _mf:
+        meta = json.load(_mf)['shaders']
+else:
+    meta = []
 t0 = time.time()
 
 
@@ -19,7 +27,7 @@ def is_ident(s):
 
 
 # ---------------- shader file assignment (identical to write_all_shaders.py) ----------------
-all_files = sorted(f for f in os.listdir(BACKUP) if f.endswith('.shader'))
+all_files = sorted(f for f in os.listdir(BACKUP) if f.endswith('.shader')) if os.path.isdir(BACKUP) else []
 by_name = {}
 for sh in meta:
     by_name.setdefault(sh['name'], []).append(sh)
@@ -41,16 +49,21 @@ for nm, shs in by_name.items():
 
 import pickle
 try:
-    _raw_bl = pickle.load(open('/tmp/builtin_cginc_layouts.pkl', 'rb'))
+    _pk_p = os.path.join(HERE, 'builtin_cginc_layouts.pkl')
+    if not os.path.exists(_pk_p):
+        _pk_p = '/tmp/builtin_cginc_layouts.pkl'
+    with open(_pk_p, 'rb') as _pkf:
+        _raw_bl = pickle.load(_pkf)
 except Exception:
     _raw_bl = {}
 BUILTIN_LAYOUTS = {k: v for k, v in _raw_bl.items() if k and k != '$Globals'}
 
 wanted_names = set(sh['name'] for sh in file_to_sh_final.values())
 parsed_by_name = {}
-for name, d in EX.iter_shaders():
-    if name in wanted_names and name not in parsed_by_name:
-        parsed_by_name[name] = d
+if not isinstance(wanted_names, (set, frozenset, list)) or len(wanted_names) > 0:
+    for name, d in EX.iter_shaders():
+        if name in wanted_names and name not in parsed_by_name:
+            parsed_by_name[name] = d
 print('loaded parsed shaders: %d/%d in %.1fs' % (len(parsed_by_name), len(wanted_names), time.time() - t0), flush=True)
 
 
@@ -227,6 +240,27 @@ def merge_variant_cb_info(pr, p, chunks, pbi):
 
 # ---------------- code emission ----------------
 TEXTURE_KIND_BY_CODE = {2: 'Texture2D', 3: 'Texture2DArray', 4: 'Texture2D', 5: 'Texture2DArray', 6: 'Texture3D', 8: 'TextureCube', 10: 'Texture2DArray'}
+
+# Variables Unity's shader prelude injects automatically on relevant backends (must not be redeclared).
+UNITY_BUILTIN_GLOBALS = frozenset({
+    '_ProjectionParams',
+    '_Time',
+    '_WorldSpaceLightPos0',
+    'unity_CameraWorldClipPlanes',
+    'unity_MatrixVP',
+    'unity_ObjectToWorld',
+    'unity_SpecCube0',
+    'unity_SpecCube1',
+    'unity_WorldToObject',
+    '_SinTime',
+})
+# Per-name HLSL #if conditions for built-ins that Unity injects only on specific backends / variants.
+BUILTIN_GUARD_CONDITIONS = {
+    'glstate_lightmodel_ambient': '!defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)',
+    'glstate_matrix_projection': '!defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)',
+    'unity_AmbientSky': '!defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)',
+    'unity_ShadowSplitSpheres': 'defined(SHADER_API_GLCORE) || defined(SHADER_API_GL)',
+}
 
 
 def parse_prop_dims(props_block):
@@ -439,11 +473,11 @@ def stage_info(hlsl_text, tmap, cb_defs, slot_cb, prop_dims):
         prop = entry[0] if entry else None
         tcode = entry[1] if entry and len(entry) > 1 else 4
         if prop and is_ident(prop):
-            kind = prop_dims.get(prop) or TEXTURE_KIND_BY_CODE.get(tcode, 'Texture2D')
+            kind = ttypes.get('t%d' % slot) or TEXTURE_KIND_BY_CODE.get(tcode, 'Texture2D')
             tex_decl[prop] = kind
         else:
             prop = '_UnmappedTex%d' % slot
-            tex_decl[prop] = 'Texture2D'
+            tex_decl[prop] = ttypes.get('t%d' % slot, 'Texture2D')
         tex_map_slot[slot] = prop
 
     def repl_tex_method(m):
@@ -461,10 +495,14 @@ def stage_info(hlsl_text, tmap, cb_defs, slot_cb, prop_dims):
         prop = tex_map_slot.get(slot)
         if prop is None:
             entry = tmap.get(slot) if tmap else None
+            if entry is None and tmap:
+                entry = tmap.get(str(slot))
             nm2 = entry[0] if entry and is_ident(entry[0]) else '_UnmappedTex%d' % slot
             prop = nm2
-            tex_decl[prop] = prop_dims.get(prop, 'Texture2D')
             tex_map_slot[slot] = prop
+        tcode_l = entry[1] if entry and len(entry) > 1 else 4
+        # setdefault: NEVER downgrade an already-determined TextureCube/Texture3D back to Texture2D
+        tex_decl.setdefault(prop, ttypes.get('t%d' % slot) or TEXTURE_KIND_BY_CODE.get(tcode_l, 'Texture2D'))
         body = re.sub(r'(?<![.\w])t%d\b' % slot, prop, body)
 
     cb_inits = []
@@ -604,7 +642,7 @@ def assemble_pair_clean(text_vs, text_ps, vs_tmap, ps_tmap, vs_cbinfo, ps_cbinfo
     tex_lines, seen_tex = [], set()
     for info in (vs, ps):
         for nm, kind in sorted(info['tex_decl'].items()):
-            if nm not in seen_tex:
+            if nm not in seen_tex and nm not in UNITY_BUILTIN_GLOBALS:
                 seen_tex.add(nm)
                 tex_lines.append('%s %s;' % (kind, nm))
     if tex_lines:
@@ -624,8 +662,21 @@ def assemble_pair_clean(text_vs, text_ps, vs_tmap, ps_tmap, vs_cbinfo, ps_cbinfo
     if samp_lines:
         parts.append('\n'.join(samp_lines))
     pdecls = collect_param_decls([vs, ps])
-    if pdecls:
-        parts.append('\n'.join(pdecls))
+    pdecl_out = []
+    for _pl in pdecls:
+        _m = re.match(r'^\w+\s+(\w+)\b', _pl.strip())
+        _nm = _m.group(1) if _m else None
+        if _nm in UNITY_BUILTIN_GLOBALS:
+            continue
+        guard = BUILTIN_GUARD_CONDITIONS.get(_nm)
+        if guard is not None:
+            pdecl_out.append('#if ' + guard)
+            pdecl_out.append(_pl)
+            pdecl_out.append('#endif')
+        else:
+            pdecl_out.append(_pl)
+    if pdecl_out:
+        parts.append('\n'.join(pdecl_out))
     ca, s_ca = [], set()
     for x in vs['const_arrs'] + ps['const_arrs']:
         if x not in s_ca:

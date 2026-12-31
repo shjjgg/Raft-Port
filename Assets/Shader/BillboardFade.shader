@@ -48,7 +48,6 @@ struct VS_OUT
 Texture2D _CameraDepthTexture;
 Texture2D _Diffuse;
 Texture3D unity_ProbeVolumeSH;
-TextureCube unity_SpecCube1;
 
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__Diffuse;
@@ -57,15 +56,15 @@ SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
 
 float4 _texcoord_ST;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -89,7 +88,7 @@ float4 unity_SpecCube1_ProbePosition;
 float4 unity_SpecCube1_HDR;
 float4 _ScreenParams;
 float4 _ZBufferParams;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -261,7 +260,7 @@ cb3[7] = _ZBufferParams;
 
 float4 cb4[7];
 cb4[0] = _WorldSpaceLightPos0;
-cb4[1] = _LightPositionRange;
+cb4[1] = _LightPositionRangeLocal;
 cb4[2] = _LightProjectionParams;
 cb4[3] = unity_4LightPosX0;
 cb4[4] = unity_4LightPosY0;
@@ -476,17 +475,17 @@ SamplerState sampler_unity_ProbeVolumeSH;
 
 float4x4 unity_WorldToLight;
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4 _ScreenParams;
 float4 _ZBufferParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -500,7 +499,7 @@ float4 _Color;
 float4 _Diffuse_ST;
 float4 _DepthFade;
 float4 _Transparency;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -613,7 +612,7 @@ cb0[11] = float4(_DepthFade.x, _Transparency.x, 0.0, 0.0);
 
 float4 cb1[8];
 cb1[0] = _WorldSpaceLightPos0;
-cb1[1] = _LightPositionRange;
+cb1[1] = _LightPositionRangeLocal;
 cb1[2] = _LightProjectionParams;
 cb1[3] = unity_4LightPosX0;
 cb1[4] = unity_4LightPosY0;

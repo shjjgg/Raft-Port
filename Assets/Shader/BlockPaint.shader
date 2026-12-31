@@ -80,7 +80,6 @@ Texture2D _MetallicRPaintMaskGSmoothnessA;
 Texture2D _Normal;
 Texture2DArray _PatternArray;
 Texture3D unity_ProbeVolumeSH;
-TextureCube unity_SpecCube1;
 
 SamplerState sampler__Diffuse;
 SamplerState sampler__Emission;
@@ -99,13 +98,14 @@ float4 _ZMultiplier;
 float4 _GreenChannelMultiply;
 float4 _RedChannelMultiply;
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -127,7 +127,6 @@ float4 _EmissionMultiplier;
 float4 _Cutoff;
 float4 unity_ProbeVolumeParams;
 float4x4 unity_ProbeVolumeWorldToObject;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -140,7 +139,7 @@ float4 unity_SpecCube0_HDR;
 float4 unity_SpecCube1_BoxMax;
 float4 unity_SpecCube1_BoxMin;
 float4 unity_SpecCube1_ProbePosition;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -340,7 +339,7 @@ cb5[6] = unity_SpecCube1_ProbePosition;
 
 float4 cb6[8];
 cb6[0] = _WorldSpaceLightPos0;
-cb6[1] = _LightPositionRange;
+cb6[1] = _LightPositionRangeLocal;
 cb6[2] = _LightProjectionParams;
 cb6[3] = unity_4LightPosX0;
 cb6[4] = unity_4LightPosY0;
@@ -766,13 +765,14 @@ float4 _ZMultiplier;
 float4 _GreenChannelMultiply;
 float4 _RedChannelMultiply;
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -781,7 +781,6 @@ float4x4 glstate_matrix_projection;
 #endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -796,7 +795,7 @@ float4 _PaintMaskOverride;
 float4 _Cutoff;
 float4 unity_ProbeVolumeParams;
 float4x4 unity_ProbeVolumeWorldToObject;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -995,7 +994,7 @@ cb4[6] = _ScreenParams;
 
 float4 cb5[8];
 cb5[0] = _WorldSpaceLightPos0;
-cb5[1] = _LightPositionRange;
+cb5[1] = _LightPositionRangeLocal;
 cb5[2] = _LightProjectionParams;
 cb5[3] = unity_4LightPosX0;
 cb5[4] = unity_4LightPosY0;
@@ -1339,13 +1338,14 @@ float4 _ZMultiplier;
 float4 _GreenChannelMultiply;
 float4 _RedChannelMultiply;
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -1369,7 +1369,6 @@ float4 _Side2_Base;
 float4 _Side2_Pattern;
 float4 _Side1_Base;
 float4 _BuildingEmission;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -1761,24 +1760,28 @@ float4 _YMultiplier;
 float4 _ZMultiplier;
 float4 _GreenChannelMultiply;
 float4 _RedChannelMultiply;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
 #if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
 #endif
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
 float4 unity_4LightPosZ0;
 float4 unity_4LightAtten0;
 float4 unity_LightColor[8];
+#if defined(SHADER_API_GLCORE) || defined(SHADER_API_GL)
 float4 unity_ShadowSplitSpheres[4];
+#endif
 float4 unity_ShadowSplitSqRadii;
 float4 unity_LightShadowBias;
 float4 _LightSplitsNear;
@@ -1815,7 +1818,7 @@ cb3[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0]
 
 float4 cb4[10];
 cb4[0] = _WorldSpaceLightPos0;
-cb4[1] = _LightPositionRange;
+cb4[1] = _LightPositionRangeLocal;
 cb4[2] = _LightProjectionParams;
 cb4[3] = unity_4LightPosX0;
 cb4[4] = unity_4LightPosY0;

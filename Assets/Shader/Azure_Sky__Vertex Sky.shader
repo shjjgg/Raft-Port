@@ -67,11 +67,12 @@ float4x4 _Azure_StarMatrix;
 float4x4 _Azure_NoiseMatrix;
 float4x4 _Azure_RelativeSunMatrix;
 float4x4 _Azure_UpMatrix;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;

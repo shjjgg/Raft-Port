@@ -50,11 +50,12 @@ SamplerState sampler__TextureSample0;
 SamplerState sampler_unity_ProbeVolumeSH;
 
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -66,7 +67,7 @@ float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _TextureSample0_ST;
 float4 _Color;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -196,7 +197,7 @@ cb1[46] = float4(0.0, 0.0, 0.0, 0.0);
 
 float4 cb2[7];
 cb2[0] = _WorldSpaceLightPos0;
-cb2[1] = _LightPositionRange;
+cb2[1] = _LightPositionRangeLocal;
 cb2[2] = _LightProjectionParams;
 cb2[3] = unity_4LightPosX0;
 cb2[4] = unity_4LightPosY0;
@@ -285,11 +286,12 @@ SamplerState sampler_unity_ProbeVolumeSH;
 
 float4x4 unity_WorldToLight;
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -301,7 +303,7 @@ float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _TextureSample0_ST;
 float4 _Color;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -440,7 +442,7 @@ cb1[46] = float4(0.0, 0.0, 0.0, 0.0);
 
 float4 cb2[7];
 cb2[0] = _WorldSpaceLightPos0;
-cb2[1] = _LightPositionRange;
+cb2[1] = _LightPositionRangeLocal;
 cb2[2] = _LightProjectionParams;
 cb2[3] = unity_4LightPosX0;
 cb2[4] = unity_4LightPosY0;

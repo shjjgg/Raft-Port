@@ -50,7 +50,6 @@ Texture2D _Diffuse;
 Texture2D _Normal;
 Texture2D _SmoothnessA;
 Texture3D unity_ProbeVolumeSH;
-TextureCube unity_SpecCube1;
 
 SamplerState sampler__Diffuse;
 SamplerState sampler__Normal;
@@ -60,13 +59,14 @@ SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
 
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -84,13 +84,12 @@ float4 unity_SpecCube0_BoxMin;
 float4 unity_SpecCube0_ProbePosition;
 float4 unity_SpecCube0_HDR;
 float4 unity_SpecCube1_BoxMax;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4 _ScreenParams;
 float4 _ZBufferParams;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -245,7 +244,7 @@ cb3[7] = _ZBufferParams;
 
 float4 cb4[7];
 cb4[0] = _WorldSpaceLightPos0;
-cb4[1] = _LightPositionRange;
+cb4[1] = _LightPositionRangeLocal;
 cb4[2] = _LightProjectionParams;
 cb4[3] = unity_4LightPosX0;
 cb4[4] = unity_4LightPosY0;
@@ -504,13 +503,14 @@ SamplerState sampler_unity_ProbeVolumeSH;
 
 float4x4 unity_WorldToLight;
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -525,7 +525,7 @@ float4 _Diffuse_ST;
 float4 _SmoothnessA_ST;
 float4 unity_ProbeVolumeParams;
 float4x4 unity_ProbeVolumeWorldToObject;
-float4 _LightPositionRange;
+float4 _LightPositionRangeLocal;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;
 float4 unity_4LightPosY0;
@@ -543,7 +543,6 @@ float4 unity_SHBg;
 float4 unity_SHBb;
 float4 unity_SHC;
 float4 unity_OcclusionMaskSelector;
-float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
@@ -648,7 +647,7 @@ cb1[4] = float4(unity_ProbeVolumeWorldToObject[0][3], unity_ProbeVolumeWorldToOb
 
 float4 cb2[47];
 cb2[0] = _WorldSpaceLightPos0;
-cb2[1] = _LightPositionRange;
+cb2[1] = _LightPositionRangeLocal;
 cb2[2] = _LightProjectionParams;
 cb2[3] = unity_4LightPosX0;
 cb2[4] = unity_4LightPosY0;
@@ -888,13 +887,14 @@ SamplerState sampler__Normal;
 SamplerState sampler__SmoothnessA;
 
 float4 _texcoord_ST;
-float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
@@ -1056,14 +1056,17 @@ struct VS_OUT
 	float3 texcoord1 : TEXCOORD1;
 };
 
+#if defined(SHADER_API_GLCORE) || defined(SHADER_API_GL)
 float4 unity_ShadowSplitSpheres[4];
+#endif
 float4 unity_ShadowSplitSqRadii;
 float4 unity_LightShadowBias;
-float4x4 unity_WorldToObject;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
 float4 glstate_lightmodel_ambient;
 #endif
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 unity_AmbientSky;
+#endif
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;

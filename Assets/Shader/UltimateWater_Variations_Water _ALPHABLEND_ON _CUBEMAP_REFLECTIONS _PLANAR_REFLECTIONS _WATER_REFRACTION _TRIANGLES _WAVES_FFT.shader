@@ -138,7 +138,6 @@ SamplerState sampler__SubtractiveMask;
 SamplerState sampler__WaterlessDepthTexture;
 SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
-TextureCube unity_SpecCube1;
 struct VS_OUT
 {
 	float4 sv_position : SV_Position;
@@ -487,7 +486,6 @@ SamplerState sampler__SubtractiveMask;
 SamplerState sampler__WaterlessDepthTexture;
 SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
-TextureCube unity_SpecCube1;
 struct VS_OUT
 {
 	float4 sv_position : SV_Position;
