@@ -210,9 +210,16 @@ namespace RaftPort.EditorTools
             int nonNull = 0;
             try
             {
-                var ls = PlayerSettings.SplashScreen.logos;
-                if (ls != null)
-                    foreach (var l in ls) if (l.texture != null) nonNull++;
+                var soCheck = new SerializedObject(all[0]);
+                var lgArr = soCheck.FindProperty("m_SplashScreenLogos");
+                if (lgArr != null && lgArr.isArray)
+                {
+                    for (int i = 0; i < lgArr.arraySize; i++)
+                    {
+                        var lp = lgArr.GetArrayElementAtIndex(i).FindPropertyRelative("logo");
+                        if (lp != null && lp.objectReferenceValue is Texture2D) nonNull++;
+                    }
+                }
             }
             catch (Exception ex) { Debug.LogWarning("[OfflineFull] Splash readback warning: " + ex.Message); }
 
