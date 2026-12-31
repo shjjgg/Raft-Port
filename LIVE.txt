@@ -1,24 +1,11 @@
-updated_utc: 2026-12-31T16:47:27Z
-runner_host_utc_epoch: 1798735647
+updated_utc: 2026-12-31T16:47:58Z
+runner_host_utc_epoch: 1798735678
 container_id: 2ce09b851ee9
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #52 __libc_start_main
- #53 _start
-
-Destroy may not be called from edit mode! Use DestroyImmediate instead.
-Destroying an object in edit mode destroys it permanently.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 Scripting::DestroyObjectFromScripting(PPtr<Object>, float, ScriptingExceptionPtr*)
- #3 Object_CUSTOM_Destroy(ScriptingBackendNativeObjectPtrOpaque*, float)
- #4  (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Object:Destroy (UnityEngine.Object,single)
- #5 mono_get_runtime_build_info
- #6 mono_runtime_invoke
- #7 mono_runtime_invoke
  #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
  #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
  #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
@@ -65,3 +52,16 @@ Destroying an object in edit mode destroys it permanently.
  #51 __libc_init_first
  #52 __libc_start_main
  #53 _start
+
+Unloading 1277 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+[Licensing::Client] Successfully resolved entitlement details
+Loaded scene 'Assets/_Scenes/Landmarks/50#Landmark_Tangaroa#.unity'
+	Deserialize:            12226.333 ms
+	Integration:            1785.905 ms
+	Integration of assets:  4597.581 ms
+	Thread Wait Time:       -6.293 ms
+	Total Operation Time:   18603.525 ms
+Unloading 1386 unused Assets / (125.7 MB). Loaded Objects now: 282375.
+Memory consumption went from 1.58 GB to 1.46 GB.
+Total: 236.395614 ms (FindLiveObjects: 29.326617 ms CreateObjectMapping: 2.403920 ms MarkObjects: 197.831416 ms  DeleteObjects: 6.832230 ms)
