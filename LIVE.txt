@@ -1,67 +1,67 @@
-updated_utc: 2026-12-31T11:46:59Z
-runner_host_utc_epoch: 1798717619
+updated_utc: 2026-12-31T11:47:32Z
+runner_host_utc_epoch: 1798717652
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 27G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #30 Application::ParseARGVCommands()
- #31 Application::FinishLoadingProject()
- #32 InitializeUnity(void*)
- #33 g_main_context_check
- #34 g_main_context_dispatch
- #35 g_io_channel_new_file
- #36 g_main_loop_run
- #37 gtk_main
- #38 main
- #39 __libc_init_first
- #40 __libc_start_main
- #41 _start
+	Integration:            20.550 ms
+	Integration of assets:  0.014 ms
+	Thread Wait Time:       0.018 ms
+	Total Operation Time:   28.505 ms
+Unloading 21057 unused Assets / (62.0 MB). Loaded Objects now: 27640.
+Memory consumption went from 0.96 GB to 0.90 GB.
+Total: 47.018432 ms (FindLiveObjects: 3.123107 ms CreateObjectMapping: 2.138369 ms MarkObjects: 14.557791 ms  DeleteObjects: 27.198534 ms)
 
-Registering precompiled user dll's ...
-Registered in 0.008691 seconds.
-Asset Pipeline Refresh: Total: 0.339 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-	Summary:
-		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=338 ms
-		Asset DB Callback time: managed=0 ms, native=0 ms
-		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
-		Project Asset Count: scripts=2815, non-scripts=16024
-		Asset File Changes: new=0, changed=0, moved=0, deleted=0
-		Scan Filter Count: 1
-	InvokeBeforeRefreshCallbacks: 0.002ms
-	ApplyChangesToAssetFolders: 0.076ms
-	Scan: 191.054ms
-	OnSourceAssetsModified: 0.000ms
-	InitializeImportedAssetsSnapshot: 4.132ms
-	GetAllGuidsForCategorization: 1.208ms
-	CategorizeAssets: 106.599ms
-	ImportOutOfDateAssets: 6.309ms (1.600ms without children)
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.009ms
-		InitializingProgressBar: 0.000ms
-		PostProcessAllAssetNotificationsAddChangedAssets: 1.028ms
-		OnDemandSchedulerStart: 0.671ms
-	ReloadSourceAssets: 0.633ms
-	UnloadImportedAssets: 0.616ms
-	GatherAllCurrentPrimaryArtifactRevisions: 0.536ms
-	UnloadStreamsBegin: 0.064ms
-	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.619ms
-	GetLoadedSourceAssetsSnapshot: 0.288ms
-	PersistCurrentRevisions: 0.573ms
-	UnloadStreamsEnd: 0.046ms
-	Untracked: 26.072ms
-Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
-Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-Unloading 2577 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft.unity'
+Unloading 15 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-	Deserialize:            2999.200 ms
-	Integration:            262.723 ms
-	Integration of assets:  8469.590 ms
-	Thread Wait Time:       -2.104 ms
-	Total Operation Time:   11729.408 ms
-Unloading 94 unused Assets / (0.7 MB). Loaded Objects now: 60170.
-Memory consumption went from 477.9 MB to 477.2 MB.
-Total: 32.796267 ms (FindLiveObjects: 4.854256 ms CreateObjectMapping: 1.797173 ms MarkObjects: 25.655104 ms  DeleteObjects: 0.488862 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft.unity'
+	Deserialize:            3.580 ms
+	Integration:            14.872 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.020 ms
+	Total Operation Time:   18.476 ms
+Unloading 7 unused Assets / (25.0 KB). Loaded Objects now: 27621.
+Memory consumption went from 0.50 GB to 0.50 GB.
+Total: 19.628407 ms (FindLiveObjects: 2.310892 ms CreateObjectMapping: 1.110172 ms MarkObjects: 16.106687 ms  DeleteObjects: 0.097943 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft.unity'
+	Deserialize:            4.306 ms
+	Integration:            12.104 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.013 ms
+	Total Operation Time:   16.427 ms
+Unloading 4 unused Assets / (4.3 KB). Loaded Objects now: 27724.
+Memory consumption went from 0.50 GB to 0.50 GB.
+Total: 18.311343 ms (FindLiveObjects: 2.084449 ms CreateObjectMapping: 1.113457 ms MarkObjects: 15.056290 ms  DeleteObjects: 0.056275 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft.unity'
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft.unity'
+	Deserialize:            3.035 ms
+	Integration:            8.296 ms
+	Integration of assets:  0.003 ms
+	Thread Wait Time:       0.041 ms
+	Total Operation Time:   11.375 ms
+Unloading 6 unused Assets / (5.1 KB). Loaded Objects now: 27614.
+Memory consumption went from 0.50 GB to 0.50 GB.
+Total: 17.769763 ms (FindLiveObjects: 1.756537 ms CreateObjectMapping: 0.776889 ms MarkObjects: 15.152009 ms  DeleteObjects: 0.083576 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower.unity'
+Unloading 95 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower.unity'
+	Deserialize:            401.306 ms
+	Integration:            1029.328 ms
+	Integration of assets:  5913.462 ms
+	Thread Wait Time:       0.543 ms
+	Total Operation Time:   7344.639 ms
+Unloading 14 unused Assets / (7.5 KB). Loaded Objects now: 51349.
+Memory consumption went from 0.70 GB to 0.70 GB.
+Total: 47.847347 ms (FindLiveObjects: 23.854565 ms CreateObjectMapping: 2.044955 ms MarkObjects: 21.492939 ms  DeleteObjects: 0.453767 ms)
