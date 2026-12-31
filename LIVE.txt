@@ -1,9 +1,12 @@
-updated_utc: 2026-12-31T17:40:25Z
-runner_host_utc_epoch: 1798738825
-container_id: b2a836d19e23
+updated_utc: 2026-12-31T18:34:29Z
+runner_host_utc_epoch: 1798742069
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 30G
+shader_errors_total: 0
+oom_killed_total: 0
+last_compiling_shader: 
+library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Error response from daemon: can not get logs from container which is dead or marked for removal
+
