@@ -341,7 +341,7 @@ public class ChatTextFieldController : MonoBehaviour
 				ActivateChatTyping();
 			}
 		}
-		else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.KeypadEnter))
+		else if (RaftPort.TouchInputState.RawGetKeyDown(KeyCode.Escape) || RaftPort.TouchInputState.RawGetKeyDown(KeyCode.KeypadEnter))
 		{
 			OnChatInputfieldDeselect();
 		}

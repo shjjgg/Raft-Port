@@ -70,19 +70,35 @@ namespace RaftPort
                 + " persistent=" + Application.persistentDataPath);
         }
 
-        static void ApplyPerformanceTuning()
+        static void ApplyQualityTuning(bool log)
         {
             try
             {
-                Physics.reuseCollisionCallbacks = true;
+                QualitySettings.antiAliasing = 0;
+                QualitySettings.shadowCascades = 2;
+                if (QualitySettings.shadowResolution > ShadowResolution.Medium) QualitySettings.shadowResolution = ShadowResolution.Medium;
+                if (QualitySettings.shadowDistance > 80f) QualitySettings.shadowDistance = 80f;
+                if (QualitySettings.pixelLightCount > 2) QualitySettings.pixelLightCount = 2;
+                QualitySettings.realtimeReflectionProbes = false;
+                QualitySettings.softParticles = false;
+                QualitySettings.skinWeights = SkinWeights.TwoBones;
             }
+            catch { }
+            try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency; } catch { }
+            if (log)
+                PortLog.Stage("PERF_QUALITY", "aa=0 cascades=2 maxShadowDist=" + QualitySettings.shadowDistance
+                    + " pixelLights=" + QualitySettings.pixelLightCount + " rtRefl=false lodBias=" + QualitySettings.lodBias.ToString("F2"));
+        }
+
+        static void ApplyPerformanceTuning()
+        {
+            try { Physics.reuseCollisionCallbacks = true; }
             catch (Exception e) { PortLog.Warn("PERF_PHYSICS_FAIL " + e.Message); }
 
-            try
-            {
-                Application.backgroundLoadingPriority = ThreadPriority.Normal;
-            }
+            try { Application.backgroundLoadingPriority = ThreadPriority.Normal; }
             catch (Exception e) { PortLog.Warn("PERF_LOADPRIO_FAIL " + e.Message); }
+
+            ApplyQualityTuning(true);
 
             PortLog.Stage("PERF_TUNING", "vSync=" + QualitySettings.vSyncCount + " targetFps=" + Application.targetFrameRate
                 + " reuseCollisionCb=" + Physics.reuseCollisionCallbacks + " bgLoadPrio=" + Application.backgroundLoadingPriority);
@@ -134,8 +150,27 @@ namespace RaftPort
             catch { }
         }
 
+        float _memCleanAccum;
+
         void Update()
         {
+            _memCleanAccum += Time.unscaledDeltaTime;
+            if (_memCleanAccum >= 45f)
+            {
+                _memCleanAccum = 0f;
+                float rssBefore = ReadProcessRssMb();
+                if (rssBefore > 1650f)
+                {
+                    try
+                    {
+                        Resources.UnloadUnusedAssets();
+                        GC.Collect();
+                        float rssAfter = ReadProcessRssMb();
+                        PortLog.Stage("MEM_CLEANUP", "rssBeforeMb=" + rssBefore.ToString("F0") + " rssAfterMb=" + rssAfter.ToString("F0"));
+                    }
+                    catch { }
+                }
+            }
             _orientTimer += Time.unscaledDeltaTime;
             if (_orientTimer >= 0.5f)
             {
@@ -143,6 +178,8 @@ namespace RaftPort
                 EnforceLandscape();
                 if (QualitySettings.vSyncCount != 0) QualitySettings.vSyncCount = 0;
                 if (Application.targetFrameRate != 60) Application.targetFrameRate = 60;
+                if (QualitySettings.antiAliasing != 0 || QualitySettings.realtimeReflectionProbes)
+                    ApplyQualityTuning(false);
             }
 
             float dt = Time.unscaledDeltaTime;

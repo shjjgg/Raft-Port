@@ -84,6 +84,7 @@ namespace RaftPort.EditorTools
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, PackageId);
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.allowUnsafeCode = true;
+            PlayerSettings.gcIncremental = true;
 
             // 后端：IL2CPP（Unity 2021 的 Android ARM64 只支持 IL2CPP）
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);

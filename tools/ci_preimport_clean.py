@@ -23,8 +23,6 @@ for dp, _, fns in os.walk(root):
             if m:
                 scene_guids.add(m.group(1))
 print(f'[preimport] scene guids: {len(scene_guids)}')
-if not scene_guids:
-    sys.exit(0)
 
 pat = re.compile(rb'\{fileID:\s*-?\d+,\s*guid:\s*([0-9a-f]{32}),\s*type:\s*2\}')
 files_fixed = 0
@@ -51,3 +49,37 @@ for dp, _, fns in os.walk(root):
             files_fixed += 1
             refs_nulled += cnt[0]
 print(f'[preimport] nulled {refs_nulled} scene-object PPtrs across {files_fixed} .asset files')
+
+# --- Raft offline extra preimport fixes (compute type2->3 & MicroSplat ASTC PropTex) ---
+compute_guids = sorted({'554f6580fa9743a41b42f89cfe947cd9', 'abdb45fd4553a2f46ab8a510f0dee89c', '554f08f8b689a3340ac229866e84fe86'})
+for dp, _, fns in os.walk(root):
+    for fn in fns:
+        if fn.endswith('.compute.meta'):
+            m = re.search(r'guid:\s*([0-9a-f]{32})', open(os.path.join(dp, fn)).read())
+            if m and m.group(1) not in compute_guids:
+                compute_guids.append(m.group(1))
+compute_guids.sort()
+print(f'[preimport] compute guids tracked: {len(compute_guids)}')
+cg_alt = b'|'.join(g.encode() for g in compute_guids)
+comp_pat = re.compile(rb'(\{fileID:\s*-?\d+,\s*guid:\s*(?:' + cg_alt + rb'),\s*type:\s*)2')
+pt_pat = re.compile(rb'(?m)^(\s*propTex:\s*)\{fileID:\s*-?\d+,\s*guid:\s*[0-9a-f]{32},\s*type:\s*3\}')
+compute_fixed_total = 0
+proptex_nulled_total = 0
+for dp, _, fns in os.walk(root):
+    for fn in fns:
+        if not (fn.endswith('.asset') or fn.endswith('.unity') or fn.endswith('.prefab') or fn.endswith('.mat')):
+            continue
+        p = os.path.join(dp, fn)
+        if os.path.getsize(p) > 200 * 1024 * 1024:
+            continue
+        data = open(p, 'rb').read()
+        new = data
+        if b'type: 2' in data and len(cg_alt) > 0:
+            new, n1 = comp_pat.subn(rb'\g<1>3', new)
+            compute_fixed_total += n1
+        if fn.lower().startswith('microsplat_propdata') and fn.endswith('.asset'):
+            new, n2 = pt_pat.subn(rb'\1{fileID: 0}', new)
+            proptex_nulled_total += n2
+        if new != data:
+            open(p, 'wb').write(new)
+print(f'[preimport] compute type2->3 refs fixed: {compute_fixed_total} ; MicroSplat propTex nulled: {proptex_nulled_total}')

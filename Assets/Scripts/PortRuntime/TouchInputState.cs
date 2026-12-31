@@ -73,6 +73,7 @@ namespace RaftPort
             return 0f;
         }
 
+        public static bool RawGetKeyDown(KeyCode k) { return Input.GetKeyDown(k) || KeyDown(k); }
         public static bool KeyDown(KeyCode k) { return DownKeys.Contains(k); }
         public static bool KeyUp(KeyCode k) { return UpKeys.Contains(k); }
         public static bool KeyHeld(KeyCode k) { return HeldKeys.Contains(k); }

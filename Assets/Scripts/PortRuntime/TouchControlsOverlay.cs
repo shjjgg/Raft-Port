@@ -64,6 +64,8 @@ namespace RaftPort
 
         readonly List<Btn> _allBtns = new List<Btn>();
         Btn _menuBtn, _hideBtn, _chatBtn;
+        bool _menuRmbArmed;
+        Btn _menuRmbBtn;
 
         RectTransform _joyAnchor, _joyBase, _joyKnob;
         Image _joyBaseFill, _joyKnobImg;
@@ -159,6 +161,10 @@ namespace RaftPort
             _icons["chat"] = MakeIcon("chat");
             _icons["rbtn"] = MakeIcon("rbtn");
             _icons["sliders"] = MakeIcon("sliders");
+            _icons["book"] = MakeIcon("book");
+            _icons["del"] = MakeIcon("del");
+            _icons["mirror"] = MakeIcon("mirror");
+            _icons["pick"] = MakeIcon("pick");
         }
 
         Sprite MakeCircleSprite(bool ring)
@@ -338,6 +344,39 @@ namespace RaftPort
                     DrawArc(px, S, c, 26, 0, 360, 3.6f);
                     DrawArc(px, S, c, 4f, 0, 360, 4f);
                     break;
+                case "book":
+                    DrawSeg(px, S, new Vector2(64, 92), new Vector2(34, 84), 3.2f);
+                    DrawSeg(px, S, new Vector2(34, 84), new Vector2(34, 38), 3.2f);
+                    DrawSeg(px, S, new Vector2(34, 38), new Vector2(64, 46), 3.2f);
+                    DrawSeg(px, S, new Vector2(64, 46), new Vector2(94, 38), 3.2f);
+                    DrawSeg(px, S, new Vector2(94, 38), new Vector2(94, 84), 3.2f);
+                    DrawSeg(px, S, new Vector2(94, 84), new Vector2(64, 92), 3.2f);
+                    DrawSeg(px, S, new Vector2(64, 92), new Vector2(64, 46), 3f);
+                    break;
+                case "del":
+                    DrawArc(px, S, c, 35, 0, 360, 3.2f);
+                    DrawSeg(px, S, new Vector2(48, 48), new Vector2(80, 80), 3.8f);
+                    DrawSeg(px, S, new Vector2(80, 48), new Vector2(48, 80), 3.8f);
+                    break;
+                case "mirror":
+                    DrawSeg(px, S, new Vector2(64, 28), new Vector2(64, 100), 2.6f);
+                    DrawSeg(px, S, new Vector2(26, 42), new Vector2(48, 42), 3.2f);
+                    DrawSeg(px, S, new Vector2(26, 42), new Vector2(26, 86), 3.2f);
+                    DrawSeg(px, S, new Vector2(26, 86), new Vector2(48, 64), 3.2f);
+                    DrawSeg(px, S, new Vector2(48, 64), new Vector2(48, 42), 3.2f);
+                    DrawSeg(px, S, new Vector2(102, 42), new Vector2(80, 42), 3.2f);
+                    DrawSeg(px, S, new Vector2(102, 42), new Vector2(102, 86), 3.2f);
+                    DrawSeg(px, S, new Vector2(102, 86), new Vector2(80, 64), 3.2f);
+                    DrawSeg(px, S, new Vector2(80, 64), new Vector2(80, 42), 3.2f);
+                    break;
+                case "pick":
+                    DrawSeg(px, S, new Vector2(42, 34), new Vector2(82, 34), 3.4f);
+                    DrawSeg(px, S, new Vector2(82, 34), new Vector2(82, 74), 3.4f);
+                    DrawSeg(px, S, new Vector2(82, 74), new Vector2(42, 74), 3.4f);
+                    DrawSeg(px, S, new Vector2(42, 74), new Vector2(42, 34), 3.4f);
+                    DrawSeg(px, S, new Vector2(54, 92), new Vector2(72, 102), 4.2f);
+                    DrawSeg(px, S, new Vector2(62, 74), new Vector2(62, 90), 3f);
+                    break;
             }
 
             var tex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
@@ -470,6 +509,15 @@ namespace RaftPort
             MakeBtn(null, "sliders", new Vector2(200, 1022), new Vector2(58, 58), null, 9, null, false, KeyCode.None, false, false);
             _chatBtn = MakeBtn(null, "chat", new Vector2(1630, 1020), new Vector2(66, 66), "Chat", 0, null, false);
             _menuBtn = MakeBtn(null, "pause", new Vector2(1838, 1022), new Vector2(76, 76), null, 3, null, false, KeyCode.None, false, true);
+            // 新增实用准确按钮（追加在末尾，保持原有 b0..b13 布局存档索引不变）
+            Vector2 szNew = new Vector2(90, 90);
+            MakeBtn(null, "book", new Vector2(1111, 712), szNew, "NoteBookToggle", 0, null, true, KeyCode.None, false, true);
+            MakeBtn(null, "del", new Vector2(1213, 712), szNew, "Remove", 0, null, true, KeyCode.None, false, true);
+            MakeBtn(null, "mirror", new Vector2(1315, 712), szNew, "Mirror", 0, null, true, KeyCode.None, false, true);
+            MakeBtn(null, "pick", new Vector2(1417, 712), szNew, null, 11, null, true, KeyCode.None, false, true);
+            MakeBtn("1S", null, new Vector2(1519, 712), szNew, "PaintOneSide", 0, null, true, KeyCode.None, false, true);
+            MakeBtn("ESC", null, new Vector2(1745, 1022), new Vector2(66, 66), null, 10, null, false, KeyCode.None, false, true);
+            _menuRmbBtn = MakeBtn("R2", null, new Vector2(285, 1022), new Vector2(62, 62), null, 12, null, false, KeyCode.None, false, true);
         }
 
         bool IsMenuOpen()
@@ -488,9 +536,13 @@ namespace RaftPort
             return Mathf.Abs(p.x - cx) <= hw && Mathf.Abs(p.y - cy) <= hh;
         }
 
-        void Update()
+        void LateUpdate()
         {
             TouchInputState.EndFrame();
+        }
+
+        void Update()
+        {
             if (_editMode)
             {
                 try { Input.simulateMouseWithTouches = false; } catch { }
@@ -500,7 +552,7 @@ namespace RaftPort
             }
 
             bool menuOpen = IsMenuOpen();
-            try { Input.simulateMouseWithTouches = menuOpen; } catch { }
+            try { Input.simulateMouseWithTouches = menuOpen && !_menuRmbArmed; } catch { }
             TouchInputState.TickPulses(Time.unscaledDeltaTime);
 
             UpdateSafeAreaOffsets();
@@ -514,7 +566,7 @@ namespace RaftPort
             _uiTapFingers.RemoveWhere(fid => !active.Contains(fid));
             foreach (var b in _allBtns)
             {
-                if (b.fingerId >= 0 && (!active.Contains(b.fingerId) || (menuOpen && !b.pinned)))
+                if (b.fingerId >= 0 && (!active.Contains(b.fingerId) || (menuOpen && !b.pinned && !CanUseBtnNow(b, menuOpen))))
                 {
                     b.fingerId = -1;
                     if (!b.isToggle && b.special != 6 && b.special != 7) OnBtnRelease(b);
@@ -527,7 +579,8 @@ namespace RaftPort
             float dt = Time.unscaledDeltaTime;
             foreach (var b in _allBtns)
             {
-                float t = b.pinned ? (b == _menuBtn || b == _hideBtn ? 0.92f : (menuOpen ? 0f : 0.92f)) : targetA;
+                bool pinnedAlways = b.pinned && (b == _menuBtn || b == _hideBtn || b.special == 10 || b.special == 12);
+                float t = pinnedAlways ? 0.92f : (b.pinned ? (menuOpen ? 0f : 0.92f) : (menuOpen ? (IsBuildAllowedInMenu(b) && IsBuildPreviewMenu() ? 0.9f : 0f) : targetA));
                 b.group.alpha = Mathf.MoveTowards(b.group.alpha, t * b.userAlpha, dt * 6f);
                 // 按压弹性缩放反馈
                 bool pressed = b.fingerId >= 0 || b.toggledOn;
@@ -575,7 +628,19 @@ namespace RaftPort
                 }
                 if (hitPinned) continue;
 
-                if (menuOpen) continue; // 菜单期间其余触摸交还原版 UI（系统模拟鼠标已开启）
+                if (_menuRmbArmed && menuOpen)
+                {
+                    if (t.phase == TouchPhase.Began)
+                    {
+                        _uiTapFingers.Add(t.fingerId);
+                        _menuRmbArmed = false;
+                        if (_menuRmbBtn != null) SetBtnVisual(_menuRmbBtn, false);
+                        TryMenuRightClick(p);
+                    }
+                    continue;
+                }
+
+                if (menuOpen && !IsBuildPreviewMenu()) continue; // 纯菜单期间其余触摸交还原版 UI（建造/刷漆预览放行左键/RMB/旋转/跳）
 
                 // 已命中原版快捷栏的手指全程占用，避免后续帧滑出格子触发转视角
                 if (_uiTapFingers.Contains(t.fingerId))
@@ -584,7 +649,7 @@ namespace RaftPort
                     continue;
                 }
                 // 直接点击原版快捷栏图标切格（走原版 Hotbar0..Hotbar9 路径）
-                if (t.phase == TouchPhase.Began)
+                if (!menuOpen && t.phase == TouchPhase.Began)
                 {
                     int hIdx = HitOriginalHotbar(p);
                     if (hIdx >= 0)
@@ -600,6 +665,7 @@ namespace RaftPort
                 foreach (var b in _allBtns)
                 {
                     if (b.pinned || !b.rt.gameObject.activeSelf || b.group.alpha < 0.5f) continue;
+                    if (!CanUseBtnNow(b, menuOpen)) continue;
                     if (t.phase == TouchPhase.Began && b.fingerId < 0 && HitRect(b, p, 1.02f))
                     {
                         b.fingerId = t.fingerId;
@@ -636,6 +702,7 @@ namespace RaftPort
                     }
                 }
                 if (hitBtn) continue;
+                if (menuOpen) continue; // 建造/刷漆菜单空白处交还原版菜单 UI，不转视角不切格
 
                 // 左下浮动摇杆区域（左 34% 宽、下 62% 高）
                 if (p.x < Screen.width * 0.34f && p.y < Screen.height * 0.62f)
@@ -771,12 +838,56 @@ namespace RaftPort
             return -1;
         }
 
+        bool IsBuildPreviewMenu()
+        {
+            try { return CanvasHelper.ActiveMenu == MenuType.BuildMenu || CanvasHelper.ActiveMenu == MenuType.PaintMenu; }
+            catch { return false; }
+        }
+
+        bool IsBuildAllowedInMenu(Btn b)
+        {
+            return b.special == 1 || b.special == 2 || b.id == "Rotate" || b.id == "Jump";
+        }
+
+        bool CanUseBtnNow(Btn b, bool menuOpen)
+        {
+            if (!menuOpen) return true;
+            return IsBuildPreviewMenu() && IsBuildAllowedInMenu(b);
+        }
+
+        void TryMenuRightClick(Vector2 screenPos)
+        {
+            try
+            {
+                var es = UnityEngine.EventSystems.EventSystem.current;
+                if (es == null) return;
+                var ped = new UnityEngine.EventSystems.PointerEventData(es)
+                {
+                    position = screenPos,
+                    button = UnityEngine.EventSystems.PointerEventData.InputButton.Right
+                };
+                var results = new List<UnityEngine.EventSystems.RaycastResult>();
+                es.RaycastAll(ped, results);
+                foreach (var r in results)
+                {
+                    if (r.gameObject == null) continue;
+                    var go = UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerDownHandler>(r.gameObject);
+                    if (go == null) continue;
+                    UnityEngine.EventSystems.ExecuteEvents.Execute(go, ped, UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);
+                    UnityEngine.EventSystems.ExecuteEvents.Execute(go, ped, UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
+                    PortLog.Info("MENU_RMB_CLICK on " + go.name + " at " + screenPos);
+                    return;
+                }
+            }
+            catch (Exception ex) { PortLog.Warn("MENU_RMB_CLICK fail " + ex.Message); }
+        }
+
         void OnHotbarEnter(Btn b)
         {
             if (b == _hotbarCurrent && _hotbarFinger == b.fingerId) return;
             _hotbarCurrent = b;
             // 快捷栏点按切格同时解除疾跑（贴近手游直觉）
-            TouchInputState.PulseId("Hotbar" + Mathf.Clamp(b.hotbarIndex, 0, 7), 0.14f);
+            TouchInputState.PulseId("Hotbar" + Mathf.Clamp(b.hotbarIndex, 0, 9), 0.14f);
             if (b.hotbarIndex >= 0) TouchInputState.PulseKey(KeyCode.Alpha0 + b.hotbarIndex, 0.14f);
             SetHotbarVisual(b);
         }
@@ -809,8 +920,20 @@ namespace RaftPort
             SetBtnVisual(b, true);
             switch (b.special)
             {
-                case 1: _mouseLeftHeld = true; return;
-                case 2: _mouseRightHeld = true; return;
+                case 1: _mouseLeftHeld = true; TouchInputState.SetIdHeld("LMB", true); TouchInputState.SetKeyHeld(KeyCode.Mouse0, true); return;
+                case 2: _mouseRightHeld = true; TouchInputState.SetIdHeld("RMB", true); TouchInputState.SetKeyHeld(KeyCode.Mouse1, true); return;
+                case 10: // 通用 ESC/取消（取消建造放置、关背包/手册/菜单）
+                    TouchInputState.PulseId("Cancel", 0.14f);
+                    TouchInputState.PulseKey(KeyCode.Escape, 0.14f);
+                    return;
+                case 11: // 吸取方块（同时覆盖 BlockPick 与 Hammer MMB）
+                    TouchInputState.PulseId("BlockPick", 0.14f);
+                    TouchInputState.PulseId("MMB", 0.14f);
+                    return;
+                case 12: // 菜单右键模式：开启后下一次点击格子执行右键存取
+                    _menuRmbArmed = !_menuRmbArmed;
+                    SetBtnVisual(b, _menuRmbArmed);
+                    return;
                 case 3: // 暂停菜单开/关
                     if (!IsMenuOpen()) { TouchInputState.PulseId("UIState"); TouchInputState.PulseKey(KeyCode.Escape); }
                     else { TouchInputState.PulseId("Cancel"); TouchInputState.PulseKey(KeyCode.Escape); }
@@ -851,12 +974,13 @@ namespace RaftPort
         void OnBtnRelease(Btn b)
         {
             if (b.isToggle) return;
+            if (b.special == 12) { SetBtnVisual(b, _menuRmbArmed); return; }
             SetBtnVisual(b, false);
             switch (b.special)
             {
-                case 1: _mouseLeftHeld = false; return;
-                case 2: _mouseRightHeld = false; return;
-                case 4: case 3: case 8: return;
+                case 1: _mouseLeftHeld = false; TouchInputState.SetIdHeld("LMB", false); TouchInputState.SetKeyHeld(KeyCode.Mouse0, false); return;
+                case 2: _mouseRightHeld = false; TouchInputState.SetIdHeld("RMB", false); TouchInputState.SetKeyHeld(KeyCode.Mouse1, false); return;
+                case 4: case 3: case 8: case 10: case 11: return;
             }
             if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, false);
             if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, false);
@@ -1281,7 +1405,9 @@ namespace RaftPort
             Vector2[] arr = {
                 new Vector2(1770,200), new Vector2(1765,408), new Vector2(1558,180), new Vector2(1565,345),
                 new Vector2(1060,612), new Vector2(1162,612), new Vector2(1264,612), new Vector2(1366,612), new Vector2(1468,612), new Vector2(1570,612),
-                new Vector2(98,1022), new Vector2(200,1022), new Vector2(1630,1020), new Vector2(1838,1022)
+                new Vector2(98,1022), new Vector2(200,1022), new Vector2(1630,1020), new Vector2(1838,1022),
+                new Vector2(1111,712), new Vector2(1213,712), new Vector2(1315,712), new Vector2(1417,712), new Vector2(1519,712),
+                new Vector2(1745,1022), new Vector2(285,1022)
             };
             var d = new Dictionary<string, Vector2>();
             for (int i = 0; i < arr.Length && i < _allBtns.Count; i++) d[_allBtns[i].saveKey] = arr[i];

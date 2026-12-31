@@ -145,7 +145,7 @@ public class TextWriterManager : MonoBehaviour
 			{
 				AbortTyping();
 			}
-			else if (Input.GetKeyDown(KeyCode.Return) && !Input.GetKey(KeyCode.LeftShift))
+			else if (RaftPort.TouchInputState.RawGetKeyDown(KeyCode.Return) && !Input.GetKey(KeyCode.LeftShift))
 			{
 				Button_Finished();
 			}

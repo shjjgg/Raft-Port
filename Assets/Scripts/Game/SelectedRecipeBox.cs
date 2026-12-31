@@ -90,7 +90,7 @@ public class SelectedRecipeBox : MonoBehaviour
 			CostMultiple[] newCost = ItemToCraft.settings_recipe.NewCost;
 			costCollection.ShowCost(newCost);
 			craftButton.interactable = costCollection.MeetsRequirements();
-			if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.C) && Cheat.AllowCheatsForLocalPlayer())
+			if (Input.GetKey(KeyCode.LeftControl) && RaftPort.TouchInputState.RawGetKeyDown(KeyCode.C) && Cheat.AllowCheatsForLocalPlayer())
 			{
 				playerInventory.AddItem(ItemToCraft.UniqueName, 1);
 			}

@@ -101,7 +101,7 @@ public class CharacterBox : MenuBox
 
 	public void OnInputNameChanged()
 	{
-		if (!Input.GetKeyDown(KeyCode.Escape))
+		if (!RaftPort.TouchInputState.RawGetKeyDown(KeyCode.Escape))
 		{
 			newName = nameInputfield.text;
 		}

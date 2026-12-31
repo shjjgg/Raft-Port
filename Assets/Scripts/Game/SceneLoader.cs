@@ -220,6 +220,24 @@ public class SceneLoader : MonoBehaviour
 		RaftPort.PortLog.Stage("LANDMARK_LOAD_DONE", "loaded=" + loadedScenesCount + " target=" + scenesToLoadCount + " allLoaded=" + Raft_Network.IsAllLandmarksLoaded);
 	}
 
+	private static void ReleaseCombinedMeshCpuCopies(GameObject islandRoot)
+	{
+		try
+		{
+			var colMeshes = new System.Collections.Generic.HashSet<Mesh>();
+			foreach (var mc in islandRoot.GetComponentsInChildren<MeshCollider>(true))
+				if (mc != null && mc.sharedMesh != null) colMeshes.Add(mc.sharedMesh);
+			foreach (var mf in islandRoot.GetComponentsInChildren<MeshFilter>(true))
+			{
+				if (mf == null) continue;
+				Mesh m = mf.sharedMesh;
+				if (m == null || !m.isReadable || colMeshes.Contains(m)) continue;
+				m.UploadMeshData(true);
+			}
+		}
+		catch { }
+	}
+
 	private void OnSceneActivate(Scene scene)
 	{
 		loadedScenesCount++;
@@ -235,6 +253,7 @@ public class SceneLoader : MonoBehaviour
 					meshCombiner.ManuallyCombine_RAFT(scene.name);
 				}
 			}
+			ReleaseCombinedMeshCpuCopies(gameObject);
 			gameObject.SetActiveSafe(value: false);
 			Landmark component = gameObject.GetComponent<Landmark>();
 			if (!(component != null))

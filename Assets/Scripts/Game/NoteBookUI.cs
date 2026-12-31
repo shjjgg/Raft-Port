@@ -158,7 +158,7 @@ public class NoteBookUI : MonoBehaviour
 		}
 		if (!IsInvoking() && CanUseNoteBook())
 		{
-			bool flag = ((!SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad) ? Input.GetKeyDown(KeyCode.Escape) : cancelAction.action.WasPressedThisFrame());
+			bool flag = ((!SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad) ? RaftPort.TouchInputState.RawGetKeyDown(KeyCode.Escape) : cancelAction.action.WasPressedThisFrame());
 			if (SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.WasPressedThisFrame(notebookAction, "NoteBookToggle") || (isDisplayed & flag))
 			{
 				if (NoteBookNote_Enhancer.IsEnhacedOnNote)

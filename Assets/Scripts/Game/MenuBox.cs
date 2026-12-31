@@ -51,7 +51,7 @@ public class MenuBox : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (!KeybindInterface.AssigningKey && Input.GetKeyDown(KeyCode.Escape) && IsOpen)
+		if (!KeybindInterface.AssigningKey && RaftPort.TouchInputState.RawGetKeyDown(KeyCode.Escape) && IsOpen)
 		{
 			Close();
 		}
