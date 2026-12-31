@@ -1,18 +1,11 @@
-updated_utc: 2026-12-31T16:54:19Z
-runner_host_utc_epoch: 1798736059
+updated_utc: 2026-12-31T16:54:51Z
+runner_host_utc_epoch: 1798736091
 container_id: 2ce09b851ee9
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.9G
+library_size: 2.0G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Temporal Anti-aliasing in 0.00s
-    vulkan (total internal programs: 18, unique: 3)
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
@@ -66,3 +59,10 @@ Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
     [ 60s] 2119 / 7776 variants ready
     [120s] 3865 / 7776 variants ready
     [180s] 5889 / 7776 variants ready
+    [240s] 7615 / 7776 variants ready
+    finished in 245.92 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 7776 variants (737.58s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.49s
+Serialized binary data for shader Hidden/Post FX/Uber Shader in 0.10s
+    vulkan (total internal programs: 7776, unique: 2592)
+Compressed shader 'Hidden/Post FX/Uber Shader' on vulkan from 16.93MB to 1.37MB
+Compressed shader 'Hidden/Post FX/Uber Shader' in 0.18s
