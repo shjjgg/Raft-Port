@@ -1,19 +1,21 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Threading;
 using UnityEngine;
 
 namespace RaftPort
 {
     /// <summary>
-    /// 统一日志：同时写 Debug.Log（logcat）和 Application.persistentDataPath/logs/raft.log。
-    /// 真机路径：/sdcard/Android/data/com.redbeet.raft.port/files/logs/raft.log
-    ///
-    /// P4.1：通过 Application.logMessageReceivedThreaded 把引擎/第三方脚本的
-    /// Debug.Log / LogWarning / LogError / Exception / Assert 全部落到同一文件，
-    /// 标记为 [UI]（Unity Info）/ [UW]（Warning）/ [UE]（Error/Exception/Assert）。
-    /// 这样脚本异常、缺失脚本、Shader 报错等都能随 raft.log 一起回传。
+    /// 统一日志（内核/I/O 优化版）：写 Debug.Log（logcat）与 Application.persistentDataPath/logs/raft.log。
+    /// 公开接口与旧版完全一致：LogPath / Init / Info / Warn / Error / Stage，另增 Flush 用于退后台或退出前保存现场。
+    /// 优化点：
+    /// 1) 调用方只把字符串放入内存队列（O(1) 入队），不在主线程做文件打开/关闭或磁盘 I/O，也不用 FileInfo 查大小；
+    /// 2) 单个后台低优先级线程常驻一个 FileStream + 64KB StreamWriter 批量写，排空队列或每 250ms 刷到页缓存（不 fsync）；
+    /// 3) 队列上限 5000 行，洪峰只计 dropped 数并在恢复时汇总写一行，防止日志撑爆内存；
+    /// 4) 去掉旧版把引擎 UE 错误再调 Debug.LogError 的二次镜像（Unity 原生已写 logcat，旧逻辑会让错误在 logcat 写两遍）。
     /// </summary>
     public static class PortLog
     {
@@ -21,46 +23,86 @@ namespace RaftPort
         const int MaxConditionChars = 4000;
         const int MaxStackChars = 1200;
         const int MaxManagedFrames = 3;
+        const long MaxLogBytes = 4L * 1024 * 1024;
+        const int MaxQueueLines = 5000;
+        const int SameLogIntervalMs = 5000;
+        const string TimeFormat = "HH:mm:ss.fff";
+
         static string _path;
         static bool _inited;
         static bool _hooked;
-        static readonly object Gate = new object();
-        [ThreadStatic] static bool _inWrite;
+
+        static readonly object IoGate = new object();
+        static readonly Queue<string> Pending = new Queue<string>(512);
+        static readonly StringBuilder BatchBuilder = new StringBuilder(16384);
+        static readonly AutoResetEvent WakeSignal = new AutoResetEvent(false);
+
+        static Thread _ioThread;
+        static FileStream _fileStream;
+        static StreamWriter _streamWriter;
+        static bool _streamOpen;
+        static long _fileBytes;
+        static long _droppedCount;
+        static DateTime _lastFlushUtc = DateTime.MinValue;
+
+        static readonly object FoldGate = new object();
+        static readonly Dictionary<string, int> LastLogMs = new Dictionary<string, int>();
+        static readonly Dictionary<string, int> FoldCounter = new Dictionary<string, int>();
+
+        [ThreadStatic] static bool _inPortLogCall;
 
         public static string LogPath { get { return _path; } }
 
         public static void Init()
         {
-            if (_inited) return;
-            _inited = true;
-            try
+            lock (IoGate)
             {
-                string dir = Path.Combine(Application.persistentDataPath, "logs");
-                Directory.CreateDirectory(dir);
-                _path = Path.Combine(dir, "raft.log");
+                if (_inited) return;
+                _inited = true;
                 try
                 {
-                    // P4.3.6: 每次启动把上一次运行的日志转成 raft.prev.log（单份备份），
-                    // 避免多次运行累积；当前会话从干净文件开始。
-                    if (File.Exists(_path))
+                    string dir = Path.Combine(Application.persistentDataPath, "logs");
+                    Directory.CreateDirectory(dir);
+                    string p = Path.Combine(dir, "raft.log");
+                    try
                     {
-                        string prev = Path.Combine(dir, "raft.prev.log");
-                        if (File.Exists(prev)) File.Delete(prev);
-                        File.Move(_path, prev);
+                        if (File.Exists(p))
+                        {
+                            string prev = Path.Combine(dir, "raft.prev.log");
+                            if (File.Exists(prev)) File.Delete(prev);
+                            File.Move(p, prev);
+                        }
                     }
+                    catch { }
+                    _path = p;
+                    _fileBytes = 0;
                 }
-                catch { /* 轮转失败不影响写 */ }
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning("[" + Tag + "] PortLog init failed: " + e.Message);
+                catch (Exception e)
+                {
+                    try { Debug.LogWarning("[" + Tag + "] PortLog init failed: " + e.Message); } catch { }
+                }
+
+                if (_ioThread == null)
+                {
+                    try
+                    {
+                        _ioThread = new Thread(IoLoop)
+                        {
+                            IsBackground = true,
+                            Name = "RaftPortLogIO",
+                            Priority = System.Threading.ThreadPriority.BelowNormal
+                        };
+                        _ioThread.Start();
+                    }
+                    catch { }
+                }
             }
 
             if (!_hooked)
             {
                 _hooked = true;
-                try { Application.logMessageReceivedThreaded += OnUnityLog; }
-                catch { /* ignore */ }
+                try { Application.logMessageReceivedThreaded += OnUnityLog; } catch { }
+                try { Application.quitting += Flush; } catch { }
             }
         }
 
@@ -73,24 +115,152 @@ namespace RaftPort
             Write("S", "## STAGE " + stage + " " + (detail ?? string.Empty));
         }
 
-        static readonly Dictionary<string, int> _lastMs = new Dictionary<string, int>();
-        static readonly Dictionary<string, int> _foldCount = new Dictionary<string, int>();
-        const int SameLogIntervalMs = 5000; // 相同消息 2 秒内只记 1 条，其余折叠计数（防刷屏写爆日志/卡顿）
+        public static void Flush()
+        {
+            try
+            {
+                lock (IoGate)
+                {
+                    if (!_inited) return;
+                    for (int i = 0; i < 64; i++)
+                    {
+                        if (WriteBatchUnsafe(512) <= 0) break;
+                    }
+                    if (_streamOpen && _streamWriter != null)
+                    {
+                        try { _streamWriter.Flush(); _lastFlushUtc = DateTime.UtcNow; }
+                        catch { CloseStreamUnsafe(); }
+                    }
+                }
+            }
+            catch { }
+        }
 
-        // P5 占位 shader / 计算着色器类报错：首现消息即可，不带堆栈（堆栈几乎全是原生 so 地址帧）。
+        static void IoLoop()
+        {
+            while (true)
+            {
+                int written = 0;
+                try
+                {
+                    lock (IoGate)
+                    {
+                        written = WriteBatchUnsafe(256);
+                    }
+                }
+                catch { written = 0; }
+
+                if (written < 256) WakeSignal.WaitOne(80);
+                else Thread.Sleep(1);
+            }
+        }
+
+        // 仅可在持有 IoGate 锁时调用
+        static void EnsureStreamUnsafe()
+        {
+            if (_streamOpen && _streamWriter != null && _fileStream != null) return;
+            if (string.IsNullOrEmpty(_path)) return;
+            try
+            {
+                _fileStream = new FileStream(_path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite, 65536);
+                _streamWriter = new StreamWriter(_fileStream, new UTF8Encoding(false), 65536) { AutoFlush = false };
+                long existing = _fileStream.Length;
+                if (existing > _fileBytes) _fileBytes = existing;
+                _lastFlushUtc = DateTime.UtcNow;
+                _streamOpen = true;
+            }
+            catch
+            {
+                CloseStreamUnsafe();
+            }
+        }
+
+        static void CloseStreamUnsafe()
+        {
+            try { if (_streamWriter != null) _streamWriter.Dispose(); } catch { }
+            try { if (_fileStream != null) _fileStream.Dispose(); } catch { }
+            _streamWriter = null;
+            _fileStream = null;
+            _streamOpen = false;
+        }
+
+        static int WriteBatchUnsafe(int maxLines)
+        {
+            if (!_inited || string.IsNullOrEmpty(_path)) return 0;
+            EnsureStreamUnsafe();
+            if (!_streamOpen || _streamWriter == null) return 0;
+
+            if (_fileBytes >= MaxLogBytes)
+            {
+                Pending.Clear();
+                _droppedCount = 0;
+                return 0;
+            }
+
+            BatchBuilder.Length = 0;
+            int count = 0;
+            while (Pending.Count > 0 && count < maxLines)
+            {
+                string line = Pending.Dequeue();
+                if (line == null) continue;
+                BatchBuilder.Append(line).Append('\n');
+                count++;
+            }
+
+            long dropped = _droppedCount;
+            if (dropped > 0)
+            {
+                _droppedCount = 0;
+                BatchBuilder.Append(DateTime.Now.ToString(TimeFormat, CultureInfo.InvariantCulture))
+                             .Append(" [RaftPort] PortLog dropped burst lines=").Append(dropped).Append('\n');
+            }
+
+            if (BatchBuilder.Length == 0) return count;
+
+            string payload = BatchBuilder.ToString();
+            try
+            {
+                _streamWriter.Write(payload);
+                _fileBytes += Encoding.UTF8.GetByteCount(payload);
+                if (Pending.Count == 0 || (DateTime.UtcNow - _lastFlushUtc).TotalMilliseconds >= 250)
+                {
+                    _streamWriter.Flush();
+                    _lastFlushUtc = DateTime.UtcNow;
+                }
+            }
+            catch
+            {
+                CloseStreamUnsafe();
+            }
+            return count;
+        }
+
+        static void EnqueueLine(string rawWithTrailingNewline)
+        {
+            if (!_inited) Init();
+            if (string.IsNullOrEmpty(_path)) return;
+            lock (IoGate)
+            {
+                if (_fileBytes >= MaxLogBytes) return;
+                if (Pending.Count >= MaxQueueLines) { _droppedCount++; return; }
+                Pending.Enqueue(rawWithTrailingNewline);
+            }
+            WakeSignal.Set();
+        }
+
         static readonly string[] ShaderMarkers =
         {
             "Invalid pass number", "kernelIndex", "RenderingCommandBuffer", "Unknown material",
-            "subshader", "UltimateWater", "BilateralBlur", "VolumetricLight", "Spectrum",
-            "Foam/Global", "Depth Copy", "Subsurface", "Water Spectrum",
+            "subshader", "SubShader", "Shader error", "Shader warning", "UltimateWater", "BilateralBlur",
+            "VolumetricLight", "Spectrum", "Foam/Global", "Depth Copy", "Subsurface", "Water Spectrum"
         };
 
         static bool IsShaderIssue(string condition)
         {
             if (string.IsNullOrEmpty(condition)) return false;
-            foreach (var m in ShaderMarkers)
+            for (int i = 0; i < ShaderMarkers.Length; i++)
             {
-                if (condition.IndexOf(m, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                if (condition.IndexOf(ShaderMarkers[i], StringComparison.OrdinalIgnoreCase) >= 0) return true;
             }
             return false;
         }
@@ -99,18 +269,20 @@ namespace RaftPort
         {
             if (string.IsNullOrEmpty(stack)) return string.Empty;
             if (IsShaderIssue(condition)) return string.Empty;
-            var kept = new List<string>();
+            var sb = new StringBuilder(256);
             int frames = 0;
-            foreach (var raw in stack.Split('\n'))
+            string[] parts = stack.Split('\n');
+            for (int i = 0; i < parts.Length && frames < MaxManagedFrames; i++)
             {
-                string ln = raw.Trim();
+                string ln = parts[i].Trim();
                 if (ln.Length == 0) continue;
-                if (ln.StartsWith("#") && ln.Contains("0x")) continue; // 原生 so 地址帧
-                if (ln.Contains(".so")) continue;
-                kept.Add(ln);
-                if (++frames >= MaxManagedFrames) break;
+                if (ln.StartsWith("#", StringComparison.Ordinal) && ln.Contains("0x")) continue;
+                if (ln.Contains(".so") || ln.Contains("libunity")) continue;
+                if (frames > 0) sb.Append('\n');
+                sb.Append(ln);
+                frames++;
             }
-            string s = string.Join("\n", kept);
+            string s = sb.ToString();
             if (s.Length > MaxStackChars) s = s.Substring(0, MaxStackChars) + "…(truncated)";
             return s;
         }
@@ -119,68 +291,69 @@ namespace RaftPort
         {
             try
             {
-                if (_inWrite) return; // PortLog 自己调到 Debug.Log*，不重复记、不递归
+                if (_inPortLogCall) return;
                 if (condition != null && condition.IndexOf("[RaftPort]", StringComparison.Ordinal) >= 0) return;
+
                 string lvl;
-                int prio; // 0=info 1=warn 2=error
                 switch (type)
                 {
                     case LogType.Error:
                     case LogType.Exception:
                     case LogType.Assert:
-                        lvl = "UE"; prio = 2; break;
+                        lvl = "UE"; break;
                     case LogType.Warning:
-                        lvl = "UW"; prio = 1; break;
+                        lvl = "UW"; break;
                     default:
-                        lvl = "UI"; prio = 0; break;
+                        lvl = "UI"; break;
                 }
+
                 string c0 = condition ?? "(null)";
                 string key = lvl + "|" + (c0.Length > 160 ? c0.Substring(0, 160) : c0);
                 int nowMs = Environment.TickCount;
-                int folded;
+                int folded = 0;
                 int last;
                 bool firstOrExpired;
-                lock (Gate)
+                lock (FoldGate)
                 {
-                    if (_lastMs.Count > 600) { _lastMs.Clear(); _foldCount.Clear(); }
-                    if (!_lastMs.TryGetValue(key, out last)) { firstOrExpired = true; }
+                    if (LastLogMs.Count > 600) { LastLogMs.Clear(); FoldCounter.Clear(); }
+                    if (!LastLogMs.TryGetValue(key, out last)) firstOrExpired = true;
                     else
                     {
                         int dt = unchecked(nowMs - last);
                         firstOrExpired = dt < 0 || dt >= SameLogIntervalMs;
                     }
+
+                    FoldCounter.TryGetValue(key, out folded);
                     if (firstOrExpired)
                     {
-                        _foldCount.TryGetValue(key, out folded);
-                        _lastMs[key] = nowMs;
-                        _foldCount[key] = 0;
+                        LastLogMs[key] = nowMs;
+                        FoldCounter[key] = 0;
                     }
                     else
                     {
-                        _foldCount.TryGetValue(key, out folded);
-                        _foldCount[key] = folded + 1;
-                        return; // 折叠：不写盘
+                        FoldCounter[key] = folded + 1;
+                        return;
                     }
                 }
-                string c = c0;
-                if (c.Length > MaxConditionChars) c = c.Substring(0, MaxConditionChars) + "…(truncated)";
+
+                string c = c0.Length > MaxConditionChars ? c0.Substring(0, MaxConditionChars) + "…(truncated)" : c0;
                 string s = SanitizeStack(c0, stackTrace ?? string.Empty);
                 string suffix = folded > 0 ? " (同类消息折叠了 " + folded + " 次)" : string.Empty;
-                Append(lvl, prio, c + suffix + (s.Length > 0 ? "\n" + s : string.Empty));
+                string body = (c + suffix + (s.Length > 0 ? "\n" + s : string.Empty)).Replace("\r", "").Replace("\n", "\n    ");
+                string head = DateTime.Now.ToString(TimeFormat, CultureInfo.InvariantCulture) + " [" + lvl + "][" + Tag + "] ";
+                EnqueueLine(head + body);
             }
-            catch { /* 日志钩子永不抛 */ }
+            catch { }
         }
 
         static void Write(string level, string msg)
         {
-            string line = DateTime.Now.ToString("HH:mm:ss.fff") + " [" + level + "][" + Tag + "] " + msg;
-            if (_inWrite)
-            {
-                // 正在从 Debug.Log 的回调里重入：只写文件，不再调 Debug
-                AppendPlain(line);
-                return;
-            }
-            _inWrite = true;
+            string line = DateTime.Now.ToString(TimeFormat, CultureInfo.InvariantCulture) + " [" + level + "][" + Tag + "] " + msg;
+            if (!_inited) Init();
+            EnqueueLine(line);
+
+            if (_inPortLogCall) return;
+            _inPortLogCall = true;
             try
             {
                 if (level == "E") Debug.LogError(line);
@@ -188,46 +361,7 @@ namespace RaftPort
                 else Debug.Log(line);
             }
             catch { }
-            finally { _inWrite = false; }
-
-            if (!_inited) Init();
-            AppendPlain(line);
-        }
-
-        static void AppendPlain(string line)
-        {
-            if (!_inited) Init();
-            if (string.IsNullOrEmpty(_path)) return;
-            lock (Gate)
-            {
-                try { File.AppendAllText(_path, line + "\n", Encoding.UTF8); }
-                catch { /* 忽略磁盘写失败，logcat 仍有 */ }
-            }
-        }
-
-        static void Append(string level, int prio, string body)
-        {
-            if (!_inited) Init();
-            if (string.IsNullOrEmpty(_path)) return;
-            string head = DateTime.Now.ToString("HH:mm:ss.fff") + " [" + level + "][" + Tag + "] ";
-            // 多行缩进，方便人看/机器切
-            StringBuilder sb = new StringBuilder();
-            sb.Append(head).Append(body.Replace("\r", "").Replace("\n", "\n    ")).Append("\n");
-            lock (Gate)
-            {
-                try
-                {
-                    if (File.Exists(_path) && new FileInfo(_path).Length > 4 * 1024 * 1024) return; // 不在这里轮转，避免打断关键现场
-                    File.AppendAllText(_path, sb.ToString(), Encoding.UTF8);
-                }
-                catch { }
-            }
-            if (prio >= 2 && !_inWrite)
-            {
-                _inWrite = true;
-                try { Debug.LogError(head + "(unity) " + body); } catch { }
-                finally { _inWrite = false; }
-            }
+            finally { _inPortLogCall = false; }
         }
     }
 }

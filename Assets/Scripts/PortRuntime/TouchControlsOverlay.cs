@@ -97,7 +97,16 @@ namespace RaftPort
         Mouse _vMouse;
         readonly HashSet<Key> _vAllKeys = new HashSet<Key>();
         readonly Dictionary<Key, float> _vPulseTimers = new Dictionary<Key, float>();
+        readonly List<Key> _vPulseKeysTmp = new List<Key>(64);
+        readonly List<Hook> _hookListTmp = new List<Hook>(16);
+        readonly List<FishingRod> _rodListTmp = new List<FishingRod>(8);
+        readonly List<Hammer> _hammerListTmp = new List<Hammer>(8);
+        readonly List<BlockCreator> _bcListTmp = new List<BlockCreator>(8);
+        readonly List<Slot> _slotListTmp = new List<Slot>(64);
+        readonly Vector3[] _cornersTmp = new Vector3[4];
         Key[] _lastSentKeys = new Key[0];
+        int _lastSentKeyCount = -1;
+        int _lastSentKeyHash;
         bool _lastMouseL, _lastMouseR;
         bool _mouseLeftHeld, _mouseRightHeld;
         float _lmbPulseTimer, _rmbPulseTimer;
@@ -617,9 +626,12 @@ namespace RaftPort
                     _inWater = (pc.controllerType == ControllerType.Water) || (pc.SubmersionState != UltimateWater.SubmersionState.None);
                 }
 
-                Hook[] hooks = _localPlayer.GetComponentsInChildren<Hook>(false);
-                foreach (var h in hooks)
+                // non-alloc list scan (reuses _hookListTmp)
+                _hookListTmp.Clear();
+                _localPlayer.GetComponentsInChildren<Hook>(false, _hookListTmp);
+                for (int hi = 0; hi < _hookListTmp.Count; hi++)
                 {
+                    Hook h = _hookListTmp[hi];
                     if (h != null && h.isActiveAndEnabled && h.throwable != null && !h.throwable.InHand)
                     {
                         _hookOut = true;
@@ -627,21 +639,25 @@ namespace RaftPort
                     }
                 }
 
-                FishingRod[] rods = _localPlayer.GetComponentsInChildren<FishingRod>(false);
-                _rodHeld = rods != null && rods.Length > 0;
+                _rodListTmp.Clear();
+                _localPlayer.GetComponentsInChildren<FishingRod>(false, _rodListTmp);
+                _rodHeld = _rodListTmp.Count > 0;
                 if (_rodHeld)
                 {
-                    for (int i = 0; i < rods.Length; i++)
+                    for (int ri = 0; ri < _rodListTmp.Count; ri++)
                     {
-                        Throwable th = rods[i].GetComponent<Throwable>();
+                        FishingRod rod = _rodListTmp[ri];
+                        if (rod == null) continue;
+                        Throwable th = rod.GetComponent<Throwable>();
                         if (th != null && !th.InHand) _fishInWater = true;
                     }
                 }
 
-                Hammer[] hammers = _localPlayer.GetComponentsInChildren<Hammer>(false);
-                int bcCount = 0;
-                try { bcCount = _localPlayer.GetComponentsInChildren<BlockCreator>(false).Length; } catch { }
-                _buildHeld = (hammers != null && hammers.Length > 0) || bcCount > 0;
+                _hammerListTmp.Clear();
+                _localPlayer.GetComponentsInChildren<Hammer>(false, _hammerListTmp);
+                _bcListTmp.Clear();
+                try { _localPlayer.GetComponentsInChildren<BlockCreator>(false, _bcListTmp); } catch { }
+                _buildHeld = _hammerListTmp.Count > 0 || _bcListTmp.Count > 0;
             }
             catch { }
 
@@ -686,9 +702,9 @@ namespace RaftPort
         {
             Color fill = active ? ColPressed : (b.accent ? ColPanelAccent : ColPanel);
             Color fg = active ? ColDark : ColIvory;
-            b.bgFill.color = fill;
-            if (b.iconImg != null) b.iconImg.color = fg;
-            if (b.text != null) b.text.color = fg;
+            if (b.bgFill != null && b.bgFill.color != fill) b.bgFill.color = fill;
+            if (b.iconImg != null && b.iconImg.color != fg) b.iconImg.color = fg;
+            if (b.text != null && b.text.color != fg) b.text.color = fg;
         }
 
         void UpdateVisibility(bool menuOpen, bool buildMenu)
@@ -780,9 +796,11 @@ namespace RaftPort
                 if (_rmbPulseTimer > 0f) _rmbPulseTimer = Mathf.Max(0f, _rmbPulseTimer - dt);
                 if (_vPulseTimers.Count > 0)
                 {
-                    var ks = new List<Key>(_vPulseTimers.Keys);
-                    foreach (var k in ks)
+                    _vPulseKeysTmp.Clear();
+                    _vPulseKeysTmp.AddRange(_vPulseTimers.Keys);
+                    for (int pi = 0; pi < _vPulseKeysTmp.Count; pi++)
                     {
+                        Key k = _vPulseKeysTmp[pi];
                         float r = _vPulseTimers[k] - dt;
                         if (r <= 0f) _vPulseTimers.Remove(k);
                         else _vPulseTimers[k] = r;
@@ -1302,12 +1320,17 @@ namespace RaftPort
             {
                 if (_vKeyboard != null)
                 {
-                    var arr = new Key[_vAllKeys.Count];
-                    _vAllKeys.CopyTo(arr);
-                    if (!SameKeys(arr, _lastSentKeys))
+                    int kc = _vAllKeys.Count;
+                    int kh = 17;
+                    foreach (var kk in _vAllKeys) kh = unchecked(kh * 31 + (int)kk);
+                    if (kc != _lastSentKeyCount || kh != _lastSentKeyHash)
                     {
-                        InputSystem.QueueStateEvent(_vKeyboard, new KeyboardState(arr));
+                        _lastSentKeyCount = kc;
+                        _lastSentKeyHash = kh;
+                        var arr = new Key[kc];
+                        _vAllKeys.CopyTo(arr);
                         _lastSentKeys = arr;
+                        InputSystem.QueueStateEvent(_vKeyboard, new KeyboardState(arr));
                     }
                 }
             }
@@ -1339,9 +1362,10 @@ namespace RaftPort
                 }
                 if (_cachedHotbar == null || !_cachedHotbar.isActiveAndEnabled) return -1;
 
-                Slot[] slots = _cachedHotbar.GetComponentsInChildren<Slot>(false);
+                _slotListTmp.Clear();
+                _cachedHotbar.GetComponentsInChildren<Slot>(false, _slotListTmp);
                 _hotbarRects.Clear();
-                foreach (var sl in slots)
+                foreach (var sl in _slotListTmp)
                 {
                     if (sl == null || !sl.gameObject.activeInHierarchy) continue;
                     if (!_cachedHotbar.ContainsSlot(sl)) continue;
@@ -1350,7 +1374,7 @@ namespace RaftPort
                     var cv = rt.GetComponentInParent<Canvas>();
                     Canvas rc = cv != null ? cv.rootCanvas : null;
                     Camera cam = (rc != null && rc.renderMode != RenderMode.ScreenSpaceOverlay) ? rc.worldCamera : null;
-                    Vector3[] c = new Vector3[4];
+                    Vector3[] c = _cornersTmp;
                     rt.GetWorldCorners(c);
                     Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, c[0]);
                     Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, c[2]);

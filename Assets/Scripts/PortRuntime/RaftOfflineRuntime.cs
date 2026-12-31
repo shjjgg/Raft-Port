@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Profiling;
 using UnityEngine.SceneManagement;
 
 namespace RaftPort
@@ -27,6 +29,11 @@ namespace RaftPort
         float _perfWorstDelta;
         long _lastGcMem;
         float _peakRssMb;
+        float _maintCooldown = 30f;
+        float _sceneCleanDelay = -1f;
+        bool _lowMemPending;
+        bool _sceneCleanPending;
+        bool _maintRunning;
 
         void Awake()
         {
@@ -55,6 +62,19 @@ namespace RaftPort
             }
             catch (Exception e) { PortLog.Error("LAN_UI_INIT_FAIL " + e); }
 
+            SceneManager.sceneUnloaded += (scene) =>
+            {
+                _sceneCleanPending = true;
+                _sceneCleanDelay = 6f;
+            };
+            try { Application.quitting += OnAppQuit; } catch { }
+            try
+            {
+                if (Application.platform == RuntimePlatform.Android && GetComponent<KernelEngineTuner>() == null)
+                    gameObject.AddComponent<KernelEngineTuner>();
+            }
+            catch (Exception e) { PortLog.Warn("KERNEL_TUNER_ADD_FAIL " + e.Message); }
+
             SceneManager.sceneLoaded += (scene, mode) =>
             {
                 try
@@ -74,9 +94,9 @@ namespace RaftPort
         {
             // Do NOT downgrade shadows/reflections/AA/softParticles/skinWeights:
             // leave PC quality settings intact; only keep GC latency stable for memory pressure.
-            try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency; } catch { }
+            try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.Interactive; } catch { }
             if (log)
-                PortLog.Stage("PERF_QUALITY", "keepPCQuality aa=" + QualitySettings.antiAliasing
+                PortLog.Stage("PERF_QUALITY", "keepPCQuality gc=Interactive aa=" + QualitySettings.antiAliasing
                     + " rtRefl=" + QualitySettings.realtimeReflectionProbes
                     + " softParticles=" + QualitySettings.softParticles);
         }
@@ -130,15 +150,74 @@ namespace RaftPort
             return 0f;
         }
 
-        void OnLowMemory()
+        static void OnAppQuit() { try { PortLog.Flush(); } catch { } }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) { try { PortLog.Flush(); } catch { } }
+        }
+
+        static float ReadPeakRssMb()
         {
             try
             {
-                PortLog.Warn("LOW_MEMORY_CALLBACK -> UnloadUnusedAssets + GC.Collect");
-                Resources.UnloadUnusedAssets();
-                GC.Collect();
+                if (System.IO.File.Exists("/proc/self/status"))
+                {
+                    foreach (string line in System.IO.File.ReadLines("/proc/self/status"))
+                    {
+                        if (line.StartsWith("VmHWM:"))
+                        {
+                            long kb;
+                            if (long.TryParse(line.Substring(6).Replace("kB", "").Trim(), out kb)) return kb / 1024f;
+                        }
+                    }
+                }
             }
             catch { }
+            return 0f;
+        }
+
+        void OnLowMemory()
+        {
+            // Never run UnloadUnusedAssets / GC synchronously inside OS low-memory callback (causes frame freeze).
+            // Just flag it; the async coroutine below spreads work across frames.
+            _lowMemPending = true;
+            try { PortLog.Warn("LOW_MEMORY_CALLBACK queued async maintenance"); } catch { }
+        }
+
+        void StartMaintenance(string reason)
+        {
+            if (_maintRunning) return;
+            try { StartCoroutine(MaintenanceRoutine(reason)); }
+            catch { _maintRunning = false; }
+        }
+
+        IEnumerator MaintenanceRoutine(string reason)
+        {
+            _maintRunning = true;
+            _lowMemPending = false;
+            _sceneCleanPending = false;
+            _maintCooldown = reason == "low_memory" ? 45f : 90f;
+            yield return null;
+
+            float rssBefore = ReadProcessRssMb();
+            long monoBefore = 0, monoAfter = 0;
+            try { monoBefore = Profiler.GetMonoUsedSizeLong(); } catch { }
+
+            AsyncOperation op = null;
+            try { op = Resources.UnloadUnusedAssets(); } catch { }
+            if (op != null) yield return op;
+
+            // Non-blocking generation-0 collection only (no full-heap blocking collect in gameplay).
+            try { GC.Collect(0); } catch { }
+
+            float rssAfter = ReadProcessRssMb();
+            try { monoAfter = Profiler.GetMonoUsedSizeLong(); } catch { }
+            PortLog.Stage("MEM_CLEANUP_ASYNC",
+                "reason=" + reason
+                + " rssBeforeMb=" + rssBefore.ToString("F0") + " rssAfterMb=" + rssAfter.ToString("F0")
+                + " monoBeforeMb=" + (monoBefore / 1048576L) + " monoAfterMb=" + (monoAfter / 1048576L));
+            _maintRunning = false;
         }
 
         float _memCleanAccum;
@@ -146,20 +225,22 @@ namespace RaftPort
         void Update()
         {
             _memCleanAccum += Time.unscaledDeltaTime;
-            if (_memCleanAccum >= 45f)
+            if (_maintCooldown > 0f) _maintCooldown -= Time.unscaledDeltaTime;
+            if (_sceneCleanDelay > 0f)
+            {
+                _sceneCleanDelay -= Time.unscaledDeltaTime;
+                if (_sceneCleanDelay <= 0f && _sceneCleanPending && _maintCooldown <= 0f)
+                    StartMaintenance("scene_unload");
+            }
+            if (_memCleanAccum >= 10f)
             {
                 _memCleanAccum = 0f;
-                float rssBefore = ReadProcessRssMb();
-                if (rssBefore > 1650f)
+                float rssNow = ReadProcessRssMb();
+                if (_maintCooldown <= 0f)
                 {
-                    try
-                    {
-                        Resources.UnloadUnusedAssets();
-                        GC.Collect();
-                        float rssAfter = ReadProcessRssMb();
-                        PortLog.Stage("MEM_CLEANUP", "rssBeforeMb=" + rssBefore.ToString("F0") + " rssAfterMb=" + rssAfter.ToString("F0"));
-                    }
-                    catch { }
+                    if (_lowMemPending) StartMaintenance("low_memory");
+                    else if (_sceneCleanPending) StartMaintenance("scene_unload");
+                    else if (rssNow > 1650f) StartMaintenance("rss_threshold");
                 }
             }
             _orientTimer += Time.unscaledDeltaTime;
@@ -169,6 +250,14 @@ namespace RaftPort
                 EnforceLandscape();
                 if (QualitySettings.vSyncCount != 0) QualitySettings.vSyncCount = 0;
                 if (Application.targetFrameRate != 60) Application.targetFrameRate = 60;
+                // Adaptive background streaming priority only (runtime property, not a saved config):
+                // yield CPU to main thread while playing in a world; normal priority on menus/loads.
+                try
+                {
+                    ThreadPriority wantPrio = LoadSceneManager.IsGameSceneLoaded ? ThreadPriority.BelowNormal : ThreadPriority.Normal;
+                    if (Application.backgroundLoadingPriority != wantPrio) Application.backgroundLoadingPriority = wantPrio;
+                }
+                catch { }
                 // do not force re-apply quality overrides
             }
 
@@ -192,10 +281,15 @@ namespace RaftPort
                     if (rssMb > _peakRssMb) _peakRssMb = rssMb;
                     string qname = "";
                     try { qname = QualitySettings.names[QualitySettings.GetQualityLevel()]; } catch { }
+                    float hwmMb = ReadPeakRssMb();
+                    long monoUsedMb = 0, nativeReservedMb = 0;
+                    try { monoUsedMb = Profiler.GetMonoUsedSizeLong() / 1048576L; nativeReservedMb = Profiler.GetTotalReservedMemoryLong() / 1048576L; } catch { }
                     PortLog.Stage("FPS_STAT", "avgFps=" + avgFps.ToString("F1") + " worstFrameMs=" + worstMs.ToString("F1")
                         + " rssMb=" + rssMb.ToString("F0") + " peakRssMb=" + _peakRssMb.ToString("F0")
+                        + " hwmRssMb=" + hwmMb.ToString("F0")
                         + " scenes=" + SceneManager.sceneCount
-                        + " monoHeapMb=" + (mem / (1024 * 1024)) + " memDeltaMb=" + memDeltaMb
+                        + " monoHeapMb=" + (mem / (1024 * 1024)) + " monoUsedMb=" + monoUsedMb
+                        + " nativeReservedMb=" + nativeReservedMb + " memDeltaMb=" + memDeltaMb
                         + " quality=" + qname);
                 }
                 catch { }
