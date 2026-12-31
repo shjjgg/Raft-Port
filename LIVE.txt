@@ -1,67 +1,67 @@
-updated_utc: 2026-12-31T11:48:04Z
-runner_host_utc_epoch: 1798717684
+updated_utc: 2026-12-31T11:48:36Z
+runner_host_utc_epoch: 1798717716
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 27G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-	Integration:            51.912 ms
-	Integration of assets:  26.154 ms
-	Thread Wait Time:       -0.111 ms
-	Total Operation Time:   336.348 ms
-Unloading 21 unused Assets / (1.4 MB). Loaded Objects now: 44393.
+	Integration of assets:  24.860 ms
+	Thread Wait Time:       -0.095 ms
+	Total Operation Time:   274.011 ms
+Unloading 53 unused Assets / (1.4 MB). Loaded Objects now: 41238.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 25.463246 ms (FindLiveObjects: 3.525448 ms CreateObjectMapping: 1.527860 ms MarkObjects: 20.157928 ms  DeleteObjects: 0.251169 ms)
+Total: 22.138113 ms (FindLiveObjects: 3.189109 ms CreateObjectMapping: 1.076449 ms MarkObjects: 17.401816 ms  DeleteObjects: 0.469967 ms)
 
-Opening scene 'Assets/_Scenes/Landmarks/37#Landmark_Small#4.unity'
-Unloading 14 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/37#Landmark_Small#4.unity'
-	Deserialize:            168.800 ms
-	Integration:            66.190 ms
-	Integration of assets:  51.297 ms
-	Thread Wait Time:       -0.076 ms
-	Total Operation Time:   286.210 ms
-Unloading 20 unused Assets / (1.4 MB). Loaded Objects now: 36992.
+[Licensing::Client] Successfully resolved entitlement details
+Loaded scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+	Deserialize:            222.544 ms
+	Integration:            63.596 ms
+	Integration of assets:  72.322 ms
+	Thread Wait Time:       -0.094 ms
+	Total Operation Time:   358.368 ms
+Unloading 19 unused Assets / (1.4 MB). Loaded Objects now: 41995.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 26.424019 ms (FindLiveObjects: 8.719078 ms CreateObjectMapping: 1.615534 ms MarkObjects: 15.467968 ms  DeleteObjects: 0.620557 ms)
+Total: 21.071693 ms (FindLiveObjects: 3.449355 ms CreateObjectMapping: 1.353355 ms MarkObjects: 16.019257 ms  DeleteObjects: 0.249065 ms)
 
-Opening scene 'Assets/_Scenes/Landmarks/38#Landmark_Small#5.unity'
-Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/38#Landmark_Small#5.unity'
-	Deserialize:            170.123 ms
-	Integration:            44.367 ms
-	Integration of assets:  26.548 ms
-	Thread Wait Time:       -0.028 ms
-	Total Operation Time:   241.011 ms
-Unloading 24 unused Assets / (1.4 MB). Loaded Objects now: 38621.
+Loaded scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+	Deserialize:            196.504 ms
+	Integration:            40.088 ms
+	Integration of assets:  25.742 ms
+	Thread Wait Time:       -0.067 ms
+	Total Operation Time:   262.267 ms
+Unloading 23 unused Assets / (1.4 MB). Loaded Objects now: 41184.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 20.988407 ms (FindLiveObjects: 2.890944 ms CreateObjectMapping: 1.320835 ms MarkObjects: 16.491708 ms  DeleteObjects: 0.283870 ms)
+Total: 27.661578 ms (FindLiveObjects: 2.840650 ms CreateObjectMapping: 1.061250 ms MarkObjects: 23.485036 ms  DeleteObjects: 0.273972 ms)
 
-Opening scene 'Assets/_Scenes/Landmarks/39#Landmark_Small#6.unity'
-Unloading 20 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+Unloading 91 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/39#Landmark_Small#6.unity'
-	Deserialize:            202.328 ms
-	Integration:            70.462 ms
-	Integration of assets:  85.428 ms
-	Thread Wait Time:       -0.193 ms
-	Total Operation Time:   358.026 ms
-Unloading 16 unused Assets / (1.4 MB). Loaded Objects now: 39924.
-Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 24.664867 ms (FindLiveObjects: 3.285660 ms CreateObjectMapping: 1.560712 ms MarkObjects: 19.563539 ms  DeleteObjects: 0.254214 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+	Deserialize:            412.511 ms
+	Integration:            423.803 ms
+	Integration of assets:  56.469 ms
+	Thread Wait Time:       -0.213 ms
+	Total Operation Time:   892.570 ms
+Unloading 96 unused Assets / (1.4 MB). Loaded Objects now: 53184.
+Memory consumption went from 0.58 GB to 0.58 GB.
+Total: 21.904326 ms (FindLiveObjects: 4.352070 ms CreateObjectMapping: 1.462238 ms MarkObjects: 15.519815 ms  DeleteObjects: 0.569542 ms)
 
-Opening scene 'Assets/_Scenes/Landmarks/40#Landmark_Small#7.unity'
-Unloading 38 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/45#Landmark_BalboaIsland.unity'
+Unloading 856 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/40#Landmark_Small#7.unity'
-	Deserialize:            194.888 ms
-	Integration:            52.398 ms
-	Integration of assets:  37.063 ms
-	Thread Wait Time:       -0.060 ms
-	Total Operation Time:   284.290 ms
-Unloading 25 unused Assets / (1.4 MB). Loaded Objects now: 39775.
-Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 30.134221 ms (FindLiveObjects: 4.384770 ms CreateObjectMapping: 2.267951 ms MarkObjects: 23.115406 ms  DeleteObjects: 0.365282 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/45#Landmark_BalboaIsland.unity'
+	Deserialize:            1328.518 ms
+	Integration:            1094.792 ms
+	Integration of assets:  5529.317 ms
+	Thread Wait Time:       -1.146 ms
+	Total Operation Time:   7951.481 ms
+Unloading 687 unused Assets / (7.6 MB). Loaded Objects now: 103548.
+Memory consumption went from 0.88 GB to 0.87 GB.
+Total: 36.824994 ms (FindLiveObjects: 9.539548 ms CreateObjectMapping: 2.501086 ms MarkObjects: 21.276435 ms  DeleteObjects: 3.507043 ms)
