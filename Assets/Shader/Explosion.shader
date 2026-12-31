@@ -47,8 +47,8 @@ struct VS_OUT
 };
 
 Texture2D _TopTexture0;
-Texture2D unity_ProbeVolumeSH;
-Texture2D unity_SpecCube1;
+Texture3D unity_ProbeVolumeSH;
+TextureCube unity_SpecCube1;
 
 SamplerState sampler__TopTexture0;
 SamplerState sampler_unity_ProbeVolumeSH;

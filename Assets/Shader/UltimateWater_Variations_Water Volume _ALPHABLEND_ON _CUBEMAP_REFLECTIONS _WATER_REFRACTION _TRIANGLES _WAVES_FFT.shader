@@ -112,7 +112,7 @@ Texture2D _GlobalDisplacementMap3;
 Texture2D _RefractionTex2;
 Texture2D _SubsurfaceScattering;
 Texture2D _WaterlessDepthTexture;
-Texture2D unity_SpecCube1;
+TextureCube unity_SpecCube1;
 
 SamplerState sampler__GlobalDisplacementMap;
 SamplerState sampler__GlobalDisplacementMap1;

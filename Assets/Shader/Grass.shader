@@ -928,7 +928,7 @@ struct PS_OUT
 
 Texture2D _Texture0;
 Texture2D _TextureSample0;
-Texture2D unity_ProbeVolumeSH;
+Texture3D unity_ProbeVolumeSH;
 
 SamplerState sampler__Texture0;
 SamplerState sampler__TextureSample0;

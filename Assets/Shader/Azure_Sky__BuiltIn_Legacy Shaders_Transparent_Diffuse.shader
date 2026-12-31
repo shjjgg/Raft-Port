@@ -39,7 +39,7 @@ struct VS_OUT
 };
 
 Texture2D _MainTex;
-Texture2D unity_ProbeVolumeSH;
+Texture3D unity_ProbeVolumeSH;
 
 SamplerState sampler__MainTex;
 SamplerState sampler_unity_ProbeVolumeSH;

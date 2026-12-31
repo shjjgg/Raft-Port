@@ -55,8 +55,8 @@ struct VS_OUT
 Texture2D _Diffuse;
 Texture2D _MetallicRSmoothnessA;
 Texture2D _Normal;
-Texture2D unity_ProbeVolumeSH;
-Texture2D unity_SpecCube1;
+Texture3D unity_ProbeVolumeSH;
+TextureCube unity_SpecCube1;
 
 SamplerState sampler__Diffuse;
 SamplerState sampler__MetallicRSmoothnessA;
@@ -936,7 +936,7 @@ struct PS_IN
 };
 
 Texture2D _Diffuse;
-Texture2D _DitherMaskLOD;
+Texture3D _DitherMaskLOD;
 Texture2D _Normal;
 
 SamplerState sampler__Diffuse;

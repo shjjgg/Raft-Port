@@ -36,8 +36,8 @@ struct VS_OUT
 
 Texture2D _Azure_CloudNoise;
 Texture2D _Azure_MoonTexture;
-Texture2D _Azure_StarNoiseTexture;
-Texture2D _Azure_StarfieldTexture;
+TextureCube _Azure_StarNoiseTexture;
+TextureCube _Azure_StarfieldTexture;
 Texture2D _Azure_SunTexture;
 
 SamplerState sampler__Azure_CloudNoise;
