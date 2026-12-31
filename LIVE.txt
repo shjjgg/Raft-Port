@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T17:29:15Z
-runner_host_utc_epoch: 1798738155
+updated_utc: 2026-12-31T17:29:46Z
+runner_host_utc_epoch: 1798738186
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 4.5G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    Full variant space:         5440
-    After settings filtering:   5440
-    After built-in stripping:   960
-    After scriptable stripping: 960
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 33.19 seconds. Local cache hits 236 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 724 variants (99.50s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "FORWARD" (vp)
-    Full variant space:         3760
-    After settings filtering:   3760
-    After built-in stripping:   780
-    After scriptable stripping: 780
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 24.52 seconds. Local cache hits 194 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 586 variants (73.41s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         40
-    After settings filtering:   40
-    After built-in stripping:   120
-    After scriptable stripping: 120
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 3.63 seconds. Local cache hits 26 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 94 variants (10.82s CPU time), skipped 0 variants
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.10s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         2400
-    After settings filtering:   2400
-    After built-in stripping:   480
-    After scriptable stripping: 480
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 15.26 seconds. Local cache hits 116 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 364 variants (45.60s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "DEFERRED" (vp)
-    Full variant space:         600
-    After settings filtering:   600
-    After built-in stripping:   480
-    After scriptable stripping: 480
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 15.60 seconds. Local cache hits 117 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 363 variants (46.59s CPU time), skipped 0 variants
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "" (vp)
-    Full variant space:         64
-    After settings filtering:   64
-    After built-in stripping:   192
-    After scriptable stripping: 192
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 4.44 seconds. Local cache hits 45 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 147 variants (13.20s CPU time), skipped 0 variants
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "" (vp)
-    Full variant space:         160
-    After settings filtering:   160
-    After built-in stripping:   120
-    After scriptable stripping: 120
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.10s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.16s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.16s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-DepthNormalsTexture in 0.00s
+    vulkan (total internal programs: 30, unique: 10)
+Compiling shader "Hidden/Internal-PrePassLighting" pass "" (vp)
+    Full variant space:         47
+    After settings filtering:   47
+    After built-in stripping:   39
+    After scriptable stripping: 39
     Processed in 0.00 seconds
     starting compilation...
