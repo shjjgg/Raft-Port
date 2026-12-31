@@ -1,12 +1,11 @@
-updated_utc: 2026-12-31T15:58:17Z
-runner_host_utc_epoch: 1798732697
+updated_utc: 2026-12-31T15:58:49Z
+runner_host_utc_epoch: 1798732729
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    Processed in 0.00 seconds
     starting compilation...
     finished in 0.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.44s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
@@ -66,3 +65,4 @@ Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
     After scriptable stripping: 1920
     Processed in 0.00 seconds
     starting compilation...
+    [ 60s] 597 / 1920 variants ready
