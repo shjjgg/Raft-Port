@@ -1,68 +1,67 @@
-updated_utc: 2026-12-31T11:45:56Z
-runner_host_utc_epoch: 1798717556
+updated_utc: 2026-12-31T11:46:27Z
+runner_host_utc_epoch: 1798717587
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 30G
+library_size: 27G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Assets/Scripts/Game/RGD_Reciever.cs(50,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Reciever'
-Assets/Scripts/Game/RGD_RecieverFrequencies.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RecieverFrequencies'
-Assets/Scripts/Game/RGD_Recycler.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Recycler'
-Assets/Scripts/Game/RGD_ResearchTable.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTable'
-Assets/Scripts/Game/RGD_ResearchTableWorld.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTableWorld'
-Assets/Scripts/Game/RGD_RotationComponent.cs(22,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RotationComponent'
-Assets/Scripts/Game/RGD_Sail.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sail'
-Assets/Scripts/Game/RGD_Scarecrow.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Scarecrow'
-Assets/Scripts/Game/RGD_Settings_Character.cs(113,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Settings_Character'
-Assets/Scripts/Game/RGD_Shark_State_BiteRaft.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Shark_State_BiteRaft'
-Assets/Scripts/Game/RGD_Slot.cs(56,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Slot'
-Assets/Scripts/Game/RGD_SnowmobileSeat.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_SnowmobileSeat'
-Assets/Scripts/Game/RGD_Sprinkler.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sprinkler'
-Assets/Scripts/Game/RGD_StateMachine.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_StateMachine'
-Assets/Scripts/Game/RGD_StateMachine_HyenaBoss.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_StateMachine_HyenaBoss'
-Assets/Scripts/Game/RGD_StateMachine_VarunaBoss.cs(30,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_StateMachine_VarunaBoss'
-Assets/Scripts/Game/RGD_SteeringWheel.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_SteeringWheel'
-Assets/Scripts/Game/RGD_Stonebird.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Stonebird'
-Assets/Scripts/Game/RGD_Stonebird_DropStone.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Stonebird_DropStone'
-Assets/Scripts/Game/RGD_Stonebird_GrabStone.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Stonebird_GrabStone'
-Assets/Scripts/Game/RGD_Storage.cs(38,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Storage'
-Assets/Scripts/Game/RGD_Tank.cs(22,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Tank'
-Assets/Scripts/Game/RGD_TextWriterObject.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_TextWriterObject'
-Assets/Scripts/Game/RGD_TradingPost.cs(93,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_TradingPost'
-Assets/Scripts/Game/RGD_TreasurePoint_Landmark_Networked.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_TreasurePoint_Landmark_Networked'
-Assets/Scripts/Game/RGD_TreasurePoint_Networked.cs(38,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_TreasurePoint_Networked'
-Assets/Scripts/Game/RGD_TriggerBoxAchievementUnlocker.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_TriggerBoxAchievementUnlocker'
-Assets/Scripts/Game/RGD_TradingPost.cs(31,8): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_TradingPost.RGD_TradingPostItem'
-Assets/Scripts/Game/RGD_WindTurbine.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_WindTurbine'
-Assets/Scripts/Game/RGD_WorldEvent.cs(47,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_WorldEvent'
-Assets/Scripts/Game/RGD_Yield.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Yield'
-Assets/Scripts/Game/RemoteConfigManager.cs(37,3): warning CS0618: 'ConfigManager' is obsolete: 'The Remote Config implementation you are using is now deprecated as of version 3.x. It will continue to function, but in order to use the newly supported implementa
-Assets/Scripts/Game/RemoteConfigManager.cs(43,3): warning CS0618: 'ConfigManager' is obsolete: 'The Remote Config implementation you are using is now deprecated as of version 3.x. It will continue to function, but in order to use the newly supported implementa
-Assets/Scripts/Game/RemoteConfigManager.cs(48,3): warning CS0618: 'ConfigManager' is obsolete: 'The Remote Config implementation you are using is now deprecated as of version 3.x. It will continue to function, but in order to use the newly supported implementa
-Assets/Scripts/Game/RemoteConfigManager.cs(53,3): warning CS0618: 'ConfigManager' is obsolete: 'The Remote Config implementation you are using is now deprecated as of version 3.x. It will continue to function, but in order to use the newly supported implementa
-Assets/Scripts/Game/RemoteConfigManager.cs(59,17): warning CS0618: 'ConfigManager' is obsolete: 'The Remote Config implementation you are using is now deprecated as of version 3.x. It will continue to function, but in order to use the newly supported implement
-Assets/Scripts/Game/SerializableVector3.cs(34,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'SerializableVector3'
-Assets/Scripts/Game/SteamManager.cs(81,3): warning CS0162: Unreachable code detected
-Assets/Scripts/Game/TikiPole_Head.cs(44,8): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'TikiPole_Head.Message_TikiPoleComplete'
-Assets/Scripts/Game/UnityStandardAssets/ImageEffects/Tonemapping.cs(202,4): warning CS0618: 'RenderTexture.MarkRestoreExpected()' is obsolete: 'This function has no effect.'
-Assets/Scripts/Game/UnityStandardAssets/ImageEffects/PostEffectsBase.cs(92,9): warning CS0618: 'SystemInfo.supportsImageEffects' is obsolete: 'supportsImageEffects always returns true, no need to call it'
-Assets/Scripts/Game/UnityStandardAssets/ImageEffects/PostEffectsBase.cs(92,45): warning CS0618: 'SystemInfo.supportsRenderTextures' is obsolete: 'supportsRenderTextures always returns true, no need to call it'
-Assets/Scripts/Game/UltimateWater/WaveParticlesSystemGPU.cs(244,53): warning CS0618: 'ComputeBufferType.DrawIndirect' is obsolete: 'Enum member DrawIndirect has been deprecated. Use IndirectArguments instead (UnityUpgradable) -> IndirectArguments'
-Assets/Scripts/Game/UltimateWater/WaveParticlesSystemGPU.cs(249,53): warning CS0618: 'ComputeBufferType.DrawIndirect' is obsolete: 'Enum member DrawIndirect has been deprecated. Use IndirectArguments instead (UnityUpgradable) -> IndirectArguments'
-Assets/Scripts/Game/UltimateWater/Spray.cs(544,47): warning CS0618: 'ComputeBufferType.DrawIndirect' is obsolete: 'Enum member DrawIndirect has been deprecated. Use IndirectArguments instead (UnityUpgradable) -> IndirectArguments'
-Assets/Scripts/Game/QuestInteractable_Lift.cs(25,29): warning CS0649: Field 'QuestInteractable_Lift.emitter_Mechanism2' is never assigned to, and will always have its default value null
-Assets/Scripts/Game/ColorBar.cs(14,16): warning CS0649: Field 'ColorBar.barHeight' is never assigned to, and will always have its default value 0
-Assets/Scripts/Game/WardrobeMenu.cs(11,21): warning CS0649: Field 'WardrobeMenu.gamepadBack' is never assigned to, and will always have its default value null
-Assets/Scripts/Game/JoinGameBoxConsole.cs(53,21): warning CS0649: Field 'JoinGameBoxConsole.worldCodeField' is never assigned to, and will always have its default value null
-Assets/Scripts/Game/LineRenderFollow.cs(9,32): warning CS0649: Field 'LineRenderFollow.followTargets' is never assigned to, and will always have its default value null
-Assets/Scripts/Game/LandmarkItem_SnowmobileShed.cs(6,25): warning CS0649: Field 'LandmarkItem_SnowmobileShed.shed' is never assigned to, and will always have its de
-[ApiUpdater] Total time: 7243ms, Parse response file: 59ms, Collect updater configs: 271ms, Update: 6906ms, Save: 7ms Files: 2 modified / 2 visited / 2408 total (Library/Bee/artifacts/1300b0aP.dag/Assembly-CSharp.dll).
-[API Updater] Updated Files:
-Skipping ScriptUpdater consent dialog. Consent declined based on command line parameters.
-Finished running ScriptUpdaters
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aP.dag" --continue-on-failure ScriptAssemblies
-WorkingDir: /github/workspace
-ExitCode: 0 Duration: 0s94ms
-*** Tundra build success (0.03 seconds), 0 items updated, 118 evaluated
-BuildPlayerGenerator: Succeeded
+ #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #30 Application::ParseARGVCommands()
+ #31 Application::FinishLoadingProject()
+ #32 InitializeUnity(void*)
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
+
+Registering precompiled user dll's ...
+Registered in 0.008691 seconds.
+Asset Pipeline Refresh: Total: 0.339 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=338 ms
+		Asset DB Callback time: managed=0 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2815, non-scripts=16024
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeBeforeRefreshCallbacks: 0.002ms
+	ApplyChangesToAssetFolders: 0.076ms
+	Scan: 191.054ms
+	OnSourceAssetsModified: 0.000ms
+	InitializeImportedAssetsSnapshot: 4.132ms
+	GetAllGuidsForCategorization: 1.208ms
+	CategorizeAssets: 106.599ms
+	ImportOutOfDateAssets: 6.309ms (1.600ms without children)
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.009ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 1.028ms
+		OnDemandSchedulerStart: 0.671ms
+	ReloadSourceAssets: 0.633ms
+	UnloadImportedAssets: 0.616ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.536ms
+	UnloadStreamsBegin: 0.064ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.619ms
+	GetLoadedSourceAssetsSnapshot: 0.288ms
+	PersistCurrentRevisions: 0.573ms
+	UnloadStreamsEnd: 0.046ms
+	Untracked: 26.072ms
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 2577 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            2999.200 ms
+	Integration:            262.723 ms
+	Integration of assets:  8469.590 ms
+	Thread Wait Time:       -2.104 ms
+	Total Operation Time:   11729.408 ms
+Unloading 94 unused Assets / (0.7 MB). Loaded Objects now: 60170.
+Memory consumption went from 477.9 MB to 477.2 MB.
+Total: 32.796267 ms (FindLiveObjects: 4.854256 ms CreateObjectMapping: 1.797173 ms MarkObjects: 25.655104 ms  DeleteObjects: 0.488862 ms)
