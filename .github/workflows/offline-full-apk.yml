@@ -29,35 +29,60 @@ jobs:
         with:
           fetch-depth: 1
           lfs: false
-
       - name: Free disk space fast
         run: |
           set -x
           sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell                       /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
           docker system prune -af --volumes >/dev/null 2>&1 || true
           df -h .
-
-      - name: Restore asset import cache (ArtifactDB/SourceAssetDB/Artifacts)
+      - name: Restore LibImp bdb
         uses: actions/cache/restore@v4
         with:
-          path: |
-            Library/ArtifactDB*
-            Library/SourceAssetDB*
-            Library/ScriptMapper*
-            Library/Artifacts
-          key: LibImport-v3-2021.3.45f2-${{ github.run_id }}
-          restore-keys: |
-            LibImport-v3-2021.3.45f2-
-            Library-OfflineFull-2021.3.45f2-
+          path: _ci_cache/bdb
+          key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
+          restore-keys: 'LibImpV4-bdb-2021.3.45f2-
 
-      - name: Restore shader variant cache
+            '
+      - name: Restore LibImp b0
+        uses: actions/cache/restore@v4
+        with:
+          path: _ci_cache/b0
+          key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
+          restore-keys: 'LibImpV4-b0-2021.3.45f2-
+
+            '
+      - name: Restore LibImp b1
+        uses: actions/cache/restore@v4
+        with:
+          path: _ci_cache/b1
+          key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
+          restore-keys: 'LibImpV4-b1-2021.3.45f2-
+
+            '
+      - name: Restore LibImp b2
+        uses: actions/cache/restore@v4
+        with:
+          path: _ci_cache/b2
+          key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
+          restore-keys: 'LibImpV4-b2-2021.3.45f2-
+
+            '
+      - name: Restore LibImp b3
+        uses: actions/cache/restore@v4
+        with:
+          path: _ci_cache/b3
+          key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
+          restore-keys: 'LibImpV4-b3-2021.3.45f2-
+
+            '
+      - name: Restore LibShader cache
         uses: actions/cache/restore@v4
         with:
           path: Library/ShaderCache
-          key: LibShader-v3-2021.3.45f2-${{ github.run_id }}
-          restore-keys: |
-            LibShader-v3-2021.3.45f2-
+          key: LibShaderV4-2021.3.45f2-${{ github.sha }}
+          restore-keys: 'LibShaderV4-2021.3.45f2-
 
+            '
       - name: Download & extract full asset payload
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,7 +107,6 @@ jobs:
           du -sh Assets
           echo "scene files: $(find Assets -name '*.unity' | wc -l)"
           ls -lh Assets/StreamingAssets/*.bank Assets/StreamingAssets/Data.rgd
-
       - name: Start live Unity log heartbeat mirror (no-login public branch)
         shell: bash
         env:
@@ -159,6 +183,9 @@ jobs:
           chmod +x /tmp/mirror_unity_log.sh
           nohup /tmp/mirror_unity_log.sh > /tmp/mirror_unity_log.out 2>&1 &
           echo "live mirror v2 started pid $!"
+      - name: Merge staged Library cache
+        shell: bash
+        run: "set -e\nmkdir -p Library\nfor b in bdb b0 b1 b2 b3; do\n  if [ -d \"_ci_cache/$b/Library\" ]; then\n    cp -al \"_ci_cache/$b/Library/.\" Library/ 2>/dev/null || cp -a \"_ci_cache/$b/Library/.\" Library/\n  fi\ndone\nrm -rf _ci_cache\n"
       - name: Build Android offline full APK (GameCI unity-builder v4)
         timeout-minutes: 150
         uses: game-ci/unity-builder@v4
@@ -174,11 +201,9 @@ jobs:
           androidExportType: androidPackage
           buildsPath: build
           buildName: RaftOfflineFull
-
       - name: Stop live Unity log mirror
         if: always()
         run: touch /tmp/stop_unity_log_mirror
-
       - name: Inspect APK contents & manifest permissions
         if: success()
         run: |
@@ -207,7 +232,6 @@ jobs:
           manifest = z.read('AndroidManifest.xml')
           print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
           PY
-
       - name: Upload APK to Release offline-full-apk (success only)
         if: success()
         env:
@@ -235,7 +259,6 @@ jobs:
             (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
             gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
           fi
-
       - name: Upload Evidence & APK artifact
         if: success()
         uses: actions/upload-artifact@v4
@@ -247,57 +270,58 @@ jobs:
             Evidence/**
           if-no-files-found: warn
           retention-days: 7
-
-      - name: Save asset import cache (success only, no partial cache poisoning)
+      - name: Stage import buckets via hardlinks
+        id: stage_cache
         if: success()
+        shell: bash
+        run: "set -e\nrm -rf _ci_cache\nmkdir -p _ci_cache/bdb/Library\nfor sub in b0 b1 b2 b3; do mkdir -p \"_ci_cache/$sub/Library/Artifacts\"; done\nfor f in Library/ArtifactDB* Library/SourceAssetDB* Library/ScriptMapper*; do\n  if [ -e \"$f\" ]; then cp -al \"$f\" _ci_cache/bdb/Library/ 2>/dev/null || cp -a \"$f\" _ci_cache/bdb/Library/; fi\ndone\nfor d in Library/Artifacts/*; do\n  if [ -d \"$d\" ]; then\n    case \"$(basename \"$d\")\" in\n      0*|1*|2*|3*) g=b0 ;;\n      4*|5*|6*|7*) g=b1 ;;\n      8*|9*|a*|b*) g=b2 ;;\n      *) g=b3 ;;\n    esac\n    cp -al \"$d\" \"_ci_cache/$g/Library/Artifacts/\" 2>/dev/null || cp -a \"$d\" \"_ci_cache/$g/Library/Artifacts/\"\n  fi\ndone\ndu -sh _ci_cache/* || true\n"
+      - name: Save LibCache bdb
+        if: success() && steps.stage_cache.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: |
-            Library/ArtifactDB*
-            Library/SourceAssetDB*
-            Library/ScriptMapper*
-            Library/Artifacts
-          key: LibImport-v3-2021.3.45f2-${{ github.run_id }}
-
-      - name: Save shader cache (success only)
+          path: _ci_cache/bdb
+          key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
+      - name: Save LibCache b0
+        if: success() && steps.stage_cache.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: _ci_cache/b0
+          key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
+      - name: Save LibCache b1
+        if: success() && steps.stage_cache.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: _ci_cache/b1
+          key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
+      - name: Save LibCache b2
+        if: success() && steps.stage_cache.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: _ci_cache/b2
+          key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
+      - name: Save LibCache b3
+        if: success() && steps.stage_cache.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: _ci_cache/b3
+          key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
+      - name: Save LibShader cache
         if: success()
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
           path: Library/ShaderCache
-          key: LibShader-v3-2021.3.45f2-${{ github.run_id }}
-
-      - name: Prune superseded cache generations to protect 10GB repo quota
+          key: LibShaderV4-2021.3.45f2-${{ github.sha }}
+      - name: Prune superseded caches to protect 10GB quota
         if: success()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import os, json, urllib.request
-          repo = os.environ['GITHUB_REPOSITORY']
-          tok = os.environ['GH_TOKEN']
-          H = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}
-          keep = {
-              'LibImport-v3-2021.3.45f2-' + os.environ['GITHUB_RUN_ID'],
-              'LibShader-v3-2021.3.45f2-' + os.environ['GITHUB_RUN_ID'],
-          }
-          try:
-              data = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/caches?per_page=100', headers=H), timeout=30))
-              for c in data.get('actions_caches', []):
-                  k = c['key']
-                  if k in keep:
-                      continue
-                  if k.startswith('LibImport-v3-') or k.startswith('LibShader-v3-') or k.startswith('Library-OfflineFull-'):
-                      cid = c['id']
-                      try:
-                          urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/caches/{cid}', headers=H, method='DELETE'), timeout=30)
-                          print('deleted superseded cache:', cid, k)
-                      except Exception as e:
-                          print('delete failed', cid, e)
-          except Exception as e:
-              print('list caches failed', e)
-          PY
-
+          GH_SHA: ${{ github.sha }}
+        run: "python3 - <<'PY'\nimport os, json, urllib.request\nU = \"2021.3.45f2\"\nsha = os.environ[\"GH_SHA\"]\nprefixes = [\"LibImpV4-bdb-\", \"LibImpV4-b0-\", \"LibImpV4-b1-\", \"LibImpV4-b2-\", \"LibImpV4-b3-\", \"LibShaderV4-\"]\nkeep = {p + U + \"-\" + sha for p in prefixes}\ndelete_prefixes = (\"LibImpV4-\", \"LibShaderV4-\", \"LibImport-v3-\", \"LibShader-v3-\", \"Library-OfflineFull-\")\nrepo = os.environ[\"GITHUB_REPOSITORY\"]\ntok = os.environ[\"GH_TOKEN\"]\nH = {\"Authorization\": \"Bearer \" + tok, \"Accept\": \"application/vnd.github+json\"}\ndata = json.load(urllib.request.urlopen(urllib.request.Request(f\"https://api.github.com/repos/{repo}/actions/caches?per_page=100\", headers=H), timeout=30))\nfor c in data.get(\"actions_caches\", []):\n    k = c[\"key\"]\n    if k in keep:\n        continue\n    if any(k.startswith(p) for p in delete_prefixes):\n        try:\n            urllib.request.urlopen(urllib.request.Request(f\"https://api.github.com/repos/{repo}/actions/caches/{c['id']}\"\
+          , headers=H, method=\"DELETE\"), timeout=30)\n            print(\"deleted old cache:\", k)\n        except Exception as e:\n            print(\"delete failed\", k, e)\nPY\n"
