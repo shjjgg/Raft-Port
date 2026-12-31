@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T11:51:14Z
-runner_host_utc_epoch: 1798717874
+updated_utc: 2026-12-31T11:51:46Z
+runner_host_utc_epoch: 1798717906
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 28G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #37 mono_runtime_invoke
- #38 mono_runtime_invoke
- #39 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #40 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #41 Application::ParseARGVCommands()
- #42 Application::FinishLoadingProject()
- #43 InitializeUnity(void*)
- #44 g_main_context_check
- #45 g_main_context_dispatch
- #46 g_io_channel_new_file
- #47 g_main_loop_run
- #48 gtk_main
- #49 main
- #50 __libc_init_first
- #51 __libc_start_main
- #52 _start
-
-Unloading 1004 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Script 'LaserChallenge_ReflectiveRaycast' on GameObject MirrorChallenge_Caster has possibly missing Required Components!
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:80)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-Script 'LaserChallenge_ReflectiveRaycast' on GameObject MirrorChallenge_Caster has possibly missing Required Components!
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:80)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-[Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Assets/_Scenes/Landmarks/55#Landmark_Temperance#.unity'
-	Deserialize:            808.021 ms
-	Integration:            2092.533 ms
-	Integration of assets:  5306.219 ms
-	Thread Wait Time:       -0.364 ms
-	Total Operation Time:   8206.409 ms
-Unloading 1379 unused Assets / (182.6 MB). Loaded Objects now: 62601.
-Memory consumption went from 1.21 GB to 1.04 GB.
-Total: 57.178967 ms (FindLiveObjects: 7.766300 ms CreateObjectMapping: 2.961746 ms MarkObjects: 37.895941 ms  DeleteObjects: 8.554199 ms)
-
-Couldn't create a Convex Mesh from source mesh "Cube" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:80)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-Opening scene 'Assets/_Scenes/Landmarks/56#Landmark_Utopia#.unity'
-Unloading 1999 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Post FX/Depth Of Field in 0.00s
+    vulkan (total internal programs: 54, unique: 9)
+Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   12
+    After scriptable stripping: 12
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 12 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   6
+    After scriptable stripping: 6
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 6 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Post FX/Bloom in 0.00s
+    vulkan (total internal programs: 24, unique: 7)
+Compiling compute shader "Ripples - Setup"
+    starting stripping...
+    finished in 0.00 seconds. 2 of 2 variants left
+    2 variants, starting compilation...
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 1 variants
+Compiling shader "UltimateWater/Dynamic/Simulation" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UltimateWater/Dynamic/Simulation in 0.00s
+    vulkan (total internal programs: 3, unique: 1)
