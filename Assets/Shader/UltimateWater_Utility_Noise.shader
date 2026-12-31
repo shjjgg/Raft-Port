@@ -1,1892 +1,476 @@
-Shader "UltimateWater/Utility/Noise" {
-	Properties {
+Shader "UltimateWater/Utility/Noise"
+{
+    Properties
+{
 		_Period ("Period", Vector) = (8,8,8,8)
 		_Offset ("Offset", Vector) = (0,0,0,0)
 	}
-	SubShader {
-		Tags { "RenderType"="Opaque"  }
-		LOD 100
-		CGINCLUDE
-			#include "UnityCG.cginc"
-			float4 colOf(float4x4 m, int c) { return float4(m[0][c], m[1][c], m[2][c], m[3][c]); }
+    SubShader
+    {
+        
+        LOD 200
+        Pass
+        {
+			Cull Off
+			ZWrite On
+			ZTest LEqual
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
 
-float4 _bitand(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; return asfloat(((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1))); }
-float4 _bitor(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; uint4 m=((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1)); return asfloat((ua^ub)+m); }
-float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
-float4 _bitnot(float4 a){ return asfloat(asuint(a) ^ 0xFFFFFFFFu); }
-int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
-float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
-float4 _cmplt(float4 a, float4 b){ return float4((a.x<b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpge(float4 a, float4 b){ return float4((a.x>=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpgt(float4 a, float4 b){ return float4((a.x>b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmple(float4 a, float4 b){ return float4((a.x<=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpeq(float4 a, float4 b){ return float4((a.x==b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y==b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z==b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w==b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpne(float4 a, float4 b){ return float4((a.x!=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y!=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z!=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w!=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x<y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y<y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z<y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w<y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x>=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y>=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z>=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w>=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x==y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y==y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z==y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w==y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x!=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y!=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z!=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w!=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _frc(float4 a){ return frac(a); }
-float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
+float4 _Period;
+float4 _Offset;
 
-		ENDCG
-		Pass {
+VS_OUT vert(float2 texcoord : TEXCOORD)
+{
+
+
+	VS_OUT o;
+
+	o.sv_position = float4(2 * texcoord - 1, 0, 1);
+	o.texcoord = texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[4];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = _Period;
+cb0[3] = _Offset;
+
+
+	float2 t0 = i.texcoord + cb0[3].xy;
+	float3 t1 = floor(float3(t0, cb0[3].z) * cb0[2].x);
+	float3 t2 = -69 * floor(0.0144927539 * t1) + t1;
+	float4 t3 = float4(t2.xy, step(t2.xy, 67.5) * (t2.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t4 = t3 * t3;
+	float4 t5 = t4.xzxz * t4.yyww;
+	float t6 = step(t2.z, 67.5) * (t2.z + 1);
+	float3 t7 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t6 + float3(635.298706, 682.357483, 668.926514));
+	float4 t8 = frac(t5 * t7.x) - 0.499989986;
+	float4 t9 = frac(t5 * t7.y) - 0.499989986;
+	float4 t10 = frac(t5 * t7.z) - 0.499989986;
+	float3 t11 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t2.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t12 = frac(t5 * t11.x) - 0.499989986;
+	float4 t13 = frac(t5 * t11.y) - 0.499989986;
+	float4 t14 = frac(t5 * t11.z) - 0.499989986;
+	float3 t15 = floor(float3(t0, cb0[3].z) * cb0[2].y + 100);
+	float3 t16 = -69 * floor(0.0144927539 * t15) + t15;
+	float4 t17 = float4(t16.xy, step(t16.xy, 67.5) * (t16.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t18 = t17 * t17;
+	float4 t19 = t18.xzxz * t18.yyww;
+	float t20 = step(t16.z, 67.5) * (t16.z + 1);
+	float3 t21 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t20 + float3(635.298706, 682.357483, 668.926514));
+	float4 t22 = frac(t19 * t21.x) - 0.499989986;
+	float4 t23 = frac(t19 * t21.y) - 0.499989986;
+	float4 t24 = frac(t19 * t21.z) - 0.499989986;
+	float3 t25 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t16.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t26 = frac(t19 * t25.x) - 0.499989986;
+	float4 t27 = frac(t19 * t25.y) - 0.499989986;
+	float4 t28 = frac(t19 * t25.z) - 0.499989986;
+	float2 t29 = t0 * cb0[2].y + 100 - t15.xy;
+	float2 t30 = t29 - 1;
+	float t31 = t29.x * (6 * t29.x - 15) + 10;
+	float t32 = t29.x * t29.x * t29.x;
+	float t33 = 1 - t31 * t32;
+	float3 t34 = floor(float3(t0, cb0[3].z) * cb0[2].z - 100);
+	float3 t35 = -69 * floor(0.0144927539 * t34) + t34;
+	float4 t36 = float4(t35.xy, step(t35.xy, 67.5) * (t35.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t37 = t36 * t36;
+	float4 t38 = t37.xzxz * t37.yyww;
+	float t39 = step(t35.z, 67.5) * (t35.z + 1);
+	float3 t40 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t39 + float3(635.298706, 682.357483, 668.926514));
+	float4 t41 = frac(t38 * t40.x) - 0.499989986;
+	float4 t42 = frac(t38 * t40.y) - 0.499989986;
+	float4 t43 = frac(t38 * t40.z) - 0.499989986;
+	float3 t44 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t35.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t45 = frac(t38 * t44.x) - 0.499989986;
+	float4 t46 = frac(t38 * t44.y) - 0.499989986;
+	float4 t47 = frac(t38 * t44.z) - 0.499989986;
+	float2 t48 = t0 * cb0[2].z - 100 - t34.xy;
+	float2 t49 = t48 - 1;
+	float t50 = t48.x * (6 * t48.x - 15) + 10;
+	float t51 = t48.x * t48.x * t48.x;
+	float t52 = 1 - t50 * t51;
+	float t53 = cb0[2].x * cb0[3].z - t1.z;
+	float2 t54 = t0 * cb0[2].x - t1.xy;
+	float2 t55 = t54 - 1;
+	float t56 = t54.x * (6 * t54.x - 15) + 10;
+	float t57 = t54.x * t54.x * t54.x;
+	float3 t58 = float3(t56 * t57, float2(t54.y, t53) * float2(t54.y, t53) * float2(t54.y, t53) * (float2(t54.y, t53) * (6 * float2(t54.y, t53) - 15) + 10));
+	float t59 = 1 - t56 * t57;
+	float t60 = cb0[2].y * cb0[3].z + 100 - t15.z;
+	float3 t61 = float3(t31 * t32, float2(t29.y, t60) * float2(t29.y, t60) * float2(t29.y, t60) * (float2(t29.y, t60) * (6 * float2(t29.y, t60) - 15) + 10));
+	float t62 = t60 - 1;
+	float t63 = cb0[2].z * cb0[3].z - 100 - t34.z;
+	float3 t64 = float3(t50 * t51, float2(t48.y, t63) * float2(t48.y, t63) * float2(t48.y, t63) * (float2(t48.y, t63) * (6 * float2(t48.y, t63) - 15) + 10));
+	float t65 = t63 - 1;
+	float4 t66 = float4(dot(float3(t48, t63), float3(t45.x, t46.x, t47.x)), float2(t48.y, t49.y) * t46.yz + float2(t49.x, t48.x) * t45.yz + t47.yz * t63, dot(float3(t49, t63), float3(t45.w, t46.w, t47.w)));
+	float4 t67 = t66 / float4(length(float3(t45.x, t46.x, t47.x)), length(float3(t45.y, t46.y, t47.y)), length(float3(t45.z, t46.z, t47.z)), length(float3(t45.w, t46.w, t47.w)));
+	float4 t68 = lerp(t67, float4(dot(float3(t48, t65), float3(t41.x, t42.x, t43.x)) * rsqrt(dot(float3(t41.x, t42.x, t43.x), float3(t41.x, t42.x, t43.x))), (t41.y * t49.x + t42.y * t48.y + t43.y * t65) * rsqrt(dot(float3(t41.y, t42.y, t43.y), float3(t41.y, t42.y, t43.y))), (t41.z * t48.x + t42.z * t49.y + t43.z * t65) * rsqrt(dot(float3(t41.z, t42.z, t43.z), float3(t41.z, t42.z, t43.z))), dot(float3(t49, t65), float3(t41.w, t42.w, t43.w)) * rsqrt(dot(float3(t41.w, t42.w, t43.w), float3(t41.w, t42.w, t43.w)))), t64.z);
+	float4 t69 = float4(dot(float3(t29, t60), float3(t26.x, t27.x, t28.x)), float2(t29.y, t30.y) * t27.yz + float2(t30.x, t29.x) * t26.yz + t28.yz * t60, dot(float3(t30, t60), float3(t26.w, t27.w, t28.w)));
+	float4 t70 = t69 / float4(length(float3(t26.x, t27.x, t28.x)), length(float3(t26.y, t27.y, t28.y)), length(float3(t26.z, t27.z, t28.z)), length(float3(t26.w, t27.w, t28.w)));
+	float4 t71 = lerp(t70, float4(dot(float3(t29, t62), float3(t22.x, t23.x, t24.x)) * rsqrt(dot(float3(t22.x, t23.x, t24.x), float3(t22.x, t23.x, t24.x))), (t22.y * t30.x + t23.y * t29.y + t24.y * t62) * rsqrt(dot(float3(t22.y, t23.y, t24.y), float3(t22.y, t23.y, t24.y))), (t22.z * t29.x + t23.z * t30.y + t24.z * t62) * rsqrt(dot(float3(t22.z, t23.z, t24.z), float3(t22.z, t23.z, t24.z))), dot(float3(t30, t62), float3(t22.w, t23.w, t24.w)) * rsqrt(dot(float3(t22.w, t23.w, t24.w), float3(t22.w, t23.w, t24.w)))), t61.z);
+	float4 t72 = float4(dot(float3(t54, t53), float3(t12.x, t13.x, t14.x)), float2(t54.y, t55.y) * t13.yz + float2(t55.x, t54.x) * t12.yz + t14.yz * t53, dot(float3(t55, t53), float3(t12.w, t13.w, t14.w)));
+	float4 t73 = t72 / float4(length(float3(t12.x, t13.x, t14.x)), length(float3(t12.y, t13.y, t14.y)), length(float3(t12.z, t13.z, t14.z)), length(float3(t12.w, t13.w, t14.w)));
+	float4 t74 = lerp(t73, float4(dot(float3(t54, t53 - 1), float3(t8.x, t9.x, t10.x)) * rsqrt(dot(float3(t8.x, t9.x, t10.x), float3(t8.x, t9.x, t10.x))), (t8.y * t55.x + t9.y * t54.y + t10.y * (t53 - 1)) * rsqrt(dot(float3(t8.y, t9.y, t10.y), float3(t8.y, t9.y, t10.y))), (t8.z * t54.x + t9.z * t55.y + t10.z * (t53 - 1)) * rsqrt(dot(float3(t8.z, t9.z, t10.z), float3(t8.z, t9.z, t10.z))), dot(float3(t55, t53 - 1), float3(t8.w, t9.w, t10.w)) * rsqrt(dot(float3(t8.w, t9.w, t10.w), float3(t8.w, t9.w, t10.w)))), t58.z);
+	return float4(1.15470052 * float3(dot(t74, float4(float2(t59, t58.x) * (1 - t58.y), float2(t59, t58.x) * t58.y)), dot(t71, float4(float2(t33, t61.x) * (1 - t61.y), float2(t33, t61.x) * t61.y)), dot(t68, float4(float2(t52, t64.x) * (1 - t64.y), float2(t52, t64.x) * t64.y))), 1);
+
+}
+            ENDCG
+        }
+        Pass
+        {
 			Cull Off
-			ZTest LEqual
 			ZWrite On
-			Lighting Off
-			Blend Off
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#pragma target 3.5
-			float4 _Offset;
-			float4 _Period;
-			struct v2f {
-				float4 pos : SV_POSITION;
-				float4 o1 : TEXCOORD0;
-			};
-			struct v_in {
-				float4 f0 : POSITION;
-				float4 f1 : TEXCOORD0;
-			};
-			struct p_in {
-				float4 pos : SV_POSITION;
-				float4 p1 : TEXCOORD0;
-			};
-			v2f vert(v_in input) {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float4 o1 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[4];
-				v0 = input.f0;
-				v1 = input.f1;
-				do {
-				float4 _t0 = mad(v1.xyxx, float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x00000000u), asfloat(0x00000000u)), float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				o0.x = _t0.x;
-				o0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x3f800000u));
-				o0.z = _t1.x;
-				o0.w = _t1.y;
-				float4 _t2 = v1.xyxx;
-				o1.x = _t2.x;
-				o1.y = _t2.y;
-				_retFlag = true; break;
-				} while (false);
-				v2f o;
-				o.pos = o0;
-				o.o1 = o1;
-				return o;
-			}
-			float4 frag(p_in input) : SV_Target {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 r4 = float4(0,0,0,0);
-				float4 r5 = float4(0,0,0,0);
-				float4 r6 = float4(0,0,0,0);
-				float4 r7 = float4(0,0,0,0);
-				float4 r8 = float4(0,0,0,0);
-				float4 r9 = float4(0,0,0,0);
-				float4 r10 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[4];
-				v0 = input.pos;
-				v1 = input.p1;
-				    cb0[0] = float4(0,0,0,0);
-				    cb0[1] = float4(0,0,0,0);
-				    cb0[2] = float4(0,0,0,0);
-				    cb0[3] = float4(0,0,0,0);
-				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[2] = float4(_Period.x, _Period.y, _Period.z, _Period.w);
-				    cb0[3] = float4(_Offset.x, _Offset.y, _Offset.z, _Offset.w);
-				do {
-				float4 _t0 = v1.xyxx;
-				r0.x = _t0.x;
-				r0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
-				r0.z = _t1.x;
-				float4 _t2 = (r0.xyzx + cb0[3].xyzx);
-				r0.x = _t2.x;
-				r0.y = _t2.y;
-				r0.z = _t2.z;
-				float4 _t3 = (r0.xyzx * cb0[2].xxxx);
-				r1.x = _t3.x;
-				r1.y = _t3.y;
-				r1.z = _t3.z;
-				float4 _t4 = round(r1.xyzx);
-				r1.x = _t4.x;
-				r1.y = _t4.y;
-				r1.z = _t4.z;
-				float4 _t5 = (r1.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r2.x = _t5.x;
-				r2.y = _t5.y;
-				r2.z = _t5.z;
-				float4 _t6 = round(r2.xyzx);
-				r2.x = _t6.x;
-				r2.y = _t6.y;
-				r2.z = _t6.z;
-				float4 _t7 = mad(r2.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r1.xyzx);
-				r2.x = _t7.x;
-				r2.y = _t7.y;
-				r2.z = _t7.z;
-				float4 _t8 = mad(r0.xyzx, cb0[2].xxxx, r1.xyzx);
-				r1.x = _t8.x;
-				r1.y = _t8.y;
-				r1.z = _t8.z;
-				float4 _t9 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t9.x;
-				r3.y = _t9.y;
-				r3.z = _t9.z;
-				float4 _t10 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t10.x;
-				r3.y = _t10.y;
-				r3.z = _t10.z;
-				float4 _t11 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t11.x;
-				r4.y = _t11.y;
-				r4.z = _t11.z;
-				float4 _t12 = (r3.zzxy * r4.zzxy);
-				r3.x = _t12.x;
-				r3.z = _t12.y;
-				r3.w = _t12.z;
-				float4 _t13 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t13.x;
-				r4.y = _t13.y;
-				r4.z = _t13.z;
-				float4 _t14 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t14.x;
-				r4.y = _t14.y;
-				r4.z = _t14.z;
-				float4 _t15 = r2.xyxx;
-				r3.x = _t15.x;
-				r3.y = _t15.y;
-				float4 _t16 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t16.x;
-				r2.y = _t16.y;
-				r2.z = _t16.z;
-				float4 _t17 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t17.x;
-				r2.y = _t17.y;
-				r2.z = _t17.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r1.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t18 = (r1.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r1.w = _t18.x;
-				r3 = mad(r1.xwxw, r3, r8);
-				r5 = mad(r1.xwxw, r7, r5);
-				r2 = mad(r1.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t19 = (r1.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t19.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t20 = (r1.xyzx * r1.xyzx);
-				r4.x = _t20.x;
-				r4.y = _t20.y;
-				r4.z = _t20.z;
-				float4 _t21 = (r1.xyzx * r4.xyzx);
-				r4.x = _t21.x;
-				r4.y = _t21.y;
-				r4.z = _t21.z;
-				float4 _t22 = mad(r1.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t22.x;
-				r5.y = _t22.y;
-				r5.z = _t22.z;
-				float4 _t23 = mad(r1.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r1.x = _t23.x;
-				r1.y = _t23.y;
-				r1.z = _t23.z;
-				float4 _t24 = (r1.xyzx * r4.xyzx);
-				r5.x = _t24.x;
-				r5.y = _t24.y;
-				r5.z = _t24.z;
-				float4 _t25 = mad(r4.xxxx, r1.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t25.x;
-				r1 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t26 = float4(((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)));
-				r0.w = _t26.x;
-				float4 _t27 = (r0.wwww * float4(asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au)));
-				o0.x = _t27.x;
-				float4 _t28 = mad(r0.xyzx, cb0[2].yyyy, float4(asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x00000000u)));
-				r1.x = _t28.x;
-				r1.y = _t28.y;
-				r1.z = _t28.z;
-				float4 _t29 = mad(r0.xyzx, cb0[2].zzzz, float4(asfloat(0xc2c80000u), asfloat(0xc2c80000u), asfloat(0xc2c80000u), asfloat(0x00000000u)));
-				r0.x = _t29.x;
-				r0.y = _t29.y;
-				r0.z = _t29.z;
-				float4 _t30 = round(r1.xyzx);
-				r2.x = _t30.x;
-				r2.y = _t30.y;
-				r2.z = _t30.z;
-				float4 _t31 = (r1.xyzx + r2.xyzx);
-				r1.x = _t31.x;
-				r1.y = _t31.y;
-				r1.z = _t31.z;
-				float4 _t32 = (r2.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r3.x = _t32.x;
-				r3.y = _t32.y;
-				r3.z = _t32.z;
-				float4 _t33 = round(r3.xyzx);
-				r3.x = _t33.x;
-				r3.y = _t33.y;
-				r3.z = _t33.z;
-				float4 _t34 = mad(r3.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r2.xyzx);
-				r2.x = _t34.x;
-				r2.y = _t34.y;
-				r2.z = _t34.z;
-				float4 _t35 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t35.x;
-				r3.y = _t35.y;
-				r3.z = _t35.z;
-				float4 _t36 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t36.x;
-				r3.y = _t36.y;
-				r3.z = _t36.z;
-				float4 _t37 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t37.x;
-				r4.y = _t37.y;
-				r4.z = _t37.z;
-				float4 _t38 = (r3.zzxy * r4.zzxy);
-				r3.x = _t38.x;
-				r3.z = _t38.y;
-				r3.w = _t38.z;
-				float4 _t39 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t39.x;
-				r4.y = _t39.y;
-				r4.z = _t39.z;
-				float4 _t40 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t40.x;
-				r4.y = _t40.y;
-				r4.z = _t40.z;
-				float4 _t41 = r2.xyxx;
-				r3.x = _t41.x;
-				r3.y = _t41.y;
-				float4 _t42 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t42.x;
-				r2.y = _t42.y;
-				r2.z = _t42.z;
-				float4 _t43 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t43.x;
-				r2.y = _t43.y;
-				r2.z = _t43.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r1.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t44 = (r1.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r1.w = _t44.x;
-				r3 = mad(r1.xwxw, r3, r8);
-				r5 = mad(r1.xwxw, r7, r5);
-				r2 = mad(r1.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t45 = (r1.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t45.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t46 = (r1.xyzx * r1.xyzx);
-				r4.x = _t46.x;
-				r4.y = _t46.y;
-				r4.z = _t46.z;
-				float4 _t47 = (r1.xyzx * r4.xyzx);
-				r4.x = _t47.x;
-				r4.y = _t47.y;
-				r4.z = _t47.z;
-				float4 _t48 = mad(r1.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t48.x;
-				r5.y = _t48.y;
-				r5.z = _t48.z;
-				float4 _t49 = mad(r1.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r1.x = _t49.x;
-				r1.y = _t49.y;
-				r1.z = _t49.z;
-				float4 _t50 = (r1.xyzx * r4.xyzx);
-				r5.x = _t50.x;
-				r5.y = _t50.y;
-				r5.z = _t50.z;
-				float4 _t51 = mad(r4.xxxx, r1.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t51.x;
-				r1 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t52 = float4(((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)));
-				r0.w = _t52.x;
-				float4 _t53 = (r0.wwww * float4(asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au)));
-				o0.y = _t53.x;
-				float4 _t54 = round(r0.xyzx);
-				r1.x = _t54.x;
-				r1.y = _t54.y;
-				r1.z = _t54.z;
-				float4 _t55 = (r0.xyzx + r1.xyzx);
-				r0.x = _t55.x;
-				r0.y = _t55.y;
-				r0.z = _t55.z;
-				float4 _t56 = (r1.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r2.x = _t56.x;
-				r2.y = _t56.y;
-				r2.z = _t56.z;
-				float4 _t57 = round(r2.xyzx);
-				r2.x = _t57.x;
-				r2.y = _t57.y;
-				r2.z = _t57.z;
-				float4 _t58 = mad(r2.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r1.xyzx);
-				r1.x = _t58.x;
-				r1.y = _t58.y;
-				r1.z = _t58.z;
-				float4 _t59 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r1.xyzx);
-				r2.x = _t59.x;
-				r2.y = _t59.y;
-				r2.z = _t59.z;
-				float4 _t60 = _bitand(r2.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r2.x = _t60.x;
-				r2.y = _t60.y;
-				r2.z = _t60.z;
-				float4 _t61 = (r1.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t61.x;
-				r3.y = _t61.y;
-				r3.z = _t61.z;
-				float4 _t62 = (r2.zzxy * r3.zzxy);
-				r2.x = _t62.x;
-				r2.z = _t62.y;
-				r2.w = _t62.z;
-				float4 _t63 = mad(r2.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r3.x = _t63.x;
-				r3.y = _t63.y;
-				r3.z = _t63.z;
-				float4 _t64 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r3.xyzx);
-				r3.x = _t64.x;
-				r3.y = _t64.y;
-				r3.z = _t64.z;
-				float4 _t65 = r1.xyxx;
-				r2.x = _t65.x;
-				r2.y = _t65.y;
-				float4 _t66 = mad(r1.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r1.x = _t66.x;
-				r1.y = _t66.y;
-				r1.z = _t66.z;
-				float4 _t67 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r1.xyzx);
-				r1.x = _t67.x;
-				r1.y = _t67.y;
-				r1.z = _t67.z;
-				r2 = (r2 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r2 = (r2 * r2);
-				r2 = (r2.yyww * r2.xzxz);
-				r4 = (r3.yyyy * r2);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r5 = (r4 * r4);
-				r6 = (r3.xxxx * r2);
-				r3 = (r3.zzzz * r2);
-				r3 = _frc(r3);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = _frc(r6);
-				r6 = (r6 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r5 = mad(r6, r6, r5);
-				r5 = mad(r3, r3, r5);
-				r5 = rsqrt(r5);
-				r7 = (r1.yyyy * r2);
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r8 = (r7 * r7);
-				r9 = (r1.xxxx * r2);
-				r1 = (r1.zzzz * r2);
-				r1 = _frc(r1);
-				r1 = (r1 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r2 = _frc(r9);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r8 = mad(r2, r2, r8);
-				r8 = mad(r1, r1, r8);
-				r8 = rsqrt(r8);
-				r9 = (r0.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r7 = (r7 * r9.yyww);
-				r4 = (r4 * r9);
-				float4 _t68 = (r0.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t68.x;
-				r2 = mad(r0.xwxw, r2, r7);
-				r4 = mad(r0.xwxw, r6, r4);
-				r1 = mad(r0.zzzz, r1, r2);
-				r1 = (r1 * r8);
-				float4 _t69 = (r0.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t69.x;
-				r2 = mad(r0.wwww, r3, r4);
-				r2 = mad(r5, r2, r1);
-				float4 _t70 = (r0.xyzx * r0.xyzx);
-				r3.x = _t70.x;
-				r3.y = _t70.y;
-				r3.z = _t70.z;
-				float4 _t71 = (r0.xyzx * r3.xyzx);
-				r3.x = _t71.x;
-				r3.y = _t71.y;
-				r3.z = _t71.z;
-				float4 _t72 = mad(r0.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r4.x = _t72.x;
-				r4.y = _t72.y;
-				r4.z = _t72.z;
-				float4 _t73 = mad(r0.xyzx, r4.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r0.x = _t73.x;
-				r0.y = _t73.y;
-				r0.z = _t73.z;
-				float4 _t74 = (r0.xyzx * r3.xyzx);
-				r4.x = _t74.x;
-				r4.y = _t74.y;
-				r4.z = _t74.z;
-				float4 _t75 = mad(r3.xxxx, r0.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r4.w = _t75.x;
-				r0 = mad(r4.zzzz, r2, r1);
-				r1 = mad(r4.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r1 = (r1 * r4.wxwx);
-				float4 _t76 = float4(((r0.x * r1.x) + (r0.y * r1.y) + (r0.z * r1.z) + (r0.w * r1.w)), ((r0.x * r1.x) + (r0.y * r1.y) + (r0.z * r1.z) + (r0.w * r1.w)), ((r0.x * r1.x) + (r0.y * r1.y) + (r0.z * r1.z) + (r0.w * r1.w)), ((r0.x * r1.x) + (r0.y * r1.y) + (r0.z * r1.z) + (r0.w * r1.w)));
-				r0.x = _t76.x;
-				float4 _t77 = (r0.xxxx * float4(asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au)));
-				o0.z = _t77.x;
-				float4 _t78 = float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u));
-				o0.w = _t78.x;
-				_retFlag = true; break;
-				} while (false);
-				return o0;
-			}
-			ENDCG
-		}
-		Pass {
+			ZTest LEqual
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+float4 _Period;
+float4 _Offset;
+
+VS_OUT vert(float2 texcoord : TEXCOORD)
+{
+
+
+	VS_OUT o;
+
+	o.sv_position = float4(2 * texcoord - 1, 0, 1);
+	o.texcoord = texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[4];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = _Period;
+cb0[3] = _Offset;
+
+
+	float2 t0 = i.texcoord + cb0[3].xy;
+	float3 t1 = floor(float3(t0, cb0[3].z) * cb0[2].x);
+	float3 t2 = -69 * floor(0.0144927539 * t1) + t1;
+	float4 t3 = float4(t2.xy, step(t2.xy, 67.5) * (t2.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t4 = t3 * t3;
+	float4 t5 = t4.xzxz * t4.yyww;
+	float t6 = step(t2.z, 67.5) * (t2.z + 1);
+	float3 t7 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t6 + float3(635.298706, 682.357483, 668.926514));
+	float4 t8 = frac(t5 * t7.x) - 0.499989986;
+	float4 t9 = frac(t5 * t7.y) - 0.499989986;
+	float4 t10 = frac(t5 * t7.z) - 0.499989986;
+	float3 t11 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t2.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t12 = frac(t5 * t11.x) - 0.499989986;
+	float4 t13 = frac(t5 * t11.y) - 0.499989986;
+	float4 t14 = frac(t5 * t11.z) - 0.499989986;
+	float3 t15 = floor(float3(t0, cb0[3].z) * cb0[2].y + 100);
+	float3 t16 = -69 * floor(0.0144927539 * t15) + t15;
+	float4 t17 = float4(t16.xy, step(t16.xy, 67.5) * (t16.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t18 = t17 * t17;
+	float4 t19 = t18.xzxz * t18.yyww;
+	float t20 = step(t16.z, 67.5) * (t16.z + 1);
+	float3 t21 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t20 + float3(635.298706, 682.357483, 668.926514));
+	float4 t22 = frac(t19 * t21.x) - 0.499989986;
+	float4 t23 = frac(t19 * t21.y) - 0.499989986;
+	float4 t24 = frac(t19 * t21.z) - 0.499989986;
+	float3 t25 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t16.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t26 = frac(t19 * t25.x) - 0.499989986;
+	float4 t27 = frac(t19 * t25.y) - 0.499989986;
+	float4 t28 = frac(t19 * t25.z) - 0.499989986;
+	float2 t29 = t0 * cb0[2].y + 100 - t15.xy;
+	float2 t30 = t29 - 1;
+	float t31 = t29.x * (6 * t29.x - 15) + 10;
+	float t32 = t29.x * t29.x * t29.x;
+	float t33 = 1 - t31 * t32;
+	float3 t34 = floor(float3(t0, cb0[3].z) * cb0[2].z - 100);
+	float3 t35 = -69 * floor(0.0144927539 * t34) + t34;
+	float4 t36 = float4(t35.xy, step(t35.xy, 67.5) * (t35.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t37 = t36 * t36;
+	float4 t38 = t37.xzxz * t37.yyww;
+	float t39 = step(t35.z, 67.5) * (t35.z + 1);
+	float3 t40 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t39 + float3(635.298706, 682.357483, 668.926514));
+	float4 t41 = frac(t38 * t40.x) - 0.499989986;
+	float4 t42 = frac(t38 * t40.y) - 0.499989986;
+	float4 t43 = frac(t38 * t40.z) - 0.499989986;
+	float3 t44 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t35.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t45 = frac(t38 * t44.x) - 0.499989986;
+	float4 t46 = frac(t38 * t44.y) - 0.499989986;
+	float4 t47 = frac(t38 * t44.z) - 0.499989986;
+	float2 t48 = t0 * cb0[2].z - 100 - t34.xy;
+	float2 t49 = t48 - 1;
+	float t50 = t48.x * (6 * t48.x - 15) + 10;
+	float t51 = t48.x * t48.x * t48.x;
+	float t52 = 1 - t50 * t51;
+	float t53 = cb0[2].x * cb0[3].z - t1.z;
+	float2 t54 = t0 * cb0[2].x - t1.xy;
+	float2 t55 = t54 - 1;
+	float t56 = t54.x * (6 * t54.x - 15) + 10;
+	float t57 = t54.x * t54.x * t54.x;
+	float3 t58 = float3(t56 * t57, float2(t54.y, t53) * float2(t54.y, t53) * float2(t54.y, t53) * (float2(t54.y, t53) * (6 * float2(t54.y, t53) - 15) + 10));
+	float t59 = 1 - t56 * t57;
+	float t60 = cb0[2].y * cb0[3].z + 100 - t15.z;
+	float3 t61 = float3(t31 * t32, float2(t29.y, t60) * float2(t29.y, t60) * float2(t29.y, t60) * (float2(t29.y, t60) * (6 * float2(t29.y, t60) - 15) + 10));
+	float t62 = t60 - 1;
+	float t63 = cb0[2].z * cb0[3].z - 100 - t34.z;
+	float3 t64 = float3(t50 * t51, float2(t48.y, t63) * float2(t48.y, t63) * float2(t48.y, t63) * (float2(t48.y, t63) * (6 * float2(t48.y, t63) - 15) + 10));
+	float t65 = t63 - 1;
+	float4 t66 = float4(dot(float3(t48, t63), float3(t45.x, t46.x, t47.x)), float2(t48.y, t49.y) * t46.yz + float2(t49.x, t48.x) * t45.yz + t47.yz * t63, dot(float3(t49, t63), float3(t45.w, t46.w, t47.w)));
+	float4 t67 = t66 / float4(length(float3(t45.x, t46.x, t47.x)), length(float3(t45.y, t46.y, t47.y)), length(float3(t45.z, t46.z, t47.z)), length(float3(t45.w, t46.w, t47.w)));
+	float4 t68 = lerp(t67, float4(dot(float3(t48, t65), float3(t41.x, t42.x, t43.x)) * rsqrt(dot(float3(t41.x, t42.x, t43.x), float3(t41.x, t42.x, t43.x))), (t41.y * t49.x + t42.y * t48.y + t43.y * t65) * rsqrt(dot(float3(t41.y, t42.y, t43.y), float3(t41.y, t42.y, t43.y))), (t41.z * t48.x + t42.z * t49.y + t43.z * t65) * rsqrt(dot(float3(t41.z, t42.z, t43.z), float3(t41.z, t42.z, t43.z))), dot(float3(t49, t65), float3(t41.w, t42.w, t43.w)) * rsqrt(dot(float3(t41.w, t42.w, t43.w), float3(t41.w, t42.w, t43.w)))), t64.z);
+	float4 t69 = float4(dot(float3(t29, t60), float3(t26.x, t27.x, t28.x)), float2(t29.y, t30.y) * t27.yz + float2(t30.x, t29.x) * t26.yz + t28.yz * t60, dot(float3(t30, t60), float3(t26.w, t27.w, t28.w)));
+	float4 t70 = t69 / float4(length(float3(t26.x, t27.x, t28.x)), length(float3(t26.y, t27.y, t28.y)), length(float3(t26.z, t27.z, t28.z)), length(float3(t26.w, t27.w, t28.w)));
+	float4 t71 = lerp(t70, float4(dot(float3(t29, t62), float3(t22.x, t23.x, t24.x)) * rsqrt(dot(float3(t22.x, t23.x, t24.x), float3(t22.x, t23.x, t24.x))), (t22.y * t30.x + t23.y * t29.y + t24.y * t62) * rsqrt(dot(float3(t22.y, t23.y, t24.y), float3(t22.y, t23.y, t24.y))), (t22.z * t29.x + t23.z * t30.y + t24.z * t62) * rsqrt(dot(float3(t22.z, t23.z, t24.z), float3(t22.z, t23.z, t24.z))), dot(float3(t30, t62), float3(t22.w, t23.w, t24.w)) * rsqrt(dot(float3(t22.w, t23.w, t24.w), float3(t22.w, t23.w, t24.w)))), t61.z);
+	float4 t72 = float4(dot(float3(t54, t53), float3(t12.x, t13.x, t14.x)), float2(t54.y, t55.y) * t13.yz + float2(t55.x, t54.x) * t12.yz + t14.yz * t53, dot(float3(t55, t53), float3(t12.w, t13.w, t14.w)));
+	float4 t73 = t72 / float4(length(float3(t12.x, t13.x, t14.x)), length(float3(t12.y, t13.y, t14.y)), length(float3(t12.z, t13.z, t14.z)), length(float3(t12.w, t13.w, t14.w)));
+	float4 t74 = lerp(t73, float4(dot(float3(t54, t53 - 1), float3(t8.x, t9.x, t10.x)) * rsqrt(dot(float3(t8.x, t9.x, t10.x), float3(t8.x, t9.x, t10.x))), (t8.y * t55.x + t9.y * t54.y + t10.y * (t53 - 1)) * rsqrt(dot(float3(t8.y, t9.y, t10.y), float3(t8.y, t9.y, t10.y))), (t8.z * t54.x + t9.z * t55.y + t10.z * (t53 - 1)) * rsqrt(dot(float3(t8.z, t9.z, t10.z), float3(t8.z, t9.z, t10.z))), dot(float3(t55, t53 - 1), float3(t8.w, t9.w, t10.w)) * rsqrt(dot(float3(t8.w, t9.w, t10.w), float3(t8.w, t9.w, t10.w)))), t58.z);
+	return float4(0.577350259 * float3(dot(t74, float4(float2(t59, t58.x) * (1 - t58.y), float2(t59, t58.x) * t58.y)), dot(t71, float4(float2(t33, t61.x) * (1 - t61.y), float2(t33, t61.x) * t61.y)), dot(t68, float4(float2(t52, t64.x) * (1 - t64.y), float2(t52, t64.x) * t64.y))) + 0.5, 1);
+
+}
+            ENDCG
+        }
+        Pass
+        {
 			Cull Off
-			ZTest LEqual
 			ZWrite On
-			Lighting Off
-			Blend Off
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#pragma target 3.5
-			float4 _Offset;
-			float4 _Period;
-			struct v2f {
-				float4 pos : SV_POSITION;
-				float4 o1 : TEXCOORD0;
-			};
-			struct v_in {
-				float4 f0 : POSITION;
-				float4 f1 : TEXCOORD0;
-			};
-			struct p_in {
-				float4 pos : SV_POSITION;
-				float4 p1 : TEXCOORD0;
-			};
-			v2f vert(v_in input) {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float4 o1 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[4];
-				v0 = input.f0;
-				v1 = input.f1;
-				do {
-				float4 _t0 = mad(v1.xyxx, float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x00000000u), asfloat(0x00000000u)), float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				o0.x = _t0.x;
-				o0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x3f800000u));
-				o0.z = _t1.x;
-				o0.w = _t1.y;
-				float4 _t2 = v1.xyxx;
-				o1.x = _t2.x;
-				o1.y = _t2.y;
-				_retFlag = true; break;
-				} while (false);
-				v2f o;
-				o.pos = o0;
-				o.o1 = o1;
-				return o;
-			}
-			float4 frag(p_in input) : SV_Target {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 r4 = float4(0,0,0,0);
-				float4 r5 = float4(0,0,0,0);
-				float4 r6 = float4(0,0,0,0);
-				float4 r7 = float4(0,0,0,0);
-				float4 r8 = float4(0,0,0,0);
-				float4 r9 = float4(0,0,0,0);
-				float4 r10 = float4(0,0,0,0);
-				float4 r11 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[4];
-				v0 = input.pos;
-				v1 = input.p1;
-				    cb0[0] = float4(0,0,0,0);
-				    cb0[1] = float4(0,0,0,0);
-				    cb0[2] = float4(0,0,0,0);
-				    cb0[3] = float4(0,0,0,0);
-				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[2] = float4(_Period.x, _Period.y, _Period.z, _Period.w);
-				    cb0[3] = float4(_Offset.x, _Offset.y, _Offset.z, _Offset.w);
-				do {
-				float4 _t0 = v1.xyxx;
-				r0.x = _t0.x;
-				r0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
-				r0.z = _t1.x;
-				float4 _t2 = (r0.xyzx + cb0[3].xyzx);
-				r0.x = _t2.x;
-				r0.y = _t2.y;
-				r0.z = _t2.z;
-				float4 _t3 = (r0.xyzx * cb0[2].xxxx);
-				r1.x = _t3.x;
-				r1.y = _t3.y;
-				r1.z = _t3.z;
-				float4 _t4 = round(r1.xyzx);
-				r1.x = _t4.x;
-				r1.y = _t4.y;
-				r1.z = _t4.z;
-				float4 _t5 = (r1.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r2.x = _t5.x;
-				r2.y = _t5.y;
-				r2.z = _t5.z;
-				float4 _t6 = round(r2.xyzx);
-				r2.x = _t6.x;
-				r2.y = _t6.y;
-				r2.z = _t6.z;
-				float4 _t7 = mad(r2.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r1.xyzx);
-				r2.x = _t7.x;
-				r2.y = _t7.y;
-				r2.z = _t7.z;
-				float4 _t8 = mad(r0.xyzx, cb0[2].xxxx, r1.xyzx);
-				r1.x = _t8.x;
-				r1.y = _t8.y;
-				r1.z = _t8.z;
-				float4 _t9 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t9.x;
-				r3.y = _t9.y;
-				r3.z = _t9.z;
-				float4 _t10 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t10.x;
-				r3.y = _t10.y;
-				r3.z = _t10.z;
-				float4 _t11 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t11.x;
-				r4.y = _t11.y;
-				r4.z = _t11.z;
-				float4 _t12 = (r3.zzxy * r4.zzxy);
-				r3.x = _t12.x;
-				r3.z = _t12.y;
-				r3.w = _t12.z;
-				float4 _t13 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t13.x;
-				r4.y = _t13.y;
-				r4.z = _t13.z;
-				float4 _t14 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t14.x;
-				r4.y = _t14.y;
-				r4.z = _t14.z;
-				float4 _t15 = r2.xyxx;
-				r3.x = _t15.x;
-				r3.y = _t15.y;
-				float4 _t16 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t16.x;
-				r2.y = _t16.y;
-				r2.z = _t16.z;
-				float4 _t17 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t17.x;
-				r2.y = _t17.y;
-				r2.z = _t17.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r1.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t18 = (r1.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r1.w = _t18.x;
-				r3 = mad(r1.xwxw, r3, r8);
-				r5 = mad(r1.xwxw, r7, r5);
-				r2 = mad(r1.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t19 = (r1.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t19.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t20 = (r1.xyzx * r1.xyzx);
-				r4.x = _t20.x;
-				r4.y = _t20.y;
-				r4.z = _t20.z;
-				float4 _t21 = (r1.xyzx * r4.xyzx);
-				r4.x = _t21.x;
-				r4.y = _t21.y;
-				r4.z = _t21.z;
-				float4 _t22 = mad(r1.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t22.x;
-				r5.y = _t22.y;
-				r5.z = _t22.z;
-				float4 _t23 = mad(r1.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r1.x = _t23.x;
-				r1.y = _t23.y;
-				r1.z = _t23.z;
-				float4 _t24 = (r1.xyzx * r4.xyzx);
-				r5.x = _t24.x;
-				r5.y = _t24.y;
-				r5.z = _t24.z;
-				float4 _t25 = mad(r4.xxxx, r1.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t25.x;
-				r1 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t26 = float4(((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)));
-				r1.x = _t26.x;
-				float4 _t27 = mad(r0.xyzx, cb0[2].yyyy, float4(asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x00000000u)));
-				r2.x = _t27.x;
-				r2.y = _t27.y;
-				r2.z = _t27.z;
-				float4 _t28 = mad(r0.xyzx, cb0[2].zzzz, float4(asfloat(0xc2c80000u), asfloat(0xc2c80000u), asfloat(0xc2c80000u), asfloat(0x00000000u)));
-				r0.x = _t28.x;
-				r0.y = _t28.y;
-				r0.z = _t28.z;
-				float4 _t29 = round(r2.xyzx);
-				r3.x = _t29.x;
-				r3.y = _t29.y;
-				r3.z = _t29.z;
-				float4 _t30 = (r2.xyzx + r3.xyzx);
-				r2.x = _t30.x;
-				r2.y = _t30.y;
-				r2.z = _t30.z;
-				float4 _t31 = (r3.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r4.x = _t31.x;
-				r4.y = _t31.y;
-				r4.z = _t31.z;
-				float4 _t32 = round(r4.xyzx);
-				r4.x = _t32.x;
-				r4.y = _t32.y;
-				r4.z = _t32.z;
-				float4 _t33 = mad(r4.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r3.xyzx);
-				r3.x = _t33.x;
-				r3.y = _t33.y;
-				r3.z = _t33.z;
-				float4 _t34 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r3.xyzx);
-				r4.x = _t34.x;
-				r4.y = _t34.y;
-				r4.z = _t34.z;
-				float4 _t35 = _bitand(r4.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t35.x;
-				r4.y = _t35.y;
-				r4.z = _t35.z;
-				float4 _t36 = (r3.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r5.x = _t36.x;
-				r5.y = _t36.y;
-				r5.z = _t36.z;
-				float4 _t37 = (r4.zzxy * r5.zzxy);
-				r4.x = _t37.x;
-				r4.z = _t37.y;
-				r4.w = _t37.z;
-				float4 _t38 = mad(r4.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r5.x = _t38.x;
-				r5.y = _t38.y;
-				r5.z = _t38.z;
-				float4 _t39 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r5.xyzx);
-				r5.x = _t39.x;
-				r5.y = _t39.y;
-				r5.z = _t39.z;
-				float4 _t40 = r3.xyxx;
-				r4.x = _t40.x;
-				r4.y = _t40.y;
-				float4 _t41 = mad(r3.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r3.x = _t41.x;
-				r3.y = _t41.y;
-				r3.z = _t41.z;
-				float4 _t42 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r3.xyzx);
-				r3.x = _t42.x;
-				r3.y = _t42.y;
-				r3.z = _t42.z;
-				r4 = (r4 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r4 = (r4 * r4);
-				r4 = (r4.yyww * r4.xzxz);
-				r6 = (r5.yyyy * r4);
-				r6 = _frc(r6);
-				r6 = (r6 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = (r6 * r6);
-				r8 = (r5.xxxx * r4);
-				r5 = (r5.zzzz * r4);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = mad(r8, r8, r7);
-				r7 = mad(r5, r5, r7);
-				r7 = rsqrt(r7);
-				r9 = (r3.yyyy * r4);
-				r9 = _frc(r9);
-				r9 = (r9 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r10 = (r9 * r9);
-				r11 = (r3.xxxx * r4);
-				r3 = (r3.zzzz * r4);
-				r3 = _frc(r3);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r4 = _frc(r11);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r10 = mad(r4, r4, r10);
-				r10 = mad(r3, r3, r10);
-				r10 = rsqrt(r10);
-				r11 = (r2.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r9 = (r9 * r11.yyww);
-				r6 = (r6 * r11);
-				float4 _t43 = (r2.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r2.w = _t43.x;
-				r4 = mad(r2.xwxw, r4, r9);
-				r6 = mad(r2.xwxw, r8, r6);
-				r3 = mad(r2.zzzz, r3, r4);
-				r3 = (r3 * r10);
-				float4 _t44 = (r2.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t44.x;
-				r4 = mad(r0.wwww, r5, r6);
-				r4 = mad(r7, r4, r3);
-				float4 _t45 = (r2.xyzx * r2.xyzx);
-				r5.x = _t45.x;
-				r5.y = _t45.y;
-				r5.z = _t45.z;
-				float4 _t46 = (r2.xyzx * r5.xyzx);
-				r5.x = _t46.x;
-				r5.y = _t46.y;
-				r5.z = _t46.z;
-				float4 _t47 = mad(r2.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r6.x = _t47.x;
-				r6.y = _t47.y;
-				r6.z = _t47.z;
-				float4 _t48 = mad(r2.xyzx, r6.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r2.x = _t48.x;
-				r2.y = _t48.y;
-				r2.z = _t48.z;
-				float4 _t49 = (r2.xyzx * r5.xyzx);
-				r6.x = _t49.x;
-				r6.y = _t49.y;
-				r6.z = _t49.z;
-				float4 _t50 = mad(r5.xxxx, r2.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r6.w = _t50.x;
-				r2 = mad(r6.zzzz, r4, r3);
-				r3 = mad(r6.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r3 = (r3 * r6.wxwx);
-				float4 _t51 = float4(((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)), ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)), ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)), ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)));
-				r1.y = _t51.x;
-				float4 _t52 = round(r0.xyzx);
-				r2.x = _t52.x;
-				r2.y = _t52.y;
-				r2.z = _t52.z;
-				float4 _t53 = (r0.xyzx + r2.xyzx);
-				r0.x = _t53.x;
-				r0.y = _t53.y;
-				r0.z = _t53.z;
-				float4 _t54 = (r2.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r3.x = _t54.x;
-				r3.y = _t54.y;
-				r3.z = _t54.z;
-				float4 _t55 = round(r3.xyzx);
-				r3.x = _t55.x;
-				r3.y = _t55.y;
-				r3.z = _t55.z;
-				float4 _t56 = mad(r3.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r2.xyzx);
-				r2.x = _t56.x;
-				r2.y = _t56.y;
-				r2.z = _t56.z;
-				float4 _t57 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t57.x;
-				r3.y = _t57.y;
-				r3.z = _t57.z;
-				float4 _t58 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t58.x;
-				r3.y = _t58.y;
-				r3.z = _t58.z;
-				float4 _t59 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t59.x;
-				r4.y = _t59.y;
-				r4.z = _t59.z;
-				float4 _t60 = (r3.zzxy * r4.zzxy);
-				r3.x = _t60.x;
-				r3.z = _t60.y;
-				r3.w = _t60.z;
-				float4 _t61 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t61.x;
-				r4.y = _t61.y;
-				r4.z = _t61.z;
-				float4 _t62 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t62.x;
-				r4.y = _t62.y;
-				r4.z = _t62.z;
-				float4 _t63 = r2.xyxx;
-				r3.x = _t63.x;
-				r3.y = _t63.y;
-				float4 _t64 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t64.x;
-				r2.y = _t64.y;
-				r2.z = _t64.z;
-				float4 _t65 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t65.x;
-				r2.y = _t65.y;
-				r2.z = _t65.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r0.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t66 = (r0.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t66.x;
-				r3 = mad(r0.xwxw, r3, r8);
-				r5 = mad(r0.xwxw, r7, r5);
-				r2 = mad(r0.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t67 = (r0.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t67.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t68 = (r0.xyzx * r0.xyzx);
-				r4.x = _t68.x;
-				r4.y = _t68.y;
-				r4.z = _t68.z;
-				float4 _t69 = (r0.xyzx * r4.xyzx);
-				r4.x = _t69.x;
-				r4.y = _t69.y;
-				r4.z = _t69.z;
-				float4 _t70 = mad(r0.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t70.x;
-				r5.y = _t70.y;
-				r5.z = _t70.z;
-				float4 _t71 = mad(r0.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r0.x = _t71.x;
-				r0.y = _t71.y;
-				r0.z = _t71.z;
-				float4 _t72 = (r0.xyzx * r4.xyzx);
-				r5.x = _t72.x;
-				r5.y = _t72.y;
-				r5.z = _t72.z;
-				float4 _t73 = mad(r4.xxxx, r0.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t73.x;
-				r0 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t74 = float4(((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)));
-				r1.z = _t74.x;
-				float4 _t75 = float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u));
-				r1.w = _t75.x;
-				o0 = mad(r1, float4(asfloat(0x3f13cd3au), asfloat(0x3f13cd3au), asfloat(0x3f13cd3au), asfloat(0x3f000000u)), float4(asfloat(0x3f000000u), asfloat(0x3f000000u), asfloat(0x3f000000u), asfloat(0x3f000000u)));
-				_retFlag = true; break;
-				} while (false);
-				return o0;
-			}
-			ENDCG
-		}
-		Pass {
+			ZTest LEqual
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+float4 _Period;
+float4 _Offset;
+float4 _Param;
+
+VS_OUT vert(float2 texcoord : TEXCOORD)
+{
+
+
+	VS_OUT o;
+
+	o.sv_position = float4(2 * texcoord - 1, 0, 1);
+	o.texcoord = texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[5];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = _Period;
+cb0[3] = _Offset;
+cb0[4] = float4(_Param.x, 0.0, 0.0, 0.0);
+
+
+	float2 t0 = i.texcoord + cb0[3].xy;
+	float3 t1 = floor(float3(t0, cb0[3].z) * cb0[2].x);
+	float3 t2 = -69 * floor(0.0144927539 * t1) + t1;
+	float4 t3 = float4(t2.xy, step(t2.xy, 67.5) * (t2.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t4 = t3 * t3;
+	float4 t5 = t4.xzxz * t4.yyww;
+	float t6 = step(t2.z, 67.5) * (t2.z + 1);
+	float3 t7 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t6 + float3(635.298706, 682.357483, 668.926514));
+	float4 t8 = frac(t5 * t7.x) - 0.499989986;
+	float4 t9 = frac(t5 * t7.y) - 0.499989986;
+	float4 t10 = frac(t5 * t7.z) - 0.499989986;
+	float3 t11 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t2.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t12 = frac(t5 * t11.x) - 0.499989986;
+	float4 t13 = frac(t5 * t11.y) - 0.499989986;
+	float4 t14 = frac(t5 * t11.z) - 0.499989986;
+	float3 t15 = floor(float3(t0, cb0[3].z) * cb0[2].y + 100);
+	float3 t16 = -69 * floor(0.0144927539 * t15) + t15;
+	float4 t17 = float4(t16.xy, step(t16.xy, 67.5) * (t16.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t18 = t17 * t17;
+	float4 t19 = t18.xzxz * t18.yyww;
+	float t20 = step(t16.z, 67.5) * (t16.z + 1);
+	float3 t21 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t20 + float3(635.298706, 682.357483, 668.926514));
+	float4 t22 = frac(t19 * t21.x) - 0.499989986;
+	float4 t23 = frac(t19 * t21.y) - 0.499989986;
+	float4 t24 = frac(t19 * t21.z) - 0.499989986;
+	float3 t25 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t16.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t26 = frac(t19 * t25.x) - 0.499989986;
+	float4 t27 = frac(t19 * t25.y) - 0.499989986;
+	float4 t28 = frac(t19 * t25.z) - 0.499989986;
+	float2 t29 = t0 * cb0[2].y + 100 - t15.xy;
+	float2 t30 = t29 - 1;
+	float t31 = t29.x * (6 * t29.x - 15) + 10;
+	float t32 = t29.x * t29.x * t29.x;
+	float t33 = 1 - t31 * t32;
+	float t34 = cb0[2].x * cb0[3].z - t1.z;
+	float2 t35 = t0 * cb0[2].x - t1.xy;
+	float2 t36 = t35 - 1;
+	float t37 = t35.x * (6 * t35.x - 15) + 10;
+	float t38 = t35.x * t35.x * t35.x;
+	float3 t39 = float3(t37 * t38, float2(t35.y, t34) * float2(t35.y, t34) * float2(t35.y, t34) * (float2(t35.y, t34) * (6 * float2(t35.y, t34) - 15) + 10));
+	float t40 = 1 - t37 * t38;
+	float t41 = cb0[2].y * cb0[3].z + 100 - t15.z;
+	float3 t42 = float3(t31 * t32, float2(t29.y, t41) * float2(t29.y, t41) * float2(t29.y, t41) * (float2(t29.y, t41) * (6 * float2(t29.y, t41) - 15) + 10));
+	float t43 = t41 - 1;
+	float4 t44 = float4(dot(float3(t29, t41), float3(t26.x, t27.x, t28.x)), float2(t29.y, t30.y) * t27.yz + float2(t30.x, t29.x) * t26.yz + t28.yz * t41, dot(float3(t30, t41), float3(t26.w, t27.w, t28.w)));
+	float4 t45 = t44 / float4(length(float3(t26.x, t27.x, t28.x)), length(float3(t26.y, t27.y, t28.y)), length(float3(t26.z, t27.z, t28.z)), length(float3(t26.w, t27.w, t28.w)));
+	float4 t46 = lerp(t45, float4(dot(float3(t29, t43), float3(t22.x, t23.x, t24.x)) * rsqrt(dot(float3(t22.x, t23.x, t24.x), float3(t22.x, t23.x, t24.x))), (t22.y * t30.x + t23.y * t29.y + t24.y * t43) * rsqrt(dot(float3(t22.y, t23.y, t24.y), float3(t22.y, t23.y, t24.y))), (t22.z * t29.x + t23.z * t30.y + t24.z * t43) * rsqrt(dot(float3(t22.z, t23.z, t24.z), float3(t22.z, t23.z, t24.z))), dot(float3(t30, t43), float3(t22.w, t23.w, t24.w)) * rsqrt(dot(float3(t22.w, t23.w, t24.w), float3(t22.w, t23.w, t24.w)))), t42.z);
+	float4 t47 = float4(dot(float3(t35, t34), float3(t12.x, t13.x, t14.x)), float2(t35.y, t36.y) * t13.yz + float2(t36.x, t35.x) * t12.yz + t14.yz * t34, dot(float3(t36, t34), float3(t12.w, t13.w, t14.w)));
+	float4 t48 = t47 / float4(length(float3(t12.x, t13.x, t14.x)), length(float3(t12.y, t13.y, t14.y)), length(float3(t12.z, t13.z, t14.z)), length(float3(t12.w, t13.w, t14.w)));
+	float4 t49 = lerp(t48, float4(dot(float3(t35, t34 - 1), float3(t8.x, t9.x, t10.x)) * rsqrt(dot(float3(t8.x, t9.x, t10.x), float3(t8.x, t9.x, t10.x))), (t8.y * t36.x + t9.y * t35.y + t10.y * (t34 - 1)) * rsqrt(dot(float3(t8.y, t9.y, t10.y), float3(t8.y, t9.y, t10.y))), (t8.z * t35.x + t9.z * t36.y + t10.z * (t34 - 1)) * rsqrt(dot(float3(t8.z, t9.z, t10.z), float3(t8.z, t9.z, t10.z))), dot(float3(t36, t34 - 1), float3(t8.w, t9.w, t10.w)) * rsqrt(dot(float3(t8.w, t9.w, t10.w), float3(t8.w, t9.w, t10.w)))), t39.z);
+	float2 t50 = 1.15470052 * float2(dot(t49, float4(float2(t40, t39.x) * (1 - t39.y), float2(t40, t39.x) * t39.y)), dot(t46, float4(float2(t33, t42.x) * (1 - t42.y), float2(t33, t42.x) * t42.y)));
+	return float4(0, 0.5 * (t50.y * rsqrt(dot(float3(t50, cb0[4].x), float3(t50, cb0[4].x)))) + 0.5, 0, 0.5 * (t50.x * rsqrt(dot(float3(t50, cb0[4].x), float3(t50, cb0[4].x)))) + 0.5);
+
+}
+            ENDCG
+        }
+        Pass
+        {
 			Cull Off
-			ZTest LEqual
 			ZWrite On
-			Lighting Off
-			Blend Off
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#pragma target 3.5
-			float _Param;
-			float4 _Offset;
-			float4 _Period;
-			struct v2f {
-				float4 pos : SV_POSITION;
-				float4 o1 : TEXCOORD0;
-			};
-			struct v_in {
-				float4 f0 : POSITION;
-				float4 f1 : TEXCOORD0;
-			};
-			struct p_in {
-				float4 pos : SV_POSITION;
-				float4 p1 : TEXCOORD0;
-			};
-			v2f vert(v_in input) {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float4 o1 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[5];
-				v0 = input.f0;
-				v1 = input.f1;
-				do {
-				float4 _t0 = mad(v1.xyxx, float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x00000000u), asfloat(0x00000000u)), float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				o0.x = _t0.x;
-				o0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x3f800000u));
-				o0.z = _t1.x;
-				o0.w = _t1.y;
-				float4 _t2 = v1.xyxx;
-				o1.x = _t2.x;
-				o1.y = _t2.y;
-				_retFlag = true; break;
-				} while (false);
-				v2f o;
-				o.pos = o0;
-				o.o1 = o1;
-				return o;
-			}
-			float4 frag(p_in input) : SV_Target {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 r4 = float4(0,0,0,0);
-				float4 r5 = float4(0,0,0,0);
-				float4 r6 = float4(0,0,0,0);
-				float4 r7 = float4(0,0,0,0);
-				float4 r8 = float4(0,0,0,0);
-				float4 r9 = float4(0,0,0,0);
-				float4 r10 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[5];
-				v0 = input.pos;
-				v1 = input.p1;
-				    cb0[0] = float4(0,0,0,0);
-				    cb0[1] = float4(0,0,0,0);
-				    cb0[2] = float4(0,0,0,0);
-				    cb0[3] = float4(0,0,0,0);
-				    cb0[4] = float4(0,0,0,0);
-				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[2] = float4(_Period.x, _Period.y, _Period.z, _Period.w);
-				    cb0[3] = float4(_Offset.x, _Offset.y, _Offset.z, _Offset.w);
-				    cb0[4] = float4(_Param, 0.0, 0.0, 0.0);
-				do {
-				float4 _t0 = v1.xyxx;
-				r0.x = _t0.x;
-				r0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
-				r0.z = _t1.x;
-				float4 _t2 = (r0.xyzx + cb0[3].xyzx);
-				r0.x = _t2.x;
-				r0.y = _t2.y;
-				r0.z = _t2.z;
-				float4 _t3 = (r0.xyzx * cb0[2].xxxx);
-				r1.x = _t3.x;
-				r1.y = _t3.y;
-				r1.z = _t3.z;
-				float4 _t4 = round(r1.xyzx);
-				r1.x = _t4.x;
-				r1.y = _t4.y;
-				r1.z = _t4.z;
-				float4 _t5 = (r1.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r2.x = _t5.x;
-				r2.y = _t5.y;
-				r2.z = _t5.z;
-				float4 _t6 = round(r2.xyzx);
-				r2.x = _t6.x;
-				r2.y = _t6.y;
-				r2.z = _t6.z;
-				float4 _t7 = mad(r2.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r1.xyzx);
-				r2.x = _t7.x;
-				r2.y = _t7.y;
-				r2.z = _t7.z;
-				float4 _t8 = mad(r0.xyzx, cb0[2].xxxx, r1.xyzx);
-				r1.x = _t8.x;
-				r1.y = _t8.y;
-				r1.z = _t8.z;
-				float4 _t9 = mad(r0.xyzx, cb0[2].yyyy, float4(asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x00000000u)));
-				r0.x = _t9.x;
-				r0.y = _t9.y;
-				r0.z = _t9.z;
-				float4 _t10 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t10.x;
-				r3.y = _t10.y;
-				r3.z = _t10.z;
-				float4 _t11 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t11.x;
-				r3.y = _t11.y;
-				r3.z = _t11.z;
-				float4 _t12 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t12.x;
-				r4.y = _t12.y;
-				r4.z = _t12.z;
-				float4 _t13 = (r3.zzxy * r4.zzxy);
-				r3.x = _t13.x;
-				r3.z = _t13.y;
-				r3.w = _t13.z;
-				float4 _t14 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t14.x;
-				r4.y = _t14.y;
-				r4.z = _t14.z;
-				float4 _t15 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t15.x;
-				r4.y = _t15.y;
-				r4.z = _t15.z;
-				float4 _t16 = r2.xyxx;
-				r3.x = _t16.x;
-				r3.y = _t16.y;
-				float4 _t17 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t17.x;
-				r2.y = _t17.y;
-				r2.z = _t17.z;
-				float4 _t18 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t18.x;
-				r2.y = _t18.y;
-				r2.z = _t18.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r1.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t19 = (r1.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r1.w = _t19.x;
-				r3 = mad(r1.xwxw, r3, r8);
-				r5 = mad(r1.xwxw, r7, r5);
-				r2 = mad(r1.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t20 = (r1.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t20.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t21 = (r1.xyzx * r1.xyzx);
-				r4.x = _t21.x;
-				r4.y = _t21.y;
-				r4.z = _t21.z;
-				float4 _t22 = (r1.xyzx * r4.xyzx);
-				r4.x = _t22.x;
-				r4.y = _t22.y;
-				r4.z = _t22.z;
-				float4 _t23 = mad(r1.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t23.x;
-				r5.y = _t23.y;
-				r5.z = _t23.z;
-				float4 _t24 = mad(r1.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r1.x = _t24.x;
-				r1.y = _t24.y;
-				r1.z = _t24.z;
-				float4 _t25 = (r1.xyzx * r4.xyzx);
-				r5.x = _t25.x;
-				r5.y = _t25.y;
-				r5.z = _t25.z;
-				float4 _t26 = mad(r4.xxxx, r1.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t26.x;
-				r1 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t27 = float4(((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)));
-				r0.w = _t27.x;
-				float4 _t28 = (r0.wwww * float4(asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au)));
-				r1.x = _t28.x;
-				float4 _t29 = round(r0.xyzx);
-				r2.x = _t29.x;
-				r2.y = _t29.y;
-				r2.z = _t29.z;
-				float4 _t30 = (r0.xyzx + r2.xyzx);
-				r0.x = _t30.x;
-				r0.y = _t30.y;
-				r0.z = _t30.z;
-				float4 _t31 = (r2.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r3.x = _t31.x;
-				r3.y = _t31.y;
-				r3.z = _t31.z;
-				float4 _t32 = round(r3.xyzx);
-				r3.x = _t32.x;
-				r3.y = _t32.y;
-				r3.z = _t32.z;
-				float4 _t33 = mad(r3.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r2.xyzx);
-				r2.x = _t33.x;
-				r2.y = _t33.y;
-				r2.z = _t33.z;
-				float4 _t34 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t34.x;
-				r3.y = _t34.y;
-				r3.z = _t34.z;
-				float4 _t35 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t35.x;
-				r3.y = _t35.y;
-				r3.z = _t35.z;
-				float4 _t36 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t36.x;
-				r4.y = _t36.y;
-				r4.z = _t36.z;
-				float4 _t37 = (r3.zzxy * r4.zzxy);
-				r3.x = _t37.x;
-				r3.z = _t37.y;
-				r3.w = _t37.z;
-				float4 _t38 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t38.x;
-				r4.y = _t38.y;
-				r4.z = _t38.z;
-				float4 _t39 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t39.x;
-				r4.y = _t39.y;
-				r4.z = _t39.z;
-				float4 _t40 = r2.xyxx;
-				r3.x = _t40.x;
-				r3.y = _t40.y;
-				float4 _t41 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t41.x;
-				r2.y = _t41.y;
-				r2.z = _t41.z;
-				float4 _t42 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t42.x;
-				r2.y = _t42.y;
-				r2.z = _t42.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r0.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t43 = (r0.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t43.x;
-				r3 = mad(r0.xwxw, r3, r8);
-				r5 = mad(r0.xwxw, r7, r5);
-				r2 = mad(r0.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t44 = (r0.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t44.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t45 = (r0.xyzx * r0.xyzx);
-				r4.x = _t45.x;
-				r4.y = _t45.y;
-				r4.z = _t45.z;
-				float4 _t46 = (r0.xyzx * r4.xyzx);
-				r4.x = _t46.x;
-				r4.y = _t46.y;
-				r4.z = _t46.z;
-				float4 _t47 = mad(r0.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t47.x;
-				r5.y = _t47.y;
-				r5.z = _t47.z;
-				float4 _t48 = mad(r0.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r0.x = _t48.x;
-				r0.y = _t48.y;
-				r0.z = _t48.z;
-				float4 _t49 = (r0.xyzx * r4.xyzx);
-				r5.x = _t49.x;
-				r5.y = _t49.y;
-				r5.z = _t49.z;
-				float4 _t50 = mad(r4.xxxx, r0.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t50.x;
-				r0 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t51 = float4(((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)));
-				r0.x = _t51.x;
-				float4 _t52 = (r0.xxxx * float4(asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au), asfloat(0x3f93cd3au)));
-				r1.y = _t52.x;
-				float4 _t53 = cb0[4].xxxx;
-				r1.z = _t53.x;
-				float4 _t54 = float4(((r1.xyzx.x * r1.xyzx.x) + (r1.xyzx.y * r1.xyzx.y) + (r1.xyzx.z * r1.xyzx.z)), ((r1.xyzx.x * r1.xyzx.x) + (r1.xyzx.y * r1.xyzx.y) + (r1.xyzx.z * r1.xyzx.z)), ((r1.xyzx.x * r1.xyzx.x) + (r1.xyzx.y * r1.xyzx.y) + (r1.xyzx.z * r1.xyzx.z)), ((r1.xyzx.x * r1.xyzx.x) + (r1.xyzx.y * r1.xyzx.y) + (r1.xyzx.z * r1.xyzx.z)));
-				r0.x = _t54.x;
-				float4 _t55 = rsqrt(r0.xxxx);
-				r0.x = _t55.x;
-				float4 _t56 = (r0.xxxx * r1.yxyy);
-				r0.x = _t56.x;
-				r0.y = _t56.y;
-				float4 _t57 = mad(r0.xxxy, float4(asfloat(0x00000000u), asfloat(0x3f000000u), asfloat(0x00000000u), asfloat(0x3f000000u)), float4(asfloat(0x00000000u), asfloat(0x3f000000u), asfloat(0x00000000u), asfloat(0x3f000000u)));
-				o0.y = _t57.x;
-				o0.w = _t57.y;
-				float4 _t58 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
-				o0.x = _t58.x;
-				o0.z = _t58.y;
-				_retFlag = true; break;
-				} while (false);
-				return o0;
-			}
-			ENDCG
-		}
-		Pass {
-			Cull Off
 			ZTest LEqual
-			ZWrite On
-			Lighting Off
-			Blend Off
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#pragma target 3.5
-			float4 _Offset;
-			float4 _Period;
-			struct v2f {
-				float4 pos : SV_POSITION;
-				float4 o1 : TEXCOORD0;
-			};
-			struct v_in {
-				float4 f0 : POSITION;
-				float4 f1 : TEXCOORD0;
-			};
-			struct p_in {
-				float4 pos : SV_POSITION;
-				float4 p1 : TEXCOORD0;
-			};
-			v2f vert(v_in input) {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float4 o1 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[4];
-				v0 = input.f0;
-				v1 = input.f1;
-				do {
-				float4 _t0 = mad(v1.xyxx, float4(asfloat(0x40000000u), asfloat(0x40000000u), asfloat(0x00000000u), asfloat(0x00000000u)), float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				o0.x = _t0.x;
-				o0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x3f800000u));
-				o0.z = _t1.x;
-				o0.w = _t1.y;
-				float4 _t2 = v1.xyxx;
-				o1.x = _t2.x;
-				o1.y = _t2.y;
-				_retFlag = true; break;
-				} while (false);
-				v2f o;
-				o.pos = o0;
-				o.o1 = o1;
-				return o;
-			}
-			float4 frag(p_in input) : SV_Target {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 r4 = float4(0,0,0,0);
-				float4 r5 = float4(0,0,0,0);
-				float4 r6 = float4(0,0,0,0);
-				float4 r7 = float4(0,0,0,0);
-				float4 r8 = float4(0,0,0,0);
-				float4 r9 = float4(0,0,0,0);
-				float4 r10 = float4(0,0,0,0);
-				float4 r11 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[4];
-				v0 = input.pos;
-				v1 = input.p1;
-				    cb0[0] = float4(0,0,0,0);
-				    cb0[1] = float4(0,0,0,0);
-				    cb0[2] = float4(0,0,0,0);
-				    cb0[3] = float4(0,0,0,0);
-				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[2] = float4(_Period.x, _Period.y, _Period.z, _Period.w);
-				    cb0[3] = float4(_Offset.x, _Offset.y, _Offset.z, _Offset.w);
-				do {
-				float4 _t0 = v1.xyxx;
-				r0.x = _t0.x;
-				r0.y = _t0.y;
-				float4 _t1 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
-				r0.z = _t1.x;
-				float4 _t2 = (r0.xyzx + cb0[3].xyzx);
-				r0.x = _t2.x;
-				r0.y = _t2.y;
-				r0.z = _t2.z;
-				float4 _t3 = (r0.xyzx * cb0[2].xxxx);
-				r1.x = _t3.x;
-				r1.y = _t3.y;
-				r1.z = _t3.z;
-				float4 _t4 = round(r1.xyzx);
-				r1.x = _t4.x;
-				r1.y = _t4.y;
-				r1.z = _t4.z;
-				float4 _t5 = (r1.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r2.x = _t5.x;
-				r2.y = _t5.y;
-				r2.z = _t5.z;
-				float4 _t6 = round(r2.xyzx);
-				r2.x = _t6.x;
-				r2.y = _t6.y;
-				r2.z = _t6.z;
-				float4 _t7 = mad(r2.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r1.xyzx);
-				r2.x = _t7.x;
-				r2.y = _t7.y;
-				r2.z = _t7.z;
-				float4 _t8 = mad(r0.xyzx, cb0[2].xxxx, r1.xyzx);
-				r1.x = _t8.x;
-				r1.y = _t8.y;
-				r1.z = _t8.z;
-				float4 _t9 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t9.x;
-				r3.y = _t9.y;
-				r3.z = _t9.z;
-				float4 _t10 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t10.x;
-				r3.y = _t10.y;
-				r3.z = _t10.z;
-				float4 _t11 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t11.x;
-				r4.y = _t11.y;
-				r4.z = _t11.z;
-				float4 _t12 = (r3.zzxy * r4.zzxy);
-				r3.x = _t12.x;
-				r3.z = _t12.y;
-				r3.w = _t12.z;
-				float4 _t13 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t13.x;
-				r4.y = _t13.y;
-				r4.z = _t13.z;
-				float4 _t14 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t14.x;
-				r4.y = _t14.y;
-				r4.z = _t14.z;
-				float4 _t15 = r2.xyxx;
-				r3.x = _t15.x;
-				r3.y = _t15.y;
-				float4 _t16 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t16.x;
-				r2.y = _t16.y;
-				r2.z = _t16.z;
-				float4 _t17 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t17.x;
-				r2.y = _t17.y;
-				r2.z = _t17.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r1.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t18 = (r1.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r1.w = _t18.x;
-				r3 = mad(r1.xwxw, r3, r8);
-				r5 = mad(r1.xwxw, r7, r5);
-				r2 = mad(r1.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t19 = (r1.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t19.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t20 = (r1.xyzx * r1.xyzx);
-				r4.x = _t20.x;
-				r4.y = _t20.y;
-				r4.z = _t20.z;
-				float4 _t21 = (r1.xyzx * r4.xyzx);
-				r4.x = _t21.x;
-				r4.y = _t21.y;
-				r4.z = _t21.z;
-				float4 _t22 = mad(r1.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t22.x;
-				r5.y = _t22.y;
-				r5.z = _t22.z;
-				float4 _t23 = mad(r1.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r1.x = _t23.x;
-				r1.y = _t23.y;
-				r1.z = _t23.z;
-				float4 _t24 = (r1.xyzx * r4.xyzx);
-				r5.x = _t24.x;
-				r5.y = _t24.y;
-				r5.z = _t24.z;
-				float4 _t25 = mad(r4.xxxx, r1.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t25.x;
-				r1 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t26 = float4(((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)), ((r1.x * r2.x) + (r1.y * r2.y) + (r1.z * r2.z) + (r1.w * r2.w)));
-				r1.x = _t26.x;
-				float4 _t27 = mad(r0.xyzx, cb0[2].yyyy, float4(asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x42c80000u), asfloat(0x00000000u)));
-				r2.x = _t27.x;
-				r2.y = _t27.y;
-				r2.z = _t27.z;
-				float4 _t28 = mad(r0.xyzx, cb0[2].zzzz, float4(asfloat(0xc2c80000u), asfloat(0xc2c80000u), asfloat(0xc2c80000u), asfloat(0x00000000u)));
-				r0.x = _t28.x;
-				r0.y = _t28.y;
-				r0.z = _t28.z;
-				float4 _t29 = round(r2.xyzx);
-				r3.x = _t29.x;
-				r3.y = _t29.y;
-				r3.z = _t29.z;
-				float4 _t30 = (r2.xyzx + r3.xyzx);
-				r2.x = _t30.x;
-				r2.y = _t30.y;
-				r2.z = _t30.z;
-				float4 _t31 = (r3.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r4.x = _t31.x;
-				r4.y = _t31.y;
-				r4.z = _t31.z;
-				float4 _t32 = round(r4.xyzx);
-				r4.x = _t32.x;
-				r4.y = _t32.y;
-				r4.z = _t32.z;
-				float4 _t33 = mad(r4.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r3.xyzx);
-				r3.x = _t33.x;
-				r3.y = _t33.y;
-				r3.z = _t33.z;
-				float4 _t34 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r3.xyzx);
-				r4.x = _t34.x;
-				r4.y = _t34.y;
-				r4.z = _t34.z;
-				float4 _t35 = _bitand(r4.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t35.x;
-				r4.y = _t35.y;
-				r4.z = _t35.z;
-				float4 _t36 = (r3.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r5.x = _t36.x;
-				r5.y = _t36.y;
-				r5.z = _t36.z;
-				float4 _t37 = (r4.zzxy * r5.zzxy);
-				r4.x = _t37.x;
-				r4.z = _t37.y;
-				r4.w = _t37.z;
-				float4 _t38 = mad(r4.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r5.x = _t38.x;
-				r5.y = _t38.y;
-				r5.z = _t38.z;
-				float4 _t39 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r5.xyzx);
-				r5.x = _t39.x;
-				r5.y = _t39.y;
-				r5.z = _t39.z;
-				float4 _t40 = r3.xyxx;
-				r4.x = _t40.x;
-				r4.y = _t40.y;
-				float4 _t41 = mad(r3.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r3.x = _t41.x;
-				r3.y = _t41.y;
-				r3.z = _t41.z;
-				float4 _t42 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r3.xyzx);
-				r3.x = _t42.x;
-				r3.y = _t42.y;
-				r3.z = _t42.z;
-				r4 = (r4 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r4 = (r4 * r4);
-				r4 = (r4.yyww * r4.xzxz);
-				r6 = (r5.yyyy * r4);
-				r6 = _frc(r6);
-				r6 = (r6 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = (r6 * r6);
-				r8 = (r5.xxxx * r4);
-				r5 = (r5.zzzz * r4);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = mad(r8, r8, r7);
-				r7 = mad(r5, r5, r7);
-				r7 = rsqrt(r7);
-				r9 = (r3.yyyy * r4);
-				r9 = _frc(r9);
-				r9 = (r9 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r10 = (r9 * r9);
-				r11 = (r3.xxxx * r4);
-				r3 = (r3.zzzz * r4);
-				r3 = _frc(r3);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r4 = _frc(r11);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r10 = mad(r4, r4, r10);
-				r10 = mad(r3, r3, r10);
-				r10 = rsqrt(r10);
-				r11 = (r2.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r9 = (r9 * r11.yyww);
-				r6 = (r6 * r11);
-				float4 _t43 = (r2.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r2.w = _t43.x;
-				r4 = mad(r2.xwxw, r4, r9);
-				r6 = mad(r2.xwxw, r8, r6);
-				r3 = mad(r2.zzzz, r3, r4);
-				r3 = (r3 * r10);
-				float4 _t44 = (r2.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t44.x;
-				r4 = mad(r0.wwww, r5, r6);
-				r4 = mad(r7, r4, r3);
-				float4 _t45 = (r2.xyzx * r2.xyzx);
-				r5.x = _t45.x;
-				r5.y = _t45.y;
-				r5.z = _t45.z;
-				float4 _t46 = (r2.xyzx * r5.xyzx);
-				r5.x = _t46.x;
-				r5.y = _t46.y;
-				r5.z = _t46.z;
-				float4 _t47 = mad(r2.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r6.x = _t47.x;
-				r6.y = _t47.y;
-				r6.z = _t47.z;
-				float4 _t48 = mad(r2.xyzx, r6.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r2.x = _t48.x;
-				r2.y = _t48.y;
-				r2.z = _t48.z;
-				float4 _t49 = (r2.xyzx * r5.xyzx);
-				r6.x = _t49.x;
-				r6.y = _t49.y;
-				r6.z = _t49.z;
-				float4 _t50 = mad(r5.xxxx, r2.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r6.w = _t50.x;
-				r2 = mad(r6.zzzz, r4, r3);
-				r3 = mad(r6.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r3 = (r3 * r6.wxwx);
-				float4 _t51 = float4(((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)), ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)), ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)), ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z) + (r2.w * r3.w)));
-				r1.y = _t51.x;
-				float4 _t52 = round(r0.xyzx);
-				r2.x = _t52.x;
-				r2.y = _t52.y;
-				r2.z = _t52.z;
-				float4 _t53 = (r0.xyzx + r2.xyzx);
-				r0.x = _t53.x;
-				r0.y = _t53.y;
-				r0.z = _t53.z;
-				float4 _t54 = (r2.xyzx * float4(asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x3c6d7304u), asfloat(0x00000000u)));
-				r3.x = _t54.x;
-				r3.y = _t54.y;
-				r3.z = _t54.z;
-				float4 _t55 = round(r3.xyzx);
-				r3.x = _t55.x;
-				r3.y = _t55.y;
-				r3.z = _t55.z;
-				float4 _t56 = mad(r3.xyzx, float4(asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x428a0000u), asfloat(0x00000000u)), r2.xyzx);
-				r2.x = _t56.x;
-				r2.y = _t56.y;
-				r2.z = _t56.z;
-				float4 _t57 = _cmpge(float4(asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x42870000u), asfloat(0x00000000u)), r2.xyzx);
-				r3.x = _t57.x;
-				r3.y = _t57.y;
-				r3.z = _t57.z;
-				float4 _t58 = _bitand(r3.xyzx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r3.x = _t58.x;
-				r3.y = _t58.y;
-				r3.z = _t58.z;
-				float4 _t59 = (r2.xyzx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u)));
-				r4.x = _t59.x;
-				r4.y = _t59.y;
-				r4.z = _t59.z;
-				float4 _t60 = (r3.zzxy * r4.zzxy);
-				r3.x = _t60.x;
-				r3.z = _t60.y;
-				r3.w = _t60.z;
-				float4 _t61 = mad(r3.xxxx, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r4.x = _t61.x;
-				r4.y = _t61.y;
-				r4.z = _t61.z;
-				float4 _t62 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r4.xyzx);
-				r4.x = _t62.x;
-				r4.y = _t62.y;
-				r4.z = _t62.z;
-				float4 _t63 = r2.xyxx;
-				r3.x = _t63.x;
-				r3.y = _t63.y;
-				float4 _t64 = mad(r2.zzzz, float4(asfloat(0x42420066u), asfloat(0x42829697u), asfloat(0x427fbd08u), asfloat(0x00000000u)), float4(asfloat(0x441ed31eu), asfloat(0x442a96e1u), asfloat(0x44273b4cu), asfloat(0x00000000u)));
-				r2.x = _t64.x;
-				r2.y = _t64.y;
-				r2.z = _t64.z;
-				float4 _t65 = (float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)) / r2.xyzx);
-				r2.x = _t65.x;
-				r2.y = _t65.y;
-				r2.z = _t65.z;
-				r3 = (r3 + float4(asfloat(0x42480000u), asfloat(0x43210000u), asfloat(0x42480000u), asfloat(0x43210000u)));
-				r3 = (r3 * r3);
-				r3 = (r3.yyww * r3.xzxz);
-				r5 = (r4.yyyy * r3);
-				r5 = _frc(r5);
-				r5 = (r5 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = (r5 * r5);
-				r7 = (r4.xxxx * r3);
-				r4 = (r4.zzzz * r3);
-				r4 = _frc(r4);
-				r4 = (r4 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r7 = _frc(r7);
-				r7 = (r7 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r6 = mad(r7, r7, r6);
-				r6 = mad(r4, r4, r6);
-				r6 = rsqrt(r6);
-				r8 = (r2.yyyy * r3);
-				r8 = _frc(r8);
-				r8 = (r8 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = (r8 * r8);
-				r10 = (r2.xxxx * r3);
-				r2 = (r2.zzzz * r3);
-				r2 = _frc(r2);
-				r2 = (r2 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r3 = _frc(r10);
-				r3 = (r3 + float4(asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u), asfloat(0xbefffeb0u)));
-				r9 = mad(r3, r3, r9);
-				r9 = mad(r2, r2, r9);
-				r9 = rsqrt(r9);
-				r10 = (r0.yyyy + float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r8 = (r8 * r10.yyww);
-				r5 = (r5 * r10);
-				float4 _t66 = (r0.xxxx + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t66.x;
-				r3 = mad(r0.xwxw, r3, r8);
-				r5 = mad(r0.xwxw, r7, r5);
-				r2 = mad(r0.zzzz, r2, r3);
-				r2 = (r2 * r9);
-				float4 _t67 = (r0.zzzz + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.w = _t67.x;
-				r3 = mad(r0.wwww, r4, r5);
-				r3 = mad(r6, r3, r2);
-				float4 _t68 = (r0.xyzx * r0.xyzx);
-				r4.x = _t68.x;
-				r4.y = _t68.y;
-				r4.z = _t68.z;
-				float4 _t69 = (r0.xyzx * r4.xyzx);
-				r4.x = _t69.x;
-				r4.y = _t69.y;
-				r4.z = _t69.z;
-				float4 _t70 = mad(r0.xyzx, float4(asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x40c00000u), asfloat(0x00000000u)), float4(asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0xc1700000u), asfloat(0x00000000u)));
-				r5.x = _t70.x;
-				r5.y = _t70.y;
-				r5.z = _t70.z;
-				float4 _t71 = mad(r0.xyzx, r5.xyzx, float4(asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x41200000u), asfloat(0x00000000u)));
-				r0.x = _t71.x;
-				r0.y = _t71.y;
-				r0.z = _t71.z;
-				float4 _t72 = (r0.xyzx * r4.xyzx);
-				r5.x = _t72.x;
-				r5.y = _t72.y;
-				r5.z = _t72.z;
-				float4 _t73 = mad(r4.xxxx, r0.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r5.w = _t73.x;
-				r0 = mad(r5.zzzz, r3, r2);
-				r2 = mad(r5.yyyy, float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)), float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r2 = (r2 * r5.wxwx);
-				float4 _t74 = float4(((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)), ((r0.x * r2.x) + (r0.y * r2.y) + (r0.z * r2.z) + (r0.w * r2.w)));
-				r1.z = _t74.x;
-				float4 _t75 = float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u));
-				r1.w = _t75.x;
-				r0 = mad(r1, float4(asfloat(0x3f13cd3au), asfloat(0x3f13cd3au), asfloat(0x3f13cd3au), asfloat(0x3f000000u)), float4(asfloat(0xbe800000u), asfloat(0xbe800000u), asfloat(0xbe800000u), asfloat(0xbe800000u)));
-				float4 _t76 = (v1.xyxx + float4(asfloat(0xbf000000u), asfloat(0xbf000000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r1.x = _t76.x;
-				r1.y = _t76.y;
-				float4 _t77 = (r1.xyxx + r1.xyxx);
-				r1.x = _t77.x;
-				r1.y = _t77.y;
-				float4 _t78 = min(r1.xyxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r1.x = _t78.x;
-				r1.y = _t78.y;
-				float4 _t79 = mad(r1.xyxx, r1.xyxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x00000000u), asfloat(0x00000000u)));
-				r1.x = _t79.x;
-				r1.y = _t79.y;
-				float4 _t80 = min(r1.yyyy, r1.xxxx);
-				r1.x = _t80.x;
-				o0 = mad(r1.xxxx, r0, float4(asfloat(0x3f400000u), asfloat(0x3f400000u), asfloat(0x3f400000u), asfloat(0x3f400000u)));
-				_retFlag = true; break;
-				} while (false);
-				return o0;
-			}
-			ENDCG
-		}
-	}
-	Fallback Off
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+float4 _Period;
+float4 _Offset;
+
+VS_OUT vert(float2 texcoord : TEXCOORD)
+{
+
+
+	VS_OUT o;
+
+	o.sv_position = float4(2 * texcoord - 1, 0, 1);
+	o.texcoord = texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[4];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = _Period;
+cb0[3] = _Offset;
+
+
+	float2 t0 = i.texcoord + cb0[3].xy;
+	float3 t1 = floor(float3(t0, cb0[3].z) * cb0[2].x);
+	float3 t2 = -69 * floor(0.0144927539 * t1) + t1;
+	float4 t3 = float4(t2.xy, step(t2.xy, 67.5) * (t2.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t4 = t3 * t3;
+	float4 t5 = t4.xzxz * t4.yyww;
+	float t6 = step(t2.z, 67.5) * (t2.z + 1);
+	float3 t7 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t6 + float3(635.298706, 682.357483, 668.926514));
+	float4 t8 = frac(t5 * t7.x) - 0.499989986;
+	float4 t9 = frac(t5 * t7.y) - 0.499989986;
+	float4 t10 = frac(t5 * t7.z) - 0.499989986;
+	float3 t11 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t2.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t12 = frac(t5 * t11.x) - 0.499989986;
+	float4 t13 = frac(t5 * t11.y) - 0.499989986;
+	float4 t14 = frac(t5 * t11.z) - 0.499989986;
+	float3 t15 = floor(float3(t0, cb0[3].z) * cb0[2].y + 100);
+	float3 t16 = -69 * floor(0.0144927539 * t15) + t15;
+	float4 t17 = float4(t16.xy, step(t16.xy, 67.5) * (t16.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t18 = t17 * t17;
+	float4 t19 = t18.xzxz * t18.yyww;
+	float t20 = step(t16.z, 67.5) * (t16.z + 1);
+	float3 t21 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t20 + float3(635.298706, 682.357483, 668.926514));
+	float4 t22 = frac(t19 * t21.x) - 0.499989986;
+	float4 t23 = frac(t19 * t21.y) - 0.499989986;
+	float4 t24 = frac(t19 * t21.z) - 0.499989986;
+	float3 t25 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t16.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t26 = frac(t19 * t25.x) - 0.499989986;
+	float4 t27 = frac(t19 * t25.y) - 0.499989986;
+	float4 t28 = frac(t19 * t25.z) - 0.499989986;
+	float2 t29 = t0 * cb0[2].y + 100 - t15.xy;
+	float2 t30 = t29 - 1;
+	float t31 = t29.x * (6 * t29.x - 15) + 10;
+	float t32 = t29.x * t29.x * t29.x;
+	float t33 = 1 - t31 * t32;
+	float3 t34 = floor(float3(t0, cb0[3].z) * cb0[2].z - 100);
+	float3 t35 = -69 * floor(0.0144927539 * t34) + t34;
+	float4 t36 = float4(t35.xy, step(t35.xy, 67.5) * (t35.xy + 1)) + float4(50, 161, 50, 161);
+	float4 t37 = t36 * t36;
+	float4 t38 = t37.xzxz * t37.yyww;
+	float t39 = step(t35.z, 67.5) * (t35.z + 1);
+	float3 t40 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t39 + float3(635.298706, 682.357483, 668.926514));
+	float4 t41 = frac(t38 * t40.x) - 0.499989986;
+	float4 t42 = frac(t38 * t40.y) - 0.499989986;
+	float4 t43 = frac(t38 * t40.z) - 0.499989986;
+	float3 t44 = 1 / (float3(48.5003891, 65.2941208, 63.9346008) * t35.z + float3(635.298706, 682.357483, 668.926514));
+	float4 t45 = frac(t38 * t44.x) - 0.499989986;
+	float4 t46 = frac(t38 * t44.y) - 0.499989986;
+	float4 t47 = frac(t38 * t44.z) - 0.499989986;
+	float2 t48 = t0 * cb0[2].z - 100 - t34.xy;
+	float2 t49 = t48 - 1;
+	float t50 = t48.x * (6 * t48.x - 15) + 10;
+	float t51 = t48.x * t48.x * t48.x;
+	float t52 = 1 - t50 * t51;
+	float t53 = cb0[2].x * cb0[3].z - t1.z;
+	float2 t54 = t0 * cb0[2].x - t1.xy;
+	float2 t55 = t54 - 1;
+	float t56 = t54.x * (6 * t54.x - 15) + 10;
+	float t57 = t54.x * t54.x * t54.x;
+	float3 t58 = float3(t56 * t57, float2(t54.y, t53) * float2(t54.y, t53) * float2(t54.y, t53) * (float2(t54.y, t53) * (6 * float2(t54.y, t53) - 15) + 10));
+	float t59 = 1 - t56 * t57;
+	float t60 = cb0[2].y * cb0[3].z + 100 - t15.z;
+	float3 t61 = float3(t31 * t32, float2(t29.y, t60) * float2(t29.y, t60) * float2(t29.y, t60) * (float2(t29.y, t60) * (6 * float2(t29.y, t60) - 15) + 10));
+	float t62 = t60 - 1;
+	float t63 = cb0[2].z * cb0[3].z - 100 - t34.z;
+	float3 t64 = float3(t50 * t51, float2(t48.y, t63) * float2(t48.y, t63) * float2(t48.y, t63) * (float2(t48.y, t63) * (6 * float2(t48.y, t63) - 15) + 10));
+	float t65 = t63 - 1;
+	float2 t66 = i.texcoord - 0.5;
+	float t67 = abs(t66.x);
+	float t68 = abs(t66.y);
+	float t69 = min(1 - min(2 * t67, 1) * min(2 * t67, 1), 1 - min(2 * t68, 1) * min(2 * t68, 1));
+	float4 t70 = float4(dot(float3(t48, t63), float3(t45.x, t46.x, t47.x)), float2(t48.y, t49.y) * t46.yz + float2(t49.x, t48.x) * t45.yz + t47.yz * t63, dot(float3(t49, t63), float3(t45.w, t46.w, t47.w)));
+	float4 t71 = t70 / float4(length(float3(t45.x, t46.x, t47.x)), length(float3(t45.y, t46.y, t47.y)), length(float3(t45.z, t46.z, t47.z)), length(float3(t45.w, t46.w, t47.w)));
+	float4 t72 = lerp(t71, float4(dot(float3(t48, t65), float3(t41.x, t42.x, t43.x)) * rsqrt(dot(float3(t41.x, t42.x, t43.x), float3(t41.x, t42.x, t43.x))), (t41.y * t49.x + t42.y * t48.y + t43.y * t65) * rsqrt(dot(float3(t41.y, t42.y, t43.y), float3(t41.y, t42.y, t43.y))), (t41.z * t48.x + t42.z * t49.y + t43.z * t65) * rsqrt(dot(float3(t41.z, t42.z, t43.z), float3(t41.z, t42.z, t43.z))), dot(float3(t49, t65), float3(t41.w, t42.w, t43.w)) * rsqrt(dot(float3(t41.w, t42.w, t43.w), float3(t41.w, t42.w, t43.w)))), t64.z);
+	float4 t73 = float4(dot(float3(t29, t60), float3(t26.x, t27.x, t28.x)), float2(t29.y, t30.y) * t27.yz + float2(t30.x, t29.x) * t26.yz + t28.yz * t60, dot(float3(t30, t60), float3(t26.w, t27.w, t28.w)));
+	float4 t74 = t73 / float4(length(float3(t26.x, t27.x, t28.x)), length(float3(t26.y, t27.y, t28.y)), length(float3(t26.z, t27.z, t28.z)), length(float3(t26.w, t27.w, t28.w)));
+	float4 t75 = lerp(t74, float4(dot(float3(t29, t62), float3(t22.x, t23.x, t24.x)) * rsqrt(dot(float3(t22.x, t23.x, t24.x), float3(t22.x, t23.x, t24.x))), (t22.y * t30.x + t23.y * t29.y + t24.y * t62) * rsqrt(dot(float3(t22.y, t23.y, t24.y), float3(t22.y, t23.y, t24.y))), (t22.z * t29.x + t23.z * t30.y + t24.z * t62) * rsqrt(dot(float3(t22.z, t23.z, t24.z), float3(t22.z, t23.z, t24.z))), dot(float3(t30, t62), float3(t22.w, t23.w, t24.w)) * rsqrt(dot(float3(t22.w, t23.w, t24.w), float3(t22.w, t23.w, t24.w)))), t61.z);
+	float4 t76 = float4(dot(float3(t54, t53), float3(t12.x, t13.x, t14.x)), float2(t54.y, t55.y) * t13.yz + float2(t55.x, t54.x) * t12.yz + t14.yz * t53, dot(float3(t55, t53), float3(t12.w, t13.w, t14.w)));
+	float4 t77 = t76 / float4(length(float3(t12.x, t13.x, t14.x)), length(float3(t12.y, t13.y, t14.y)), length(float3(t12.z, t13.z, t14.z)), length(float3(t12.w, t13.w, t14.w)));
+	float4 t78 = lerp(t77, float4(dot(float3(t54, t53 - 1), float3(t8.x, t9.x, t10.x)) * rsqrt(dot(float3(t8.x, t9.x, t10.x), float3(t8.x, t9.x, t10.x))), (t8.y * t55.x + t9.y * t54.y + t10.y * (t53 - 1)) * rsqrt(dot(float3(t8.y, t9.y, t10.y), float3(t8.y, t9.y, t10.y))), (t8.z * t54.x + t9.z * t55.y + t10.z * (t53 - 1)) * rsqrt(dot(float3(t8.z, t9.z, t10.z), float3(t8.z, t9.z, t10.z))), dot(float3(t55, t53 - 1), float3(t8.w, t9.w, t10.w)) * rsqrt(dot(float3(t8.w, t9.w, t10.w), float3(t8.w, t9.w, t10.w)))), t58.z);
+	return float4(t69 * (0.577350259 * float3(dot(t78, float4(float2(t59, t58.x) * (1 - t58.y), float2(t59, t58.x) * t58.y)), dot(t75, float4(float2(t33, t61.x) * (1 - t61.y), float2(t33, t61.x) * t61.y)), dot(t72, float4(float2(t52, t64.x) * (1 - t64.y), float2(t52, t64.x) * t64.y))) - 0.25), 0.25 * t69) + 0.75;
+
+}
+            ENDCG
+        }
+    }
+    Fallback Off
 }

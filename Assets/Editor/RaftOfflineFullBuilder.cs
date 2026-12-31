@@ -43,6 +43,7 @@ namespace RaftPort.EditorTools
 
                 RaftBuilder.EnsureAlwaysIncludedShaders();
                 BuildPortFullAssetKeeper();
+                EnsureBlueSplash();
 
                 var scenes = EditorBuildSettings.scenes
                     .Where(s => s.enabled && !string.IsNullOrEmpty(s.path) && !s.path.EndsWith("Boot.unity"))
@@ -110,6 +111,43 @@ namespace RaftPort.EditorTools
                 catch { }
                 EditorApplication.Exit(1);
             }
+        }
+
+        static void EnsureBlueSplash()
+        {
+            // Restore exact PC SplashScreen background texture (blue sea splash) + 3 logos (3s each).
+            Texture2D bgTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
+            var all = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (all == null || all.Length == 0)
+            {
+                Debug.LogWarning("[OfflineFull] Splash: ProjectSettings asset not found");
+                return;
+            }
+            var so = new SerializedObject(all[0]);
+            int changed = 0;
+            string[] bgProps = { "m_SplashScreenBackgroundLandscape", "splashScreenBackgroundSourceLandscape", "m_SplashScreenBackgroundLandscapeSource", "m_SplashScreenBackgroundSourceLandscape" };
+            foreach (string propName in bgProps)
+            {
+                var prop = so.FindProperty(propName);
+                if (prop != null && bgTex != null)
+                {
+                    prop.objectReferenceValue = bgTex;
+                    changed++;
+                }
+            }
+            var durArr = so.FindProperty("m_SplashScreenLogos");
+            if (durArr != null && durArr.isArray)
+            {
+                for (int i = 0; i < durArr.arraySize; i++)
+                {
+                    var el = durArr.GetArrayElementAtIndex(i);
+                    var dur = el.FindPropertyRelative("duration");
+                    if (dur != null) dur.floatValue = 3f;
+                }
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[OfflineFull] Splash ensured bg=" + (bgTex != null) + " bgPropsSet=" + changed + " logos=" + (durArr != null && durArr.isArray ? durArr.arraySize : -1));
         }
 
         static void BuildPortFullAssetKeeper()

@@ -1,5 +1,7 @@
-Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID" {
-	Properties {
+Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID"
+{
+    Properties
+{
 		_Color ("Color", Vector) = (1,1,1,1)
 		_MainTex ("Albedo", 2D) = "white" {}
 		_DepthColor ("Depth Color", Vector) = (0,0.012,0.05,1)
@@ -92,84 +94,123 @@ Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _PLANAR_REFLECTIONS _WATER
 		[HideInInspector] _SrcBlend ("__src", Float) = 1
 		[HideInInspector] _DstBlend ("__dst", Float) = 0
 	}
-	SubShader {
-		Tags { "RenderType"="Opaque" "CustomType"="Water" "PerformanceChecks"="False" "QUEUE"="Transparent-1" }
-		LOD 300
-		CGINCLUDE
-			#include "UnityCG.cginc"
-			float4 colOf(float4x4 m, int c) { return float4(m[0][c], m[1][c], m[2][c], m[3][c]); }
-
-float4 _bitand(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; return asfloat(((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1))); }
-float4 _bitor(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; uint4 m=((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1)); return asfloat((ua^ub)+m); }
-float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
-float4 _bitnot(float4 a){ return asfloat(asuint(a) ^ 0xFFFFFFFFu); }
-int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
-float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
-float4 _cmplt(float4 a, float4 b){ return float4((a.x<b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpge(float4 a, float4 b){ return float4((a.x>=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpgt(float4 a, float4 b){ return float4((a.x>b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmple(float4 a, float4 b){ return float4((a.x<=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpeq(float4 a, float4 b){ return float4((a.x==b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y==b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z==b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w==b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpne(float4 a, float4 b){ return float4((a.x!=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y!=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z!=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w!=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x<y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y<y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z<y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w<y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x>=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y>=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z>=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w>=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x==y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y==y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z==y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w==y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x!=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y!=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z!=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w!=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _frc(float4 a){ return frac(a); }
-float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
-
-		ENDCG
-		Pass {
-			Cull Off
-			ZTest Always
-			ZWrite Off
-			Lighting Off
-			Blend Off
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#include "UnityCG.cginc"
-			sampler2D _MainTex;
-			struct a2v { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
-			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
-			v2f vert(a2v v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; return o; }
-			float4 frag(v2f i) : SV_Target { return tex2D(_MainTex, i.uv); }
-			ENDCG
-		}
-		Pass {
-			Cull Off
+    SubShader
+    {
+        Tags { "CustomType" = "Water" "PerformanceChecks" = "False" "QUEUE" = "Transparent-1" "RenderType" = "Opaque" }
+        LOD 200
+        GrabPass { "_RefractionTex" }
+        Pass
+        {
+			Tags { "LightMode" = "ForwardBase" }
+			Cull [_Cull]
+			ZWrite On
 			ZTest Less
-			ZWrite On
-			Lighting Off
-			Blend Zero Zero
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#include "UnityCG.cginc"
-			sampler2D _MainTex;
-			struct a2v { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
-			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
-			v2f vert(a2v v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; return o; }
-			float4 frag(v2f i) : SV_Target { return tex2D(_MainTex, i.uv); }
-			ENDCG
-		}
-		Pass {
-			Cull Off
-			ZTest LEqual
-			ZWrite On
-			Lighting Off
-			Blend Off
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#include "UnityCG.cginc"
-			sampler2D _MainTex;
-			struct a2v { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
-			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
-			v2f vert(a2v v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; return o; }
-			float4 frag(v2f i) : SV_Target { return tex2D(_MainTex, i.uv); }
-			ENDCG
-		}
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+Texture2D _GlobalDisplacementMap;
+Texture2D _GlobalDisplacementMap1;
+Texture2D _GlobalDisplacementMap2;
+Texture2D _GlobalDisplacementMap3;
+SamplerState sampler__GlobalDisplacementMap;
+SamplerState sampler__GlobalDisplacementMap1;
+SamplerState sampler__GlobalDisplacementMap2;
+SamplerState sampler__GlobalDisplacementMap3;
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float4 texcoord : TEXCOORD;
+	float4 texcoord1 : TEXCOORD1;
+	float2 texcoord2 : TEXCOORD2;
+	float4 texcoord3 : TEXCOORD3;
+	float4 texcoord4 : TEXCOORD4;
+	float4 texcoord5 : TEXCOORD5;
+	float4 texcoord6 : TEXCOORD6;
+};
+
+struct PS_IN
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+float _DetailFadeFactor;
+float4 _ProjectionParams;
+float4 _SurfaceOffset;
+float4x4 _WaterProjectorVP;
+float4 _WaterTileSizeInv;
+float3 _WorldSpaceCameraPos;
+float4x4 unity_MatrixVP;
+float4x4 unity_ObjectToWorld;
+
+VS_OUT vert(float4 position : POSITION)
+{
+
+
+	VS_OUT o;
+
+	float t0 = (float)0;
+	float t1 = (float)0;
+	float4 t2 = mul(unity_ObjectToWorld, position);
+	float2 t3 = t2.xz + _SurfaceOffset.xz;
+	float t4 = 1 - saturate(0.5 * abs(_WorldSpaceCameraPos.y - t2.y));
+	float t5 = mul(_WaterProjectorVP, t2).w;
+	float t6 = 0.5 * t5;
+	float t7 = distance(_WorldSpaceCameraPos, t2.xyz);
+	float3 t8 = 1 - saturate((t7 * _WaterTileSizeInv.xyz - 1) * _DetailFadeFactor);
+	float3 t9 = t4 * t8;
+	float4 t10 = float4(0.5 * mul(_WaterProjectorVP, t2).x + t6, 0.5 * mul(_WaterProjectorVP, t2).y * _ProjectionParams.x + t6, mul(_WaterProjectorVP, t2).z, t5);
+	float t11 = (float)0;
+	float4 t12 = t3.xyxy * _WaterTileSizeInv.zzww;
+	float4 t13 = t3.xyxy * _WaterTileSizeInv.xxyy;
+	float3 t14 = (float)0;
+	float3 t15 = 1 / t8 - 1;
+	if (t9.x >= 0.0500000007) {
+		float3 t16 = _GlobalDisplacementMap.SampleLevel(sampler__GlobalDisplacementMap, t13.xy, t15.x).xyz;
+		t14 = t9.x * t16;
 	}
-	Fallback Off
+	if (t9.y >= 0.0500000007) {
+		float3 t17 = _GlobalDisplacementMap1.SampleLevel(sampler__GlobalDisplacementMap1, t13.zw, t15.y).xyz;
+		t14 += t9.y * t17;
+	}
+	if (t9.z >= 0.0500000007) {
+		float3 t18 = _GlobalDisplacementMap2.SampleLevel(sampler__GlobalDisplacementMap2, t12.xy, t15.z).xyz;
+		t14 += t9.z * t18;
+	}
+	float3 t19 = _GlobalDisplacementMap3.SampleLevel(sampler__GlobalDisplacementMap3, t12.zw, (float)0).xyz;
+	float3 t20 = (t14 + t19 + t11) * _SurfaceOffset.w;
+	float3 t21 = t2.xyz + t20;
+	float4 t22 = mul(unity_MatrixVP, float4(t21, t2.w));
+	float t23 = 0.5 * t22.w;
+	o.sv_position = t22;
+	o.texcoord = t10;
+	o.texcoord1 = float4(t21 - _WorldSpaceCameraPos, t0);
+	o.texcoord2 = t13.xy;
+	o.texcoord3 = float4(0.5 * t22.x + t23, 0.5 * t22.y * _ProjectionParams.x + t23, t22.zw);
+	o.texcoord4 = t1;
+	o.texcoord5 = float4(t0, t0, t13.zw);
+	o.texcoord6 = float4(t0, t21);
+
+	return o;
+
+}
+
+float4 frag(PS_IN i) : SV_Target
+{
+
+
+	return (float)0;
+
+}
+            ENDCG
+        }
+    }
+    SubShader
+    {
+        Tags { "CustomType" = "Water" "PerformanceChecks" = "False" "QUEUE" = "Transparent-1" "RenderType" = "Opaque" }
+        LOD 200
+        GrabPass { "_RefractionTex" }
+    }
+    Fallback Off
 }

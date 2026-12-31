@@ -1,90 +1,130 @@
-//  Copyright(c) 2016, Michal Skalsky
-//  All rights reserved.
-//
-//  Redistribution and use in source and binary forms, with or without modification,
-//  are permitted provided that the following conditions are met:
-//
-//  1. Redistributions of source code must retain the above copyright notice,
-//     this list of conditions and the following disclaimer.
-//
-//  2. Redistributions in binary form must reproduce the above copyright notice,
-//     this list of conditions and the following disclaimer in the documentation
-//     and/or other materials provided with the distribution.
-//
-//  3. Neither the name of the copyright holder nor the names of its contributors
-//     may be used to endorse or promote products derived from this software without
-//     specific prior written permission.
-//
-//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
-//  EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
-//  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.IN NO EVENT
-//  SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-//  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT
-//  OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-//  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
-//  TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
-//  EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-
-Shader "Hidden/BlitAdd" 
+Shader "Hidden/BlitAdd"
 {
-	Properties{ _MainTex("Texture", any) = "" {} }
-	SubShader
-	{
-		Pass
-		{
-			ZTest Always Cull Off ZWrite Off
-			Blend One Zero
+    Properties
+{ _MainTex("Texture", any) = "" {} 
+        _Source ("Source", 2D) = "white" {}
+    }
+    SubShader
+    {
+        
+        LOD 200
+        Pass
+        {
+			Cull Off
+			ZWrite Off
+			ZTest Always
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
-			CGPROGRAM
-	#pragma vertex vert
-	#pragma fragment frag
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
 
-	#include "UnityCG.cginc"
+Texture2D _MainTex;
+Texture2D _Source;
 
-			sampler2D _MainTex;
-			sampler2D _Source;
-			uniform float4 _MainTex_ST;
-			float4 _Source_TexelSize;
+SamplerState sampler__MainTex;
+SamplerState sampler__Source;
 
-			struct appdata_t 
-			{
-				float4 vertex : POSITION;
-				float2 texcoord : TEXCOORD0;
-			};
+float4 _MainTex_ST;
+float4x4 unity_ObjectToWorld;
+float4 glstate_lightmodel_ambient;
+float4 unity_AmbientSky;
+float4 unity_AmbientEquator;
+float4 unity_AmbientGround;
+float4 unity_IndirectSpecColor;
+float4x4 glstate_matrix_projection;
+float4x4 unity_MatrixV;
+float4x4 unity_MatrixInvV;
+float4x4 unity_MatrixVP;
+float4 _Source_TexelSize;
 
-			struct v2f 
-			{
-				float4 vertex : SV_POSITION;
-				float2 texcoord : TEXCOORD0;
-			};
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = _MainTex_ST;
 
-			v2f vert(appdata_t v)
-			{
-				v2f o;
-				o.vertex = mul(UNITY_MATRIX_MVP, v.vertex);
-				o.texcoord = TRANSFORM_TEX(v.texcoord.xy, _MainTex);
+float4 cb1[4];
+cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
 
-				return o;
-			}
+float4 cb2[21];
+cb2[0] = glstate_lightmodel_ambient;
+cb2[1] = unity_AmbientSky;
+cb2[2] = unity_AmbientEquator;
+cb2[3] = unity_AmbientGround;
+cb2[4] = unity_IndirectSpecColor;
+cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
 
-			fixed4 frag(v2f i) : SV_Target
-			{
-				float4 main = tex2D(_MainTex, i.texcoord);
 
-#if UNITY_UV_STARTS_AT_TOP
-				if (_Source_TexelSize.y < 0)
-					i.texcoord.y = 1 - i.texcoord.y;
-#endif
-				float4 source = tex2D(_Source, i.texcoord);
+	VS_OUT o;
 
-				source *= main.w;
-				source.xyz += main.xyz;
-				return source;
-			}
-			ENDCG
-		}
-	}
-	Fallback Off
+	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
+	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
+	o.texcoord = i.texcoord * cb0[2].xy + cb0[2].zw;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[4];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[3] = _Source_TexelSize;
+
+
+	float4 o;
+
+	int4 r0;
+	float4 r1;
+	r0.x = (cb0[3].y < 0) ? -1 : 0;
+	r0.y = asint(-(i.texcoord.y) + 1);
+	r0.y = (r0.x != 0) ? r0.y : asint(i.texcoord.y);
+	r0.x = asint(i.texcoord.x);
+	r0.x = asint(_Source.Sample(sampler__Source, asfloat(r0.xy)));
+	r0.yzw = asint(float3(0, 0, 1));
+	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
+	r1.yzw = float3(0, 0, 1);
+	r0.w = asint(asfloat(r0.w) * r1.w);
+	o.xyz = asfloat(r0.xyz) * r1.www + r1.xyz;
+	o.w = asfloat(r0.w);
+
+	return o;
+
+}
+            ENDCG
+        }
+    }
+    Fallback Off
 }

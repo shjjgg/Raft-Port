@@ -1,160 +1,277 @@
-// P5 直译：UltimateWater/Utilities/Blur (Subsurface Scattering)
-// 来源：原版 globalgamemanagers.assets 中该 Shader 的 D3D11 DXBC（2 个 pass，4 段子程序），
-// 经 tools/shader_direct/dxbc_disasm.py + lift_hlsl.py 还原：
-//   __0 VS: UnityObjectToClipPos + uv 直通（o1.xy = v1.xy）
-//   __1 PS (pass 0): 22 次循环 —— r1.xy = cb0[2].x * icb[i].xy；dist = length(r1.xy)；
-//                    uv = icb[i].xy * cb0[2].x + uv0；s = tex2D(t0, uv)；
-//                    att = exp(dist * cb0[3].xyz * 1.442695)；acc += s.xyz * att；o = float4(acc * 0.025, 1)
-//   __2 VS: UnityObjectToClipPos + o1.xy = uv; o1.zw = uv * 2 - 1
-//   __3 PS (pass 1): 4 个固定 uv(0.6,0.6)/(0.4,0.4)/(0.4,0.6)/(0.6,0.4) 各 *0.2 求和 + 中心采样；
-//                    w = min(dot(ndc, ndc), 1)；o.xyz = w * sum + center；o.w = cb0[4].x
-// 调用侧（BlurSSS.ApplyPixelShader → pass 0；WaterSubsurfaceScattering → pass 1）：
-//   material.SetColor("_AbsorptionColorPerPixel", value) / SetFloat("_MaxDistance", value2) / SetVector("_ScatteringParams", _ShaderParams)
-//   ⇒ cb0[3].xyz = _AbsorptionColorPerPixel，cb0[2].x = _MaxDistance，cb0[4].x = _ScatteringParams.x
-//   纹理 t0 = _MainTex（Graphics.Blit 源）
-// ICB 立即常量表（原 DXBC CUSTOMDATA 块，22 个 float4）：中心 + 半径 0.533 的 7 点 + 半径 1.0 的 14 点圆环。
-// 渲染状态（原 m_ParsedForm）：Cull Off / ZTest Always / ZWrite Off / Blend Off / Lighting Off。
 Shader "UltimateWater/Utilities/Blur (Subsurface Scattering)"
 {
-	Properties
-	{
+    Properties
+{
 		_MainTex ("Texture", 2D) = "white" {}
 	}
-
-	CGINCLUDE
-	#include "UnityCG.cginc"
-
-	sampler2D _MainTex;
-	float4 _ScatteringParams;
-	float4 _AbsorptionColorPerPixel;
-	float _MaxDistance;
-
-	struct appdata_sss
-	{
-		float4 vertex : POSITION;
-		float2 texcoord : TEXCOORD0;
-	};
-
-	struct v2f_sss
-	{
-		float4 pos : SV_POSITION;
-		float2 uv : TEXCOORD0;
-	};
-
-	struct v2f_sss2
-	{
-		float4 pos : SV_POSITION;
-		float2 uv : TEXCOORD0;
-		float2 ndc : TEXCOORD1;
-	};
-
-	static const float4 kIcb[22] =
-	{
-		float4(0.0, 0.0, 0.0, 0.0),
-		float4(0.533333, 0.0, 0.0, 0.0),
-		float4(0.332528, 0.416977, 0.0, 0.0),
-		float4(-0.118678, 0.519962, 0.0, 0.0),
-		float4(-0.480517, 0.231405, 0.0, 0.0),
-		float4(-0.480517, -0.231405, 0.0, 0.0),
-		float4(-0.118678, -0.519962, 0.0, 0.0),
-		float4(0.332528, -0.416977, 0.0, 0.0),
-		float4(1.0, 0.0, 0.0, 0.0),
-		float4(0.900969, 0.433884, 0.0, 0.0),
-		float4(0.62349, 0.781832, 0.0, 0.0),
-		float4(0.222521, 0.974928, 0.0, 0.0),
-		float4(-0.222521, 0.974928, 0.0, 0.0),
-		float4(-0.62349, 0.781831, 0.0, 0.0),
-		float4(-0.900969, 0.433884, 0.0, 0.0),
-		float4(-1.0, 0.0, 0.0, 0.0),
-		float4(-0.900969, -0.433884, 0.0, 0.0),
-		float4(-0.62349, -0.781832, 0.0, 0.0),
-		float4(-0.222521, -0.974928, 0.0, 0.0),
-		float4(0.222521, -0.974928, 0.0, 0.0),
-		float4(0.62349, -0.781832, 0.0, 0.0),
-		float4(0.900969, -0.433884, 0.0, 0.0)
-	};
-
-	// __0
-	v2f_sss vert_sss0(appdata_sss v)
-	{
-		v2f_sss o;
-		o.pos = UnityObjectToClipPos(v.vertex);
-		o.uv = v.texcoord.xy;
-		return o;
-	}
-
-	// __2
-	v2f_sss2 vert_sss1(appdata_sss v)
-	{
-		v2f_sss2 o;
-		o.pos = UnityObjectToClipPos(v.vertex);
-		o.uv = v.texcoord.xy;
-		o.ndc = v.texcoord.xy * 2.0 - 1.0;
-		return o;
-	}
-
-	// __1: pass 0（22 tap 衰减散射模糊）
-	float4 frag_sss0(v2f_sss i) : SV_Target
-	{
-		float3 acc = float3(0.0, 0.0, 0.0);
-		for (int k = 0; k < 22; k++)
-		{
-			float2 off = kIcb[k].xy * _MaxDistance;
-			float dist = sqrt(dot(off, off));
-			float2 uv = i.uv + off;
-			float3 s = tex2D(_MainTex, uv).xyz;
-			float3 att = exp(dist * _AbsorptionColorPerPixel.xyz * 1.442695);
-			acc = s * att + acc;
-		}
-		return float4(acc * 0.025, 1.0);
-	}
-
-	// __3: pass 1（4 角采样 + 中心 + NDC 权重）
-	float4 frag_sss1(v2f_sss2 i) : SV_Target
-	{
-		float3 acc = float3(0.0, 0.0, 0.0);
-		acc += tex2D(_MainTex, float2(0.6, 0.6)).xyz * 0.2;
-		acc += tex2D(_MainTex, float2(0.4, 0.4)).xyz * 0.2;
-		acc += tex2D(_MainTex, float2(0.4, 0.6)).xyz * 0.2;
-		acc += tex2D(_MainTex, float2(0.6, 0.4)).xyz * 0.2;
-		float4 center = tex2D(_MainTex, i.uv);
-		float3 sum = acc + center.xyz;
-		float w = min(dot(i.ndc, i.ndc), 1.0);
-		float4 o;
-		o.xyz = w * sum + center.xyz;
-		o.w = _ScatteringParams.x;
-		return o;
-	}
-	ENDCG
-
-	SubShader
-	{
-		Pass
-		{
+    SubShader
+    {
+        
+        LOD 200
+        Pass
+        {
 			Cull Off
-			ZTest Always
 			ZWrite Off
-			Blend Off
-			Lighting Off
-			CGPROGRAM
-			#pragma vertex vert_sss0
-			#pragma fragment frag_sss0
-			#pragma target 3.0
-			ENDCG
-		}
+			ZTest Always
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
-		Pass
-		{
-			Cull Off
-			ZTest Always
-			ZWrite Off
-			Blend Off
-			Lighting Off
-			CGPROGRAM
-			#pragma vertex vert_sss1
-			#pragma fragment frag_sss1
-			#pragma target 3.0
-			ENDCG
-		}
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _MainTex;
+
+SamplerState sampler__MainTex;
+
+float4x4 unity_ObjectToWorld;
+float4 glstate_lightmodel_ambient;
+float4 unity_AmbientSky;
+float4 unity_AmbientEquator;
+float4 unity_AmbientGround;
+float4 unity_IndirectSpecColor;
+float4x4 glstate_matrix_projection;
+float4x4 unity_MatrixV;
+float4x4 unity_MatrixInvV;
+float4x4 unity_MatrixVP;
+float4 _MaxDistance;
+float4 _AbsorptionColorPerPixel;
+
+static const float4 icb[22] =
+{
+	float4(0, 0, 0, 0),
+	float4(0.53333336, 0, 0, 0),
+	float4(0.3325279, 0.4169768, 0, 0),
+	float4(-0.11867785, 0.5199616, 0, 0),
+	float4(-0.48051673, 0.2314047, 0, 0),
+	float4(-0.48051673, -0.23140468, 0, 0),
+	float4(-0.11867763, -0.51996166, 0, 0),
+	float4(0.33252785, -0.4169769, 0, 0),
+	float4(1, 0, 0, 0),
+	float4(0.90096885, 0.43388376, 0, 0),
+	float4(0.6234898, 0.7818315, 0, 0),
+	float4(0.22252098, 0.9749279, 0, 0),
+	float4(-0.22252095, 0.9749279, 0, 0),
+	float4(-0.62349, 0.7818314, 0, 0),
+	float4(-0.90096885, 0.43388382, 0, 0),
+	float4(-1, 0, 0, 0),
+	float4(-0.90096885, -0.43388376, 0, 0),
+	float4(-0.6234896, -0.7818316, 0, 0),
+	float4(-0.22252055, -0.974928, 0, 0),
+	float4(0.2225215, -0.9749278, 0, 0),
+	float4(0.6234897, -0.7818316, 0, 0),
+	float4(0.90096885, -0.43388376, 0, 0),
+};
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[4];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_MaxDistance.x, 0.0, 0.0, 0.0);
+cb0[3] = float4(_AbsorptionColorPerPixel.x, _AbsorptionColorPerPixel.y, _AbsorptionColorPerPixel.z, 0.0);
+
+
+	float4 o;
+
+	int4 r0;
+	int3 r1;
+	float4 r2;
+	r0 = int4(0, 0, 0, 0);
+	while (true) {
+		r1.x = (r0.w >= 22) ? -1 : 0;
+		if (r1.x != 0) break;
+		r1.xy = asint(cb0[2].xx * icb[r0.w].xy);
+		r1.x = asint(dot(asfloat(r1.xy), asfloat(r1.xy)));
+		r1.x = asint(sqrt(asfloat(r1.x)));
+		r1.yz = asint(icb[r0.w].xy * cb0[2].xx + i.texcoord.xy);
+		r2.x = _MainTex.Sample(sampler__MainTex, asfloat(r1.yz));
+		r2.yzw = float3(0, 0, 1);
+		r1 = asint(asfloat(r1.xxx) * cb0[3].xyz);
+		r1 = asint(asfloat(r1.xyz) * float3(1.44269502, 1.44269502, 1.44269502));
+		r1 = asint(exp2(asfloat(r1.xyz)));
+		r0.xyz = asint(r2.xyz * asfloat(r1.xyz) + asfloat(r0.xyz));
+		r0.w = r0.w + 1;
 	}
+	o.xyz = asfloat(r0.xyz) * float3(0.0250000004, 0.0250000004, 0.0250000004);
+	o.w = 1;
+
+	return o;
+
+}
+            ENDCG
+        }
+        Pass
+        {
+			Cull Off
+			ZWrite Off
+			ZTest Always
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
+
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+	float2 texcoord1 : TEXCOORD1;
+};
+
+Texture2D _MainTex;
+
+SamplerState sampler__MainTex;
+
+float4x4 unity_ObjectToWorld;
+float4 glstate_lightmodel_ambient;
+float4 unity_AmbientSky;
+float4 unity_AmbientEquator;
+float4 unity_AmbientGround;
+float4 unity_IndirectSpecColor;
+float4x4 glstate_matrix_projection;
+float4x4 unity_MatrixV;
+float4x4 unity_MatrixInvV;
+float4x4 unity_MatrixVP;
+float4 _ScatteringParams;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+	o.texcoord1 = 2 * i.texcoord - 1;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[5];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[4] = float4(_ScatteringParams.x, _ScatteringParams.y, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	r0.x = _MainTex.Sample(sampler__MainTex, float2(0.600000024, 0.600000024));
+	r0.yzw = float3(0, 0, 1);
+	r0.xyz = r0.xyz * float3(0.200000003, 0.200000003, 0.200000003);
+	r1.x = _MainTex.Sample(sampler__MainTex, float2(0.400000006, 0.400000006));
+	r1.yzw = float3(0, 0, 1);
+	r0.xyz = r1.xyz * float3(0.200000003, 0.200000003, 0.200000003) + r0.xyz;
+	r1.x = _MainTex.Sample(sampler__MainTex, float2(0.400000006, 0.600000024));
+	r1.yzw = float3(0, 0, 1);
+	r0.xyz = r1.xyz * float3(0.200000003, 0.200000003, 0.200000003) + r0.xyz;
+	r1.x = _MainTex.Sample(sampler__MainTex, float2(0.600000024, 0.400000006));
+	r1.yzw = float3(0, 0, 1);
+	r0.xyz = r1.xyz * float3(0.200000003, 0.200000003, 0.200000003) + r0.xyz;
+	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
+	r1.yzw = float3(0, 0, 1);
+	r0.xyz = r0.xyz + -(r1.xyz);
+	r0.w = dot(i.texcoord1, i.texcoord1);
+	r0.w = min(r0.w, 1);
+	o.xyz = r0.www * r0.xyz + r1.xyz;
+	o.w = cb0[4].x;
+
+	return o;
+
+}
+            ENDCG
+        }
+    }
+    Fallback Off
 }

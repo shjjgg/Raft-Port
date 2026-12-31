@@ -4,15 +4,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 using TouchPhase = UnityEngine.TouchPhase;
 
 namespace RaftPort
 {
-    /// <summary>
-    /// Raft 风格全功能触屏 UI（海木暖色系 · 矢量线稿图标 · 圆角面板 · 菜单自动避让）。
-    /// UI 纯显示（raycastTarget=false），由 Input.touches 直接做多点触控命中与 fingerId 跟踪。
-    /// </summary>
     [DefaultExecutionOrder(10000)]
     public class TouchControlsOverlay : MonoBehaviour
     {
@@ -22,124 +19,153 @@ namespace RaftPort
             try
             {
                 if (Application.platform != RuntimePlatform.Android) return;
-                var go = new GameObject("RaftTouchOverlay");
+                var go = new GameObject("RaftTouchUI");
                 DontDestroyOnLoad(go);
                 go.AddComponent<TouchControlsOverlay>();
             }
-            catch (Exception e) { Debug.LogError("[TouchOverlay] bootstrap fail: " + e); }
+            catch (Exception e)
+            {
+                Debug.LogError("[TouchUI] bootstrap failed: " + e);
+            }
+        }
+
+        enum ActKind
+        {
+            HoldId, TapId, LmbHold, RmbHold, LmbThrowCast, RmbTap, RmbOrCancel,
+            BookToggle, PauseToggle, SprintToggle, CollapseToggle, JumpHold, DiveDownHold,
+            ViewSwitch, BlockPickTap, MenuRmbMode
         }
 
         class Btn
         {
-            public string label;          // 非空则显示文字；为空则显示线稿图标
-            public string iconKey;        // 线稿图标键
-            public string id;             // MyInput identifier
+            public string key;
+            public string groupKey;
+            public string label;
+            public string iconKey;
+            public string id;
+            public string inputAction;
             public KeyCode keyCode = KeyCode.None;
-            public string inputAction;    // 自动反查 InputAction 键盘绑定
-            public int special;           // 0 普通, 1 左键鼠标, 2 右键鼠标, 3 暂停, 4 折叠开关, 5 疾跑开关, 6 下蹲/下潜, 7 快捷栏格, 8 换视角
-            public int hotbarIndex = -1;  // special==7 时对应 Hotbar0..7
+            public ActKind kind;
+
+            public Vector2 anchor;
+            public Vector2 defaultPos;
+            public Vector2 size;
+            public float scaleMul = 1f;
+            public bool accent;
+
             public RectTransform rt;
+            public Image rimImg;
             public Image bgFill;
             public Image iconImg;
             public Text text;
             public CanvasGroup group;
+
             public int fingerId = -1;
-            public bool isToggle;
             public bool toggledOn;
-            public bool pinned;           // 菜单打开时仍显示（暂停/收起按钮）
-            public Vector2 basePos;
-            public Vector2 curPos;        // 用于安全区偏移平滑跟随
-            public bool isRoundedRect = true;
-            public float scaleMul = 1f;
-            public float userAlpha = 1f;
-            public string saveKey;
-            public Vector2 defaultSize;
+            public bool isShown;
         }
 
-        Canvas _canvas;
-        RectTransform _canvasRt;
-        Font _font;
-        Sprite _circleSprite, _ringSprite, _roundRectSprite;
-        readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
+        static readonly Color ColRim = new Color(0.91f, 0.84f, 0.66f, 0.96f);
+        static readonly Color ColAccentRim = new Color(1.00f, 0.74f, 0.30f, 1.00f);
+        static readonly Color ColPanel = new Color(0.08f, 0.12f, 0.16f, 0.93f);
+        static readonly Color ColPanelAccent = new Color(0.14f, 0.13f, 0.08f, 0.95f);
+        static readonly Color ColPressed = new Color(0.85f, 0.65f, 0.30f, 0.98f);
+        static readonly Color ColIvory = new Color(0.98f, 0.96f, 0.90f, 1.00f);
+        static readonly Color ColDark = new Color(0.09f, 0.12f, 0.16f, 1.00f);
+        static readonly Color ColJoyBase = new Color(0.07f, 0.11f, 0.15f, 0.85f);
+        static readonly Color ColJoyKnob = new Color(0.92f, 0.87f, 0.73f, 0.97f);
 
-        readonly List<Btn> _allBtns = new List<Btn>();
-        Btn _menuBtn, _hideBtn, _chatBtn;
-        bool _menuRmbArmed;
-        Btn _menuRmbBtn;
-
-        RectTransform _joyAnchor, _joyBase, _joyKnob;
-        Image _joyBaseFill, _joyKnobImg;
-        CanvasGroup _joyBaseGroup, _joyKnobGroup;
-        int _joyFinger = -1;
-        Vector2 _joyAxis;
-        Vector2 _joyScreenCenter;
-        bool _joyFloating;
-
-        int _lookFinger = -1;
-        Vector2 _lookLastPos;
-        int _hotbarFinger = -1;
-        readonly HashSet<int> _uiTapFingers = new HashSet<int>();
-        Hotbar _cachedHotbar;
-        float _nextHotbarFind;
-        readonly List<KeyValuePair<int, Rect>> _hotbarRects = new List<KeyValuePair<int, Rect>>();
-        Btn _hotbarCurrent;
-
-        Keyboard _vKeyboard;
-        Mouse _vMouse;
-        readonly HashSet<Key> _vKeys = new HashSet<Key>();
-        Key[] _lastSentKeys = new Key[0];
-        bool _lastMouseLeft, _lastMouseRight;
-        bool _mouseLeftHeld, _mouseRightHeld;
-        readonly Dictionary<string, Key> _actionKeyCache = new Dictionary<string, Key>();
+        const string LayoutPrefsKey = "RaftTouchLayout_V6";
+        const float JoyRadiusRef = 120f;
 
         public static TouchControlsOverlay Instance { get; private set; }
         public bool IsEditingLayout { get { return _editMode; } }
 
+        Canvas _canvas;
+        RectTransform _canvasRt;
+        GameObject _playRoot;
+        GameObject _joyObj, _joyKnobObj;
+        RectTransform _joyBaseRt, _joyKnobRt;
+
+        Font _font;
+        Sprite _circleSprite, _ringSprite, _roundRectSprite;
+        readonly Dictionary<string, Sprite> _icons = new Dictionary<string, Sprite>();
+        readonly List<Btn> _btns = new List<Btn>();
+        Btn _bJump, _bFish, _bHide, _bMenuRmb, _bSprint;
+
+        Keyboard _vKeyboard;
+        Mouse _vMouse;
+        readonly HashSet<Key> _vAllKeys = new HashSet<Key>();
+        readonly Dictionary<Key, float> _vPulseTimers = new Dictionary<Key, float>();
+        Key[] _lastSentKeys = new Key[0];
+        bool _lastMouseL, _lastMouseR;
+        bool _mouseLeftHeld, _mouseRightHeld;
+        float _lmbPulseTimer, _rmbPulseTimer;
+        readonly Dictionary<string, Key> _actionKeyCache = new Dictionary<string, Key>();
+
+        bool _wasInGame;
+        float _ctxTimer;
+        Network_Player _localPlayer;
+        float _nextPlayerSearch;
+        bool _inWater, _hookOut, _rodHeld, _buildHeld, _collapsed, _menuRmbArmed;
+        bool _fishInWater;
+
+        int _joyFinger = -1;
+        Vector2 _joyCenterScreen, _joyAxis;
+        int _lookFinger = -1;
+        Vector2 _lookLastPos;
+        readonly HashSet<int> _activeTouchIds = new HashSet<int>();
+        readonly HashSet<int> _ignoredTouchIds = new HashSet<int>();
+        readonly HashSet<string> _activeActionNames = new HashSet<string>();
+
         bool _editMode;
-        UnityEngine.EventSystems.EventSystem _savedEventSystem;
         GameObject _editorRoot;
-        RectTransform _selFrame;
-        int _editDragFinger = -1;
-        Btn _editDragBtn;
-        bool _editDragJoy;
-        Vector2 _editLastPos;
+        readonly List<EditorBtn> _editorBtns = new List<EditorBtn>();
+        Btn _dragBtn;
+        Vector2 _dragLastScreen;
         Btn _selectedBtn;
+        readonly Dictionary<string, LayoutEntry> _preEditSnapshot = new Dictionary<string, LayoutEntry>();
+
+        class EditorBtn
+        {
+            public string action;
+            public RectTransform rt;
+            public Image bg;
+            public Text text;
+        }
 
         [Serializable]
-        public class LayoutItem { public string key; public float x, y, scale, alpha; }
+        public class LayoutEntry { public string key; public float ax, ay, x, y, scale; }
         [Serializable]
-        public class LayoutFile { public LayoutItem[] items; public float joyX, joyY; }
-
-        // 视觉配色：Raft 深海蓝黑 + 象牙白 + 暖沙金
-        static readonly Color ColPanel = new Color(0.078f, 0.129f, 0.157f, 0.60f);
-        static readonly Color ColRim = new Color(0.93f, 0.90f, 0.82f, 0.36f);
-        static readonly Color ColIvory = new Color(0.96f, 0.94f, 0.88f, 0.94f);
-        static readonly Color ColGold = new Color(0.88f, 0.78f, 0.55f, 0.88f);
-        static readonly Color ColDarkIcon = new Color(0.10f, 0.14f, 0.17f, 0.96f);
+        public class LayoutData { public LayoutEntry[] items; }
 
         void Awake()
         {
             try
             {
-                BuildAssets();
                 Instance = this;
+                BuildAssets();
                 BuildCanvas();
-                BuildLayout();
-                LoadSavedLayout();
+                BuildPlayUI();
                 BuildEditorUI();
+                LoadLayout();
                 gameObject.AddComponent<TouchSettingsInjector>();
-                TouchInputState.MoveAxis = Vector2.zero;
-                try { _vKeyboard = InputSystem.AddDevice<Keyboard>("TouchVirtualKeyboard"); } catch { }
-                try { _vMouse = InputSystem.AddDevice<Mouse>("TouchVirtualMouse"); } catch { }
-                PortLog.Info("TOUCH_OVERLAY_V2 init ok buttons=" + _allBtns.Count);
+                try { _vKeyboard = InputSystem.AddDevice<Keyboard>("RaftTouchKeyboard"); } catch { }
+                try { _vMouse = InputSystem.AddDevice<Mouse>("RaftTouchMouse"); } catch { }
+                _playRoot.SetActive(false);
+                PortLog.Info("TOUCH_UI_V5 init buttons=" + _btns.Count);
             }
             catch (Exception e)
             {
-                Debug.LogError("[TouchOverlay] Awake error: " + e);
+                Debug.LogError("[TouchUI] Awake exception: " + e);
             }
         }
 
-        #region Procedural Sprites & Vector Icons
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            TouchInputState.ResetAllInput();
+        }
 
         void BuildAssets()
         {
@@ -154,23 +180,8 @@ namespace RaftPort
             _circleSprite = MakeCircleSprite(false);
             _ringSprite = MakeCircleSprite(true);
             _roundRectSprite = MakeRoundRectSprite();
-
-            _icons["crosshair"] = MakeIcon("crosshair");
-            _icons["jump"] = MakeIcon("jump");
-            _icons["crouch"] = MakeIcon("crouch");
-            _icons["view"] = MakeIcon("view");
-            _icons["rotate"] = MakeIcon("rotate");
-            _icons["bag"] = MakeIcon("bag");
-            _icons["drop"] = MakeIcon("drop");
-            _icons["run"] = MakeIcon("run");
-            _icons["pause"] = MakeIcon("pause");
-            _icons["chat"] = MakeIcon("chat");
-            _icons["rbtn"] = MakeIcon("rbtn");
-            _icons["sliders"] = MakeIcon("sliders");
-            _icons["book"] = MakeIcon("book");
-            _icons["del"] = MakeIcon("del");
-            _icons["mirror"] = MakeIcon("mirror");
-            _icons["pick"] = MakeIcon("pick");
+            string[] kinds = { "crosshair", "jump", "crouch", "view", "rotate", "bag", "drop", "run", "pause", "chat", "rbtn", "sliders", "book", "del", "mirror", "pick" };
+            foreach (var k in kinds) _icons[k] = MakeIcon(k);
         }
 
         Sprite MakeCircleSprite(bool ring)
@@ -390,16 +401,15 @@ namespace RaftPort
             return Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f));
         }
 
-        #endregion
 
         void BuildCanvas()
         {
-            var go = new GameObject("TouchCanvas");
+            var go = new GameObject("TouchCanvas", typeof(Canvas), typeof(CanvasScaler));
             go.transform.SetParent(transform, false);
-            _canvas = go.AddComponent<Canvas>();
+            _canvas = go.GetComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             _canvas.sortingOrder = 31000;
-            var scaler = go.AddComponent<CanvasScaler>();
+            var scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
@@ -407,12 +417,12 @@ namespace RaftPort
             _canvasRt = go.GetComponent<RectTransform>();
         }
 
-        Image MakeImgObj(string name, Transform parent, Vector2 pos, Vector2 size, Sprite sprite, Color col, bool sliced = false)
+        Image MakeImg(Transform parent, Vector2 pos, Vector2 size, Sprite sprite, Color col, bool sliced)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            var go = new GameObject("Img", typeof(RectTransform), typeof(Image));
             var rt = go.GetComponent<RectTransform>();
             rt.SetParent(parent, false);
-            rt.anchorMin = rt.anchorMax = new Vector2(0, 0);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
@@ -424,127 +434,290 @@ namespace RaftPort
             return img;
         }
 
-        Btn MakeBtn(string label, string iconKey, Vector2 pos, Vector2 size, string id = null, int special = 0,
-            string inputAction = null, bool collapsible = true, KeyCode keyCode = KeyCode.None, bool toggle = false, bool rounded = false)
+        Text MakeText(Transform parent, Vector2 pos, Vector2 size, string content, int fontSize)
         {
-            Sprite bgSprite = rounded ? _roundRectSprite : _circleSprite;
-            var rimImg = MakeImgObj("BtnRim_" + (label ?? iconKey), _canvasRt, pos, size, bgSprite, ColRim, rounded);
-            var bgImg = MakeImgObj("Bg", rimImg.transform, Vector2.zero, size - new Vector2(3.2f, 3.2f), bgSprite, ColPanel, rounded);
-            var rt = rimImg.rectTransform;
-            var cg = rimImg.gameObject.AddComponent<CanvasGroup>();
-            cg.blocksRaycasts = false; cg.interactable = false;
+            var go = new GameObject("Txt", typeof(RectTransform), typeof(Text));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            var t = go.GetComponent<Text>();
+            t.font = _font;
+            t.text = content;
+            t.fontSize = fontSize;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = ColIvory;
+            t.raycastTarget = false;
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            return t;
+        }
+
+        Btn AddBtn(string key, string groupKey, string label, string iconKey, Vector2 anchor, Vector2 pos, Vector2 size,
+                   ActKind kind, string id = null, string inputAction = null, KeyCode keyCode = KeyCode.None, bool accent = false, bool circle = false)
+        {
+            Sprite spr = circle ? _circleSprite : _roundRectSprite;
+            bool sliced = !circle;
+
+            var rimGo = new GameObject("Btn_" + key, typeof(RectTransform), typeof(Image));
+            var rt = rimGo.GetComponent<RectTransform>();
+            rt.SetParent(_playRoot.transform, false);
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            var rimImg = rimGo.GetComponent<Image>();
+            rimImg.sprite = spr;
+            if (sliced) rimImg.type = Image.Type.Sliced;
+            rimImg.color = accent ? ColAccentRim : ColRim;
+            rimImg.raycastTarget = false;
+
+            Image bgFill = MakeImg(rt, Vector2.zero, size - new Vector2(9f, 9f), spr, accent ? ColPanelAccent : ColPanel, sliced);
 
             Image iconImg = null;
             Text txt = null;
-            if (!string.IsNullOrEmpty(iconKey))
+            if (!string.IsNullOrEmpty(iconKey) && _icons.ContainsKey(iconKey))
             {
-                iconImg = MakeImgObj("Icon", rt, Vector2.zero, size * 0.58f, _icons[iconKey], ColIvory);
+                if (circle)
+                {
+                    iconImg = MakeImg(rt, new Vector2(0f, size.y * 0.12f), new Vector2(size.x * 0.44f, size.y * 0.44f), _icons[iconKey], ColIvory, false);
+                    txt = MakeText(rt, new Vector2(0f, -size.y * 0.27f), new Vector2(size.x, 30f), label, 21);
+                }
+                else
+                {
+                    iconImg = MakeImg(rt, Vector2.zero, new Vector2(size.x * 0.56f, size.y * 0.56f), _icons[iconKey], ColIvory, false);
+                }
             }
             else if (!string.IsNullOrEmpty(label))
             {
-                var go = new GameObject("Txt", typeof(RectTransform), typeof(Text));
-                var trt = go.GetComponent<RectTransform>();
-                trt.SetParent(rt, false);
-                trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
-                trt.pivot = new Vector2(0.5f, 0.5f);
-                trt.anchoredPosition = Vector2.zero;
-                trt.sizeDelta = size;
-                txt = go.GetComponent<Text>();
-                txt.font = _font;
-                txt.text = label;
-                txt.fontSize = label.Length >= 4 ? Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.24f) : Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.34f);
-                txt.fontStyle = FontStyle.Bold;
-                txt.alignment = TextAnchor.MiddleCenter;
-                txt.color = ColIvory;
-                txt.raycastTarget = false;
-                txt.horizontalOverflow = HorizontalWrapMode.Overflow;
-                txt.verticalOverflow = VerticalWrapMode.Overflow;
+                int fs = label.Length >= 5 ? 21 : (label.Length == 4 ? 24 : 26);
+                if (size.y < 62f) fs = label.Length >= 4 ? 22 : 25;
+                txt = MakeText(rt, Vector2.zero, new Vector2(size.x, size.y), label, fs);
             }
+
+            var cg = rimGo.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            cg.interactable = false;
 
             var b = new Btn
             {
-                label = label, iconKey = iconKey, id = id, special = special, inputAction = inputAction,
-                keyCode = keyCode, rt = rt, bgFill = bgImg, iconImg = iconImg, text = txt, group = cg,
-                isToggle = toggle, isRoundedRect = rounded, pinned = !collapsible, basePos = pos, curPos = pos
+                key = key, groupKey = groupKey, label = label, iconKey = iconKey,
+                id = id, inputAction = inputAction, keyCode = keyCode, kind = kind,
+                anchor = anchor, defaultPos = pos, size = size, accent = accent,
+                rt = rt, rimImg = rimImg, bgFill = bgFill, iconImg = iconImg, text = txt, group = cg
             };
-            if (special == 7 && id != null && id.StartsWith("Hotbar") && int.TryParse(id.Substring(6), out int hi)) b.hotbarIndex = hi;
-            b.saveKey = "b" + _allBtns.Count;
-            b.defaultSize = size;
-
-            _allBtns.Add(b);
+            _btns.Add(b);
             return b;
         }
 
-        void BuildLayout()
+        void BuildPlayUI()
         {
-            // 左下摇杆锚点与视觉（外圈 248，细描边；摇杆球 96）
-            var anc = new GameObject("JoyAnchor", typeof(RectTransform)).GetComponent<RectTransform>();
-            anc.SetParent(_canvasRt, false);
-            anc.anchorMin = anc.anchorMax = new Vector2(0, 0);
-            anc.anchoredPosition = new Vector2(210, 210);
-            _joyAnchor = anc;
+            _playRoot = new GameObject("PlayUI", typeof(RectTransform));
+            var prt = _playRoot.GetComponent<RectTransform>();
+            prt.SetParent(_canvasRt, false);
+            prt.anchorMin = Vector2.zero;
+            prt.anchorMax = Vector2.one;
+            prt.offsetMin = prt.offsetMax = Vector2.zero;
 
-            _joyBase = MakeImgObj("JoyBase", _canvasRt, new Vector2(210, 210), new Vector2(248, 248), _circleSprite, ColPanel).rectTransform;
-            _joyBaseGroup = _joyBase.gameObject.AddComponent<CanvasGroup>(); _joyBaseGroup.blocksRaycasts = false;
-            _joyBaseFill = _joyBase.GetComponent<Image>();
-            MakeImgObj("JoyOuterRing", _joyBase, Vector2.zero, new Vector2(248, 248), _ringSprite, ColRim);
-            MakeImgObj("JoyInnerRing", _joyBase, Vector2.zero, new Vector2(132, 132), _ringSprite, new Color(0.93f, 0.90f, 0.82f, 0.18f));
-            _joyKnob = MakeImgObj("JoyKnob", _canvasRt, new Vector2(210, 210), new Vector2(96, 96), _circleSprite, new Color(0.94f, 0.91f, 0.84f, 0.62f)).rectTransform;
-            _joyKnobGroup = _joyKnob.gameObject.AddComponent<CanvasGroup>(); _joyKnobGroup.blocksRaycasts = false;
-            _joyKnobImg = _joyKnob.GetComponent<Image>();
+            // 左下摇杆：固定家位 + 左下区域浮空跟手
+            _joyObj = new GameObject("JoyBase", typeof(RectTransform), typeof(Image));
+            _joyBaseRt = _joyObj.GetComponent<RectTransform>();
+            _joyBaseRt.SetParent(_playRoot.transform, false);
+            _joyBaseRt.anchorMin = _joyBaseRt.anchorMax = new Vector2(0f, 0f);
+            _joyBaseRt.anchoredPosition = new Vector2(205f, 205f);
+            _joyBaseRt.sizeDelta = new Vector2(JoyRadiusRef * 2f, JoyRadiusRef * 2f);
+            var jbImg = _joyObj.GetComponent<Image>();
+            jbImg.sprite = _circleSprite;
+            jbImg.color = ColJoyBase;
+            jbImg.raycastTarget = false;
+            MakeImg(_joyBaseRt, Vector2.zero, new Vector2(JoyRadiusRef * 2f, JoyRadiusRef * 2f), _ringSprite, ColRim, false);
+            MakeImg(_joyBaseRt, Vector2.zero, new Vector2(JoyRadiusRef * 1.05f, JoyRadiusRef * 1.05f), _ringSprite, new Color(0.91f, 0.84f, 0.66f, 0.42f), false);
 
-            // 右下主操作区（准星主用最大；E 交互圆徽；跳跃箭头；副用 RMB 小圆钮）
-            MakeBtn(null, "crosshair", new Vector2(1770, 200), new Vector2(162, 162), null, 1);
-            MakeBtn("E", null, new Vector2(1765, 408), new Vector2(118, 118), "Interact", 0, "Interact");
-            MakeBtn(null, "jump", new Vector2(1558, 180), new Vector2(138, 138), "Jump", 0, "Jump");
-            MakeBtn(null, "rbtn", new Vector2(1565, 345), new Vector2(104, 104), "RMB", 2);
+            _joyKnobObj = new GameObject("JoyKnob", typeof(RectTransform), typeof(Image));
+            _joyKnobRt = _joyKnobObj.GetComponent<RectTransform>();
+            _joyKnobRt.SetParent(_playRoot.transform, false);
+            _joyKnobRt.anchorMin = _joyKnobRt.anchorMax = new Vector2(0f, 0f);
+            _joyKnobRt.anchoredPosition = new Vector2(205f, 205f);
+            _joyKnobRt.sizeDelta = new Vector2(102f, 102f);
+            var jkImg = _joyKnobObj.GetComponent<Image>();
+            jkImg.sprite = _circleSprite;
+            jkImg.color = ColJoyKnob;
+            jkImg.raycastTarget = false;
+            MakeImg(_joyKnobRt, Vector2.zero, new Vector2(102f, 102f), _ringSprite, ColDark, false);
 
-            // 右中工具条：整齐一排 6 个圆角小方钮（下蹲/下潜、换视角、建造旋转、背包、丢弃、疾跑开关）
-            float tx = 1060f, ty = 612f, gap = 102f;
-            MakeBtn(null, "crouch", new Vector2(tx + 0 * gap, ty), new Vector2(90, 90), "Crouch", 6, "Crouch", true, KeyCode.None, false, true);
-            MakeBtn(null, "view", new Vector2(tx + 1 * gap, ty), new Vector2(90, 90), "Thirdperson", 8, null, true, KeyCode.None, false, true);
-            MakeBtn(null, "rotate", new Vector2(tx + 2 * gap, ty), new Vector2(90, 90), "Rotate", 0, "Rotate", true, KeyCode.None, false, true);
-            MakeBtn(null, "bag", new Vector2(tx + 3 * gap, ty), new Vector2(90, 90), "Inventory", 0, "Inventory", true, KeyCode.None, false, true);
-            MakeBtn(null, "drop", new Vector2(tx + 4 * gap, ty), new Vector2(90, 90), "Drop", 0, null, true, KeyCode.None, false, true);
-            MakeBtn(null, "run", new Vector2(tx + 5 * gap, ty), new Vector2(90, 90), "AutoRun", 5, null, true, KeyCode.None, true, true);
+            Vector2 aBR = new Vector2(1f, 0f);
+            AddBtn("use", "core", "使用", "crosshair", aBR, new Vector2(-180f, 182f), new Vector2(162f, 162f), ActKind.LmbHold, "LMB", "Fire", KeyCode.None, false, true);
+            _bJump = AddBtn("jump", "core", "跳跃", "jump", aBR, new Vector2(-366f, 172f), new Vector2(130f, 130f), ActKind.JumpHold, "Jump", "Jump", KeyCode.Space, false, true);
+            AddBtn("interact", "core", "互动", null, aBR, new Vector2(-176f, 382f), new Vector2(118f, 118f), ActKind.HoldId, "Interact", "Interact", KeyCode.E, true, true);
+            AddBtn("alt", "core", "副用", null, aBR, new Vector2(-352f, 344f), new Vector2(108f, 108f), ActKind.RmbHold, "RMB", null, KeyCode.None, false, true);
 
-            // 快捷栏直接复用游戏原版 10 格 Hotbar：手指直接点原版物品槽切格，不再自绘遮挡
+            // 情境按钮：平时隐藏，进入对应情境才出现在右侧上方，整齐不重叠
+            Vector2 aR = new Vector2(1f, 0f);
+            AddBtn("diveUp", "swim", "上浮", null, aR, new Vector2(-180f, 538f), new Vector2(142f, 66f), ActKind.JumpHold, "Jump", "Jump", KeyCode.Space, true, false);
+            AddBtn("diveDown", "swim", "下潜", null, aR, new Vector2(-336f, 538f), new Vector2(142f, 66f), ActKind.DiveDownHold, "LeftControl", null, KeyCode.LeftControl, true, false);
 
-            // 常驻顶角按钮：左上收起、右上聊天气泡、右上暂停双竖条
-            _hideBtn = MakeBtn("HIDE", null, new Vector2(98, 1022), new Vector2(116, 58), null, 4, null, false, KeyCode.None, false, true);
-            MakeBtn(null, "sliders", new Vector2(200, 1022), new Vector2(58, 58), null, 9, null, false, KeyCode.None, false, false);
-            _chatBtn = MakeBtn(null, "chat", new Vector2(1630, 1020), new Vector2(66, 66), "Chat", 0, null, false);
-            _menuBtn = MakeBtn(null, "pause", new Vector2(1838, 1022), new Vector2(76, 76), null, 3, null, false, KeyCode.None, false, true);
-            // 新增实用准确按钮（追加在末尾，保持原有 b0..b13 布局存档索引不变）
-            Vector2 szNew = new Vector2(90, 90);
-            MakeBtn(null, "book", new Vector2(1111, 712), szNew, "NoteBookToggle", 0, null, true, KeyCode.None, false, true);
-            MakeBtn(null, "del", new Vector2(1213, 712), szNew, "Remove", 0, null, true, KeyCode.None, false, true);
-            MakeBtn(null, "mirror", new Vector2(1315, 712), szNew, "Mirror", 0, null, true, KeyCode.None, false, true);
-            MakeBtn(null, "pick", new Vector2(1417, 712), szNew, null, 11, null, true, KeyCode.None, false, true);
-            MakeBtn("1S", null, new Vector2(1519, 712), szNew, "PaintOneSide", 0, null, true, KeyCode.None, false, true);
-            MakeBtn("ESC", null, new Vector2(1745, 1022), new Vector2(66, 66), null, 10, null, false, KeyCode.None, false, true);
-            _menuRmbBtn = MakeBtn("R2", null, new Vector2(285, 1022), new Vector2(62, 62), null, 12, null, false, KeyCode.None, false, true);
+            AddBtn("hookPull", "hook", "收物", null, aR, new Vector2(-230f, 630f), new Vector2(160f, 66f), ActKind.LmbHold, "LMB", "Fire", KeyCode.None, true, false);
+            AddBtn("hookRecall", "hook", "收钩", null, aR, new Vector2(-366f, 630f), new Vector2(112f, 66f), ActKind.RmbTap, "RMB", null, KeyCode.None, false, false);
+
+            _bFish = AddBtn("fishAct", "fish", "抛竿", null, aR, new Vector2(-222f, 630f), new Vector2(198f, 66f), ActKind.LmbThrowCast, "LMB", "Fire", KeyCode.None, true, false);
+            AddBtn("fishBait", "fish", "鱼饵", null, aR, new Vector2(-380f, 630f), new Vector2(120f, 66f), ActKind.RmbTap, "RMB", null, KeyCode.None, false, false);
+
+            Vector2 aBC = new Vector2(0.5f, 0f);
+            AddBtn("bRot", "build", "旋转", null, aBC, new Vector2(-240f, 248f), new Vector2(110f, 62f), ActKind.TapId, "Rotate", "Rotate", KeyCode.R, false, false);
+            AddBtn("bMir", "build", "镜像", null, aBC, new Vector2(-120f, 248f), new Vector2(110f, 62f), ActKind.TapId, "Mirror", null, KeyCode.None, false, false);
+            AddBtn("bDel", "build", "拆除", null, aBC, new Vector2(0f, 248f), new Vector2(110f, 62f), ActKind.HoldId, "Remove", "Remove", KeyCode.None, false, false);
+            AddBtn("bPick", "build", "吸取", null, aBC, new Vector2(120f, 248f), new Vector2(110f, 62f), ActKind.BlockPickTap, "BlockPick", null, KeyCode.None, false, false);
+            AddBtn("bCancel", "build", "取消", null, aBC, new Vector2(240f, 248f), new Vector2(110f, 62f), ActKind.RmbOrCancel, "RMB", null, KeyCode.None, true, false);
+
+            // 左上工具排（避开 LAN 入口 x=378±54，从 x=508 起排）
+            Vector2 aTL = new Vector2(0f, 1f);
+            AddBtn("bag", "top", "背包", null, aTL, new Vector2(508f, -50f), new Vector2(86f, 58f), ActKind.TapId, "Inventory", "Inventory", KeyCode.Tab, false, false);
+            AddBtn("book", "top", "手册", null, aTL, new Vector2(606f, -50f), new Vector2(86f, 58f), ActKind.BookToggle, "NoteBookToggle", null, KeyCode.None, false, false);
+            _bSprint = AddBtn("sprint", "top", "疾跑", null, aTL, new Vector2(704f, -50f), new Vector2(86f, 58f), ActKind.SprintToggle, "Sprint", "Sprint", KeyCode.LeftShift, false, false);
+            _bHide = AddBtn("hide", "top", "收起", null, aTL, new Vector2(802f, -50f), new Vector2(86f, 58f), ActKind.CollapseToggle, null, null, KeyCode.None, false, false);
+
+            Vector2 aTR = new Vector2(1f, 1f);
+            _bMenuRmb = AddBtn("menuRmb", "menuOnly", "右键", null, aTR, new Vector2(-292f, -50f), new Vector2(90f, 58f), ActKind.MenuRmbMode, null, null, KeyCode.None, true, false);
+            AddBtn("view", "top", "视角", null, aTR, new Vector2(-190f, -50f), new Vector2(86f, 58f), ActKind.ViewSwitch, "Thirdperson", null, KeyCode.None, false, false);
+            AddBtn("pause", "top", "菜单", null, aTR, new Vector2(-90f, -50f), new Vector2(86f, 58f), ActKind.PauseToggle, null, null, KeyCode.Escape, false, false);
         }
 
-        bool IsMenuOpen()
+
+        void RefreshContext()
         {
-            try { return CanvasHelper.ActiveMenu != MenuType.None; }
-            catch { return false; }
+            _inWater = false;
+            _hookOut = false;
+            _rodHeld = false;
+            _buildHeld = false;
+            _fishInWater = false;
+            try
+            {
+                if (_localPlayer == null || !_localPlayer.IsLocalPlayer)
+                {
+                    if (Time.unscaledTime >= _nextPlayerSearch)
+                    {
+                        _nextPlayerSearch = Time.unscaledTime + 1.5f;
+                        _localPlayer = null;
+                        var players = Object.FindObjectsOfType<Network_Player>();
+                        foreach (var p in players)
+                        {
+                            if (p != null && p.IsLocalPlayer) { _localPlayer = p; break; }
+                        }
+                    }
+                }
+                if (_localPlayer == null) return;
+
+                PersonController pc = _localPlayer.PersonController;
+                if (pc == null) pc = _localPlayer.GetComponentInChildren<PersonController>();
+                if (pc != null)
+                {
+                    _inWater = (pc.controllerType == ControllerType.Water) || (pc.SubmersionState != UltimateWater.SubmersionState.None);
+                }
+
+                Hook[] hooks = _localPlayer.GetComponentsInChildren<Hook>(false);
+                foreach (var h in hooks)
+                {
+                    if (h != null && h.isActiveAndEnabled && h.throwable != null && !h.throwable.InHand)
+                    {
+                        _hookOut = true;
+                        break;
+                    }
+                }
+
+                FishingRod[] rods = _localPlayer.GetComponentsInChildren<FishingRod>(false);
+                _rodHeld = rods != null && rods.Length > 0;
+                if (_rodHeld)
+                {
+                    for (int i = 0; i < rods.Length; i++)
+                    {
+                        Throwable th = rods[i].GetComponent<Throwable>();
+                        if (th != null && !th.InHand) _fishInWater = true;
+                    }
+                }
+
+                Hammer[] hammers = _localPlayer.GetComponentsInChildren<Hammer>(false);
+                int bcCount = 0;
+                try { bcCount = _localPlayer.GetComponentsInChildren<BlockCreator>(false).Length; } catch { }
+                _buildHeld = (hammers != null && hammers.Length > 0) || bcCount > 0;
+            }
+            catch { }
+
+            try
+            {
+                if (_bJump != null && _bJump.text != null)
+                {
+                    string s = _inWater ? "上浮" : "跳跃";
+                    if (_bJump.text.text != s) _bJump.text.text = s;
+                }
+                if (_bFish != null && _bFish.text != null)
+                {
+                    string s = _fishInWater ? "收竿" : "抛竿";
+                    if (_bFish.text.text != s) _bFish.text.text = s;
+                }
+            }
+            catch { }
         }
 
-        static bool HitRect(Btn b, Vector2 p, float scale = 1.05f)
+        bool ComputeVisible(Btn b, bool menuOpen, bool buildMenu)
         {
-            Vector3[] c = new Vector3[4];
-            b.rt.GetWorldCorners(c);
-            float minX = c[0].x, maxX = c[2].x, minY = c[0].y, maxY = c[2].y;
-            float cx = (minX + maxX) * 0.5f, cy = (minY + maxY) * 0.5f;
-            float hw = (maxX - minX) * 0.5f * scale, hh = (maxY - minY) * 0.5f * scale;
-            return Mathf.Abs(p.x - cx) <= hw && Mathf.Abs(p.y - cy) <= hh;
+            if (_editMode) return b.groupKey != "menuOnly";
+            switch (b.groupKey)
+            {
+                case "top":
+                    if (b.key == "view" || b.key == "sprint") return !menuOpen && !_collapsed;
+                    return true;
+                case "menuOnly":
+                    return menuOpen && !buildMenu;
+                case "core":
+                    if (menuOpen) return buildMenu && (b.key == "use" || b.key == "alt" || b.key == "jump");
+                    return !_collapsed;
+                case "swim": return _inWater && !menuOpen && !_collapsed;
+                case "hook": return _hookOut && !menuOpen && !_collapsed;
+                case "fish": return _rodHeld && !menuOpen && !_collapsed;
+                case "build": return (buildMenu || (_buildHeld && !menuOpen)) && !_collapsed;
+            }
+            return false;
         }
 
-        void LateUpdate()
+        void ApplyVisual(Btn b, bool active)
         {
-            TouchInputState.EndFrame();
+            Color fill = active ? ColPressed : (b.accent ? ColPanelAccent : ColPanel);
+            Color fg = active ? ColDark : ColIvory;
+            b.bgFill.color = fill;
+            if (b.iconImg != null) b.iconImg.color = fg;
+            if (b.text != null) b.text.color = fg;
+        }
+
+        void UpdateVisibility(bool menuOpen, bool buildMenu)
+        {
+            foreach (var b in _btns)
+            {
+                bool show = ComputeVisible(b, menuOpen, buildMenu);
+                b.isShown = show;
+                if (b.rt.gameObject.activeSelf != show)
+                {
+                    b.rt.gameObject.SetActive(show);
+                    if (!show) ReleaseIfHeld(b);
+                }
+                bool toggledVisual = (b == _bSprint && b.toggledOn) || (b == _bMenuRmb && _menuRmbArmed) || b.fingerId >= 0;
+                ApplyVisual(b, toggledVisual);
+            }
+            bool joyShow = _editMode || (!menuOpen && !_collapsed);
+            if (_joyObj.activeSelf != joyShow)
+            {
+                _joyObj.SetActive(joyShow);
+                _joyKnobObj.SetActive(joyShow);
+                if (!joyShow)
+                {
+                    _joyFinger = -1;
+                    _joyAxis = Vector2.zero;
+                    TouchInputState.MoveAxis = Vector2.zero;
+                    ResetJoystickVisual();
+                }
+            }
         }
 
         bool IsInGameWorld()
@@ -557,278 +730,602 @@ namespace RaftPort
             catch { return false; }
         }
 
+        bool IsMenuOpen()
+        {
+            try { return CanvasHelper.ActiveMenu != MenuType.None; }
+            catch { return false; }
+        }
+
+        bool IsBuildPreviewMenu()
+        {
+            try { return CanvasHelper.ActiveMenu == MenuType.BuildMenu || CanvasHelper.ActiveMenu == MenuType.PaintMenu; }
+            catch { return false; }
+        }
+
+        void LeaveGameWorld()
+        {
+            _mouseLeftHeld = false;
+            _mouseRightHeld = false;
+            _lmbPulseTimer = 0f;
+            _rmbPulseTimer = 0f;
+            _joyFinger = -1;
+            _lookFinger = -1;
+            _joyAxis = Vector2.zero;
+            _collapsed = false;
+            _menuRmbArmed = false;
+            _ignoredTouchIds.Clear();
+            foreach (var b in _btns)
+            {
+                b.fingerId = -1;
+                b.toggledOn = false;
+                b.rt.gameObject.SetActive(false);
+            }
+            if (_joyObj.activeSelf) _joyObj.SetActive(false);
+            if (_joyKnobObj.activeSelf) _joyKnobObj.SetActive(false);
+            TouchInputState.ResetAllInput();
+            UpdateVirtualDevices();
+            PortLog.Info("TOUCH_UI_V5 hidden (not in game world)");
+        }
+
         void Update()
         {
-            if (_editMode)
+            float dt = Time.unscaledDeltaTime;
+            if (dt > 0.25f) dt = 0.25f;
+            try
             {
-                try { Input.simulateMouseWithTouches = false; } catch { }
-                TouchInputState.MoveAxis = Vector2.zero;
-                HandleEditorUpdate();
-                return;
-            }
-
-            if (!IsInGameWorld())
-            {
-                // 主菜单/非世界场景：隐藏全部触屏游戏按钮，触摸完整交还原版 UI
-                try { Input.simulateMouseWithTouches = true; } catch { }
-                _joyAxis = Vector2.zero; _joyFinger = -1; _lookFinger = -1; _hotbarFinger = -1;
-                _mouseLeftHeld = false; _mouseRightHeld = false;
-                _joyFloating = false;
-                _menuRmbArmed = false;
-                TouchInputState.ResetAllInput();
-                foreach (var b in _allBtns)
+                // 先清上一帧边沿（游戏 Update 已在前面读过），再衰减本帧脉冲计时器
+                TouchInputState.EndFrame();
+                TouchInputState.TickPulses(dt);
+                if (_lmbPulseTimer > 0f) _lmbPulseTimer = Mathf.Max(0f, _lmbPulseTimer - dt);
+                if (_rmbPulseTimer > 0f) _rmbPulseTimer = Mathf.Max(0f, _rmbPulseTimer - dt);
+                if (_vPulseTimers.Count > 0)
                 {
-                    if (b.fingerId >= 0) { b.fingerId = -1; if (!b.isToggle) OnBtnRelease(b); }
-                    b.group.alpha = 0f;
+                    var ks = new List<Key>(_vPulseTimers.Keys);
+                    foreach (var k in ks)
+                    {
+                        float r = _vPulseTimers[k] - dt;
+                        if (r <= 0f) _vPulseTimers.Remove(k);
+                        else _vPulseTimers[k] = r;
+                    }
                 }
-                _joyBaseGroup.alpha = 0f; _joyKnobGroup.alpha = 0f;
+
+                if (_editMode)
+                {
+                    try { Input.simulateMouseWithTouches = false; } catch { }
+                    if (!_playRoot.activeSelf) _playRoot.SetActive(true);
+                    if (!_editorRoot.activeSelf) _editorRoot.SetActive(true);
+                    UpdateVisibility(false, false);
+                    HandleEditorInput();
+                    UpdateJoystickVisual(dt);
+                    _mouseLeftHeld = false;
+                    _mouseRightHeld = false;
+                    UpdateVirtualDevices();
+                    return;
+                }
+                if (_editorRoot.activeSelf) _editorRoot.SetActive(false);
+
+                bool inGame = IsInGameWorld();
+                if (!inGame)
+                {
+                    if (_wasInGame) LeaveGameWorld();
+                    _wasInGame = false;
+                    if (_playRoot.activeSelf) _playRoot.SetActive(false);
+                    try { Input.simulateMouseWithTouches = true; } catch { }
+                    UpdateVirtualDevices();
+                    return;
+                }
+
+                if (!_wasInGame)
+                {
+                    _wasInGame = true;
+                    _playRoot.SetActive(true);
+                    PortLog.Info("TOUCH_UI_V5 shown (game world)");
+                }
+
+                _ctxTimer -= dt;
+                if (_ctxTimer <= 0f)
+                {
+                    _ctxTimer = 0.25f;
+                    RefreshContext();
+                }
+
+                bool menuOpen = IsMenuOpen();
+                bool buildMenu = IsBuildPreviewMenu();
+                try { Input.simulateMouseWithTouches = menuOpen && !_menuRmbArmed; } catch { }
+
+                UpdateVisibility(menuOpen, buildMenu);
+                UpdateTouchRouting(menuOpen, buildMenu);
+                UpdateJoystickVisual(dt);
+                UpdateStaticJoyVJump(menuOpen);
                 UpdateVirtualDevices();
-                return;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[TouchUI] Update err: " + e.Message);
+            }
+        }
+
+        void UpdateStaticJoyVJump(bool menuOpen)
+        {
+            // 菜单打开时不让摇杆残留移动输入
+            if (menuOpen && _joyFinger < 0 && TouchInputState.MoveAxis != Vector2.zero)
+            {
+                TouchInputState.MoveAxis = Vector2.zero;
+                _joyAxis = Vector2.zero;
+            }
+        }
+
+        static bool HitRect(RectTransform rt, Vector2 screenPos, float pad = 1.06f)
+        {
+            Vector3[] c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            float minX = c[0].x, maxX = c[2].x, minY = c[0].y, maxY = c[2].y;
+            float cx = (minX + maxX) * 0.5f, cy = (minY + maxY) * 0.5f;
+            float hw = (maxX - minX) * 0.5f * pad, hh = (maxY - minY) * 0.5f * pad;
+            return Mathf.Abs(screenPos.x - cx) <= hw && Mathf.Abs(screenPos.y - cy) <= hh;
+        }
+
+
+        void UpdateTouchRouting(bool menuOpen, bool buildMenu)
+        {
+            _activeTouchIds.Clear();
+            for (int i = 0; i < Input.touchCount; i++) _activeTouchIds.Add(Input.GetTouch(i).fingerId);
+
+            if (_joyFinger >= 0 && !_activeTouchIds.Contains(_joyFinger))
+            {
+                _joyFinger = -1;
+                _joyAxis = Vector2.zero;
+                TouchInputState.MoveAxis = Vector2.zero;
+            }
+            if (_lookFinger >= 0 && !_activeTouchIds.Contains(_lookFinger)) _lookFinger = -1;
+            foreach (int id in new List<int>(_ignoredTouchIds))
+            {
+                if (!_activeTouchIds.Contains(id)) _ignoredTouchIds.Remove(id);
             }
 
-            bool menuOpen = IsMenuOpen();
-            try { Input.simulateMouseWithTouches = menuOpen && !_menuRmbArmed; } catch { }
-            TouchInputState.TickPulses(Time.unscaledDeltaTime);
-
-            UpdateSafeAreaOffsets();
-
-            // 清理失效手指绑定
-            var active = new HashSet<int>();
-            for (int i = 0; i < Input.touchCount; i++) active.Add(Input.GetTouch(i).fingerId);
-            if (_joyFinger >= 0 && !active.Contains(_joyFinger)) { _joyFinger = -1; _joyAxis = Vector2.zero; _joyFloating = false; }
-            if (_lookFinger >= 0 && !active.Contains(_lookFinger)) _lookFinger = -1;
-            if (_hotbarFinger >= 0 && !active.Contains(_hotbarFinger)) { _hotbarFinger = -1; SetHotbarVisual(null); }
-            _uiTapFingers.RemoveWhere(fid => !active.Contains(fid));
-            foreach (var b in _allBtns)
+            foreach (var b in _btns)
             {
-                if (b.fingerId >= 0 && (!active.Contains(b.fingerId) || (menuOpen && !b.pinned && !CanUseBtnNow(b, menuOpen))))
+                if (b.fingerId >= 0 && (!_activeTouchIds.Contains(b.fingerId) || !b.isShown))
                 {
                     b.fingerId = -1;
-                    if (!b.isToggle && b.special != 6 && b.special != 7) OnBtnRelease(b);
-                    if (b.special == 6) OnCrouchRelease();
+                    ReleaseBtn(b);
                 }
-            }
-
-            // 菜单自动平滑淡出 / 游玩淡入
-            float targetA = menuOpen ? 0f : 1f;
-            float dt = Time.unscaledDeltaTime;
-            foreach (var b in _allBtns)
-            {
-                bool pinnedAlways = b.pinned && (b == _menuBtn || b == _hideBtn || b.special == 10 || b.special == 12);
-                float t = pinnedAlways ? 0.92f : (b.pinned ? (menuOpen ? 0f : 0.92f) : (menuOpen ? (IsBuildAllowedInMenu(b) && IsBuildPreviewMenu() ? 0.9f : 0f) : targetA));
-                b.group.alpha = Mathf.MoveTowards(b.group.alpha, t * b.userAlpha, dt * 6f);
-                // 按压弹性缩放反馈
-                bool pressed = b.fingerId >= 0 || b.toggledOn;
-                Vector3 want = Vector3.one * (pressed ? 0.93f : 1f) * b.scaleMul;
-                b.rt.localScale = Vector3.Lerp(b.rt.localScale, want, Mathf.Clamp01(dt * 18f));
-            }
-            _joyBaseGroup.alpha = Mathf.MoveTowards(_joyBaseGroup.alpha, menuOpen ? 0f : 1f, dt * 6f);
-            _joyKnobGroup.alpha = _joyBaseGroup.alpha;
-
-            // 非浮空时摇杆底座平滑回位
-            if (!_joyFloating)
-            {
-                Vector3 home = _joyAnchor.position;
-                _joyBase.position = Vector3.Lerp(_joyBase.position, home, Mathf.Clamp01(dt * 14f));
-                _joyKnob.position = _joyBase.position;
             }
 
             for (int i = 0; i < Input.touchCount; i++)
             {
                 Touch t = Input.GetTouch(i);
                 Vector2 p = t.position;
+                bool ended = t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled;
 
-                // 常驻 MENU / HIDE 按钮优先
-                bool hitPinned = false;
-                foreach (var b in _allBtns)
+                bool owned = false;
+                foreach (var b in _btns)
                 {
-                    if (!b.pinned || b.group.alpha < 0.3f) continue;
-                    if (t.phase == TouchPhase.Began && b.fingerId < 0 && HitRect(b, p, 1.1f))
+                    if (b.isShown && b.fingerId == t.fingerId)
                     {
-                        b.fingerId = t.fingerId;
-                        OnBtnPress(b);
-                        hitPinned = true;
+                        owned = true;
+                        if (ended) { b.fingerId = -1; ReleaseBtn(b); }
                         break;
                     }
-                    if (t.fingerId == b.fingerId)
+                }
+                if (owned) continue;
+
+                if (_ignoredTouchIds.Contains(t.fingerId))
+                {
+                    if (ended) _ignoredTouchIds.Remove(t.fingerId);
+                    continue;
+                }
+
+                if (t.phase == TouchPhase.Began)
+                {
+                    foreach (var b in _btns)
                     {
-                        hitPinned = true;
-                        if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                        if (b.isShown && HitRect(b.rt, p, 1.06f))
                         {
-                            b.fingerId = -1;
-                            OnBtnRelease(b);
+                            b.fingerId = t.fingerId;
+                            PressBtn(b);
+                            owned = true;
+                            break;
                         }
-                        break;
                     }
+                    if (owned) continue;
                 }
-                if (hitPinned) continue;
 
-                if (_menuRmbArmed && menuOpen)
+                if (menuOpen && _menuRmbArmed)
                 {
-                    if (t.phase == TouchPhase.Began)
-                    {
-                        _uiTapFingers.Add(t.fingerId);
-                        _menuRmbArmed = false;
-                        if (_menuRmbBtn != null) SetBtnVisual(_menuRmbBtn, false);
-                        TryMenuRightClick(p);
-                    }
+                    if (t.phase == TouchPhase.Began) TryMenuRightClick(p);
+                    _ignoredTouchIds.Add(t.fingerId);
                     continue;
                 }
 
-                if (menuOpen && !IsBuildPreviewMenu()) continue; // 纯菜单期间其余触摸交还原版 UI（建造/刷漆预览放行左键/RMB/旋转/跳）
+                if (menuOpen) continue;
 
-                // 已命中原版快捷栏的手指全程占用，避免后续帧滑出格子触发转视角
-                if (_uiTapFingers.Contains(t.fingerId))
+                if (t.phase == TouchPhase.Began)
                 {
-                    if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) _uiTapFingers.Remove(t.fingerId);
-                    continue;
-                }
-                // 直接点击原版快捷栏图标切格（走原版 Hotbar0..Hotbar9 路径）
-                if (!menuOpen && t.phase == TouchPhase.Began)
-                {
-                    int hIdx = HitOriginalHotbar(p);
-                    if (hIdx >= 0)
+                    int hi = HitOriginalHotbar(p);
+                    if (hi >= 0)
                     {
-                        _uiTapFingers.Add(t.fingerId);
-                        TouchInputState.PulseId("Hotbar" + hIdx, 0.14f);
+                        _ignoredTouchIds.Add(t.fingerId);
+                        TouchInputState.PulseId("Hotbar" + hi, 0.15f);
                         continue;
                     }
                 }
 
-                // 可折叠游戏按钮命中
-                bool hitBtn = false;
-                foreach (var b in _allBtns)
-                {
-                    if (b.pinned || !b.rt.gameObject.activeSelf || b.group.alpha < 0.5f) continue;
-                    if (!CanUseBtnNow(b, menuOpen)) continue;
-                    if (t.phase == TouchPhase.Began && b.fingerId < 0 && HitRect(b, p, 1.02f))
-                    {
-                        b.fingerId = t.fingerId;
-                        if (b.special == 7) { _hotbarFinger = t.fingerId; OnHotbarEnter(b); }
-                        else OnBtnPress(b);
-                        hitBtn = true;
-                        break;
-                    }
-                    if (t.fingerId == b.fingerId)
-                    {
-                        hitBtn = true;
-                        if (b.special == 7)
-                        {
-                            // 快捷栏手指滑动切格：找离手指最近的格子
-                            Btn near = FindNearestHotbar(p);
-                            if (near != _hotbarCurrent && near != null) OnHotbarEnter(near);
-                            if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
-                            {
-                                b.fingerId = -1;
-                                _hotbarFinger = -1;
-                                SetHotbarVisual(_hotbarCurrent);
-                            }
-                        }
-                        else
-                        {
-                            if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
-                            {
-                                b.fingerId = -1;
-                                if (b.special == 6) OnCrouchRelease();
-                                else if (!b.isToggle) OnBtnRelease(b);
-                            }
-                        }
-                        break;
-                    }
-                }
-                if (hitBtn) continue;
-                if (menuOpen) continue; // 建造/刷漆菜单空白处交还原版菜单 UI，不转视角不切格
-
-                // 左下浮动摇杆区域（左 34% 宽、下 62% 高）
-                if (p.x < Screen.width * 0.34f && p.y < Screen.height * 0.62f)
+                if (p.x < Screen.width * 0.36f && p.y < Screen.height * 0.62f)
                 {
                     if (t.phase == TouchPhase.Began && _joyFinger < 0)
                     {
                         _joyFinger = t.fingerId;
-                        _joyFloating = true;
-                        Vector3[] bc = new Vector3[4];
-                        _joyBase.GetWorldCorners(bc);
-                        float br = (bc[2].x - bc[0].x) * 0.5f;
-                        _joyScreenCenter = p;
-                        _joyBase.position = new Vector3(p.x, p.y, _joyBase.position.z);
-                        _joyKnob.position = new Vector3(p.x, p.y, _joyKnob.position.z);
+                        _joyCenterScreen = p;
+                        _joyBaseRt.position = new Vector3(p.x, p.y, _joyBaseRt.position.z);
+                        _joyKnobRt.position = _joyBaseRt.position;
+                        _joyAxis = Vector2.zero;
+                        TouchInputState.MoveAxis = Vector2.zero;
                     }
-                    if (t.fingerId == _joyFinger)
+                    else if (t.fingerId == _joyFinger)
                     {
-                        if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
+                        if (ended)
                         {
                             _joyFinger = -1;
                             _joyAxis = Vector2.zero;
-                            _joyFloating = false;
-                            _joyKnob.position = _joyBase.position;
+                            TouchInputState.MoveAxis = Vector2.zero;
                         }
                         else
                         {
-                            Vector2 d = p - _joyScreenCenter;
-                            Vector3[] bc = new Vector3[4];
-                            _joyBase.GetWorldCorners(bc);
-                            float maxR = (bc[2].x - bc[0].x) * 0.36f;
-                            if (d.magnitude > maxR) d = d.normalized * maxR;
-                            _joyAxis = new Vector2(d.x / maxR, d.y / maxR);
-                            _joyKnob.position = new Vector3(_joyScreenCenter.x + _joyAxis.x * maxR, _joyScreenCenter.y + _joyAxis.y * maxR, _joyKnob.position.z);
+                            float radPx = JoyRadiusRef * _canvas.scaleFactor;
+                            Vector2 n = (p - _joyCenterScreen) / Mathf.Max(20f, radPx);
+                            if (n.magnitude < 0.14f) n = Vector2.zero;
+                            else n = Vector2.ClampMagnitude(n, 1f);
+                            _joyAxis = n;
+                            TouchInputState.MoveAxis = n;
                         }
-                        continue;
                     }
+                    continue;
                 }
 
-                // 右半屏滑动视角（第一与第三人称通用）
-                if (p.x >= Screen.width * 0.34f)
+                if (t.fingerId == _lookFinger)
                 {
-                    if (t.phase == TouchPhase.Began && _lookFinger < 0)
+                    if (ended) _lookFinger = -1;
+                    else
                     {
-                        _lookFinger = t.fingerId;
+                        Vector2 delta = (p - _lookLastPos) / Mathf.Max(0.2f, _canvas.scaleFactor);
                         _lookLastPos = p;
+                        TouchInputState.AddLook(delta.x * 0.85f, delta.y * 0.85f);
                     }
-                    else if (t.fingerId == _lookFinger)
-                    {
-                        if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) _lookFinger = -1;
-                        else
-                        {
-                            Vector2 delta = p - _lookLastPos;
-                            _lookLastPos = p;
-                            TouchInputState.AddLook(delta.x * 0.5f * (1080f / Screen.height), delta.y * 0.5f * (1080f / Screen.height));
-                        }
-                    }
+                }
+                else if (t.phase == TouchPhase.Began && _lookFinger < 0)
+                {
+                    _lookFinger = t.fingerId;
+                    _lookLastPos = p;
                 }
             }
-
-            TouchInputState.MoveAxis = menuOpen ? Vector2.zero : _joyAxis;
-            UpdateVirtualDevices();
         }
 
-        void UpdateSafeAreaOffsets()
+        void ResetJoystickVisual()
         {
-            float scale = _canvasRt.localScale.x;
-            if (scale <= 0.001f) return;
-            float padL = (Screen.width - Screen.safeArea.xMax) > 0 ? 0 : 0;
-            Rect sa = Screen.safeArea;
-            float insetLeft = sa.xMin / scale;
-            float insetRight = (Screen.width - sa.xMax) / scale;
-            float insetBottom = sa.yMin / scale;
-            float insetTop = (Screen.height - sa.yMax) / scale;
-            if (insetLeft < 1f) insetLeft = 0f;
-            if (insetRight < 1f) insetRight = 0f;
-            if (insetBottom < 1f) insetBottom = 0f;
-            if (insetTop < 1f) insetTop = 0f;
+            float scale = _canvas != null ? _canvas.scaleFactor : 1f;
+            float cx = 205f * scale;
+            float cy = 205f * scale;
+            _joyBaseRt.position = new Vector3(cx, cy, _joyBaseRt.position.z);
+            _joyKnobRt.position = _joyBaseRt.position;
+        }
 
-            foreach (var b in _allBtns)
+        void UpdateJoystickVisual(float dt)
+        {
+            float scale = _canvas != null ? _canvas.scaleFactor : 1f;
+            Vector2 target;
+            if (_joyFinger >= 0)
             {
-                Vector2 target = b.basePos;
-                // 靠边按钮按安全区内缩
-                if (b.basePos.x < 250) target.x += insetLeft;
-                if (b.basePos.x > 1700) target.x -= insetRight;
-                if (b.basePos.y < 180) target.y += insetBottom;
-                if (b.basePos.y > 970) target.y -= insetTop;
-                if (Vector2.Distance(target, b.rt.anchoredPosition) > 0.5f)
-                    b.rt.anchoredPosition = Vector2.Lerp(b.rt.anchoredPosition, target, Time.unscaledDeltaTime * 10f);
+                target = _joyCenterScreen + Vector2.ClampMagnitude(_joyAxis * JoyRadiusRef * scale, JoyRadiusRef * scale);
+                _joyKnobRt.position = target;
             }
-            Vector2 ancTarget = new Vector2(210 + insetLeft, 210 + insetBottom);
-            _joyAnchor.anchoredPosition = ancTarget;
+            else
+            {
+                _joyKnobRt.position = Vector3.Lerp(_joyKnobRt.position, _joyBaseRt.position, Mathf.Clamp01(dt * 18f));
+            }
+        }
+
+
+        Hotbar _cachedHotbar;
+        float _nextHotbarFind;
+        readonly List<KeyValuePair<int, Rect>> _hotbarRects = new List<KeyValuePair<int, Rect>>();
+        bool _syncL, _syncR, _syncJump, _syncDive;
+
+        void PressBtn(Btn b)
+        {
+            ApplyVisual(b, true);
+            switch (b.kind)
+            {
+                case ActKind.HoldId:
+                    if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, true);
+                    if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, true);
+                    break;
+                case ActKind.TapId:
+                    if (!string.IsNullOrEmpty(b.id)) TouchInputState.PulseId(b.id, 0.16f);
+                    if (b.keyCode != KeyCode.None) TouchInputState.PulseKey(b.keyCode, 0.16f);
+                    PulseActionKey(b.inputAction, 0.16f);
+                    break;
+                case ActKind.LmbThrowCast:
+                    _lmbPulseTimer = Mathf.Max(_lmbPulseTimer, 0.32f);
+                    break;
+                case ActKind.RmbTap:
+                    _rmbPulseTimer = Mathf.Max(_rmbPulseTimer, 0.16f);
+                    break;
+                case ActKind.RmbOrCancel:
+                    _rmbPulseTimer = Mathf.Max(_rmbPulseTimer, 0.16f);
+                    TouchInputState.PulseId("Cancel", 0.16f);
+                    break;
+                case ActKind.BookToggle:
+                    ToggleBook();
+                    break;
+                case ActKind.PauseToggle:
+                    if (!IsMenuOpen())
+                    {
+                        TouchInputState.PulseId("UIState", 0.16f);
+                        TouchInputState.PulseKey(KeyCode.Escape, 0.16f);
+                    }
+                    else
+                    {
+                        TouchInputState.PulseId("Cancel", 0.16f);
+                        TouchInputState.PulseKey(KeyCode.Escape, 0.16f);
+                    }
+                    break;
+                case ActKind.SprintToggle:
+                    b.toggledOn = !b.toggledOn;
+                    TouchInputState.SetIdHeld("Sprint", b.toggledOn);
+                    TouchInputState.SetKeyHeld(KeyCode.LeftShift, b.toggledOn);
+                    break;
+                case ActKind.CollapseToggle:
+                    _collapsed = !_collapsed;
+                    if (_bHide != null && _bHide.text != null) _bHide.text.text = _collapsed ? "展开" : "收起";
+                    if (_collapsed) ReleaseGameClusterButtons();
+                    break;
+                case ActKind.ViewSwitch:
+                    TouchInputState.PulseId("Thirdperson", 0.16f);
+                    break;
+                case ActKind.BlockPickTap:
+                    TouchInputState.PulseId("BlockPick", 0.16f);
+                    TouchInputState.PulseId("MMB", 0.16f);
+                    break;
+                case ActKind.MenuRmbMode:
+                    _menuRmbArmed = !_menuRmbArmed;
+                    if (_bMenuRmb != null && _bMenuRmb.text != null)
+                    {
+                        _bMenuRmb.text.text = _menuRmbArmed ? "右键开" : "右键";
+                        _bMenuRmb.text.fontSize = 20;
+                    }
+                    break;
+            }
+        }
+
+
+        void ReleaseBtn(Btn b)
+        {
+            bool toggledActive = (b == _bSprint && b.toggledOn) || (b == _bMenuRmb && _menuRmbArmed);
+            ApplyVisual(b, toggledActive);
+            switch (b.kind)
+            {
+                case ActKind.HoldId:
+                    if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, false);
+                    if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, false);
+                    break;
+            }
+        }
+
+        void ReleaseIfHeld(Btn b)
+        {
+            if (b.fingerId >= 0)
+            {
+                b.fingerId = -1;
+                ReleaseBtn(b);
+            }
+            if (b.kind == ActKind.HoldId)
+            {
+                if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, false);
+                if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, false);
+            }
+        }
+
+        void ReleaseGameClusterButtons()
+        {
+            foreach (var b in _btns)
+            {
+                if (b.groupKey == "core" || b.groupKey == "swim" || b.groupKey == "hook" || b.groupKey == "fish" || b.groupKey == "build")
+                {
+                    b.fingerId = -1;
+                    ReleaseBtn(b);
+                    b.bgFill.color = b.accent ? ColPanelAccent : ColPanel;
+                }
+            }
+        }
+
+        void ToggleBook()
+        {
+            try
+            {
+                Network_Player np = _localPlayer;
+                if (np == null || !np.IsLocalPlayer)
+                {
+                    np = null;
+                    foreach (var p in Object.FindObjectsOfType<Network_Player>())
+                    {
+                        if (p != null && p.IsLocalPlayer) { np = p; break; }
+                    }
+                }
+                if (np != null && np.NoteBookUI != null)
+                {
+                    var nb = np.NoteBookUI;
+                    nb.ToggleBookActivity();
+                    PortLog.Info("TOUCH_BOOK_TOGGLE active=" + nb.isDisplayed);
+                    return;
+                }
+            }
+            catch (Exception e)
+            {
+                PortLog.Warn("TOUCH_BOOK_TOGGLE_EX " + e.Message);
+            }
+            TouchInputState.PulseId("NoteBookToggle", 0.16f);
+        }
+
+        void PulseActionKey(string actionName, float duration)
+        {
+            if (string.IsNullOrEmpty(actionName)) return;
+            Key? uk = ResolveActionKey(actionName);
+            if (!uk.HasValue) return;
+            KeyCode lk = MapUnityKeyToLegacy(uk.Value);
+            if (lk != KeyCode.None) TouchInputState.PulseKey(lk, duration);
+            _vPulseTimers[uk.Value] = Mathf.Max(_vPulseTimers.ContainsKey(uk.Value) ? _vPulseTimers[uk.Value] : 0f, duration);
+        }
+
+        Key? ResolveActionKey(string actionName)
+        {
+            if (string.IsNullOrEmpty(actionName)) return null;
+            Key cached;
+            if (_actionKeyCache.TryGetValue(actionName, out cached))
+                return cached == Key.None ? (Key?)null : cached;
+
+            Key found = Key.None;
+            try
+            {
+                var pi = PlayerInput.GetPlayerByIndex(0);
+                if (pi != null && pi.actions != null)
+                {
+                    var act = pi.actions.FindAction(actionName, false);
+                    if (act != null)
+                    {
+                        foreach (var bind in act.bindings)
+                        {
+                            string p = string.IsNullOrEmpty(bind.effectivePath) ? bind.path : bind.effectivePath;
+                            if (p == null || p.IndexOf("Keyboard", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                            int slash = p.LastIndexOf('/');
+                            string tok = slash >= 0 ? p.Substring(slash + 1) : p;
+                            tok = tok.Trim('<', '>', ' ');
+                            Key k;
+                            if (TryParseKey(tok, out k)) { found = k; break; }
+                        }
+                    }
+                }
+            }
+            catch { }
+            _actionKeyCache[actionName] = found;
+            return found == Key.None ? (Key?)null : found;
+        }
+
+        static bool TryParseKey(string tok, out Key key)
+        {
+            if (tok.Length == 1 && char.IsDigit(tok[0]))
+            {
+                key = tok[0] == '0' ? Key.Digit0 : (Key)((int)Key.Digit1 + (tok[0] - '1'));
+                return true;
+            }
+            if (Enum.TryParse<Key>(tok, true, out key)) return true;
+            return Enum.TryParse<Key>("Digit" + tok, true, out key);
+        }
+
+        static KeyCode MapUnityKeyToLegacy(Key k)
+        {
+            if (k >= Key.Digit0 && k <= Key.Digit9) return KeyCode.Alpha0 + ((int)k - (int)Key.Digit0);
+            switch (k)
+            {
+                case Key.Space: return KeyCode.Space;
+                case Key.E: return KeyCode.E;
+                case Key.Q: return KeyCode.Q;
+                case Key.R: return KeyCode.R;
+                case Key.Tab: return KeyCode.Tab;
+                case Key.Escape: return KeyCode.Escape;
+                case Key.LeftCtrl: return KeyCode.LeftControl;
+                case Key.LeftShift: return KeyCode.LeftShift;
+                case Key.C: return KeyCode.C;
+                case Key.B: return KeyCode.B;
+            }
+            return KeyCode.None;
+        }
+
+
+        static bool SameKeys(Key[] a, Key[] b)
+        {
+            if (a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++) if (Array.IndexOf(b, a[i]) < 0) return false;
+            return true;
+        }
+
+        void UpdateVirtualDevices()
+        {
+            bool wantL = _lmbPulseTimer > 0f;
+            bool wantR = _rmbPulseTimer > 0f;
+            bool wantJump = false;
+            bool wantDive = false;
+            _vAllKeys.Clear();
+            foreach (var k in _vPulseTimers.Keys) _vAllKeys.Add(k);
+
+            foreach (var b in _btns)
+            {
+                if (b.fingerId < 0) continue;
+                if (b.kind == ActKind.LmbHold) wantL = true;
+                if (b.kind == ActKind.RmbHold) wantR = true;
+                if (b.kind == ActKind.JumpHold) wantJump = true;
+                if (b.kind == ActKind.DiveDownHold) wantDive = true;
+                if (b.kind == ActKind.HoldId || b.kind == ActKind.JumpHold)
+                {
+                    Key? k = ResolveActionKey(b.inputAction);
+                    if (k.HasValue) _vAllKeys.Add(k.Value);
+                }
+            }
+            if (wantDive) _vAllKeys.Add(Key.LeftCtrl);
+
+            if (wantL != _syncL)
+            {
+                TouchInputState.SetIdHeld("LMB", wantL);
+                TouchInputState.SetKeyHeld(KeyCode.Mouse0, wantL);
+                _syncL = wantL;
+            }
+            if (wantR != _syncR)
+            {
+                TouchInputState.SetIdHeld("RMB", wantR);
+                TouchInputState.SetKeyHeld(KeyCode.Mouse1, wantR);
+                _syncR = wantR;
+            }
+            if (wantJump != _syncJump)
+            {
+                TouchInputState.SetIdHeld("Jump", wantJump);
+                TouchInputState.SetKeyHeld(KeyCode.Space, wantJump);
+                _syncJump = wantJump;
+            }
+            if (wantDive != _syncDive)
+            {
+                TouchInputState.SetIdHeld("LeftControl", wantDive);
+                TouchInputState.SetKeyHeld(KeyCode.LeftControl, wantDive);
+                _syncDive = wantDive;
+            }
+
+            try
+            {
+                if (_vKeyboard != null)
+                {
+                    var arr = new Key[_vAllKeys.Count];
+                    _vAllKeys.CopyTo(arr);
+                    if (!SameKeys(arr, _lastSentKeys))
+                    {
+                        InputSystem.QueueStateEvent(_vKeyboard, new KeyboardState(arr));
+                        _lastSentKeys = arr;
+                    }
+                }
+            }
+            catch { }
+
+            _mouseLeftHeld = wantL;
+            _mouseRightHeld = wantR;
+            try
+            {
+                if (_vMouse != null && (_mouseLeftHeld != _lastMouseL || _mouseRightHeld != _lastMouseR))
+                {
+                    var st = new MouseState().WithButton(MouseButton.Left, _mouseLeftHeld).WithButton(MouseButton.Right, _mouseRightHeld);
+                    InputSystem.QueueStateEvent(_vMouse, st);
+                    _lastMouseL = _mouseLeftHeld;
+                    _lastMouseR = _mouseRightHeld;
+                }
+            }
+            catch { }
         }
 
         int HitOriginalHotbar(Vector2 screenPos)
@@ -850,19 +1347,17 @@ namespace RaftPort
                     if (!_cachedHotbar.ContainsSlot(sl)) continue;
                     var rt = sl.transform as RectTransform;
                     if (rt == null) continue;
-                    var canvas = rt.GetComponentInParent<Canvas>();
-                    Canvas rc = canvas != null ? canvas.rootCanvas : null;
+                    var cv = rt.GetComponentInParent<Canvas>();
+                    Canvas rc = cv != null ? cv.rootCanvas : null;
                     Camera cam = (rc != null && rc.renderMode != RenderMode.ScreenSpaceOverlay) ? rc.worldCamera : null;
                     Vector3[] c = new Vector3[4];
                     rt.GetWorldCorners(c);
                     Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, c[0]);
                     Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, c[2]);
                     if (max.x - min.x < 2f) continue;
-                    Rect r = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-                    _hotbarRects.Add(new KeyValuePair<int, Rect>(_hotbarRects.Count, r));
+                    _hotbarRects.Add(new KeyValuePair<int, Rect>(_hotbarRects.Count, Rect.MinMaxRect(min.x, min.y, max.x, max.y)));
                 }
                 if (_hotbarRects.Count == 0) return -1;
-                // 按屏幕横向从左到右排序，对应原版 Hotbar0（第1格）..Hotbar9（第10格）
                 _hotbarRects.Sort((a, b) => a.Value.center.x.CompareTo(b.Value.center.x));
                 for (int i = 0; i < _hotbarRects.Count && i < 10; i++)
                 {
@@ -871,23 +1366,6 @@ namespace RaftPort
             }
             catch { }
             return -1;
-        }
-
-        bool IsBuildPreviewMenu()
-        {
-            try { return CanvasHelper.ActiveMenu == MenuType.BuildMenu || CanvasHelper.ActiveMenu == MenuType.PaintMenu; }
-            catch { return false; }
-        }
-
-        bool IsBuildAllowedInMenu(Btn b)
-        {
-            return b.special == 1 || b.special == 2 || b.id == "Rotate" || b.id == "Jump";
-        }
-
-        bool CanUseBtnNow(Btn b, bool menuOpen)
-        {
-            if (!menuOpen) return true;
-            return IsBuildPreviewMenu() && IsBuildAllowedInMenu(b);
         }
 
         void TryMenuRightClick(Vector2 screenPos)
@@ -910,597 +1388,270 @@ namespace RaftPort
                     if (go == null) continue;
                     UnityEngine.EventSystems.ExecuteEvents.Execute(go, ped, UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);
                     UnityEngine.EventSystems.ExecuteEvents.Execute(go, ped, UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
-                    PortLog.Info("MENU_RMB_CLICK on " + go.name + " at " + screenPos);
+                    PortLog.Info("MENU_RMB_CLICK on " + go.name);
                     return;
                 }
             }
             catch (Exception ex) { PortLog.Warn("MENU_RMB_CLICK fail " + ex.Message); }
         }
 
-        void OnHotbarEnter(Btn b)
-        {
-            if (b == _hotbarCurrent && _hotbarFinger == b.fingerId) return;
-            _hotbarCurrent = b;
-            // 快捷栏点按切格同时解除疾跑（贴近手游直觉）
-            TouchInputState.PulseId("Hotbar" + Mathf.Clamp(b.hotbarIndex, 0, 9), 0.14f);
-            if (b.hotbarIndex >= 0) TouchInputState.PulseKey(KeyCode.Alpha0 + b.hotbarIndex, 0.14f);
-            SetHotbarVisual(b);
-        }
 
-        Btn FindNearestHotbar(Vector2 p)
+        void CaptureSnapshot(Dictionary<string, LayoutEntry> dst)
         {
-            Btn best = null; float bestD = float.MaxValue;
-            foreach (var b in _allBtns)
+            dst.Clear();
+            foreach (var b in _btns)
             {
-                if (b.special != 7) continue;
-                float d = Mathf.Abs(b.rt.position.x - p.x);
-                if (d < bestD) { bestD = d; best = b; }
-            }
-            return best;
-        }
-
-        void SetHotbarVisual(Btn active)
-        {
-            foreach (var b in _allBtns)
-            {
-                if (b.special != 7) continue;
-                bool on = (b == active);
-                b.bgFill.color = on ? ColGold : ColPanel;
-                if (b.text != null) b.text.color = on ? ColDarkIcon : ColIvory;
-            }
-        }
-
-        void OnBtnPress(Btn b)
-        {
-            SetBtnVisual(b, true);
-            switch (b.special)
-            {
-                case 1: _mouseLeftHeld = true; TouchInputState.SetIdHeld("LMB", true); TouchInputState.SetKeyHeld(KeyCode.Mouse0, true); return;
-                case 2: _mouseRightHeld = true; TouchInputState.SetIdHeld("RMB", true); TouchInputState.SetKeyHeld(KeyCode.Mouse1, true); return;
-                case 10: // 通用 ESC/取消（取消建造放置、关背包/手册/菜单）
-                    TouchInputState.PulseId("Cancel", 0.14f);
-                    TouchInputState.PulseKey(KeyCode.Escape, 0.14f);
-                    return;
-                case 11: // 吸取方块（同时覆盖 BlockPick 与 Hammer MMB）
-                    TouchInputState.PulseId("BlockPick", 0.14f);
-                    TouchInputState.PulseId("MMB", 0.14f);
-                    return;
-                case 12: // 菜单右键模式：开启后下一次点击格子执行右键存取
-                    _menuRmbArmed = !_menuRmbArmed;
-                    SetBtnVisual(b, _menuRmbArmed);
-                    return;
-                case 3: // 暂停菜单开/关
-                    if (!IsMenuOpen()) { TouchInputState.PulseId("UIState"); TouchInputState.PulseKey(KeyCode.Escape); }
-                    else { TouchInputState.PulseId("Cancel"); TouchInputState.PulseKey(KeyCode.Escape); }
-                    return;
-                case 4: // 收起/展开
-                    ToggleCollapse();
-                    return;
-                case 9: // 打开自定义按键布局编辑器
-                    EnterLayoutEditor();
-                    return;
-                case 5: // 疾跑开关
-                    b.toggledOn = !b.toggledOn;
-                    TouchInputState.SetIdHeld(b.id, b.toggledOn);
-                    SetBtnVisual(b, b.toggledOn);
-                    return;
-                case 6: // 下蹲/下潜（自适应 CrouchToggle 设置）
-                    if (IsCrouchToggleSetting())
-                    {
-                        TouchInputState.PulseId("Crouch");
-                        TouchInputState.PulseKey(KeyCode.LeftControl, 0.16f);
-                    }
-                    else
-                    {
-                        TouchInputState.SetIdHeld("Crouch", true);
-                        TouchInputState.SetKeyHeld(KeyCode.LeftControl, true);
-                    }
-                    // 同时注入 Crouch 动作的键盘绑定键
-                    InjectActionKeyHeld("Crouch", true);
-                    return;
-                case 8: // 第一/第三人称切换（原版 Player.cs:140 路径）
-                    TouchInputState.PulseId("Thirdperson");
-                    return;
-            }
-            if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, true);
-            if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, true);
-        }
-
-        void OnBtnRelease(Btn b)
-        {
-            if (b.isToggle) return;
-            if (b.special == 12) { SetBtnVisual(b, _menuRmbArmed); return; }
-            SetBtnVisual(b, false);
-            switch (b.special)
-            {
-                case 1: _mouseLeftHeld = false; TouchInputState.SetIdHeld("LMB", false); TouchInputState.SetKeyHeld(KeyCode.Mouse0, false); return;
-                case 2: _mouseRightHeld = false; TouchInputState.SetIdHeld("RMB", false); TouchInputState.SetKeyHeld(KeyCode.Mouse1, false); return;
-                case 4: case 3: case 8: case 10: case 11: return;
-            }
-            if (!string.IsNullOrEmpty(b.id)) TouchInputState.SetIdHeld(b.id, false);
-            if (b.keyCode != KeyCode.None) TouchInputState.SetKeyHeld(b.keyCode, false);
-            KeyCode map = MapIdToKeyCode(b.id);
-            if (map != KeyCode.None) TouchInputState.SetKeyHeld(map, false);
-        }
-
-        void OnCrouchRelease()
-        {
-            if (!IsCrouchToggleSetting())
-            {
-                TouchInputState.SetIdHeld("Crouch", false);
-                TouchInputState.SetKeyHeld(KeyCode.LeftControl, false);
-                InjectActionKeyHeld("Crouch", false);
-            }
-        }
-
-        void InjectActionKeyHeld(string actionName, bool held)
-        {
-            var k = ResolveActionKey(actionName);
-            if (!k.HasValue) return;
-            KeyCode lk = MapUnityKeyToLegacy(k.Value);
-            if (lk != KeyCode.None) TouchInputState.SetKeyHeld(lk, held);
-        }
-
-        bool IsCrouchToggleSetting()
-        {
-            try { return ComponentManager<Settings>.Value.controls.CrouchToggle; }
-            catch { return false; }
-        }
-
-        void SetBtnVisual(Btn b, bool active)
-        {
-            Color fill = active ? ColGold : ColPanel;
-            Color fg = active ? ColDarkIcon : ColIvory;
-            b.bgFill.color = fill;
-            if (b.iconImg != null) b.iconImg.color = fg;
-            if (b.text != null) b.text.color = fg;
-        }
-
-        void ToggleCollapse()
-        {
-            foreach (var b in _allBtns)
-            {
-                if (!b.pinned) b.group.gameObject.SetActive(_hideBtn.text.text == "UI");
-            }
-            bool toExpand = _hideBtn.text.text == "UI";
-            _joyBase.gameObject.SetActive(toExpand);
-            _joyKnob.gameObject.SetActive(toExpand);
-            _joyAxis = Vector2.zero;
-            TouchInputState.MoveAxis = Vector2.zero;
-            _joyFloating = false;
-            _joyFinger = -1;
-            if (!toExpand)
-            {
-                foreach (var b in _allBtns) if (!b.pinned && !b.isToggle) { b.fingerId = -1; OnBtnRelease(b); }
-                _mouseLeftHeld = false; _mouseRightHeld = false;
-            }
-            _hideBtn.text.text = toExpand ? "HIDE" : "UI";
-            _hideBtn.text.fontSize = toExpand ? 20 : 24;
-        }
-
-        void UpdateVirtualDevices()
-        {
-            _vKeys.Clear();
-            foreach (var b in _allBtns)
-            {
-                bool active = b.special == 6 ? false : (b.isToggle ? b.toggledOn : (b.fingerId >= 0));
-                if (!active) continue;
-                string act = b.inputAction;
-                if (string.IsNullOrEmpty(act) && b.id == "Jump") act = "Jump";
-                if (string.IsNullOrEmpty(act) && b.id == "Interact") act = "Interact";
-                if (!string.IsNullOrEmpty(act))
+                dst[b.key] = new LayoutEntry
                 {
-                    var k = ResolveActionKey(act);
-                    if (k.HasValue) _vKeys.Add(k.Value);
-                }
+                    key = b.key, ax = b.anchor.x, ay = b.anchor.y,
+                    x = b.rt.anchoredPosition.x, y = b.rt.anchoredPosition.y, scale = b.scaleMul
+                };
             }
+        }
 
+        void ApplySnapshot(Dictionary<string, LayoutEntry> src)
+        {
+            foreach (var b in _btns)
+            {
+                LayoutEntry e;
+                if (!src.TryGetValue(b.key, out e)) continue;
+                ApplyEntry(b, e);
+            }
+        }
+
+        void ApplyEntry(Btn b, LayoutEntry e)
+        {
+            b.rt.anchorMin = b.anchor;
+            b.rt.anchorMax = b.anchor;
+            b.rt.anchoredPosition = new Vector2(e.x, e.y);
+            b.scaleMul = e.scale > 0.4f && e.scale < 2.5f ? e.scale : 1f;
+            b.rt.localScale = new Vector3(b.scaleMul, b.scaleMul, 1f);
+        }
+
+        void SaveLayoutToPrefs()
+        {
+            var list = new List<LayoutEntry>();
+            foreach (var b in _btns)
+            {
+                list.Add(new LayoutEntry
+                {
+                    key = b.key, ax = b.anchor.x, ay = b.anchor.y,
+                    x = b.rt.anchoredPosition.x, y = b.rt.anchoredPosition.y, scale = b.scaleMul
+                });
+            }
+            var data = new LayoutData { items = list.ToArray() };
             try
             {
-                if (_vKeyboard != null)
-                {
-                    var arr = new Key[_vKeys.Count];
-                    _vKeys.CopyTo(arr);
-                    if (!SameKeys(arr, _lastSentKeys))
-                    {
-                        InputSystem.QueueStateEvent(_vKeyboard, new KeyboardState(arr));
-                        _lastSentKeys = arr;
-                    }
-                }
+                PlayerPrefs.SetString(LayoutPrefsKey, JsonUtility.ToJson(data));
+                PlayerPrefs.Save();
             }
-            catch { }
+            catch (Exception e) { PortLog.Warn("TOUCH_LAYOUT_SAVE_FAIL " + e.Message); }
+        }
 
+        void LoadLayout()
+        {
             try
             {
-                if (_vMouse != null && (_mouseLeftHeld != _lastMouseLeft || _mouseRightHeld != _lastMouseRight))
-                {
-                    var st = new MouseState().WithButton(MouseButton.Left, _mouseLeftHeld).WithButton(MouseButton.Right, _mouseRightHeld);
-                    InputSystem.QueueStateEvent(_vMouse, st);
-                    _lastMouseLeft = _mouseLeftHeld;
-                    _lastMouseRight = _mouseRightHeld;
-                }
+                string json = PlayerPrefs.GetString(LayoutPrefsKey, "");
+                if (string.IsNullOrEmpty(json)) return;
+                var data = JsonUtility.FromJson<LayoutData>(json);
+                if (data == null || data.items == null) return;
+                var map = new Dictionary<string, LayoutEntry>();
+                foreach (var e in data.items) if (e != null && !string.IsNullOrEmpty(e.key)) map[e.key] = e;
+                ApplySnapshot(map);
             }
-            catch { }
+            catch (Exception e) { PortLog.Warn("TOUCH_LAYOUT_LOAD_FAIL " + e.Message); }
         }
 
-        static bool SameKeys(Key[] a, Key[] b)
+        void ResetToDefaultLayout()
         {
-            if (a.Length != b.Length) return false;
-            for (int i = 0; i < a.Length; i++) if (Array.IndexOf(b, a[i]) < 0) return false;
-            return true;
-        }
-
-        Key? ResolveActionKey(string actionName)
-        {
-            if (_actionKeyCache.TryGetValue(actionName, out var cached)) return cached == Key.None ? (Key?)null : cached;
-            Key found = Key.None;
-            try
+            foreach (var b in _btns)
             {
-                var pi = PlayerInput.GetPlayerByIndex(0);
-                if (pi != null && pi.actions != null)
-                {
-                    var act = pi.actions.FindAction(actionName, false);
-                    if (act != null)
-                    {
-                        foreach (var bind in act.bindings)
-                        {
-                            string p = bind.effectivePath;
-                            if (string.IsNullOrEmpty(p)) p = bind.path;
-                            if (p != null && p.IndexOf("Keyboard", StringComparison.OrdinalIgnoreCase) >= 0)
-                            {
-                                int slash = p.LastIndexOf('/');
-                                string tok = slash >= 0 ? p.Substring(slash + 1) : p;
-                                tok = tok.Trim('<', '>', ' ');
-                                if (TryParseKey(tok, out found)) break;
-                            }
-                        }
-                    }
-                }
+                b.rt.anchorMin = b.anchor;
+                b.rt.anchorMax = b.anchor;
+                b.rt.anchoredPosition = b.defaultPos;
+                b.scaleMul = 1f;
+                b.rt.localScale = Vector3.one;
             }
-            catch { }
-            _actionKeyCache[actionName] = found;
-            return found == Key.None ? (Key?)null : found;
-        }
-
-        static bool TryParseKey(string tok, out Key key)
-        {
-            if (tok.Length == 1 && char.IsDigit(tok[0]))
-            {
-                key = (tok[0] == '0') ? Key.Digit0 : (Key)((int)Key.Digit1 + (tok[0] - '1'));
-                return true;
-            }
-            if (Enum.TryParse<Key>(tok, true, out key)) return true;
-            if (Enum.TryParse<Key>("Digit" + tok, true, out key)) return true;
-            return false;
-        }
-
-        static KeyCode MapUnityKeyToLegacy(Key k)
-        {
-            if (k >= Key.Digit0 && k <= Key.Digit9) return KeyCode.Alpha0 + ((int)k - (int)Key.Digit0);
-            switch (k)
-            {
-                case Key.Space: return KeyCode.Space;
-                case Key.E: return KeyCode.E;
-                case Key.Q: return KeyCode.Q;
-                case Key.R: return KeyCode.R;
-                case Key.Tab: return KeyCode.Tab;
-                case Key.Escape: return KeyCode.Escape;
-                case Key.LeftCtrl: return KeyCode.LeftControl;
-                case Key.C: return KeyCode.C;
-            }
-            return KeyCode.None;
-        }
-
-        static KeyCode MapIdToKeyCode(string id)
-        {
-            switch (id)
-            {
-                case "Interact": return KeyCode.E;
-                case "Inventory": return KeyCode.Tab;
-                case "Jump": return KeyCode.Space;
-                case "Rotate": return KeyCode.R;
-            }
-            return KeyCode.None;
-        }
-
-        #region Custom Layout Editor & Persistence
-
-        string LayoutFilePath { get { return System.IO.Path.Combine(Application.persistentDataPath, "touch_layout.json"); } }
-
-        void MakeEditorBtn(string label, Vector2 pos, Vector2 size, int special)
-        {
-            var rimImg = MakeImgObj("EdBtnRim", _editorRoot.transform, pos, size, _roundRectSprite, ColRim, true);
-            var bgImg = MakeImgObj("Bg", rimImg.transform, Vector2.zero, size - new Vector2(3f, 3f), _roundRectSprite, ColPanel, true);
-            var go = new GameObject("Txt", typeof(RectTransform), typeof(Text));
-            var trt = go.GetComponent<RectTransform>();
-            trt.SetParent(rimImg.rectTransform, false);
-            trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
-            trt.pivot = new Vector2(0.5f, 0.5f);
-            trt.anchoredPosition = Vector2.zero;
-            trt.sizeDelta = size;
-            var t = go.GetComponent<Text>();
-            t.font = _font; t.text = label; t.fontSize = 22; t.fontStyle = FontStyle.Bold;
-            t.alignment = TextAnchor.MiddleCenter; t.color = ColIvory; t.raycastTarget = false;
-            var b = new Btn { label = label, special = special, rt = rimImg.rectTransform, bgFill = bgImg, text = t, pinned = true };
-            _editorBtns.Add(b);
-        }
-
-        readonly List<Btn> _editorBtns = new List<Btn>();
-        Text _edTitleText;
-
-        void BuildEditorUI()
-        {
-            _editorRoot = new GameObject("LayoutEditorRoot", typeof(RectTransform));
-            _editorRoot.transform.SetParent(_canvasRt, false);
-            var rootRt = _editorRoot.GetComponent<RectTransform>();
-            rootRt.anchorMin = rootRt.anchorMax = new Vector2(0, 0);
-            rootRt.anchoredPosition = Vector2.zero;
-            rootRt.sizeDelta = new Vector2(1920, 1080);
-
-            MakeImgObj("Dim", rootRt, new Vector2(960, 540), new Vector2(3000, 3000), _circleSprite, new Color(0, 0, 0, 0.35f));
-
-            // 顶栏提示
-            var top = MakeImgObj("EdTop", rootRt, new Vector2(960, 995), new Vector2(1180, 74), _roundRectSprite, ColPanel, true).rectTransform;
-            MakeImgObj("Rim", top, Vector2.zero, new Vector2(1180, 74), _roundRectSprite, ColRim, true).transform.SetAsFirstSibling();
-            var tgo = new GameObject("Txt", typeof(RectTransform), typeof(Text));
-            var trt = tgo.GetComponent<RectTransform>(); trt.SetParent(top, false);
-            trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f); trt.sizeDelta = new Vector2(1150, 70);
-            _edTitleText = tgo.GetComponent<Text>();
-            _edTitleText.font = _font; _edTitleText.fontSize = 22; _edTitleText.color = ColIvory; _edTitleText.alignment = TextAnchor.MiddleCenter; _edTitleText.raycastTarget = false;
-            _edTitleText.text = "Custom Layout: drag buttons / joystick to move, tap to select";
-
-            // 底栏按钮
-            float[] xs = { 390, 620, 850, 1080, 1310, 1540 };
-            string[] labels = { "Size -", "Size +", "Alpha -", "Alpha +", "Reset", "Save" };
-            int[] specials = { 100, 101, 102, 103, 104, 105 };
-            for (int i = 0; i < 6; i++) MakeEditorBtn(labels[i], new Vector2(xs[i], 68), new Vector2(206, 76), specials[i]);
-
-            // 选中框（细金框）
-            var selGo = new GameObject("SelFrame", typeof(RectTransform), typeof(Image));
-            _selFrame = selGo.GetComponent<RectTransform>();
-            _selFrame.SetParent(_canvasRt, false);
-            _selFrame.anchorMin = _selFrame.anchorMax = new Vector2(0, 0);
-            _selFrame.pivot = new Vector2(0.5f, 0.5f);
-            var si = selGo.GetComponent<Image>();
-            si.sprite = _ringSprite; si.color = ColGold; si.raycastTarget = false;
-            selGo.SetActive(false);
-
-            _editorRoot.SetActive(false);
+            try { PlayerPrefs.DeleteKey(LayoutPrefsKey); PlayerPrefs.Save(); } catch { }
         }
 
         public void EnterLayoutEditor()
         {
             if (_editMode) return;
             _editMode = true;
-            try
-            {
-                _savedEventSystem = UnityEngine.EventSystems.EventSystem.current;
-                if (_savedEventSystem != null) _savedEventSystem.enabled = false;
-            }
-            catch { }
-            _joyAxis = Vector2.zero; TouchInputState.MoveAxis = Vector2.zero;
-            _mouseLeftHeld = false; _mouseRightHeld = false;
-            _joyFinger = -1; _lookFinger = -1; _editDragFinger = -1;
-            foreach (var b in _allBtns)
-            {
-                b.fingerId = -1;
-                if (!b.isToggle) OnBtnRelease(b);
-                b.rt.gameObject.SetActive(true);
-                b.group.alpha = 0.95f;
-            }
-            _joyBase.gameObject.SetActive(true); _joyKnob.gameObject.SetActive(true);
-            _joyBaseGroup.alpha = 1f; _joyKnobGroup.alpha = 1f;
-            _editorRoot.SetActive(true);
-            if (_selectedBtn == null) _selectedBtn = _menuBtn;
-            UpdateSelFrame();
+            CaptureSnapshot(_preEditSnapshot);
+            _mouseLeftHeld = false;
+            _mouseRightHeld = false;
+            _lmbPulseTimer = 0f;
+            _rmbPulseTimer = 0f;
+            _joyFinger = -1;
+            _lookFinger = -1;
+            TouchInputState.ResetAllInput();
+            _selectedBtn = null;
+            if (_editorRoot != null) _editorRoot.SetActive(true);
+            PortLog.Info("TOUCH_LAYOUT_EDITOR open");
         }
 
-        void ExitLayoutEditor(bool save)
+        void ExitLayoutEditor(bool saveChanges)
         {
-            if (save) SaveLayout();
+            if (!_editMode) return;
+            if (saveChanges) SaveLayoutToPrefs();
+            else ApplySnapshot(_preEditSnapshot);
             _editMode = false;
-            try { if (_savedEventSystem != null) { _savedEventSystem.enabled = true; _savedEventSystem = null; } } catch { }
-            _editDragFinger = -1; _editDragBtn = null; _editDragJoy = false;
+            _dragBtn = null;
+            _selectedBtn = null;
+            if (_editorRoot != null) _editorRoot.SetActive(false);
+            RefreshContext();
+            PortLog.Info("TOUCH_LAYOUT_EDITOR close saved=" + saveChanges);
+        }
+
+
+        int _dragFinger = -1;
+
+        void BuildEditorUI()
+        {
+            _editorRoot = new GameObject("TouchEditorUI", typeof(RectTransform));
+            var ert = _editorRoot.GetComponent<RectTransform>();
+            ert.SetParent(_canvasRt, false);
+            ert.anchorMin = Vector2.zero;
+            ert.anchorMax = Vector2.one;
+            ert.offsetMin = ert.offsetMax = Vector2.zero;
+
+            var dimGo = new GameObject("Dim", typeof(RectTransform), typeof(Image));
+            var drt = dimGo.GetComponent<RectTransform>();
+            drt.SetParent(ert, false);
+            drt.anchorMin = Vector2.zero;
+            drt.anchorMax = Vector2.one;
+            drt.offsetMin = drt.offsetMax = Vector2.zero;
+            var dimg = dimGo.GetComponent<Image>();
+            dimg.sprite = _roundRectSprite;
+            dimg.color = new Color(0f, 0f, 0f, 0.30f);
+            dimg.raycastTarget = false;
+            // 层级：Dim(0) < PlayUI(1) < TouchEditorUI(2)，游戏按钮永远画在半透明遮罩之上
+            drt.SetParent(_canvasRt, false);
+            drt.SetAsFirstSibling();
+
+            MakeTextHint(ert);
+
+            MakeEditorPanelBtn(ert, "save", "保存布局", new Vector2(-330f, 92f), new Vector2(150f, 70f), true);
+            MakeEditorPanelBtn(ert, "cancel", "取消", new Vector2(-160f, 92f), new Vector2(130f, 70f), false);
+            MakeEditorPanelBtn(ert, "reset", "恢复默认", new Vector2(10f, 92f), new Vector2(150f, 70f), false);
+            MakeEditorPanelBtn(ert, "bigger", "放大", new Vector2(180f, 92f), new Vector2(130f, 70f), false);
+            MakeEditorPanelBtn(ert, "smaller", "缩小", new Vector2(350f, 92f), new Vector2(130f, 70f), false);
+
             _editorRoot.SetActive(false);
-            _selFrame.gameObject.SetActive(false);
-            // 恢复折叠状态可见性
-            ToggleCollapse(); ToggleCollapse();
         }
 
-        void UpdateSelFrame()
+        void MakeTextHint(Transform parent)
         {
-            if (_selectedBtn == null || _editDragJoy) { _selFrame.gameObject.SetActive(false); return; }
-            if (_selectedBtn == _menuBtn || _selectedBtn.group.gameObject.activeSelf)
+            Text hint = MakeText(parent, Vector2.zero, new Vector2(1200f, 46f), "拖动按钮摆位置 · 选中后可放大缩小 · 摆好点【保存布局】", 25);
+            var hrt = hint.rectTransform;
+            hrt.anchorMin = hrt.anchorMax = new Vector2(0.5f, 1f);
+            hrt.anchoredPosition = new Vector2(0f, -30f);
+        }
+
+        void MakeEditorPanelBtn(Transform parent, string action, string label, Vector2 pos, Vector2 size, bool gold)
+        {
+            Vector2 aBC = new Vector2(0.5f, 0f);
+            var go = new GameObject("Ed_" + action, typeof(RectTransform), typeof(Image));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = rt.anchorMax = aBC;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            var img = go.GetComponent<Image>();
+            img.sprite = _roundRectSprite;
+            img.type = Image.Type.Sliced;
+            img.color = gold ? ColPressed : ColPanel;
+            img.raycastTarget = false;
+            Text t = MakeText(rt, Vector2.zero, size, label, 25);
+            if (gold) t.color = ColDark;
+            _editorBtns.Add(new EditorBtn { action = action, rt = rt, bg = img, text = t });
+        }
+
+        void HandleEditorInput()
+        {
+            foreach (var b in _btns)
             {
-                _selFrame.gameObject.SetActive(true);
-                Vector3[] c = new Vector3[4];
-                _selectedBtn.rt.GetWorldCorners(c);
-                Vector3 center = (_selectedBtn.rt.position);
-                _selFrame.position = center;
-                float w = (c[2].x - c[0].x) + 14f;
-                float h = (c[2].y - c[0].y) + 14f;
-                _selFrame.sizeDelta = new Vector2(w / _canvasRt.localScale.x, h / _canvasRt.localScale.y);
+                b.rimImg.color = (b == _selectedBtn) ? ColPressed : (b.accent ? ColAccentRim : ColRim);
+                b.rt.localScale = Vector3.one * b.scaleMul;
             }
-        }
 
-        void HandleEditorUpdate()
-        {
+            bool dragAlive = false;
             for (int i = 0; i < Input.touchCount; i++)
             {
                 Touch t = Input.GetTouch(i);
                 Vector2 p = t.position;
-                if (t.phase == TouchPhase.Began && _editDragFinger < 0)
-                {
-                    // 先判底栏编辑器按钮
-                    bool hitEdBtn = false;
-                    foreach (var eb in _editorBtns)
-                    {
-                        if (HitRect(eb, p, 1.02f))
-                        {
-                            eb.fingerId = t.fingerId;
-                            OnEditorBtn(eb.special);
-                            hitEdBtn = true;
-                            break;
-                        }
-                    }
-                    if (hitEdBtn) continue;
-
-                    // 再判摇杆底座（拖动摇杆默认锚点）
-                    Vector2 joyCenter = new Vector2(_joyBase.position.x, _joyBase.position.y);
-                    if (Vector2.Distance(p, joyCenter) < (100f * (_canvasRt.localScale.x)))
-                    {
-                        _editDragFinger = t.fingerId; _editDragJoy = true; _editLastPos = p;
-                        _selectedBtn = null; _selFrame.gameObject.SetActive(false);
-                        continue;
-                    }
-
-                    // 选中并拖动按钮
-                    Btn hit = null;
-                    foreach (var b in _allBtns)
-                    {
-                        if (b == _hideBtn) continue;
-                        if (HitRect(b, p, 1.08f)) hit = b;
-                    }
-                    if (hit != null)
-                    {
-                        _selectedBtn = hit;
-                        _editDragFinger = t.fingerId; _editDragBtn = hit; _editDragJoy = false; _editLastPos = p;
-                        UpdateSelFrame();
-                    }
-                }
-                else if (t.fingerId == _editDragFinger)
+                if (_dragBtn != null && t.fingerId == _dragFinger)
                 {
                     if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
                     {
-                        _editDragFinger = -1; _editDragBtn = null; _editDragJoy = false;
+                        _dragBtn = null;
+                        _dragFinger = -1;
                     }
                     else
                     {
-                        Vector2 dScreen = p - _editLastPos;
-                        _editLastPos = p;
-                        Vector2 dLocal = new Vector2(dScreen.x / _canvasRt.localScale.x, dScreen.y / _canvasRt.localScale.y);
-                        if (_editDragJoy)
-                        {
-                            _joyAnchor.anchoredPosition += dLocal;
-                            _joyBase.position = _joyAnchor.position;
-                            _joyKnob.position = _joyAnchor.position;
-                        }
-                        else if (_editDragBtn != null)
-                        {
-                            _editDragBtn.basePos += dLocal;
-                            _editDragBtn.rt.anchoredPosition = _editDragBtn.basePos;
-                            UpdateSelFrame();
-                        }
+                        dragAlive = true;
+                        Vector2 delta = (p - _dragLastScreen) / Mathf.Max(0.2f, _canvas.scaleFactor);
+                        _dragLastScreen = p;
+                        _dragBtn.rt.anchoredPosition += delta;
                     }
                 }
-            }
 
-            // 编辑态按钮手指抬起清理
-            foreach (var eb in _editorBtns) if (eb.fingerId >= 0 && eb.fingerId != _editDragFinger) eb.fingerId = -1;
-            if (_selectedBtn != null) UpdateSelFrame();
-        }
-
-        void OnEditorBtn(int special)
-        {
-            switch (special)
-            {
-                case 100: if (_selectedBtn != null) { _selectedBtn.scaleMul = Mathf.Clamp(_selectedBtn.scaleMul - 0.08f, 0.6f, 1.8f); } break;
-                case 101: if (_selectedBtn != null) { _selectedBtn.scaleMul = Mathf.Clamp(_selectedBtn.scaleMul + 0.08f, 0.6f, 1.8f); } break;
-                case 102: if (_selectedBtn != null) { _selectedBtn.userAlpha = Mathf.Clamp(_selectedBtn.userAlpha - 0.1f, 0.25f, 1f); _selectedBtn.group.alpha = _selectedBtn.userAlpha; } break;
-                case 103: if (_selectedBtn != null) { _selectedBtn.userAlpha = Mathf.Clamp(_selectedBtn.userAlpha + 0.1f, 0.25f, 1f); _selectedBtn.group.alpha = _selectedBtn.userAlpha; } break;
-                case 104: ResetLayoutToDefault(); break;
-                case 105: ExitLayoutEditor(true); break;
-            }
-            UpdateSelFrame();
-        }
-
-        void ResetLayoutToDefault()
-        {
-            try { if (System.IO.File.Exists(LayoutFilePath)) System.IO.File.Delete(LayoutFilePath); } catch { }
-            // 恢复初始默认位置：重建一次默认坐标表（从 build 时的常量重新赋）
-            BuildDefaultPositionTable();
-            foreach (var b in _allBtns)
-            {
-                b.scaleMul = 1f; b.userAlpha = 1f; b.group.alpha = 0.95f;
-                b.rt.anchoredPosition = b.basePos;
-            }
-            _joyAnchor.anchoredPosition = new Vector2(210, 210);
-            _joyBase.position = _joyAnchor.position; _joyKnob.position = _joyAnchor.position;
-        }
-
-        void BuildDefaultPositionTable()
-        {
-            var defs = DefaultPositions();
-            foreach (var kv in defs) foreach (var b in _allBtns) if (b.saveKey == kv.Key) b.basePos = kv.Value;
-        }
-
-        Dictionary<string, Vector2> DefaultPositions()
-        {
-            // 与 BuildLayout 初始顺序严格对应的默认位置
-            Vector2[] arr = {
-                new Vector2(1770,200), new Vector2(1765,408), new Vector2(1558,180), new Vector2(1565,345),
-                new Vector2(1060,612), new Vector2(1162,612), new Vector2(1264,612), new Vector2(1366,612), new Vector2(1468,612), new Vector2(1570,612),
-                new Vector2(98,1022), new Vector2(200,1022), new Vector2(1630,1020), new Vector2(1838,1022),
-                new Vector2(1111,712), new Vector2(1213,712), new Vector2(1315,712), new Vector2(1417,712), new Vector2(1519,712),
-                new Vector2(1745,1022), new Vector2(285,1022)
-            };
-            var d = new Dictionary<string, Vector2>();
-            for (int i = 0; i < arr.Length && i < _allBtns.Count; i++) d[_allBtns[i].saveKey] = arr[i];
-            return d;
-        }
-
-        void SaveLayout()
-        {
-            try
-            {
-                var list = new List<LayoutItem>();
-                foreach (var b in _allBtns)
+                if (t.phase == TouchPhase.Began)
                 {
-                    list.Add(new LayoutItem { key = b.saveKey, x = b.basePos.x, y = b.basePos.y, scale = b.scaleMul, alpha = b.userAlpha });
-                }
-                var f = new LayoutFile { items = list.ToArray(), joyX = _joyAnchor.anchoredPosition.x, joyY = _joyAnchor.anchoredPosition.y };
-                System.IO.File.WriteAllText(LayoutFilePath, JsonUtility.ToJson(f));
-                PortLog.Info("TOUCH_LAYOUT saved");
-            }
-            catch (Exception e) { PortLog.Warn("TOUCH_LAYOUT save fail " + e.Message); }
-        }
-
-        void LoadSavedLayout()
-        {
-            try
-            {
-                if (!System.IO.File.Exists(LayoutFilePath)) return;
-                string json = System.IO.File.ReadAllText(LayoutFilePath);
-                var f = JsonUtility.FromJson<LayoutFile>(json);
-                if (f == null || f.items == null) return;
-                foreach (var item in f.items)
-                {
-                    foreach (var b in _allBtns)
+                    bool hitEd = false;
+                    foreach (var eb in _editorBtns)
                     {
-                        if (b.saveKey == item.key)
+                        if (HitRect(eb.rt, p, 1.06f))
                         {
-                            b.basePos = new Vector2(item.x, item.y);
-                            b.scaleMul = item.scale <= 0.1f ? 1f : item.scale;
-                            b.userAlpha = item.alpha <= 0.05f ? 1f : item.alpha;
-                            b.rt.anchoredPosition = b.basePos;
+                            RunEditorAction(eb.action);
+                            hitEd = true;
+                            break;
+                        }
+                    }
+                    if (hitEd || _editMode == false) continue;
+
+                    foreach (var b in _btns)
+                    {
+                        if (b.isShown && HitRect(b.rt, p, 1.04f))
+                        {
+                            _dragBtn = b;
+                            _dragFinger = t.fingerId;
+                            _dragLastScreen = p;
+                            _selectedBtn = b;
                             break;
                         }
                     }
                 }
-                if (f.joyX > 0 && f.joyY > 0) _joyAnchor.anchoredPosition = new Vector2(f.joyX, f.joyY);
-                PortLog.Info("TOUCH_LAYOUT loaded items=" + f.items.Length);
             }
-            catch (Exception e) { PortLog.Warn("TOUCH_LAYOUT load fail " + e.Message); }
+            if (!dragAlive && Input.touchCount == 0) { _dragBtn = null; _dragFinger = -1; }
         }
 
-        #endregion
-
-        void OnDestroy()
+        void RunEditorAction(string action)
         {
-            Instance = null;
-            try { Input.simulateMouseWithTouches = true; } catch { }
-            try { if (_vKeyboard != null) InputSystem.RemoveDevice(_vKeyboard); } catch { }
-            try { if (_vMouse != null) InputSystem.RemoveDevice(_vMouse); } catch { }
+            switch (action)
+            {
+                case "save": ExitLayoutEditor(true); break;
+                case "cancel": ExitLayoutEditor(false); break;
+                case "reset": ResetToDefaultLayout(); break;
+                case "bigger":
+                    if (_selectedBtn != null)
+                    {
+                        _selectedBtn.scaleMul = Mathf.Clamp(_selectedBtn.scaleMul * 1.1f, 0.6f, 2.0f);
+                        _selectedBtn.rt.localScale = Vector3.one * _selectedBtn.scaleMul;
+                    }
+                    break;
+                case "smaller":
+                    if (_selectedBtn != null)
+                    {
+                        _selectedBtn.scaleMul = Mathf.Clamp(_selectedBtn.scaleMul * 0.9f, 0.6f, 2.0f);
+                        _selectedBtn.rt.localScale = Vector3.one * _selectedBtn.scaleMul;
+                    }
+                    break;
+            }
         }
     }
 }

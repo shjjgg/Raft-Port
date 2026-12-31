@@ -1,5 +1,7 @@
-Shader "Graphy/Graph Standard" {
-	Properties {
+Shader "Graphy/Graph Standard"
+{
+    Properties
+{
 		[PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
 		_Color ("Tint", Vector) = (1,1,1,1)
 		[MaterialToggle] PixelSnap ("Pixel snap", Float) = 0
@@ -9,50 +11,683 @@ Shader "Graphy/Graph Standard" {
 		_GoodThreshold ("Good Threshold", Float) = 0.5
 		_CautionThreshold ("Caution Threshold", Float) = 0.25
 	}
-	SubShader {
-		Tags { "RenderType"="Transparent" "CanUseSpriteAtlas"="true" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" }
-		LOD 100
-		CGINCLUDE
-			#include "UnityCG.cginc"
-			float4 colOf(float4x4 m, int c) { return float4(m[0][c], m[1][c], m[2][c], m[3][c]); }
-
-float4 _bitand(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; return asfloat(((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1))); }
-float4 _bitor(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; uint4 m=((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1)); return asfloat((ua^ub)+m); }
-float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
-float4 _bitnot(float4 a){ return asfloat(asuint(a) ^ 0xFFFFFFFFu); }
-int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
-float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
-float4 _cmplt(float4 a, float4 b){ return float4((a.x<b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpge(float4 a, float4 b){ return float4((a.x>=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpgt(float4 a, float4 b){ return float4((a.x>b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmple(float4 a, float4 b){ return float4((a.x<=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpeq(float4 a, float4 b){ return float4((a.x==b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y==b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z==b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w==b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpne(float4 a, float4 b){ return float4((a.x!=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y!=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z!=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w!=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x<y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y<y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z<y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w<y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x>=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y>=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z>=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w>=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x==y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y==y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z==y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w==y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x!=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y!=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z!=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w!=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _frc(float4 a){ return frac(a); }
-float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
-
-		ENDCG
-		Pass {
+    SubShader
+    {
+        Tags { "CanUseSpriteAtlas" = "true" "IGNOREPROJECTOR" = "true" "PreviewType" = "Plane" "QUEUE" = "Transparent" "RenderType" = "Transparent" }
+        LOD 200
+        Pass
+        {
 			Cull Off
-			ZTest Always
 			ZWrite Off
-			Lighting Off
+			ZTest Always
 			Blend One OneMinusSrcAlpha
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#include "UnityCG.cginc"
-			sampler2D _MainTex;
-			struct a2v { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
-			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
-			v2f vert(a2v v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; return o; }
-			float4 frag(v2f i) : SV_Target { return tex2D(_MainTex, i.uv); }
-			ENDCG
-		}
-	}
-	Fallback Off
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float4 color : COLOR;
+	float2 texcoord : TEXCOORD;
+};
+
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float4 color : COLOR;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _MainTex;
+
+SamplerState sampler__MainTex;
+
+float4 _Color;
+float4x4 unity_ObjectToWorld;
+float4 glstate_lightmodel_ambient;
+float4 unity_AmbientSky;
+float4 unity_AmbientEquator;
+float4 unity_AmbientGround;
+float4 unity_IndirectSpecColor;
+float4x4 glstate_matrix_projection;
+float4x4 unity_MatrixV;
+float4x4 unity_MatrixInvV;
+float4x4 unity_MatrixVP;
+float4 _GoodColor;
+float4 _CautionColor;
+float4 _CriticalColor;
+float4 _GoodThreshold;
+float4 _CautionThreshold;
+float4 Average;
+float4 GraphValues[512];
+float4 GraphValues_Length;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = _Color;
+
+float4 cb1[4];
+cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb2[21];
+cb2[0] = glstate_lightmodel_ambient;
+cb2[1] = unity_AmbientSky;
+cb2[2] = unity_AmbientEquator;
+cb2[3] = unity_AmbientGround;
+cb2[4] = unity_IndirectSpecColor;
+cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
+	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
+	o.color = i.color * cb0[2];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[520];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[4] = _GoodColor;
+cb0[5] = _CautionColor;
+cb0[6] = _CriticalColor;
+cb0[7] = float4(_GoodThreshold.x, _CautionThreshold.x, Average.x, 0.0);
+cb0[8] = float4(GraphValues[0].x, GraphValues[0].y, GraphValues[0].z, GraphValues[0].w);
+cb0[9] = float4(GraphValues[1].x, GraphValues[1].y, GraphValues[1].z, GraphValues[1].w);
+cb0[10] = float4(GraphValues[2].x, GraphValues[2].y, GraphValues[2].z, GraphValues[2].w);
+cb0[11] = float4(GraphValues[3].x, GraphValues[3].y, GraphValues[3].z, GraphValues[3].w);
+cb0[12] = float4(GraphValues[4].x, GraphValues[4].y, GraphValues[4].z, GraphValues[4].w);
+cb0[13] = float4(GraphValues[5].x, GraphValues[5].y, GraphValues[5].z, GraphValues[5].w);
+cb0[14] = float4(GraphValues[6].x, GraphValues[6].y, GraphValues[6].z, GraphValues[6].w);
+cb0[15] = float4(GraphValues[7].x, GraphValues[7].y, GraphValues[7].z, GraphValues[7].w);
+cb0[16] = float4(GraphValues[8].x, GraphValues[8].y, GraphValues[8].z, GraphValues[8].w);
+cb0[17] = float4(GraphValues[9].x, GraphValues[9].y, GraphValues[9].z, GraphValues[9].w);
+cb0[18] = float4(GraphValues[10].x, GraphValues[10].y, GraphValues[10].z, GraphValues[10].w);
+cb0[19] = float4(GraphValues[11].x, GraphValues[11].y, GraphValues[11].z, GraphValues[11].w);
+cb0[20] = float4(GraphValues[12].x, GraphValues[12].y, GraphValues[12].z, GraphValues[12].w);
+cb0[21] = float4(GraphValues[13].x, GraphValues[13].y, GraphValues[13].z, GraphValues[13].w);
+cb0[22] = float4(GraphValues[14].x, GraphValues[14].y, GraphValues[14].z, GraphValues[14].w);
+cb0[23] = float4(GraphValues[15].x, GraphValues[15].y, GraphValues[15].z, GraphValues[15].w);
+cb0[24] = float4(GraphValues[16].x, GraphValues[16].y, GraphValues[16].z, GraphValues[16].w);
+cb0[25] = float4(GraphValues[17].x, GraphValues[17].y, GraphValues[17].z, GraphValues[17].w);
+cb0[26] = float4(GraphValues[18].x, GraphValues[18].y, GraphValues[18].z, GraphValues[18].w);
+cb0[27] = float4(GraphValues[19].x, GraphValues[19].y, GraphValues[19].z, GraphValues[19].w);
+cb0[28] = float4(GraphValues[20].x, GraphValues[20].y, GraphValues[20].z, GraphValues[20].w);
+cb0[29] = float4(GraphValues[21].x, GraphValues[21].y, GraphValues[21].z, GraphValues[21].w);
+cb0[30] = float4(GraphValues[22].x, GraphValues[22].y, GraphValues[22].z, GraphValues[22].w);
+cb0[31] = float4(GraphValues[23].x, GraphValues[23].y, GraphValues[23].z, GraphValues[23].w);
+cb0[32] = float4(GraphValues[24].x, GraphValues[24].y, GraphValues[24].z, GraphValues[24].w);
+cb0[33] = float4(GraphValues[25].x, GraphValues[25].y, GraphValues[25].z, GraphValues[25].w);
+cb0[34] = float4(GraphValues[26].x, GraphValues[26].y, GraphValues[26].z, GraphValues[26].w);
+cb0[35] = float4(GraphValues[27].x, GraphValues[27].y, GraphValues[27].z, GraphValues[27].w);
+cb0[36] = float4(GraphValues[28].x, GraphValues[28].y, GraphValues[28].z, GraphValues[28].w);
+cb0[37] = float4(GraphValues[29].x, GraphValues[29].y, GraphValues[29].z, GraphValues[29].w);
+cb0[38] = float4(GraphValues[30].x, GraphValues[30].y, GraphValues[30].z, GraphValues[30].w);
+cb0[39] = float4(GraphValues[31].x, GraphValues[31].y, GraphValues[31].z, GraphValues[31].w);
+cb0[40] = float4(GraphValues[32].x, GraphValues[32].y, GraphValues[32].z, GraphValues[32].w);
+cb0[41] = float4(GraphValues[33].x, GraphValues[33].y, GraphValues[33].z, GraphValues[33].w);
+cb0[42] = float4(GraphValues[34].x, GraphValues[34].y, GraphValues[34].z, GraphValues[34].w);
+cb0[43] = float4(GraphValues[35].x, GraphValues[35].y, GraphValues[35].z, GraphValues[35].w);
+cb0[44] = float4(GraphValues[36].x, GraphValues[36].y, GraphValues[36].z, GraphValues[36].w);
+cb0[45] = float4(GraphValues[37].x, GraphValues[37].y, GraphValues[37].z, GraphValues[37].w);
+cb0[46] = float4(GraphValues[38].x, GraphValues[38].y, GraphValues[38].z, GraphValues[38].w);
+cb0[47] = float4(GraphValues[39].x, GraphValues[39].y, GraphValues[39].z, GraphValues[39].w);
+cb0[48] = float4(GraphValues[40].x, GraphValues[40].y, GraphValues[40].z, GraphValues[40].w);
+cb0[49] = float4(GraphValues[41].x, GraphValues[41].y, GraphValues[41].z, GraphValues[41].w);
+cb0[50] = float4(GraphValues[42].x, GraphValues[42].y, GraphValues[42].z, GraphValues[42].w);
+cb0[51] = float4(GraphValues[43].x, GraphValues[43].y, GraphValues[43].z, GraphValues[43].w);
+cb0[52] = float4(GraphValues[44].x, GraphValues[44].y, GraphValues[44].z, GraphValues[44].w);
+cb0[53] = float4(GraphValues[45].x, GraphValues[45].y, GraphValues[45].z, GraphValues[45].w);
+cb0[54] = float4(GraphValues[46].x, GraphValues[46].y, GraphValues[46].z, GraphValues[46].w);
+cb0[55] = float4(GraphValues[47].x, GraphValues[47].y, GraphValues[47].z, GraphValues[47].w);
+cb0[56] = float4(GraphValues[48].x, GraphValues[48].y, GraphValues[48].z, GraphValues[48].w);
+cb0[57] = float4(GraphValues[49].x, GraphValues[49].y, GraphValues[49].z, GraphValues[49].w);
+cb0[58] = float4(GraphValues[50].x, GraphValues[50].y, GraphValues[50].z, GraphValues[50].w);
+cb0[59] = float4(GraphValues[51].x, GraphValues[51].y, GraphValues[51].z, GraphValues[51].w);
+cb0[60] = float4(GraphValues[52].x, GraphValues[52].y, GraphValues[52].z, GraphValues[52].w);
+cb0[61] = float4(GraphValues[53].x, GraphValues[53].y, GraphValues[53].z, GraphValues[53].w);
+cb0[62] = float4(GraphValues[54].x, GraphValues[54].y, GraphValues[54].z, GraphValues[54].w);
+cb0[63] = float4(GraphValues[55].x, GraphValues[55].y, GraphValues[55].z, GraphValues[55].w);
+cb0[64] = float4(GraphValues[56].x, GraphValues[56].y, GraphValues[56].z, GraphValues[56].w);
+cb0[65] = float4(GraphValues[57].x, GraphValues[57].y, GraphValues[57].z, GraphValues[57].w);
+cb0[66] = float4(GraphValues[58].x, GraphValues[58].y, GraphValues[58].z, GraphValues[58].w);
+cb0[67] = float4(GraphValues[59].x, GraphValues[59].y, GraphValues[59].z, GraphValues[59].w);
+cb0[68] = float4(GraphValues[60].x, GraphValues[60].y, GraphValues[60].z, GraphValues[60].w);
+cb0[69] = float4(GraphValues[61].x, GraphValues[61].y, GraphValues[61].z, GraphValues[61].w);
+cb0[70] = float4(GraphValues[62].x, GraphValues[62].y, GraphValues[62].z, GraphValues[62].w);
+cb0[71] = float4(GraphValues[63].x, GraphValues[63].y, GraphValues[63].z, GraphValues[63].w);
+cb0[72] = float4(GraphValues[64].x, GraphValues[64].y, GraphValues[64].z, GraphValues[64].w);
+cb0[73] = float4(GraphValues[65].x, GraphValues[65].y, GraphValues[65].z, GraphValues[65].w);
+cb0[74] = float4(GraphValues[66].x, GraphValues[66].y, GraphValues[66].z, GraphValues[66].w);
+cb0[75] = float4(GraphValues[67].x, GraphValues[67].y, GraphValues[67].z, GraphValues[67].w);
+cb0[76] = float4(GraphValues[68].x, GraphValues[68].y, GraphValues[68].z, GraphValues[68].w);
+cb0[77] = float4(GraphValues[69].x, GraphValues[69].y, GraphValues[69].z, GraphValues[69].w);
+cb0[78] = float4(GraphValues[70].x, GraphValues[70].y, GraphValues[70].z, GraphValues[70].w);
+cb0[79] = float4(GraphValues[71].x, GraphValues[71].y, GraphValues[71].z, GraphValues[71].w);
+cb0[80] = float4(GraphValues[72].x, GraphValues[72].y, GraphValues[72].z, GraphValues[72].w);
+cb0[81] = float4(GraphValues[73].x, GraphValues[73].y, GraphValues[73].z, GraphValues[73].w);
+cb0[82] = float4(GraphValues[74].x, GraphValues[74].y, GraphValues[74].z, GraphValues[74].w);
+cb0[83] = float4(GraphValues[75].x, GraphValues[75].y, GraphValues[75].z, GraphValues[75].w);
+cb0[84] = float4(GraphValues[76].x, GraphValues[76].y, GraphValues[76].z, GraphValues[76].w);
+cb0[85] = float4(GraphValues[77].x, GraphValues[77].y, GraphValues[77].z, GraphValues[77].w);
+cb0[86] = float4(GraphValues[78].x, GraphValues[78].y, GraphValues[78].z, GraphValues[78].w);
+cb0[87] = float4(GraphValues[79].x, GraphValues[79].y, GraphValues[79].z, GraphValues[79].w);
+cb0[88] = float4(GraphValues[80].x, GraphValues[80].y, GraphValues[80].z, GraphValues[80].w);
+cb0[89] = float4(GraphValues[81].x, GraphValues[81].y, GraphValues[81].z, GraphValues[81].w);
+cb0[90] = float4(GraphValues[82].x, GraphValues[82].y, GraphValues[82].z, GraphValues[82].w);
+cb0[91] = float4(GraphValues[83].x, GraphValues[83].y, GraphValues[83].z, GraphValues[83].w);
+cb0[92] = float4(GraphValues[84].x, GraphValues[84].y, GraphValues[84].z, GraphValues[84].w);
+cb0[93] = float4(GraphValues[85].x, GraphValues[85].y, GraphValues[85].z, GraphValues[85].w);
+cb0[94] = float4(GraphValues[86].x, GraphValues[86].y, GraphValues[86].z, GraphValues[86].w);
+cb0[95] = float4(GraphValues[87].x, GraphValues[87].y, GraphValues[87].z, GraphValues[87].w);
+cb0[96] = float4(GraphValues[88].x, GraphValues[88].y, GraphValues[88].z, GraphValues[88].w);
+cb0[97] = float4(GraphValues[89].x, GraphValues[89].y, GraphValues[89].z, GraphValues[89].w);
+cb0[98] = float4(GraphValues[90].x, GraphValues[90].y, GraphValues[90].z, GraphValues[90].w);
+cb0[99] = float4(GraphValues[91].x, GraphValues[91].y, GraphValues[91].z, GraphValues[91].w);
+cb0[100] = float4(GraphValues[92].x, GraphValues[92].y, GraphValues[92].z, GraphValues[92].w);
+cb0[101] = float4(GraphValues[93].x, GraphValues[93].y, GraphValues[93].z, GraphValues[93].w);
+cb0[102] = float4(GraphValues[94].x, GraphValues[94].y, GraphValues[94].z, GraphValues[94].w);
+cb0[103] = float4(GraphValues[95].x, GraphValues[95].y, GraphValues[95].z, GraphValues[95].w);
+cb0[104] = float4(GraphValues[96].x, GraphValues[96].y, GraphValues[96].z, GraphValues[96].w);
+cb0[105] = float4(GraphValues[97].x, GraphValues[97].y, GraphValues[97].z, GraphValues[97].w);
+cb0[106] = float4(GraphValues[98].x, GraphValues[98].y, GraphValues[98].z, GraphValues[98].w);
+cb0[107] = float4(GraphValues[99].x, GraphValues[99].y, GraphValues[99].z, GraphValues[99].w);
+cb0[108] = float4(GraphValues[100].x, GraphValues[100].y, GraphValues[100].z, GraphValues[100].w);
+cb0[109] = float4(GraphValues[101].x, GraphValues[101].y, GraphValues[101].z, GraphValues[101].w);
+cb0[110] = float4(GraphValues[102].x, GraphValues[102].y, GraphValues[102].z, GraphValues[102].w);
+cb0[111] = float4(GraphValues[103].x, GraphValues[103].y, GraphValues[103].z, GraphValues[103].w);
+cb0[112] = float4(GraphValues[104].x, GraphValues[104].y, GraphValues[104].z, GraphValues[104].w);
+cb0[113] = float4(GraphValues[105].x, GraphValues[105].y, GraphValues[105].z, GraphValues[105].w);
+cb0[114] = float4(GraphValues[106].x, GraphValues[106].y, GraphValues[106].z, GraphValues[106].w);
+cb0[115] = float4(GraphValues[107].x, GraphValues[107].y, GraphValues[107].z, GraphValues[107].w);
+cb0[116] = float4(GraphValues[108].x, GraphValues[108].y, GraphValues[108].z, GraphValues[108].w);
+cb0[117] = float4(GraphValues[109].x, GraphValues[109].y, GraphValues[109].z, GraphValues[109].w);
+cb0[118] = float4(GraphValues[110].x, GraphValues[110].y, GraphValues[110].z, GraphValues[110].w);
+cb0[119] = float4(GraphValues[111].x, GraphValues[111].y, GraphValues[111].z, GraphValues[111].w);
+cb0[120] = float4(GraphValues[112].x, GraphValues[112].y, GraphValues[112].z, GraphValues[112].w);
+cb0[121] = float4(GraphValues[113].x, GraphValues[113].y, GraphValues[113].z, GraphValues[113].w);
+cb0[122] = float4(GraphValues[114].x, GraphValues[114].y, GraphValues[114].z, GraphValues[114].w);
+cb0[123] = float4(GraphValues[115].x, GraphValues[115].y, GraphValues[115].z, GraphValues[115].w);
+cb0[124] = float4(GraphValues[116].x, GraphValues[116].y, GraphValues[116].z, GraphValues[116].w);
+cb0[125] = float4(GraphValues[117].x, GraphValues[117].y, GraphValues[117].z, GraphValues[117].w);
+cb0[126] = float4(GraphValues[118].x, GraphValues[118].y, GraphValues[118].z, GraphValues[118].w);
+cb0[127] = float4(GraphValues[119].x, GraphValues[119].y, GraphValues[119].z, GraphValues[119].w);
+cb0[128] = float4(GraphValues[120].x, GraphValues[120].y, GraphValues[120].z, GraphValues[120].w);
+cb0[129] = float4(GraphValues[121].x, GraphValues[121].y, GraphValues[121].z, GraphValues[121].w);
+cb0[130] = float4(GraphValues[122].x, GraphValues[122].y, GraphValues[122].z, GraphValues[122].w);
+cb0[131] = float4(GraphValues[123].x, GraphValues[123].y, GraphValues[123].z, GraphValues[123].w);
+cb0[132] = float4(GraphValues[124].x, GraphValues[124].y, GraphValues[124].z, GraphValues[124].w);
+cb0[133] = float4(GraphValues[125].x, GraphValues[125].y, GraphValues[125].z, GraphValues[125].w);
+cb0[134] = float4(GraphValues[126].x, GraphValues[126].y, GraphValues[126].z, GraphValues[126].w);
+cb0[135] = float4(GraphValues[127].x, GraphValues[127].y, GraphValues[127].z, GraphValues[127].w);
+cb0[136] = float4(GraphValues[128].x, GraphValues[128].y, GraphValues[128].z, GraphValues[128].w);
+cb0[137] = float4(GraphValues[129].x, GraphValues[129].y, GraphValues[129].z, GraphValues[129].w);
+cb0[138] = float4(GraphValues[130].x, GraphValues[130].y, GraphValues[130].z, GraphValues[130].w);
+cb0[139] = float4(GraphValues[131].x, GraphValues[131].y, GraphValues[131].z, GraphValues[131].w);
+cb0[140] = float4(GraphValues[132].x, GraphValues[132].y, GraphValues[132].z, GraphValues[132].w);
+cb0[141] = float4(GraphValues[133].x, GraphValues[133].y, GraphValues[133].z, GraphValues[133].w);
+cb0[142] = float4(GraphValues[134].x, GraphValues[134].y, GraphValues[134].z, GraphValues[134].w);
+cb0[143] = float4(GraphValues[135].x, GraphValues[135].y, GraphValues[135].z, GraphValues[135].w);
+cb0[144] = float4(GraphValues[136].x, GraphValues[136].y, GraphValues[136].z, GraphValues[136].w);
+cb0[145] = float4(GraphValues[137].x, GraphValues[137].y, GraphValues[137].z, GraphValues[137].w);
+cb0[146] = float4(GraphValues[138].x, GraphValues[138].y, GraphValues[138].z, GraphValues[138].w);
+cb0[147] = float4(GraphValues[139].x, GraphValues[139].y, GraphValues[139].z, GraphValues[139].w);
+cb0[148] = float4(GraphValues[140].x, GraphValues[140].y, GraphValues[140].z, GraphValues[140].w);
+cb0[149] = float4(GraphValues[141].x, GraphValues[141].y, GraphValues[141].z, GraphValues[141].w);
+cb0[150] = float4(GraphValues[142].x, GraphValues[142].y, GraphValues[142].z, GraphValues[142].w);
+cb0[151] = float4(GraphValues[143].x, GraphValues[143].y, GraphValues[143].z, GraphValues[143].w);
+cb0[152] = float4(GraphValues[144].x, GraphValues[144].y, GraphValues[144].z, GraphValues[144].w);
+cb0[153] = float4(GraphValues[145].x, GraphValues[145].y, GraphValues[145].z, GraphValues[145].w);
+cb0[154] = float4(GraphValues[146].x, GraphValues[146].y, GraphValues[146].z, GraphValues[146].w);
+cb0[155] = float4(GraphValues[147].x, GraphValues[147].y, GraphValues[147].z, GraphValues[147].w);
+cb0[156] = float4(GraphValues[148].x, GraphValues[148].y, GraphValues[148].z, GraphValues[148].w);
+cb0[157] = float4(GraphValues[149].x, GraphValues[149].y, GraphValues[149].z, GraphValues[149].w);
+cb0[158] = float4(GraphValues[150].x, GraphValues[150].y, GraphValues[150].z, GraphValues[150].w);
+cb0[159] = float4(GraphValues[151].x, GraphValues[151].y, GraphValues[151].z, GraphValues[151].w);
+cb0[160] = float4(GraphValues[152].x, GraphValues[152].y, GraphValues[152].z, GraphValues[152].w);
+cb0[161] = float4(GraphValues[153].x, GraphValues[153].y, GraphValues[153].z, GraphValues[153].w);
+cb0[162] = float4(GraphValues[154].x, GraphValues[154].y, GraphValues[154].z, GraphValues[154].w);
+cb0[163] = float4(GraphValues[155].x, GraphValues[155].y, GraphValues[155].z, GraphValues[155].w);
+cb0[164] = float4(GraphValues[156].x, GraphValues[156].y, GraphValues[156].z, GraphValues[156].w);
+cb0[165] = float4(GraphValues[157].x, GraphValues[157].y, GraphValues[157].z, GraphValues[157].w);
+cb0[166] = float4(GraphValues[158].x, GraphValues[158].y, GraphValues[158].z, GraphValues[158].w);
+cb0[167] = float4(GraphValues[159].x, GraphValues[159].y, GraphValues[159].z, GraphValues[159].w);
+cb0[168] = float4(GraphValues[160].x, GraphValues[160].y, GraphValues[160].z, GraphValues[160].w);
+cb0[169] = float4(GraphValues[161].x, GraphValues[161].y, GraphValues[161].z, GraphValues[161].w);
+cb0[170] = float4(GraphValues[162].x, GraphValues[162].y, GraphValues[162].z, GraphValues[162].w);
+cb0[171] = float4(GraphValues[163].x, GraphValues[163].y, GraphValues[163].z, GraphValues[163].w);
+cb0[172] = float4(GraphValues[164].x, GraphValues[164].y, GraphValues[164].z, GraphValues[164].w);
+cb0[173] = float4(GraphValues[165].x, GraphValues[165].y, GraphValues[165].z, GraphValues[165].w);
+cb0[174] = float4(GraphValues[166].x, GraphValues[166].y, GraphValues[166].z, GraphValues[166].w);
+cb0[175] = float4(GraphValues[167].x, GraphValues[167].y, GraphValues[167].z, GraphValues[167].w);
+cb0[176] = float4(GraphValues[168].x, GraphValues[168].y, GraphValues[168].z, GraphValues[168].w);
+cb0[177] = float4(GraphValues[169].x, GraphValues[169].y, GraphValues[169].z, GraphValues[169].w);
+cb0[178] = float4(GraphValues[170].x, GraphValues[170].y, GraphValues[170].z, GraphValues[170].w);
+cb0[179] = float4(GraphValues[171].x, GraphValues[171].y, GraphValues[171].z, GraphValues[171].w);
+cb0[180] = float4(GraphValues[172].x, GraphValues[172].y, GraphValues[172].z, GraphValues[172].w);
+cb0[181] = float4(GraphValues[173].x, GraphValues[173].y, GraphValues[173].z, GraphValues[173].w);
+cb0[182] = float4(GraphValues[174].x, GraphValues[174].y, GraphValues[174].z, GraphValues[174].w);
+cb0[183] = float4(GraphValues[175].x, GraphValues[175].y, GraphValues[175].z, GraphValues[175].w);
+cb0[184] = float4(GraphValues[176].x, GraphValues[176].y, GraphValues[176].z, GraphValues[176].w);
+cb0[185] = float4(GraphValues[177].x, GraphValues[177].y, GraphValues[177].z, GraphValues[177].w);
+cb0[186] = float4(GraphValues[178].x, GraphValues[178].y, GraphValues[178].z, GraphValues[178].w);
+cb0[187] = float4(GraphValues[179].x, GraphValues[179].y, GraphValues[179].z, GraphValues[179].w);
+cb0[188] = float4(GraphValues[180].x, GraphValues[180].y, GraphValues[180].z, GraphValues[180].w);
+cb0[189] = float4(GraphValues[181].x, GraphValues[181].y, GraphValues[181].z, GraphValues[181].w);
+cb0[190] = float4(GraphValues[182].x, GraphValues[182].y, GraphValues[182].z, GraphValues[182].w);
+cb0[191] = float4(GraphValues[183].x, GraphValues[183].y, GraphValues[183].z, GraphValues[183].w);
+cb0[192] = float4(GraphValues[184].x, GraphValues[184].y, GraphValues[184].z, GraphValues[184].w);
+cb0[193] = float4(GraphValues[185].x, GraphValues[185].y, GraphValues[185].z, GraphValues[185].w);
+cb0[194] = float4(GraphValues[186].x, GraphValues[186].y, GraphValues[186].z, GraphValues[186].w);
+cb0[195] = float4(GraphValues[187].x, GraphValues[187].y, GraphValues[187].z, GraphValues[187].w);
+cb0[196] = float4(GraphValues[188].x, GraphValues[188].y, GraphValues[188].z, GraphValues[188].w);
+cb0[197] = float4(GraphValues[189].x, GraphValues[189].y, GraphValues[189].z, GraphValues[189].w);
+cb0[198] = float4(GraphValues[190].x, GraphValues[190].y, GraphValues[190].z, GraphValues[190].w);
+cb0[199] = float4(GraphValues[191].x, GraphValues[191].y, GraphValues[191].z, GraphValues[191].w);
+cb0[200] = float4(GraphValues[192].x, GraphValues[192].y, GraphValues[192].z, GraphValues[192].w);
+cb0[201] = float4(GraphValues[193].x, GraphValues[193].y, GraphValues[193].z, GraphValues[193].w);
+cb0[202] = float4(GraphValues[194].x, GraphValues[194].y, GraphValues[194].z, GraphValues[194].w);
+cb0[203] = float4(GraphValues[195].x, GraphValues[195].y, GraphValues[195].z, GraphValues[195].w);
+cb0[204] = float4(GraphValues[196].x, GraphValues[196].y, GraphValues[196].z, GraphValues[196].w);
+cb0[205] = float4(GraphValues[197].x, GraphValues[197].y, GraphValues[197].z, GraphValues[197].w);
+cb0[206] = float4(GraphValues[198].x, GraphValues[198].y, GraphValues[198].z, GraphValues[198].w);
+cb0[207] = float4(GraphValues[199].x, GraphValues[199].y, GraphValues[199].z, GraphValues[199].w);
+cb0[208] = float4(GraphValues[200].x, GraphValues[200].y, GraphValues[200].z, GraphValues[200].w);
+cb0[209] = float4(GraphValues[201].x, GraphValues[201].y, GraphValues[201].z, GraphValues[201].w);
+cb0[210] = float4(GraphValues[202].x, GraphValues[202].y, GraphValues[202].z, GraphValues[202].w);
+cb0[211] = float4(GraphValues[203].x, GraphValues[203].y, GraphValues[203].z, GraphValues[203].w);
+cb0[212] = float4(GraphValues[204].x, GraphValues[204].y, GraphValues[204].z, GraphValues[204].w);
+cb0[213] = float4(GraphValues[205].x, GraphValues[205].y, GraphValues[205].z, GraphValues[205].w);
+cb0[214] = float4(GraphValues[206].x, GraphValues[206].y, GraphValues[206].z, GraphValues[206].w);
+cb0[215] = float4(GraphValues[207].x, GraphValues[207].y, GraphValues[207].z, GraphValues[207].w);
+cb0[216] = float4(GraphValues[208].x, GraphValues[208].y, GraphValues[208].z, GraphValues[208].w);
+cb0[217] = float4(GraphValues[209].x, GraphValues[209].y, GraphValues[209].z, GraphValues[209].w);
+cb0[218] = float4(GraphValues[210].x, GraphValues[210].y, GraphValues[210].z, GraphValues[210].w);
+cb0[219] = float4(GraphValues[211].x, GraphValues[211].y, GraphValues[211].z, GraphValues[211].w);
+cb0[220] = float4(GraphValues[212].x, GraphValues[212].y, GraphValues[212].z, GraphValues[212].w);
+cb0[221] = float4(GraphValues[213].x, GraphValues[213].y, GraphValues[213].z, GraphValues[213].w);
+cb0[222] = float4(GraphValues[214].x, GraphValues[214].y, GraphValues[214].z, GraphValues[214].w);
+cb0[223] = float4(GraphValues[215].x, GraphValues[215].y, GraphValues[215].z, GraphValues[215].w);
+cb0[224] = float4(GraphValues[216].x, GraphValues[216].y, GraphValues[216].z, GraphValues[216].w);
+cb0[225] = float4(GraphValues[217].x, GraphValues[217].y, GraphValues[217].z, GraphValues[217].w);
+cb0[226] = float4(GraphValues[218].x, GraphValues[218].y, GraphValues[218].z, GraphValues[218].w);
+cb0[227] = float4(GraphValues[219].x, GraphValues[219].y, GraphValues[219].z, GraphValues[219].w);
+cb0[228] = float4(GraphValues[220].x, GraphValues[220].y, GraphValues[220].z, GraphValues[220].w);
+cb0[229] = float4(GraphValues[221].x, GraphValues[221].y, GraphValues[221].z, GraphValues[221].w);
+cb0[230] = float4(GraphValues[222].x, GraphValues[222].y, GraphValues[222].z, GraphValues[222].w);
+cb0[231] = float4(GraphValues[223].x, GraphValues[223].y, GraphValues[223].z, GraphValues[223].w);
+cb0[232] = float4(GraphValues[224].x, GraphValues[224].y, GraphValues[224].z, GraphValues[224].w);
+cb0[233] = float4(GraphValues[225].x, GraphValues[225].y, GraphValues[225].z, GraphValues[225].w);
+cb0[234] = float4(GraphValues[226].x, GraphValues[226].y, GraphValues[226].z, GraphValues[226].w);
+cb0[235] = float4(GraphValues[227].x, GraphValues[227].y, GraphValues[227].z, GraphValues[227].w);
+cb0[236] = float4(GraphValues[228].x, GraphValues[228].y, GraphValues[228].z, GraphValues[228].w);
+cb0[237] = float4(GraphValues[229].x, GraphValues[229].y, GraphValues[229].z, GraphValues[229].w);
+cb0[238] = float4(GraphValues[230].x, GraphValues[230].y, GraphValues[230].z, GraphValues[230].w);
+cb0[239] = float4(GraphValues[231].x, GraphValues[231].y, GraphValues[231].z, GraphValues[231].w);
+cb0[240] = float4(GraphValues[232].x, GraphValues[232].y, GraphValues[232].z, GraphValues[232].w);
+cb0[241] = float4(GraphValues[233].x, GraphValues[233].y, GraphValues[233].z, GraphValues[233].w);
+cb0[242] = float4(GraphValues[234].x, GraphValues[234].y, GraphValues[234].z, GraphValues[234].w);
+cb0[243] = float4(GraphValues[235].x, GraphValues[235].y, GraphValues[235].z, GraphValues[235].w);
+cb0[244] = float4(GraphValues[236].x, GraphValues[236].y, GraphValues[236].z, GraphValues[236].w);
+cb0[245] = float4(GraphValues[237].x, GraphValues[237].y, GraphValues[237].z, GraphValues[237].w);
+cb0[246] = float4(GraphValues[238].x, GraphValues[238].y, GraphValues[238].z, GraphValues[238].w);
+cb0[247] = float4(GraphValues[239].x, GraphValues[239].y, GraphValues[239].z, GraphValues[239].w);
+cb0[248] = float4(GraphValues[240].x, GraphValues[240].y, GraphValues[240].z, GraphValues[240].w);
+cb0[249] = float4(GraphValues[241].x, GraphValues[241].y, GraphValues[241].z, GraphValues[241].w);
+cb0[250] = float4(GraphValues[242].x, GraphValues[242].y, GraphValues[242].z, GraphValues[242].w);
+cb0[251] = float4(GraphValues[243].x, GraphValues[243].y, GraphValues[243].z, GraphValues[243].w);
+cb0[252] = float4(GraphValues[244].x, GraphValues[244].y, GraphValues[244].z, GraphValues[244].w);
+cb0[253] = float4(GraphValues[245].x, GraphValues[245].y, GraphValues[245].z, GraphValues[245].w);
+cb0[254] = float4(GraphValues[246].x, GraphValues[246].y, GraphValues[246].z, GraphValues[246].w);
+cb0[255] = float4(GraphValues[247].x, GraphValues[247].y, GraphValues[247].z, GraphValues[247].w);
+cb0[256] = float4(GraphValues[248].x, GraphValues[248].y, GraphValues[248].z, GraphValues[248].w);
+cb0[257] = float4(GraphValues[249].x, GraphValues[249].y, GraphValues[249].z, GraphValues[249].w);
+cb0[258] = float4(GraphValues[250].x, GraphValues[250].y, GraphValues[250].z, GraphValues[250].w);
+cb0[259] = float4(GraphValues[251].x, GraphValues[251].y, GraphValues[251].z, GraphValues[251].w);
+cb0[260] = float4(GraphValues[252].x, GraphValues[252].y, GraphValues[252].z, GraphValues[252].w);
+cb0[261] = float4(GraphValues[253].x, GraphValues[253].y, GraphValues[253].z, GraphValues[253].w);
+cb0[262] = float4(GraphValues[254].x, GraphValues[254].y, GraphValues[254].z, GraphValues[254].w);
+cb0[263] = float4(GraphValues[255].x, GraphValues[255].y, GraphValues[255].z, GraphValues[255].w);
+cb0[264] = float4(GraphValues[256].x, GraphValues[256].y, GraphValues[256].z, GraphValues[256].w);
+cb0[265] = float4(GraphValues[257].x, GraphValues[257].y, GraphValues[257].z, GraphValues[257].w);
+cb0[266] = float4(GraphValues[258].x, GraphValues[258].y, GraphValues[258].z, GraphValues[258].w);
+cb0[267] = float4(GraphValues[259].x, GraphValues[259].y, GraphValues[259].z, GraphValues[259].w);
+cb0[268] = float4(GraphValues[260].x, GraphValues[260].y, GraphValues[260].z, GraphValues[260].w);
+cb0[269] = float4(GraphValues[261].x, GraphValues[261].y, GraphValues[261].z, GraphValues[261].w);
+cb0[270] = float4(GraphValues[262].x, GraphValues[262].y, GraphValues[262].z, GraphValues[262].w);
+cb0[271] = float4(GraphValues[263].x, GraphValues[263].y, GraphValues[263].z, GraphValues[263].w);
+cb0[272] = float4(GraphValues[264].x, GraphValues[264].y, GraphValues[264].z, GraphValues[264].w);
+cb0[273] = float4(GraphValues[265].x, GraphValues[265].y, GraphValues[265].z, GraphValues[265].w);
+cb0[274] = float4(GraphValues[266].x, GraphValues[266].y, GraphValues[266].z, GraphValues[266].w);
+cb0[275] = float4(GraphValues[267].x, GraphValues[267].y, GraphValues[267].z, GraphValues[267].w);
+cb0[276] = float4(GraphValues[268].x, GraphValues[268].y, GraphValues[268].z, GraphValues[268].w);
+cb0[277] = float4(GraphValues[269].x, GraphValues[269].y, GraphValues[269].z, GraphValues[269].w);
+cb0[278] = float4(GraphValues[270].x, GraphValues[270].y, GraphValues[270].z, GraphValues[270].w);
+cb0[279] = float4(GraphValues[271].x, GraphValues[271].y, GraphValues[271].z, GraphValues[271].w);
+cb0[280] = float4(GraphValues[272].x, GraphValues[272].y, GraphValues[272].z, GraphValues[272].w);
+cb0[281] = float4(GraphValues[273].x, GraphValues[273].y, GraphValues[273].z, GraphValues[273].w);
+cb0[282] = float4(GraphValues[274].x, GraphValues[274].y, GraphValues[274].z, GraphValues[274].w);
+cb0[283] = float4(GraphValues[275].x, GraphValues[275].y, GraphValues[275].z, GraphValues[275].w);
+cb0[284] = float4(GraphValues[276].x, GraphValues[276].y, GraphValues[276].z, GraphValues[276].w);
+cb0[285] = float4(GraphValues[277].x, GraphValues[277].y, GraphValues[277].z, GraphValues[277].w);
+cb0[286] = float4(GraphValues[278].x, GraphValues[278].y, GraphValues[278].z, GraphValues[278].w);
+cb0[287] = float4(GraphValues[279].x, GraphValues[279].y, GraphValues[279].z, GraphValues[279].w);
+cb0[288] = float4(GraphValues[280].x, GraphValues[280].y, GraphValues[280].z, GraphValues[280].w);
+cb0[289] = float4(GraphValues[281].x, GraphValues[281].y, GraphValues[281].z, GraphValues[281].w);
+cb0[290] = float4(GraphValues[282].x, GraphValues[282].y, GraphValues[282].z, GraphValues[282].w);
+cb0[291] = float4(GraphValues[283].x, GraphValues[283].y, GraphValues[283].z, GraphValues[283].w);
+cb0[292] = float4(GraphValues[284].x, GraphValues[284].y, GraphValues[284].z, GraphValues[284].w);
+cb0[293] = float4(GraphValues[285].x, GraphValues[285].y, GraphValues[285].z, GraphValues[285].w);
+cb0[294] = float4(GraphValues[286].x, GraphValues[286].y, GraphValues[286].z, GraphValues[286].w);
+cb0[295] = float4(GraphValues[287].x, GraphValues[287].y, GraphValues[287].z, GraphValues[287].w);
+cb0[296] = float4(GraphValues[288].x, GraphValues[288].y, GraphValues[288].z, GraphValues[288].w);
+cb0[297] = float4(GraphValues[289].x, GraphValues[289].y, GraphValues[289].z, GraphValues[289].w);
+cb0[298] = float4(GraphValues[290].x, GraphValues[290].y, GraphValues[290].z, GraphValues[290].w);
+cb0[299] = float4(GraphValues[291].x, GraphValues[291].y, GraphValues[291].z, GraphValues[291].w);
+cb0[300] = float4(GraphValues[292].x, GraphValues[292].y, GraphValues[292].z, GraphValues[292].w);
+cb0[301] = float4(GraphValues[293].x, GraphValues[293].y, GraphValues[293].z, GraphValues[293].w);
+cb0[302] = float4(GraphValues[294].x, GraphValues[294].y, GraphValues[294].z, GraphValues[294].w);
+cb0[303] = float4(GraphValues[295].x, GraphValues[295].y, GraphValues[295].z, GraphValues[295].w);
+cb0[304] = float4(GraphValues[296].x, GraphValues[296].y, GraphValues[296].z, GraphValues[296].w);
+cb0[305] = float4(GraphValues[297].x, GraphValues[297].y, GraphValues[297].z, GraphValues[297].w);
+cb0[306] = float4(GraphValues[298].x, GraphValues[298].y, GraphValues[298].z, GraphValues[298].w);
+cb0[307] = float4(GraphValues[299].x, GraphValues[299].y, GraphValues[299].z, GraphValues[299].w);
+cb0[308] = float4(GraphValues[300].x, GraphValues[300].y, GraphValues[300].z, GraphValues[300].w);
+cb0[309] = float4(GraphValues[301].x, GraphValues[301].y, GraphValues[301].z, GraphValues[301].w);
+cb0[310] = float4(GraphValues[302].x, GraphValues[302].y, GraphValues[302].z, GraphValues[302].w);
+cb0[311] = float4(GraphValues[303].x, GraphValues[303].y, GraphValues[303].z, GraphValues[303].w);
+cb0[312] = float4(GraphValues[304].x, GraphValues[304].y, GraphValues[304].z, GraphValues[304].w);
+cb0[313] = float4(GraphValues[305].x, GraphValues[305].y, GraphValues[305].z, GraphValues[305].w);
+cb0[314] = float4(GraphValues[306].x, GraphValues[306].y, GraphValues[306].z, GraphValues[306].w);
+cb0[315] = float4(GraphValues[307].x, GraphValues[307].y, GraphValues[307].z, GraphValues[307].w);
+cb0[316] = float4(GraphValues[308].x, GraphValues[308].y, GraphValues[308].z, GraphValues[308].w);
+cb0[317] = float4(GraphValues[309].x, GraphValues[309].y, GraphValues[309].z, GraphValues[309].w);
+cb0[318] = float4(GraphValues[310].x, GraphValues[310].y, GraphValues[310].z, GraphValues[310].w);
+cb0[319] = float4(GraphValues[311].x, GraphValues[311].y, GraphValues[311].z, GraphValues[311].w);
+cb0[320] = float4(GraphValues[312].x, GraphValues[312].y, GraphValues[312].z, GraphValues[312].w);
+cb0[321] = float4(GraphValues[313].x, GraphValues[313].y, GraphValues[313].z, GraphValues[313].w);
+cb0[322] = float4(GraphValues[314].x, GraphValues[314].y, GraphValues[314].z, GraphValues[314].w);
+cb0[323] = float4(GraphValues[315].x, GraphValues[315].y, GraphValues[315].z, GraphValues[315].w);
+cb0[324] = float4(GraphValues[316].x, GraphValues[316].y, GraphValues[316].z, GraphValues[316].w);
+cb0[325] = float4(GraphValues[317].x, GraphValues[317].y, GraphValues[317].z, GraphValues[317].w);
+cb0[326] = float4(GraphValues[318].x, GraphValues[318].y, GraphValues[318].z, GraphValues[318].w);
+cb0[327] = float4(GraphValues[319].x, GraphValues[319].y, GraphValues[319].z, GraphValues[319].w);
+cb0[328] = float4(GraphValues[320].x, GraphValues[320].y, GraphValues[320].z, GraphValues[320].w);
+cb0[329] = float4(GraphValues[321].x, GraphValues[321].y, GraphValues[321].z, GraphValues[321].w);
+cb0[330] = float4(GraphValues[322].x, GraphValues[322].y, GraphValues[322].z, GraphValues[322].w);
+cb0[331] = float4(GraphValues[323].x, GraphValues[323].y, GraphValues[323].z, GraphValues[323].w);
+cb0[332] = float4(GraphValues[324].x, GraphValues[324].y, GraphValues[324].z, GraphValues[324].w);
+cb0[333] = float4(GraphValues[325].x, GraphValues[325].y, GraphValues[325].z, GraphValues[325].w);
+cb0[334] = float4(GraphValues[326].x, GraphValues[326].y, GraphValues[326].z, GraphValues[326].w);
+cb0[335] = float4(GraphValues[327].x, GraphValues[327].y, GraphValues[327].z, GraphValues[327].w);
+cb0[336] = float4(GraphValues[328].x, GraphValues[328].y, GraphValues[328].z, GraphValues[328].w);
+cb0[337] = float4(GraphValues[329].x, GraphValues[329].y, GraphValues[329].z, GraphValues[329].w);
+cb0[338] = float4(GraphValues[330].x, GraphValues[330].y, GraphValues[330].z, GraphValues[330].w);
+cb0[339] = float4(GraphValues[331].x, GraphValues[331].y, GraphValues[331].z, GraphValues[331].w);
+cb0[340] = float4(GraphValues[332].x, GraphValues[332].y, GraphValues[332].z, GraphValues[332].w);
+cb0[341] = float4(GraphValues[333].x, GraphValues[333].y, GraphValues[333].z, GraphValues[333].w);
+cb0[342] = float4(GraphValues[334].x, GraphValues[334].y, GraphValues[334].z, GraphValues[334].w);
+cb0[343] = float4(GraphValues[335].x, GraphValues[335].y, GraphValues[335].z, GraphValues[335].w);
+cb0[344] = float4(GraphValues[336].x, GraphValues[336].y, GraphValues[336].z, GraphValues[336].w);
+cb0[345] = float4(GraphValues[337].x, GraphValues[337].y, GraphValues[337].z, GraphValues[337].w);
+cb0[346] = float4(GraphValues[338].x, GraphValues[338].y, GraphValues[338].z, GraphValues[338].w);
+cb0[347] = float4(GraphValues[339].x, GraphValues[339].y, GraphValues[339].z, GraphValues[339].w);
+cb0[348] = float4(GraphValues[340].x, GraphValues[340].y, GraphValues[340].z, GraphValues[340].w);
+cb0[349] = float4(GraphValues[341].x, GraphValues[341].y, GraphValues[341].z, GraphValues[341].w);
+cb0[350] = float4(GraphValues[342].x, GraphValues[342].y, GraphValues[342].z, GraphValues[342].w);
+cb0[351] = float4(GraphValues[343].x, GraphValues[343].y, GraphValues[343].z, GraphValues[343].w);
+cb0[352] = float4(GraphValues[344].x, GraphValues[344].y, GraphValues[344].z, GraphValues[344].w);
+cb0[353] = float4(GraphValues[345].x, GraphValues[345].y, GraphValues[345].z, GraphValues[345].w);
+cb0[354] = float4(GraphValues[346].x, GraphValues[346].y, GraphValues[346].z, GraphValues[346].w);
+cb0[355] = float4(GraphValues[347].x, GraphValues[347].y, GraphValues[347].z, GraphValues[347].w);
+cb0[356] = float4(GraphValues[348].x, GraphValues[348].y, GraphValues[348].z, GraphValues[348].w);
+cb0[357] = float4(GraphValues[349].x, GraphValues[349].y, GraphValues[349].z, GraphValues[349].w);
+cb0[358] = float4(GraphValues[350].x, GraphValues[350].y, GraphValues[350].z, GraphValues[350].w);
+cb0[359] = float4(GraphValues[351].x, GraphValues[351].y, GraphValues[351].z, GraphValues[351].w);
+cb0[360] = float4(GraphValues[352].x, GraphValues[352].y, GraphValues[352].z, GraphValues[352].w);
+cb0[361] = float4(GraphValues[353].x, GraphValues[353].y, GraphValues[353].z, GraphValues[353].w);
+cb0[362] = float4(GraphValues[354].x, GraphValues[354].y, GraphValues[354].z, GraphValues[354].w);
+cb0[363] = float4(GraphValues[355].x, GraphValues[355].y, GraphValues[355].z, GraphValues[355].w);
+cb0[364] = float4(GraphValues[356].x, GraphValues[356].y, GraphValues[356].z, GraphValues[356].w);
+cb0[365] = float4(GraphValues[357].x, GraphValues[357].y, GraphValues[357].z, GraphValues[357].w);
+cb0[366] = float4(GraphValues[358].x, GraphValues[358].y, GraphValues[358].z, GraphValues[358].w);
+cb0[367] = float4(GraphValues[359].x, GraphValues[359].y, GraphValues[359].z, GraphValues[359].w);
+cb0[368] = float4(GraphValues[360].x, GraphValues[360].y, GraphValues[360].z, GraphValues[360].w);
+cb0[369] = float4(GraphValues[361].x, GraphValues[361].y, GraphValues[361].z, GraphValues[361].w);
+cb0[370] = float4(GraphValues[362].x, GraphValues[362].y, GraphValues[362].z, GraphValues[362].w);
+cb0[371] = float4(GraphValues[363].x, GraphValues[363].y, GraphValues[363].z, GraphValues[363].w);
+cb0[372] = float4(GraphValues[364].x, GraphValues[364].y, GraphValues[364].z, GraphValues[364].w);
+cb0[373] = float4(GraphValues[365].x, GraphValues[365].y, GraphValues[365].z, GraphValues[365].w);
+cb0[374] = float4(GraphValues[366].x, GraphValues[366].y, GraphValues[366].z, GraphValues[366].w);
+cb0[375] = float4(GraphValues[367].x, GraphValues[367].y, GraphValues[367].z, GraphValues[367].w);
+cb0[376] = float4(GraphValues[368].x, GraphValues[368].y, GraphValues[368].z, GraphValues[368].w);
+cb0[377] = float4(GraphValues[369].x, GraphValues[369].y, GraphValues[369].z, GraphValues[369].w);
+cb0[378] = float4(GraphValues[370].x, GraphValues[370].y, GraphValues[370].z, GraphValues[370].w);
+cb0[379] = float4(GraphValues[371].x, GraphValues[371].y, GraphValues[371].z, GraphValues[371].w);
+cb0[380] = float4(GraphValues[372].x, GraphValues[372].y, GraphValues[372].z, GraphValues[372].w);
+cb0[381] = float4(GraphValues[373].x, GraphValues[373].y, GraphValues[373].z, GraphValues[373].w);
+cb0[382] = float4(GraphValues[374].x, GraphValues[374].y, GraphValues[374].z, GraphValues[374].w);
+cb0[383] = float4(GraphValues[375].x, GraphValues[375].y, GraphValues[375].z, GraphValues[375].w);
+cb0[384] = float4(GraphValues[376].x, GraphValues[376].y, GraphValues[376].z, GraphValues[376].w);
+cb0[385] = float4(GraphValues[377].x, GraphValues[377].y, GraphValues[377].z, GraphValues[377].w);
+cb0[386] = float4(GraphValues[378].x, GraphValues[378].y, GraphValues[378].z, GraphValues[378].w);
+cb0[387] = float4(GraphValues[379].x, GraphValues[379].y, GraphValues[379].z, GraphValues[379].w);
+cb0[388] = float4(GraphValues[380].x, GraphValues[380].y, GraphValues[380].z, GraphValues[380].w);
+cb0[389] = float4(GraphValues[381].x, GraphValues[381].y, GraphValues[381].z, GraphValues[381].w);
+cb0[390] = float4(GraphValues[382].x, GraphValues[382].y, GraphValues[382].z, GraphValues[382].w);
+cb0[391] = float4(GraphValues[383].x, GraphValues[383].y, GraphValues[383].z, GraphValues[383].w);
+cb0[392] = float4(GraphValues[384].x, GraphValues[384].y, GraphValues[384].z, GraphValues[384].w);
+cb0[393] = float4(GraphValues[385].x, GraphValues[385].y, GraphValues[385].z, GraphValues[385].w);
+cb0[394] = float4(GraphValues[386].x, GraphValues[386].y, GraphValues[386].z, GraphValues[386].w);
+cb0[395] = float4(GraphValues[387].x, GraphValues[387].y, GraphValues[387].z, GraphValues[387].w);
+cb0[396] = float4(GraphValues[388].x, GraphValues[388].y, GraphValues[388].z, GraphValues[388].w);
+cb0[397] = float4(GraphValues[389].x, GraphValues[389].y, GraphValues[389].z, GraphValues[389].w);
+cb0[398] = float4(GraphValues[390].x, GraphValues[390].y, GraphValues[390].z, GraphValues[390].w);
+cb0[399] = float4(GraphValues[391].x, GraphValues[391].y, GraphValues[391].z, GraphValues[391].w);
+cb0[400] = float4(GraphValues[392].x, GraphValues[392].y, GraphValues[392].z, GraphValues[392].w);
+cb0[401] = float4(GraphValues[393].x, GraphValues[393].y, GraphValues[393].z, GraphValues[393].w);
+cb0[402] = float4(GraphValues[394].x, GraphValues[394].y, GraphValues[394].z, GraphValues[394].w);
+cb0[403] = float4(GraphValues[395].x, GraphValues[395].y, GraphValues[395].z, GraphValues[395].w);
+cb0[404] = float4(GraphValues[396].x, GraphValues[396].y, GraphValues[396].z, GraphValues[396].w);
+cb0[405] = float4(GraphValues[397].x, GraphValues[397].y, GraphValues[397].z, GraphValues[397].w);
+cb0[406] = float4(GraphValues[398].x, GraphValues[398].y, GraphValues[398].z, GraphValues[398].w);
+cb0[407] = float4(GraphValues[399].x, GraphValues[399].y, GraphValues[399].z, GraphValues[399].w);
+cb0[408] = float4(GraphValues[400].x, GraphValues[400].y, GraphValues[400].z, GraphValues[400].w);
+cb0[409] = float4(GraphValues[401].x, GraphValues[401].y, GraphValues[401].z, GraphValues[401].w);
+cb0[410] = float4(GraphValues[402].x, GraphValues[402].y, GraphValues[402].z, GraphValues[402].w);
+cb0[411] = float4(GraphValues[403].x, GraphValues[403].y, GraphValues[403].z, GraphValues[403].w);
+cb0[412] = float4(GraphValues[404].x, GraphValues[404].y, GraphValues[404].z, GraphValues[404].w);
+cb0[413] = float4(GraphValues[405].x, GraphValues[405].y, GraphValues[405].z, GraphValues[405].w);
+cb0[414] = float4(GraphValues[406].x, GraphValues[406].y, GraphValues[406].z, GraphValues[406].w);
+cb0[415] = float4(GraphValues[407].x, GraphValues[407].y, GraphValues[407].z, GraphValues[407].w);
+cb0[416] = float4(GraphValues[408].x, GraphValues[408].y, GraphValues[408].z, GraphValues[408].w);
+cb0[417] = float4(GraphValues[409].x, GraphValues[409].y, GraphValues[409].z, GraphValues[409].w);
+cb0[418] = float4(GraphValues[410].x, GraphValues[410].y, GraphValues[410].z, GraphValues[410].w);
+cb0[419] = float4(GraphValues[411].x, GraphValues[411].y, GraphValues[411].z, GraphValues[411].w);
+cb0[420] = float4(GraphValues[412].x, GraphValues[412].y, GraphValues[412].z, GraphValues[412].w);
+cb0[421] = float4(GraphValues[413].x, GraphValues[413].y, GraphValues[413].z, GraphValues[413].w);
+cb0[422] = float4(GraphValues[414].x, GraphValues[414].y, GraphValues[414].z, GraphValues[414].w);
+cb0[423] = float4(GraphValues[415].x, GraphValues[415].y, GraphValues[415].z, GraphValues[415].w);
+cb0[424] = float4(GraphValues[416].x, GraphValues[416].y, GraphValues[416].z, GraphValues[416].w);
+cb0[425] = float4(GraphValues[417].x, GraphValues[417].y, GraphValues[417].z, GraphValues[417].w);
+cb0[426] = float4(GraphValues[418].x, GraphValues[418].y, GraphValues[418].z, GraphValues[418].w);
+cb0[427] = float4(GraphValues[419].x, GraphValues[419].y, GraphValues[419].z, GraphValues[419].w);
+cb0[428] = float4(GraphValues[420].x, GraphValues[420].y, GraphValues[420].z, GraphValues[420].w);
+cb0[429] = float4(GraphValues[421].x, GraphValues[421].y, GraphValues[421].z, GraphValues[421].w);
+cb0[430] = float4(GraphValues[422].x, GraphValues[422].y, GraphValues[422].z, GraphValues[422].w);
+cb0[431] = float4(GraphValues[423].x, GraphValues[423].y, GraphValues[423].z, GraphValues[423].w);
+cb0[432] = float4(GraphValues[424].x, GraphValues[424].y, GraphValues[424].z, GraphValues[424].w);
+cb0[433] = float4(GraphValues[425].x, GraphValues[425].y, GraphValues[425].z, GraphValues[425].w);
+cb0[434] = float4(GraphValues[426].x, GraphValues[426].y, GraphValues[426].z, GraphValues[426].w);
+cb0[435] = float4(GraphValues[427].x, GraphValues[427].y, GraphValues[427].z, GraphValues[427].w);
+cb0[436] = float4(GraphValues[428].x, GraphValues[428].y, GraphValues[428].z, GraphValues[428].w);
+cb0[437] = float4(GraphValues[429].x, GraphValues[429].y, GraphValues[429].z, GraphValues[429].w);
+cb0[438] = float4(GraphValues[430].x, GraphValues[430].y, GraphValues[430].z, GraphValues[430].w);
+cb0[439] = float4(GraphValues[431].x, GraphValues[431].y, GraphValues[431].z, GraphValues[431].w);
+cb0[440] = float4(GraphValues[432].x, GraphValues[432].y, GraphValues[432].z, GraphValues[432].w);
+cb0[441] = float4(GraphValues[433].x, GraphValues[433].y, GraphValues[433].z, GraphValues[433].w);
+cb0[442] = float4(GraphValues[434].x, GraphValues[434].y, GraphValues[434].z, GraphValues[434].w);
+cb0[443] = float4(GraphValues[435].x, GraphValues[435].y, GraphValues[435].z, GraphValues[435].w);
+cb0[444] = float4(GraphValues[436].x, GraphValues[436].y, GraphValues[436].z, GraphValues[436].w);
+cb0[445] = float4(GraphValues[437].x, GraphValues[437].y, GraphValues[437].z, GraphValues[437].w);
+cb0[446] = float4(GraphValues[438].x, GraphValues[438].y, GraphValues[438].z, GraphValues[438].w);
+cb0[447] = float4(GraphValues[439].x, GraphValues[439].y, GraphValues[439].z, GraphValues[439].w);
+cb0[448] = float4(GraphValues[440].x, GraphValues[440].y, GraphValues[440].z, GraphValues[440].w);
+cb0[449] = float4(GraphValues[441].x, GraphValues[441].y, GraphValues[441].z, GraphValues[441].w);
+cb0[450] = float4(GraphValues[442].x, GraphValues[442].y, GraphValues[442].z, GraphValues[442].w);
+cb0[451] = float4(GraphValues[443].x, GraphValues[443].y, GraphValues[443].z, GraphValues[443].w);
+cb0[452] = float4(GraphValues[444].x, GraphValues[444].y, GraphValues[444].z, GraphValues[444].w);
+cb0[453] = float4(GraphValues[445].x, GraphValues[445].y, GraphValues[445].z, GraphValues[445].w);
+cb0[454] = float4(GraphValues[446].x, GraphValues[446].y, GraphValues[446].z, GraphValues[446].w);
+cb0[455] = float4(GraphValues[447].x, GraphValues[447].y, GraphValues[447].z, GraphValues[447].w);
+cb0[456] = float4(GraphValues[448].x, GraphValues[448].y, GraphValues[448].z, GraphValues[448].w);
+cb0[457] = float4(GraphValues[449].x, GraphValues[449].y, GraphValues[449].z, GraphValues[449].w);
+cb0[458] = float4(GraphValues[450].x, GraphValues[450].y, GraphValues[450].z, GraphValues[450].w);
+cb0[459] = float4(GraphValues[451].x, GraphValues[451].y, GraphValues[451].z, GraphValues[451].w);
+cb0[460] = float4(GraphValues[452].x, GraphValues[452].y, GraphValues[452].z, GraphValues[452].w);
+cb0[461] = float4(GraphValues[453].x, GraphValues[453].y, GraphValues[453].z, GraphValues[453].w);
+cb0[462] = float4(GraphValues[454].x, GraphValues[454].y, GraphValues[454].z, GraphValues[454].w);
+cb0[463] = float4(GraphValues[455].x, GraphValues[455].y, GraphValues[455].z, GraphValues[455].w);
+cb0[464] = float4(GraphValues[456].x, GraphValues[456].y, GraphValues[456].z, GraphValues[456].w);
+cb0[465] = float4(GraphValues[457].x, GraphValues[457].y, GraphValues[457].z, GraphValues[457].w);
+cb0[466] = float4(GraphValues[458].x, GraphValues[458].y, GraphValues[458].z, GraphValues[458].w);
+cb0[467] = float4(GraphValues[459].x, GraphValues[459].y, GraphValues[459].z, GraphValues[459].w);
+cb0[468] = float4(GraphValues[460].x, GraphValues[460].y, GraphValues[460].z, GraphValues[460].w);
+cb0[469] = float4(GraphValues[461].x, GraphValues[461].y, GraphValues[461].z, GraphValues[461].w);
+cb0[470] = float4(GraphValues[462].x, GraphValues[462].y, GraphValues[462].z, GraphValues[462].w);
+cb0[471] = float4(GraphValues[463].x, GraphValues[463].y, GraphValues[463].z, GraphValues[463].w);
+cb0[472] = float4(GraphValues[464].x, GraphValues[464].y, GraphValues[464].z, GraphValues[464].w);
+cb0[473] = float4(GraphValues[465].x, GraphValues[465].y, GraphValues[465].z, GraphValues[465].w);
+cb0[474] = float4(GraphValues[466].x, GraphValues[466].y, GraphValues[466].z, GraphValues[466].w);
+cb0[475] = float4(GraphValues[467].x, GraphValues[467].y, GraphValues[467].z, GraphValues[467].w);
+cb0[476] = float4(GraphValues[468].x, GraphValues[468].y, GraphValues[468].z, GraphValues[468].w);
+cb0[477] = float4(GraphValues[469].x, GraphValues[469].y, GraphValues[469].z, GraphValues[469].w);
+cb0[478] = float4(GraphValues[470].x, GraphValues[470].y, GraphValues[470].z, GraphValues[470].w);
+cb0[479] = float4(GraphValues[471].x, GraphValues[471].y, GraphValues[471].z, GraphValues[471].w);
+cb0[480] = float4(GraphValues[472].x, GraphValues[472].y, GraphValues[472].z, GraphValues[472].w);
+cb0[481] = float4(GraphValues[473].x, GraphValues[473].y, GraphValues[473].z, GraphValues[473].w);
+cb0[482] = float4(GraphValues[474].x, GraphValues[474].y, GraphValues[474].z, GraphValues[474].w);
+cb0[483] = float4(GraphValues[475].x, GraphValues[475].y, GraphValues[475].z, GraphValues[475].w);
+cb0[484] = float4(GraphValues[476].x, GraphValues[476].y, GraphValues[476].z, GraphValues[476].w);
+cb0[485] = float4(GraphValues[477].x, GraphValues[477].y, GraphValues[477].z, GraphValues[477].w);
+cb0[486] = float4(GraphValues[478].x, GraphValues[478].y, GraphValues[478].z, GraphValues[478].w);
+cb0[487] = float4(GraphValues[479].x, GraphValues[479].y, GraphValues[479].z, GraphValues[479].w);
+cb0[488] = float4(GraphValues[480].x, GraphValues[480].y, GraphValues[480].z, GraphValues[480].w);
+cb0[489] = float4(GraphValues[481].x, GraphValues[481].y, GraphValues[481].z, GraphValues[481].w);
+cb0[490] = float4(GraphValues[482].x, GraphValues[482].y, GraphValues[482].z, GraphValues[482].w);
+cb0[491] = float4(GraphValues[483].x, GraphValues[483].y, GraphValues[483].z, GraphValues[483].w);
+cb0[492] = float4(GraphValues[484].x, GraphValues[484].y, GraphValues[484].z, GraphValues[484].w);
+cb0[493] = float4(GraphValues[485].x, GraphValues[485].y, GraphValues[485].z, GraphValues[485].w);
+cb0[494] = float4(GraphValues[486].x, GraphValues[486].y, GraphValues[486].z, GraphValues[486].w);
+cb0[495] = float4(GraphValues[487].x, GraphValues[487].y, GraphValues[487].z, GraphValues[487].w);
+cb0[496] = float4(GraphValues[488].x, GraphValues[488].y, GraphValues[488].z, GraphValues[488].w);
+cb0[497] = float4(GraphValues[489].x, GraphValues[489].y, GraphValues[489].z, GraphValues[489].w);
+cb0[498] = float4(GraphValues[490].x, GraphValues[490].y, GraphValues[490].z, GraphValues[490].w);
+cb0[499] = float4(GraphValues[491].x, GraphValues[491].y, GraphValues[491].z, GraphValues[491].w);
+cb0[500] = float4(GraphValues[492].x, GraphValues[492].y, GraphValues[492].z, GraphValues[492].w);
+cb0[501] = float4(GraphValues[493].x, GraphValues[493].y, GraphValues[493].z, GraphValues[493].w);
+cb0[502] = float4(GraphValues[494].x, GraphValues[494].y, GraphValues[494].z, GraphValues[494].w);
+cb0[503] = float4(GraphValues[495].x, GraphValues[495].y, GraphValues[495].z, GraphValues[495].w);
+cb0[504] = float4(GraphValues[496].x, GraphValues[496].y, GraphValues[496].z, GraphValues[496].w);
+cb0[505] = float4(GraphValues[497].x, GraphValues[497].y, GraphValues[497].z, GraphValues[497].w);
+cb0[506] = float4(GraphValues[498].x, GraphValues[498].y, GraphValues[498].z, GraphValues[498].w);
+cb0[507] = float4(GraphValues[499].x, GraphValues[499].y, GraphValues[499].z, GraphValues[499].w);
+cb0[508] = float4(GraphValues[500].x, GraphValues[500].y, GraphValues[500].z, GraphValues[500].w);
+cb0[509] = float4(GraphValues[501].x, GraphValues[501].y, GraphValues[501].z, GraphValues[501].w);
+cb0[510] = float4(GraphValues[502].x, GraphValues[502].y, GraphValues[502].z, GraphValues[502].w);
+cb0[511] = float4(GraphValues[503].x, GraphValues[503].y, GraphValues[503].z, GraphValues[503].w);
+cb0[512] = float4(GraphValues[504].x, GraphValues[504].y, GraphValues[504].z, GraphValues[504].w);
+cb0[513] = float4(GraphValues[505].x, GraphValues[505].y, GraphValues[505].z, GraphValues[505].w);
+cb0[514] = float4(GraphValues[506].x, GraphValues[506].y, GraphValues[506].z, GraphValues[506].w);
+cb0[515] = float4(GraphValues[507].x, GraphValues[507].y, GraphValues[507].z, GraphValues[507].w);
+cb0[516] = float4(GraphValues[508].x, GraphValues[508].y, GraphValues[508].z, GraphValues[508].w);
+cb0[517] = float4(GraphValues[509].x, GraphValues[509].y, GraphValues[509].z, GraphValues[509].w);
+cb0[518] = float4(GraphValues[510].x, GraphValues[510].y, GraphValues[510].z, GraphValues[510].w);
+cb0[519] = float4(GraphValues[511].x, GraphValues_Length.x, GraphValues[511].z, GraphValues[511].w);
+
+
+	float4 o;
+
+	int4 r0;
+	int4 r1;
+	int4 r2;
+	int3 r3;
+	r0 = asint(i.color * cb0[4]);
+	r1 = asint(i.color * cb0[5]);
+	r2 = asint(i.color * cb0[6]);
+	r3.x = asint(i.texcoord.x * cb0[519].y);
+	r3.x = asint(floor(asfloat(r3.x)));
+	r3.x = (uint)asfloat(r3.x);
+	r3.yz = (cb0[7].xy < cb0[r3.x].xx) ? -1 : 0;
+	r1 = (r3.z != 0) ? r1 : r2;
+	r0 = (r3.y != 0) ? r0 : r1;
+	r1.x = asint(i.texcoord.y * 0.300000012);
+	r1.x = asint(asfloat(r1.x) / cb0[r3.x].x);
+	r1.x = asint(asfloat(r0.w) * asfloat(r1.x));
+	r1.y = asint(-(i.texcoord.y) + cb0[r3.x].x);
+	r1.z = (cb0[r3.x].x < i.texcoord.y) ? -1 : 0;
+	r1.w = asint(cb0[519].y + -1);
+	r1.w = asint(1 / asfloat(r1.w));
+	r1.w = asint(asfloat(r1.w) * 4);
+	r1.y = (asfloat(r1.w) < asfloat(r1.y)) ? -1 : 0;
+	r1.x = (r1.y != 0) ? r1.x : r0.w;
+	r0.w = (r1.z != 0) ? 0 : r1.x;
+	r1.xyz = asint(cb0[7].zyx + float3(-0.0199999996, -0.0199999996, -0.0199999996));
+	r1.xyz = (asfloat(r1.xyz) < i.texcoord.yyy) ? -1 : 0;
+	r2.xyz = (i.texcoord.yyy < cb0[7].zyx) ? -1 : 0;
+	r1.xyz = r1.xyz & r2.xyz;
+	r0 = (r1.x != 0) ? int4(1065353216, 1065353216, 1065353216, 1065353216) : r0;
+	r0 = (r1.y != 0) ? asint(cb0[5]) : r0;
+	r0 = (r1.z != 0) ? asint(cb0[4]) : r0;
+	r1.xy = asint(-(i.texcoord.xx) + float2(0.0299999993, 1));
+	r1.y = asint(asfloat(r1.y) * 33.3333359);
+	r1.x = asint(-(asfloat(r1.x)) * 33.3333359 + 1);
+	r1.xy = asint(asfloat(r0.ww) * asfloat(r1.xy));
+	r1.z = (0.970000029 < i.texcoord.x) ? -1 : 0;
+	r1.y = (r1.z != 0) ? r1.y : r0.w;
+	r1.z = (i.texcoord.x < 0.0299999993) ? -1 : 0;
+	r0.w = (r1.z != 0) ? r1.x : r1.y;
+	r1.x = asint(_MainTex.Sample(sampler__MainTex, i.texcoord.xy));
+	r1.yzw = asint(float3(0, 0, 1));
+	r0 = asint(asfloat(r0) * asfloat(r1));
+	o.xyz = asfloat(r0.www) * asfloat(r0.xyz);
+	o.w = asfloat(r0.w);
+
+	return o;
+
+}
+            ENDCG
+        }
+    }
+    Fallback Off
 }

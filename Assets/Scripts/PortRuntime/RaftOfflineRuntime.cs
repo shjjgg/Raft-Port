@@ -72,22 +72,13 @@ namespace RaftPort
 
         static void ApplyQualityTuning(bool log)
         {
-            try
-            {
-                QualitySettings.antiAliasing = 0;
-                QualitySettings.shadowCascades = 2;
-                if (QualitySettings.shadowResolution > ShadowResolution.Medium) QualitySettings.shadowResolution = ShadowResolution.Medium;
-                if (QualitySettings.shadowDistance > 80f) QualitySettings.shadowDistance = 80f;
-                if (QualitySettings.pixelLightCount > 2) QualitySettings.pixelLightCount = 2;
-                QualitySettings.realtimeReflectionProbes = false;
-                QualitySettings.softParticles = false;
-                QualitySettings.skinWeights = SkinWeights.TwoBones;
-            }
-            catch { }
+            // Do NOT downgrade shadows/reflections/AA/softParticles/skinWeights:
+            // leave PC quality settings intact; only keep GC latency stable for memory pressure.
             try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency; } catch { }
             if (log)
-                PortLog.Stage("PERF_QUALITY", "aa=0 cascades=2 maxShadowDist=" + QualitySettings.shadowDistance
-                    + " pixelLights=" + QualitySettings.pixelLightCount + " rtRefl=false lodBias=" + QualitySettings.lodBias.ToString("F2"));
+                PortLog.Stage("PERF_QUALITY", "keepPCQuality aa=" + QualitySettings.antiAliasing
+                    + " rtRefl=" + QualitySettings.realtimeReflectionProbes
+                    + " softParticles=" + QualitySettings.softParticles);
         }
 
         static void ApplyPerformanceTuning()
@@ -178,8 +169,7 @@ namespace RaftPort
                 EnforceLandscape();
                 if (QualitySettings.vSyncCount != 0) QualitySettings.vSyncCount = 0;
                 if (Application.targetFrameRate != 60) Application.targetFrameRate = 60;
-                if (QualitySettings.antiAliasing != 0 || QualitySettings.realtimeReflectionProbes)
-                    ApplyQualityTuning(false);
+                // do not force re-apply quality overrides
             }
 
             float dt = Time.unscaledDeltaTime;

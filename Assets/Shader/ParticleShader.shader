@@ -1,5 +1,7 @@
-Shader "ParticleShader" {
-	Properties {
+Shader "ParticleShader"
+{
+    Properties
+{
 		_TintColor ("Tint Color", Vector) = (0.5,0.5,0.5,0.5)
 		_MainTex ("Particle Texture", 2D) = "white" {}
 		_InvFade ("Soft Particles Factor", Range(0.01, 3)) = 1
@@ -13,282 +15,168 @@ Shader "ParticleShader" {
 		_MultiplyByLightColor ("MultiplyByLightColor", Range(0, 1)) = 0
 		[HideInInspector] _texcoord ("", 2D) = "white" {}
 	}
-	SubShader {
-		Tags { "RenderType"="Transparent" "IGNOREPROJECTOR"="true" "PreviewType"="Plane" "QUEUE"="Transparent" }
-		LOD 100
-		CGINCLUDE
-			#include "UnityCG.cginc"
-			float4 colOf(float4x4 m, int c) { return float4(m[0][c], m[1][c], m[2][c], m[3][c]); }
-
-float4 _bitand(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; return asfloat(((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1))); }
-float4 _bitor(float4 a, float4 b){ uint4 ua=asuint(a), ub=asuint(b); uint4 ah=ua>>1, bh=ub>>1; uint4 m=((ah+bh)-(ah^bh)) + (ua-(ah<<1))*(ub-(bh<<1)); return asfloat((ua^ub)+m); }
-float4 _bitxor(float4 a, float4 b){ return asfloat(asuint(a) ^ asuint(b)); }
-float4 _bitnot(float4 a){ return asfloat(asuint(a) ^ 0xFFFFFFFFu); }
-int4 _toI(float4 x){ return (int4)((int)x.x, (int)x.y, (int)x.z, (int)x.w); }
-float4 _fromI(int4 x){ return (float4)((float)x.x, (float)x.y, (float)x.z, (float)x.w); }
-float4 _cmplt(float4 a, float4 b){ return float4((a.x<b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpge(float4 a, float4 b){ return float4((a.x>=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpgt(float4 a, float4 b){ return float4((a.x>b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y>b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z>b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w>b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmple(float4 a, float4 b){ return float4((a.x<=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y<=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z<=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w<=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpeq(float4 a, float4 b){ return float4((a.x==b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y==b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z==b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w==b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _cmpne(float4 a, float4 b){ return float4((a.x!=b.x)?asfloat(0xFFFFFFFFu):0.0, (a.y!=b.y)?asfloat(0xFFFFFFFFu):0.0, (a.z!=b.z)?asfloat(0xFFFFFFFFu):0.0, (a.w!=b.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmplt(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x<y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y<y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z<y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w<y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpge(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x>=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y>=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z>=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w>=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpeq(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x==y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y==y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z==y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w==y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _icmpne(float4 a, float4 b){ int4 x=_toI(a), y=_toI(b); return float4((x.x!=y.x)?asfloat(0xFFFFFFFFu):0.0, (x.y!=y.y)?asfloat(0xFFFFFFFFu):0.0, (x.z!=y.z)?asfloat(0xFFFFFFFFu):0.0, (x.w!=y.w)?asfloat(0xFFFFFFFFu):0.0); }
-float4 _frc(float4 a){ return frac(a); }
-float4 _movc(float4 c, float4 a, float4 b){ return float4(c.x!=0?a.x:b.x, c.y!=0?a.y:b.y, c.z!=0?a.z:b.z, c.w!=0?a.w:b.w); }
-
-		ENDCG
-		Pass {
+    SubShader
+    {
+        Tags { "IGNOREPROJECTOR" = "true" "PreviewType" = "Plane" "QUEUE" = "Transparent" "RenderType" = "Transparent" }
+        LOD 200
+        Pass
+        {
 			Cull Off
-			ZTest LEqual
 			ZWrite Off
-			Lighting Off
+			ZTest LEqual
 			Blend SrcAlpha OneMinusSrcAlpha
-			ColorMask RGB
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			#pragma target 3.5
-			sampler2D _UnboundT0;
-			#define _T0 _UnboundT0
-			float LightMultiply;
-			float _Falloff;
-			float _MultiplyByLightColor;
-			float _TransitionDistance;
-			float _UseGlobalLight;
-			float4 _MainTex_ST;
-			float4 _TintColor;
-						float4 _LightColor0;
-			struct v2f {
-				float4 pos : SV_POSITION;
-				float4 o1 : COLOR;
-				float4 o2 : TEXCOORD0;
-				float4 o3 : TEXCOORD3;
-			};
-			struct v_in {
-				float4 f0 : POSITION;
-				float4 f1 : COLOR;
-				float4 f2 : TEXCOORD0;
-			};
-			struct p_in {
-				float4 pos : SV_POSITION;
-				float4 p1 : COLOR;
-				float4 p2 : TEXCOORD0;
-				float4 p3 : TEXCOORD3;
-			};
-			v2f vert(v_in input) {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 v2 = float4(0,0,0,0);
-				float4 v3 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float4 o1 = float4(0,0,0,0);
-				float4 o2 = float4(0,0,0,0);
-				float4 o3 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[9];
-				float4 cb1[21];
-				v0 = input.f0;
-				v1 = input.f1;
-				v2 = input.f2;
-				    cb0[0] = float4(0,0,0,0);
-				    cb0[1] = float4(0,0,0,0);
-				    cb0[2] = float4(0,0,0,0);
-				    cb0[3] = float4(0,0,0,0);
-				    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[0] = float4(0,0,0,0);
-				    cb1[1] = float4(0,0,0,0);
-				    cb1[2] = float4(0,0,0,0);
-				    cb1[3] = float4(0,0,0,0);
-				    cb1[4] = float4(0,0,0,0);
-				    cb1[5] = float4(0,0,0,0);
-				    cb1[6] = float4(0,0,0,0);
-				    cb1[7] = float4(0,0,0,0);
-				    cb1[8] = float4(0,0,0,0);
-				    cb1[9] = float4(0,0,0,0);
-				    cb1[10] = float4(0,0,0,0);
-				    cb1[11] = float4(0,0,0,0);
-				    cb1[12] = float4(0,0,0,0);
-				    cb1[13] = float4(0,0,0,0);
-				    cb1[14] = float4(0,0,0,0);
-				    cb1[15] = float4(0,0,0,0);
-				    cb1[16] = float4(0,0,0,0);
-				    cb1[17] = float4(0,0,0,0);
-				    cb1[18] = float4(0,0,0,0);
-				    cb1[19] = float4(0,0,0,0);
-				    cb1[20] = float4(0,0,0,0);
-				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[4] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[5] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[6] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[7] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[8] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[9] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[10] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[11] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[12] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[13] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[14] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[15] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[16] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[17] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[18] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[19] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[20] = float4(0.0, 0.0, 0.0, 0.0);
-				do {
-				r0 = (v0.yyyy * cb0[1]);
-				r0 = mad(cb0[0], v0.xxxx, r0);
-				r0 = mad(cb0[2], v0.zzzz, r0);
-				r0 = (r0 + cb0[3]);
-				r1 = (r0.yyyy * cb1[18]);
-				r1 = mad(cb1[17], r0.xxxx, r1);
-				r1 = mad(cb1[19], r0.zzzz, r1);
-				o0 = mad(cb1[20], r0.wwww, r1);
-				o1 = v1;
-				o2 = v2;
-				float4 _t0 = (v0.yyyy * cb0[1].xyzx);
-				r0.x = _t0.x;
-				r0.y = _t0.y;
-				r0.z = _t0.z;
-				float4 _t1 = mad(cb0[0].xyzx, v0.xxxx, r0.xyzx);
-				r0.x = _t1.x;
-				r0.y = _t1.y;
-				r0.z = _t1.z;
-				float4 _t2 = mad(cb0[2].xyzx, v0.zzzz, r0.xyzx);
-				r0.x = _t2.x;
-				r0.y = _t2.y;
-				r0.z = _t2.z;
-				float4 _t3 = mad(cb0[3].xyzx, v0.wwww, r0.xyzx);
-				o3.x = _t3.x;
-				o3.y = _t3.y;
-				o3.z = _t3.z;
-				float4 _t4 = float4(asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u), asfloat(0x00000000u));
-				o3.w = _t4.x;
-				_retFlag = true; break;
-				} while (false);
-				v2f o;
-				o.pos = o0;
-				o.o1 = o1;
-				o.o2 = o2;
-				o.o3 = o3;
-				return o;
-			}
-			float4 frag(p_in input) : SV_Target {
-				bool _retFlag = false;
-				float4 v0 = float4(0,0,0,0);
-				float4 v1 = float4(0,0,0,0);
-				float4 v2 = float4(0,0,0,0);
-				float4 v3 = float4(0,0,0,0);
-				float4 r0 = float4(0,0,0,0);
-				float4 r1 = float4(0,0,0,0);
-				float4 r2 = float4(0,0,0,0);
-				float4 r3 = float4(0,0,0,0);
-				float4 o0 = float4(0,0,0,0);
-				float oDepth = 0;
-				float4 cb0[9];
-				float4 cb1[21];
-				v0 = input.pos;
-				v1 = input.p1;
-				v2 = input.p2;
-				v3 = input.p3;
-				    cb0[0] = float4(0,0,0,0);
-				    cb0[1] = float4(0,0,0,0);
-				    cb0[2] = float4(0,0,0,0);
-				    cb0[3] = float4(0,0,0,0);
-				    cb0[4] = float4(0,0,0,0);
-				    cb0[5] = float4(0,0,0,0);
-				    cb0[6] = float4(0,0,0,0);
-				    cb0[7] = float4(0,0,0,0);
-				    cb0[8] = float4(0,0,0,0);
-				    cb0[0] = float4(_LightColor0.x, _LightColor0.y, _LightColor0.z, _LightColor0.w);
-				    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb0[4] = float4(_TintColor.x, _TintColor.y, _TintColor.z, _TintColor.w);
-				    cb0[5] = float4(_MainTex_ST.x, _MainTex_ST.y, _MainTex_ST.z, _MainTex_ST.w);
-				    cb0[6] = float4(0.0, 0.0, 0.0, _TransitionDistance);
-				    cb0[7] = float4(_Falloff, LightMultiply, _UseGlobalLight, 0.0);
-				    cb0[8] = float4(_MultiplyByLightColor, 0.0, 0.0, 0.0);
-				    cb1[0] = float4(0,0,0,0);
-				    cb1[1] = float4(0,0,0,0);
-				    cb1[2] = float4(0,0,0,0);
-				    cb1[3] = float4(0,0,0,0);
-				    cb1[4] = float4(0,0,0,0);
-				    cb1[0] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[1] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[2] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[3] = float4(0.0, 0.0, 0.0, 0.0);
-				    cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-				do {
-				float4 _t0 = (v3.xyzx + cb1[4].xyzx);
-				r0.x = _t0.x;
-				r0.y = _t0.y;
-				r0.z = _t0.z;
-				float4 _t1 = float4(((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)), ((r0.xyzx.x * r0.xyzx.x) + (r0.xyzx.y * r0.xyzx.y) + (r0.xyzx.z * r0.xyzx.z)));
-				r0.x = _t1.x;
-				float4 _t2 = sqrt(r0.xxxx);
-				r0.x = _t2.x;
-				float4 _t3 = (r0.xxxx / cb0[6].wwww);
-				r0.x = _t3.x;
-				float4 _t4 = log(r0.xxxx);
-				r0.x = _t4.x;
-				float4 _t5 = (r0.xxxx * cb0[7].xxxx);
-				r0.x = _t5.x;
-				float4 _t6 = exp(r0.xxxx);
-				r0.x = _t6.x;
-				float4 _t7 = min(r0.xxxx, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r0.x = _t7.x;
-				float4 _t8 = (r0.xxxx + float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r0.x = _t8.x;
-				float4 _t9 = (cb0[0].yyyy + cb0[0].xxxx);
-				r0.y = _t9.x;
-				float4 _t10 = (r0.yyyy + cb0[0].zzzz);
-				r0.y = _t10.x;
-				float4 _t11 = (r0.yyyy * float4(asfloat(0x3eaaaaabu), asfloat(0x3eaaaaabu), asfloat(0x3eaaaaabu), asfloat(0x3eaaaaabu)));
-				r0.y = _t11.x;
-				float4 _t12 = max(r0.yyyy, cb0[6].yyyy);
-				r0.y = _t12.x;
-				float4 _t13 = min(r0.yyyy, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r0.y = _t13.x;
-				float4 _t14 = (r0.yyyy * cb0[6].zzzz);
-				r0.y = _t14.x;
-				float4 _t15 = mad(v2.xxxy, cb0[5].xxxy, cb0[5].zzzw);
-				r0.z = _t15.x;
-				r0.w = _t15.y;
-				r1 = tex2D(_T0, (r0.zwzz).xy);
-				float4 _t16 = (r0.yyyy * r1.wwww);
-				r0.y = _t16.x;
-				float4 _t17 = (r0.xxxx * r0.yyyy);
-				r0.x = _t17.x;
-				float4 _t18 = (cb0[7].yyyy + float4(asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u), asfloat(0xbf800000u)));
-				r0.y = _t18.x;
-				float4 _t19 = mad(cb0[7].zzzz, r0.yyyy, float4(asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u), asfloat(0x3f800000u)));
-				r0.y = _t19.x;
-				float4 _t20 = (r0.yyyy * r0.xxxx);
-				r1.w = _t20.x;
-				r0 = (r1 * v1);
-				r0 = (r0 * cb0[4]);
-				r1 = mad(cb0[0], r0, r0);
-				o0 = mad(cb0[8].xxxx, r1, r0);
-				_retFlag = true; break;
-				} while (false);
-				return o0;
-			}
-			ENDCG
-		}
-	}
-	Fallback Off
+			ColorMask GBA
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float4 color : COLOR;
+	float4 texcoord : TEXCOORD;
+};
+
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float4 color : COLOR;
+	float4 texcoord : TEXCOORD;
+	float4 texcoord3 : TEXCOORD3;
+};
+
+Texture2D _MainTex;
+
+SamplerState sampler__MainTex;
+
+float4x4 unity_ObjectToWorld;
+float4 glstate_lightmodel_ambient;
+float4 unity_AmbientSky;
+float4 unity_AmbientEquator;
+float4 unity_AmbientGround;
+float4 unity_IndirectSpecColor;
+float4x4 glstate_matrix_projection;
+float4x4 unity_MatrixV;
+float4x4 unity_MatrixInvV;
+float4x4 unity_MatrixVP;
+float4 _LightColor0;
+float4 _TintColor;
+float4 _MainTex_ST;
+float4 _OpacityClamp;
+float4 _AlphaMultiplier;
+float4 _TransitionDistance;
+float4 _Falloff;
+float4 LightMultiply;
+float4 _UseGlobalLight;
+float4 _MultiplyByLightColor;
+float4 _Time;
+float4 _SinTime;
+float4 _CosTime;
+float4 unity_DeltaTime;
+float4 _WorldSpaceCameraPos;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.color = i.color;
+	o.texcoord = i.texcoord;
+	o.texcoord3 = float4(i.position.x * cb0[0].xyz + i.position.y * cb0[1].xyz + i.position.z * cb0[2].xyz + i.position.w * cb0[3].xyz, 0);
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[9];
+cb0[0] = _LightColor0;
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[4] = _TintColor;
+cb0[5] = _MainTex_ST;
+cb0[6] = float4(0.0, _OpacityClamp.x, _AlphaMultiplier.x, _TransitionDistance.x);
+cb0[7] = float4(_Falloff.x, LightMultiply.x, _UseGlobalLight.x, 0.0);
+cb0[8] = float4(_MultiplyByLightColor.x, 0.0, 0.0, 0.0);
+
+float4 cb1[5];
+cb1[0] = _Time;
+cb1[1] = _SinTime;
+cb1[2] = _CosTime;
+cb1[3] = unity_DeltaTime;
+cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	r0.xyz = i.texcoord3.xyz + -(cb1[4].xyz);
+	r0.x = dot(r0.xyz, r0.xyz);
+	r0.x = sqrt(r0.x);
+	r0.x = r0.x / cb0[6].w;
+	r0.x = log2(r0.x);
+	r0.x = r0.x * cb0[7].x;
+	r0.x = exp2(r0.x);
+	r0.x = min(r0.x, 1);
+	r0.x = -(r0.x) + 1;
+	r0.y = cb0[0].y + cb0[0].x;
+	r0.y = r0.y + cb0[0].z;
+	r0.y = r0.y * 0.333333343;
+	r0.y = max(r0.y, cb0[6].y);
+	r0.y = min(r0.y, 1);
+	r0.y = saturate(r0.y * cb0[6].z);
+	r0.zw = i.texcoord.xy * cb0[5].xy + cb0[5].zw;
+	r1.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r1.yzw = float3(0, 0, 1);
+	r0.y = r0.y * r1.w;
+	r0.x = saturate(r0.x * r0.y);
+	r0.y = cb0[7].y + -1;
+	r0.y = cb0[7].z * r0.y + 1;
+	r1.w = r0.y * r0.x;
+	r0 = r1 * i.color;
+	r0 = r0 * cb0[4];
+	r1 = cb0[0] * r0 + -(r0);
+	o = cb0[8].x * r1 + r0;
+
+	return o;
+
+}
+            ENDCG
+        }
+    }
+    Fallback Off
 }
