@@ -1,68 +1,9 @@
-updated_utc: 2026-12-27T11:05:48Z
-runner_host_utc_epoch: 1798369548
-container_id: 1328a0f4dd4b
+updated_utc: 2026-12-31T11:13:14Z
+runner_host_utc_epoch: 1798715594
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 30G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/44#Landmark_Vasagatan/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/43#Landmark_Small#10/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/42#Landmark_Small#9/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/41#Landmark_Small#8/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/40#Landmark_Small#7/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/39#Landmark_Small#6/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/38#Landmark_Small#5/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/37#Landmark_Small#4/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/36#Landmark_Small#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/35#Landmark_Small#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/34#Landmark_Small#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/33#Landmark_Boat#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/32#Landmark_Big#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/31#Landmark_Pilot#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/30#Landmark_Big#Twin peak/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/29#Landmark_Big#Cresent/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/28#Landmark_Big#OG/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/21#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/Resources/Data.asset
- 0.0 kb	 0.0% Assets/PhysicMaterial/Snowmobile.physicMaterial
- 0.0 kb	 0.0% Assets/PhysicMaterial/SlipperyFish.physicMaterial
- 0.0 kb	 0.0% Assets/PhysicMaterial/Cliff.physicMaterial
--------------------------------------------------------------------------------
-Unloading 3531 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 1738 unused Assets / (27.2 MB). Loaded Objects now: 28065.
-Memory consumption went from 0.94 GB to 0.91 GB.
-Total: 343.643100 ms (FindLiveObjects: 155.436018 ms CreateObjectMapping: 1.201742 ms MarkObjects: 115.783353 ms  DeleteObjects: 71.220376 ms)
 
-Build Finished, Result: Success.
-Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-[Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            2.812 ms
-	Integration:            590.938 ms
-	Integration of assets:  0.006 ms
-	Thread Wait Time:       0.009 ms
-	Total Operation Time:   593.765 ms
-Unloading 0 unused Assets / (0 B). Loaded Objects now: 28058.
-Memory consumption went from 0.81 GB to 0.81 GB.
-Total: 33.775018 ms (FindLiveObjects: 2.755197 ms CreateObjectMapping: 1.046275 ms MarkObjects: 29.932353 ms  DeleteObjects: 0.039816 ms)
-
-[OfflineFull] BUILD_RESULT Succeeded apkBytes=1473863819 totalSize=5369496813 errors=702 warnings=3631 time=00:42:50.9327662
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:96)
-
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 96)
-
-Batchmode quit successfully invoked - shutting down!
