@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T17:30:18Z
-runner_host_utc_epoch: 1798738218
+updated_utc: 2026-12-31T17:30:50Z
+runner_host_utc_epoch: 1798738250
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 4.5G
+library_size: 5.3G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    After built-in stripping:   24
-    After scriptable stripping: 24
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.42 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.20s CPU time), skipped 0 variants
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/TerrainEngine/Splatmap/Diffuse-Base" pass "ShadowCaster" (vp)
-    Full variant space:         8
-    After settings filtering:   8
-    After built-in stripping:   12
-    After scriptable stripping: 12
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.19 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.50s CPU time), skipped 0 variants
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/TerrainEngine/Splatmap/Diffuse-Base in 0.00s
-    vulkan (total internal programs: 192, unique: 64)
-Compiling shader "Nature/Terrain/Diffuse" pass "FORWARD" (vp)
-    Full variant space:         2656
-    After settings filtering:   2656
-    After built-in stripping:   96
-    After scriptable stripping: 96
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 2.30 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (6.84s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Nature/Terrain/Diffuse" pass "FORWARD" (vp)
-    Full variant space:         1504
-    After settings filtering:   1504
-    After built-in stripping:   156
-    After scriptable stripping: 156
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 3.63 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 156 variants (10.82s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Nature/Terrain/Diffuse" pass "PREPASS" (vp)
-    Full variant space:         8
-    After settings filtering:   8
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.27 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.78s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Nature/Terrain/Diffuse" pass "PREPASS" (vp)
-    Full variant space:         1216
-    After settings filtering:   1216
-    After built-in stripping:   48
-    After scriptable stripping: 48
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.93 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (2.76s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Nature/Terrain/Diffuse" pass "DEFERRED" (vp)
-    Full variant space:         304
-    After settings filtering:   304
-    After built-in stripping:   48
-    After scriptable stripping: 48
-    Processed in 0.00 seconds
-    starting compilation...
+Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
+    vulkan (total internal programs: 0, unique: 0)
+Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'unity_SpecCube1' at line 75 (on vulkan)
+
+Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
+Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER1 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_FULL_STANDARD_SHADER UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_FORWARDBASE UNITY_P
+Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER2 UNI
+Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'glstate_lightmodel_ambient' at line 1439 (on vulkan)
+
+Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
+Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_FORWARDADD UNITY_PBS_USE_BRDF2
+Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER1 UNI
+Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'glstate_lightmodel_ambient' at line 2739 (on vulkan)
+
+Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
+Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_DEFERRED UNITY_PBS_USE_BRDF2
+Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER1 UNI
+Shader error in 'Hidden/MicroSplat/Terrain_Base-455847255': redefinition of 'glstate_lightmodel_ambient' at line 3835 (on vulkan)
+
+Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
+Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER1 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_FULL_STANDARD_SHADER UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_SHADOWCASTER UNITY_
+Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER2 UNI
+Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:86)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+DisplayProgressbar: Initializing
+Android PostProcess task "Initializing" took 1.5193 ms
+DisplayProgressbar: Check gradle project collisions
+Android PostProcess task "Check gradle project collisions" took 0.6415 ms
+DisplayProgressbar: Preparing banner
+Android PostProcess task "Preparing banner" took 2.3422 ms
+DisplayProgressbar: Incremental Player Build
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s663ms
+[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 1s247ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+WorkingDir: /github/workspace
