@@ -1,67 +1,68 @@
-updated_utc: 2026-12-31T16:27:25Z
-runner_host_utc_epoch: 1798734445
+updated_utc: 2026-12-31T16:27:57Z
+runner_host_utc_epoch: 1798734477
 container_id: 2ce09b851ee9
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.9M
+library_size: 46M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-			BackupInstance (0ms)
-			ReleaseScriptingObjects (0ms)
-			CreateAndSetChildDomain (1ms)
-		EndReloadAssembly (378ms)
-			LoadAssemblies (53ms)
-			RebuildTransferFunctionScriptingTraits (0ms)
-			SetupTypeCache (89ms)
-			ReleaseScriptCaches (0ms)
-			RebuildScriptCaches (25ms)
-			SetupLoadedEditorAssemblies (227ms)
-				LogAssemblyErrors (0ms)
-				InitializePlatformSupportModulesInManaged (109ms)
-				SetLoadedEditorAssemblies (0ms)
-				RefreshPlugins (0ms)
-				BeforeProcessingInitializeOnLoad (1ms)
-				ProcessInitializeOnLoadAttributes (85ms)
-				ProcessInitializeOnLoadMethodAttributes (32ms)
-				AfterProcessingInitializeOnLoad (0ms)
-				EditorAssembliesLoaded (0ms)
-			ExecutionOrderSort2 (0ms)
-			AwakeInstancesAfterBackupRestoration (0ms)
-Platform modules already initialized, skipping
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Client] Successfully resolved entitlement details
-Application.AssetDatabase Initial Refresh Start
-The following files have the same name as another file, but only differ in casing and will be ignored:
-	Assets/Mesh/Trashcan.asset
-	Assets/Mesh/TrashCan.asset.meta
-	Assets/Mesh/Trashcan.asset.meta
-	Assets/AnimationClip/Armature|T-pose.anim
-	Assets/AnimationClip/Armature|T-pose.anim.meta
-	Assets/AnimationClip/Armature|T-Pose.anim.meta
-	Assets/AnimationClip/Armature|T-Pose.anim
-	Assets/Mesh/TrashCan.asset
-Case sensitive file systems are not fully supported, please move or rename these files.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
- #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
- #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
- #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
- #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
- #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
- #8 Scan(ScanFilter const&)
- #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
- #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
- #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #12 InitialRefreshV2(bool)
- #13 Application::InitializeProject()
- #14 InitializeUnity(void*)
- #15 g_main_context_check
- #16 g_main_context_dispatch
- #17 g_io_channel_new_file
- #18 g_main_loop_run
- #19 gtk_main
- #20 main
- #21 __libc_init_first
- #22 __libc_start_main
- #23 _start
+Start importing Packages/com.unity.modules.androidjni/package.ModuleCompilationTrigger using Guid(c82e859b16636ddd2ca4a1f63fd34938) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '205817ba669e0e6b351c6e82d63113a1') in 0.000344 seconds 
+Start importing Packages/com.unity.modules.director/package.ModuleCompilationTrigger using Guid(c88e90bad18cceb5d182d0c805883056) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6d4fe3625cba9350122cb8b05048247d') in 0.000380 seconds 
+Start importing Packages/com.unity.modules.wind/package.ModuleCompilationTrigger using Guid(2adec19fac7df68adf1fd6eb83197bb1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '15e7ce18d8def8b8f2bd06cfe969b024') in 0.000472 seconds 
+Start importing Packages/com.unity.modules.uielements/package.ModuleCompilationTrigger using Guid(8a752aaaadd2410dd9a84e01c1bace9f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4773ffb31a2de01287ee552603e8d7cf') in 0.000415 seconds 
+Start importing Packages/com.unity.modules.uielementsnative/package.ModuleCompilationTrigger using Guid(8a1b58db370eafcb946dbce44ce054ae) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '83075fada9b5314a5bbf4e3d32c65a3c') in 0.000406 seconds 
+Start importing Packages/com.unity.modules.umbra/package.ModuleCompilationTrigger using Guid(1b6246f2248883964991eac9e9b4817c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'aa6a7d66b465c171c40b0b79c4753916') in 0.000393 seconds 
+Start importing Packages/com.unity.modules.terrainphysics/package.ModuleCompilationTrigger using Guid(cbb1a39d56ce4d9ac1a46ac505893fa7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3f06407a1f76b2118d8c09fb2f22c3cd') in 0.000404 seconds 
+Start importing Packages/com.unity.modules.animation/package.ModuleCompilationTrigger using Guid(db8e609a39b9b231fccc54e5fa4cbd1b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cc0bd340e800b8ca15c18eab5636292c') in 0.000373 seconds 
+Start importing Packages/com.unity.modules.physics/package.ModuleCompilationTrigger using Guid(5c1ee4056d0ac7ad3c5a16597fcaa38a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b82a50f5af77343cba972b38531a38a') in 0.000418 seconds 
+Start importing Packages/com.unity.modules.subsystems/package.ModuleCompilationTrigger using Guid(8d4bc6bfa28760b29f13174d6b6ea710) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c2814b6c2993e8e882ff890e64ad0a6f') in 0.000438 seconds 
+Start importing Packages/com.unity.modules.screencapture/package.ModuleCompilationTrigger using Guid(cd561f5f687aed43bf280c27a84f79e3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '274072eeb65f55249b4bdfbc347dac35') in 0.000426 seconds 
+Start importing Packages/com.unity.modules.unitywebrequestwww/package.ModuleCompilationTrigger using Guid(ae87256f29d9c8b50490f4caf75b2c41) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e350502fcf6deec7cbb3d53b4e7109a0') in 0.000446 seconds 
+Start importing Packages/com.unity.modules.imgui/package.ModuleCompilationTrigger using Guid(be13c398521e3c1ad21fb9da30ab2ab6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '723283324acefc0c72d80fb1d2552556') in 0.000399 seconds 
+Start importing Packages/com.unity.modules.physics2d/package.ModuleCompilationTrigger using Guid(fe6a6957b37b61417b457a1e0541791d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '84ae7d43c25d4e88823596a24be44728') in 0.000413 seconds 
+[ScriptCompilation] Requested script compilation because: InitialRefresh: Force Refresh Recompile flag enabled
+[API Updater] Processing imported assemblies took 158 ms (45/45 assembly(ies)).
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Timeline.dll" --output "/tmp/tmp64139912.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/FbxBuildTestAssets.dll" --output "/tmp/tmp40a58c50.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/works
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/FMODUnityResonance.dll" --output "/tmp/tmp379d938a.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/works
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/FMODUnity.dll" --output "/tmp/tmp49d4b386.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Libr
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/JBooth.MicroSplat.Core.dll" --output "/tmp/tmp55ea9c39.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/w
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/MeshExtension.dll" --output "/tmp/tmp1d114d13.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/NavMeshComponents.dll" --output "/tmp/tmp4c8b3a5b.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/PathCreator.dll" --output "/tmp/tmp6ae9a525.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Li
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/PlayFab.dll" --output "/tmp/tmp2198697d.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Librar
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Sirenix.OdinInspector.Attributes.dll" --output "/tmp/tmp67388da4.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.UI.dll" --output "/tmp/tmp57677f0f.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Tayx.Graphy.dll" --output "/tmp/tmp6e8a8de8.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Li
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.DataPrivacy.dll" --output "/tmp/tmp65b74866.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/git
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.StandardEvents.dll" --output "/tmp/tmp30887370.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.Tracker.dll" --output "/tmp/tmp6d3bf0f4.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Burst.dll" --output "/tmp/tmp767ead2e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Li
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Mathematics.dll" --output "/tmp/tmp4eba9c16.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Collections.dll" --output "/tmp/tmp1ca0fc7a.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Formats.Fbx.Runtime.dll" --output "/tmp/tmp769eaea0.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/githu
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.InputSystem.ForUI.dll" --output "/tmp/tmp34827c1d.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.InputSystem.dll" --output "/tmp/tmpde5eb5e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspa
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Netcode.Runtime.dll" --output "/tmp/tmp5ea1127e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/wo
