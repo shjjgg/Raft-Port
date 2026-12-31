@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T17:19:42Z
-runner_host_utc_epoch: 1798737582
+updated_utc: 2026-12-31T17:20:14Z
+runner_host_utc_epoch: 1798737614
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 2.0G
+library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
     starting compilation...
-    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
-    Full variant space:         2
-    After settings filtering:   2
-    After built-in stripping:   6
-    After scriptable stripping: 6
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.15s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
-    Full variant space:         2
-    After settings filtering:   2
-    After built-in stripping:   6
-    After scriptable stripping: 6
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.20s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Builtin Debug Views in 0.00s
-    vulkan (total internal programs: 21, unique: 7)
-Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
-    Full variant space:         2592
-    After settings filtering:   2592
-    After built-in stripping:   7776
-    After scriptable stripping: 7776
-    Processed in 0.01 seconds
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
     starting compilation...
-    [ 60s] 2881 / 7776 variants ready
-    [120s] 5562 / 7776 variants ready
-    finished in 174.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 7776 variants (522.22s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.24s
-Serialized binary data for shader Hidden/Post FX/Uber Shader in 0.07s
-    vulkan (total internal programs: 7776, unique: 2592)
-Compressed shader 'Hidden/Post FX/Uber Shader' on vulkan from 16.93MB to 1.37MB
-Compressed shader 'Hidden/Post FX/Uber Shader' in 0.11s
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UltimateWater/Utility/Noise in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+LightingSettings: switching bake backend from 1 to 0.
+Compiling shader "Legacy Shaders/Transparent/VertexLit" pass "" (vp)
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   9
+    After scriptable stripping: 9
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.38s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Legacy Shaders/Transparent/VertexLit" pass "" (vp)
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Legacy Shaders/Transparent/VertexLit in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Compiling shader "Standard" pass "FORWARD" (vp)
+    Full variant space:         12616
+    After settings filtering:   12616
+    After built-in stripping:   912
+    After scriptable stripping: 912
+    Processed in 0.00 seconds
+    starting compilation...
