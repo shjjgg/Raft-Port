@@ -1,67 +1,67 @@
-updated_utc: 2026-12-31T15:49:22Z
-runner_host_utc_epoch: 1798732162
+updated_utc: 2026-12-31T15:49:53Z
+runner_host_utc_epoch: 1798732193
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #28  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #29  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #30  (Mono JIT Code) [RaftOfflineFullBuilder.cs:81] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
- #31  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
- #32 mono_get_runtime_build_info
- #33 mono_runtime_invoke
- #34 mono_runtime_invoke
- #35 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #36 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #37 Application::ParseARGVCommands()
- #38 Application::FinishLoadingProject()
- #39 InitializeUnity(void*)
- #40 g_main_context_check
- #41 g_main_context_dispatch
- #42 g_io_channel_new_file
- #43 g_main_loop_run
- #44 gtk_main
- #45 main
- #46 __libc_init_first
- #47 __libc_start_main
- #48 _start
+	Integration:            60.366 ms
+	Integration of assets:  9.319 ms
+	Thread Wait Time:       -0.074 ms
+	Total Operation Time:   264.758 ms
+Unloading 125 unused Assets / (1.4 MB). Loaded Objects now: 46468.
+Memory consumption went from 0.74 GB to 0.74 GB.
+Total: 18.545354 ms (FindLiveObjects: 2.758684 ms CreateObjectMapping: 1.132777 ms MarkObjects: 13.761708 ms  DeleteObjects: 0.891203 ms)
 
-Unloading 5440 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/35#Landmark_Small#2.unity'
+Unloading 35 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Shader error in 'MicroSplat/Terrain (1)': redefinition of 'unity_ObjectToWorld' at line 3489 (on glcore)
+Loaded scene 'Assets/_Scenes/Landmarks/35#Landmark_Small#2.unity'
+	Deserialize:            183.944 ms
+	Integration:            51.119 ms
+	Integration of assets:  8.744 ms
+	Thread Wait Time:       -0.031 ms
+	Total Operation Time:   243.776 ms
+Unloading 30 unused Assets / (1.4 MB). Loaded Objects now: 44914.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 24.670842 ms (FindLiveObjects: 2.685405 ms CreateObjectMapping: 0.997802 ms MarkObjects: 20.747447 ms  DeleteObjects: 0.239349 ms)
 
-Compiling Subshader: 0, Pass: <Unnamed Pass 3>, Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_SHADOWCASTER UNITY_PBS_USE_BRDF2
-Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER1 UNI
-Shader error in 'MicroSplat/Terrain': redefinition of 'unity_ObjectToWorld' at line 3417 (on glcore)
-
-Compiling Subshader: 0, Pass: <Unnamed Pass 3>, Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PASS_SHADOWCASTER UNITY_PBS_USE_BRDF2
-Disabled keywords: SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY_HARDWARE_TIER1 UNI
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainScene.unity'
-	Deserialize:            961.887 ms
-	Integration:            861.241 ms
-	Integration of assets:  145.568 ms
-	Thread Wait Time:       -0.464 ms
-	Total Operation Time:   1968.231 ms
-Unloading 8032 unused Assets / (101.2 MB). Loaded Objects now: 62114.
-Memory consumption went from 1.35 GB to 1.25 GB.
-Total: 62.453888 ms (FindLiveObjects: 5.063184 ms CreateObjectMapping: 2.388699 ms MarkObjects: 35.479651 ms  DeleteObjects: 19.521152 ms)
-
-Created GICache directory at /root/.cache/unity3d/GiCache. Took: 0.004s, timestamps: [741.107 - 741.111]
-gi::BakeBackendSwitch: switching bake backend from 3 to 0.
-Opening scene 'Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft.unity'
-Unloading 742 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/36#Landmark_Small#3.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-[Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft.unity'
-	Deserialize:            3.971 ms
-	Integration:            40.045 ms
-	Integration of assets:  0.013 ms
-	Thread Wait Time:       0.015 ms
-	Total Operation Time:   44.044 ms
-Unloading 22731 unused Assets / (40.0 MB). Loaded Objects now: 25975.
-Memory consumption went from 1.16 GB to 1.12 GB.
-Total: 56.897383 ms (FindLiveObjects: 2.967092 ms CreateObjectMapping: 1.668121 ms MarkObjects: 14.869865 ms  DeleteObjects: 37.391360 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/36#Landmark_Small#3.unity'
+	Deserialize:            169.478 ms
+	Integration:            51.362 ms
+	Integration of assets:  9.230 ms
+	Thread Wait Time:       -0.069 ms
+	Total Operation Time:   230.002 ms
+Unloading 21 unused Assets / (1.4 MB). Loaded Objects now: 42732.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 26.548390 ms (FindLiveObjects: 2.476803 ms CreateObjectMapping: 1.054145 ms MarkObjects: 22.739562 ms  DeleteObjects: 0.277079 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/37#Landmark_Small#4.unity'
+Unloading 14 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/37#Landmark_Small#4.unity'
+	Deserialize:            103.662 ms
+	Integration:            35.255 ms
+	Integration of assets:  8.744 ms
+	Thread Wait Time:       -0.017 ms
+	Total Operation Time:   147.643 ms
+Unloading 20 unused Assets / (1.4 MB). Loaded Objects now: 35331.
+Memory consumption went from 0.73 GB to 0.72 GB.
+Total: 15.435839 ms (FindLiveObjects: 2.280456 ms CreateObjectMapping: 1.018853 ms MarkObjects: 11.875660 ms  DeleteObjects: 0.260009 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/38#Landmark_Small#5.unity'
+Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/38#Landmark_Small#5.unity'
+	Deserialize:            108.917 ms
+	Integration:            41.535 ms
+	Integration of assets:  11.276 ms
+	Thread Wait Time:       -0.017 ms
+	Total Operation Time:   161.711 ms
+Unloading 24 unused Assets / (1.4 MB). Loaded Objects now: 36960.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 18.892348 ms (FindLiveObjects: 2.151662 ms CreateObjectMapping: 1.028457 ms MarkObjects: 15.352169 ms  DeleteObjects: 0.359025 ms)
