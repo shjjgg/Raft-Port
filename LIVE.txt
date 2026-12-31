@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T17:00:41Z
-runner_host_utc_epoch: 1798736441
+updated_utc: 2026-12-31T17:01:12Z
+runner_host_utc_epoch: 1798736472
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 4.0K
+library_size: 15M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[Licensing::Module] Serial number assigned to (masked): "F4-UH72-DTGP-HVVW-Q2R9-XXXX"
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Serial number assigned to: "F4-UH72-DTGP-HVVW-Q2R9-XXXX"
-Pro License: NO
-Desktop is 1280 x 1024 @ 60 Hz
-Initialize udev device monitor.
-[Licensing::Client] Successfully resolved entitlement details
-[Package Manager] Server::Start -- Port 42011 was selected
-
-COMMAND LINE ARGUMENTS:
-/opt/unity/Editor/Unity
--batchmode
--logFile
-/dev/stdout
--quit
--serial
-(hidden)
--username
-2167720021@qq.com
--password
-(hidden)
--projectPath
-/BlankProject
-Successfully changed project path to: /BlankProject
-/BlankProject
-[UnityMemory] Configuration Parameters - Can be set up in boot.config
-    "memorysetup-bucket-allocator-granularity=16"
-    "memorysetup-bucket-allocator-bucket-count=8"
-    "memorysetup-bucket-allocator-block-size=33554432"
-    "memorysetup-bucket-allocator-block-count=8"
-    "memorysetup-main-allocator-block-size=16777216"
-    "memorysetup-thread-allocator-block-size=16777216"
-    "memorysetup-gfx-main-allocator-block-size=16777216"
-    "memorysetup-gfx-thread-allocator-block-size=16777216"
-    "memorysetup-cache-allocator-block-size=4194304"
-    "memorysetup-typetree-allocator-block-size=2097152"
-    "memorysetup-profiler-bucket-allocator-granularity=16"
-    "memorysetup-profiler-bucket-allocator-bucket-count=8"
-    "memorysetup-profiler-bucket-allocator-block-size=33554432"
-    "memorysetup-profiler-bucket-allocator-block-count=8"
-    "memorysetup-profiler-allocator-block-size=16777216"
-    "memorysetup-profiler-editor-allocator-block-size=1048576"
-    "memorysetup-temp-allocator-size-main=16777216"
-    "memorysetup-job-temp-allocator-block-size=2097152"
-    "memorysetup-job-temp-allocator-block-size-background=1048576"
-    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-    "memorysetup-temp-allocator-size-background-worker=32768"
-    "memorysetup-temp-allocator-size-job-worker=262144"
-    "memorysetup-temp-allocator-size-preload-manager=33554432"
-    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
-    "memorysetup-temp-allocator-size-audio-worker=65536"
-    "memorysetup-temp-allocator-size-cloud-worker=32768"
-    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
-    "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [140418038748032] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1772344990 [EditorId] 1772344990 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined multi-casting on [225.0.
-
-Player connection [140418038748032] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1772344990 [EditorId] 1772344990 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined alternative multi-castin
-
-[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
-Rebuilding Library because the asset database could not be found!
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_isac using Guid(d284922440fda25a291328f617e36454) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c65b0dd8501e9cf1c46f384717765c70') in 0.000593 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_vanessa using Guid(d22dcdeaf02c31d57b7bc5ba8b6bbfb9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ca8045867bd858b03afae3c32d873a46') in 0.000597 seconds
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_johan using Guid(d21e81ac7e92f4e44b664513e9a6c223) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e2453847a1da9f8df7f3a7f41214711e') in 0.000577 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_cutscenes/vl_cutscene using Guid(23a07d24253ca8263946b03eb9282758) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5d4b089110f72f85fe4202fa47641ce1') in 0.000614 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/vl_olofdialogue using Guid(23829a13ae5634a04966c1cbfa33db1c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'eac9b6caee917db1535e808a19eeb55a') in 0.000565 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_scientist using Guid(c324296c257ad2a1fb11f523b0e6f31b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9641d87bb742f963abc894b9b2c1153a') in
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_max using Guid(0495a834d0af4b6a18e660a6b51b211e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '41409afcc7d343995b1e4e9b540420e4') in 0.000628 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_biker using Guid(045e6a737521102d1a1286713d1b367c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '25a3a076288f95ee229762aba12da222') in 0.0
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_noah using Guid(f4dfce1316edee2feba809031677031e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '221c98cbe3cdf91e64807c83c39dded1') in 0.000599 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_mechanic using Guid(05c86f825e21672059a5074d02ed9466) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4ca52d335a3b2a893c313326e5348e10') in 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_oliver using Guid(362d7f55e8a0a5faea2027c789249b28) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '65207aa50ebd9ff43614a716098f2749') in 0.000648 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_annisa using Guid(771e903c0823bc8de845b02432eb6cbd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4103f8dac615af104d8cc105bfdde3a8') in 0.000627 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_caravan using Guid(a7c9e8dfb1e0927dbb758b0a1b88380b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '793ec698bc46b163d637d4dde2e04e2a') in 0.000634 se
+Start importing Assets/Plugins/FMOD/platforms/android/lib using Guid(38f8cbd2520dd363184f2f8036122106) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '25a00939a7f763b6cd8aa64af1960e30') in 0.000792 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_larry using Guid(98fd9804b09f73725ae8a1b673da54bb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7645d09bad1e5941512ffed512118f05') in 0.000635 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_kartika using Guid(f8530f37405b3d449a3ff3c42663e6a5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '499ccf20ace2b3fefc3ce89ac8dfccf4') in 0.000698 seconds
+Start importing Assets/Scripts/Game/Tayx/Graphy/CustomizationScene using Guid(193c1a81b76992122a9dadd50e223f98) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ab9779388794036eec81dba63eceda7a') in 0.001250 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_hanne/vl_hannedialogue using Guid(397ed7b9cf47e961baa2aca9a57b24fb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ed9752ef3e16059535063d0454b87792') in 0.000644 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_tangaroa using Guid(3a0e90dbffbad543ebbbaa222f24e0c4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7eda6390d01c45434f36c5f19c7f07d3') in 0.000648 s
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_zayana using Guid(8a394d93927018ed9a15f28033e5619d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ae39deb771deb9f40ddbc40402b0b16e') in 0.000664 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_suit using Guid(ba6d115b6565364659bba4e8635d6950) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1282c9182d130aa4ac2b9d6717dbb62d') in 0.00
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/vl_dettodialogue using Guid(3bcbd39e342bd90f194cc7fdb07c7585) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '033dcc7d3bb36a150c6ee1f29bba182f') in 0.000668 seconds 
+Start importing Assets/Scripts/Game/I2/Loc/SimpleJSON using Guid(4bcdf855722ed1c158bf36460f1823e7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e71c7e2da214263160aaf0552e655f8') in 0.001365 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_temperance using Guid(9b5f8351d6f31ed2484fec35c6fbf8d2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7f18bc691b233b4b5ff47e430dc5bd62') in 0.000661
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_radiotower using Guid(ab2e73c6dc27283c6bdd9f21d5563e93) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '27dbad5c53da43c1c244c00fdd6934ff') in 0.000681
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_utopia using Guid(0c6cb7015c6a0e97a8b6d415001b31c0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '66c5d10cb9e785990ea4b9814483e1a7') in 0.000658 sec
+Start importing Assets/Scripts/Game/Knife/DeferredDecals/Spawn using Guid(7cb97423dfd2c46a2a611df6d13756e6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '51a3e7b48403bd2972df90b3144cd15d') in 0.002635 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_balboa using Guid(3d5a9583a61b7df40a10124650967a17) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '630bea03fcbdfc400de5e75631391311') in 0.000580 sec
+Start importing Assets/Scripts/Game/PlayFab/Party/_Internal using Guid(ad327c5e66be8aba08b158e9c1732568) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8266a276a17ee52de449ac8b8245fed9') in 0.002023 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_citra using Guid(bef6550362fd86253883dc4a33ad1d07) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a091d00a242d917be528ed06220aa365') in 0.000644 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_ika using Guid(5f98b112ca01e73fead118dfaa22daff) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c8836df000501201cf7a77743cbe40c0') in 0.000643 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_toshiro using Guid(af010eb1b62a024f581d40476800d2e2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '08f5eea8d3641dbd06115f7b5a3230f2') in 0.000594 seconds
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_tangaroa/vl_tangaroa using Guid(82fb0feba59fb276a8fcd201fa60a0e2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fc2400a655d0f174b038b9a36d1c886b') i
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_larry/vl_larry using Guid(1485e35bc40195d24aedb8297d5f1340) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb24f561cc26d38550bf4fd5012abf18') in 0.000551 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_ulla/vl_ulla using Guid(b407dc0b0c932f26d9f27cfc7ebb8457) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ab0f8c4c4aa2d3793c277fa055dba1d4') in 0.000574 se
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_vanessa/vl_vanessa using Guid(0525ef3da91fe3015ad119e593e29981) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b877e8cba1c4fa1ee60096d5b8a54638') in 0.000
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_temperance/vl_temperance using Guid(95218cffa9046fbd4b7eabff0b35e9fa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6d46e7544ae83b40aa8855ee1f024085
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_max/vl_max using Guid(064b340f7fc5621f4b65d08a702b1ecd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '532ab2bcaff87dafc0bf943c66e01d9c') in 0.000590 seco
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_oliver/vl_oliver using Guid(66cf63964b5874610a29ccaf3e2a922b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '646290b0e993dab02e7b7ccf0b31c415') in 0.00058
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_zayana/vl_zayana using Guid(a6fd2c444902ca291bb8e70ebc6b2fb8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0bfc10408cc45dced788721bee43b49a') in 0.00059
+Start importing Assets/Plugins/FMOD/platforms/android/lib/arm64-v8a using Guid(57a7b19ab8b2f71799b82bee5d6ba5f1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e7053024462bf3949f570bc33ca10019') in 0.000753 seconds 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_annisa/vl_annisa using Guid(57ef8475e299696d69e072ec7d68ef02) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '361d04300fd418d1b7bc3db5c7645bdf') in 0.00061
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_toshiro/vl_toshiro using Guid(972a155324d6394cca20f4693190020d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ddb44c6098769744337f95641b5998b') in 0.000
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_johan/vl_johan using Guid(f74f03f3f62e7080d9242fa9783bbdbc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd581f13cd2bffdbad541514d2bbcdd47') in 0.000613 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_utopia/vl_utopia using Guid(48b3092cd9b7a3ebba04714881a7d151) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1234cf9accfd85f1e2b153c738855eae') in 0.
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_timur/vl_timur using Guid(780375e53760c1f03a1df2effe4d4dcf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9c20ab82b37445a769e082f610de12e3') in 0.000651 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_ika/vl_ika using Guid(b8844020713ccf10ba0c764fff419426) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5befcff3a6c0c10bc3542ec4eae35ebc') in 0.000598 seco
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_noah/vl_noah using Guid(d88e067b6d539f33dae8a8782ca6365e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '678b97ee980199980f0938ec2c8c3260') in 0.000586 se
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_caravan/vl_caravan using Guid(79fb769367731a6a69da2c4cf3378a86) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '71e595b38848c24ed1573b957f5b7ddb') in 
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_biker/vl_biker using Guid(a90cfe7ca91e6ad16a8a39b4ee564a19) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '84d7c2c2240f8a081c10c33a72d08ca8
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_suit/vl_suit using Guid(1aff90e30dfc6a042844deb9cad01682) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a54a9b4912372ecba3bc4f75c54c1047')
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_scientist/vl_scientist using Guid(2b958e5ea6568829daa4698528833921) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd5d3a6159c9b5a224d4f9a66
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_mechanic/vl_mechanic using Guid(5ba414af22e82184787d6ee15a2b6763) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c8bcbaad6a347996e41a0b83fc
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_isac/vl_isac using Guid(4de762d4b8a570eb8b2e770c1b9f6b4b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6bf19c03ff9c0aa6082f26aaf97b6e3b') in 0.000650 se
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_balboa/vl_balboa using Guid(fdd252480d08b8670a5adca1d7808605) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ad1dfb4ed2b1bf7b7b644d7cea54d3ae') in 0.
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_varuna/vl_varuna using Guid(7e55e2c3a9c51cdc390223247a11f28a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ca3289b2c46facc45aa82bf0c7203bc1') in 0.
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_vasagatan/vl_vasagatan using Guid(9ef45d3cc37fb00fb8e2f9c39773394b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3179e5de63e1ec27c043caf41a465976')
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_radiotower/vl_radiotower using Guid(9e2721aec7166da3dbf1e16eee745f4c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e1a626fc6676869175cf3192aa388b50
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_kartika/vl_kartika using Guid(dec20c8a467d2617a92c172c0112789e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3426b38a8d6a76b3db4ad16bfe81b6f7') in 0.000
+Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_citra/vl_citra using Guid(5f9c06be05aa5efff8a97223afed9dcc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb2ec29bea0406a99a32b0b9f389ee4c') in 0.000628 
