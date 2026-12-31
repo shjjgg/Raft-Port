@@ -62,12 +62,16 @@ float4 _texcoord_ST;
 float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _LightColor0;
@@ -495,12 +499,16 @@ float4 _texcoord_ST;
 float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _LightColor0;
@@ -868,12 +876,16 @@ float4 _texcoord_ST;
 float4x4 unity_WorldToObject;
 float4 unity_LODFade;
 float4 unity_WorldTransformParams;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _Normal_ST;
@@ -1029,12 +1041,16 @@ float4 unity_ShadowSplitSpheres[4];
 float4 unity_ShadowSplitSqRadii;
 float4 unity_LightShadowBias;
 float4x4 unity_WorldToObject;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 

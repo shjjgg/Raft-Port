@@ -133,12 +133,16 @@ float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4x4 unity_WorldToObject;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _LightColor0;
@@ -706,7 +710,9 @@ float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4x4 unity_WorldToLight;
 float4x4 unity_WorldToObject;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
@@ -1221,12 +1227,16 @@ float4 unity_ShadowSplitSpheres[4];
 float4 unity_ShadowSplitSqRadii;
 float4 unity_LightShadowBias;
 float4x4 unity_WorldToObject;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 
@@ -1450,12 +1460,16 @@ float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4 _ScreenParams;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _SpecColor;
@@ -1825,12 +1839,16 @@ float4x4 unity_WorldToObject;
 float4 _SinTime;
 float4 _CosTime;
 float4 unity_DeltaTime;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 

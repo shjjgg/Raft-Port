@@ -52,12 +52,16 @@ Texture2D _MainTexture;
 SamplerState sampler__MainTex;
 SamplerState sampler__MainTexture;
 
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _LightColor0;

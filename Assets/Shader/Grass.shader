@@ -79,12 +79,16 @@ float4 unity_SHBg;
 float4 unity_SHBb;
 float4 unity_SHC;
 float4x4 unity_WorldToObject;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _LightColor0;
@@ -577,12 +581,16 @@ float4 _CosTime;
 float4 unity_DeltaTime;
 float4 _WorldSpaceCameraPos;
 float4 _ScreenParams;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _LightColor0;
@@ -956,12 +964,16 @@ float4 unity_SHBg;
 float4 unity_SHBb;
 float4 unity_SHC;
 float4x4 unity_WorldToObject;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 _TextureSample0_ST;

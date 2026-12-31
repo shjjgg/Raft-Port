@@ -85,12 +85,16 @@ SamplerState sampler_unity_SpecCube1;
 
 float4 _TerrainHeightmapRecipSize;
 float4 _TerrainHeightmapScale;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 unity_BaseInstanceID;
@@ -1431,12 +1435,16 @@ SamplerState sampler_unity_ProbeVolumeSH;
 float4x4 unity_WorldToLight;
 float4 _TerrainHeightmapRecipSize;
 float4 _TerrainHeightmapScale;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 unity_BaseInstanceID;
@@ -2728,12 +2736,16 @@ SamplerState sampler__PerTexProps;
 
 float4 _TerrainHeightmapRecipSize;
 float4 _TerrainHeightmapScale;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4x4 unity_MatrixV;
 float4x4 unity_MatrixInvV;
 float4 unity_BaseInstanceID;
@@ -3821,12 +3833,16 @@ SamplerState sampler__Control0;
 
 float4 _TerrainHeightmapRecipSize;
 float4 _TerrainHeightmapScale;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4 glstate_lightmodel_ambient;
+#endif
 float4 unity_AmbientSky;
 float4 unity_AmbientEquator;
 float4 unity_AmbientGround;
 float4 unity_IndirectSpecColor;
+#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
 float4x4 glstate_matrix_projection;
+#endif
 float4 _LightPositionRange;
 float4 _LightProjectionParams;
 float4 unity_4LightPosX0;

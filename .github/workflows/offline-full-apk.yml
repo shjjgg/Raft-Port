@@ -284,10 +284,15 @@ jobs:
         retention-days: 7
     - name: Stage import buckets via hardlinks
       id: stage_cache
-      if: success()
+      if: always()
       shell: bash
       run: |
         set -e
+        echo "has_db=0" >> "$GITHUB_OUTPUT"
+        if [ ! -d Library/Artifacts ] || [ -z "$(ls -A Library/Artifacts 2>/dev/null)" ]; then
+          echo "Library/Artifacts is empty; skip caching cold-import artifacts"
+          exit 0
+        fi
         rm -rf _ci_cache
         mkdir -p _ci_cache/bdb/Library
         for sub in b0 b1 b2 b3; do mkdir -p "_ci_cache/$sub/Library/Artifacts"; done
@@ -305,51 +310,53 @@ jobs:
             cp -al "$d" "_ci_cache/$g/Library/Artifacts/" 2>/dev/null || cp -a "$d" "_ci_cache/$g/Library/Artifacts/"
           fi
         done
+        mkdir -p Library/ShaderCache
+        echo "has_db=1" >> "$GITHUB_OUTPUT"
         du -sh _ci_cache/* || true
     - name: Save LibCache bdb
-      if: success() && steps.stage_cache.outcome == 'success'
+      if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
         path: _ci_cache/bdb
         key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b0
-      if: success() && steps.stage_cache.outcome == 'success'
+      if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
         path: _ci_cache/b0
         key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b1
-      if: success() && steps.stage_cache.outcome == 'success'
+      if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
         path: _ci_cache/b1
         key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b2
-      if: success() && steps.stage_cache.outcome == 'success'
+      if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
         path: _ci_cache/b2
         key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b3
-      if: success() && steps.stage_cache.outcome == 'success'
+      if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
         path: _ci_cache/b3
         key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
     - name: Save LibShader cache
-      if: success()
+      if: always()
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
         path: Library/ShaderCache
         key: LibShaderV4-2021.3.45f2-${{ github.sha }}
     - name: Prune superseded caches to protect 10GB quota
-      if: success()
+      if: always()
       continue-on-error: true
       env:
         GH_TOKEN: ${{ github.token }}
