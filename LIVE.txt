@@ -1,5 +1,5 @@
-updated_utc: 2026-12-31T18:56:36Z
-runner_host_utc_epoch: 1798743396
+updated_utc: 2026-12-31T18:57:08Z
+runner_host_utc_epoch: 1798743428
 container_id: 645e7540527a
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Resources/iitems/placeable items/Placeable_TrophyBoard_Small.asset using Guid(719d83da819754d4696ef208897f7f62) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6ff6264021effb98f8b5be9dd9e97b1f') in 0.000926 seconds 
-Start importing Assets/Mesh/UT_Set_Tower_LarsRoom_col.asset using Guid(71dd1026252285b429ac8370e382c8b3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cd2a8fc403a1faffba9dc8a39fbe0a67') in 0.001671 seconds 
-Start importing Assets/Mesh/VP_SteelBeam03.asset using Guid(713fb0e24cceb4242b8ac1d64fe80ef4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '55592e5dd43a6e96c35f56e5e1c94cc9') in 0.000865 seconds 
-Start importing Assets/MonoBehaviour/MonoBehaviour_12.asset using Guid(8100940e788394d429bd16782e46ce0e) Importer(-1,00000000000000000000000000000000) Main Object Name '' does not match filename 'MonoBehaviour_12'
- -> (artifact id: '655c4ab12cebb00eea20b52478ba15ed') in 0.000809 seconds 
-Start importing Assets/Mesh/SwordPart_L.001.asset using Guid(819000985fa297c4795e53ac075707fe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '463974ac54ccb801ebc2a0b892eed8b9') in 0.000771 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofDialogue_8.asset using Guid(81b0113dc82f786439e82e46d4e53664) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a61ec3c70b79d67ff86ce3caa1c3830f') in 0.
-Start importing Assets/Sprite/Item_DecoPlantHibiscus.asset using Guid(8181a5622f6d5964ebbb7a7673de5a1e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'be0ac8f4596926d1692079d3c468f991') in 0.000553 seconds 
-Start importing Assets/Mesh/UT_ClothOverhangBig14.asset using Guid(8172c3d23b9744c47a8de4b5352bc624) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b838caec67990e582ad6d0ba6b0fd0e4') in 0.000853 seconds 
-Start importing Assets/Sprite/Item_DecoMotivationalSign03.asset using Guid(81920c81437a589408a420461f1c5284) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c4f61a109280cf1821009bc55069b21b') in 0.000472 seconds 
-Start importing Assets/Mesh/Pinboard.asset using Guid(81a288b2a7777274bb4140d674833ca8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2aeaa044c3679c29a37026aca63e37b8') in 0.000881 seconds 
-Start importing Assets/Mesh/RT_WallVent.asset using Guid(81f23c8bf4bcb554a9593995d0af9fbf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd26ef33e9444f6d43debaf2722169e2d') in 0.000577 seconds 
-Start importing Assets/Mesh/FuelTankGauge.asset using Guid(81833b53d1507dc4ab40982de07f2dd5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b82e9cc0af1267ed021f6174dfc1d1b2') in 0.000563 seconds 
-Start importing Assets/Mesh/TrayHolder2.asset using Guid(8144bff36b5f04c408ba80ac3e8c3858) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2c1008ce548bc5911bf5463e2570d0c5') in 0.001661 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_hanne/DialogueData_HanneDialogue_8.asset using Guid(81c4121fbf6d36a4ba427ea32f23b2d0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '37055c0ace7140f442363c1e1031e0b9') in 
-Start importing Assets/Resources/so_questitems/so_questitems vasagatan/Vasagatan_BoltCutter.asset using Guid(81e4d41cacc9e764b8204939864d2c08) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f07c36c86e6b7433e5424799d7197499') in 0.000891 secon
-Start importing Assets/Mesh/Plane.010.asset using Guid(81e4657c515f6d8459870c5810ba8b49) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '31869bb84081c004a06a67380bb55bcc') in 0.000599 seconds 
-Start importing Assets/Mesh/Block_Wall_Gate_Wood_Long_DoorL.asset using Guid(8105c4defcf223047850e8522d0c3330) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c61b7b0f17648e9a108698789cb2ffd5') in 0.000553 seconds 
-Start importing Assets/Mesh/BigPalm3_LOD2.asset using Guid(8195ca74224878f43afee2c8f4abf3d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '19d822c2b1cf22ad81ee03bff3302ff9') in 0.000853 seconds 
-Start importing Assets/Mesh/BearSign5.asset using Guid(81d5f6a29c9ff4d428a0dc4a1c58e205) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9097ee3c40a4e30834aaa0b4b2ea8a91') in 0.000516 seconds 
-Start importing Assets/Sprite/Blueprint_CropPlotLargeT3.asset using Guid(81f552ee90e830a4d88cdc958a6ab38d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3faa0304352d1b00e1c6a5153663a002') in 0.001193 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_Chair_Stool_Small.asset using Guid(81365f494ce8f7447b4caa4516fa4314) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '028b046abf6e66ca8161aaa2e380e58d') in 0.001957 seconds 
-Start importing Assets/Mesh/Sprinkler_Pointer.asset using Guid(81568a91cf0796d4fb1478049763eb59) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '95a2e47cb759014ca7e67d32f2b59343') in 0.000525 seconds 
-Start importing Assets/Mesh/VP_PortableToilet_3.asset using Guid(81b68fff7cc82ba4b851c3c27816d925) Importer(-1,00000000000000000000000000000000) Main Object Name 'VP_PortableToilet' does not match filename 'VP_PortableToilet_3'
- -> (artifact id: '0f65be17fa96c6c420d4a832b41cd321') in 0.007439 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_hanne/vl_hannedialogue/VL_HanneDialogue_17_1.asset using Guid(81376c0021aa98c4ba73f58ef5c95997) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7102621421e9fc182f57f0306b09
-Start importing Assets/Mesh/Headboard.asset using Guid(81c71a724bb4d6e4792d3b6cc8c1d11a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c8aff667125f6328547785a2eef3fc77') in 0.000721 seconds 
-Start importing Assets/Sprite/Item_FishT3_Lionfish.asset using Guid(81d78760579388642a8c0e07927cb2e1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5fc324cab6f8b3e4ec9aa76116859a5a') in 0.000746 seconds 
-Start importing Assets/Mesh/UT_HutBig03Wall_A_LOD1.asset using Guid(810a904e52ffe1f409adaf6297937ae4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e75383508fb5097b2da4245e55e3d156') in 0.004725 seconds 
-Start importing Assets/Mesh/TP_Moontown_Barrel04.asset using Guid(812a9b8faac09cd41b889ab924f0d744) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e9b8f7146754a2b1f6572005b926fc36') in 0.000743 seconds 
-Start importing Assets/Avatar/BoarAvatar.asset using Guid(814a32690519bb3479f6dc6be49a5413) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f2b70f12dd09a08c7bae45cb1178c66d') in 0.000911 seconds 
-Start importing Assets/MonoBehaviour/MonoBehaviour_62.asset using Guid(816a5a814782d0843bfb34ba40e79dae) Importer(-1,00000000000000000000000000000000) Main Object Name '' does not match filename 'MonoBehaviour_62'
- -> (artifact id: '02eec27a8ed5a900171846e729eaa0eb') in 0.000954 seconds 
-Start importing Assets/Mesh/INSIDE_BASE__MID_CORNER_WINDOW_G.asset using Guid(819ab8fd7ddbdd949a235b3999d18c9d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7e4ed67eb77a467b824b57f3751f940d') in 0.000543 seconds 
-Start importing Assets/Mesh/Deco_CupboardSmall_DPSFloor_Box1.asset using Guid(813b15aa35d224d4cb7688f77013469c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '60a4f5828b833d10f3eb94e5667a90f9') in 0.000694 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_hanne/DialogueData_HanneDialogue_10.asset using Guid(815bea0ca3e67974abe2705e89496a42) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7f5414670acf14602676366908260a83') in
-Start importing Assets/MonoBehaviour/ItemYield_Pickup_Landmark_Blueprint_Recycler.asset using Guid(819c68d94ed0c084ca31a5f36a15f109) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6ae3f98b81becc634bce6415528bd2f2') in 0.001348 seconds 
-Start importing Assets/Mesh/Cables_Ceiling_Mattress_Bent_Mattress_Regular_Junk_Papers_1.asset using Guid(81bc35bb5d900964c8d791b9c348ac84) Importer(-1,00000000000000000000000000000000) Main Object Name 'Cables_Ceiling_Mattress_Bent_Mattress_Regular_Junk_Papers
- -> (artifact id: '5e4c33113fd8c3e236b2f5c26a4fdc9b') in 0.003654 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_temperance/vl_temperance/VL_Temperance_Bruno5_4.asset using Guid(815da357ef15f2e43bb275251fa885b3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '834
-Start importing Assets/Resources/SO_HapticStringEvents.asset using Guid(819df6249ad96514abe246c1c046de9e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb6b310e2833f2896403baf1602cd87f') in 0.001138 seconds 
-Start importing Assets/Mesh/TP_SeleneComputerChallenge_LampGreen.asset using Guid(812f90429f309994c91c94b529b9e478) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd7bfe377c93c60bde4f9ac5b1e4eeeae') in 0.000527 seconds 
-Start importing Assets/Mesh/SignWall_SurfaceAccessUp.asset using Guid(81af66884ed5e8841852ee1280c5e066) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6b42f0ecfcdce9aecd8216c2816f25e7') in 0.000538 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_citra/vl_citra/VL_Citra_Dialogue4.asset using Guid(9140a5d3154e7c34aa5045bb3f1cd185) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '120af5f7f82080c89206e9
-Start importing Assets/Mesh/BirchTree_Small1_LOD0.asset using Guid(9161a3889c5eb98409643246a4a71d5c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6710ec698be51e610b3bcd26a82eaa63') in 0.002194 seconds 
-Start importing Assets/Sprite/Item_UT_Plant01.asset using Guid(91712148016a3014db798a866bfdc115) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'deda1d22a0a00a230a18b6c3a03629ec') in 0.000650 seconds 
-Start importing Assets/Sprite/Item_Vimpel.asset using Guid(9171868e16bb48049a2c265b85d2fd1a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1c7b29729622b4eefdef23b61b71caaf') in 0.000610 seconds 
-Start importing Assets/Mesh/Scrap4.asset using Guid(914213d40e72a4346a2b821bd17d384e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7f98793fa35c6f8f997a4d5bc336055f') in 0.000566 seconds 
-Start importing Assets/Mesh/RestaFence.asset using Guid(915203d6213961f4c85fe23dc1e60839) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6c795c9d9a2d52d914bb09401b18978c') in 0.000735 seconds 
-Start importing Assets/Sprite/Piano_Radial_1.asset using Guid(91624051ff9df304c93c92e0c347ab30) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6b14c26dc1bec26da416846bddfd9452') in 0.000880 seconds 
-Start importing Assets/Mesh/TP_TelephoneAntenna.asset using Guid(9172762978f6c384b956fbeb417090cd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8dcbca8dcdd377a9a47d0d6e7f4fa747') in 0.002982 seconds 
-Start importing Assets/Sprite/ButtonSquare.asset using Guid(9182f0755ed3d1f478ce1881e4de8a68) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a1710f288626b7389618d394ed971030') in 0.000828 seconds 
-Start importing Assets/Mesh/TB01_.asset using Guid(91c2ad7c8cd56334f8151c86ef31c03f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '548dbe4a2272127589c92a63c1ba4221') in 0.000594 seconds 
-Start importing Assets/Mesh/UT_WaterTank_PipeSlot.asset using Guid(91246399cc275e64cafe7d0ad8b7c8f2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '94aba486069520b412634b97037029d4') in 0.000936 seconds 
-Start importing Assets/Mesh/WoodflatBoard_04.asset using Guid(91d580e53aaa8a94193d638b403cb098) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a626f81cfe153803674b5946c75c0545') in 0.000719 seconds 
-Start importing Assets/Mesh/UT_Set_Tower03.asset using Guid(91e5243babf781b4fb2268a0a3369847) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '771f629e009813fef9afc4faa3971ad0') in 0.023794 seconds 
-Start importing Assets/Mesh/Block_Wall_Window_Half_Tier3.asset using Guid(91e5345d52d04a64cb0bb6a867228187) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '88586440ea0bf15dddab98c80184f36f') in 0.000629 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_tangaroa/vl_tangaroa/VL_Tangaroa_RiotLog_6.asset using Guid(9186c9994a7c4434984bd660d76fa82b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '21c34dd7
-Start importing Assets/Mesh/UT_Set_Tower_Int_PreJumpPuzzle.asset using Guid(9196a038289814e479d9dcdddbd8eeb1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c177cd0903d5caaec519acf9eb588a0e') in 0.001878 seconds 
-Start importing Assets/Mesh/Rug_01.asset using Guid(91a6d339dd2b17446af85d8fd23f4d03) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2feab9c27cc62d5fefbb01697dcb264f') in 0.000572 seconds 
+	Assets/AnimationClip/Armature|T-pose.anim
+	Assets/AnimationClip/Armature|T-Pose.anim
+	Assets/Mesh/TrashCan.asset
+	Assets/Mesh/Trashcan.asset
+	Assets/Mesh/TrashCan.asset.meta
+	Assets/Mesh/Trashcan.asset.meta
+	Assets/AnimationClip/Armature|T-Pose.anim.meta
+Case sensitive file systems are not fully supported, please move or rename these files.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
+ #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
+ #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
+ #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
+ #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
+ #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
+ #8 Scan(ScanFilter const&)
+ #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
+ #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
+ #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
+ #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
+ #13 AssetDatabase::Refresh(AssetDatabase::UpdateAssetOptions)
+ #14 DoBuildPlayer_PreBuildCleanupAndRecompile(core::basic_string<char, core::StringStorageDefault<char> > const&, BuildPlayerOptions const&, BuildTargetPlatformGroup, BuildTargetPlatform, int, dynamic_array<core::basic_string<char, core::StringStorageDefault<
+ #15 RecompileBeforeBuildPlayerOrBundle(BuildTargetPlatformGroup, BuildTargetPlatform, int, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, BuildPlayerOptions, TypeDB const&, TypeDB&, BuildReporting::BuildReport&, core::
+ #16 ProducePlayerScriptAssemblies(BuildPlayerSetup const&, BuildReporting::BuildReport&, TypeDB&, core::basic_string<char, core::StringStorageDefault<char> > const&, ScriptCompileFlags const&)
+ #17 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
+ #18 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
+ #19  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+ #20  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #21  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #22  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #23  (Mono JIT Code) [RaftOfflineFullBuilder.cs:87] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #24  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+ #25 mono_get_runtime_build_info
+ #26 mono_runtime_invoke
+ #27 mono_runtime_invoke
+ #28 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #30 Application::ParseARGVCommands()
+ #31 Application::FinishLoadingProject()
+ #32 InitializeUnity(void*)
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
+
+Asset Pipeline Refresh: Total: 0.128 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
+BuildPlayer: start building target 13
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aP.dag" --continue-on-failure ScriptAssemblies
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s101ms
+[             ] Require frontend run.  Library/Bee/1300b0aP.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/1300b0aP.dag.json" "Library/Bee/1300b0aP-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+WorkingDir: /github/workspace
