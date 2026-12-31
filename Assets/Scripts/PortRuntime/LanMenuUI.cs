@@ -388,14 +388,29 @@ namespace RaftPort
             if (_statusText != null) _statusText.text = msg;
         }
 
+        string _lastRoomListSig;
+
         void RebuildRoomList()
         {
             if (_roomListContent == null) return;
             if (!LanTransport.DiscoveryRunning && !LanTransport.SessionActive) { try { LanTransport.StartDiscovery(); } catch { } }
+            List<LanTransport.LanRoomInfo> rooms = LanTransport.GetRoomsSnapshot();
+
+            var sigSb = new System.Text.StringBuilder(128);
+            sigSb.Append(_selectedRoomIp ?? "").Append('#').Append(rooms.Count);
+            for (int ri = 0; ri < rooms.Count; ri++)
+            {
+                var r0 = rooms[ri];
+                sigSb.Append('|').Append(r0.Ip).Append(':').Append(r0.Name).Append(':').Append(r0.HostName)
+                     .Append(':').Append(r0.Players).Append('/').Append(r0.MaxPlayers);
+            }
+            string sigNow = sigSb.ToString();
+            if (sigNow == _lastRoomListSig) return;
+            _lastRoomListSig = sigNow;
+
             foreach (var g in _roomRows) if (g != null) Destroy(g);
             _roomRows.Clear();
 
-            List<LanTransport.LanRoomInfo> rooms = LanTransport.GetRoomsSnapshot();
             if (rooms.Count == 0)
             {
                 GameObject empty = MakeTextBox(_roomListContent, "EmptyRow", "正在搜索…（请确认另一台手机已进入世界并开启 LAN 房间）", 20, ColSub);
