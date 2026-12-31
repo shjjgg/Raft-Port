@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T11:57:05Z
-runner_host_utc_epoch: 1798718225
+updated_utc: 2026-12-31T11:57:37Z
+runner_host_utc_epoch: 1798718257
 container_id: 97377c2a9a5f
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 30G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[ 837/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/ec4eb657eaaa2ec478aa76308fdff17c
-[ 838/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/level34.split3
-[ 839/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/ec4ba6a8de55b434291e69d2665dd931
-[ 840/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/1e0b873fd05ec3740ada89c2565331bc
-[ 841/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/d35685531f64dee4ea633f208479a3f7
-[ 842/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/075b0661d716573408439fa96834cde2
-[ 843/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/1d6bdd83f8b72cb4c80b39820b1eb2a4
-[ 844/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/8eb9bd5a0fa364f4aa135f6a3ee93b0b
-[ 845/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/89c0d62c3e80816458bc8b0c049e280a
-[ 846/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/2ae24e5e54648a74bb6a8cce5291c97c
-[ 847/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/e0bb414f2ab6b234b8d2fbaab88060f1
-[ 848/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/sharedassets25.assets.split15
-[ 849/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/level30.split1
-[ 850/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/4919590f34d5da4468ead07b30652f59
-[ 851/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/f6281184da714464a9a6c57fab93d4d7
-[ 852/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/ef81cbf482979bb49a2c5435740c89c8
-[ 853/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/cf74bb71ad8eedd4fb22892880b271e9
-[ 854/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/bd71928385d3a0440a45753e86c01dda
-[ 855/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/976f72febc03c65468628fced54089dc
-[ 856/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/sharedassets32.assets.split2
-[ 857/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/sharedassets37.assets.split4
-[ 858/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/0391adf7727f8504bbbc7a8fc4f89bcc
-[ 859/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/3d6828f2480f42043a4f763a0998f471
-[ 860/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/5ce4f0f7b23576c4193f5a5142871039
-[ 861/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/4274de84c000ce44cbe76549aa14c350
-[ 862/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/46c3d5d71db1bc44d876120e182b5469
-[ 863/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/f99691175ff89a34b8ca7335c4e425d6
-[ 864/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/4bcefbf620e956148bb506ebf514b4b0
-[ 865/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/ecaa2a945499172499bda1da4b69de6b
-[ 866/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/level34.split18
-[ 867/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/b6d19561208b2914cb79fdf4e73f99a3
-[ 868/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/sharedassets25.assets.split6
-[ 869/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/684585832f225d644925556d7b321f81
-[ 870/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/4a8e0125644c91740839ee9e57ef309a
-[ 871/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/sharedassets25.assets.split31
-[ 872/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/3105632075c6dce419a256f00d948f9c
-[ 873/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/1573a731b5e5b3b449a56ab5de34b404
-[ 874/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/a9b0b583ce6b2d34eacadc9a787c95dc
-[ 875/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/sharedassets25.assets.split11
-[ 876/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/eb7fe67cf19c3f04ca35aa50de1efbc4
-[ 877/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/d9f4de4a38049ee4cac8c340f2c0ce6f
-[ 878/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/9dc013af8ab826b4aa3cb6c36a347880
-[ 879/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/238da23733f8b8947aa25209afe3e807
-[ 880/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/374e170ed22a718428360b3c5c41abd4
-[ 881/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/8f65d94a04b49824c91a4107cb436015
-[ 882/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/level30.split4
-[ 883/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/15cdd009d7f25be47866ef16a1feb56a
-[ 884/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/3691a71ae3d97ea48981050cb81f7190
-[ 885/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/639cc19d29bf61444b2a5698f7863e39
-[ 886/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/5062925f9b968654fbc644d53dff1e35
-[ 887/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/390be95e753af02408f7e576e6918910
-[ 888/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/e2cb9a4e72aadf342992f7787ba3caa4
-[ 889/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/level30.split9
-[ 890/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/eaef13f1204863a4db67e43082acb897
-[ 891/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/56508418d8c346d4cbffc2e11f78637c
-[ 892/6788  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/de351a727d4aebe4fa1c4f9f8541b773
-[ 893/6788  0s] CopyFiles /github/workspace/Library/BDisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
-Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 11.3257 ms
-Android PostProcess task "Performance Reporting Symbol Upload" took 1.5872 ms
-DisplayProgressbar: Building Gradle project
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_7.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
+ 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
+ 0.1 kb	 0.0% Assets/_Scenes/Landmarks/56#Landmark_Utopia#/56#Landmark_Utopia#Settings.lighting
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/ItemYield_ButlerBot.asset
+ 0.1 kb	 0.0% Assets/Resources/BillingMode.json
+ 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainScene/MainSceneSettings.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/59#Landmark_TemperanceSmall#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/58#Landmark_TemperanceSmall#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/57#Landmark_TemperanceSmall#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/44#Landmark_Vasagatan/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/43#Landmark_Small#10/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/42#Landmark_Small#9/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/41#Landmark_Small#8/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/40#Landmark_Small#7/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/39#Landmark_Small#6/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/38#Landmark_Small#5/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/37#Landmark_Small#4/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/36#Landmark_Small#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/35#Landmark_Small#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/34#Landmark_Small#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/33#Landmark_Boat#/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/32#Landmark_Big#/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/31#Landmark_Pilot#/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/30#Landmark_Big#Twin peak/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/29#Landmark_Big#Cresent/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/28#Landmark_Big#OG/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/21#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/Resources/Data.asset
+ 0.0 kb	 0.0% Assets/PhysicMaterial/Snowmobile.physicMaterial
+ 0.0 kb	 0.0% Assets/PhysicMaterial/SlipperyFish.physicMaterial
+ 0.0 kb	 0.0% Assets/PhysicMaterial/Cliff.physicMaterial
+-------------------------------------------------------------------------------
