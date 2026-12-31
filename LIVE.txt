@@ -1,68 +1,68 @@
-updated_utc: 2026-12-31T17:16:31Z
-runner_host_utc_epoch: 1798737391
+updated_utc: 2026-12-31T17:17:03Z
+runner_host_utc_epoch: 1798737423
 container_id: b2a836d19e23
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-library_size: 1.8G
+library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Dependency assembly - System.Windows.Forms.DataVisualization.dll
-Dependency assembly - System.Threading.dll
-Dependency assembly - System.ComponentModel.dll
-Dependency assembly - System.Threading.Thread.dll
-Dependency assembly - System.Diagnostics.FileVersionInfo.dll
-Dependency assembly - System.Drawing.Primitives.dll
-Dependency assembly - System.Web.Services.dll
-Dependency assembly - netstandard.dll
-Dependency assembly - System.Xml.Serialization.dll
-Dependency assembly - System.Security.Cryptography.Cng.dll
-Dependency assembly - System.Threading.Overlapped.dll
-Dependency assembly - UnityEngine.UI.dll
-Dependency assembly - System.ServiceModel.Routing.dll
-Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
-Dependency assembly - System.Runtime.Serialization.Json.dll
-Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
-Dependency assembly - System.Design.dll
-Dependency assembly - Newtonsoft.Json.dll
-Dependency assembly - System.ServiceModel.Activation.dll
-Dependency assembly - Unity.Services.Core.Scheduler.dll
-Dependency assembly - System.ComponentModel.Annotations.dll
-Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
-Dependency assembly - System.Reflection.TypeExtensions.dll
-Dependency assembly - mscorlib.dll
-Dependency assembly - System.Runtime.Handles.dll
-Dependency assembly - System.Data.Linq.dll
-Dependency assembly - System.Web.dll
-Dependency assembly - System.Diagnostics.TraceSource.dll
-Dependency assembly - System.Xml.XmlDocument.dll
-Dependency assembly - System.IO.IsolatedStorage.dll
-Dependency assembly - System.Security.Cryptography.Hashing.dll
-Dependency assembly - System.Runtime.Serialization.Primitives.dll
-Dependency assembly - Unity.Timeline.dll
-Dependency assembly - System.Configuration.Install.dll
-Dependency assembly - System.Text.Encoding.CodePages.dll
-Dependency assembly - System.Resources.Reader.dll
-Dependency assembly - System.Configuration.dll
-Dependency assembly - System.Data.Entity.dll
-Dependency assembly - System.ComponentModel.TypeConverter.dll
-Dependency assembly - System.Runtime.Extensions.dll
-Dependency assembly - System.ServiceProcess.dll
-Dependency assembly - System.Reflection.Emit.ILGeneration.dll
-Dependency assembly - System.Drawing.dll
-Dependency assembly - UnityEngine.Purchasing.AppleCore.dll
-Dependency assembly - Unity.Analytics.StandardEvents.dll
-Dependency assembly - System.Globalization.Extensions.dll
-Dependency assembly - System.Security.Claims.dll
-Dependency assembly - System.Data.Services.dll
-Dependency assembly - System.Net.WebSockets.Client.dll
-Dependency assembly - System.DirectoryServices.dll
-Dependency assembly - System.ServiceModel.dll
-Dependency assembly - System.Xml.XmlSerializer.dll
-Dependency assembly - System.IdentityModel.dll
-Dependency assembly - System.Net.WebHeaderCollection.dll
-Dependency assembly - System.Xml.Linq.dll
-Dependency assembly - System.ServiceModel.Internals.dll
-Dependency assembly - System.ComponentModel.Composition.dll
-Dependency assembly - System.Net.dll
-
-DisplayProgressbar: Fetching assembly references
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Post FX/Temporal Anti-aliasing in 0.00s
+    vulkan (total internal programs: 18, unique: 3)
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   6
+    After scriptable stripping: 6
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.15s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   6
+    After scriptable stripping: 6
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.20s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Post FX/Builtin Debug Views in 0.00s
+    vulkan (total internal programs: 21, unique: 7)
+Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
+    Full variant space:         2592
+    After settings filtering:   2592
+    After built-in stripping:   7776
+    After scriptable stripping: 7776
+    Processed in 0.01 seconds
+    starting compilation...
