@@ -1,12 +1,11 @@
-updated_utc: 2026-12-31T15:54:37Z
-runner_host_utc_epoch: 1798732477
+updated_utc: 2026-12-31T15:55:08Z
+runner_host_utc_epoch: 1798732508
 container_id: ca90c4ecf4a5
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    starting compilation...
     finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
 Serialized binary data for shader Hidden/Post FX/Temporal Anti-aliasing in 0.00s
@@ -66,3 +65,4 @@ Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
     Processed in 0.00 seconds
     starting compilation...
     [ 60s] 2857 / 7776 variants ready
+    [120s] 5535 / 7776 variants ready
