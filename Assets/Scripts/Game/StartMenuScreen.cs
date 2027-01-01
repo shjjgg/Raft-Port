@@ -63,10 +63,6 @@ public class StartMenuScreen : MonoBehaviour
 
 	public static bool firstTimeInputActivate;
 
-	private bool lateStartDone;
-
-	private float androidStartRealtime;
-
 	private void Awake()
 	{
 		PlayerPrefsInitialized = true;
@@ -82,11 +78,6 @@ public class StartMenuScreen : MonoBehaviour
 		CustomInputConfig instance = SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance;
 		instance.OnControlsChangedEvent = (Action<bool>)Delegate.Combine(instance.OnControlsChangedEvent, new Action<bool>(ControlsChangedEvent));
 		Invoke("LateStart", 0.5f);
-		if (Application.platform == RuntimePlatform.Android)
-		{
-			androidStartRealtime = Time.realtimeSinceStartup;
-			StartCoroutine(AndroidMenuReadyFallback());
-		}
 	}
 
 	private void ControlsChangedEvent(bool gamepad)
@@ -131,25 +122,11 @@ public class StartMenuScreen : MonoBehaviour
 		ShowBox(creditsBox);
 	}
 
-	private System.Collections.IEnumerator AndroidMenuReadyFallback()
-	{
-		yield return new WaitForSecondsRealtime(1.5f);
-		if (!lateStartDone)
-		{
-			LateStart();
-		}
-	}
-
 	private void LateStart()
 	{
-		if (lateStartDone) return;
-		lateStartDone = true;
 		menuButtons.SetActive(value: true);
-		if (Application.platform != RuntimePlatform.Android)
-		{
-			characterBox.Open();
-			characterBox.Close();
-		}
+		characterBox.Open();
+		characterBox.Close();
 		newGameButton.Select();
 		string text = ComponentManager<Raft_Network>.Value.PopErrorMessage();
 		if (text != "")
@@ -179,7 +156,7 @@ public class StartMenuScreen : MonoBehaviour
 
 	private void Update()
 	{
-		if ((SplashScreen.isFinished || (Application.platform == RuntimePlatform.Android && androidStartRealtime > 0f && Time.realtimeSinceStartup - androidStartRealtime > 4.5f)) && !firstTimeInputActivate)
+		if (SplashScreen.isFinished && !firstTimeInputActivate)
 		{
 			SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.SwitchCurrentActionMap("UI");
 			SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.EnableInput();

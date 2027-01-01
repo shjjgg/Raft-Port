@@ -450,11 +450,7 @@ namespace UltimateWater
 
 		private static bool ProbeComputeShader(ComputeShader shader)
 		{
-#if UNITY_ANDROID && !UNITY_EDITOR
-			// Android/Vulkan 使用像素后处理 FFT（UltimateWater/Base/FFT 6 passes 已就绪），彻底规避 compute kernelIndex 崩溃与 UAV 带宽瓶颈。
-			return false;
-#else
-			if (shader == null)
+if (shader == null || !SystemInfo.supportsComputeShaders)
 			{
 				return false;
 			}
@@ -466,7 +462,6 @@ namespace UltimateWater
 			{
 				return false;
 			}
-#endif
 		}
 
 		private GpuFFT ChooseBestFFTAlgorithm(bool twoChannels)

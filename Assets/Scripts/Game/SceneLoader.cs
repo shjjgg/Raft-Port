@@ -57,8 +57,6 @@ public class SceneLoader : MonoBehaviour
 
 	private int scenesToLoadCount;
 
-	private bool landmarksLoadStarted;
-
 	public float LoadSceneProgressNormalized
 	{
 		get
@@ -140,102 +138,23 @@ public class SceneLoader : MonoBehaviour
 			Raft_Network.IsAllLandmarksLoaded = true;
 			return;
 		}
-		// RaftPort: idempotency guard - never load the same 38 landmark scenes Additive twice.
-		if (landmarksLoadStarted)
+		for (int i = 2; i < scenesToLoadCount + 2; i++)
 		{
-			return;
-		}
-		landmarksLoadStarted = true;
-		StartCoroutine(LoadScenesBatchRoutine());
-	}
-
-	// RaftPort: bounded-concurrency landmark loading. Original fired all 38 LoadSceneAsync calls in one frame,
-	// spiking peak RSS (deserialization buffers + combined meshes of 38 islands simultaneously). Every island is still loaded.
-	private System.Collections.IEnumerator LoadScenesBatchRoutine()
-	{
-		var pending = new Queue<int>();
-		for (int idx = 2; idx < scenesToLoadCount + 2; idx++)
-		{
-			pending.Enqueue(idx);
-		}
-		var inFlight = new List<KeyValuePair<AsyncOperation, string>>();
-		int totalPlanned = Mathf.Max(1, scenesToLoadCount);
-		int lastCleanupMark = 0;
-
-		while (pending.Count > 0 || inFlight.Count > 0)
-		{
-			while (pending.Count > 0 && inFlight.Count < 2)
+			string sceneName = NameFromIndex(i);
+			Helper.LogBuild("SceneLoader: Loading " + sceneName);
+			AsyncOperation async = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+			asyncOperations.Add(async);
+			async.completed += (AsyncOperation handle) =>
 			{
-				int nextIdx = pending.Dequeue();
-				string sceneName = NameFromIndex(nextIdx);
-				Helper.LogBuild("SceneLoader: Loading " + sceneName);
-				AsyncOperation async = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-				if (async == null)
+				OnSceneActivate(SceneManager.GetSceneByName(sceneName));
+				Helper.LogBuild("SceneLoader: Finished " + sceneName);
+				asyncOperations.Remove(async);
+				if (asyncOperations.Count == 0)
 				{
-					Debug.LogWarning("SceneLoader: LoadSceneAsync returned null for " + sceneName);
-					scenesToLoadCount--;
-					continue;
+					Resources.UnloadUnusedAssets();
 				}
-				asyncOperations.Add(async);
-				inFlight.Add(new KeyValuePair<AsyncOperation, string>(async, sceneName));
-			}
-
-			for (int j = inFlight.Count - 1; j >= 0; j--)
-			{
-				KeyValuePair<AsyncOperation, string> pair = inFlight[j];
-				if (pair.Key.isDone)
-				{
-					inFlight.RemoveAt(j);
-					asyncOperations.Remove(pair.Key);
-					Scene scene = SceneManager.GetSceneByName(pair.Value);
-					if (scene.IsValid() && scene.isLoaded)
-					{
-						OnSceneActivate(scene);
-					}
-					else
-					{
-						loadedScenesCount++;
-					}
-					Helper.LogBuild("SceneLoader: Finished " + pair.Value);
-				}
-			}
-
-			if (loadedScenesCount - lastCleanupMark >= 10 && inFlight.Count == 0)
-			{
-				lastCleanupMark = loadedScenesCount;
-				Resources.UnloadUnusedAssets();
-				System.GC.Collect();
-				RaftPort.PortLog.Stage("LANDMARK_LOAD_PROGRESS", "loaded=" + loadedScenesCount + "/" + totalPlanned);
-			}
-
-			yield return null;
+			};
 		}
-
-		asyncOperations.Clear();
-		Resources.UnloadUnusedAssets();
-		if (loadedScenesCount >= Mathf.Max(0, scenesToLoadCount))
-		{
-			Raft_Network.IsAllLandmarksLoaded = true;
-		}
-		RaftPort.PortLog.Stage("LANDMARK_LOAD_DONE", "loaded=" + loadedScenesCount + " target=" + scenesToLoadCount + " allLoaded=" + Raft_Network.IsAllLandmarksLoaded);
-	}
-
-	private static void ReleaseCombinedMeshCpuCopies(GameObject islandRoot)
-	{
-		try
-		{
-			var colMeshes = new System.Collections.Generic.HashSet<Mesh>();
-			foreach (var mc in islandRoot.GetComponentsInChildren<MeshCollider>(true))
-				if (mc != null && mc.sharedMesh != null) colMeshes.Add(mc.sharedMesh);
-			foreach (var mf in islandRoot.GetComponentsInChildren<MeshFilter>(true))
-			{
-				if (mf == null) continue;
-				Mesh m = mf.sharedMesh;
-				if (m == null || !m.isReadable || colMeshes.Contains(m)) continue;
-				m.UploadMeshData(true);
-			}
-		}
-		catch { }
 	}
 
 	private void OnSceneActivate(Scene scene)
@@ -253,7 +172,6 @@ public class SceneLoader : MonoBehaviour
 					meshCombiner.ManuallyCombine_RAFT(scene.name);
 				}
 			}
-			ReleaseCombinedMeshCpuCopies(gameObject);
 			gameObject.SetActiveSafe(value: false);
 			Landmark component = gameObject.GetComponent<Landmark>();
 			if (!(component != null))

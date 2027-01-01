@@ -46,29 +46,20 @@ namespace RaftPort
         {
             try
             {
-                bool anyActiveSun = false;
+                // Pure observation only: do not override original PC lighting parameters so rendering stays 1:1 comparable.
                 Light firstDir = null;
+                int activeDir = 0;
                 foreach (var l in Object.FindObjectsOfType<Light>(false))
                 {
                     if (l == null || l.type != LightType.Directional) continue;
                     if (firstDir == null) firstDir = l;
-                    if (l.isActiveAndEnabled && l.intensity > 0.05f) anyActiveSun = true;
+                    if (l.isActiveAndEnabled && l.intensity > 0.01f) activeDir++;
                 }
-                if (!anyActiveSun)
-                {
-                    Light target = RenderSettings.sun != null ? RenderSettings.sun : firstDir;
-                    if (target != null)
-                    {
-                        target.gameObject.SetActive(true);
-                        target.enabled = true;
-                        target.intensity = Mathf.Max(target.intensity, 1.25f);
-                        if (target.color.r + target.color.g + target.color.b < 0.15f) target.color = new Color(1f, 0.97f, 0.9f);
-                        PortLog.Stage("LIGHT_GUARD", tag + " re-enabled directional light " + target.name + " i=" + target.intensity.ToString("F2"));
-                    }
-                }
-                // 不使用假天空盒替代，保留真实 Azure Sky 渲染结果以便验收 1:1 还原度
+                PortLog.Stage("LIGHT_GUARD", tag + " observeOnly activeDir=" + activeDir
+                    + " firstDir=" + (firstDir != null ? firstDir.name + ":on=" + firstDir.isActiveAndEnabled + "/i=" + firstDir.intensity.ToString("F2") : "null")
+                    + " sun=" + (RenderSettings.sun != null ? RenderSettings.sun.name : "null"));
                 var sky = RenderSettings.skybox;
-                PortLog.Stage("SKY_NO_SUBST", tag + " skybox=" + (sky != null ? sky.name : "null"));
+                PortLog.Stage("SKY_NO_SUBST", tag + " skybox=" + (sky != null ? sky.name : "null") + " supported=" + (sky != null && sky.shader != null && sky.shader.isSupported));
             }
             catch (System.Exception e) { PortLog.Warn("LIGHT_GUARD_FAIL " + e.Message); }
         }
