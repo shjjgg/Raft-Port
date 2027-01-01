@@ -1,6 +1,9 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
+using UnityEngine.LowLevel;
 using UnityEngine.Profiling;
 using UnityEngine.SceneManagement;
 
@@ -37,11 +40,29 @@ namespace RaftPort
         int _deviceRamMb;
         float _rssSoftLimitMb = 1200f;
 
+        // Boot diagnostics: low-cost hooks + background watchdog so a main-thread stall is still visible in raft.log.
+        volatile int _probeFrame;
+        volatile int _probeLateFrame;
+        volatile int _probeUpdateTicks;
+        volatile int _probePreCullCalls;
+        volatile int _probePreRenderCalls;
+        volatile int _probePostRenderCalls;
+        volatile int _probeCanvasCalls;
+        volatile bool _probeSplashFinished;
+        volatile bool _probeStop;
+        int _probeLateLogs;
+        int _probeTickLogs;
+        float _probeTickAccum;
+        Thread _probeWatchdog;
+        static readonly List<PlayerLoopSystem.UpdateFunction> _loopProbeDelegates = new List<PlayerLoopSystem.UpdateFunction>();
+        struct BootProbeMarker { }
+
         void Awake()
         {
             DontDestroyOnLoad(gameObject);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             PortLog.Init();
+            StartBootProbes();
             InitMemoryPolicy();
             Application.lowMemory += OnLowMemory;
             EnforceLandscape();
@@ -89,6 +110,174 @@ namespace RaftPort
             PortLog.Stage("OFFLINE_FULL_BOOT", "scenesInBuildSettings=" + SceneManager.sceneCountInBuildSettings
                 + " activeScene=" + SceneManager.GetActiveScene().name
                 + " persistent=" + Application.persistentDataPath);
+        }
+
+        void StartBootProbes()
+        {
+            try
+            {
+                Camera.onPreCull += ProbePreCull;
+                Camera.onPreRender += ProbePreRender;
+                Camera.onPostRender += ProbePostRender;
+                Canvas.preWillRenderCanvases += ProbeWillRenderCanvases;
+                PortLog.Stage("PROBE_HOOKS", "camera+canvas hooks installed");
+            }
+            catch (Exception e) { PortLog.Warn("PROBE_HOOK_FAIL " + e.Message); }
+            InstallPlayerLoopProbes();
+            try
+            {
+                _probeWatchdog = new Thread(ProbeWatchdogLoop)
+                {
+                    IsBackground = true,
+                    Name = "RaftBootWatchdog",
+                    Priority = System.Threading.ThreadPriority.Normal
+                };
+                _probeWatchdog.Start();
+                PortLog.Stage("PROBE_WATCHDOG", "started");
+            }
+            catch (Exception e) { PortLog.Warn("PROBE_WATCHDOG_START_FAIL " + e.Message); }
+        }
+
+        void ProbePreCull(Camera cam)
+        {
+            int n = _probePreCullCalls + 1;
+            _probePreCullCalls = n;
+            if (n <= 12)
+                PortLog.Stage("PROBE_CAM_PRECULL", "#" + n + " cam=" + (cam != null ? cam.name : "null") + " frame=" + Time.frameCount);
+        }
+
+        void ProbePreRender(Camera cam)
+        {
+            int n = _probePreRenderCalls + 1;
+            _probePreRenderCalls = n;
+            if (n <= 12)
+                PortLog.Stage("PROBE_CAM_PRERENDER", "#" + n + " cam=" + (cam != null ? cam.name : "null") + " frame=" + Time.frameCount);
+        }
+
+        void ProbePostRender(Camera cam)
+        {
+            int n = _probePostRenderCalls + 1;
+            _probePostRenderCalls = n;
+            if (n <= 12)
+                PortLog.Stage("PROBE_CAM_POSTRENDER", "#" + n + " cam=" + (cam != null ? cam.name : "null") + " frame=" + Time.frameCount);
+        }
+
+        void ProbeWillRenderCanvases()
+        {
+            int n = _probeCanvasCalls + 1;
+            _probeCanvasCalls = n;
+            if (n <= 12)
+                PortLog.Stage("PROBE_CANVAS_RENDER", "#" + n + " frame=" + Time.frameCount);
+        }
+
+        void InstallPlayerLoopProbes()
+        {
+            try
+            {
+                PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop();
+                if (loop.subSystemList == null) return;
+                int installed = 0;
+                for (int i = 0; i < loop.subSystemList.Length; i++)
+                {
+                    PlayerLoopSystem stage = loop.subSystemList[i];
+                    if (stage.subSystemList == null || stage.subSystemList.Length == 0) continue;
+                    string stageName = stage.type != null ? stage.type.Name : ("stage" + i);
+                    var systems = new List<PlayerLoopSystem>(stage.subSystemList.Length + 2);
+                    var beginSys = new PlayerLoopSystem
+                    {
+                        type = typeof(BootProbeMarker),
+                        updateDelegate = () =>
+                        {
+                            try { if (Time.frameCount <= 2) PortLog.Stage("PROBE_LOOP_BEGIN", stageName + " frame=" + Time.frameCount); }
+                            catch { }
+                        }
+                    };
+                    var endSys = new PlayerLoopSystem
+                    {
+                        type = typeof(BootProbeMarker),
+                        updateDelegate = () =>
+                        {
+                            try { if (Time.frameCount <= 2) PortLog.Stage("PROBE_LOOP_END", stageName + " frame=" + Time.frameCount); }
+                            catch { }
+                        }
+                    };
+                    _loopProbeDelegates.Add(beginSys.updateDelegate);
+                    _loopProbeDelegates.Add(endSys.updateDelegate);
+                    systems.Add(beginSys);
+                    systems.AddRange(stage.subSystemList);
+                    systems.Add(endSys);
+                    stage.subSystemList = systems.ToArray();
+                    loop.subSystemList[i] = stage;
+                    installed++;
+                }
+                PlayerLoop.SetPlayerLoop(loop);
+                PortLog.Stage("PROBE_PLAYERLOOP_INSTALLED", "stages=" + installed);
+            }
+            catch (Exception e) { PortLog.Warn("PROBE_PLAYERLOOP_FAIL " + e.Message); }
+        }
+
+        void ProbeWatchdogLoop()
+        {
+            int tick = 0;
+            DateTime start = DateTime.UtcNow;
+            while (!_probeStop && tick < 180)
+            {
+                try { Thread.Sleep(1000); } catch { break; }
+                tick++;
+                try
+                {
+                    double t = (DateTime.UtcNow - start).TotalSeconds;
+                    PortLog.Watchdog("tick=" + tick + " t=" + t.ToString("F1")
+                        + " frame=" + _probeFrame
+                        + " late=" + _probeLateFrame
+                        + " upd=" + _probeUpdateTicks
+                        + " preCull=" + _probePreCullCalls
+                        + " preRender=" + _probePreRenderCalls
+                        + " postRender=" + _probePostRenderCalls
+                        + " canvas=" + _probeCanvasCalls
+                        + " splashFinished=" + (_probeSplashFinished ? "1" : "0"));
+                }
+                catch { }
+            }
+        }
+
+        void Start()
+        {
+            try
+            {
+                bool sf = false;
+                try { sf = SplashScreen.isFinished; } catch { }
+                PortLog.Stage("PROBE_START", "frame=" + Time.frameCount + " splashFinished=" + sf);
+                StartCoroutine(ProbeCoroutine());
+            }
+            catch (Exception e) { PortLog.Warn("PROBE_START_FAIL " + e.Message); }
+        }
+
+        IEnumerator ProbeCoroutine()
+        {
+            yield return null;
+            PortLog.Stage("PROBE_COROUTINE_NULL", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            yield return new WaitForEndOfFrame();
+            PortLog.Stage("PROBE_COROUTINE_EOF", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            yield return new WaitForSecondsRealtime(1f);
+            PortLog.Stage("PROBE_COROUTINE_1S", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            yield return new WaitForSecondsRealtime(3f);
+            PortLog.Stage("PROBE_COROUTINE_4S", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+        }
+
+        void LateUpdate()
+        {
+            _probeLateFrame = Time.frameCount;
+            if (_probeLateLogs < 6)
+            {
+                _probeLateLogs++;
+                PortLog.Stage("PROBE_LATEUPDATE", "n=" + _probeLateLogs + " frame=" + Time.frameCount);
+            }
+        }
+
+        void OnDisable()
+        {
+            _probeStop = true;
         }
 
         void InitMemoryPolicy()
@@ -270,6 +459,27 @@ namespace RaftPort
 
         void Update()
         {
+            int updateTick = _probeUpdateTicks + 1;
+            _probeUpdateTicks = updateTick;
+            _probeFrame = Time.frameCount;
+            try { _probeSplashFinished = SplashScreen.isFinished; } catch { }
+            if (updateTick <= 8)
+            {
+                PortLog.Stage("PROBE_UPDATE", "tick=" + updateTick + " frame=" + Time.frameCount
+                    + " realtime=" + Time.realtimeSinceStartup.ToString("F2")
+                    + " dt=" + Time.unscaledDeltaTime.ToString("F3")
+                    + " splashFinished=" + _probeSplashFinished);
+            }
+            _probeTickAccum += Time.unscaledDeltaTime;
+            if (_probeTickAccum >= 1f && _probeTickLogs < 20)
+            {
+                _probeTickLogs++;
+                _probeTickAccum = 0f;
+                PortLog.Stage("PROBE_TICK", "frame=" + Time.frameCount + " realtime=" + Time.realtimeSinceStartup.ToString("F2")
+                    + " fpsFrames=" + _probeUpdateTicks + " splashFinished=" + _probeSplashFinished
+                    + " preCull=" + _probePreCullCalls + " preRender=" + _probePreRenderCalls + " postRender=" + _probePostRenderCalls);
+            }
+
             _memCleanAccum += Time.unscaledDeltaTime;
             if (_maintCooldown > 0f) _maintCooldown -= Time.unscaledDeltaTime;
             if (_sceneCleanDelay > 0f)

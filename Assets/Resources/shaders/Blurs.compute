@@ -19,7 +19,7 @@ float4 _AbsorptionColorPerPixel;
 float _DensityWeight;
 int _FilterSize;
 
-#ifdef BLUR_SSS=1
+#ifdef BLUR_SSS
 groupshared float4 g_sss0[BLUR_N];
 groupshared float4 g_sss1[BLUR_N];
 

@@ -5,9 +5,6 @@ Shader "Hidden/Post FX/Depth Of Field"
         _MainTex ("", 2D) = "black"
     }
 
-    CGINCLUDE
-        #pragma exclude_renderers d3d11_9x
-    ENDCG
 
     // SubShader with SM 5.0 support
     // Gather intrinsics are used to reduce texture sample count.

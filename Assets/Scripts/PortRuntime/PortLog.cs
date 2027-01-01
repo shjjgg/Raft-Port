@@ -115,6 +115,23 @@ namespace RaftPort
             Write("S", "## STAGE " + stage + " " + (detail ?? string.Empty));
         }
 
+        // Thread-safe watchdog output: enqueue directly without touching Unity APIs.
+        public static void Watchdog(string msg)
+        {
+            try
+            {
+                if (!_inited || string.IsNullOrEmpty(_path)) return;
+                string line = DateTime.Now.ToString(TimeFormat, CultureInfo.InvariantCulture) + " [WD][" + Tag + "] " + msg;
+                lock (IoGate)
+                {
+                    if (Pending.Count >= MaxQueueLines) return;
+                    Pending.Enqueue(line);
+                }
+                WakeSignal.Set();
+            }
+            catch { }
+        }
+
         public static void Flush()
         {
             try

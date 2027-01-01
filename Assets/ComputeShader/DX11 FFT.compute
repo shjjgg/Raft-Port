@@ -23,7 +23,7 @@ Texture2D<float4> _SourceTex;
 Texture2D<float4> _ButterflyTex;
 RWTexture2D<float4> _TargetTex;
 
-#ifdef FFT_TWO=1
+#ifdef FFT_TWO
 groupshared float4 g_fft[2][FFT_N];
 #else
 groupshared float2 g_fft[2][FFT_N];
@@ -38,13 +38,13 @@ void Butterfly(uint3 id : SV_DispatchThreadID)
 {
     uint t = id.x;
 
-#ifdef FFT_ODD=1
+#ifdef FFT_ODD
     int2 sourceCoord = int2(id.y, id.x);
 #else
     int2 sourceCoord = int2(id.x, id.y);
 #endif
     float4 source = _SourceTex.Load(int3(sourceCoord, 0));
-#ifdef FFT_TWO=1
+#ifdef FFT_TWO
     g_fft[0][t] = source;
 #else
     g_fft[0][t] = source.xy;
@@ -60,7 +60,7 @@ void Butterfly(uint3 id : SV_DispatchThreadID)
         uint idxA = (uint)btex.x;
         uint idxB = (uint)btex.y;
 
-#ifdef FFT_TWO=1
+#ifdef FFT_TWO
         float4 a = g_fft[srcBank][idxA];
         float4 b = g_fft[srcBank][idxB];
         float4 res;
@@ -92,10 +92,10 @@ void Butterfly(uint3 id : SV_DispatchThreadID)
     float wR = btex.z;
     float wI = btex.w;
 
-#ifdef FFT_TWO=1
+#ifdef FFT_TWO
     float4 a = g_fft[finalBank][fA];
     float4 b = g_fft[finalBank][fB];
-#ifdef FFT_ODD=1
+#ifdef FFT_ODD
     float real1 = a.x + wR * b.x - wI * b.y;
     float real2 = a.z + wR * b.z - wI * b.w;
     float4 res = float4(real1, real2, real1, real1);
@@ -110,7 +110,7 @@ void Butterfly(uint3 id : SV_DispatchThreadID)
     float2 a = g_fft[finalBank][fA];
     float2 b = g_fft[finalBank][fB];
     float real = a.x + wR * b.x - wI * b.y;
-#ifdef FFT_ODD=1
+#ifdef FFT_ODD
     float4 res = float4(real, real, real, real);
 #else
     float imag = a.y + wI * b.x + wR * b.y;
@@ -118,7 +118,7 @@ void Butterfly(uint3 id : SV_DispatchThreadID)
 #endif
 #endif
 
-#ifdef FFT_ODD=1
+#ifdef FFT_ODD
     _TargetTex[uint2(id.y, id.x)] = res;
 #else
     _TargetTex[uint2(id.x, id.y)] = res;
