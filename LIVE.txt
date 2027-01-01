@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T04:37:21Z
-runner_host_utc_epoch: 1798778241
+updated_utc: 2027-01-01T04:38:23Z
+runner_host_utc_epoch: 1798778303
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+last_compiling_shader: 
 library_size: 18G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[5075/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics.cpp
-[5076/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.RemoteConfig.cpp
-[5078/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Netcode.Components__1.cpp
-[5079/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__15.cpp
-[5080/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__26.cpp
-[5083/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System__8.cpp
-[5084/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.VideoModule_CodeGen.c
-[5085/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TLSModule_CodeGen.c
-[5086/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Newtonsoft.Json__7.cpp
-[5088/6789  7s] C_Android_arm64 Library/Bee/artifacts/Android/d8kzr/3ibtuui7oiat.o
-[5089/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/mscorlib__12.cpp
-[5196/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__38.cpp
-[5204/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TilemapModule_CodeGen.c
-[5206/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.InputSystem__8.cpp
-[5219/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Purchasing.Common_CodeGen.c
-[5233/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/GenericMethods__19.cpp
-[5246/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.TextMeshPro__3.cpp
-[5253/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System__5.cpp
-[5265/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.InputLegacyModule.cpp
-[5275/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Netcode.Runtime_CodeGen.c
-[5278/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/PathCreator.cpp
-[5291/6789  0s] CopyFiles /github/workspace/Library/Bee/artifacts/Android/il2cppOutput/build/arm64-v8a/Data/Resources/mscorlib.dll-resources.dat
-[5380/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/FMODUnity_CodeGen.c
-[5419/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__22.cpp
-[5528/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__86.cpp
-[5809/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System__12.cpp
-[5827/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/MeshExtension.cpp
-[5938/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Core__3.cpp
-[5939/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Scheduler.cpp
-[5940/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.SharedInternalsModule_CodeGen.c
-[5941/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UnityWebRequestTextureModule.cpp
-[5944/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.InputSystem__9.cpp
-[5947/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Burst__2.cpp
-[5949/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Netcode.Runtime__1.cpp
-[5950/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__5.cpp
-[5951/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule.cpp
-[5952/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/com.rlabrecque.steamworks.net__1.cpp
-[5953/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__9.cpp
-[5955/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Burst_CodeGen.c
-[5956/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__36.cpp
-[5957/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/com.rlabrecque.steamworks.net_CodeGen.c
-[5958/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__49.cpp
-[5963/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/mscorlib__23.cpp
-[5988/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule__3.cpp
-[5989/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Networking.cpp
-[5990/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__49.cpp
-[5991/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/PlayFab.cpp
-[5992/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Netcode.Components_CodeGen.c
-[5993/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__14.cpp
-[5994/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Threading.cpp
-[5996/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Recorder_CodeGen.c
-[5998/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.Purchasing.Codeless_CodeGen.c
-[6000/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics_CodeGen.c
-[6002/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics__4.cpp
-[6004/6789  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppReversePInvokeWrapperTable.cpp
-[6005/6789  0s] CopyFiles /gith
-DisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
-Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 20.6542 ms
-Android PostProcess task "Performance Reporting Symbol Upload" took 1.4826 ms
-DisplayProgressbar: Building Gradle project
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_7.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
+ 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
+ 0.1 kb	 0.0% Assets/_Scenes/Landmarks/56#Landmark_Utopia#/56#Landmark_Utopia#Settings.lighting
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/ItemYield_ButlerBot.asset
+ 0.1 kb	 0.0% Assets/Resources/BillingMode.json
+ 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainScene/MainSceneSettings.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/59#Landmark_TemperanceSmall#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/58#Landmark_TemperanceSmall#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/57#Landmark_TemperanceSmall#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/44#Landmark_Vasagatan/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/43#Landmark_Small#10/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/42#Landmark_Small#9/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/41#Landmark_Small#8/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/40#Landmark_Small#7/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/39#Landmark_Small#6/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/38#Landmark_Small#5/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/37#Landmark_Small#4/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/36#Landmark_Small#3/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/35#Landmark_Small#2/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/34#Landmark_Small#1/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/33#Landmark_Boat#/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/32#Landmark_Big#/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/31#Landmark_Pilot#/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/30#Landmark_Big#Twin peak/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/29#Landmark_Big#Cresent/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/28#Landmark_Big#OG/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/21#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/Resources/Data.asset
+ 0.0 kb	 0.0% Assets/PhysicMaterial/Snowmobile.physicMaterial
+ 0.0 kb	 0.0% Assets/PhysicMaterial/SlipperyFish.physicMaterial
+ 0.0 kb	 0.0% Assets/PhysicMaterial/Cliff.physicMaterial
+-------------------------------------------------------------------------------
