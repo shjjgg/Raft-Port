@@ -7,6 +7,10 @@ Texture2D<float4> StaticDepth;
 RWTexture2D<float4> MatrixT1;
 RWTexture2D<float4> MatrixT2;
 
+SamplerState samplerDepthT1;
+SamplerState samplerDepth;
+SamplerState samplerStaticDepth;
+
 float Propagation;
 float Damping;
 float Gain;
@@ -15,49 +19,65 @@ float HeightGain;
 float2 SizeInv;
 int2 Size;
 
-float4 ReadState(int2 p)
+float LoadMatrixT1(int2 p, int w, int h)
 {
-    return MatrixT1[uint2(p)];
+    if (p.x < 0 || p.y < 0 || p.x >= w || p.y >= h)
+        return 0.0;
+    return MatrixT1[uint2(p)].x;
 }
 
+// Faithful transcription of the PC SM5 kernel (including its exact
+// equality-based border check and the depth-driven HeightOffset/HeightGain
+// secondary pass).
 [numthreads(8, 8, 1)]
 void Simulation(uint2 id : SV_DispatchThreadID)
 {
-    if (id.x >= (uint)Size.x || id.y >= (uint)Size.y) return;
+    if (id.x == 0 || id.y == 0 || id.x == (uint)Size.x || id.y == (uint)Size.y)
+        return;
 
-    int2 p = int2(id.xy);
-    int2 lo = int2(0, 0);
-    int2 hi = Size - int2(1, 1);
+    float2 uv = float2(id) * SizeInv;
 
-    float4 st = ReadState(p);          // current state (height in .x)
-    float hPrev1 = st.x;
-    float hPrev2 = MatrixT2[uint2(p)].x; // older state stored in MatrixT2
+    float staticDepth = StaticDepth.SampleLevel(samplerStaticDepth, uv, 0.0).x;
+    if (staticDepth != 0.0 && staticDepth > 0.0)
+        return;
 
-    float hL = ReadState(clamp(p - int2(1, 0), lo, hi)).x;
-    float hR = ReadState(clamp(p + int2(1, 0), lo, hi)).x;
-    float hU = ReadState(clamp(p - int2(0, 1), lo, hi)).x;
-    float hD = ReadState(clamp(p + int2(0, 1), lo, hi)).x;
-    float avg = (hL + hR + hU + hD) * 0.25;
+    float4 depth = Depth.SampleLevel(samplerDepth, uv, 0.0);
+    float prevDepth = DepthT1.SampleLevel(samplerDepthT1, uv, 0.0).w;
 
-    // Damped 2D wave equation with safe bounds (never produces NaN).
-    float c2 = clamp(Propagation * 0.2, 0.0, 0.48);
-    float damp = clamp(1.0 - abs(Damping) * 0.04, 0.82, 0.998);
-    float nextH = (2.0 * hPrev1 - hPrev2 + 4.0 * c2 * (avg - hPrev1)) * damp;
+    int2 p = int2(id);
+    uint mw, mh;
+    MatrixT1.GetDimensions(mw, mh);
+    int iw = (int)mw;
+    int ih = (int)mh;
 
-    // Object displacement forces from depth maps.
-    float dCur = Depth.Load(int3(p, 0)).r;
-    float dOld = DepthT1.Load(int3(p, 0)).r;
-    nextH += (dOld - dCur) * Gain * 0.25;
+    float center = LoadMatrixT1(p, iw, ih);
+    float left = LoadMatrixT1(p + int2(-1, 0), iw, ih);
+    float right = LoadMatrixT1(p + int2(1, 0), iw, ih);
+    float up = LoadMatrixT1(p + int2(0, -1), iw, ih);
+    float down = LoadMatrixT1(p + int2(0, 1), iw, ih);
 
-    // Static geometry (terrain / pillars) absorbs waves.
-    float stDepth = StaticDepth.Load(int3(p, 0)).r;
-    nextH *= (1.0 - saturate(stDepth) * 0.9);
+    left = Propagation * (left - center) + center;
+    right = Propagation * (right - center) + center;
+    up = Propagation * (up - center) + center;
+    down = Propagation * (down - center) + center;
 
-    if (nextH != nextH || nextH > 1e6 || nextH < -1e6)
-        nextH = 0.0;
-    nextH = clamp(nextH, -64.0, 64.0);
+    float sum = left + right;
+    sum = down + sum;
+    sum = up + sum;
 
-    // WaterRipples calls Swap() after Simulate(): after pointer swap, physical _Buffers[1] becomes new _Buffers[0].
-    // Write new state into physical MatrixT2 and keep physical MatrixT1 holding current state as history.
-    MatrixT2[p] = float4(nextH, nextH * HeightGain + HeightOffset, 0.0, 1.0);
+    float prev = MatrixT2[id].x;
+    float val = sum * 0.5 - prev;
+    val = val - val * Damping;
+    MatrixT2[id] = float4(val, val, val, val);
+
+    if (abs(depth.w) > 0.001 && abs(prevDepth) > 0.001)
+    {
+        float dist = sqrt(dot(depth.xyz, depth.xyz));
+        float factor = abs(depth.w) * HeightGain + HeightOffset;
+        float f2 = factor * factor;
+        float f4 = f2 * f2;
+        float f5 = factor * f4;
+        val = (Gain * 0.1 / f5) * dist + val;
+        MatrixT2[id] = float4(val, val, val, val);
+    }
 }

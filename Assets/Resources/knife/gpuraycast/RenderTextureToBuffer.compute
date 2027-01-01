@@ -7,13 +7,14 @@ RWStructuredBuffer<float4> normals;
 
 int buffersWidth;
 
+// PC DXBC: idx = id.y * buffersWidth + id.x, then copy full float4
+// position/normal texels into the two structured buffers.
 [numthreads(8, 8, 1)]
-void Full(uint3 id : SV_DispatchThreadID)
+void Full(uint2 id : SV_DispatchThreadID)
 {
-    uint w, h;
-    posTex.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
-    uint idx = id.y * (uint)max(buffersWidth, (int)w) + id.x;
-    positions[idx] = posTex.Load(int3(id.xy, 0));
-    normals[idx] = normalTex.Load(int3(id.xy, 0));
+    int idx = (int)id.y * buffersWidth + (int)id.x;
+    float4 p = posTex.Load(int3(int2(id), 0));
+    float4 n = normalTex.Load(int3(int2(id), 0));
+    positions[idx] = p;
+    normals[idx] = n;
 }

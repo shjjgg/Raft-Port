@@ -1,65 +1,169 @@
-#pragma kernel BlurX
-#pragma kernel BlurY
-#pragma kernel BlurSSSX
-#pragma kernel BlurSSSY
+#pragma kernel BlurX BLUR_N=128
+#pragma kernel BlurX BLUR_N=512
+#pragma kernel BlurX BLUR_N=256
+#pragma kernel BlurY BLUR_N=128
+#pragma kernel BlurY BLUR_N=256
+#pragma kernel BlurY BLUR_N=512
+#pragma kernel BlurSSSX BLUR_N=128 BLUR_SSS=1
+#pragma kernel BlurSSSX BLUR_N=256 BLUR_SSS=1
+#pragma kernel BlurSSSX BLUR_N=512 BLUR_SSS=1
+#pragma kernel BlurSSSY BLUR_N=128 BLUR_SSS=1
+#pragma kernel BlurSSSY BLUR_N=256 BLUR_SSS=1
+#pragma kernel BlurSSSY BLUR_N=512 BLUR_SSS=1
+
 Texture2D<float4> _MainTex;
 RWTexture2D<float4> _Output;
 StructuredBuffer<float4> weights;
+
 float4 _AbsorptionColorPerPixel;
 float _DensityWeight;
 int _FilterSize;
 
-[numthreads(128, 1, 1)]
-void BlurX(uint3 id : SV_DispatchThreadID)
-{
-    uint w, h;
-    _MainTex.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
-    int2 p = int2(id.xy);
-    float4 acc = _MainTex.Load(int3(p, 0)) * weights[0].x;
-    [unroll] for (int k = 1; k < 4; k++)
-    {
-        int off = k * 1;
-        float wt = weights[k].x;
-        int2 pa = clamp(p + int2(int2(1, 0)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
-        int2 pb = clamp(p - int2(int2(1, 0)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
-        acc += (_MainTex.Load(int3(pa, 0)) + _MainTex.Load(int3(pb, 0))) * wt;
-    }
-    _Output[id.xy] = acc;
-}
+#ifdef BLUR_SSS=1
+groupshared float4 g_sss0[BLUR_N];
+groupshared float4 g_sss1[BLUR_N];
 
-[numthreads(1, 128, 1)]
-void BlurY(uint3 id : SV_DispatchThreadID)
-{
-    uint w, h;
-    _MainTex.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
-    int2 p = int2(id.xy);
-    float4 acc = _MainTex.Load(int3(p, 0)) * weights[0].x;
-    [unroll] for (int k = 1; k < 4; k++)
-    {
-        int off = k * 1;
-        float wt = weights[k].x;
-        int2 pa = clamp(p + int2(int2(0, 1)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
-        int2 pb = clamp(p - int2(int2(0, 1)) * off, int2(0, 0), int2((int)w - 1, (int)h - 1));
-        acc += (_MainTex.Load(int3(pa, 0)) + _MainTex.Load(int3(pb, 0))) * wt;
-    }
-    _Output[id.xy] = acc;
-}
-
-[numthreads(128, 1, 1)]
+[numthreads(BLUR_N, 1, 1)]
 void BlurSSSX(uint3 id : SV_DispatchThreadID)
 {
-    uint w, h;
-    _MainTex.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
-    _Output[id.xy] = _MainTex.Load(int3(id.xy, 0));
+    uint t = id.x;
+    int ti = (int)t;
+    g_sss0[ti] = _MainTex.Load(int3(int2(id.xy), 0));
+    float tf = (float)t;
+    float4 wv = float4(tf, tf, tf, tf) * _AbsorptionColorPerPixel;
+    wv = wv * 1.4426950216293335;
+    wv = exp2(wv);
+    g_sss1[ti] = wv;
+    GroupMemoryBarrierWithGroupSync();
+
+    int F = _FilterSize;
+    int upper = (int)min((uint)(ti + F), (uint)BLUR_N);
+    int lower = ti - F;
+    float4 acc = float4(0.0, 0.0, 0.0, 0.0);
+
+    for (int j = lower; j < upper; j += 2)
+        acc = g_sss0[j] * g_sss1[abs(j - ti)] + acc;
+
+    for (int j = 0; j < ti + F - BLUR_N; j += 2)
+        acc = g_sss0[j] * g_sss1[abs(j - ti)] + acc;
+
+    for (int j = BLUR_N - 1; j >= ti - F + BLUR_N; j -= 2)
+        acc = g_sss0[j] * g_sss1[abs(j - ti)] + acc;
+
+    float denom = exp2(_DensityWeight * -14.426950454711914);
+    _Output[id.xy] = (acc / denom) * 0.1;
 }
-[numthreads(1, 128, 1)]
+
+[numthreads(1, BLUR_N, 1)]
 void BlurSSSY(uint3 id : SV_DispatchThreadID)
 {
-    uint w, h;
-    _MainTex.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
-    _Output[id.xy] = _MainTex.Load(int3(id.xy, 0));
+    uint t = id.y;
+    int ti = (int)t;
+    g_sss0[ti] = _MainTex.Load(int3(int2(id.xy), 0));
+    float tf = (float)t;
+    float4 wv = float4(tf, tf, tf, tf) * _AbsorptionColorPerPixel;
+    wv = wv * 1.4426950216293335;
+    wv = exp2(wv);
+    g_sss1[ti] = wv;
+    GroupMemoryBarrierWithGroupSync();
+
+    int F = _FilterSize;
+    int upper = (int)min((uint)(ti + F), (uint)BLUR_N);
+    int lower = ti - F;
+    float4 acc = float4(0.0, 0.0, 0.0, 0.0);
+
+    for (int j = lower; j < upper; j += 2)
+        acc = g_sss0[j] * g_sss1[abs(j - ti)] + acc;
+
+    for (int j = 0; j < ti + F - BLUR_N; j += 2)
+        acc = g_sss0[j] * g_sss1[abs(j - ti)] + acc;
+
+    for (int j = BLUR_N - 1; j >= ti - F + BLUR_N; j -= 2)
+        acc = g_sss0[j] * g_sss1[abs(j - ti)] + acc;
+
+    float denom = exp2(_DensityWeight * -14.426950454711914);
+    _Output[id.xy] = (acc / denom) * 0.1;
 }
+#else
+groupshared float4 g_blur[2][BLUR_N];
+
+[numthreads(BLUR_N, 1, 1)]
+void BlurX(uint3 id : SV_DispatchThreadID)
+{
+    int t = (int)id.x;
+    g_blur[0][t] = _MainTex.Load(int3(int2(id.xy), 0));
+
+    int i0 = (t >= 3) ? t - 3 : (BLUR_N - 3) - t;
+    int i1 = (t >= 2) ? t - 2 : (BLUR_N - 2) - t;
+    int i2 = (t >= 1) ? t - 1 : (BLUR_N - 1) - t;
+    int i3 = (t < BLUR_N - 1) ? t + 1 : t - (BLUR_N - 1);
+    int i4 = (t < BLUR_N - 2) ? t + 2 : t - (BLUR_N - 2);
+    int i5 = (t < BLUR_N - 3) ? t + 3 : t - (BLUR_N - 3);
+
+    GroupMemoryBarrierWithGroupSync();
+
+    float4 w0 = weights[0];
+    float4 w1 = weights[1];
+    float4 w2 = weights[2];
+    float4 w3 = weights[3];
+
+    int srcBank = 0;
+    int dstBank = 1;
+    for (int iter = 0; iter < 4; ++iter)
+    {
+        float4 acc = g_blur[srcBank][i0] * w3;
+        acc = g_blur[srcBank][i1] * w2 + acc;
+        acc = g_blur[srcBank][i2] * w1 + acc;
+        acc = g_blur[srcBank][t] * w0 + acc;
+        acc = g_blur[srcBank][i3] * w1 + acc;
+        acc = g_blur[srcBank][i4] * w2 + acc;
+        acc = g_blur[srcBank][i5] * w3 + acc;
+        g_blur[dstBank][t] = acc;
+        GroupMemoryBarrierWithGroupSync();
+        int tmp = srcBank;
+        srcBank = dstBank;
+        dstBank = tmp;
+    }
+    _Output[id.xy] = g_blur[0][t];
+}
+
+[numthreads(1, BLUR_N, 1)]
+void BlurY(uint3 id : SV_DispatchThreadID)
+{
+    int t = (int)id.y;
+    g_blur[0][t] = _MainTex.Load(int3(int2(id.xy), 0));
+
+    int i0 = (t >= 3) ? t - 3 : (BLUR_N - 3) - t;
+    int i1 = (t >= 2) ? t - 2 : (BLUR_N - 2) - t;
+    int i2 = (t >= 1) ? t - 1 : (BLUR_N - 1) - t;
+    int i3 = (t < BLUR_N - 1) ? t + 1 : t - (BLUR_N - 1);
+    int i4 = (t < BLUR_N - 2) ? t + 2 : t - (BLUR_N - 2);
+    int i5 = (t < BLUR_N - 3) ? t + 3 : t - (BLUR_N - 3);
+
+    GroupMemoryBarrierWithGroupSync();
+
+    float4 w0 = weights[0];
+    float4 w1 = weights[1];
+    float4 w2 = weights[2];
+    float4 w3 = weights[3];
+
+    int srcBank = 0;
+    int dstBank = 1;
+    for (int iter = 0; iter < 4; ++iter)
+    {
+        float4 acc = g_blur[srcBank][i0] * w3;
+        acc = g_blur[srcBank][i1] * w2 + acc;
+        acc = g_blur[srcBank][i2] * w1 + acc;
+        acc = g_blur[srcBank][t] * w0 + acc;
+        acc = g_blur[srcBank][i3] * w1 + acc;
+        acc = g_blur[srcBank][i4] * w2 + acc;
+        acc = g_blur[srcBank][i5] * w3 + acc;
+        g_blur[dstBank][t] = acc;
+        GroupMemoryBarrierWithGroupSync();
+        int tmp = srcBank;
+        srcBank = dstBank;
+        dstBank = tmp;
+    }
+    _Output[id.xy] = g_blur[0][t];
+}
+#endif

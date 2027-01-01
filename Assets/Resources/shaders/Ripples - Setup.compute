@@ -1,7 +1,6 @@
 #pragma kernel Setup
 #pragma kernel MultiSetup
 
-Texture2D<float4> Previous;
 RWTexture2D<float4> Current;
 
 float4 Position;
@@ -9,58 +8,51 @@ float Force;
 int _Scale;
 float4 data[512];
 
-void AddRippleImpulse(uint2 centerPix, float strength)
+// PC DXBC Setup: single thread walks z,w in [-_Scale,_Scale] with
+// z*z + w*w <= _Scale*_Scale, adds Force*0.01 to Current.x and stores
+// the same value into all four channels. Bounds-skips match D3D11
+// out-of-bounds UAV behaviour (read 0, write discarded).
+[numthreads(1, 1, 1)]
+void Setup()
 {
     uint w, h;
     Current.GetDimensions(w, h);
-    if (w == 0 || h == 0) return;
+    int scale = _Scale;
 
-    const int R = 4;
-    for (int dy = -R; dy <= R; dy++)
+    for (int z = -scale; z <= scale; ++z)
     {
-        for (int dx = -R; dx <= R; dx++)
+        uint px = (uint)max(Position.x + (float)z, 0.0);
+        for (int ww = -scale; ww <= scale; ++ww)
         {
-            int x = (int)centerPix.x + dx;
-            int y = (int)centerPix.y + dy;
-            if (x < 0 || y < 0 || x >= (int)w || y >= (int)h) continue;
-
-            float d2 = (float)(dx * dx + dy * dy);
-            float falloff = exp(-d2 / 5.5);
-            float4 oldVal = Current[uint2(x, y)];
-            Current[uint2(x, y)] = float4(oldVal.x + strength * falloff, oldVal.y, oldVal.z, 1.0);
+            if (z * z + ww * ww <= scale * scale)
+            {
+                uint py = (uint)max(Position.y + (float)ww, 0.0);
+                uint2 p = uint2(px, py);
+                if (p.x < w && p.y < h)
+                {
+                    float value = Current[p].x + Force * 0.01;
+                    Current[p] = float4(value, value, value, value);
+                }
+            }
         }
     }
 }
 
-[numthreads(1, 1, 1)]
-void Setup(uint3 id : SV_DispatchThreadID)
-{
-    uint w, h;
-    Current.GetDimensions(w, h);
-    if (w == 0 || h == 0) return;
-
-    float2 px = Position.xy;
-    // If Position is normalized UV (<=1.5 in both axes) map to pixels, else treat as pixel coords.
-    if (px.x <= 1.5 && px.y <= 1.5 && px.x >= -0.1 && px.y >= -0.1)
-        px *= float2((float)w, (float)h);
-
-    uint2 cp = uint2(clamp((int)px.x, 0, (int)w - 1), clamp((int)px.y, 0, (int)h - 1));
-    AddRippleImpulse(cp, Force * 0.5);
-}
-
+// PC DXBC MultiSetup: one thread per data entry; negative x or y is skipped,
+// otherwise p = uint2(d.xy) and add d.z*0.01 to Current.x.
 [numthreads(1, 1, 1)]
 void MultiSetup(uint3 id : SV_DispatchThreadID)
 {
     float4 d = data[id.x];
-    float2 px = d.xy;
+    if (d.x < 0.0 || d.y < 0.0)
+        return;
+
+    uint2 p = uint2((uint)max(d.x, 0.0), (uint)max(d.y, 0.0));
     uint w, h;
     Current.GetDimensions(w, h);
-    if (w == 0 || h == 0) return;
+    if (p.x >= w || p.y >= h)
+        return;
 
-    if (px.x <= 1.5 && px.y <= 1.5 && px.x >= -0.1 && px.y >= -0.1)
-        px *= float2((float)w, (float)h);
-
-    uint2 cp = uint2(clamp((int)px.x, 0, (int)w - 1), clamp((int)px.y, 0, (int)h - 1));
-    // d.z was Force*500 on CPU; scale back to heightfield units.
-    AddRippleImpulse(cp, d.z * 0.001);
+    float value = Current[p].x + d.z * 0.01;
+    Current[p] = float4(value, value, value, value);
 }

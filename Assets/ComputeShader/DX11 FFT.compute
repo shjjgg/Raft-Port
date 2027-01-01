@@ -1,23 +1,126 @@
-#pragma kernel Butterfly
+#pragma kernel Butterfly FFT_N=64 FFT_LOOP=4
+#pragma kernel Butterfly FFT_N=64 FFT_LOOP=4 FFT_ODD=1
+#pragma kernel Butterfly FFT_N=128 FFT_LOOP=5
+#pragma kernel Butterfly FFT_N=128 FFT_LOOP=5 FFT_ODD=1
+#pragma kernel Butterfly FFT_N=256 FFT_LOOP=6
+#pragma kernel Butterfly FFT_N=256 FFT_LOOP=6 FFT_ODD=1
+#pragma kernel Butterfly FFT_N=512 FFT_LOOP=7
+#pragma kernel Butterfly FFT_N=512 FFT_LOOP=7 FFT_ODD=1
+#pragma kernel Butterfly FFT_N=1024 FFT_LOOP=8
+#pragma kernel Butterfly FFT_N=1024 FFT_LOOP=8 FFT_ODD=1
+#pragma kernel Butterfly FFT_N=64 FFT_LOOP=4 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=64 FFT_LOOP=4 FFT_ODD=1 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=128 FFT_LOOP=5 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=128 FFT_LOOP=5 FFT_ODD=1 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=256 FFT_LOOP=6 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=256 FFT_LOOP=6 FFT_ODD=1 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=512 FFT_LOOP=7 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=512 FFT_LOOP=7 FFT_ODD=1 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=1024 FFT_LOOP=8 FFT_TWO=1
+#pragma kernel Butterfly FFT_N=1024 FFT_LOOP=8 FFT_ODD=1 FFT_TWO=1
 
 Texture2D<float4> _SourceTex;
 Texture2D<float4> _ButterflyTex;
 RWTexture2D<float4> _TargetTex;
 
-[numthreads(64, 1, 1)]
+#ifdef FFT_TWO=1
+groupshared float4 g_fft[2][FFT_N];
+#else
+groupshared float2 g_fft[2][FFT_N];
+#endif
+
+// Faithful transcription of the 20 PC SM5 Butterfly kernels:
+//   even = horizontal FFT pass, odd = transposed vertical FFT pass,
+//   FFT_TWO = two complex channels packed in RGBA.
+// Kernel index order matches the PC ComputeShader metadata exactly.
+[numthreads(FFT_N, 1, 1)]
 void Butterfly(uint3 id : SV_DispatchThreadID)
 {
-    uint w, h;
-    _SourceTex.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
-    // Stockham butterfly fetch using indices packed in ButterflyTex RG and weights in BA.
-    int2 p = int2(id.xy);
-    float4 b = _ButterflyTex.Load(int3(min(p.x, (int)w - 1), 0, 0));
-    int2 idx0 = int2(max(b.x, 0.0), p.y);
-    int2 idx1 = int2(max(b.y, 0.0), p.y);
-    idx0.x = min(idx0.x, (int)w - 1);
-    idx1.x = min(idx1.x, (int)w - 1);
-    float4 s0 = _SourceTex.Load(int3(idx0, 0));
-    float4 s1 = _SourceTex.Load(int3(idx1, 0));
-    _TargetTex[p] = s0 + s1 * b.z;
+    uint t = id.x;
+
+#ifdef FFT_ODD=1
+    int2 sourceCoord = int2(id.y, id.x);
+#else
+    int2 sourceCoord = int2(id.x, id.y);
+#endif
+    float4 source = _SourceTex.Load(int3(sourceCoord, 0));
+#ifdef FFT_TWO=1
+    g_fft[0][t] = source;
+#else
+    g_fft[0][t] = source.xy;
+#endif
+
+    int srcBank = 0;
+    int dstBank = 1;
+    for (int iter = 0; iter < FFT_LOOP; ++iter)
+    {
+        GroupMemoryBarrierWithGroupSync();
+
+        float4 btex = _ButterflyTex.Load(int3((int)id.x, iter, 0));
+        uint idxA = (uint)btex.x;
+        uint idxB = (uint)btex.y;
+
+#ifdef FFT_TWO=1
+        float4 a = g_fft[srcBank][idxA];
+        float4 b = g_fft[srcBank][idxB];
+        float4 res;
+        res.x = a.x + btex.z * b.x - btex.w * b.y;
+        res.y = a.y + btex.w * b.x + btex.z * b.y;
+        res.z = a.z + btex.z * b.z - btex.w * b.w;
+        res.w = a.w + btex.w * b.z + btex.z * b.w;
+        g_fft[dstBank][t] = res;
+#else
+        float2 a = g_fft[srcBank][idxA];
+        float2 b = g_fft[srcBank][idxB];
+        float2 res;
+        res.x = a.x + btex.z * b.x - btex.w * b.y;
+        res.y = a.y + btex.w * b.x + btex.z * b.y;
+        g_fft[dstBank][t] = res;
+#endif
+
+        int tmp = srcBank;
+        srcBank = dstBank;
+        dstBank = tmp;
+    }
+
+    GroupMemoryBarrierWithGroupSync();
+
+    float4 btex = _ButterflyTex.Load(int3((int)id.x, FFT_LOOP, 0));
+    uint fA = (uint)btex.x;
+    uint fB = (uint)btex.y;
+    int finalBank = FFT_LOOP & 1;
+    float wR = btex.z;
+    float wI = btex.w;
+
+#ifdef FFT_TWO=1
+    float4 a = g_fft[finalBank][fA];
+    float4 b = g_fft[finalBank][fB];
+#ifdef FFT_ODD=1
+    float real1 = a.x + wR * b.x - wI * b.y;
+    float real2 = a.z + wR * b.z - wI * b.w;
+    float4 res = float4(real1, real2, real1, real1);
+#else
+    float4 res;
+    res.x = a.x + wR * b.x - wI * b.y;
+    res.y = a.y + wI * b.x + wR * b.y;
+    res.z = a.z + wR * b.z - wI * b.w;
+    res.w = a.w + wI * b.z + wR * b.w;
+#endif
+#else
+    float2 a = g_fft[finalBank][fA];
+    float2 b = g_fft[finalBank][fB];
+    float real = a.x + wR * b.x - wI * b.y;
+#ifdef FFT_ODD=1
+    float4 res = float4(real, real, real, real);
+#else
+    float imag = a.y + wI * b.x + wR * b.y;
+    float4 res = float4(real, imag, real, real);
+#endif
+#endif
+
+#ifdef FFT_ODD=1
+    _TargetTex[uint2(id.y, id.x)] = res;
+#else
+    _TargetTex[uint2(id.x, id.y)] = res;
+#endif
 }

@@ -4,26 +4,32 @@
 Texture2D<float4> Input;
 RWTexture2D<float4> Output;
 
-float k0; // weight for offset -1 (GaussianTerms[0])
-float k1; // center weight       (GaussianTerms[1])
-float k2; // weight for offset +1 (GaussianTerms[2])
+float k0;
+float k1;
+float k2;
+
+// PC DXBC: three taps at offsets -1, 0, +1 with weights k0, k1, k2.
+// Only Input.x is read, and the scalar result is broadcast to all four
+// channels of Output. D3D11 out-of-bounds Load returns 0; reproduce that
+// explicitly so Vulkan gives the same border result.
 
 [numthreads(8, 8, 1)]
 void Gaussian_Horizontal(uint2 id : SV_DispatchThreadID)
 {
     uint w, h;
     Input.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
 
-    int x = (int)id.x;
-    int y = (int)id.y;
-    int xm1 = max(x - 1, 0);
-    int xp1 = min(x + 1, (int)w - 1);
-
-    float4 c  = Input.Load(int3(x, y, 0));
-    float4 lm = Input.Load(int3(xm1, y, 0));
-    float4 rp = Input.Load(int3(xp1, y, 0));
-    Output[uint2(x, y)] = c * k1 + (lm + rp) * ((k0 + k2) * 0.5);
+    float acc = 0.0;
+    for (int i = -1; i <= 1; ++i)
+    {
+        int2 p = int2(id) + int2(i, 0);
+        float v = 0.0;
+        if (p.x >= 0 && p.y >= 0 && p.x < (int)w && p.y < (int)h)
+            v = Input.Load(int3(p, 0)).x;
+        float weight = (i == -1) ? k0 : ((i == 0) ? k1 : k2);
+        acc = v * weight + acc;
+    }
+    Output[id] = float4(acc, acc, acc, acc);
 }
 
 [numthreads(8, 8, 1)]
@@ -31,15 +37,16 @@ void Gaussian_Vertical(uint2 id : SV_DispatchThreadID)
 {
     uint w, h;
     Input.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h) return;
 
-    int x = (int)id.x;
-    int y = (int)id.y;
-    int ym1 = max(y - 1, 0);
-    int yp1 = min(y + 1, (int)h - 1);
-
-    float4 c  = Input.Load(int3(x, y, 0));
-    float4 up = Input.Load(int3(x, ym1, 0));
-    float4 dn = Input.Load(int3(x, yp1, 0));
-    Output[uint2(x, y)] = c * k1 + (up + dn) * ((k0 + k2) * 0.5);
+    float acc = 0.0;
+    for (int i = -1; i <= 1; ++i)
+    {
+        int2 p = int2(id) + int2(0, i);
+        float v = 0.0;
+        if (p.x >= 0 && p.y >= 0 && p.x < (int)w && p.y < (int)h)
+            v = Input.Load(int3(p, 0)).x;
+        float weight = (i == -1) ? k0 : ((i == 0) ? k1 : k2);
+        acc = v * weight + acc;
+    }
+    Output[id] = float4(acc, acc, acc, acc);
 }

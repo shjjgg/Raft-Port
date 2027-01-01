@@ -4,19 +4,19 @@ Texture2D<float4> rtDepth;
 RWStructuredBuffer<float> heightBuffer;
 
 int resolution;
-float distance_; // mapped from C# "distance" via #define below to keep caller compatibility
+float distance_;
 float captureHeight;
 int direction;
 
+// PC metadata exposes the uniform as "distance_" (managed caller still
+// sets "distance"), so keep the original name to stay aligned with the
+// PC compute shader's reflection and binding behaviour.
 [numthreads(8, 8, 1)]
-void CSMain(uint3 id : SV_DispatchThreadID)
+void CSMain(uint2 id : SV_DispatchThreadID)
 {
-    uint w, h;
-    rtDepth.GetDimensions(w, h);
-    if (id.x >= w || id.y >= h || (int)id.x >= resolution) return;
-    uint idx = id.y * (uint)resolution + id.x;
-    float z = rtDepth.Load(int3(id.xy, 0)).r;
-    // Orthographic projection: depth is linear between camera near and far planes.
-    float worldY = captureHeight + (float)direction * (z * distance_);
-    heightBuffer[idx] = worldY;
+    float z = rtDepth.Load(int3(int2(id), 0)).x;
+    float h = (1.0 - z) * distance_;
+    h = h * (float)direction + captureHeight;
+    int idx = (int)id.y * resolution + (int)id.x;
+    heightBuffer[idx] = h;
 }
