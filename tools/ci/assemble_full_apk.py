@@ -22,6 +22,12 @@ import zipfile
 SIG_JUNK = ("META-INF/MANIFEST.MF",)
 COPY_CHUNK = 8 * 1024 * 1024
 FIXED_DATE = (2024, 1, 1, 0, 0, 0)
+CODE_MANAGED_PREFIX = "assets/bin/Data/Managed/"
+CODE_COUPLED_FILES = {
+    "assets/bin/Data/RuntimeInitializeOnLoads.json",
+    "assets/bin/Data/ScriptingAssemblies.json",
+    "assets/bin/Data/boot.config",
+}
 
 
 def is_sig_junk(name: str) -> bool:
@@ -29,6 +35,14 @@ def is_sig_junk(name: str) -> bool:
     if u.startswith("META-INF/"):
         return u.endswith(".SF") or u.endswith(".RSA") or u.endswith(".DSA") or u.endswith(".EC") or name == "META-INF/MANIFEST.MF"
     return False
+
+
+def is_code_prefix(name: str) -> bool:
+    return name.startswith(CODE_MANAGED_PREFIX)
+
+
+def is_code_file(name: str) -> bool:
+    return name in CODE_COUPLED_FILES
 
 
 def find_tool(name: str) -> str:
@@ -105,24 +119,40 @@ def main():
     os.makedirs(work, exist_ok=True)
     raw_apk = os.path.join(work, "full_raw.apk")
 
-    # Verify sealed obb_meta in code APK matches the supplied OBB (integrity guard).
+    # Detect code-only APK (contains its own IL2CPP metadata Data) vs split code APK (no Data).
     with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc:
         code_names = set(zc.namelist())
-        if "assets/obb_meta.txt" in code_names:
-            lines = zc.read("assets/obb_meta.txt").decode("utf-8").strip().splitlines()
-            if len(lines) >= 3:
-                meta_name, meta_sha, meta_size = lines[0].strip(), lines[1].strip().lower(), int(lines[2].strip())
-                if os.path.basename(args.obb) != meta_name:
-                    print(f"WARN OBB basename {os.path.basename(args.obb)} != sealed {meta_name}; verifying hash anyway")
-                if os.path.getsize(args.obb) != meta_size:
-                    raise RuntimeError(f"OBB size mismatch: {os.path.getsize(args.obb)} != sealed {meta_size}")
-                got_sha = sha256_file(args.obb).lower()
-                if got_sha != meta_sha:
-                    raise RuntimeError(f"OBB sha256 mismatch: {got_sha} != sealed {meta_sha}")
-                print("OBB sealed metadata verified:", meta_name, meta_sha)
+    code_only = "assets/bin/Data/Managed/Metadata/global-metadata.dat" in code_names
+    print("ASSEMBLE_MODE", "code-only+render-pack" if code_only else "split-code+obb-same-build")
+    code_meta_sha = ""
+    pack_gm_sha = ""
+    if code_only:
+        with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc:
+            code_meta_sha = hashlib.sha256(zc.read("assets/bin/Data/Managed/Metadata/global-metadata.dat")).hexdigest()
+        with zipfile.ZipFile(args.obb, "r", allowZip64=True) as zo:
+            if "assets/bin/Data/globalgamemanagers" not in zo.namelist():
+                raise RuntimeError("Render pack OBB missing assets/bin/Data/globalgamemanagers")
+            pack_gm_sha = hashlib.sha256(zo.read("assets/bin/Data/globalgamemanagers")).hexdigest()
+    else:
+        # Verify sealed obb_meta in split code APK matches the supplied OBB (integrity guard).
+        with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc:
+            if "assets/obb_meta.txt" in code_names:
+                lines = zc.read("assets/obb_meta.txt").decode("utf-8").strip().splitlines()
+                if len(lines) >= 3:
+                    meta_name, meta_sha, meta_size = lines[0].strip(), lines[1].strip().lower(), int(lines[2].strip())
+                    if os.path.basename(args.obb) != meta_name:
+                        print(f"WARN OBB basename {os.path.basename(args.obb)} != sealed {meta_name}; verifying hash anyway")
+                    if os.path.getsize(args.obb) != meta_size:
+                        raise RuntimeError(f"OBB size mismatch: {os.path.getsize(args.obb)} != sealed {meta_size}")
+                    got_sha = sha256_file(args.obb).lower()
+                    if got_sha != meta_sha:
+                        raise RuntimeError(f"OBB sha256 mismatch: {got_sha} != sealed {meta_sha}")
+                    print("OBB sealed metadata verified:", meta_name, meta_sha)
 
     data_count = 0
     data_unc = 0
+    kept_code_data = set()
+    skipped_pack_data = 0
     with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc, \
          zipfile.ZipFile(args.obb, "r", allowZip64=True) as zo, \
          zipfile.ZipFile(raw_apk, "w", allowZip64=True, compression=zipfile.ZIP_DEFLATED,
@@ -132,7 +162,13 @@ def main():
             if info.is_dir() or is_sig_junk(n):
                 continue
             if n.startswith("assets/bin/Data/"):
-                # Should not exist in split code APK; never let stale data shadow OBB.
+                if code_only and (is_code_prefix(n) or is_code_file(n)):
+                    # Keep code-coupled data from the freshly built code-only APK.
+                    copy_entry(zc, zout, info, info.compress_type)
+                    kept_code_data.add(n)
+                    data_count += 1
+                    data_unc += info.file_size
+                # Else drop minimal data from code APK; full data comes from render pack.
                 continue
             copy_entry(zc, zout, info, info.compress_type)
         for info in zo.infolist():
@@ -141,12 +177,17 @@ def main():
                 continue
             if not n.startswith("assets/bin/Data/"):
                 continue
+            if code_only and (is_code_prefix(n) or (is_code_file(n) and n in kept_code_data)):
+                skipped_pack_data += 1
+                continue
             copy_entry(zo, zout, info, zipfile.ZIP_DEFLATED)
             data_count += 1
             data_unc += info.file_size
-    print(f"Assembled Data entries={data_count} unc={data_unc}")
+    print(f"Assembled Data entries={data_count} unc={data_unc} keptCodeData={len(kept_code_data)} skippedPackCodeData={skipped_pack_data}")
     if data_count < 1000:
         raise RuntimeError(f"Expected >1000 assets/bin/Data entries from OBB, got {data_count}")
+    if code_only and "assets/bin/Data/Managed/Metadata/global-metadata.dat" not in kept_code_data:
+        raise RuntimeError("Code-only APK had no Managed/Metadata/global-metadata.dat kept")
 
     zipalign = find_tool("zipalign")
     apksigner = find_tool("apksigner")
@@ -182,6 +223,14 @@ def main():
             raise RuntimeError(f"Assembled APK Data entries {len(dat)} != {data_count}")
         if "lib/arm64-v8a/libil2cpp.so" not in set(names):
             raise RuntimeError("Assembled APK missing libil2cpp.so")
+        if code_only:
+            got_meta = hashlib.sha256(zc.read("assets/bin/Data/Managed/Metadata/global-metadata.dat")).hexdigest()
+            got_gm = hashlib.sha256(zc.read("assets/bin/Data/globalgamemanagers")).hexdigest()
+            if got_meta != code_meta_sha:
+                raise RuntimeError("Assembled APK global-metadata.dat is not from code-only APK")
+            if got_gm != pack_gm_sha:
+                raise RuntimeError("Assembled APK globalgamemanagers is not from render pack OBB")
+            print("Code-only metadata pinned; render-pack globalgamemanagers pinned")
     size = os.path.getsize(out_apk)
     print(f"ASSEMBLE_FULL_DONE apk={out_apk} bytes={size} dataEntries={data_count}")
     with open(os.path.join(args.out_dir, "SHA256SUMS.txt"), "w") as f:

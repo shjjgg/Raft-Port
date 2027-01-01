@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -40,6 +40,97 @@ namespace RaftPort.EditorTools
         public static void BuildOfflineSplit()
         {
             BuildCore(true);
+        }
+
+
+        /// <summary>
+        /// 独立代码 APK 构建入口（GameCI buildMethod = RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineCodeOnly）。
+        /// 只打包 1 个空场景 + 新 IL2CPP 代码/元数据，不打包 40 个游戏场景和 2.8GB sharedassets；
+        /// 产物随后由 tools/ci/assemble_full_apk.py 与已有渲染资源包 OBB 组装成完整单 APK。
+        /// </summary>
+        public static void BuildOfflineCodeOnly()
+        {
+            string outApk = "build/AndroidCode/RaftCodeOnly.apk";
+            try
+            {
+                RaftBuilder.Configure();
+                PlayerSettings.Android.forceInternetPermission = true;
+                PlayerSettings.Android.useAPKExpansionFiles = false;
+
+                Directory.CreateDirectory("Assets/Scenes");
+                string scenePath = "Assets/Scenes/PortCodeOnlyEmpty.unity";
+                if (File.Exists(scenePath))
+                    AssetDatabase.DeleteAsset(scenePath);
+                var scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(
+                    UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
+                    UnityEditor.SceneManagement.NewSceneMode.Single);
+                UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene, scenePath);
+                AssetDatabase.SaveAssets();
+
+                Directory.CreateDirectory(Path.GetDirectoryName(outApk) ?? "build/AndroidCode");
+                Directory.CreateDirectory(EvidenceDir);
+                var opts = new BuildPlayerOptions
+                {
+                    scenes = new[] { scenePath },
+                    locationPathName = outApk,
+                    target = BuildTarget.Android,
+                    options = BuildOptions.None,
+                };
+                Debug.Log("[OfflineCode] BUILD_START scenes=1 (PortCodeOnlyEmpty) unity=" + Application.unityVersion + " output=" + outApk);
+                try
+                {
+                    var sm = typeof(EditorUserBuildSettings).GetMethod("SetCompressionType", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                    if (sm != null)
+                    {
+                        var pType = sm.GetParameters()[1].ParameterType;
+                        sm.Invoke(null, new object[] { BuildTargetGroup.Android, System.Enum.Parse(pType, "Lz4HC") });
+                    }
+                }
+                catch (Exception ce) { Debug.LogWarning("[OfflineCode] SetCompressionType Lz4HC skipped: " + ce.Message); }
+                System.IntPtr prevAffinity;
+                bool affinityChanged = PrepareBuildMemoryAndParallelism(out prevAffinity);
+                BuildReport report;
+                try
+                {
+                    ConfigureFixedSigning();
+                    report = BuildPipeline.BuildPlayer(opts);
+                }
+                finally
+                {
+                    if (affinityChanged) RestoreAffinity(prevAffinity);
+                }
+                BuildSummary s = report.summary;
+                long apkBytes = File.Exists(outApk) ? new FileInfo(outApk).Length : 0L;
+                var sb = new StringBuilder();
+                sb.AppendLine("{");
+                sb.AppendLine("  \"result\": \"" + s.result + "\",");
+                sb.AppendLine("  \"totalSize\": " + s.totalSize + ",");
+                sb.AppendLine("  \"totalErrors\": " + s.totalErrors + ",");
+                sb.AppendLine("  \"totalWarnings\": " + s.totalWarnings + ",");
+                sb.AppendLine("  \"totalTime\": \"" + s.totalTime + "\",");
+                sb.AppendLine("  \"apkBytes\": " + apkBytes + ",");
+                sb.AppendLine("  \"sceneCount\": 1,");
+                sb.AppendLine("  \"mode\": \"code-only\",");
+                sb.AppendLine("  \"outputPath\": \"" + outApk + "\"");
+                sb.AppendLine("}");
+                File.WriteAllText(Path.Combine(EvidenceDir, "codeonly_build_report.json"), sb.ToString());
+                Debug.Log("[OfflineCode] BUILD_RESULT " + s.result + " apkBytes=" + apkBytes + " totalSize=" + s.totalSize
+                    + " errors=" + s.totalErrors + " warnings=" + s.totalWarnings + " time=" + s.totalTime);
+                if (s.result != BuildResult.Succeeded || apkBytes <= 0)
+                    EditorApplication.Exit(1);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                try
+                {
+                    Directory.CreateDirectory(EvidenceDir);
+                    File.WriteAllText(Path.Combine(EvidenceDir, "codeonly_build_error.txt"), e.ToString());
+                }
+                catch { }
+                try { WriteEditorLogTail(); } catch { }
+                EditorApplication.Exit(1);
+            }
         }
 
         static void BuildCore(bool split)
