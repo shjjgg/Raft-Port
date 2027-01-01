@@ -63,7 +63,7 @@ jobs:
       if: inputs.build_mode != 'code'
       uses: actions/cache/restore@v4
       with:
-        path: .
+        path: _ci_cache/bdb.tar
         key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-bdb-2021.3.45f2-
@@ -71,7 +71,7 @@ jobs:
       if: inputs.build_mode != 'code'
       uses: actions/cache/restore@v4
       with:
-        path: .
+        path: _ci_cache/b0.tar
         key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b0-2021.3.45f2-
@@ -79,7 +79,7 @@ jobs:
       if: inputs.build_mode != 'code'
       uses: actions/cache/restore@v4
       with:
-        path: .
+        path: _ci_cache/b1.tar
         key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b1-2021.3.45f2-
@@ -87,7 +87,7 @@ jobs:
       if: inputs.build_mode != 'code'
       uses: actions/cache/restore@v4
       with:
-        path: .
+        path: _ci_cache/b2.tar
         key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b2-2021.3.45f2-
@@ -95,7 +95,7 @@ jobs:
       if: inputs.build_mode != 'code'
       uses: actions/cache/restore@v4
       with:
-        path: .
+        path: _ci_cache/b3.tar
         key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b3-2021.3.45f2-
