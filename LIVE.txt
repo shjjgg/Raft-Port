@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T08:56:46Z
-runner_host_utc_epoch: 1798793806
+updated_utc: 2027-01-01T08:57:49Z
+runner_host_utc_epoch: 1798793869
 container_id: 4dab28c84e77
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,62 @@ library_size: 1.5G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/GameObject/Placeable_HonkHorn_1_Ceiling.prefab using Guid(dab6fc7a112ba2245adc25e37dc03319) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5770913fbb5702848dfbf42916658ffc') in 0.002317 seconds 
-Start importing Assets/GameObject/Placeable_Cropplot_Small_Wall_Tier3.prefab using Guid(da28f79a1dc9e014e80c91d9d1d10ccb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f4d6605ab67986e9ce574f40a1b2c999') in 0.002466 seconds 
-Start importing Assets/GameObject/AI_Roach.prefab using Guid(ea48b3644a5ee7f4196d8bb837b2f9b7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '12acf82c146467efdc4aa6c16d58e660') in 0.018798 seconds 
-Start importing Assets/GameObject/Placeable_Lantern_Basic_Wall.prefab using Guid(fa4943a8ce074674580db910a86a1cb2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd59600767d0aa0b597cd06b25b441d8f') in 0.006317 seconds 
-Start importing Assets/GameObject/Placeable_Flower_Sunflower_Ceiling.prefab using Guid(fa0b4e36eb3fb2142937062cd55854a6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a292bb8f2415c64c7c74f50e8c2870e9') in 0.001713 seconds 
-Start importing Assets/GameObject/Placeable_Flag_03_Wall.prefab using Guid(fa1c7eb25d3cef749ade26be56eed9d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3ad508cddfffde54b65e07dc5285088d') in 0.001635 seconds 
-Start importing Assets/GameObject/PipeCollider_Cross4up.prefab using Guid(fa0ddbfb5bb24e749b05b02ca796eacf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'efde20fe3e3c78a26b1fe1050452d1f2') in 0.001395 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_Herb_6_Wall.prefab using Guid(0b766d6c670e9fd42a1718e7a0d2b557) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4adf07dfdab2d6265fef780c6527d8f5') in 0.001612 seconds 
-Start importing Assets/GameObject/Placeable_WaterTank.prefab using Guid(0baab6e7db4e36d478100ca424669d5c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b13240c7e56784409b2a777d8059dffb') in 0.003272 seconds 
-Start importing Assets/GameObject/Banana_Bush_2.prefab using Guid(1b71e1e33c36cfa4eb3d016c524e3910) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '259036fe8f140e6aca584083a794e1be') in 0.001479 seconds 
-Start importing Assets/GameObject/Balboa_BigBush_02 Variant.prefab using Guid(1b74fae68ef0df848b8c863af8b3e0fc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7019fece323699bc0e1ea90ae6236625') in 0.001537 seconds 
-Start importing Assets/GameObject/AI_ButlerBot.prefab using Guid(1bb45d80f14cc3a40ae32e3ce62d61af) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd48cabf0b2e726588ea219a2225eafd5') in 0.017589 seconds 
-Start importing Assets/GameObject/Block_Wall_Gate_Wood.prefab using Guid(1b894e36991750b43bfa659a28535209) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '222588b92bf08e1b749bb47faf7a2c3f') in 0.002106 seconds 
-Start importing Assets/GameObject/Placeable_CookingStand_Food_One_Floor.prefab using Guid(1b4cfd2b859e9624cbcea0984728ff02) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3dbb7b818ed30e324c1c1b85c6ae7547') in 0.007785 seconds 
-Start importing Assets/GameObject/Throwable_CaptureNet.prefab using Guid(2b14d0c6e2e55a94fbfdc24ed75809da) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9a77ce60ed91ed9a3301ef6e949861fd') in 0.003748 seconds 
-Start importing Assets/GameObject/CharacterUnlock_Suit.prefab using Guid(2bc53ed9361269e4594656a60459b1fc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '17081f990f1c951f3da46225317828c8') in 0.007086 seconds 
-Start importing Assets/GameObject/Block_HalfFloor_Tier3.prefab using Guid(2b7d99f2482cf2647ac5c205ff9ce4b9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4cc14ee8561aa17fcc3b22a0d7ce47cd') in 0.001836 seconds 
-Start importing Assets/GameObject/Block_HalfFloor_Tier3_Triangular_Mirrored.prefab using Guid(2bfe7876c6e698e43b2b2976e41e46a5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4fd63c07c9099568e5d476a3201f92de') in 0.001718 seconds 
-Start importing Assets/GameObject/Placeable_HonkHorn_1_Wall.prefab using Guid(3ba51064dcb8ddc4ea83a44af0a28509) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c2f339d1263e94969de23c9acc25120a') in 0.001864 seconds 
-Start importing Assets/GameObject/AI_NPC_Female_Citra.prefab using Guid(3bd6378a402c91e4daa4e40099e0c89d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8fcefb58fde9122dcc09942bcee24154') in 0.006961 seconds 
-Start importing Assets/GameObject/Block_Roof_Tier3_XJunction.prefab using Guid(3b4c8589acf65dd4d960dbff3b792ab9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f0488667c43768e3c195c99777ea5ce2') in 0.002202 seconds 
-Start importing Assets/GameObject/CostBoxCraftingSub_BuildMenu_Cursor.prefab using Guid(3baec7c6b8c3c3340a75d4606eba69ba) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6c6b08841544abd23499a76f2a0370d7') in 0.001667 seconds 
-Start importing Assets/GameObject/Block_Wall_Thatch.prefab using Guid(3bcf669c8ec66d14bb172e831a91dcef) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ef20b480e5f8b59f9761cbedbb7c3151') in 0.001688 seconds 
-Start importing Assets/GameObject/SeaVine3_klump.prefab using Guid(4ba68e9e01da4f2409089b9e887aa3c9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '61db0a4f10896ef0042fde81d28a4136') in 0.001782 seconds 
-Start importing Assets/GameObject/Placeable_Recipe_MushroomOmelette.prefab using Guid(4b280d3d676ddcf49ac372d2ceca92a2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b2ebc163dce07ba20b11e73dec54af08') in 0.002619 seconds 
-Start importing Assets/GameObject/Placeable_TrophyBoard_Medium.prefab using Guid(4bda52f27849cf04789015a476d87ae1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0306540858be4e9b61b787609ad4999e') in 0.002665 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_Scrap 2_OceanBottom.prefab using Guid(4bcd0ffbc8daccf40b64c589d8f61b9f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0a42ae28c704f19492d4d281a085d477') in 0.001685 seconds 
-Start importing Assets/GameObject/PipeCollider_Cross6.prefab using Guid(5b73ddedf2c950b4293a2271b838ade2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3caa3f0c47d4d1828d4f538a64583628') in 0.001380 seconds 
-Start importing Assets/GameObject/UI_TradingPost_Item.prefab using Guid(5bf670cc82db5f2449f4354f9db2c878) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5bfe6b631f1cc1c69a3be2d71e4909db') in 0.003480 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Block_HorizontalPillar_Half.prefab using Guid(6bb1481bb16833942b3ef3a6a147f7bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9b1728be8641b9e548c706a775f831cc') in 0.001823 seconds 
-Start importing Assets/GameObject/Placeable_Pipe_Water.prefab using Guid(6ba6ea899d76a6e41b6d702d7ecc32ec) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5ed37594c51f618c3293ea8a1b316e81') in 0.002016 seconds 
-Start importing Assets/GameObject/Placeable_Flag_01_Floor.prefab using Guid(6b6cf70eb09c7cf45ba449016bec25c8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '79d10ea3cb37283dcc7c6b066691c6d1') in 0.001826 seconds 
-Start importing Assets/GameObject/Placeable_Flag_06_Ceiling.prefab using Guid(7bd1b71e0ab4f1f4ca029f2df539e6fc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a5f5b7b0d7e329dca4a1d2c0dc153cc5') in 0.001673 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_WatermelonLandmark.prefab using Guid(7bf70690fb53bb545b70948aa77af1c9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '67189627d8e82ebcbdba8a4caa98d854') in 0.001695 seconds 
-Start importing Assets/GameObject/Placeable_StringLight_Horizontal_Ceiling.prefab using Guid(7bed22abca22edb49abc8d34fa230084) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '392227845738cd40d517580753a1d035') in 0.001707 seconds 
-Start importing Assets/GameObject/Placeable_Table_Square_Tall_Floor.prefab using Guid(8b40ffaa59777a0438e00b07f211dbc8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0d5d58a20e59d66314ed1f9deb85ef62') in 0.002041 seconds 
-Start importing Assets/GameObject/Block_Wall_Gate_Thatch.prefab using Guid(8b9121a57857e2b4197a7306a5532a10) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '31a5d47b80c958ae68950ebae734a72e') in 0.001935 seconds 
-Start importing Assets/GameObject/SpineCoral_3.prefab using Guid(8b45a453b0490d441890943aad28cb34) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '58ce854d86f476a46853af03a1e4d74d') in 0.001345 seconds 
-Start importing Assets/GameObject/Bamboo_1.prefab using Guid(8bd59a3db87d27446a0426ab5c722156) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '073a6fc638d812d4577717fd69435838') in 0.001365 seconds 
-Start importing Assets/GameObject/FirTree_Big1.prefab using Guid(9bd5aefacb920ed4683b45217f91de92) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ed3efa6b7b18a0ec3f046e251e30ac66') in 0.001719 seconds 
-Start importing Assets/GameObject/Plant_Pineapple.prefab using Guid(9b66b34ae1bf1454da130102eeb34614) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '72ff3816a6cf8d0682622cfd9c5a80e9') in 0.001726 seconds 
-Start importing Assets/GameObject/TableCoral_2.prefab using Guid(9b5a9e3d47ac9764e9331dabde37f711) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '966b53af2514d278ea9e40f1135dbde1') in 0.001358 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_Herb_1_Floor.prefab using Guid(ab4348a616076bc409a48e0128d29751) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c3d064bb479fa0b24400ad8d4ba1bd43') in 0.001901 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_GiantClam.prefab using Guid(ab8b59ef4cc91c548aff61268afaf129) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f398b62755e35f379fbf0d5eaad4d39c') in 0.002044 seconds 
-Start importing Assets/GameObject/Monstera_1.prefab using Guid(ab5d04f5002833e40a69e0c8605b57d0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '817d30e4c6dca161884f8e0e017b595b') in 0.001530 seconds 
-Start importing Assets/GameObject/PipeCollider_Cross3.prefab using Guid(bbf58795318d74343a64a838055de9ed) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '92a18e68f9edef3c9375a2d23e1d7dc7') in 0.001516 seconds 
-Start importing Assets/GameObject/Placeable_Cropplot_Medium_Floor_Tier3.prefab using Guid(bb3ad9702b95ea944bb962d53a2a7938) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '03e740b308ff1bd417b65124ee10a70b') in 0.002168 seconds 
-Start importing Assets/GameObject/Block_Foundation_Triangular_Tier3.prefab using Guid(cb548386c41d8c74489895e9055bcea2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b413ee075a06041f769e137595c5ee4') in 0.001806 seconds 
-Start importing Assets/GameObject/Placeable_Clock_Fine_Floor.prefab using Guid(cb94f3dd658f8fa4aabbcb63371690f4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b64319a22e82a24d65ef678e11f55279') in 0.001683 seconds 
-Start importing Assets/GameObject/Block_Roof_Wood_Straight.prefab using Guid(cb2979b26f60c884f98202d57d236bb1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8d402747d5a8f77b845a5c8ebb42ffe9') in 0.001552 seconds 
-Start importing Assets/GameObject/CostBoxBuildMenu.prefab using Guid(cbfc22c43ef220f44834d46cbfbba8c8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c1f685aca3949514f475dca14482a865') in 0.002286 seconds 
-Start importing Assets/GameObject/Placeable_CookingStand_Smelter.prefab using Guid(db826039db8500b4fb2b41daaf7497e0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fa844bc84cab8b589d4abffbb26e24c2') in 0.007713 seconds 
-Start importing Assets/GameObject/LobbyListContent.prefab using Guid(dbf6dc87c9c835840923af894b6e9d06) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1f8a992122f5c4cc9b2fda73a2619ca3') in 0.002990 seconds 
-Start importing Assets/GameObject/Placeable_BiofuelExtractor.prefab using Guid(db395f2ef6948f242837786b20a0dcc1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '86c1893887ad163e90f190975a279385') in 0.006466 seconds 
-Start importing Assets/GameObject/Block_Wall_Fence_Rope.prefab using Guid(dbf9e408bca8cb74b9336596e473f5ef) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2dd3586641b2ce65389b3e1079d8080c') in 0.002024 seconds 
-Start importing Assets/GameObject/BuffDisplayPrefab.prefab using Guid(eb44f71befa3f6f4a994a09bb4704793) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0a51d46e96b830ff1c0d6596ddef3b4e') in 0.002350 seconds 
-Start importing Assets/GameObject/Placeable_Electric_Purifier.prefab using Guid(eb2c798a91863824ca08dc440f6ed4a9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '13acd6931b88719c679856817b93480f') in 0.005082 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_Herb_1_Wall.prefab using Guid(ebdf60ebb6329c64aa563c681286d86c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1cda8392236ff09f5ee82e551d20ef93') in 0.002014 seconds 
-Start importing Assets/GameObject/Placeable_Flag_02_Floor.prefab using Guid(fbf06d463ab14cd4ea53c841998955de) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3a611217fc607aa60b662ab23c6adfe0') in 0.002231 seconds 
-Start importing Assets/GameObject/Placeable_Temperance_Plant_1.prefab using Guid(fb425daf23ce0e84c87e77a1e3eea7d7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ed59a4e5a59d9499a744dc3e8d5d4c64') in 0.001630 seconds 
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
+
+Registering precompiled user dll's ...
+Registered in 0.007991 seconds.
+Asset Pipeline Refresh: Total: 0.316 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=316 ms
+		Asset DB Callback time: managed=0 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2818, non-scripts=16024
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeBeforeRefreshCallbacks: 0.002ms
+	ApplyChangesToAssetFolders: 0.066ms
+	Scan: 178.844ms
+	OnSourceAssetsModified: 0.001ms
+	InitializeImportedAssetsSnapshot: 4.197ms
+	GetAllGuidsForCategorization: 0.713ms
+	CategorizeAssets: 97.991ms
+	ImportOutOfDateAssets: 5.861ms (1.737ms without children)
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.711ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.959ms
+		OnDemandSchedulerStart: 0.453ms
+	ReloadSourceAssets: 0.659ms
+	UnloadImportedAssets: 0.711ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.397ms
+	UnloadStreamsBegin: 0.147ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.618ms
+	GetLoadedSourceAssetsSnapshot: 0.348ms
+	PersistCurrentRevisions: 0.518ms
+	UnloadStreamsEnd: 0.154ms
+	Untracked: 25.031ms
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 95 unused Assets / (1.9 MB). Loaded Objects now: 3328.
+Memory consumption went from 375.3 MB to 373.4 MB.
+Total: 5.167295 ms (FindLiveObjects: 0.194879 ms CreateObjectMapping: 0.063464 ms MarkObjects: 4.125661 ms  DeleteObjects: 0.782791 ms)
+
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            2092.042 ms
+	Integration:            274.081 ms
+	Integration of assets:  6589.759 ms
+	Thread Wait Time:       -0.788 ms
+	Total Operation Time:   8955.094 ms
+Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60168.
+Memory consumption went from 0.70 GB to 0.70 GB.
+Total: 28.424927 ms (FindLiveObjects: 4.940399 ms CreateObjectMapping: 1.311356 ms MarkObjects: 22.008879 ms  DeleteObjects: 0.163863 ms)
