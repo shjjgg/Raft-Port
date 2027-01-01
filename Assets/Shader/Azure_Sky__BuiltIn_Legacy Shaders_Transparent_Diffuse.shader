@@ -5,7 +5,6 @@ Shader "Azure[Sky]/BuiltIn/Legacy Shaders/Transparent/Diffuse"
 		_Color ("Main Color", Vector) = (1,1,1,1)
 		_MainTex ("Base (RGB) Trans (A)", 2D) = "white" {}
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

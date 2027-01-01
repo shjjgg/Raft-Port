@@ -3,14 +3,6 @@ Shader "UltimateWater/Refraction/Collect Light"
     Properties
 {
 	
-        _GlobalDisplacementMap ("GlobalDisplacementMap", 2D) = "white" {}
-        _GlobalDisplacementMap1 ("GlobalDisplacementMap1", 2D) = "white" {}
-        _GlobalDisplacementMap2 ("GlobalDisplacementMap2", 2D) = "white" {}
-        _GlobalDisplacementMap3 ("GlobalDisplacementMap3", 2D) = "white" {}
-        _FoamMap ("FoamMap", 2D) = "white" {}
-        _FoamTex ("FoamTex", 2D) = "white" {}
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
-        _FoamNormalMap ("FoamNormalMap", 2D) = "white" {}
     }
     SubShader
     {

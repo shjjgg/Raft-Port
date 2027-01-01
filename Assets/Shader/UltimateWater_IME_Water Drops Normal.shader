@@ -6,9 +6,6 @@ Shader "UltimateWater/IME/Water Drops Normal"
 		_NormalMap ("Overlay", 2D) = "" {}
 		_Intensity ("Intensity", Float) = 0.5
 	
-        _Mask ("Mask", 2D) = "white" {}
-        _SubtractiveMask ("SubtractiveMask", 2D) = "white" {}
-        _UnderwaterMask ("UnderwaterMask", 2D) = "white" {}
     }
     SubShader
     {

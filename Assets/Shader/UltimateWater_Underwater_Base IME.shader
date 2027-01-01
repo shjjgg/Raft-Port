@@ -4,12 +4,6 @@ Shader "UltimateWater/Underwater/Base IME"
 {
 		_MainTex ("", 2D) = "" {}
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _SubsurfaceScattering ("SubsurfaceScattering", 2D) = "white" {}
-        _UnderwaterAbsorptionGradient ("UnderwaterAbsorptionGradient", 2D) = "white" {}
-        _UnderwaterMask ("UnderwaterMask", 2D) = "white" {}
-        _DistortionTex ("DistortionTex", 2D) = "white" {}
-        _UnderwaterMask2 ("UnderwaterMask2", 2D) = "white" {}
     }
     SubShader
     {

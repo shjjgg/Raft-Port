@@ -16,7 +16,6 @@ Shader "Skin_Amplify"
 		[HideInInspector] _texcoord ("", 2D) = "white" {}
 		[HideInInspector] __dirty ("", Float) = 1
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

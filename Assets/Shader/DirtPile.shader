@@ -9,7 +9,6 @@ Shader "DirtPile"
 		_Wet ("Wet", Range(0, 1)) = 1
 		[HideInInspector] _texcoord ("", 2D) = "white" {}
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

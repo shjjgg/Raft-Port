@@ -5,11 +5,6 @@ Shader "UltimateWater/Utilities/FFT Utilities"
 		_MainTex ("", 2D) = "" {}
 		_ColorMask ("", Float) = 1
 	
-        _SecondTex ("SecondTex", 2D) = "white" {}
-        _DisplacementTex ("DisplacementTex", 2D) = "white" {}
-        _HeightTex ("HeightTex", 2D) = "white" {}
-        _Texture1 ("Texture1", 2D) = "white" {}
-        _Texture2 ("Texture2", 2D) = "white" {}
     }
     SubShader
     {

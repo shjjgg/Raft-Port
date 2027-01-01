@@ -3,14 +3,6 @@ Shader "UltimateWater/Deferred/FinalColorMix"
     Properties
 {
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _CameraGBufferTexture0 ("CameraGBufferTexture0", 2D) = "white" {}
-        _CameraGBufferTexture1 ("CameraGBufferTexture1", 2D) = "white" {}
-        _CameraGBufferTexture2 ("CameraGBufferTexture2", 2D) = "white" {}
-        _GlobalWaterLookupTex ("GlobalWaterLookupTex", 2D) = "white" {}
-        _RefractionTex ("RefractionTex", 2D) = "white" {}
-        _WaterColorTex ("WaterColorTex", 2D) = "white" {}
-        _WaterlessDepthTexture ("WaterlessDepthTexture", 2D) = "white" {}
     }
     SubShader
     {

@@ -2,7 +2,6 @@ Shader "Hidden/BlitAdd"
 {
     Properties
 { _MainTex("Texture", any) = "" {} 
-        _Source ("Source", 2D) = "white" {}
     }
     SubShader
     {

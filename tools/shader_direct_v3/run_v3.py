@@ -277,20 +277,9 @@ def main():
                     lod_val = 200
                 subs_text.append('    SubShader\n    {\n        ' + tag_str + '\n        LOD %d\n' % lod_val + '\n'.join(pass_texts) + '\n    }')
         if subs_text:
-            present_props = set(m.group(1) for m in re.finditer(r'(\w+)\s*\(', props))
-            adds = []
-            all_sub = '\n'.join(subs_text)
-            for m in re.finditer(r'\b(Texture2D|TextureCube|Texture2DArray|Texture3D)\s+(_\w+)\s*;', all_sub):
-                kind, name = m.group(1), m.group(2)
-                if name in present_props or name.startswith('_Unmapped'):
-                    continue
-                present_props.add(name)
-                dt = {'Texture2D': '2D', 'TextureCube': 'Cube', 'Texture3D': '3D', 'Texture2DArray': '2DArray'}[kind]
-                adds.append('        %s ("%s", %s) = "white" {}' % (name, name[1:], dt))
+            # Keep exact PC original Properties. Never append global/GrabPass/camera textures
+            # with material "white" defaults (shadows Shader.SetGlobalTexture / GrabPass and breaks Cube).
             props_final = props
-            if adds:
-                pos = props_final.rfind('}')
-                props_final = props_final[:pos] + '\n' + '\n'.join(adds) + '\n    ' + props_final[pos:]
             if os.path.exists(repo_file) and not os.path.exists(os.path.join(backup_cur, fn)):
                 shutil.copy2(repo_file, os.path.join(backup_cur, fn))
             out = 'Shader "%s"\n{\n    %s\n%s\n    Fallback Off\n}\n' % (shader_hdr, props_final, '\n'.join(subs_text))

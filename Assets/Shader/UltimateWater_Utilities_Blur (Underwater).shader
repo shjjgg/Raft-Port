@@ -5,7 +5,6 @@ Shader "UltimateWater/Utilities/Blur (Underwater)"
 		_MainTex ("", 2D) = "" {}
 		_Offset ("Offset", Vector) = (0,0,0,0)
 	
-        _UnderwaterMask ("UnderwaterMask", 2D) = "white" {}
     }
     SubShader
     {

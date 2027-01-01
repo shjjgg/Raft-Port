@@ -5,12 +5,6 @@ Shader "Hidden/UltimateWater-Internal-DeferredReflections"
 		_SrcBlend ("", Float) = 1
 		_DstBlend ("", Float) = 1
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _CameraGBufferTexture0 ("CameraGBufferTexture0", 2D) = "white" {}
-        _CameraGBufferTexture1 ("CameraGBufferTexture1", 2D) = "white" {}
-        _CameraGBufferTexture2 ("CameraGBufferTexture2", 2D) = "white" {}
-        _GlobalWaterLookupTex ("GlobalWaterLookupTex", 2D) = "white" {}
-        _CameraReflectionsTexture ("CameraReflectionsTexture", 2D) = "white" {}
     }
     SubShader
     {

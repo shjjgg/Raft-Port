@@ -7,7 +7,6 @@ Shader "BuildingShader"
 		_Color1 ("Color1", Vector) = (0,0,0,0)
 		_Emission ("Emission", Range(0, 1)) = 0
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

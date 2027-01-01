@@ -60,6 +60,16 @@ namespace RaftPort
                     + " sun=" + (RenderSettings.sun != null ? RenderSettings.sun.name : "null"));
                 var sky = RenderSettings.skybox;
                 PortLog.Stage("SKY_NO_SUBST", tag + " skybox=" + (sky != null ? sky.name : "null") + " supported=" + (sky != null && sky.shader != null && sky.shader.isSupported));
+                PortLog.Stage("AZURE_GLOBALS", tag
+                    + " exp=" + Shader.GetGlobalFloat("_Azure_Exposure").ToString("F3")
+                    + " scat=" + Shader.GetGlobalFloat("_Azure_Scattering").ToString("F3")
+                    + " kr=" + Shader.GetGlobalFloat("_Azure_Kr").ToString("F4")
+                    + " pi=" + Shader.GetGlobalFloat("_Azure_Pi").ToString("F3")
+                    + " sunDir=" + Shader.GetGlobalVector("_Azure_SunDirection").ToString("F3")
+                    + " sunTex=" + (Shader.GetGlobalTexture("_Azure_SunTexture") != null ? Shader.GetGlobalTexture("_Azure_SunTexture").name : "null")
+                    + " skyMatShader=" + (sky != null && sky.shader != null ? sky.shader.name : "null")
+                    + " ambMode=" + RenderSettings.ambientMode + " ambSky=" + RenderSettings.ambientSkyColor.ToString("F3")
+                    + " fog=" + RenderSettings.fog + "/" + RenderSettings.fogColor.ToString("F3"));
             }
             catch (System.Exception e) { PortLog.Warn("LIGHT_GUARD_FAIL " + e.Message); }
         }

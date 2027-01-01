@@ -6,11 +6,6 @@ Shader "Sandbox/VolumetricLight"
 		[HideInInspector]_ZTest ("ZTest", Float) = 0
 		[HideInInspector]_LightColor("_LightColor", Color) = (1,1,1,1)
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _DitherTexture ("DitherTexture", 2D) = "white" {}
-        _LightTextureB0 ("LightTextureB0", 2D) = "white" {}
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
-        _CascadeShadowMapTexture ("CascadeShadowMapTexture", 2D) = "white" {}
     }
     SubShader
     {

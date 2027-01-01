@@ -4,11 +4,6 @@ Shader "UltimateWater/Deferred/GBuffer123Mix"
 {
 		_MainTex ("Texture", 2D) = "white" {}
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _CameraGBufferTextureOriginal1 ("CameraGBufferTextureOriginal1", 2D) = "white" {}
-        _CameraGBufferTextureOriginal2 ("CameraGBufferTextureOriginal2", 2D) = "white" {}
-        _CameraGBufferTextureOriginal3 ("CameraGBufferTextureOriginal3", 2D) = "white" {}
-        _WaterlessDepthTexture ("WaterlessDepthTexture", 2D) = "white" {}
     }
     SubShader
     {

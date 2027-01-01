@@ -325,7 +325,7 @@ jobs:
       if: always()
       run: rm -rf _ci_keys || true
 
-    - name: Upload APK to Release offline-full-apk (success only)
+    - name: Upload APK to Release offline-shaderfix-apk (success only)
       if: success() && inputs.build_mode != 'split'
       env:
         GH_TOKEN: ${{ github.token }}
@@ -339,24 +339,24 @@ jobs:
           # 小于分卷阈值时直接以 .apk 原名上传，下载后免改名安装
           cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
           (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
-          gh release view offline-full-apk -R "${{ github.repository }}" >/dev/null 2>&1 ||               gh release create offline-full-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}"                 --title "Raft Offline Full APK (all assets embedded)" --notes "Single offline APK."
+          gh release view offline-shaderfix-apk -R "${{ github.repository }}" >/dev/null 2>&1 ||               gh release create offline-shaderfix-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}"                 --title "Raft Offline Full APK (all assets embedded)" --notes "Single offline APK."
           # 若之前存在旧分卷，一并清掉避免误下旧分卷
-          gh api repos/${{ github.repository }}/releases/tags/offline-full-apk --jq '.assets[].id' | while read AID; do
+          gh api repos/${{ github.repository }}/releases/tags/offline-shaderfix-apk --jq '.assets[].id' | while read AID; do
             ANAME=$(gh api repos/${{ github.repository }}/releases/assets/$AID --jq '.name')
             case "$ANAME" in RaftOfflineFull.apk.part_*) gh api -X DELETE repos/${{ github.repository }}/releases/assets/$AID >/dev/null || true;; esac
           done
-          gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/SHA256SUMS.txt
+          gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/SHA256SUMS.txt
         else
           cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
           split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
           (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
-          gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+          gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
         fi
     - name: Upload Evidence & APK artifact
       if: success() && inputs.build_mode != 'split'
       uses: actions/upload-artifact@v4
       with:
-        name: raft-offline-full-apk
+        name: raft-offline-shaderfix-apk
         compression-level: 0
         path: |
           build/**/*.apk

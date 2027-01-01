@@ -3,11 +3,6 @@ Shader "Azure[Sky]/Vertex Dynamic Cloud"
     Properties
 {
 	
-        _Azure_CloudNoise ("Azure_CloudNoise", 2D) = "white" {}
-        _Azure_MoonTexture ("Azure_MoonTexture", 2D) = "white" {}
-        _Azure_StarNoiseTexture ("Azure_StarNoiseTexture", 2D) = "white" {}
-        _Azure_StarfieldTexture ("Azure_StarfieldTexture", 2D) = "white" {}
-        _Azure_SunTexture ("Azure_SunTexture", 2D) = "white" {}
     }
     SubShader
     {

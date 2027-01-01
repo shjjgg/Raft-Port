@@ -11,7 +11,6 @@ Shader "Shader Forge/Skin"
 		_SSS_Mask ("SSS_Mask", 2D) = "white" {}
 		_SSS_Amount ("SSS_Amount", Range(0, 1)) = 0
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

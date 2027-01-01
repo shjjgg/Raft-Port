@@ -4,12 +4,6 @@ Shader "Hidden/BilateralBlur"
 {
         _MainTex("Texture", any) = "" {}
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _HalfResDepthBuffer ("HalfResDepthBuffer", 2D) = "white" {}
-        _HalfResColor ("HalfResColor", 2D) = "white" {}
-        _QuarterResColor ("QuarterResColor", 2D) = "white" {}
-        _QuarterResDepthBuffer ("QuarterResDepthBuffer", 2D) = "white" {}
-        _Source ("Source", 2D) = "white" {}
     }
     SubShader
     {

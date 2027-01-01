@@ -3,7 +3,6 @@ Shader "UltimateWater/Underwater/Compose Underwater Mask"
     Properties
 {
 	
-        _SubtractiveMask ("SubtractiveMask", 2D) = "white" {}
     }
     SubShader
     {

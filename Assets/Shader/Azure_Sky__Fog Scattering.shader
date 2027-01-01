@@ -4,7 +4,6 @@ Shader "Azure[Sky]/Fog Scattering"
 {
 		_MainTex ("Texture", 2D) = "white" {}
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
     }
     SubShader
     {

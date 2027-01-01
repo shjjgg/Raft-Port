@@ -7,12 +7,6 @@ Shader "UltimateWater/Depth/Water Depth"
 		_SurfaceOffset ("", Vector) = (0,0,0,0)
 		_WaterId ("", Vector) = (128,256,0,0)
 	
-        _GlobalDisplacementMap ("GlobalDisplacementMap", 2D) = "white" {}
-        _GlobalDisplacementMap1 ("GlobalDisplacementMap1", 2D) = "white" {}
-        _GlobalDisplacementMap2 ("GlobalDisplacementMap2", 2D) = "white" {}
-        _GlobalDisplacementMap3 ("GlobalDisplacementMap3", 2D) = "white" {}
-        _AdditiveMask ("AdditiveMask", 2D) = "white" {}
-        _SubtractiveMask ("SubtractiveMask", 2D) = "white" {}
     }
     SubShader
     {

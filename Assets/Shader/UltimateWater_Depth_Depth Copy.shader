@@ -3,9 +3,6 @@ Shader "UltimateWater/Depth/Depth Copy"
     Properties
 {
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _WaterDepthTexture ("WaterDepthTexture", 2D) = "white" {}
-        _WaterlessDepthTexture ("WaterlessDepthTexture", 2D) = "white" {}
     }
     SubShader
     {

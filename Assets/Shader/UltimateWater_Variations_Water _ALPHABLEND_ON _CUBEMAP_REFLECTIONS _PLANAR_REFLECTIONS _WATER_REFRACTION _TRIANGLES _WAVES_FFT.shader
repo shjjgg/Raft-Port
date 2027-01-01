@@ -94,10 +94,6 @@ Shader "UltimateWater/Variations/Water _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _PLAN
 		[HideInInspector] _SrcBlend ("__src", Float) = 1
 		[HideInInspector] _DstBlend ("__dst", Float) = 0
 	
-        _RefractionTex ("RefractionTex", 2D) = "white" {}
-        _SubsurfaceScattering ("SubsurfaceScattering", 2D) = "white" {}
-        _SubtractiveMask ("SubtractiveMask", 2D) = "white" {}
-        _WaterlessDepthTexture ("WaterlessDepthTexture", 2D) = "white" {}
     }
     SubShader
     {

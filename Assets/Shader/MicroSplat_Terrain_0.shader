@@ -18,7 +18,6 @@ Shader "MicroSplat/Terrain"
 		_TriplanarContrast ("Triplanar Contrast", Range(1, 8)) = 4
 		_TriplanarUVScale ("Triplanar UV Scale", Vector) = (1,1,0,0)
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

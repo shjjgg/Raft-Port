@@ -4,7 +4,6 @@ Shader "UltimateWater/Base/FFT"
 {
 		_MainTex ("", 2D) = "" {}
 		_ButterflyTex ("", 2D) = "" {}
-		_ButterflyPass ("", Float) = 0
 	}
     SubShader
     {

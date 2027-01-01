@@ -11,7 +11,6 @@ Shader "Explosion"
 		_OffsetMultiply ("OffsetMultiply", Float) = 0
 		[HideInInspector] __dirty ("", Float) = 1
 	
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

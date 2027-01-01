@@ -5,11 +5,6 @@ Shader "UltimateWater/Foam/Local"
 		_MainTex ("", 2D) = "" {}
 		_FoamParameters ("", Vector) = (0,0,0,0)
 	
-        _DisplacementDeltaMap ("DisplacementDeltaMap", 2D) = "white" {}
-        _DisplacementDeltaMap1 ("DisplacementDeltaMap1", 2D) = "white" {}
-        _DisplacementDeltaMap2 ("DisplacementDeltaMap2", 2D) = "white" {}
-        _DisplacementDeltaMap3 ("DisplacementDeltaMap3", 2D) = "white" {}
-        _FoamMapPrevious ("FoamMapPrevious", 2D) = "white" {}
     }
     SubShader
     {

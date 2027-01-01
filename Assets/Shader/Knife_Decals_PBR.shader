@@ -22,9 +22,6 @@ Shader "Knife/Decals/PBR"
 		_TerrainClipHeightPower ("Terrain height clip power", Range(0, 15)) = 1
 		[Toggle(NOEXCLUSIONMASK)] _NoExclusionMask ("Ignore Exclusion Mask", Float) = 0
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _NormalsCopy ("NormalsCopy", 2D) = "white" {}
-        _SpecularCopy ("SpecularCopy", 2D) = "white" {}
     }
     SubShader
     {

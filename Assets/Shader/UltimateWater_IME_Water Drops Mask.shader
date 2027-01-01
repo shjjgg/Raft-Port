@@ -6,7 +6,6 @@ Shader "UltimateWater/IME/Water Drops Mask"
 		_Fadeout ("Fade-out", Float) = 0.98
 		_Fadein ("Fade-in", Float) = 0.03
 	
-        _UnderwaterMask ("UnderwaterMask", 2D) = "white" {}
     }
     SubShader
     {

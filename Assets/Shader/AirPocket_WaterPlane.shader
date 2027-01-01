@@ -31,8 +31,6 @@ Shader "AirPocket_WaterPlane"
 		[HideInInspector] _texcoord ("", 2D) = "white" {}
 		[HideInInspector] __dirty ("", Float) = 1
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _LightTexture0 ("LightTexture0", 2D) = "white" {}
     }
     SubShader
     {

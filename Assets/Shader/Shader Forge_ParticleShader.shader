@@ -12,7 +12,6 @@ Shader "Shader Forge/ParticleShader"
 		[MaterialToggle] _Fresnel ("Fresnel", Float) = 0
 		[HideInInspector] _Cutoff ("Alpha cutoff", Range(0, 1)) = 0.5
 	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
     }
     SubShader
     {

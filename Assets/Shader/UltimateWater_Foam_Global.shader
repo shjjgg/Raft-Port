@@ -5,10 +5,6 @@ Shader "UltimateWater/Foam/Global"
 		_MainTex ("Texture", 2D) = "black" {}
 		_FoamParameters ("Foam Parameters", Vector) = (0, 0, 0, 0)
 	
-        _DisplacementMap0 ("DisplacementMap0", 2D) = "white" {}
-        _DisplacementMap1 ("DisplacementMap1", 2D) = "white" {}
-        _DisplacementMap2 ("DisplacementMap2", 2D) = "white" {}
-        _DisplacementMap3 ("DisplacementMap3", 2D) = "white" {}
     }
     SubShader
     {
