@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T10:39:07Z
-runner_host_utc_epoch: 1798799947
+updated_utc: 2027-01-01T10:40:09Z
+runner_host_utc_epoch: 1798800009
 container_id: bd52c8823043
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,57 +9,41 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-	Integration:            653.523 ms
-	Integration of assets:  33.812 ms
-	Thread Wait Time:       -0.114 ms
-	Total Operation Time:   1011.426 ms
-Unloading 3869 unused Assets / (144.4 MB). Loaded Objects now: 47903.
-Memory consumption went from 1.43 GB to 1.29 GB.
-Total: 42.019143 ms (FindLiveObjects: 3.859909 ms CreateObjectMapping: 1.307239 ms MarkObjects: 16.063781 ms  DeleteObjects: 20.787260 ms)
+Dependency assembly - System.Web.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - Unity.Timeline.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - UnityEngine.Purchasing.AppleCore.dll
+Dependency assembly - Unity.Analytics.StandardEvents.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.Data.Services.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - System.Net.dll
 
-Opening scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
-Unloading 278 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
-	Deserialize:            149.379 ms
-	Integration:            52.186 ms
-	Integration of assets:  25.310 ms
-	Thread Wait Time:       -0.034 ms
-	Total Operation Time:   226.841 ms
-Unloading 66 unused Assets / (5.4 MB). Loaded Objects now: 37877.
-Memory consumption went from 0.83 GB to 0.83 GB.
-Total: 19.483297 ms (FindLiveObjects: 2.461045 ms CreateObjectMapping: 1.143488 ms MarkObjects: 15.367439 ms  DeleteObjects: 0.510376 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
-Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
-	Deserialize:            280.229 ms
-	Integration:            80.491 ms
-	Integration of assets:  23.018 ms
-	Thread Wait Time:       -0.211 ms
-	Total Operation Time:   383.527 ms
-Unloading 43 unused Assets / (5.4 MB). Loaded Objects now: 48890.
-Memory consumption went from 0.83 GB to 0.83 GB.
-Total: 19.605834 ms (FindLiveObjects: 2.982078 ms CreateObjectMapping: 1.221187 ms MarkObjects: 14.986243 ms  DeleteObjects: 0.415344 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate01" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate02" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate03" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Unloading 549 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
-	Deserialize:            5069.854 ms
-	Integration:            802.299 ms
-	Integration of assets:  91.932 ms
-	Thread Wait Time:       -3.581 ms
-	Total Operation Time:   5960.504 ms
-Unloading 580 unused Assets / (6.2 MB). Loaded Objects now: 171741.
-Memory consumption went from 1.14 GB to 1.13 GB.
-Total: 46.802306 ms (FindLiveObjects: 12.164116 ms CreateObjectMapping: 2.506904 ms MarkObjects: 29.332714 ms  DeleteObjects: 2.797655 ms)
-
-Script attached to '54#Landmark_VarunaPoint#' in scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity' is missing or no valid script is attached.
+DisplayProgressbar: Fetching assembly references
+Game scripts or other custom code contains OnMouse_ event handlers. Presence of such handlers might impact performance on handheld devices.
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
 UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
 UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
@@ -68,3 +52,19 @@ RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/R
 RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
 
 [/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+Unloading 72 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 561 unused Assets / (1.5 MB). Loaded Objects now: 25808.
+Memory consumption went from 0.81 GB to 0.81 GB.
+Total: 36.369337 ms (FindLiveObjects: 1.580498 ms CreateObjectMapping: 0.882037 ms MarkObjects: 29.633860 ms  DeleteObjects: 4.271461 ms)
+
+[EnlightenBakeManager] m_Clear = false;
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (92.9 KB). Loaded Objects now: 25808.
+Memory consumption went from 0.80 GB to 0.80 GB.
+Total: 28.007414 ms (FindLiveObjects: 1.430595 ms CreateObjectMapping: 0.709183 ms MarkObjects: 25.819152 ms  DeleteObjects: 0.047327 ms)
+
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 114 unused Assets / (30.6 MB). Loaded Objects now: 25808.
+Memory consumption went from 0.80 GB to 0.77 GB.
+Total: 47.993859 ms (FindLiveObjects: 1.308429 ms CreateObjectMapping: 0.581461 ms MarkObjects: 32.929666 ms  DeleteObjects: 13.172770 ms)
