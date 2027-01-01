@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T14:16:02Z
-runner_host_utc_epoch: 1798812962
-container_id: 8af459a79642
+updated_utc: 2027-01-01T14:25:46Z
+runner_host_utc_epoch: 1798813546
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 12G
+library_size: 202M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Delight.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Charlutt.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Aliosha.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_Expiration_8min.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_Cooldown_10min.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Semih.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Petter.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Liam.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Joe.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Ilayda.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Gum.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Ellen.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Daniel.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Bear.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Astro.asset
- 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Andre.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Timur.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Larry.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Johan.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Citra.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/playablecharacters_voiceactors/VoiceActor_Suit.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/playablecharacters_voiceactors/VoiceActor_Mechanic.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/playablecharacters_voiceactors/VoiceActor_Biker.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Ruben.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Johan.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Henry.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Hanne.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Detto.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Bruno.asset
- 0.1 kb	 0.0% Assets/Resources/so_addressableconnections/AddressableConnectionData.asset
- 0.1 kb	 0.0% Assets/Resources/sirenix/GlobalSerializationConfig.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Petter.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Liam.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Joe.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Ilayda.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Gum.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Bear.asset
- 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Astro.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_7.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
- 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
- 0.1 kb	 0.0% Assets/Resources/BillingMode.json
- 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/Resources/Data.asset
--------------------------------------------------------------------------------
+
