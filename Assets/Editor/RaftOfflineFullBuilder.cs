@@ -66,6 +66,19 @@ namespace RaftPort.EditorTools
                     options = BuildOptions.None,
                 };
 
+                int preBadShaders = 0;
+                foreach (string g in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Shader" }))
+                {
+                    var sh = AssetDatabase.LoadAssetAtPath<Shader>(AssetDatabase.GUIDToAssetPath(g));
+                    if (sh != null && ShaderHasErrorViaReflection(sh)) preBadShaders++;
+                }
+                Debug.Log("[OfflineFull] Pre-build shader gate: ShaderHasError count = " + preBadShaders);
+                if (preBadShaders > 0)
+                {
+                    Debug.LogError("[OfflineFull] ABORT BEFORE EXPENSIVE BUILD: " + preBadShaders + " shaders have compile errors");
+                    EditorApplication.Exit(6);
+                    return;
+                }
                 Debug.Log("[OfflineFull] BUILD_START scenes=" + scenes.Length + " unity=" + Application.unityVersion);
                 try
                 {
