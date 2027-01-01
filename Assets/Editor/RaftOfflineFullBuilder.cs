@@ -183,9 +183,9 @@ namespace RaftPort.EditorTools
                 try
                 {
                     var ssMethod = typeof(PlayerSettings).GetMethod("SetScriptingBackend", new Type[] { typeof(BuildTargetGroup), typeof(ScriptingImplementation) });
-                    PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
                     if (ssMethod != null)
                         ssMethod.Invoke(null, new object[] { BuildTargetGroup.Android, ScriptingImplementation.Mono2x });
+                    PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
                     AssetDatabase.SaveAssets();
                     Debug.Log("[ShaderVerify] Mono2x set, targetArchitectures=" + PlayerSettings.Android.targetArchitectures);
 
