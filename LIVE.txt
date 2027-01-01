@@ -1,6 +1,6 @@
-updated_utc: 2027-01-01T13:05:33Z
-runner_host_utc_epoch: 1798808733
-container_id: 
+updated_utc: 2027-01-01T13:06:35Z
+runner_host_utc_epoch: 1798808795
+container_id: b207e13a842b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
@@ -9,4 +9,63 @@ library_size: 246M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-
+Upgraded shader: Assets/Shader/Tri-Planar_VertexColorSmoothness.shader
+Upgraded shader: Assets/Shader/Hidden_BlitAdd.shader
+Upgraded shader: Assets/Shader/UltimateWater_Volumes_Back.shader
+Upgraded shader: Assets/Shader/FireParticles_Amplify.shader
+Upgraded shader: Assets/Resources/shaders/ambientocclusion.shader
+Upgraded shader: Assets/Shader/UltimateWater_Utility_ShadowEnforcer.shader
+Upgraded shader: Assets/Shader/Hidden_UltimateWater-Internal-DeferredReflections.shader
+Upgraded shader: Assets/Shader/UltimateWater_Underwater_Compose Underwater Mask.shader
+Upgraded shader: Assets/Resources/shaders/lutgen.shader
+Upgraded shader: Assets/Shader/UltimateWater_Variations_Water _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _PLANAR_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT.shader
+Upgraded shader: Assets/Shader/GlobalVertexAnimation.shader
+Upgraded shader: Assets/Shader/Skin_AmplifyDissolve.shader
+Upgraded shader: Assets/Resources/shaders/taa.shader
+Upgraded shader: Assets/Resources/shaders/graingen.shader
+Upgraded shader: Assets/Shader/Azure_Sky__Vertex Static Cloud.shader
+Upgraded shader: Assets/Shader/CutoutVColor.shader
+Upgraded shader: Assets/Shader/Azure_Sky__Pixel Static Cloud.shader
+Upgraded shader: Assets/Shader/BlockPaint.shader
+Upgraded shader: Assets/Shader/UT_WaterPuzzle.shader
+Upgraded shader: Assets/Shader/UltimateWater_Base_FFT.shader
+Upgraded shader: Assets/Shader/ParticleShader_Additive.shader
+Upgraded shader: Assets/Resources/shaders/bloom.shader
+Upgraded shader: Assets/Shader/UltimateWater_Utilities_Blur (Subsurface Scattering).shader
+Upgraded shader: Assets/Shader/Shimmer.shader
+Upgraded shader: Assets/Shader/UltimateWater_Utility_ShorelineMaskRender.shader
+Upgraded shader: Assets/Resources/shaders/fxaa.shader
+Upgraded shader: Assets/Shader/UltimateWater_Variations_Water Volume _ALPHABLEND_ON _CUBEMAP_REFLECTIONS _WATER_REFRACTION _TRIANGLES _WAVES_FFT.shader
+Upgraded shader: Assets/Resources/shaders/screenspacereflection.shader
+Upgraded shader: Assets/Resources/shaders/tmp_sdf-surface-mobile.shader
+Upgraded shader: Assets/Shader/UltimateWater_Spectrum_Water Spectrum.shader
+Upgraded shader: Assets/Shader/StandardVColor.shader
+Upgraded shader: Assets/Shader/MicroSplat_Terrain_1.shader
+Upgraded shader: Assets/Shader/Grass.shader
+Upgraded shader: Assets/Shader/UltimateWater_Utility_MergeDisplacements.shader
+Upgraded shader: Assets/Shader/UltimateWater_Utilities_FFT Utilities.shader
+Upgraded shader: Assets/Shader/CaravanIslandRocks.shader
+Upgraded shader: Assets/Shader/MicroSplat_Terrain_0.shader
+Upgraded shader: Assets/Resources/shaders/fog.shader
+Upgraded shader: Assets/Shader/Azure_Sky__Pixel Dynamic Cloud.shader
+Upgraded shader: Assets/Resources/shaders/tmp_sdf-mobile.shader
+Upgraded shader: Assets/Shader/Tri-Planar.shader
+Upgraded shader: Assets/Shader/Hidden_UltimateWater-Internal-DeferredShading.shader
+Upgraded shader: Assets/Shader/UltimateWater_Variations_Water Volume _ALPHABLEND_ON _WATER_REFRACTION _WATER_OVERLAYS _WAVES_FFT _PROJECTION_GRID.shader
+Upgraded shader: Assets/Shader/GrassPlot.shader
+Upgraded shader: Assets/Resources/shaders/tmp_sdf.shader
+Upgraded shader: Assets/Shader/ParticleShader_Fresnel.shader
+Upgraded shader: Assets/Resources/shaders/tmp_sdf-mobile masking.shader
+Upgraded shader: Assets/Shader/Knife_Decals_PBR.shader
+Upgraded shader: Assets/Shader/MicroSplat_Terrain (1).shader
+Upgraded shader: Assets/Shader/Explosion.shader
+Upgraded shader: Assets/Resources/shaders/tmp_sdf overlay.shader
+Upgraded shader: Assets/Shader/Azure_Sky__Fog Scattering.shader
+Upgraded shader: Assets/Shader/ScaleTiling.shader
+Upgraded shader: Assets/Shader/Terrain_Boulders.shader
+Upgraded shader: Assets/Shader/UltimateWater_Volumes_Front.shader
+Upgraded shader: Assets/Shader/SailPaint.shader
+Upgraded shader: Assets/Shader/DirtPile.shader
+Upgraded shader: Assets/Shader/UltimateWater_Utility_Map Local Displacements.shader
+Upgraded shader: Assets/Shader/Shark.shader
+Upgraded shader: Assets/Shader/Rope_Amplify.shader
