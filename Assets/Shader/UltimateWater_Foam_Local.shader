@@ -1,209 +1,176 @@
+// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
+
+
+
 Shader "UltimateWater/Foam/Local"
 {
     Properties
-{
-		_MainTex ("", 2D) = "" {}
-		_FoamParameters ("", Vector) = (0,0,0,0)
-	
-        _DisplacementDeltaMap ("DisplacementDeltaMap", 2D) = "white" {}
-        _DisplacementDeltaMap1 ("DisplacementDeltaMap1", 2D) = "white" {}
-        _DisplacementDeltaMap2 ("DisplacementDeltaMap2", 2D) = "white" {}
-        _DisplacementDeltaMap3 ("DisplacementDeltaMap3", 2D) = "white" {}
-        _FoamMapPrevious ("FoamMapPrevious", 2D) = "white" {}
-    }
-    SubShader
     {
-        
-        LOD 200
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-			ColorMask A
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float4 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float4 texcoord2 : TEXCOORD2;
-};
-
-Texture2D _DisplacementDeltaMap;
-Texture2D _DisplacementDeltaMap1;
-Texture2D _DisplacementDeltaMap2;
-Texture2D _DisplacementDeltaMap3;
-Texture2D _FoamMapPrevious;
-
-SamplerState sampler__DisplacementDeltaMap;
-SamplerState sampler__DisplacementDeltaMap1;
-SamplerState sampler__DisplacementDeltaMap2;
-SamplerState sampler__DisplacementDeltaMap3;
-SamplerState sampler__FoamMapPrevious;
-
-float4 _WaterOffsetDelta;
-float4 _SurfaceOffset;
-float4x4 _WaterProjectorPreviousVP;
-float4 _FoamParameters;
-float4 _WaterTileSizeInv;
-
-VS_OUT vert(float4 position : POSITION)
-{
-float4 cb0[16];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[10] = float4(_WaterOffsetDelta.x, _WaterOffsetDelta.y, 0.0, 0.0);
-cb0[11] = float4(_SurfaceOffset.x, _SurfaceOffset.y, _SurfaceOffset.z, 0.0);
-cb0[12] = float4(_WaterProjectorPreviousVP[0][0], _WaterProjectorPreviousVP[1][0], _WaterProjectorPreviousVP[2][0], _WaterProjectorPreviousVP[3][0]);
-cb0[13] = float4(_WaterProjectorPreviousVP[0][1], _WaterProjectorPreviousVP[1][1], _WaterProjectorPreviousVP[2][1], _WaterProjectorPreviousVP[3][1]);
-cb0[14] = float4(_WaterProjectorPreviousVP[0][2], _WaterProjectorPreviousVP[1][2], _WaterProjectorPreviousVP[2][2], _WaterProjectorPreviousVP[3][2]);
-cb0[15] = float4(_WaterProjectorPreviousVP[0][3], _WaterProjectorPreviousVP[1][3], _WaterProjectorPreviousVP[2][3], _WaterProjectorPreviousVP[3][3]);
-
-float4 cb1[6];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-cb1[4] = float4(unity_WorldToObject[0][0], unity_WorldToObject[1][0], unity_WorldToObject[2][0], unity_WorldToObject[3][0]);
-cb1[5] = float4(unity_WorldToObject[0][1], unity_WorldToObject[1][1], unity_WorldToObject[2][1], unity_WorldToObject[3][1]);
-
-float4 cb2[4];
-cb2[0] = _Time;
-cb2[1] = _SinTime;
-cb2[2] = _CosTime;
-cb2[3] = unity_DeltaTime;
-
-float4 cb3[21];
-cb3[0] = glstate_lightmodel_ambient;
-cb3[1] = unity_AmbientSky;
-cb3[2] = unity_AmbientEquator;
-cb3[3] = unity_AmbientGround;
-cb3[4] = unity_IndirectSpecColor;
-cb3[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb3[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb3[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb3[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb3[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb3[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb3[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb3[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb3[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb3[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb3[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb3[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb3[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb3[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb3[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb3[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = position.x * cb2[0] + position.y * cb2[1] + position.z * cb2[2];
-	float4 t1 = t0 + cb2[3];
-	float4 t2 = position.w * cb2[3] + t0;
-	float2 t3 = t2.xz + cb0[10].xy;
-	float4 t4 = t3.x * cb0[12] + t2.y * cb0[13] + t3.y * cb0[14];
-	float t5 = 0.5 * (t2.w * cb0[15].w + t4.w);
-	float4 t6 = t1.x * cb3[17] + t1.y * cb3[18] + t1.z * cb3[19];
-	float t7 = 0.5 * (t1.w * cb3[20].w + t6.w);
-	float2 t8 = t2.w * cb0[15].xy + t4.xy;
-	o.sv_position = t1.w * cb3[20] + t6;
-	o.texcoord = float4(0.5 * (t1.w * cb3[20].x + t6.x) + t7, 0.5 * (t1.w * cb3[20].y + t6.y) * cb1[5].x + t7, t1.w * cb3[20].zw + t6.zw);
-	o.texcoord1 = t2.xz + cb0[11].xz;
-	o.texcoord2 = float4(0.5 * t8.x + t5, 0.5 * t8.y * cb1[5].x + t5, t2.w * cb0[15].zw + t4.zw);
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[10];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[6] = _FoamParameters;
-cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[9] = _WaterTileSizeInv;
-
-
-	float4 o;
-
-	int4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	r0.xy = (i.texcoord2.xy >= float2(0, 0)) ? -1 : 0;
-	r0.zw = (i.texcoord2.ww >= i.texcoord2.xy) ? -1 : 0;
-	r0.x = r0.z & r0.x;
-	r0.x = r0.y & r0.x;
-	r0.x = r0.w & r0.x;
-	if (r0.x != 0) {
-		r0.xy = asint(i.texcoord2.xy / i.texcoord2.ww);
-		r0.x = asint(_FoamMapPrevious.Sample(sampler__FoamMapPrevious, asfloat(r0.xy)));
-		r0.yzw = asint(float3(0, 0, 1));
-	} else {
-		r0.x = 0;
-	}
-	r0.x = asint(min(asfloat(r0.x), 0.999000013));
-	r0.x = asint(-(asfloat(r0.x)) + 1);
-	r0.x = asint(1 / asfloat(r0.x));
-	r0.x = asint(log2(asfloat(r0.x)));
-	r1 = i.texcoord1.xyxy * cb0[9].xxyy;
-	r2.x = _DisplacementDeltaMap.Sample(sampler__DisplacementDeltaMap, r1.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.x = _DisplacementDeltaMap1.Sample(sampler__DisplacementDeltaMap1, r1.zw);
-	r1.yzw = float3(0, 0, 1);
-	r1 = r1 + r2;
-	r2 = i.texcoord1.xyxy * cb0[9].zzww;
-	r3.x = _DisplacementDeltaMap2.Sample(sampler__DisplacementDeltaMap2, r2.xy);
-	r3.yzw = float3(0, 0, 1);
-	r1 = r1 + r3;
-	r2.x = _DisplacementDeltaMap3.Sample(sampler__DisplacementDeltaMap3, r2.zw);
-	r2.yzw = float3(0, 0, 1);
-	r1 = r1 + r2;
-	r0.y = asint(r1.z * r1.x);
-	r0.y = asint(r1.y * r1.y + -(asfloat(r0.y)));
-	r0.y = asint(asfloat(r0.y) + 0.939999998);
-	r0.y = asint(max(asfloat(r0.y), 0));
-	r0.y = asint(r1.w * 0.5 + asfloat(r0.y));
-	r0.xy = asint(asfloat(r0.xy) * cb0[6].wx);
-	r0.x = asint(asfloat(r0.x) * 13.8629436 + asfloat(r0.y));
-	r0.x = asint(asfloat(r0.x) * -0.0721347556);
-	r0.x = asint(exp2(asfloat(r0.x)));
-	r0.x = asint(-(asfloat(r0.x)) + 1);
-	r0.yz = asint(i.texcoord.xy / i.texcoord.ww);
-	r0.yz = asint(asfloat(r0.yz) * float2(2, 2) + float2(-1, -1));
-	r0.yz = asint(asfloat(r0.yz) * asfloat(r0.yz));
-	r0.yz = asint(asfloat(r0.yz) * asfloat(r0.yz));
-	r0.yz = asint(-(asfloat(r0.yz)) * asfloat(r0.yz) + float2(1, 1));
-	r0.y = asint(min(asfloat(r0.z), asfloat(r0.y)));
-	r0.x = asint(asfloat(r0.y) * asfloat(r0.x));
-	o.x = max(asfloat(r0.x), 0);
-	o.yzw = float3(0, 0, 0);
-
-	return o;
-
-}
-            ENDCG
-        }
+        _MainTex("", 2D) = "" {}
+        _FoamParameters("", Vector) = (0, 0, 0, 0)
     }
-    Fallback Off
+
+        CGINCLUDE
+
+            #include "../Includes/UnityVersionsCompatibility.cginc"
+            #include "UnityCG.cginc"
+
+            struct VertexInput2
+        {
+            float4 vertex	: POSITION;
+            float2 uv0		: TEXCOORD0;
+        };
+
+        struct VertexOutput
+        {
+            float4 pos				: SV_POSITION;
+            float4 screenPos		: TEXCOORD0;		// xy = uv center, zw = world pos
+            float2 worldPos			: TEXCOORD1;
+            half4 previousScreenPos	: TEXCOORD2;
+        };
+
+        half4 _DistortionMapCoords;
+
+        sampler2D _FoamMapPrevious;			// previous foam
+        sampler2D _DisplacementMap;
+        sampler2D _DisplacementsMask;
+
+        half4	_SampleDir1;
+        half4	_FoamParameters;		// x = intensity, y = horizonal displacement scale, z = power, w = fading factor
+        float4	_LocalMapsCoords;
+        float4	_LocalMapsCoordsPrevious;
+        float4	_WaterTileSizeInv;
+        float2  _WaterOffsetDelta;
+        float3  _SurfaceOffset;
+        float4x4 _WaterProjectorPreviousVP;
+
+        sampler2D	_DisplacementDeltaMap;
+        sampler2D	_DisplacementDeltaMap1;
+        sampler2D	_DisplacementDeltaMap2;
+        sampler2D	_DisplacementDeltaMap3;
+        float		_DisplacementsScale;
+
+        VertexOutput vert(VertexInput2 vi)
+        {
+            VertexOutput vo;
+
+            float offset = 0.2;			// 0.25m offset
+
+            vo.pos = UnityObjectToClipPos(vi.vertex);
+
+            float4 worldPos = mul(unity_ObjectToWorld, vi.vertex);
+            vi.uv0 = worldPos.xz * _LocalMapsCoords.zz + _LocalMapsCoords.xy;
+
+            float4 packPosHorizontal = worldPos.xzxz + float4(0.2, 0.0, -0.2, 0.0);
+            float4 packPosVertical = worldPos.xzxz + float4(0.0, 0.2, 0.0, -0.2);
+
+            vo.screenPos = ComputeNonStereoScreenPos(vo.pos);// -_SampleDir1.zw * 0.000002;		// wind
+            vo.worldPos = worldPos.xz + _SurfaceOffset.xz;
+
+            worldPos.xz += _WaterOffsetDelta;
+            vo.previousScreenPos = ComputeNonStereoScreenPos(mul(_WaterProjectorPreviousVP, worldPos));
+            return vo;
+        }
+
+        //inline half2 SampleTex(float4 uvs1, float4 uvs2)
+        //{
+        //	return tex2D(_GlobalDisplacementMap, uvs1.xy).xz + tex2D(_GlobalDisplacementMap1, uvs1.zw).xz + tex2D(_GlobalDisplacementMap2, uvs2.xy).xz + tex2D(_GlobalDisplacementMap3, uvs2.zw).xz;
+        //}
+
+        /*inline half MipLevel(float2 uv)
+        {
+            float2 dx = ddx(uv * SUB_TEXTURE_SIZE);
+            float2 dy = ddy(uv * SUB_TEXTURE_SIZE);
+            float d = max(dot(dx, dx), dot(dy, dy));
+
+            // Clamp the value to the max mip level counts
+            const float rangeClamp = pow(2, (SUB_TEXTURE_MIPCOUNT - 1) * 2);
+            d = clamp(d, 1.0, rangeClamp);
+
+            float mipLevel = 0.5 * log2(d);
+            mipLevel = floor(mipLevel);
+
+            return mipLevel;
+        }*/
+
+        inline half ComputeFoamGain(float2 samplePosWorld, half4 displacementsMask)
+        {
+            half4 j = lerp(half4(0.25, 0.0, 0.25, 0.0), tex2D(_DisplacementDeltaMap, samplePosWorld * _WaterTileSizeInv.xx), displacementsMask.x)
+                + lerp(half4(0.25, 0.0, 0.25, 0.0), tex2D(_DisplacementDeltaMap1, samplePosWorld * _WaterTileSizeInv.yy), displacementsMask.y)
+                + lerp(half4(0.25, 0.0, 0.25, 0.0), tex2D(_DisplacementDeltaMap2, samplePosWorld * _WaterTileSizeInv.zz), displacementsMask.z)
+                + lerp(half4(0.25, 0.0, 0.25, 0.0), tex2D(_DisplacementDeltaMap3, samplePosWorld * _WaterTileSizeInv.ww), displacementsMask.w);
+
+            half jacobian = j.y * j.y - j.x * j.z;
+            half gain = max(0.0, jacobian + 0.94);
+
+            return gain + j.a * 0.5;
+        }
+
+        half4 frag(VertexOutput vo) : SV_Target
+        {
+            half4 displacementsMask = tex2Dproj(_DisplacementsMask, vo.screenPos);
+            half shoreMask = displacementsMask.w;
+            half foam;
+
+            if(vo.previousScreenPos.x >= 0.0 && vo.previousScreenPos.x <= vo.previousScreenPos.w && vo.previousScreenPos.y >= 0.0 && vo.previousScreenPos.y <= vo.previousScreenPos.w)
+                foam = tex2Dproj(_FoamMapPrevious, vo.previousScreenPos);
+            else
+                foam = 0.0;
+
+            foam = min(foam, 0.999);
+            foam = 20.0 * log(1.0 / (1.0 - foam));
+
+            half foamFade = max(0.0, (shoreMask - 0.06) / 0.94);
+            foam *= lerp(lerp(_FoamParameters.w, 1.0, 0.75), _FoamParameters.w, foamFade * foamFade);
+
+            half foamGain = ComputeFoamGain(vo.worldPos, displacementsMask) * _FoamParameters.x * shoreMask * shoreMask;
+            foam += foamGain;
+
+            foam = 1.0 - exp(-0.05 * foam);
+
+            half2 fade = 1.0 - pow(vo.screenPos.xy / vo.screenPos.ww * 2.0 - 1.0, 8);		// precompute?
+
+            return half4(max(0, foam * min(fade.x, fade.y)), 0, 0, 0);
+        }
+
+            /*half4 fragInit(VertexOutput vo) : SV_Target
+            {
+                half4 prev = tex2D(_FoamMapPrevious, vo.uvPreviousFrame);
+                return half4(0, 0, (1.0 - prev.a * 5.0) * 0.15, 0);				// / 0.2
+            }*/
+
+            ENDCG
+
+            SubShader
+        {
+            Pass
+            {
+                ZTest Always Cull Off ZWrite Off
+                ColorMask R
+
+                CGPROGRAM
+
+                #pragma target 3.0
+
+                #pragma vertex vert
+                #pragma fragment frag
+
+                ENDCG
+            }
+
+                /*Pass
+                {
+                    ZTest Always Cull Off ZWrite Off
+                    ColorMask B
+
+                    CGPROGRAM
+
+                    #pragma target 2.0
+
+                    #pragma vertex vert
+                    #pragma fragment fragInit
+
+                    ENDCG
+                }*/
+        }
 }

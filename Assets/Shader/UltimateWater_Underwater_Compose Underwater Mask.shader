@@ -1,104 +1,67 @@
+// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
+
+
+
 Shader "UltimateWater/Underwater/Compose Underwater Mask"
 {
-    Properties
-{
-	
-        _SubtractiveMask ("SubtractiveMask", 2D) = "white" {}
-    }
-    SubShader
+    CGINCLUDE
+
+        #include "UnityCG.cginc"
+
+        struct VertexInput
     {
-        
-        LOD 200
+        float4 vertex	: POSITION;
+        float2 uv0		: TEXCOORD0;
+    };
+
+    struct VertexOutput
+    {
+        float4 pos	: SV_POSITION;
+        float2 uv	: TEXCOORD0;
+    };
+
+    sampler2D _SubtractiveMask;
+
+    VertexOutput vert(VertexInput vi)
+    {
+        VertexOutput vo;
+        vo.pos = UnityObjectToClipPos(vi.vertex);
+        vo.uv = vi.uv0;
+
+        return vo;
+    }
+
+    fixed4 frag(VertexOutput vo) : SV_Target
+    {
+        half4 c = tex2D(_SubtractiveMask, vo.uv);
+        fixed4 result;
+#if UNITY_VERSION >= 550
+        result.rgb = c.z > 900000 ? c.w : 1;
+        result.a = c.z > 700000 && c.z < 900000 ? 1 : 0;
+#else
+        result.rgb = c.y > 900000 ? c.w : 1;
+        result.a = c.y > 700000 && c.y < 900000 ? 1 : 0;
+#endif
+        return result;
+    }
+
+        ENDCG
+
+        SubShader
+    {
         Pass
         {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-			Blend SrcAlpha SrcColor
-			ColorMask A
+            ZTest Always Cull Off ZWrite Off
+            Blend SrcAlpha SrcColor
+            BlendOp Add
+            ColorMask R
+
             CGPROGRAM
-            #pragma target 4.5
+
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
 
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _SubtractiveMask;
-
-SamplerState sampler__SubtractiveMask;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	int4 r0;
-	r0.x = asint(_SubtractiveMask.Sample(sampler__SubtractiveMask, i.texcoord.xy));
-	r0.yzw = asint(float3(0, 0, 1));
-	r0.x = (asfloat(r0.z) < 900000) ? -1 : 0;
-	r0.yz = (float2(900000, 700000) < asfloat(r0.zz)) ? -1 : 0;
-	o.xyz = (r0.yyy != 0) ? asfloat(r0.www) : float3(1, 1, 1);
-	r0.x = r0.x & r0.z;
-	o.w = asfloat(r0.x & 1065353216);
-
-	return o;
-
-}
             ENDCG
         }
     }
-    Fallback Off
 }

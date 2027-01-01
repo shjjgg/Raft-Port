@@ -1,533 +1,229 @@
-Shader "UltimateWater/Depth/Depth Copy"
-{
-    Properties
-{
-	
-        _CameraDepthTexture ("CameraDepthTexture", 2D) = "white" {}
-        _WaterDepthTexture ("WaterDepthTexture", 2D) = "white" {}
-        _WaterlessDepthTexture ("WaterlessDepthTexture", 2D) = "white" {}
+Shader "UltimateWater/Depth/Depth Copy" {
+    CGINCLUDE
+        #include "UnityCG.cginc"
+
+        struct appdata_t
+    {
+        float4 vertex : POSITION;
+        half2 texcoord : TEXCOORD0;
+    };
+
+    struct v2f
+    {
+        float4 vertex : SV_POSITION;
+        half2 texcoord : TEXCOORD0;
+    };
+
+    sampler2D_float _CameraDepthTexture;
+    float4 _CameraDepthTexture_TexelSize;
+    sampler2D_float _WaterDepthTexture;
+    sampler2D_float _WaterlessDepthTexture;
+
+    v2f vert(appdata_t v)
+    {
+        v2f o;
+        o.vertex = float4(v.vertex.xyz, 1.0);
+        #if UNITY_SINGLE_PASS_STEREO
+        o.vertex.x = o.vertex.x * 1.0;
+        #endif
+        //o.vertex = mul(UNITY_MATRIX_MVP, v.vertex);
+        o.texcoord = v.texcoord.xy;
+        return o;
     }
+
+    float fragDepthBuffer(v2f i) : SV_Depth
+    {
+        return tex2D(_CameraDepthTexture, UnityStereoTransformScreenSpaceTex(i.texcoord));
+    }
+
+        float fragMixDepthBuffer(v2f i) : SV_Depth
+    {
+        float d1 = tex2D(_CameraDepthTexture, UnityStereoTransformScreenSpaceTex(i.texcoord));
+        float d2 = tex2D(_WaterDepthTexture, UnityStereoTransformScreenSpaceTex(i.texcoord));
+
+#if UNITY_VERSION < 550
+            return min(d1, d2);
+#else
+            return max(d1, d2);
+#endif
+    }
+
+        float fragMixDeferredDepthBuffer(v2f i) : SV_Depth
+    {
+        float d1 = tex2D(_WaterlessDepthTexture, i.texcoord);
+        float d2 = tex2D(_CameraDepthTexture, i.texcoord);
+
+#if UNITY_VERSION < 550
+            return min(d1, d2);
+#else
+            return max(d1, d2);
+#endif
+    }
+
+        float4 fragFloat(v2f i) : SV_Target
+    {
+        return tex2D(_CameraDepthTexture, i.texcoord);
+    }
+
+        float4 fragMixFloat(v2f i) : SV_Target
+    {
+        float d1 = tex2D(_CameraDepthTexture, i.texcoord);
+        float d2 = tex2D(_WaterDepthTexture, i.texcoord);
+
+#if UNITY_VERSION < 550
+            return min(d1, d2);
+#else
+            return max(d1, d2);
+#endif
+    }
+
+        float4 fragMixDeferredFloat(v2f i) : SV_Target
+    {
+        float d1 = tex2D(_WaterlessDepthTexture, i.texcoord);
+        float d2 = tex2D(_CameraDepthTexture, i.texcoord);
+
+#if UNITY_VERSION < 550
+            return min(d1, d2);
+#else
+            return max(d1, d2);
+#endif
+    }
+        ENDCG
+
+        SubShader
+    {
+        /* Float Target */
+        Pass
+        {
+            ZTest Always Cull Off ZWrite Off
+
+            CGPROGRAM
+
+            #pragma target 2.0
+
+            #pragma vertex vert
+            #pragma fragment fragFloat
+
+            ENDCG
+        }
+
+            Pass
+        {
+            ZTest Always Cull Off ZWrite Off
+
+            CGPROGRAM
+
+            #pragma target 2.0
+
+            #pragma vertex vert
+            #pragma fragment fragMixFloat
+
+            ENDCG
+        }
+
+            Pass
+        {
+            ZTest Always Cull Off ZWrite Off
+
+            CGPROGRAM
+
+            #pragma target 2.0
+
+            #pragma vertex vert
+            #pragma fragment fragMixDeferredFloat
+
+            ENDCG
+        }
+
+            /* Depth Map Target */
+            Pass
+        {
+            ZTest Always Cull Off ZWrite On ColorMask 0
+
+            CGPROGRAM
+
+            #pragma target 4.0
+
+            #pragma vertex vert
+            #pragma fragment fragDepthBuffer
+
+            ENDCG
+        }
+
+            Pass
+        {
+            ZTest Always Cull Off ZWrite On ColorMask 0
+
+            CGPROGRAM
+
+            #pragma target 4.0
+
+            #pragma vertex vert
+            #pragma fragment fragMixDepthBuffer
+
+            ENDCG
+        }
+
+            Pass
+        {
+            ZTest Always Cull Off ZWrite On ColorMask 0
+
+            CGPROGRAM
+
+            #pragma target 4.0
+
+            #pragma vertex vert
+            #pragma fragment fragMixDeferredDepthBuffer
+
+            ENDCG
+        }
+    }
+
     SubShader
     {
-        
-        LOD 200
+        /* Float Target */
         Pass
         {
-			Cull Off
-			ZWrite Off
-			ZTest Always
+            ZTest Always Cull Off ZWrite Off
+
             CGPROGRAM
-            #pragma target 4.5
+
+            #pragma target 2.0
+
             #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
+            #pragma fragment fragFloat
 
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	o.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	o.yzw = float3(0, 0, 1);
-
-	return o;
-
-}
             ENDCG
         }
+
         Pass
         {
-			Cull Off
-			ZWrite Off
-			ZTest Always
+            ZTest Always Cull Off ZWrite Off
+
             CGPROGRAM
-            #pragma target 4.5
+
+            #pragma target 2.0
+
             #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
+            #pragma fragment fragMixFloat
 
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-Texture2D _WaterDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__WaterDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	r0.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _WaterDepthTexture.Sample(sampler__WaterDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	o = max(r0.x, r1.x);
-
-	return o;
-
-}
             ENDCG
         }
+
         Pass
         {
-			Cull Off
-			ZWrite Off
-			ZTest Always
+            ZTest Always Cull Off ZWrite Off
+
             CGPROGRAM
-            #pragma target 4.5
+
+            #pragma target 2.0
+
             #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
+            #pragma fragment fragMixDeferredFloat
 
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-Texture2D _WaterlessDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__WaterlessDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	r0.x = _WaterlessDepthTexture.Sample(sampler__WaterlessDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	o = max(r0.x, r1.x);
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite On
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float frag(VS_OUT i) : SV_Depth
-{
-
-
-	float o;
-
-	float4 r0;
-	r0.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	o = r0.x;
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite On
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-Texture2D _WaterDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__WaterDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float frag(VS_OUT i) : SV_Depth
-{
-
-
-	float o;
-
-	float4 r0;
-	float4 r1;
-	r0.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _WaterDepthTexture.Sample(sampler__WaterDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	o = max(r0.x, r1.x);
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite On
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-Texture2D _WaterlessDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__WaterlessDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float frag(VS_OUT i) : SV_Depth
-{
-
-
-	float o;
-
-	float4 r0;
-	float4 r1;
-	r0.x = _WaterlessDepthTexture.Sample(sampler__WaterlessDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	o = max(r0.x, r1.x);
-
-	return o;
-
-}
             ENDCG
         }
     }
-    SubShader
-    {
-        
-        LOD 200
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
 
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	o.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	o.yzw = float3(0, 0, 1);
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-Texture2D _WaterDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__WaterDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	r0.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _WaterDepthTexture.Sample(sampler__WaterDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	o = max(r0.x, r1.x);
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float2 texcoord : TEXCOORD;
-};
-
-Texture2D _CameraDepthTexture;
-Texture2D _WaterlessDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__WaterlessDepthTexture;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = float4(i.position.xyz, 1);
-	o.texcoord = i.texcoord;
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	r0.x = _WaterlessDepthTexture.Sample(sampler__WaterlessDepthTexture, i.texcoord.xy);
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	o = max(r0.x, r1.x);
-
-	return o;
-
-}
-            ENDCG
-        }
-    }
-    Fallback Off
+        Fallback Off
 }

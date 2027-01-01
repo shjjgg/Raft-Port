@@ -200,7 +200,6 @@ namespace RaftPort
                     PortLog.Stage("LIGHT_SKYWATER", "rendererCount=" + rends.Length + " matched=" + found + " " + sbR);
                 }
                 catch (System.Exception e) { PortLog.Warn("LIGHT_SW_ERR " + e.Message); }
-            }
                 try { DumpAzureSkyController(); }
                 catch (System.Exception e) { PortLog.Warn("AZURE_DUMP_ERR " + e.Message); }
             }
