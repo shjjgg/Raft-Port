@@ -427,6 +427,7 @@ jobs:
         ls -lh dist/full
     - name: Upload code APK and OBB to Release offline-split-apk (skip unchanged OBB upload)
       if: success() && (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split')
+      continue-on-error: true
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
@@ -453,19 +454,34 @@ jobs:
         { cat README_INSTALL.txt; echo ""; echo "OBB asset: $OBB"; echo "OBB SHA-256: $LOCAL_OBB_SHA"; } > NOTES.md
         gh release edit offline-split-apk -R "${{ github.repository }}" --notes-file NOTES.md || true
         gh release upload offline-split-apk -R "${{ github.repository }}" --clobber RaftCode.apk README_INSTALL.txt OBB_SHA256.txt
-        if [ "$UPLOAD_OBB" = "1" ]; then
-          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$OBB" SHA256SUMS.txt
-        fi
         if [ -f "$RENDER_DIR/RaftRenderPack.zip" ]; then
-          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$RENDER_DIR/RaftRenderPack.zip" "$RENDER_DIR/RENDER_PACK_SHA256.txt"
+          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$RENDER_DIR/RaftRenderPack.zip" "$RENDER_DIR/RENDER_PACK_SHA256.txt" || echo "WARN render pack release upload failed"
+        fi
+        if [ "$UPLOAD_OBB" = "1" ]; then
+          OBB_SIZE=$(stat -c%s "$OBB")
+          if [ "$OBB_SIZE" -lt 1900000000 ]; then
+            gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$OBB" SHA256SUMS.txt || echo "WARN OBB release upload failed"
+          else
+            echo "OBB $OBB_SIZE bytes exceeds GitHub 2GiB release asset limit; uploading <1.9GB parts instead"
+            rm -rf /tmp/obbparts && mkdir -p /tmp/obbparts
+            split -b 1800M -d -a 2 "$OBB" "/tmp/obbparts/${OBB}.part_"
+            (cd /tmp/obbparts && sha256sum "${OBB}".part_* > OBB_PARTS_SHA256SUMS.txt)
+            {
+              echo "OBB: $OBB"
+              echo "OBB full SHA-256: $LOCAL_OBB_SHA"
+              echo "OBB full size: $OBB_SIZE"
+              echo "Reassemble: cat ${OBB}.part_* > $OBB"
+            } > /tmp/obbparts/OBB_PARTS_README.txt
+            gh release upload offline-split-apk -R "${{ github.repository }}" --clobber /tmp/obbparts/${OBB}.part_* /tmp/obbparts/OBB_PARTS_SHA256SUMS.txt /tmp/obbparts/OBB_PARTS_README.txt || echo "WARN OBB parts release upload failed"
+          fi
         fi
         cd - >/dev/null
     - name: Clean temporary signing secrets from workspace
       if: always()
       run: rm -rf _ci_keys || true
 
-    - name: Upload APK to Release offline-shaderfix-apk (success only)
-      if: success() && (inputs.build_mode == 'single' || inputs.build_mode == 'render-pack' || inputs.build_mode == 'code')
+    - name: Upload APK to Release offline-shaderfix-apk (always when APK exists)
+      if: always() && (inputs.build_mode == 'single' || inputs.build_mode == 'render-pack' || inputs.build_mode == 'code')
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
@@ -476,7 +492,7 @@ jobs:
           APK="dist/full/RaftOfflineFull.apk"
         fi
         if [ ! -f "$APK" ]; then APK=$(ls -S build/**/*.apk dist/full/*.apk build/*.apk 2>/dev/null | head -1 || true); fi
-        if [ -z "$APK" ]; then echo "no apk produced"; exit 1; fi
+        if [ -z "$APK" ]; then echo "no apk produced - skip release upload"; exit 0; fi
         SIZE=$(stat -c%s "$APK")
         mkdir -p /tmp/apkparts
         if [ "$SIZE" -lt 1800000000 ]; then
@@ -497,7 +513,7 @@ jobs:
           gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
         fi
     - name: Upload Evidence & APK artifact
-      if: success() && inputs.build_mode != 'split'
+      if: always() && inputs.build_mode != 'split'
       uses: actions/upload-artifact@v4
       with:
         name: raft-offline-shaderfix-apk
