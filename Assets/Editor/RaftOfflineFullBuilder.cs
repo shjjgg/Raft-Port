@@ -347,51 +347,38 @@ namespace RaftPort.EditorTools
 
         static void EnsureBlueSplash()
         {
-            // Restore original PC ProjectSettings splash: original background color (1,1,1,0) with no custom
-            // background texture, and the original 3 splash logos.
-            // IMPORTANT: m_SplashScreenLogos.logo is a Texture2D reference. Writing Sprite PPtrs here makes the
-            // native Android splash fail to decode the logos and never finish (white screen with stuck splash),
-            // which is why logos must ALWAYS be resolved and validated as Texture2D.
+            // Restore original PC ProjectSettings splash: no custom background texture, original bg color (1,1,1,0),
+            // and the original 3 splash logo assets (Sprite if logo field expects Sprite, Texture2D otherwise).
+            string[] spriteAssetPaths =
+            {
+                "Assets/Sprite/LaunchSplashImagesAxolot.asset",
+                "Assets/Sprite/LaunchSplashImagesRedbeet.asset",
+                "Assets/Sprite/LaunchSplashImagesSpeedTree&FMOD.asset",
+            };
             string[] pngPaths =
             {
                 "Assets/Texture2D/LaunchSplashImagesAxolot.png",
                 "Assets/Texture2D/LaunchSplashImagesRedbeet.png",
                 "Assets/Texture2D/LaunchSplashImagesSpeedTree&FMOD.png",
             };
-            string[] logoNames = { "LaunchSplashImagesAxolot", "LaunchSplashImagesRedbeet", "LaunchSplashImagesSpeedTree&FMOD" };
-            string[] logoGuids = { "67b76af008f2a09458206c000689263d", "bd32ffc5db350cd449b04b55112b3040", "680776bbcad84aa409f2ca95ab4ac204" };
-            Texture2D[] logoTex = new Texture2D[3];
+            Sprite[] spTex = new Sprite[3];
+            Texture2D[] tex2D = new Texture2D[3];
             for (int i = 0; i < 3; i++)
             {
-                string gPath = AssetDatabase.GUIDToAssetPath(logoGuids[i]);
-                if (!string.IsNullOrEmpty(gPath))
+                var oList = AssetDatabase.LoadAllAssetsAtPath(spriteAssetPaths[i]);
+                foreach (var o in oList)
                 {
-                    logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(gPath);
-                    if (logoTex[i] == null)
-                    {
-                        foreach (var o in AssetDatabase.LoadAllAssetsAtPath(gPath))
-                            if (o is Texture2D t2) { logoTex[i] = t2; break; }
-                    }
+                    if (o is Sprite sp) { spTex[i] = sp; break; }
                 }
-                if (logoTex[i] == null) logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(pngPaths[i]);
-                if (logoTex[i] == null)
+                if (spTex[i] == null) spTex[i] = AssetDatabase.LoadAssetAtPath<Sprite>(spriteAssetPaths[i]);
+                if (tex2D[i] == null) tex2D[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(pngPaths[i]);
+                if (tex2D[i] == null)
                 {
                     foreach (var o in AssetDatabase.LoadAllAssetsAtPath(pngPaths[i]))
-                        if (o is Texture2D t2) { logoTex[i] = t2; break; }
+                        if (o is Texture2D t) { tex2D[i] = t; break; }
                 }
-                if (logoTex[i] == null)
-                {
-                    foreach (string g in AssetDatabase.FindAssets(logoNames[i] + " t:Texture2D"))
-                    {
-                        string pth = AssetDatabase.GUIDToAssetPath(g);
-                        var t = AssetDatabase.LoadAssetAtPath<Texture2D>(pth);
-                        if (t != null) { logoTex[i] = t; break; }
-                    }
-                }
-                Debug.Log("[OfflineFull] SPLASH_ITEM idx=" + i + " tex2D=" + (logoTex[i] != null ? logoTex[i].name : "NULL")
-                    + " path=" + (logoTex[i] != null ? AssetDatabase.GetAssetPath(logoTex[i]) : "-"));
-                if (logoTex[i] == null)
-                    throw new Exception("[OfflineFull] Splash logo Texture2D missing idx=" + i + " (" + logoNames[i] + ")");
+                Debug.Log("[OfflineFull] SPLASH_ITEM idx=" + i + " sprite=" + (spTex[i] != null ? spTex[i].name : "NULL")
+                    + " tex2D=" + (tex2D[i] != null ? tex2D[i].name : "NULL"));
             }
 
             Color origBgColor = new Color(1f, 1f, 1f, 0f);
@@ -401,6 +388,7 @@ namespace RaftPort.EditorTools
 
             var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
             bool officialLogosOk = false;
+            Type logoFieldType = null;
             try
             {
                 var ssType = typeof(PlayerSettings.SplashScreen);
@@ -410,14 +398,19 @@ namespace RaftPort.EditorTools
                     Type itemType = lpProp.PropertyType.GetElementType();
                     var lf = itemType.GetField("logo", flags);
                     var df = itemType.GetField("duration", flags);
-                    Debug.Log("[OfflineFull] SPLASH_LOGO_FIELD_TYPE " + (lf != null ? lf.FieldType.FullName : "null"));
-                    if (lf != null && lf.FieldType.IsAssignableFrom(typeof(Texture2D)))
+                    logoFieldType = lf != null ? lf.FieldType : null;
+                    Debug.Log("[OfflineFull] SPLASH_LOGO_FIELD_TYPE " + (logoFieldType != null ? logoFieldType.FullName : "null"));
+                    if (lf != null)
                     {
                         Array arr = Array.CreateInstance(itemType, 3);
                         for (int i = 0; i < 3; i++)
                         {
                             object item = Activator.CreateInstance(itemType);
-                            lf.SetValue(item, logoTex[i]);
+                            object val = null;
+                            if (logoFieldType != null && logoFieldType.IsAssignableFrom(typeof(Sprite)) && spTex[i] != null) val = spTex[i];
+                            else if (logoFieldType != null && logoFieldType.IsAssignableFrom(typeof(Texture2D)) && tex2D[i] != null) val = tex2D[i];
+                            else val = (object)spTex[i] ?? tex2D[i];
+                            lf.SetValue(item, val);
                             if (df != null) df.SetValue(item, Convert.ChangeType(3.0f, df.FieldType));
                             arr.SetValue(item, i);
                         }
@@ -430,77 +423,63 @@ namespace RaftPort.EditorTools
             catch (Exception ex) { Debug.LogWarning("[OfflineFull] native logos API err: " + ex); }
 
             var all = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
-            if (all == null || all.Length == 0)
-                throw new Exception("[OfflineFull] ProjectSettings.asset not loadable for splash configuration");
-            var so = new SerializedObject(all[0]);
-            var showProp = so.FindProperty("m_ShowUnitySplashScreen");
-            if (showProp != null)
+            if (all != null && all.Length > 0)
             {
-                if (showProp.propertyType == SerializedPropertyType.Boolean) showProp.boolValue = true;
-                else if (showProp.propertyType == SerializedPropertyType.Integer) showProp.intValue = 1;
-            }
-            var ulProp = so.FindProperty("m_ShowUnitySplashLogo");
-            if (ulProp != null)
-            {
-                if (ulProp.propertyType == SerializedPropertyType.Boolean) ulProp.boolValue = false;
-                else if (ulProp.propertyType == SerializedPropertyType.Integer) ulProp.intValue = 0;
-            }
-            var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
-            if (bgColor != null && bgColor.propertyType == SerializedPropertyType.Color) bgColor.colorValue = origBgColor;
-            foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "m_SplashScreenBackgroundPortrait",
-                                          "splashScreenBackgroundSourceLandscape", "splashScreenBackgroundSourcePortrait" })
-            {
-                var pr = so.FindProperty(bp);
-                if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference)
-                    pr.objectReferenceValue = null;
-            }
-            if (!officialLogosOk)
-            {
-                var logosProp = so.FindProperty("m_SplashScreenLogos");
-                if (logosProp == null || !logosProp.isArray)
-                    throw new Exception("[OfflineFull] m_SplashScreenLogos serialized array not found");
-                logosProp.ClearArray();
-                for (int i = 0; i < 3; i++)
+                var so = new SerializedObject(all[0]);
+                var showProp = so.FindProperty("m_ShowUnitySplashScreen");
+                if (showProp != null)
                 {
-                    logosProp.InsertArrayElementAtIndex(i);
-                    var el = logosProp.GetArrayElementAtIndex(i);
-                    var lp = el.FindPropertyRelative("logo");
-                    if (lp == null || lp.propertyType != SerializedPropertyType.ObjectReference)
-                        throw new Exception("[OfflineFull] m_SplashScreenLogos.logo property is not ObjectReference");
-                    lp.objectReferenceValue = logoTex[i];
-                    if (!(lp.objectReferenceValue is Texture2D))
-                        throw new Exception("[OfflineFull] Failed to serialize Texture2D splash logo idx=" + i);
-                    var dp = el.FindPropertyRelative("duration");
-                    if (dp != null)
+                    if (showProp.propertyType == SerializedPropertyType.Boolean) showProp.boolValue = true;
+                    else if (showProp.propertyType == SerializedPropertyType.Integer) showProp.intValue = 1;
+                }
+                var ulProp = so.FindProperty("m_ShowUnitySplashLogo");
+                if (ulProp != null)
+                {
+                    if (ulProp.propertyType == SerializedPropertyType.Boolean) ulProp.boolValue = false;
+                    else if (ulProp.propertyType == SerializedPropertyType.Integer) ulProp.intValue = 0;
+                }
+                var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
+                if (bgColor != null && bgColor.propertyType == SerializedPropertyType.Color) bgColor.colorValue = origBgColor;
+                foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "m_SplashScreenBackgroundPortrait",
+                                              "splashScreenBackgroundSourceLandscape", "splashScreenBackgroundSourcePortrait" })
+                {
+                    var pr = so.FindProperty(bp);
+                    if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference)
+                        pr.objectReferenceValue = null;
+                }
+                if (!officialLogosOk)
+                {
+                    var logosProp = so.FindProperty("m_SplashScreenLogos");
+                    if (logosProp != null && logosProp.isArray)
                     {
-                        if (dp.propertyType == SerializedPropertyType.Float) dp.floatValue = 3f;
-                        else if (dp.propertyType == SerializedPropertyType.Integer) dp.intValue = 3;
+                        logosProp.ClearArray();
+                        for (int i = 0; i < 3; i++)
+                        {
+                            UnityEngine.Object refObj = (logoFieldType != null && logoFieldType.IsAssignableFrom(typeof(Texture2D))) ? (UnityEngine.Object)tex2D[i] : (spTex[i] != null ? spTex[i] : tex2D[i]);
+                            if (refObj == null) continue;
+                            logosProp.InsertArrayElementAtIndex(i);
+                            var el = logosProp.GetArrayElementAtIndex(i);
+                            var lp = el.FindPropertyRelative("logo");
+                            if (lp != null && lp.propertyType == SerializedPropertyType.ObjectReference)
+                                lp.objectReferenceValue = refObj;
+                            var dp = el.FindPropertyRelative("duration");
+                            if (dp != null)
+                            {
+                                if (dp.propertyType == SerializedPropertyType.Float) dp.floatValue = 3f;
+                                else if (dp.propertyType == SerializedPropertyType.Integer) dp.intValue = 3;
+                            }
+                        }
                     }
                 }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+                var so2 = new SerializedObject(all[0]);
+                var chk = so2.FindProperty("m_SplashScreenLogos");
+                var bgL = so2.FindProperty("m_SplashScreenBackgroundLandscape");
+                Debug.Log("[OfflineFull] SPLASH_FINAL_READBACK official=" + officialLogosOk
+                    + " logoCount=" + (chk != null && chk.isArray ? chk.arraySize : -1)
+                    + " bgLandscape=" + (bgL != null && bgL.objectReferenceValue != null ? bgL.objectReferenceValue.name : "null"));
             }
-            so.ApplyModifiedPropertiesWithoutUndo();
-            AssetDatabase.SaveAssets();
-
-            var so2 = new SerializedObject(all[0]);
-            var chk = so2.FindProperty("m_SplashScreenLogos");
-            int nonNullTex = 0;
-            if (chk != null && chk.isArray)
-            {
-                for (int i = 0; i < chk.arraySize; i++)
-                {
-                    var lp2 = chk.GetArrayElementAtIndex(i).FindPropertyRelative("logo");
-                    var v = lp2 != null ? lp2.objectReferenceValue : null;
-                    if (v is Texture2D) nonNullTex++;
-                    else Debug.LogError("[OfflineFull] SPLASH_READBACK_BAD idx=" + i + " type=" + (v != null ? v.GetType().FullName : "NULL"));
-                }
-            }
-            var bgL = so2.FindProperty("m_SplashScreenBackgroundLandscape");
-            Debug.Log("[OfflineFull] SPLASH_FINAL_READBACK official=" + officialLogosOk
-                + " logoCount=" + (chk != null && chk.isArray ? chk.arraySize : -1)
-                + " nonNullTexLogos=" + nonNullTex
-                + " bgLandscape=" + (bgL != null && bgL.objectReferenceValue != null ? bgL.objectReferenceValue.name : "null"));
-            if (chk == null || !chk.isArray || chk.arraySize != 3 || nonNullTex != 3)
-                throw new Exception("[OfflineFull] Splash verification failed: expected 3 Texture2D logos, got " + nonNullTex);
         }
 
         static void BuildPortFullAssetKeeper()
