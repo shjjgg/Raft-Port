@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T02:03:13Z
-runner_host_utc_epoch: 1798768993
-container_id: 48ff8917dd53
+updated_utc: 2027-01-01T02:10:04Z
+runner_host_utc_epoch: 1798769404
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 15G
+library_size: 220M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
 
-[OfflineFull] BUILD_RESULT Succeeded apkBytes=1474473613 totalSize=5371863468 errors=656 warnings=59 time=00:21:24.4747870
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:128)
-
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 128)
-
-Batchmode quit successfully invoked - shutting down!
-Registering precompiled user dll's ...
-Registered in 0.020766 seconds.
-Start importing Assets/Material/MicroSplat.mat using Guid(021586a0c48c21c4cb356c085664cd9f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f461933494a91ea47d93ec93cf706dda') in 0.003866 seconds 
-Start importing Assets/Material/MicroSplat_2.mat using Guid(02662514bbea4bf41a886e83e25cb547) Importer(-1,00000000000000000000000000000000) Main Object Name 'MicroSplat' does not match filename 'MicroSplat_2'
- -> (artifact id: '50a04f842356d21809b378f8b48558e6') in 0.003150 seconds 
-Start importing Assets/Material/MicroSplat_1.mat using Guid(656b4fed52675434e8c45ed81c356141) Importer(-1,00000000000000000000000000000000) Main Object Name 'MicroSplat' does not match filename 'MicroSplat_1'
- -> (artifact id: 'e6e7e9526e4e7684b9639b3d09130bde') in 0.002458 seconds 
-Start importing Assets/Material/MicroSplat_0.mat using Guid(ff8cbee037128ee4dba17fd0557cdc64) Importer(-1,00000000000000000000000000000000) Main Object Name 'MicroSplat' does not match filename 'MicroSplat_0'
- -> (artifact id: '483f9e27f095fd9c7f4d39f4c35afb8d') in 0.003150 seconds 
-Refreshing native plugins compatible for Editor in 2.25 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh: Total: 0.425 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-	Summary:
-		Imports: total=4 (actual=4, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=386 ms
-		Asset DB Callback time: managed=5 ms, native=32 ms
-		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
-		Project Asset Count: scripts=2816, non-scripts=16024
-		Asset File Changes: new=0, changed=4, moved=0, deleted=0
-		Scan Filter Count: 6
-	InvokeBeforeRefreshCallbacks: 0.320ms
-	ApplyChangesToAssetFolders: 1.415ms
-	Scan: 30.590ms
-	OnSourceAssetsModified: 0.498ms
-	InitializeImportedAssetsSnapshot: 91.062ms
-	GetAllGuidsForCategorization: 0.952ms
-	CategorizeAssets: 10.405ms
-	ImportOutOfDateAssets: 114.380ms (19.951ms without children)
-		ImportManagerImport: 87.979ms (66.467ms without children)
-			ImportInProcess: 21.434ms
-			UpdateCategorizedAssets: 0.078ms
-		ReloadImportedAssets: 0.003ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.080ms
-		InitializingProgressBar: 0.015ms
-		PostProcessAllAssetNotificationsAddChangedAssets: 1.111ms
-		OnDemandSchedulerStart: 1.241ms
-	ReloadSourceAssets: 12.013ms
-	UnloadImportedAssets: 1.772ms
-	PostProcessAllAssets: 31.220ms
-	Hotreload: 5.800ms
-	GatherAllCurrentPrimaryArtifactRevisions: 37.854ms
-	UnloadStreamsBegin: 4.721ms
-	LoadedImportedAssetsSnapshotReleaseGCHandles: 2.369ms
-	GetLoadedSourceAssetsIDs: 9.276ms
-	GetLoadedSourceAssetsSnapshot: 10.691ms
-	PersistCurrentRevisions: 0.946ms
-	UnloadStreamsEnd: 0.499ms
-	GenerateScriptTypeHashes: 2.227ms
-	Untracked: 89.254ms
