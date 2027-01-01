@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T11:17:58Z
-runner_host_utc_epoch: 1798802278
+updated_utc: 2027-01-01T11:19:00Z
+runner_host_utc_epoch: 1798802340
 container_id: 5859e96f8f50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,62 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
- #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
- #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
- #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
- #8 Scan(ScanFilter const&)
- #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
- #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
- #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
- #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
- #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
- #15 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #16 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #17 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #18 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #19  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #20  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #21  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #22  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #23  (Mono JIT Code) [RaftOfflineFullBuilder.cs:248] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool)
- #24  (Mono JIT Code) [RaftOfflineFullBuilder.cs:43] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit ()
- #25 mono_get_runtime_build_info
- #26 mono_runtime_invoke
- #27 mono_runtime_invoke
- #28 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #30 Application::ParseARGVCommands()
- #31 Application::FinishLoadingProject()
- #32 InitializeUnity(void*)
- #33 g_main_context_check
- #34 g_main_context_dispatch
- #35 g_io_channel_new_file
- #36 g_main_loop_run
- #37 gtk_main
- #38 main
- #39 __libc_init_first
- #40 __libc_start_main
- #41 _start
+	Integration:            30.787 ms
+	Integration of assets:  15.853 ms
+	Thread Wait Time:       -0.011 ms
+	Total Operation Time:   165.884 ms
+Unloading 25 unused Assets / (1.4 MB). Loaded Objects now: 39784.
+Memory consumption went from 0.55 GB to 0.55 GB.
+Total: 21.763840 ms (FindLiveObjects: 3.071882 ms CreateObjectMapping: 0.785582 ms MarkObjects: 17.647911 ms  DeleteObjects: 0.257934 ms)
 
-Registering precompiled user dll's ...
-Registered in 0.007119 seconds.
-Asset Pipeline Refresh: Total: 0.247 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
-Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-Unloading 96 unused Assets / (2.0 MB). Loaded Objects now: 3324.
-Memory consumption went from 133.5 MB to 131.5 MB.
-Total: 3.962369 ms (FindLiveObjects: 0.168241 ms CreateObjectMapping: 0.039910 ms MarkObjects: 3.181755 ms  DeleteObjects: 0.571792 ms)
-
-Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-	Deserialize:            1859.896 ms
-	Integration:            186.872 ms
-	Integration of assets:  5379.445 ms
-	Thread Wait Time:       -0.624 ms
-	Total Operation Time:   7425.590 ms
-Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60179.
-Memory consumption went from 478.0 MB to 477.9 MB.
-Total: 26.599773 ms (FindLiveObjects: 5.192194 ms CreateObjectMapping: 1.448360 ms MarkObjects: 19.833161 ms  DeleteObjects: 0.125417 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
+	Deserialize:            135.316 ms
+	Integration:            31.328 ms
+	Integration of assets:  15.614 ms
+	Thread Wait Time:       -0.035 ms
+	Total Operation Time:   182.223 ms
+Unloading 53 unused Assets / (1.4 MB). Loaded Objects now: 41247.
+Memory consumption went from 0.55 GB to 0.55 GB.
+Total: 16.906526 ms (FindLiveObjects: 2.864302 ms CreateObjectMapping: 0.593706 ms MarkObjects: 13.029152 ms  DeleteObjects: 0.418784 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+	Deserialize:            128.107 ms
+	Integration:            32.507 ms
+	Integration of assets:  15.894 ms
+	Thread Wait Time:       -0.025 ms
+	Total Operation Time:   176.483 ms
+Unloading 19 unused Assets / (1.4 MB). Loaded Objects now: 42004.
+Memory consumption went from 0.55 GB to 0.55 GB.
+Total: 15.362623 ms (FindLiveObjects: 3.018522 ms CreateObjectMapping: 0.954543 ms MarkObjects: 11.178723 ms  DeleteObjects: 0.210163 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+	Deserialize:            127.520 ms
+	Integration:            32.305 ms
+	Integration of assets:  16.360 ms
+	Thread Wait Time:       -0.077 ms
+	Total Operation Time:   176.107 ms
+Unloading 23 unused Assets / (1.4 MB). Loaded Objects now: 41193.
+Memory consumption went from 0.55 GB to 0.55 GB.
+Total: 22.703933 ms (FindLiveObjects: 2.848328 ms CreateObjectMapping: 1.229894 ms MarkObjects: 18.362227 ms  DeleteObjects: 0.262942 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+Unloading 91 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+	Deserialize:            256.626 ms
+	Integration:            304.277 ms
+	Integration of assets:  32.758 ms
+	Thread Wait Time:       -0.078 ms
+	Total Operation Time:   593.583 ms
+Unloading 96 unused Assets / (1.4 MB). Loaded Objects now: 53193.
+Memory consumption went from 0.58 GB to 0.58 GB.
+Total: 24.497818 ms (FindLiveObjects: 5.132735 ms CreateObjectMapping: 1.408561 ms MarkObjects: 17.449886 ms  DeleteObjects: 0.505994 ms)
