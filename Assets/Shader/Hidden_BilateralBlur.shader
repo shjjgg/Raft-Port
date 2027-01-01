@@ -42,25 +42,6 @@ Texture2D _MainTex;
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -362,25 +343,6 @@ Texture2D _MainTex;
 SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -682,25 +644,6 @@ Texture2D _MainTex;
 SamplerState sampler__HalfResDepthBuffer;
 SamplerState sampler__MainTex;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -945,25 +888,6 @@ Texture2D _MainTex;
 SamplerState sampler__HalfResDepthBuffer;
 SamplerState sampler__MainTex;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1219,20 +1143,6 @@ Texture2D _CameraDepthTexture;
 SamplerState sampler__CameraDepthTexture;
 
 float4 _CameraDepthTexture_TexelSize;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1358,25 +1268,6 @@ SamplerState sampler__HalfResColor;
 SamplerState sampler__HalfResDepthBuffer;
 
 float4 _HalfResDepthBuffer_TexelSize;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1537,20 +1428,6 @@ Texture2D _HalfResDepthBuffer;
 SamplerState sampler__HalfResDepthBuffer;
 
 float4 _HalfResDepthBuffer_TexelSize;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1677,25 +1554,6 @@ SamplerState sampler__QuarterResColor;
 SamplerState sampler__QuarterResDepthBuffer;
 
 float4 _QuarterResDepthBuffer_TexelSize;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -1846,25 +1704,6 @@ Texture2D _QuarterResDepthBuffer;
 SamplerState sampler__MainTex;
 SamplerState sampler__QuarterResDepthBuffer;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -2137,25 +1976,6 @@ Texture2D _QuarterResDepthBuffer;
 SamplerState sampler__MainTex;
 SamplerState sampler__QuarterResDepthBuffer;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -2439,20 +2259,6 @@ Texture2D _CameraDepthTexture;
 SamplerState sampler__CameraDepthTexture;
 
 float4 _CameraDepthTexture_TexelSize;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 
 VS_OUT vert(VS_IN i)
 {
@@ -2582,20 +2388,6 @@ Texture2D _HalfResDepthBuffer;
 SamplerState sampler__HalfResDepthBuffer;
 
 float4 _HalfResDepthBuffer_TexelSize;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 
 VS_OUT vert(VS_IN i)
 {
@@ -2715,20 +2507,6 @@ Texture2D _Source;
 SamplerState sampler__HalfResColor;
 SamplerState sampler__Source;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _Source_TexelSize;
 
 VS_OUT vert(VS_IN i)

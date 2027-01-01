@@ -45,20 +45,6 @@ SamplerState sampler__MainTex;
 SamplerState sampler_unity_ProbeVolumeSH;
 
 float4 _MainTex_ST;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _Azure_Br;
 float4 _Azure_Bm;
@@ -94,14 +80,6 @@ float4 _Azure_HeightFogDensity;
 float4x4 _Azure_UpMatrix;
 float4 _Color;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -527,20 +505,6 @@ SamplerState sampler_unity_ProbeVolumeSH;
 
 float4x4 unity_WorldToLight;
 float4 _MainTex_ST;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _Azure_FogDistance;
 float4 _Azure_FogBlend;
@@ -552,30 +516,7 @@ float4 _Azure_HeightFogEnd;
 float4 _Azure_HeightFogDensity;
 float4x4 _Azure_UpMatrix;
 float4 _Color;
-float4 unity_ProbeVolumeParams;
-float4x4 unity_ProbeVolumeWorldToObject;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
-float4 unity_LightColor[8];
-float4 unity_LightPosition[8];
-float4 unity_LightAtten[8];
-float4 unity_SpotDirection[8];
-float4 unity_SHAr;
-float4 unity_SHAg;
-float4 unity_SHAb;
-float4 unity_SHBr;
-float4 unity_SHBg;
-float4 unity_SHBb;
-float4 unity_SHC;
-float4 unity_OcclusionMaskSelector;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
 
 VS_OUT vert(VS_IN i)
 {

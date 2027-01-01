@@ -33,20 +33,6 @@ Texture2D _MainTex;
 
 SamplerState sampler__MainTex;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _MaxDistance;
 float4 _AbsorptionColorPerPixel;
 
@@ -182,20 +168,6 @@ Texture2D _MainTex;
 
 SamplerState sampler__MainTex;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _ScatteringParams;
 
 VS_OUT vert(VS_IN i)

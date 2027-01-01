@@ -139,7 +139,6 @@ float _DetailFadeFactor;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
-float3 _WorldSpaceCameraPos;
 
 VS_OUT vert(float4 position : POSITION)
 {

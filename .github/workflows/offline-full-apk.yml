@@ -127,16 +127,18 @@ jobs:
       run: |
         set -e
         free -m || true
-        SW_KB=$(awk '/SwapTotal:/ {print $2}' /proc/meminfo || echo 0)
-        if [ "${SW_KB:-0}" -lt 8388608 ]; then
-          sudo swapoff -a || true
-          sudo rm -f /swapfile
-          sudo fallocate -l 12G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=12288 status=progress iflag=fullblock 2>/dev/null || true
-          [ -s /swapfile ] || sudo dd if=/dev/zero of=/swapfile bs=1M count=12288 status=none
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+        # Keep runner's original swap intact; add a modest 4G buffer only (never 12G swapfile thrashing the host).
+        sudo rm -f /swapfile_raft
+        fallocate -l 4G /tmp/raft_swap || fallocate -l 4G /swapfile_raft
+        SFILE=/tmp/raft_swap
+        [ -s "$SFILE" ] || SFILE=/swapfile_raft
+        if [ -s "$SFILE" ]; then
+          sudo mv "$SFILE" /swapfile_raft
+          sudo chmod 600 /swapfile_raft
+          sudo mkswap /swapfile_raft
+          sudo swapon /swapfile_raft || true
         fi
+        sudo sysctl -w vm.swappiness=30 || true
         free -m || true
     - name: Materialize fixed Android release keystore (never random debug key)
       shell: bash

@@ -68,22 +68,6 @@ SamplerState sampler_unity_SpecCube0;
 SamplerState sampler_unity_SpecCube1;
 
 float4 _texcoord_ST;
-float4 unity_LODFade;
-float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _RockNormalStrength;
 float4 _RockTile;
@@ -93,22 +77,7 @@ float4 _EdgeColor;
 float4 _EdgeMask_ST;
 float4 _EdgeStrength;
 float4 _Smoothness_Multiplier;
-float4 unity_ProbeVolumeParams;
-float4x4 unity_ProbeVolumeWorldToObject;
-float4 unity_SpecCube0_BoxMax;
-float4 unity_SpecCube0_BoxMin;
-float4 unity_SpecCube0_ProbePosition;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
 
 VS_OUT vert(VS_IN i)
 {
@@ -560,22 +529,6 @@ SamplerState sampler_unity_ProbeVolumeSH;
 
 float4x4 unity_WorldToLight;
 float4 _texcoord_ST;
-float4 unity_LODFade;
-float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _RockNormalStrength;
 float4 _RockTile;
@@ -586,11 +539,6 @@ float4 _EdgeMask_ST;
 float4 _EdgeStrength;
 float4 _Smoothness_Multiplier;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -973,22 +921,6 @@ SamplerState sampler__RockMetallicRSmoothnessA;
 SamplerState sampler__RockNormal;
 
 float4 _texcoord_ST;
-float4 unity_LODFade;
-float4 unity_WorldTransformParams;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _RockNormalStrength;
 float4 _RockTile;
 float4 _MainNormal_ST;
@@ -1181,25 +1113,6 @@ struct VS_OUT
 	float3 texcoord1 : TEXCOORD1;
 };
 
-#if defined(SHADER_API_GLCORE) || defined(SHADER_API_GL)
-float4 unity_ShadowSplitSpheres[4];
-#endif
-float4 unity_ShadowSplitSqRadii;
-float4 unity_LightShadowBias;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 
 VS_OUT vert(VS_IN i)
 {

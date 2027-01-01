@@ -52,20 +52,6 @@ Texture2D _MainTexture;
 SamplerState sampler__MainTex;
 SamplerState sampler__MainTexture;
 
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _Distance;
 float4 _Turbulence_Tiling;
 float4 _Intensity;
@@ -74,9 +60,6 @@ float4 _UV_Slide2;
 float4 _AlphaMultiplier;
 float4 _TransitionDistance;
 float4 _Falloff;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
 float4 _BloomIntensity;
 
 VS_OUT vert(VS_IN i)

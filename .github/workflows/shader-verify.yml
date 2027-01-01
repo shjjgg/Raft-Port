@@ -1,0 +1,125 @@
+name: Shader Verify (fast pre-check)
+on:
+  workflow_dispatch:
+    inputs:
+      asset_tag:
+        description: 全量资产 Release 标签
+        required: true
+        default: assets-full-v1
+permissions:
+  contents: write
+env:
+  UNITY_VERSION: 2021.3.45f2
+jobs:
+  verify-shaders:
+    name: Verify Android Vulkan shader variants (no IL2CPP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 1
+        lfs: false
+    - name: Shader static preflight
+      shell: bash
+      run: |
+        set -e
+        python3 tools/shader_direct_v3/audit_shaders.py --shader-dir Assets/Shader --static
+    - name: Free disk space fast
+      run: |
+        set -x
+        sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
+        docker system prune -af --volumes >/dev/null 2>&1 || true
+    - name: Restore LibImp bdb
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/bdb
+        key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
+        restore-keys:
+          LibImpV4-bdb-2021.3.45f2-
+    - name: Restore LibImp b0
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b0
+        key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
+        restore-keys:
+          LibImpV4-b0-2021.3.45f2-
+    - name: Restore LibImp b1
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b1
+        key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
+        restore-keys:
+          LibImpV4-b1-2021.3.45f2-
+    - name: Restore LibImp b2
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b2
+        key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
+        restore-keys:
+          LibImpV4-b2-2021.3.45f2-
+    - name: Restore LibImp b3
+      uses: actions/cache/restore@v4
+      with:
+        path: _ci_cache/b3
+        key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
+        restore-keys:
+          LibImpV4-b3-2021.3.45f2-
+    - name: Restore LibShader cache
+      uses: actions/cache/restore@v4
+      with:
+        path: Library/ShaderCache
+        key: LibShaderV4-2021.3.45f2-${{ github.sha }}
+        restore-keys:
+          LibShaderV4-2021.3.45f2-
+    - name: Download & extract full asset payload
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        mkdir -p /tmp/fullassets
+        gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
+          -p 'full_clean_300m.part_*' -D /tmp/fullassets
+        cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
+        rm -rf /tmp/fullassets
+        git checkout -- Assets/Resources/shaders Assets/Shader || true
+        rm -f "Assets/ComputeShader/DX11 FFT.asset" "Assets/ComputeShader/DX11 FFT.asset.meta" \
+              "Assets/ComputeShader/ConvertDepthToArray.asset" "Assets/ComputeShader/ConvertDepthToArray.asset.meta"
+        for f in Blurs "Ripples - Setup" "Ripples - Simulation" "Ripples - Transfer" Gauss EyeHistogram; do
+          rm -f "Assets/Resources/shaders/$f.asset" "Assets/Resources/shaders/$f.asset.meta"
+        done
+        python3 tools/ci_preimport_clean.py Assets
+        echo "scene files: $(find Assets -name '*.unity' | wc -l)"
+        ls -lh Assets/StreamingAssets/*.bank Assets/StreamingAssets/Data.rgd
+    - name: Merge staged Library cache
+      shell: bash
+      run: |
+        set -e
+        mkdir -p Library
+        for b in bdb b0 b1 b2 b3; do
+          if [ -d "_ci_cache/$b/Library" ]; then
+            cp -al "_ci_cache/$b/Library/." Library/ 2>/dev/null || cp -a "_ci_cache/$b/Library/." Library/
+          fi
+        done
+        rm -rf _ci_cache
+    - name: Build-free Shader Verify in Unity (GameCI unity-builder v4)
+      timeout-minutes: 35
+      uses: game-ci/unity-builder@v4
+      env:
+        UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+        UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+      with:
+        unityVersion: ${{ env.UNITY_VERSION }}
+        targetPlatform: Android
+        buildMethod: RaftPort.EditorTools.RaftOfflineFullBuilder.VerifyAndroidShadersOnly
+        versioning: None
+        androidExportType: androidPackage
+        buildsPath: Evidence/shader-verify-build
+        buildName: ShaderVerify
+        customParameters: -job-worker-count 4
+    - name: Check shader verify result json
+      if: always()
+      run: |
+        cat Evidence/shader_verify.json 2>/dev/null || echo "missing shader_verify.json"

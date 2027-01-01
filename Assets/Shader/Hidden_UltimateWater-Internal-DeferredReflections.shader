@@ -52,36 +52,6 @@ SamplerState sampler__GlobalWaterLookupTex;
 SamplerState sampler_unity_SpecCube0;
 
 float4 _LightAsQuad;
-float4 _CosTime;
-float4 unity_DeltaTime;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
-float4 unity_SpecCube0_BoxMax;
-float4 unity_SpecCube0_BoxMin;
-float4 unity_SpecCube0_ProbePosition;
-float4 unity_SpecCube0_HDR;
-float4 unity_SpecCube1_BoxMax;
-float4 unity_SpecCube1_BoxMin;
-float4 unity_SpecCube1_ProbePosition;
-float4 unity_SpecCube1_HDR;
-float4x4 unity_CameraProjection;
-float4x4 unity_CameraInvProjection;
-float4x4 unity_WorldToCamera;
-float4x4 unity_CameraToWorld;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
 
 VS_OUT vert(VS_IN i)
 {
@@ -317,22 +287,6 @@ Texture2D _CameraReflectionsTexture;
 
 SamplerState sampler__CameraReflectionsTexture;
 
-float4 _CosTime;
-float4 unity_DeltaTime;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 
 VS_OUT vert(float4 position : POSITION)
 {

@@ -90,6 +90,13 @@ namespace RaftPort.EditorTools
                 {
                     if (affinityChanged) RestoreAffinity(prevAffinity);
                 }
+                int postBadShaders = 0;
+                foreach (string g in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Shader" }))
+                {
+                    var sh = AssetDatabase.LoadAssetAtPath<Shader>(AssetDatabase.GUIDToAssetPath(g));
+                    if (sh != null && ShaderHasErrorViaReflection(sh)) postBadShaders++;
+                }
+                Debug.Log("[OfflineFull] Post-build shader gate: ShaderHasError count = " + postBadShaders);
                 BuildSummary s = report.summary;
 
                 long apkBytes = File.Exists(OutputApk) ? new FileInfo(OutputApk).Length : 0L;
@@ -108,6 +115,11 @@ namespace RaftPort.EditorTools
                 Debug.Log("[OfflineFull] BUILD_RESULT " + s.result + " apkBytes=" + apkBytes + " totalSize=" + s.totalSize
                     + " errors=" + s.totalErrors + " warnings=" + s.totalWarnings + " time=" + s.totalTime);
 
+                if (postBadShaders > 0)
+                {
+                    Debug.LogError("[OfflineFull] REFUSING to accept pink-shader build: " + postBadShaders + " shaders report errors");
+                    EditorApplication.Exit(6);
+                }
                 if (s.result != BuildResult.Succeeded || apkBytes <= 0)
                     EditorApplication.Exit(1);
             }
@@ -123,6 +135,144 @@ namespace RaftPort.EditorTools
                 try { WriteEditorLogTail(); } catch { }
                 EditorApplication.Exit(1);
             }
+        }
+
+        /// <summary>
+        /// Fast CI-only shader compile verification (no IL2CPP, no asset packing).
+        /// Reuses the exact graphics API configuration from RaftBuilder.Configure(), reimports all custom shaders,
+        /// then runs a DryRunBuild of the 40 scenes so Unity compiles the same Vulkan/GLCore variants as BuildOfflineFull.
+        /// Exits 0 only when ShaderUtil reports 0 bad shaders AND Editor.log contains 0 "Shader error" lines.
+        /// </summary>
+        public static void VerifyAndroidShadersOnly()
+        {
+            int exitCode = 0;
+            try
+            {
+                Directory.CreateDirectory(EvidenceDir);
+                Debug.Log("[ShaderVerify] START VerifyAndroidShadersOnly");
+                RaftBuilder.Configure();
+                RaftBuilder.EnsureAlwaysIncludedShaders();
+                if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+                    EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+
+                string[] shaderGuids = AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Shader" });
+                Debug.Log("[ShaderVerify] reimporting shaders count=" + shaderGuids.Length);
+                foreach (string g in shaderGuids)
+                {
+                    string sp = AssetDatabase.GUIDToAssetPath(g);
+                    AssetDatabase.ImportAsset(sp, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+                }
+
+                bool dryRunSupported = System.Enum.IsDefined(typeof(BuildOptions), "DryRunBuild");
+                Debug.Log("[ShaderVerify] DryRunBuild supported=" + dryRunSupported);
+                if (dryRunSupported)
+                {
+                    var scenes = EditorBuildSettings.scenes
+                        .Where(sc => sc.enabled && !string.IsNullOrEmpty(sc.path) && !sc.path.EndsWith("Boot.unity"))
+                        .Select(sc => sc.path)
+                        .ToArray();
+                    var opts = new BuildPlayerOptions
+                    {
+                        scenes = scenes,
+                        locationPathName = "Evidence/dryrun/DryRun.apk",
+                        target = BuildTarget.Android,
+                        options = (BuildOptions)System.Enum.Parse(typeof(BuildOptions), "DryRunBuild"),
+                    };
+                    var rep = BuildPipeline.BuildPlayer(opts);
+                    Debug.Log("[ShaderVerify] DryRunBuild summary=" + rep.summary.result + " errors=" + rep.summary.totalErrors);
+                }
+
+                int badCount = 0;
+                var badNames = new System.Collections.Generic.List<string>();
+                foreach (string g in shaderGuids)
+                {
+                    string sp = AssetDatabase.GUIDToAssetPath(g);
+                    var sh = AssetDatabase.LoadAssetAtPath<Shader>(sp);
+                    if (sh == null) continue;
+                    bool hasErr = ShaderHasErrorViaReflection(sh);
+                    if (hasErr)
+                    {
+                        badCount++;
+                        badNames.Add(sh.name);
+                    }
+                }
+                foreach (string bn in badNames.Take(200))
+                    Debug.LogError("[ShaderVerify] ShaderUtil reports error shader: " + bn);
+
+                int logErrorLines = DumpShaderErrorsFromEditorLog(250);
+                Debug.Log("[ShaderVerify] SUMMARY badShaderUtilCount=" + badCount + " editorLogShaderErrorLines=" + logErrorLines);
+                File.WriteAllText(Path.Combine(EvidenceDir, "shader_verify.json"),
+                    "{\n  \"badShaderUtilCount\": " + badCount + ",\n  \"editorLogShaderErrorLines\": " + logErrorLines + "\n}\n");
+
+                if (badCount > 0 || logErrorLines > 0) exitCode = 5;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                exitCode = 1;
+            }
+            Debug.Log("[ShaderVerify] EXIT code=" + exitCode);
+            EditorApplication.Exit(exitCode);
+        }
+
+        static bool ShaderHasErrorViaReflection(Shader sh)
+        {
+            try
+            {
+                var suType = typeof(ShaderUtil);
+                var m = suType.GetMethod("ShaderHasError", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                if (m != null) return (bool)m.Invoke(null, new object[] { sh });
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[ShaderVerify] ShaderHasError reflection warning: " + ex.Message);
+            }
+            return false;
+        }
+
+        static int DumpShaderErrorsFromEditorLog(int maxPrint)
+        {
+            var seen = new System.Collections.Generic.HashSet<string>();
+            int total = 0;
+            foreach (string logPath in FindEditorLogPaths())
+            {
+                try
+                {
+                    if (!File.Exists(logPath)) continue;
+                    using (var fs = new FileStream(logPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    using (var sr = new StreamReader(fs, Encoding.UTF8, true))
+                    {
+                        string line;
+                        while ((line = sr.ReadLine()) != null)
+                        {
+                            if (line.Contains("Shader error"))
+                            {
+                                total++;
+                                if (seen.Count < maxPrint && seen.Add(line))
+                                    Debug.LogError("[ShaderVerify] LOG_ERR " + line);
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning("[ShaderVerify] log read warning (" + logPath + "): " + ex.Message);
+                }
+            }
+            Debug.Log("[ShaderVerify] distinctShaderErrorLines=" + seen.Count + " scannedEditorLogs");
+            return total;
+        }
+
+        static System.Collections.Generic.IEnumerable<string> FindEditorLogPaths()
+        {
+            string home = Environment.GetEnvironmentVariable("HOME") ?? "/root";
+            var list = new System.Collections.Generic.List<string>
+            {
+                Path.Combine(home, ".config/unity3d/Editor.log"),
+                Path.Combine(home, ".local/share/unity3d/Editor/Editor.log"),
+                Path.Combine(home, ".local/share/unity3d/Editor/editor.log"),
+            };
+            return list;
         }
 
         static void EnsureBlueSplash()

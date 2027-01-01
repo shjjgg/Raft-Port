@@ -55,32 +55,9 @@ float4 _DetailFadeFactor;
 float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _ScatteringParams;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
-float4 unity_LightColor[8];
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -396,23 +373,6 @@ float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4x4 unity_WorldToLight;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _Glossiness;
 float4 _FoamParameters;
@@ -801,32 +761,9 @@ float4 _DetailFadeFactor;
 float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _ScatteringParams;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
-float4 unity_LightColor[8];
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -1145,23 +1082,6 @@ float4 _WaterTileSizeInv;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4x4 unity_WorldToLight;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightColor0;
 float4 _Glossiness;
 float4 _FoamParameters;

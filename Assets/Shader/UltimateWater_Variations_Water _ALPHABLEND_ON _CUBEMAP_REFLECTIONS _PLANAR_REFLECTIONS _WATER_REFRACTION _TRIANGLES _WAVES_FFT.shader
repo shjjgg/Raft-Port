@@ -171,17 +171,7 @@ float3 _WaterId;
 float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
 float3 _WaterTileSizeScales;
-float3 _WorldSpaceCameraPos;
 float4 _WrapSubsurfaceScatteringPack;
-float4 _ZBufferParams;
-float4 unity_SpecCube0_BoxMax;
-float4 unity_SpecCube0_BoxMin;
-float4 unity_SpecCube0_HDR;
-float4 unity_SpecCube0_ProbePosition;
-float4 unity_SpecCube1_BoxMax;
-float4 unity_SpecCube1_BoxMin;
-float4 unity_SpecCube1_HDR;
-float4 unity_SpecCube1_ProbePosition;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -399,7 +389,6 @@ struct VS_OUT
 float _DetailFadeFactor;
 float4 _SurfaceOffset;
 float4 _WaterTileSizeInv;
-float3 _WorldSpaceCameraPos;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -519,17 +508,7 @@ float3 _WaterId;
 float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
 float3 _WaterTileSizeScales;
-float3 _WorldSpaceCameraPos;
 float4 _WrapSubsurfaceScatteringPack;
-float4 _ZBufferParams;
-float4 unity_SpecCube0_BoxMax;
-float4 unity_SpecCube0_BoxMin;
-float4 unity_SpecCube0_HDR;
-float4 unity_SpecCube0_ProbePosition;
-float4 unity_SpecCube1_BoxMax;
-float4 unity_SpecCube1_BoxMin;
-float4 unity_SpecCube1_HDR;
-float4 unity_SpecCube1_ProbePosition;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -748,7 +727,6 @@ struct VS_OUT
 float _DetailFadeFactor;
 float4 _SurfaceOffset;
 float4 _WaterTileSizeInv;
-float3 _WorldSpaceCameraPos;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -844,7 +822,6 @@ float4 _SpecColor;
 float4 _SurfaceOffset;
 float4x4 _WaterProjectorVP;
 float4 _WaterTileSizeInv;
-float3 _WorldSpaceCameraPos;
 
 VS_OUT vert(float4 position : POSITION)
 {

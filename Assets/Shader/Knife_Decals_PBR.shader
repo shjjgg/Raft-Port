@@ -70,23 +70,6 @@ SamplerState sampler__EmissionMap;
 SamplerState sampler__MainTex;
 SamplerState sampler__NormalsCopy;
 
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _MainTex_ST;
 float4 _Color;
 float4 _NotInstancedColor;
@@ -95,29 +78,7 @@ float4 _EmissionColor;
 float4 _NormalScale;
 float4 _BlendNormals;
 float4 _ClipNormals;
-float4x4 unity_CameraProjection;
-float4x4 unity_CameraInvProjection;
-float4x4 unity_WorldToCamera;
-float4x4 unity_CameraToWorld;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
-float4 unity_LightColor[8];
-float4 unity_LightPosition[8];
-float4 unity_LightAtten[8];
-float4 unity_SpotDirection[8];
-float4 unity_SHAr;
-float4 unity_SHAg;
-float4 unity_SHAb;
-float4 unity_SHBr;
-float4 unity_SHBg;
-float4 unity_SHBb;
-float4 unity_SHC;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 float4 _Tint;
 float4 _UV;
 
@@ -415,34 +376,11 @@ SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
 SamplerState sampler__NormalsCopy;
 
-float4 _CosTime;
-float4 unity_DeltaTime;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _MainTex_ST;
 float4 _Color;
 float4 _NotInstancedColor;
 float4 _NotInstancedUV;
 float4 SelectionTime;
-float4x4 unity_CameraProjection;
-float4x4 unity_CameraInvProjection;
-float4x4 unity_WorldToCamera;
-float4x4 unity_CameraToWorld;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(float3 position : POSITION)
 {
@@ -734,23 +672,6 @@ SamplerState sampler__MainTex;
 SamplerState sampler__NormalsCopy;
 SamplerState sampler__SpecularMap;
 
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _MainTex_ST;
 float4 _Color;
 float4 _NotInstancedColor;
@@ -758,12 +679,6 @@ float4 _NotInstancedUV;
 float4 _ClipNormals;
 float4 _BlendNormals;
 float4 _Smoothness;
-float4x4 unity_CameraProjection;
-float4x4 unity_CameraInvProjection;
-float4x4 unity_WorldToCamera;
-float4x4 unity_CameraToWorld;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 float4 _Tint;
 float4 _UV;
 
@@ -994,23 +909,6 @@ SamplerState sampler__NormalsCopy;
 SamplerState sampler__SpecularCopy;
 SamplerState sampler__SpecularMap;
 
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _MainTex_ST;
 float4 _Color;
 float4 _NotInstancedColor;
@@ -1020,29 +918,7 @@ float4 _NormalScale;
 float4 _Smoothness;
 float4 _BlendNormals;
 float4 _ClipNormals;
-float4x4 unity_CameraProjection;
-float4x4 unity_CameraInvProjection;
-float4x4 unity_WorldToCamera;
-float4x4 unity_CameraToWorld;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
-float4 unity_LightColor[8];
-float4 unity_LightPosition[8];
-float4 unity_LightAtten[8];
-float4 unity_SpotDirection[8];
-float4 unity_SHAr;
-float4 unity_SHAg;
-float4 unity_SHAb;
-float4 unity_SHBr;
-float4 unity_SHBg;
-float4 unity_SHBb;
-float4 unity_SHC;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 float4 _Tint;
 float4 _UV;
 

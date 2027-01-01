@@ -48,7 +48,8 @@ while [ ! -f "$STOP_FILE" ]; do
       OOM_KILLS=$(timeout 8 docker exec "$CID" grep -E -c '(^|[^A-Za-z])Killed([^A-Za-z]|$)|exit code 137' "$LF" 2>/dev/null || echo 0)
       CUR_SHADER=$(timeout 8 docker exec "$CID" grep "Compiling shader" "$LF" 2>/dev/null | tail -n 1 | cut -c1-140)
     else
-      FULL_STREAM=$(timeout 20 docker logs "$CID" 2>&1 || true)
+      # Bound docker logs read so we never buffer hundreds of MB in bash or stall host I/O
+      FULL_STREAM=$(timeout 12 docker logs --tail 8000 "$CID" 2>&1 || true)
       WARNS=$(printf '%s\n' "$FULL_STREAM" | grep -c 'Do not use ReadObjectThreaded' || true)
       SHADER_ERRS=$(printf '%s\n' "$FULL_STREAM" | grep -c 'Shader error' || true)
       OOM_KILLS=$(printf '%s\n' "$FULL_STREAM" | grep -E -c '(^|[^A-Za-z])Killed([^A-Za-z]|$)|exit code 137' || true)
@@ -66,7 +67,10 @@ while [ ! -f "$STOP_FILE" ]; do
   fi
   PREV_WARNS=${WARNS}
 
-  LIB_SIZE=$(timeout 10 du -sh "$ROOT_DIR/Library" 2>/dev/null | cut -f1)
+  if [ $((LOOP % 10)) -eq 1 ] || [ -z "${LIB_SIZE_CACHE:-}" ]; then
+    LIB_SIZE_CACHE=$(timeout 12 du -sh "$ROOT_DIR/Library" 2>/dev/null | cut -f1 || echo "?")
+  fi
+  LIB_SIZE="$LIB_SIZE_CACHE"
   {
     echo "updated_utc: $NOW"
     echo "runner_host_utc_epoch: $NOW_E"
@@ -83,9 +87,11 @@ while [ ! -f "$STOP_FILE" ]; do
   } > LIVE.txt.tmp
   mv LIVE.txt.tmp LIVE.txt
 
-  git add LIVE.txt 2>/dev/null || true
-  timeout 20 git commit -q -m "live $NOW" 2>/dev/null || true
-  timeout 25 git push -q origin HEAD:ci-live-status 2>/dev/null || timeout 25 git push -q -f origin HEAD:ci-live-status 2>/dev/null || true
+  if [ $((LOOP % 2)) -eq 1 ] || [ "$LOOP" -eq 1 ]; then
+    git add LIVE.txt 2>/dev/null || true
+    timeout 15 git commit -q -m "live $NOW" 2>/dev/null || true
+    timeout 15 git push -q origin HEAD:ci-live-status 2>/dev/null || timeout 15 git push -q -f origin HEAD:ci-live-status 2>/dev/null || true
+  fi
 
   if [ "$STREAK" -ge 4 ]; then
     timeout 15 curl -s -X POST -H "Authorization: token ${GH_TOKEN}" \

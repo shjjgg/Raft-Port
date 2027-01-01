@@ -49,17 +49,12 @@ SamplerState sampler__DitherTexture;
 SamplerState sampler__LightTextureB0;
 
 float4x4 _WorldViewProj;
-float4 _CosTime;
-float4 unity_DeltaTime;
 float4 _LightPos;
 float4 _LightColor;
 float4 _CameraForward;
 float4 _VolumetricLight;
 float4 _MieG;
 float4 _SampleCount;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -274,8 +269,6 @@ SamplerState sampler__LightTexture0;
 SamplerState sampler__LightTextureB0;
 
 float4x4 _WorldViewProj;
-float4 _CosTime;
-float4 unity_DeltaTime;
 float4 _LightPos;
 float4 _LightColor;
 float4x4 _MyLightMatrix0;
@@ -283,9 +276,6 @@ float4 _CameraForward;
 float4 _VolumetricLight;
 float4 _MieG;
 float4 _SampleCount;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -510,17 +500,12 @@ SamplerState sampler__DitherTexture;
 SamplerState sampler__LightTextureB0;
 
 float4x4 _WorldViewProj;
-float4 _CosTime;
-float4 unity_DeltaTime;
 float4 _LightPos;
 float4 _LightColor;
 float4 _CameraForward;
 float4 _VolumetricLight;
 float4 _MieG;
 float4 _SampleCount;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -745,8 +730,6 @@ SamplerState sampler__LightTexture0;
 SamplerState sampler__LightTextureB0;
 
 float4x4 _WorldViewProj;
-float4 _CosTime;
-float4 unity_DeltaTime;
 float4 _LightPos;
 float4 _LightColor;
 float4x4 _MyLightMatrix0;
@@ -758,9 +741,6 @@ float4 _CosAngle;
 float4 _ConeAxis;
 float4 _ConeApex;
 float4 _PlaneD;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 
 VS_OUT vert(float4 position : POSITION)
 {
@@ -1038,40 +1018,13 @@ SamplerComparisonState sampler__CascadeShadowMapTexture;
 SamplerState sampler__DitherTexture;
 
 float4 _FrustumCorners[4];
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL) && !defined(UNITY_NO_FULL_STANDARD_SHADER)
-float4 glstate_lightmodel_ambient;
-#endif
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4 unity_AmbientSky;
-#endif
-float4 unity_AmbientEquator;
-float4 unity_AmbientGround;
-float4 unity_IndirectSpecColor;
-#if !defined(SHADER_API_GLCORE) && !defined(SHADER_API_GL)
-float4x4 glstate_matrix_projection;
-#endif
-float4x4 unity_MatrixV;
-float4x4 unity_MatrixInvV;
 float4 _LightDir;
 float4 _LightColor;
 float4 _VolumetricLight;
 float4 _MieG;
 float4 _MaxRayLength;
 float4 _SampleCount;
-float4 _CosTime;
-float4 unity_DeltaTime;
-float4 _WorldSpaceCameraPos;
-float4 _ScreenParams;
-float4 _ZBufferParams;
 float4 _LightPositionRangeLocal;
-float4 _LightProjectionParams;
-float4 unity_4LightPosX0;
-float4 unity_4LightPosY0;
-float4 unity_4LightPosZ0;
-float4 unity_4LightAtten0;
-float4 unity_LightColor[8];
-float4 unity_LightPosition[8];
-float4 unity_LightAtten[8];
 
 VS_OUT vert(VS_IN i)
 {
