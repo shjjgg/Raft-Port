@@ -755,7 +755,7 @@ namespace RaftPort
                 {
                     // Client: accept only from host's UDP port / IP.
                     if (_hostUdpRemote != null && !ep.Equals(_hostUdpRemote)) continue;
-                    if (targetId != 0UL && targetId != _localPeerId && targetId != LocalSteamID) continue;
+                    if (targetId != 0UL && targetId != _localPeerId) continue;
                     _events.Enqueue(new LanEvent { Kind = EvData, IdA = senderId, Bytes = lz4 });
                 }
             }
