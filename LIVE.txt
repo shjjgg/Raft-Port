@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T03:11:55Z
-runner_host_utc_epoch: 1798773115
-container_id: d823583c73a7
+updated_utc: 2027-01-01T03:17:23Z
+runner_host_utc_epoch: 1798773443
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 1.2G
+library_size: 220M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    [ALLOC_PROFILER_BUCKET]
-      Large Block size 32.0 MB
-      Used Block count 1
-      Peak Allocated bytes 1.9 KB
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1798773110423,"processId":257,"allocatedMemory":115595919,"memoryLabels":[{"Default":10079},{"Permanent":16120},{"Thread":1083236},{"Manager":17880},{"VertexData":12},{"Geometry":280},{"Texture
-Build failed, with exit code 6
 
-###########################
-#       Build output      #
-###########################
-
-total 8.0K
-drwxr-xr-x 2 root root 4.0K Jan  1 03:00 .
-drwxr-xr-x 3 root root 4.0K Jan  1 03:00 ..
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-User 2167720021@qq.com logged in successfully
-[Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
-[Licensing::Module] Successfully launched the LicensingClient (PId: 2599)
-[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2027-01-01T03:11:53.638874Z"
-[SignatureVerifier] Application signature verification not supported on this platform.
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.15.4+eee609c
-  Session Id:              f8eaec85d7574526b4d07d8cf97e672b
-  Correlation Id:          9ce2044cd3417baa881a675e10896d4d
-  External correlation Id: 8924443936073845418
-  Machine Id:              sYBpb0xhIepaJOjxhSH3CYYF4l0=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.04s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2027-01-01T03:11:53.680536Z"
-[Licensing::Module] Connected to LicensingClient (PId: 2599, launch time: 0.00, total connection time: 0.42s)
-Entitlement-based licensing initiated
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token zEkPfDyAxq...
-[Licensing::Client] Successfully processed license management request
-[Licensing::Module] Successfully returned the entitlement license
-[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
