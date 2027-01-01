@@ -124,8 +124,8 @@ jobs:
           cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
         fi
         rm -rf /tmp/fullassets
-        # 确保仓库直译/补丁 shader 不被覆盖
-        git checkout -- Assets/Resources/shaders Assets/Shader || true
+        # 确保仓库直译/补丁 shader 与启动背景 Sprite 元数据不被覆盖
+        git checkout -- Assets/Resources/shaders Assets/Shader Assets/Texture2D/Texture2D.png.meta || true
         # Remove old DXBC-only ComputeShader .asset files; repository provides same-GUID text .compute sources.
         rm -f "Assets/ComputeShader/DX11 FFT.asset" "Assets/ComputeShader/DX11 FFT.asset.meta" \
               "Assets/ComputeShader/ConvertDepthToArray.asset" "Assets/ComputeShader/ConvertDepthToArray.asset.meta"
