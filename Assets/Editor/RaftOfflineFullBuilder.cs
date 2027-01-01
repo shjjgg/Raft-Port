@@ -322,10 +322,25 @@ namespace RaftPort.EditorTools
                 "Assets/Texture2D/LaunchSplashImagesSpeedTree&FMOD.png",
             };
             string[] logoNames = { "LaunchSplashImagesAxolot", "LaunchSplashImagesRedbeet", "LaunchSplashImagesSpeedTree&FMOD" };
+            string[] logoGuids = { "67b76af008f2a09458206c000689263d", "bd32ffc5db350cd449b04b55112b3040", "680776bbcad84aa409f2ca95ab4ac204" };
             Texture2D[] logoTex = new Texture2D[3];
             for (int i = 0; i < 3; i++)
             {
-                logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(logoPaths[i]);
+                string gPath = AssetDatabase.GUIDToAssetPath(logoGuids[i]);
+                Debug.Log("[OfflineFull] SPLASH_GUID_PATH idx=" + i + " guid=" + logoGuids[i] + " path=" + gPath);
+                if (!string.IsNullOrEmpty(gPath))
+                {
+                    logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(gPath);
+                    if (logoTex[i] == null)
+                    {
+                        foreach (var o in AssetDatabase.LoadAllAssetsAtPath(gPath))
+                        {
+                            if (o is Texture2D t2) { logoTex[i] = t2; break; }
+                        }
+                    }
+                }
+                if (logoTex[i] == null)
+                    logoTex[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(logoPaths[i]);
                 if (logoTex[i] == null)
                 {
                     foreach (string g in AssetDatabase.FindAssets(logoNames[i] + " t:Texture2D"))
