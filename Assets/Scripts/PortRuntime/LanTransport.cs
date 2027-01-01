@@ -660,7 +660,9 @@ namespace RaftPort
         }
 
         // ---------------- UDP game datagrams ----------------
-        // Format: [0x42][senderId(8)][lz4Len(4)][lz4Bytes...]
+        // Format: [0x42][senderId(8)][targetId(8)][excludeId(8)][lz4Len(4)][lz4Bytes...]
+        // targetId==0 means broadcast to all players; the host relays broadcast datagrams to other clients.
+        private const int UdpGameHeaderSize = 29;
         private static void UdpGameLoop(UdpClient socket, bool isHost)
         {
             while (!_stopping)
@@ -698,13 +700,15 @@ namespace RaftPort
                     continue;
                 }
 
-                if (data[0] != 0x42) continue;
+                if (data[0] != 0x42 || data.Length < UdpGameHeaderSize) continue;
                 ulong senderId = BitConverter.ToUInt64(data, 1);
-                int lz4Len = BitConverter.ToInt32(data, 9);
-                if (lz4Len < 0 || 13 + lz4Len > data.Length) continue;
+                ulong targetId = BitConverter.ToUInt64(data, 9);
+                ulong excludeId = BitConverter.ToUInt64(data, 17);
+                int lz4Len = BitConverter.ToInt32(data, 25);
+                if (lz4Len < 0 || UdpGameHeaderSize + lz4Len > data.Length) continue;
 
                 byte[] lz4 = new byte[lz4Len];
-                Buffer.BlockCopy(data, 13, lz4, 0, lz4Len);
+                Buffer.BlockCopy(data, UdpGameHeaderSize, lz4, 0, lz4Len);
 
                 if (isHost)
                 {
@@ -720,13 +724,38 @@ namespace RaftPort
                     }
                     if (owner == null) continue; // drop unauthenticated UDP datagrams
 
-                    // Host receives peer UDP packet -> deliver locally (and relay to target if needed).
-                    _events.Enqueue(new LanEvent { Kind = EvData, IdA = senderId, Bytes = lz4 });
+                    // Deliver locally only when addressed to host or broadcast.
+                    if (targetId == 0UL || targetId == _hostLocalId)
+                    {
+                        _events.Enqueue(new LanEvent { Kind = EvData, IdA = senderId, Bytes = lz4 });
+                    }
+
+                    // Relay unreliable broadcasts (and targeted datagrams) to other connected clients.
+                    if (targetId == 0UL || (targetId != 0UL && targetId != _hostLocalId))
+                    {
+                        List<PeerConn> relays = new List<PeerConn>();
+                        lock (_peers)
+                        {
+                            foreach (var p in _peers)
+                            {
+                                if (p.Closed || p.UdpEndPoint == null) continue;
+                                if (p.PeerId == senderId) continue;
+                                if (excludeId != 0UL && p.PeerId == excludeId) continue;
+                                if (targetId != 0UL && p.PeerId != targetId) continue;
+                                relays.Add(p);
+                            }
+                        }
+                        foreach (var p in relays)
+                        {
+                            try { socket.Send(data, data.Length, p.UdpEndPoint); } catch { }
+                        }
+                    }
                 }
                 else
                 {
                     // Client: accept only from host's UDP port / IP.
                     if (_hostUdpRemote != null && !ep.Equals(_hostUdpRemote)) continue;
+                    if (targetId != 0UL && targetId != _localPeerId && targetId != LocalSteamID) continue;
                     _events.Enqueue(new LanEvent { Kind = EvData, IdA = senderId, Bytes = lz4 });
                 }
             }
@@ -765,11 +794,13 @@ namespace RaftPort
                 return;
             }
 
-            byte[] pkt = new byte[13 + comp.Length];
+            byte[] pkt = new byte[UdpGameHeaderSize + comp.Length];
             pkt[0] = 0x42;
             Buffer.BlockCopy(BitConverter.GetBytes(senderId), 0, pkt, 1, 8);
-            Buffer.BlockCopy(BitConverter.GetBytes(comp.Length), 0, pkt, 9, 4);
-            Buffer.BlockCopy(comp, 0, pkt, 13, comp.Length);
+            Buffer.BlockCopy(BitConverter.GetBytes(targetId), 0, pkt, 9, 8);
+            Buffer.BlockCopy(BitConverter.GetBytes(excludeId), 0, pkt, 17, 8);
+            Buffer.BlockCopy(BitConverter.GetBytes(comp.Length), 0, pkt, 25, 4);
+            Buffer.BlockCopy(comp, 0, pkt, UdpGameHeaderSize, comp.Length);
 
             try
             {

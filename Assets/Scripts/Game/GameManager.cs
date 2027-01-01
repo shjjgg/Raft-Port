@@ -106,7 +106,7 @@ public class GameManager : SingletonGeneric<GameManager>, SceneEventInterface
 	{
 		AchievementHandler.Update();
 		Helper.Update();
-		Cursor.SetCursor(cursorTexture, Vector2.zero, CursorMode.Auto);
+		if (Application.platform != RuntimePlatform.Android) Cursor.SetCursor(cursorTexture, Vector2.zero, CursorMode.Auto);
 		if (Application.targetFrameRate != targetFrameRate)
 		{
 			Application.targetFrameRate = targetFrameRate;

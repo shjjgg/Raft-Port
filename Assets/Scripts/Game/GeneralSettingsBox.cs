@@ -189,6 +189,8 @@ public class GeneralSettingsBox : OptionsMenuBox
 
 	private void RefreshCursorInvert()
 	{
+		// Android has no hardware cursor and Unity rejects non-RGBA32 cursor textures every call.
+		if (Application.platform == RuntimePlatform.Android) return;
 		if (CursorInverted)
 		{
 			Cursor.SetCursor(invertedCursorTexture, new Vector2(44f, 0f), CursorMode.Auto);

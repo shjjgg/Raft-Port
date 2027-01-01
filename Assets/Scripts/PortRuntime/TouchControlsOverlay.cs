@@ -839,11 +839,36 @@ namespace RaftPort
                     return;
                 }
 
-                if (!_wasInGame)
+                // The LAN modal panel is a full-screen UGUI modal above the touch canvas. Hide the
+                // play HUD while it is open and reset held inputs, otherwise touches on the LAN panel
+                // (same screen positions as jump/use/joystick) are consumed by this direct-hit layer.
+                bool lanPanelOpen = false;
+                try { lanPanelOpen = LanMenuUI.Instance != null && LanMenuUI.Instance.IsPanelOpen; } catch { }
+                if (lanPanelOpen)
                 {
+                    if (_playRoot.activeSelf)
+                    {
+                        foreach (var b in _btns) { ReleaseIfHeld(b); }
+                        _playRoot.SetActive(false);
+                        _joyFinger = -1;
+                        _lookFinger = -1;
+                        _joyAxis = Vector2.zero;
+                        _mouseLeftHeld = false;
+                        _mouseRightHeld = false;
+                        _lmbPulseTimer = 0f;
+                        _rmbPulseTimer = 0f;
+                        _ignoredTouchIds.Clear();
+                        TouchInputState.ResetAllInput();
+                    }
+                    UpdateVirtualDevices();
+                    return;
+                }
+
+                if (!_wasInGame || !_playRoot.activeSelf)
+                {
+                    if (!_wasInGame) PortLog.Info("TOUCH_UI_V5 shown (game world)");
                     _wasInGame = true;
                     _playRoot.SetActive(true);
-                    PortLog.Info("TOUCH_UI_V5 shown (game world)");
                 }
 
                 _ctxTimer -= dt;

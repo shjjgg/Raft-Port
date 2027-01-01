@@ -41,6 +41,9 @@ namespace RaftPort
         private float _nextRoomListRefresh;
         private string _manualStatus = "";
         private float _statusHoldUntil;
+        private bool _pendingJoinAfterLeave;
+        private string _pendingJoinIp = "";
+        private float _pendingJoinDeadline;
 
         private static readonly Color ColBg = new Color(0.075f, 0.125f, 0.155f, 0.96f);
         private static readonly Color ColPanel2 = new Color(0.11f, 0.175f, 0.21f, 0.96f);
@@ -153,7 +156,7 @@ namespace RaftPort
             _ipInput = MakeInputField(_joinSection.transform, "IpInput", "输入房主 IP（如 192.168.43.1）", new Vector2(0f, 1f), new Vector2(0f, -308f), new Vector2(360f, 62f), 21);
             MakeButton(_joinSection.transform, "JoinBtn", "加入", new Vector2(1f, 1f), new Vector2(-108f, -308f), new Vector2(186f, 62f), OnClickJoinManualOrSelected, 24);
 
-            MakeText(_joinSection.transform, "Tip", "提示：房主需先进入世界，点右上角“LAN 开房”开启房间。\n两台手机连接同一个 Wi-Fi 或热点即可，无需互联网。", new Vector2(0f, 1f), new Vector2(0f, -382f), new Vector2(560f, 80f), 19, TextAnchor.UpperLeft, ColSub, new Vector2(0f, 1f));
+            MakeText(_joinSection.transform, "Tip", "提示：房主先进入世界并点右上角“联机”开房；你点“加入”时会先保存并退出当前世界，再连接房主。\n两台手机连接同一个 Wi-Fi 或热点即可，无需互联网。", new Vector2(0f, 1f), new Vector2(0f, -382f), new Vector2(560f, 80f), 19, TextAnchor.UpperLeft, ColSub, new Vector2(0f, 1f));
 
             // Right column: open room on current world + running status
             _hostCreateSection = new GameObject("HostCreateSection", typeof(RectTransform));
@@ -200,6 +203,48 @@ namespace RaftPort
             {
                 _nextEntryLayoutCheck = Time.unscaledTime + 0.5f;
                 RefreshEntryButtons(inGame);
+            }
+
+            // In-game join first leaves the current solo world (saving it) and waits for MainMenuScene,
+            // then performs the LAN connect. Main menu has no floating LAN entry (user requirement), so this
+            // is the only entry point for a client to join a host.
+            if (_pendingJoinAfterLeave)
+            {
+                if (Time.unscaledTime > _pendingJoinDeadline)
+                {
+                    _pendingJoinAfterLeave = false;
+                    string timeoutIp = _pendingJoinIp;
+                    _pendingJoinIp = "";
+                    PortLog.Warn("LAN_JOIN_AFTER_LEAVE_TIMEOUT ip=" + timeoutIp);
+                    OpenPanel();
+                    SetManualStatus("退出当前世界超时，未能连接房主 " + timeoutIp, 15f);
+                }
+                else
+                {
+                    bool atMenu = false;
+                    try
+                    {
+                        atMenu = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == Raft_Network.MenuSceneName
+                                 && !LoadSceneManager.IsLoadingScene && !GameManager.IsLeavingGame;
+                    }
+                    catch { }
+                    if (atMenu)
+                    {
+                        _pendingJoinAfterLeave = false;
+                        string ip = _pendingJoinIp;
+                        _pendingJoinIp = "";
+                        Raft_Network pendingNet = FindObjectOfType<Raft_Network>();
+                        if (pendingNet != null)
+                        {
+                            BeginLanJoin(pendingNet, ip);
+                        }
+                        else
+                        {
+                            OpenPanel();
+                            SetManualStatus("加入失败：未找到网络管理器", 15f);
+                        }
+                    }
+                }
             }
 
             // Feed discovery rooms into list when panel open in join section
@@ -332,20 +377,15 @@ namespace RaftPort
         void RefreshPanelSections()
         {
             bool lanActive = LanTransport.SessionActive;
-            bool isJoinClient = lanActive && !LanTransport.IsHost;
 
             _runningSection.SetActive(lanActive);
             _hostCreateSection.SetActive(!lanActive);
-            _joinSection.SetActive(!lanActive); // in main menu when not in session -> show join UI; when already playing solo, hide join to prevent switching mid-world
-            if (!lanActive && LoadSceneManager.IsGameSceneLoaded)
+            _joinSection.SetActive(!lanActive);
+            if (!lanActive)
             {
-                // Already in a solo game: joining a remote host here isn't supported, only open room.
-                _joinSection.SetActive(false);
-                _hostCreateSection.GetComponent<RectTransform>().anchorMin = new Vector2(0.06f, 0f);
-                _hostCreateSection.GetComponent<RectTransform>().anchorMax = new Vector2(0.94f, 1f);
-            }
-            else if (!lanActive)
-            {
+                // In-game panel now exposes BOTH join (leaves current solo world first) and open-room.
+                _joinSection.GetComponent<RectTransform>().anchorMin = new Vector2(0f, 0f);
+                _joinSection.GetComponent<RectTransform>().anchorMax = new Vector2(0.54f, 1f);
                 _hostCreateSection.GetComponent<RectTransform>().anchorMin = new Vector2(0.55f, 0f);
                 _hostCreateSection.GetComponent<RectTransform>().anchorMax = new Vector2(1f, 1f);
             }
@@ -481,24 +521,51 @@ namespace RaftPort
                 }
                 Raft_Network net = FindObjectOfType<Raft_Network>();
                 if (net == null) { SetManualStatus("未找到网络管理器"); return; }
-                SetManualStatus("正在连接房主 " + ip + " …", 30f);
-                net.LanJoinGame(ip, (ok, msg) =>
+
+                bool inWorld = false;
+                try
                 {
-                    if (ok)
-                    {
-                        SetManualStatus(msg, 15f);
-                        ClosePanel();
-                    }
-                    else
-                    {
-                        SetManualStatus("加入失败：" + msg, 15f);
-                    }
-                });
+                    inWorld = LoadSceneManager.IsGameSceneLoaded
+                              && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != Raft_Network.MenuSceneName;
+                }
+                catch { }
+                if (inWorld)
+                {
+                    // Must unload the current solo world before hosting/joining another world; otherwise
+                    // MainScene + 38 landmarks stay loaded and the host handshake is corrupted.
+                    _pendingJoinAfterLeave = true;
+                    _pendingJoinIp = ip;
+                    _pendingJoinDeadline = Time.unscaledTime + 30f;
+                    PortLog.Stage("LAN_UI_JOIN_AFTER_LEAVE", "ip=" + ip + " saveHost=" + Raft_Network.IsHost);
+                    SetManualStatus("正在保存并退出当前世界，随后连接 " + ip + " …", 30f);
+                    ClosePanel();
+                    net.LeaveGame(DisconnectReason.SelfDisconnected, SceneName.Lobby, Raft_Network.IsHost, true);
+                    return;
+                }
+                BeginLanJoin(net, ip);
             }
             catch (Exception e)
             {
                 SetManualStatus("连接异常：" + e.Message, 12f);
             }
+        }
+
+        void BeginLanJoin(Raft_Network net, string ip)
+        {
+            SetManualStatus("正在连接房主 " + ip + " …", 30f);
+            net.LanJoinGame(ip, (ok, msg) =>
+            {
+                if (ok)
+                {
+                    SetManualStatus(msg, 15f);
+                    ClosePanel();
+                }
+                else
+                {
+                    OpenPanel();
+                    SetManualStatus("加入失败：" + msg, 15f);
+                }
+            });
         }
 
         void OnClickLeaveSession()

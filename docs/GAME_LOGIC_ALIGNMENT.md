@@ -57,7 +57,11 @@ git diff --name-status 4ded89d..HEAD | grep -v '^A'
 
 | 文件 | 改动 | 说明 |
 |---|---|---|
-| `Raft_Network.cs` | 增加 `lanSessionActive` 路径：`LanOpenRoomOnCurrentWorld` / `LanJoinGame` / `LanSendOne` / `LanBroadcastMessage` / `LanStopSession` 与 `LanTransport.IEventSink` 回调；`SendP2P/RPC/RPCExclude/Platform_LeaveGame/Platform_Shutdown/Update` 仅在 `lanSessionActive` 时走局域网分支；`ParseRemoteMessage` 拆出 `ParseRemoteMessageFromId`，原 PlayFab 调用参数语义不变；`SendWorld` 仅 LAN 会话等待地标加载 | Android 无 Steam 网络；非 LAN 会话（单机/PlayFab）完全按原路径执行 |
+| `Raft_Network.cs` | 增加 `lanSessionActive` 路径：`LanOpenRoomOnCurrentWorld` / `LanJoinGame` / `LanSendOne` / `LanBroadcastMessage` / `LanStopSession` 与 `LanTransport.IEventSink` 回调；`SendP2P/RPC/RPCExclude/Platform_LeaveGame/Platform_Shutdown/Update` 仅在 `lanSessionActive` 时走局域网分支；`ParseRemoteMessage` 拆出 `ParseRemoteMessageFromId`，原 PlayFab 调用参数语义不变；`SendWorld` 仅 LAN 会话等待地标加载；LAN 单消息序列化上限 32MB（与 TCP 帧上限一致） | Android 无 Steam 网络；非 LAN 会话（单机/PlayFab）完全按原路径执行 |
+| `PortRuntime/LanMenuUI.cs` | 游戏内 LAN 面板同时显示“加入房间”和“开房”；单人世界点“加入”先 `SaveGame` 并 `LeaveGame(..., Lobby, true, force:true)`，等主菜单场景完成加载后再 `LanJoinGame`；失败/超时会重新打开面板并提示 | 主菜单仍不显示 LAN 入口（用户要求）；客户端入口放在进入世界后的 LAN 面板 |
+| `PortRuntime/LanTransport.cs` | UDP 游戏包格式改为 `[0x42][senderId][targetId][excludeId][lz4Len][lz4Bytes]`；主机校验发送者后本地投递，并把广播/定向包中继给其他已连接客户端（排除 sender/exclude） | 修复 3 人及以上联机时不可靠消息（移动/同步）无法被主机转发到其他客户端 |
+| `PortRuntime/TouchControlsOverlay.cs` | LAN 模态面板打开时隐藏游戏触屏 HUD 并释放/清空全部触屏输入状态，面板关闭后恢复 | 避免 LAN 面板与跳/用/摇杆等屏幕位置重叠时触屏直触层抢占点击导致 UI 点不到或误触发游戏动作 |
+| `GameManager.cs` / `GeneralSettingsBox.cs` | `Cursor.SetCursor` 调用加 `Application.platform != RuntimePlatform.Android` 守卫 | Android 无硬件光标，Unity 对非 RGBA32 光标贴图每次调用都报错并产生日志/主线程开销；PC 分支保持原样 |
 
 ## 2. 原版工程其它部分
 

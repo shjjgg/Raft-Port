@@ -56,7 +56,7 @@ bash -n tools/ci/mirror_unity_log.sh
 
 ## 4. 触屏与运行期功能（已实现，待真机逐项验收）
 
-- 触屏按钮与“局域网联机”入口**只在进入世界后出现**，主菜单不叠加浮窗与摇杆。
+- 触屏按钮与“局域网联机”入口**只在进入世界后出现**，主菜单不叠加浮窗与摇杆；游戏内“联机”面板同时提供开房与加入房间（加入会先保存并退出当前世界，再回主菜单场景连接房主）。
 - 情境动态按钮：抛出钩索后出现加速收钩钮；入水后出现下潜/上浮钮；建造模式出现旋转/对齐/拆除等情境钮；建造手册可打开。
 - 启动画面保留蓝底与原 Logo 序列（Axolot → Redbeet → SpeedTree & FMOD，`Assets/Texture2D/Texture2D.png` 蓝底）。
 - 运行期日志优化（`PortLog.cs` 后台异步写日志）；`PortStreamingAssets.cs` 仅解决 Android 读 APK 内 StreamingAssets（Haptics WAV）的平台差异。

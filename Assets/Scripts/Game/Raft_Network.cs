@@ -2259,7 +2259,8 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 
 	private byte[] SerializeMessageRaw(Message message)
 	{
-		using (FastBufferWriter writer = new FastBufferWriter(256, Allocator.Temp, 10485760))
+		// LAN can carry up to 32MB uncompressed (TCP frame cap = 32MB), larger than PlayFab's 10MB package limit.
+		using (FastBufferWriter writer = new FastBufferWriter(256, Allocator.Temp, 33554432))
 		{
 			message.SerializeFast(writer);
 			int len = writer.Length;
