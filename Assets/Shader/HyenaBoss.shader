@@ -40,6 +40,7 @@ Shader "HyenaBoss"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
 	float4 position : POSITION;
@@ -669,6 +670,7 @@ cb6[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_Obje
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
 	float4 position : POSITION;

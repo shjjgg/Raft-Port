@@ -162,7 +162,7 @@ namespace RaftPort.EditorTools
             try
             {
                 Directory.CreateDirectory(EvidenceDir);
-                Debug.Log("[ShaderVerify] START VerifyAndroidShadersOnly");
+                Debug.Log("[ShaderVerify] START VerifyAndroidShadersOnly v2 (with Vulkan variant build via Mono2x)");
                 RaftBuilder.Configure();
                 RaftBuilder.EnsureAlwaysIncludedShaders();
                 if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
@@ -176,23 +176,35 @@ namespace RaftPort.EditorTools
                     AssetDatabase.ImportAsset(sp, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
                 }
 
-                bool dryRunSupported = System.Enum.IsDefined(typeof(BuildOptions), "DryRunBuild");
-                Debug.Log("[ShaderVerify] DryRunBuild supported=" + dryRunSupported);
-                if (dryRunSupported)
+                // Compile real Android Vulkan shader variants for Always-Included Shaders without spending 15 min on IL2CPP:
+                // temporarily use Mono2x scripting backend and build a single empty scene into Evidence/shader-verify-apk.
+                try
                 {
-                    var scenes = EditorBuildSettings.scenes
-                        .Where(sc => sc.enabled && !string.IsNullOrEmpty(sc.path) && !sc.path.EndsWith("Boot.unity"))
-                        .Select(sc => sc.path)
-                        .ToArray();
+                    var ssMethod = typeof(PlayerSettings).GetMethod("SetScriptingBackend", new Type[] { typeof(BuildTargetGroup), typeof(ScriptingImplementation) });
+                    if (ssMethod != null)
+                        ssMethod.Invoke(null, new object[] { BuildTargetGroup.Android, ScriptingImplementation.Mono2x });
+
+                    string sceneDir = "Evidence/shader_verify_scene";
+                    Directory.CreateDirectory(sceneDir);
+                    string scenePath = sceneDir + "/VerifyEmpty.unity";
+                    var sc = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
+                    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(sc, scenePath);
+
+                    Directory.CreateDirectory("Evidence/shader-verify-apk");
                     var opts = new BuildPlayerOptions
                     {
-                        scenes = scenes,
-                        locationPathName = "Evidence/dryrun/DryRun.apk",
+                        scenes = new[] { scenePath },
+                        locationPathName = "Evidence/shader-verify-apk/ShaderVerify.apk",
                         target = BuildTarget.Android,
-                        options = (BuildOptions)System.Enum.Parse(typeof(BuildOptions), "DryRunBuild"),
+                        options = BuildOptions.None,
                     };
+                    Debug.Log("[ShaderVerify] VulkanVariantBuild BUILD_START");
                     var rep = BuildPipeline.BuildPlayer(opts);
-                    Debug.Log("[ShaderVerify] DryRunBuild summary=" + rep.summary.result + " errors=" + rep.summary.totalErrors);
+                    Debug.Log("[ShaderVerify] VulkanVariantBuild summary=" + rep.summary.result + " errors=" + rep.summary.totalErrors + " time=" + rep.summary.totalTime);
+                }
+                catch (Exception bex)
+                {
+                    Debug.LogException(bex);
                 }
 
                 int badCount = 0;
@@ -202,8 +214,7 @@ namespace RaftPort.EditorTools
                     string sp = AssetDatabase.GUIDToAssetPath(g);
                     var sh = AssetDatabase.LoadAssetAtPath<Shader>(sp);
                     if (sh == null) continue;
-                    bool hasErr = ShaderHasErrorViaReflection(sh);
-                    if (hasErr)
+                    if (ShaderHasErrorViaReflection(sh))
                     {
                         badCount++;
                         badNames.Add(sh.name);
@@ -212,7 +223,7 @@ namespace RaftPort.EditorTools
                 foreach (string bn in badNames.Take(200))
                     Debug.LogError("[ShaderVerify] ShaderUtil reports error shader: " + bn);
 
-                int logErrorLines = DumpShaderErrorsFromEditorLog(250);
+                int logErrorLines = DumpShaderErrorsFromEditorLog(300);
                 Debug.Log("[ShaderVerify] SUMMARY badShaderUtilCount=" + badCount + " editorLogShaderErrorLines=" + logErrorLines);
                 File.WriteAllText(Path.Combine(EvidenceDir, "shader_verify.json"),
                     "{\n  \"badShaderUtilCount\": " + badCount + ",\n  \"editorLogShaderErrorLines\": " + logErrorLines + "\n}\n");
@@ -278,14 +289,21 @@ namespace RaftPort.EditorTools
 
         static System.Collections.Generic.IEnumerable<string> FindEditorLogPaths()
         {
+            var res = new System.Collections.Generic.List<string>();
             string home = Environment.GetEnvironmentVariable("HOME") ?? "/root";
-            var list = new System.Collections.Generic.List<string>
+            res.Add(Path.Combine(home, ".config/unity3d/Editor.log"));
+            res.Add(Path.Combine(home, ".local/share/unity3d/Editor/Editor.log"));
+            res.Add(Path.Combine(home, ".local/share/unity3d/Editor/editor.log"));
+            foreach (string root in new[] { home, "/root" })
             {
-                Path.Combine(home, ".config/unity3d/Editor.log"),
-                Path.Combine(home, ".local/share/unity3d/Editor/Editor.log"),
-                Path.Combine(home, ".local/share/unity3d/Editor/editor.log"),
-            };
-            return list;
+                try
+                {
+                    if (Directory.Exists(root))
+                        res.AddRange(Directory.GetFiles(root, "Editor.log", SearchOption.AllDirectories));
+                }
+                catch { }
+            }
+            return res.Distinct();
         }
 
         static void EnsureBlueSplash()

@@ -39,6 +39,7 @@ Shader "SailPaint"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
 	float4 position : POSITION;
@@ -545,6 +546,7 @@ cb5[1] = float4(unity_ProbeVolumeWorldToObject[0][0], unity_ProbeVolumeWorldToOb
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
 	float4 position : POSITION;

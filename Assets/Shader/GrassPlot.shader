@@ -27,6 +27,7 @@ Shader "GrassPlot"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
 	float4 position : POSITION;
@@ -462,6 +463,7 @@ cb5[0] = unity_ProbeVolumeParams;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
 	float4 position : POSITION;
