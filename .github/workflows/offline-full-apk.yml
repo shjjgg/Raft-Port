@@ -117,11 +117,15 @@ jobs:
         set -e
         mkdir -p Library
         for b in bdb b0 b1 b2 b3; do
-          if [ -d "_ci_cache/$b/Library" ]; then
+          if [ -f "_ci_cache/$b.tar" ]; then
+            echo "Extracting warm cache _ci_cache/$b.tar ($(du -h _ci_cache/$b.tar | cut -f1))"
+            tar -xf "_ci_cache/$b.tar" -C . --skip-old-files || true
+          elif [ -d "_ci_cache/$b/Library" ]; then
             cp -al "_ci_cache/$b/Library/." Library/ 2>/dev/null || cp -a "_ci_cache/$b/Library/." Library/
           fi
         done
         rm -rf _ci_cache
+        ls -la Library/ArtifactDB* Library/SourceAssetDB* 2>/dev/null || true
     - name: Prepare swap for IL2CPP peak memory
       shell: bash
       run: |
@@ -153,15 +157,15 @@ jobs:
         printf '%s' "$KS_B64" | base64 -d > _ci_keys/raft.keystore
         keytool -list -keystore _ci_keys/raft.keystore -storepass "$KS_PASS" -alias "$K_ALIAS" | head -8
         python3 - <<'PY'
-        import json, os
-        obj = {
-            "keystorePath": "_ci_keys/raft.keystore",
-            "storePass": os.environ["KS_PASS"],
-            "alias": os.environ["K_ALIAS"],
-            "keyPass": os.environ["K_PASS"],
-        }
-        open("_ci_keys/sign.json", "w").write(json.dumps(obj))
-        print("sign.json written bytes=", os.path.getsize("_ci_keys/sign.json"))
+                import json, os
+                obj = {
+                    "keystorePath": "_ci_keys/raft.keystore",
+                    "storePass": os.environ["KS_PASS"],
+                    "alias": os.environ["K_ALIAS"],
+                    "keyPass": os.environ["K_PASS"],
+                }
+                open("_ci_keys/sign.json", "w").write(json.dumps(obj))
+                print("sign.json written bytes=", os.path.getsize("_ci_keys/sign.json"))
         PY
 
     - name: Build Android offline full APK (GameCI unity-builder v4)
@@ -189,27 +193,27 @@ jobs:
         ls -lh build/Android/ || true
         cat Evidence/build_report.json 2>/dev/null || true
         python3 - <<'PY'
-        import zipfile, glob, os
-        apks = sorted(glob.glob('build/**/*.apk', recursive=True), key=os.path.getsize, reverse=True)
-        if not apks:
-            print('NO APK FOUND')
-            raise SystemExit(0)
-        apk = apks[0]
-        print('APK =', apk, 'bytes =', os.path.getsize(apk))
-        z = zipfile.ZipFile(apk)
-        infos = z.infolist()
-        total_unc = sum(i.file_size for i in infos)
-        total_c = sum(i.compress_size for i in infos)
-        print('entries =', len(infos), 'uncompressed =', total_unc, 'zip_compressed =', total_c)
-        for prefix in ['assets/bin/Data/', 'lib/', 'assets/']:
-            sub = [i for i in infos if i.filename.startswith(prefix)]
-            print(prefix, 'count=', len(sub), 'unc_GB=%.3f' % (sum(i.file_size for i in sub)/1e9), 'zip_GB=%.3f' % (sum(i.compress_size for i in sub)/1e9))
-        print('top 15 largest entries:')
-        for i in sorted(infos, key=lambda x: x.file_size, reverse=True)[:15]:
-            print(' ', i.filename, i.file_size, i.compress_size, 'method=', i.compress_type)
-        # binary AndroidManifest INTERNET check (string pool contains android.permission.INTERNET)
-        manifest = z.read('AndroidManifest.xml')
-        print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
+                import zipfile, glob, os
+                apks = sorted(glob.glob('build/**/*.apk', recursive=True), key=os.path.getsize, reverse=True)
+                if not apks:
+                    print('NO APK FOUND')
+                    raise SystemExit(0)
+                apk = apks[0]
+                print('APK =', apk, 'bytes =', os.path.getsize(apk))
+                z = zipfile.ZipFile(apk)
+                infos = z.infolist()
+                total_unc = sum(i.file_size for i in infos)
+                total_c = sum(i.compress_size for i in infos)
+                print('entries =', len(infos), 'uncompressed =', total_unc, 'zip_compressed =', total_c)
+                for prefix in ['assets/bin/Data/', 'lib/', 'assets/']:
+                    sub = [i for i in infos if i.filename.startswith(prefix)]
+                    print(prefix, 'count=', len(sub), 'unc_GB=%.3f' % (sum(i.file_size for i in sub)/1e9), 'zip_GB=%.3f' % (sum(i.compress_size for i in sub)/1e9))
+                print('top 15 largest entries:')
+                for i in sorted(infos, key=lambda x: x.file_size, reverse=True)[:15]:
+                    print(' ', i.filename, i.file_size, i.compress_size, 'method=', i.compress_type)
+                # binary AndroidManifest INTERNET check (string pool contains android.permission.INTERNET)
+                manifest = z.read('AndroidManifest.xml')
+                print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
         PY
     - name: Verify fixed APK signature (must match pinned release certificate)
       if: success()
@@ -290,7 +294,7 @@ jobs:
           Evidence/**
         if-no-files-found: warn
         retention-days: 7
-    - name: Stage import buckets via hardlinks
+    - name: Stage import tar archives for fast warm caching
       id: stage_cache
       if: always()
       shell: bash
@@ -301,60 +305,63 @@ jobs:
           echo "Library/Artifacts is empty; skip caching cold-import artifacts"
           exit 0
         fi
-        rm -rf _ci_cache
-        mkdir -p _ci_cache/bdb/Library
-        for sub in b0 b1 b2 b3; do mkdir -p "_ci_cache/$sub/Library/Artifacts"; done
-        for f in Library/ArtifactDB* Library/SourceAssetDB* Library/ScriptMapper*; do
-          if [ -e "$f" ]; then cp -al "$f" _ci_cache/bdb/Library/ 2>/dev/null || cp -a "$f" _ci_cache/bdb/Library/; fi
-        done
-        for d in Library/Artifacts/*; do
-          if [ -d "$d" ]; then
-            case "$(basename "$d")" in
-              0*|1*|2*|3*) g=b0 ;;
-              4*|5*|6*|7*) g=b1 ;;
-              8*|9*|a*|b*) g=b2 ;;
-              *) g=b3 ;;
-            esac
-            cp -al "$d" "_ci_cache/$g/Library/Artifacts/" 2>/dev/null || cp -a "$d" "_ci_cache/$g/Library/Artifacts/"
+        rm -rf _ci_cache && mkdir -p _ci_cache
+        (cd Library && ls -d ArtifactDB* SourceAssetDB* ScriptMapper* LibraryMetadata* 2>/dev/null | tar -cf ../../_ci_cache/bdb.tar --ignore-failed-read -T -) || true
+        find Library/Artifacts -mindepth 1 -maxdepth 1 -type d \( -name '0*' -o -name '1*' -o -name '2*' -o -name '3*' \) > /tmp/b0.list || true
+        find Library/Artifacts -mindepth 1 -maxdepth 1 -type d \( -name '4*' -o -name '5*' -o -name '6*' -o -name '7*' \) > /tmp/b1.list || true
+        find Library/Artifacts -mindepth 1 -maxdepth 1 -type d \( -name '8*' -o -name '9*' -o -name 'a*' -o -name 'b*' \) > /tmp/b2.list || true
+        find Library/Artifacts -mindepth 1 -maxdepth 1 -type d > /tmp/all.list || true
+        for b in b0 b1 b2 b3; do :; done
+        # Remaining dirs (c*-f*) for b3
+        python3 - <<'PYLIST'
+                b0 = set(open('/tmp/b0.list').read().splitlines())
+                b1 = set(open('/tmp/b1.list').read().splitlines())
+                b2 = set(open('/tmp/b2.list').read().splitlines())
+                all_dirs = [l.strip() for l in open('/tmp/all.list') if l.strip()]
+                b3 = [d for d in all_dirs if d not in b0 and d not in b1 and d not in b2]
+                open('/tmp/b3.list', 'w').write('\n'.join(b3) + ('\n' if b3 else ''))
+        PYLIST
+        for b in b0 b1 b2 b3; do
+          if [ -s "/tmp/$b.list" ]; then
+            tar -cf "_ci_cache/$b.tar" --ignore-failed-read -T "/tmp/$b.list" || true
           fi
         done
-        mkdir -p Library/ShaderCache
-        echo "has_db=1" >> "$GITHUB_OUTPUT"
-        du -sh _ci_cache/* || true
+        if [ -s _ci_cache/b0.tar ]; then echo "has_db=1" >> "$GITHUB_OUTPUT"; fi
+        ls -lh _ci_cache/ || true
     - name: Save LibCache bdb
       if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
-        path: _ci_cache/bdb
+        path: _ci_cache/bdb.tar
         key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b0
       if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
-        path: _ci_cache/b0
+        path: _ci_cache/b0.tar
         key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b1
       if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
-        path: _ci_cache/b1
+        path: _ci_cache/b1.tar
         key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b2
       if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
-        path: _ci_cache/b2
+        path: _ci_cache/b2.tar
         key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
     - name: Save LibCache b3
       if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
       continue-on-error: true
       uses: actions/cache/save@v4
       with:
-        path: _ci_cache/b3
+        path: _ci_cache/b3.tar
         key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
     - name: Save LibShader cache
       if: always()
@@ -363,7 +370,7 @@ jobs:
       with:
         path: Library/ShaderCache
         key: LibShaderV4-2021.3.45f2-${{ github.sha }}
-    - name: Prune superseded caches to protect 10GB quota
+    - name: Prune superseded caches (keep newest 3 SHA generations so failed runs never wipe warm cache)
       if: always()
       continue-on-error: true
       env:
@@ -371,26 +378,34 @@ jobs:
         GH_SHA: ${{ github.sha }}
       run: |
         python3 - <<'PY'
-        import os, json, urllib.request
-        U = "2021.3.45f2"
-        sha = os.environ["GH_SHA"]
-        prefixes = ["LibImpV4-bdb-", "LibImpV4-b0-", "LibImpV4-b1-", "LibImpV4-b2-", "LibImpV4-b3-", "LibShaderV4-"]
-        keep = {p + U + "-" + sha for p in prefixes}
-        delete_prefixes = ("LibImpV4-", "LibShaderV4-", "LibImport-v3-", "LibShader-v3-", "Library-OfflineFull-")
-        repo = os.environ["GITHUB_REPOSITORY"]
-        tok = os.environ["GH_TOKEN"]
-        H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
-        data = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches?per_page=100", headers=H), timeout=30))
-        for c in data.get("actions_caches", []):
-            k = c["key"]
-            if k in keep:
-                continue
-            if any(k.startswith(p) for p in delete_prefixes):
-                try:
-                    urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}", headers=H, method="DELETE"), timeout=30)
-                    print("deleted old cache:", k)
-                except Exception as e:
-                    print("delete failed", k, e)
+                import os, json, urllib.request
+                sha = os.environ["GH_SHA"]
+                prefixes = ("LibImpV4-", "LibShaderV4-")
+                repo = os.environ["GITHUB_REPOSITORY"]
+                tok = os.environ["GH_TOKEN"]
+                H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+                data = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches?per_page=100", headers=H), timeout=30))
+                caches = [c for c in data.get("actions_caches", []) if c["key"].startswith(prefixes)]
+                # Extract generation SHA suffix (40 hex chars at end of key)
+                import re as _re
+                gens = {}
+                for c in caches:
+                    m = _re.search(r'-([0-9a-f]{40})$', c["key"])
+                    g = m.group(1) if m else c["created_at"][:13]
+                    gens.setdefault(g, []).append(c)
+                ordered = sorted(gens.items(), key=lambda kv: max(c["created_at"] for c in kv[1]), reverse=True)
+                keep_gens = {g for g, _ in ordered[:3]} | {sha}
+                print("keeping cache generations:", sorted(keep_gens))
+                for c in caches:
+                    m = _re.search(r'-([0-9a-f]{40})$', c["key"])
+                    g = m.group(1) if m else c["created_at"][:13]
+                    if g in keep_gens:
+                        continue
+                    try:
+                        urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}", headers=H, method="DELETE"), timeout=30)
+                        print("deleted old cache:", c["key"])
+                    except Exception as e:
+                        print("delete failed", c["key"], e)
         PY
     - name: Upload failure diagnostics (Evidence + crash tail)
       if: failure()
