@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T12:36:42Z
-runner_host_utc_epoch: 1798807002
+updated_utc: 2027-01-01T12:37:44Z
+runner_host_utc_epoch: 1798807064
 container_id: 804f05512e50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Texture2D/FirTree_Big1_Extra.png using Guid(7ec3b42a258581e408dcdbe929d2f537) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2a38d130d52320c5550d83f6dd2415d1') in 0.213506 seconds 
-Start importing Assets/Texture2D/TP_VendingMachine_Normal.png using Guid(7ee42c29778a8134f831224e0d4a0639) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6222cba705d0fc666aaaa46f1ffb1770') in 0.153036 seconds 
-Start importing Assets/Texture2D/VP_Corals_Normal.png using Guid(7eb5fe2633c672b41b8d374db3b8bc3a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '577f4e8f77cb063ab3de5aa1d082ea56') in 0.583755 seconds 
-Start importing Assets/Texture2D/TP_SeleneComputerChallenge_Normal.png using Guid(7e672e493a411d5468f34747482271c3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '86c5bde80fb76c859ee307b8c560ee7d') in 0.190469 seconds 
-Start importing Assets/Texture2D/WaterSplashLong.png using Guid(7e7ac72cfd113d54bb2254d7ba42aaf0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2164b0a2fed68e1afb9f85b288b0ab2e') in 0.040916 seconds 
-Start importing Assets/Texture2D/UT_Skyscraper_Doors_Normal.png using Guid(7edb8133765f0a743a7b004aa1072be7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3bcdbbe10eae8ac493be2aa20f6eaac4') in 0.087924 seconds 
-Start importing Assets/Texture2D/TangaroaScaleModel_AlbedoTransparency.png using Guid(7e1dbc5c0f717824aa665418be002aa3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb584317ec55ff5e143f73cc69f00113') in 1.155961 seconds 
-Start importing Assets/Texture2D/RT_NewDeco2_AlbedoTransparency.png using Guid(7eae0c82e29f85d4bbf3a7b46390593f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4e55d02a05a05240536dd479aca3988f') in 0.086610 seconds 
-Start importing Assets/Texture2D/Juicer_MetallicSmoothness.png using Guid(8ee0285b8a96be241ac35e17c329338d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '871cc9f91241f17f0473064a9da24762') in 0.486794 seconds 
-Start importing Assets/Texture2D/TP_CryoEngine_AlbedoTransparency.png using Guid(8e229360605b5f24dbab8bad21b0b560) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a53a77e17f35f7c09df7b54ccd563152') in 0.080225 seconds 
-Start importing Assets/Texture2D/Boat_Outside_Walls_basecolor.png using Guid(8e1309c2c5f0def4a85145a5c43eefc4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c4a9b89716f85e93f913acaa53517db9') in 0.236601 seconds 
-Start importing Assets/Texture2D/Tangaroa_Apartment_Glass_basecolor.png using Guid(8e15005a9327c3d49bec706a022ea988) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'db83154f3cfa378955416feed5e5d105') in 0.059358 seconds 
-Start importing Assets/Texture2D/TP_SeleneTunnelFloor_MetallicSmoothness.png using Guid(8e75cab7b2f09e84da5dec78ddf466ce) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b80a647151b6ba40e3956eeea7090a73') in 0.315386 seconds 
-Start importing Assets/Texture2D/Goat_Low_DefaultMaterial_AlbedoTransparency.png using Guid(8ed67891c708a5f4ba78cc37ff3ca322) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd68959eb8d94e90cdbc00c59a6541f24') in 0.070549 seconds 
-Start importing Assets/Resources/bluenoise64/LDR_LLL1_27.png using Guid(8e085833294080646b3bac6ab0d3fbc7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b66d63844dff1398d31c9734435d9db') in 0.012398 seconds 
-Start importing Assets/Texture2D/UT_HangingGoods01_AlbedoTransparency.png using Guid(8e187c448d3c42742a86b7cc86311e73) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '57596a805236a427e8014561a2801d80') in 0.083360 seconds 
-Start importing Assets/Texture2D/HarborGate_MetallicSmoothness.png using Guid(8e3aecea95df19e4c8fdae6ba5e1ea8c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7bcf376ddebef2d631d2f0f109627f63') in 0.113457 seconds 
-Start importing Assets/Texture2D/BedDouble_MetallicSmoothness.png using Guid(8e7b5af827003de409cccf01fd69583e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7e344c8ba4233ea3561785d3c5254477') in 0.051879 seconds 
-Start importing Assets/Texture2D/npcmale_hair_03_Metallic.png using Guid(8ebb2a16170a87f4689ba95e3300f634) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3bb608f053fd77f1950a27b4a58e8962') in 0.010007 seconds 
-Start importing Assets/Texture2D/VP_Wagon_MetallicSmoothness.png using Guid(9ea066c5b673c1647a51e81eb178d7e9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4185a59112971d2d9f067ee36b237ab4') in 0.135960 seconds 
-Start importing Assets/Texture2D/UT_StackBoxMarket_AlbedoTransparency.png using Guid(9eb1fd3143c012342b0d42df8c0df410) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c5c61b42dad5135a6690d368b383c7da') in 0.298922 seconds 
-Start importing Assets/Texture2DArray/Texture2DArray_3.png using Guid(9ea5a82928c91af4aa25821bdb15047a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0a4f0b91e2b53adc32a7999469d13c2a') in 0.301150 seconds 
-Start importing Assets/Texture2D/CaravanRocketDebris_Normal.png using Guid(9e561dc13295b604f8c52d4b2986f5cb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '20bd2c0acaaa507d101af8a519a8e091') in 0.026941 seconds 
-Start importing Assets/Texture2D/SweepNet_low_PoleHoop_MetallicSmoothness.png using Guid(9eb9e9884c42bf2489afb8749cbe3c40) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7befbe4bac10c02c2ed0f54658ff41eb') in 0.059444 seconds 
-Start importing Assets/Texture2D/Box_PickUp_DefaultMaterial_Normal.png using Guid(9ec93d9c25ed82d499e8978fceebd5c3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'eecea128df61ad75c3c9b13c582fb3de') in 0.051318 seconds 
-Start importing Assets/Texture2D/Boat_BottomFloorCeiling_normal.png using Guid(9e5bdcdaef670904ebf53751d4045f97) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '45827a27d3686aa8e309ef0c89dd2d46') in 0.243611 seconds 
-Start importing Assets/Texture2D/UT_HutWall_Straight_basecolor.png using Guid(9e6c3f654137d4242ae1fdb865ce2234) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0df9b4284924f92ac8500f2ad2d64254') in 0.290383 seconds 
-Start importing Assets/Texture2D/Machete_Normal.png using Guid(9eadb26a390e888468f6d383dd9b6c2f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b883830ff19c52abc2738e79a42bdc31') in 0.137202 seconds 
-Start importing Assets/Texture2D/TicTacToe_AlbedoTransparency.png using Guid(9e5f776fbdfc4b640815b4c26aadb517) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f36b5e5012887b245f128710bf3ce217') in 0.318532 seconds 
-Start importing Assets/Texture2D/Meals_MetallicSmoothness.png using Guid(9effd51e30921104188de375596fb929) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '122ef7b4927e71831aeb689029597387') in 0.068392 seconds 
-Start importing Assets/Texture2D/RavineRoof_Bake_L_Material_MetallicSmoothness.png using Guid(ae30ef5a016698843b5bae71788dbcfd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '707a642b8d4086ff2c14182660c3ede0') in 0.069587 seconds 
-Start importing Assets/Texture2D/Blueprint_Firework.png using Guid(ae80fb0339aa65b47a97fb6132d7d709) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '79f22f2a115fef45df939b91b6eafabd') in 0.060642 seconds 
-Start importing Assets/Texture2D/TP_FoldingTables_MetallicSmoothness.png using Guid(aec0bbc00e994864b8c724393c24dd0f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '315c2a36589a29ce3c883f2bf9dff831') in 0.170441 seconds 
-Start importing Assets/Texture2D/Bruno_Body_Normal.png using Guid(ae811903e65d9c1418d40132e26486af) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '426d3e064acd8513e1d55fe6344dc4a4') in 0.793419 seconds 
-Start importing Assets/Texture2D/Deco_Plants_Pot_AlbedoTransparency.png using Guid(aeb3c1f02c890824d91a2a855f83681a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '62c79c0f839519064c05e1f1f30c6f03') in 0.263863 seconds 
-Start importing Assets/Texture2D/TangaroaBillboardPosters_MetallicSmoothness.png using Guid(ae5590d176125bc479f760bf6864bb05) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '462ff082d79a795b1e3f0f9b7d7e9abe') in 0.068444 seconds 
-Start importing Assets/Texture2D/Box.png using Guid(aeb5431f4eaa2f441aebfdfdf9ce4b24) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '65ac5093befb360524314b2169255cee') in 0.005775 seconds 
-Start importing Assets/Texture2D/VP_GarageDoor_Emission.png using Guid(aeb58c8dd0a78fb44a1e51aa8cfe02da) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '59f7dfe503fac2d741735896b1be5d31') in 0.038226 seconds 
-Start importing Assets/Texture2D/npcfemale_pants_04_Metallic.png using Guid(ae39c2934c054d447a5c1477047ddd99) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e703dd279b02755bf126bdadc4a66cfc') in 0.035683 seconds 
-Start importing Assets/Texture2D/VP_StorageCrates_Normal.png using Guid(ae7a25ddca1018b42aa1cca7c5e06fde) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '37916710821db1431bd0b3e1213a4d21') in 0.364557 seconds 
-Start importing Assets/Texture2D/SmallBoulders_Low_DefaultMaterial_MetallicSmoothness.png using Guid(ae9addc33259eb94ba9dab9cacc6a0b8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ddcc94bdad9a1ec4c351f991da20c6c7') in 0.064572 seconds 
-Start importing Assets/Texture2D/ItemIcons.png using Guid(aeba8c6018f43a74e86930fce856fe4e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f35753f47f2cfc630d51167da54e5950') in 3.681387 seconds 
-Start importing Assets/Texture2D/TP_TelephoneAntennaCable_basecolor.png using Guid(ae0b351870614304d8ba4108a038d192) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6b38676c38ff4cf61fbc19e85f875338') in 0.022891 seconds 
-Start importing Assets/Texture2D/AcaciaTree_Big3_Billboard_Extra.png using Guid(aebd9b4d42884f245b6ba5cbb5799a96) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e24cac41c1c727a9db693f2414fa20d9') in 0.141763 seconds 
-Start importing Assets/Texture2D/Bird_Formation_DefaultMaterial_AlbedoTransparency.png using Guid(aefdbcb52f1e4f146ade6896355d6481) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6ca103de760560ec7f8be64e8a53284c') in 0.022657 seconds 
-Start importing Assets/Texture2D/Caravan_AlbedoTransparency.png using Guid(ae0ef423eee033e42bab476b07de3abd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '53039df7c2a3631ef1ea314cb9c37375') in 0.333380 seconds 
-Start importing Assets/Texture2D/Caravan_Note08_DettoJournal6.png using Guid(ae2efe4773593a84f842003a4cc30d69) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f46bccc378cd50143f4d8b79d5b01c7c') in 0.202689 seconds 
-Start importing Assets/Texture2D/ButtonHome.png using Guid(bea0ac202aa2a714694ed895d8dbcb03) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b1164b5be62f80737e2c9d2348a0bc2c') in 0.011406 seconds 
-Start importing Assets/Texture2D/UT_HyenaRoomDeco01_Normal.png using Guid(bed245433b590a649b24b143d82906f7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '38b2e906c03a8b2da78d47d9bc94bd04') in 0.132266 seconds 
-Start importing Assets/Texture2D/TikiPole_AlbedoTransparency.png using Guid(bee271ee51be5644fb2668c1734e730a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3bb2ff7d33f0748cebe0ce4779988fe1') in 0.126874 seconds 
-Start importing Assets/Texture2D/Aviators_DisguiseGlasses_AlbedoTransparency.png using Guid(bec3df5698d69d9478ae3618e30b21f7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '491bbcd774713f41b98385c1216d5f47') in 0.053027 seconds 
-Start importing Assets/Texture2D/male_npc_body_Smoothness.png using Guid(be64e74c81db51348b3148e61e35c5ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4e9e56f6efa945198e6bb5e86924a432') in 0.049095 seconds 
-Start importing Assets/Texture2D/RecipePaper_DefaultMaterial_Normal_InnerUI.png using Guid(bed43e810db3f5145add5c221fd20491) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '85913b5cb75a695ba5b56282a0e5f9c5') in 0.024754 seconds 
-Start importing Assets/Texture2D/UT_CoveredCrates_Normal.png using Guid(bed6c04507badaf4d92ac00b8f2fd64e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e74d0830960a36bee897b477a13cb6a7') in 0.180941 seconds 
-Start importing Assets/Texture2D/VP_ConcreteFloor_Broken_normal.png using Guid(be18f1a07f6357740895e1fca1b64695) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bbad1870065ba4f15894c47adc2fff5c') in 0.194599 seconds 
-Start importing Assets/Texture2D/Drink_Toppings_AlbedoTransparency.png using Guid(be3a45b2c522f15479fb2dbfcf3aa8d6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1b549908a27854c38c8ce9c2883e476b') in 0.453868 seconds 
-Start importing Assets/Texture2D/ClawChallenge_LightCone_Red_AlbedoTransparency.png using Guid(bebc655d938112447bb8c8be01ed0921) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ffbc442d65a4b76efb1b36e4a748c52d') in 0.008706 seconds 
-Start importing Assets/Texture2D/JellyfishPack_AlbedoTransparency.png using Guid(be9d92ae6075c13439bfe710a266cbc0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9def6081c6a427476b3847bf8d196a9f') in 0.051013 seconds 
-Start importing Assets/Texture2D/MayorsBuilding_Roof_Normal.png using Guid(becfdec7e2a1df643adc74d6552b4a4a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3adfe0d0b8531c025f2bcbf102c1e940') in 0.103052 seconds 
-Start importing Assets/Texture2D/UT_DanglyDecorations01_Normal.png using Guid(ce415350f3a25f6419604ca8ba366625) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ad112b73183acf752a31e7ba919aaa8a') in 0.462116 seconds 
+Registering precompiled user dll's ...
+Registered in 0.007917 seconds.
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '54c115140da62aa8bf63a14f602ac619') in 0.001521 seconds 
+Refreshing native plugins compatible for Editor in 1.14 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[OfflineFull] FIXED_SIGN_APPLIED exists=True useCustom=True aliasPropSet=True keyPassPropSet=True
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:ConfigureFixedSigning () (at Assets/Editor/RaftOfflineFullBuilder.cs:677)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:247)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 677)
+
+DisplayProgressbar: Checking prerequisites
+PlayerSettings->Active Input Handling is set to Both, this is unsupported on Android and might cause issues with input and application performance. Please choose only one active input handling.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:ValidateInputHandling ()
+UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:Execute (UnityEditor.Android.PostProcessor.PostProcessorContext)
+UnityEditor.Android.PostProcessor.PostProcessRunner:RunAllTasks (UnityEditor.Android.PostProcessor.PostProcessorContext)
+UnityEditor.Android.PostProcessAndroidPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions)
+UnityEditor.Android.AndroidBuildPostprocessor:PrepareForBuild (UnityEditor.BuildPlayerOptions)
+UnityEditor.PostprocessBuildPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs:162)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:248)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
+
+(Filename: /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs Line: 162)
+
+Android PostProcess task "Checking prerequisites" took 9.1142 ms
+DisplayProgressbar: Detect Java Development Kit (JDK)
+Android PostProcess task "Detect Java Development Kit (JDK)" took 138.2587 ms
+DisplayProgressbar: Detecting Android SDK
+AndroidSDKTools:
+
+	root          : /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/SDK
+	cmdline-tools : /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/cmdline-tools/6.0
+	platform-tools: /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools
+	build-tools   : /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/build-tools/34.0.0
+
+	adb           : /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb
+
+Android PostProcess task "Detecting Android SDK" took 2450.1601 ms
+DisplayProgressbar: Detect Android NDK
+Android PostProcess task "Detect Android NDK" took 2.0369 ms
+Android PostProcess task "Trying to find a suitable Android device" took 0.3648 ms
+DisplayProgressbar: Checking Graphics API compatibility
+Android PostProcess task "Checking Graphics API compatibility" took 0.9333 ms
+DisplayProgressbar: Check resources
+Android PostProcess task "Check resources" took 0.2051 ms
+DisplayProgressbar: Check Android Player Settings
+Android PostProcess task "Check Android Player Settings" took 0.2355 ms
