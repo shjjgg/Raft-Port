@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T04:14:24Z
-runner_host_utc_epoch: 1798776864
+updated_utc: 2027-01-01T04:15:26Z
+runner_host_utc_epoch: 1798776926
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,7 +9,6 @@ library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    starting compilation...
     finished in 1.36 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 60 variants (5.32s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
 Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
@@ -69,3 +68,4 @@ Compiling shader "Nature/SpeedTree8" pass "DEFERRED" (vp)
     After scriptable stripping: 960
     Processed in 0.00 seconds
     starting compilation...
+    [ 60s] 502 / 960 variants ready
