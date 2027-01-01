@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T04:15:26Z
-runner_host_utc_epoch: 1798776926
+updated_utc: 2027-01-01T04:16:29Z
+runner_host_utc_epoch: 1798776989
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Nature/SpeedTree8" pass "DEFERRED" (vp)
+last_compiling_shader: Compiling shader "TextMeshPro/Mobile/Distance Field" pass "" (vp)
 library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 1.36 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 60 variants (5.32s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
-    Full variant space:         4
-    After settings filtering:   4
     After built-in stripping:   12
     After scriptable stripping: 12
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.24 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.85s CPU time), skipped 0 variants
+    finished in 0.31 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (1.22s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
-    Full variant space:         16
-    After settings filtering:   16
-    After built-in stripping:   48
-    After scriptable stripping: 48
+Serialized binary data for shader TextMeshPro/Distance Field in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Compiling shader "TextMeshPro/Distance Field (Surface)" pass "FORWARD" (vp)
+    Full variant space:         24
+    After settings filtering:   24
+    After built-in stripping:   9
+    After scriptable stripping: 9
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.99 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (3.85s CPU time), skipped 0 variants
+    finished in 0.49 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (1.60s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Sprites/Diffuse" pass "DEFERRED" (vp)
-    Full variant space:         16
-    After settings filtering:   16
-    After built-in stripping:   48
-    After scriptable stripping: 48
+Compiling shader "TextMeshPro/Distance Field (Surface)" pass "FORWARD" (vp)
+    Full variant space:         20
+    After settings filtering:   20
+    After built-in stripping:   15
+    After scriptable stripping: 15
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.98 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (3.89s CPU time), skipped 0 variants
+    finished in 0.70 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 15 variants (2.65s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Sprites/Diffuse in 0.00s
-    vulkan (total internal programs: 264, unique: 88)
-Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
-    Full variant space:         26560
-    After settings filtering:   26560
-    After built-in stripping:   1920
-    After scriptable stripping: 1920
+Compiling shader "TextMeshPro/Distance Field (Surface)" pass "Caster" (vp)
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   6
+    After scriptable stripping: 6
     Processed in 0.00 seconds
     starting compilation...
-    [ 60s] 449 / 1920 variants ready
-    [121s] 888 / 1920 variants ready
-    [181s] 1572 / 1920 variants ready
-    finished in 195.85 seconds. Local cache hits 476 (0.14s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1444 variants (782.61s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.03s
-Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
-    Full variant space:         800
-    After settings filtering:   800
-    After built-in stripping:   600
-    After scriptable stripping: 600
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.22s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader TextMeshPro/Distance Field (Surface) in 0.00s
+    vulkan (total internal programs: 30, unique: 10)
+Compiling shader "TextMeshPro/Mobile/Distance Field" pass "" (vp)
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   36
+    After scriptable stripping: 36
     Processed in 0.00 seconds
     starting compilation...
-    finished in 29.28 seconds. Local cache hits 148 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 452 variants (116.80s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree8" pass "DEFERRED" (vp)
-    Full variant space:         3040
-    After settings filtering:   3040
-    After built-in stripping:   960
-    After scriptable stripping: 960
-    Processed in 0.00 seconds
-    starting compilation...
-    [ 60s] 502 / 960 variants ready
+    finished in 0.80 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 36 variants (3.15s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader TextMeshPro/Mobile/Distance Field in 0.00s
+    vulkan (total internal programs: 36, unique: 12)
+Compiling compute shader "DX11 FFT"
+    starting stripping...
+    finished in 0.00 seconds. 1 of 1 variants left
+    1 variants, starting compilation...
+    finished in 0.00 seconds. Local cache hits 0, remote cache hits 0, compiled 1 variants
+Request Asset Garbage Collect because used heap size increased from 0.77 GB to 1.05 GB, exceeding the threshold of 256.0 MB.
+Unloading 2767 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 12150 unused Assets / (26.9 MB). Loaded Objects now: 25808.
+Memory consumption went from 1.05 GB to 1.02 GB.
+Total: 54.597046 ms (FindLiveObjects: 2.055475 ms CreateObjectMapping: 1.343511 ms MarkObjects: 34.489484 ms  DeleteObjects: 16.706892 ms)
+
+LightingSettings: switching bake backend from 1 to 0.
