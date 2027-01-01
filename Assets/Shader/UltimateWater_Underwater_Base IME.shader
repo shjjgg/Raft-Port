@@ -86,7 +86,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xy = float2(_smp.x, _smp.y);
     o0.x = (-(r0.y) + r0.x);
-    o0.yzw = float3(0.0, 0.0, 0.0);
+    o0.yzw = float3(0.0, 0.0, 1.0);
     return o0;
 }
 
@@ -235,8 +235,8 @@ float4 frag(v2f i) : SV_Target {
     _smp = _UnderwaterMask.Sample(sampler__UnderwaterMask, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
     r0.x = _smp.x;
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
-    r0.yzw = float3(_smp.w, _smp.x, _smp.y);
-    r1.xy = float2((i.f_TEXCOORD1.z * 0.0 + 0.0), (i.f_TEXCOORD1.w * 0.0 + 0.0));
+    r0.yzw = float3(_smp.x, _smp.y, _smp.z);
+    r1.xy = float2((i.f_TEXCOORD1.z * 2.0 + -1.0), (i.f_TEXCOORD1.w * 2.0 + -1.0));
     r2.xyzw = float4((r1.y * cb0[4].x), (r1.y * cb0[4].y), (r1.y * cb0[4].z), (r1.y * cb0[4].w));
     r2.xyzw = float4((cb0[3].x * r1.x + r2.x), (cb0[3].y * r1.x + r2.y), (cb0[3].z * r1.x + r2.z), (cb0[3].w * r1.x + r2.w));
     r2.xyzw = float4((r2.x + cb0[6].x), (r2.y + cb0[6].y), (r2.z + cb0[6].z), (r2.w + cb0[6].w));
@@ -245,18 +245,18 @@ float4 frag(v2f i) : SV_Target {
     r1.z = ((r3.x * r3.x) + (r3.y * r3.y) + (r3.z * r3.z));
     r1.z = rsqrt(r1.z);
     r3.xyz = float3((r1.z * r3.x), (r1.z * r3.y), (r1.z * r3.z));
-    r3.xyz = float3((r3.x * 0.0), (r3.y * 0.0), (r3.z * 0.0));
+    r3.xyz = float3((r3.x * 3.0), (r3.y * -3.0), (r3.z * 3.0));
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
-    r1.z = _smp.y;
+    r1.z = _smp.x;
     r1.z = (cb1[7].z * r1.z + cb1[7].w);
-    r1.z = (0.0 / r1.z);
+    r1.z = (1.0 / r1.z);
     r1.w = (-(r2.y) + cb0[18].y);
     r2.w = (r1.z * r3.y);
     r1.w = (r2.w * 0.5 + r1.w);
     r1.w = (r1.w * 0.0016666667070239782);
     _smp = _UnderwaterAbsorptionGradient.Sample(sampler__UnderwaterAbsorptionGradient, float2(r1.w, r1.w));
     r4.xyz = float3(_smp.x, _smp.y, _smp.z);
-    r2.xz = float2((r2.x + cb0[18].x), (r2.x + cb0[18].x));
+    r2.xz = float2((r2.x + cb0[18].x), (r2.z + cb0[18].z));
     r5.xyz = float3(r2.x, r2.y, r2.z);
     r6.xyz = float3(0.0, 0.0, 0.0);
     r1.w = 0.75;
@@ -270,7 +270,7 @@ float4 frag(v2f i) : SV_Target {
         r1.w = (r1.w * 1.5);
         r7.xy = float2((r5.x * cb0[12].z + cb0[12].x), (r5.z * cb0[12].z + cb0[12].y));
         _smp = _TotalDisplacementMap.Sample(sampler__TotalDisplacementMap, float2(r7.x, r7.y));
-        r4.w = _smp.x;
+        r4.w = _smp.y;
         _smp = _SubsurfaceScattering.SampleLevel(sampler__SubsurfaceScattering, float2(r7.x, r7.y), 3.0);
         r7.xyz = float3(_smp.x, _smp.y, _smp.z);
         r4.w = (-(r4.w) + r5.y);
@@ -283,16 +283,16 @@ float4 frag(v2f i) : SV_Target {
         r4.w = min(r4.w, 0.0);
         r4.w = (-(r2.w) + r4.w);
         r8.xyz = float3((r4.w * r8.x), (r4.w * r8.y), (r4.w * r8.z));
-        r8.xyz = float3((r8.x * 0.0), (r8.y * 0.0), (r8.z * 0.0));
+        r8.xyz = float3((r8.x * 1.4426950216293335), (r8.y * 1.4426950216293335), (r8.z * 1.4426950216293335));
         r8.xyz = float3(exp2(r8.x), exp2(r8.y), exp2(r8.z));
         r6.xyz = float3((r7.x * r8.x + r6.x), (r7.y * r8.y + r6.y), (r7.z * r8.z + r6.z));
         r3.w = asfloat((asuint(r3.w) + asuint(1.401298464324817e-45)));
     }
     r2.xyz = float3((r6.x * cb0[1].x), (r6.y * cb0[1].y), (r6.z * cb0[1].z));
     r3.xyz = float3((r1.z * -(r4.x)), (r1.z * -(r4.y)), (r1.z * -(r4.z)));
-    r3.xyz = float3((r3.x * 0.0), (r3.y * 0.0), (r3.z * 0.0));
+    r3.xyz = float3((r3.x * 1.4426950216293335), (r3.y * 1.4426950216293335), (r3.z * 1.4426950216293335));
     r3.xyz = float3(exp2(r3.x), exp2(r3.y), exp2(r3.z));
-    r3.xyz = float3((-(r3.x) + 0.0), (-(r3.y) + 0.0), (-(r3.z) + 0.0));
+    r3.xyz = float3((-(r3.x) + 1.0), (-(r3.y) + 1.0), (-(r3.z) + 1.0));
     r3.xyz = float3((r0.x * r3.x), (r0.x * r3.y), (r0.x * r3.z));
     r1.w = (cb1[5].z * 0.9800000190734863);
     r1.z = asfloat((((r1.z) >= (r1.w)) ? 0xFFFFFFFFu : 0u));
@@ -300,10 +300,10 @@ float4 frag(v2f i) : SV_Target {
     r0.x = ((r2.x * r2.x) + (r2.y * r2.y) + (r2.z * r2.z));
     r0.x = sqrt(r0.x);
     r0.x = (r0.x + 1.0);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.x = (r0.x * 2.0 + -1.0);
     r0.x = (r0.x * r0.x);
-    r1.x = ((r1.x * 0.0) + (r1.y * 0.0));
+    r1.x = ((r1.x * 23.14069175720215) + (r1.y * 2.665144205093384));
     {
         float _s0, _c0; sincos(r1.x, _s0, _c0);
         r1.x = _c0;
@@ -404,9 +404,9 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, _DistortionIntensity, 0.0);
     _smp = _DistortionTex.Sample(sampler__DistortionTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xy = float2(_smp.x, _smp.y);
-    r0.xy = float2((r0.x + 0.0), (r0.y + 0.0));
+    r0.xy = float2((r0.x + -0.75), (r0.y + -0.75));
     _smp = _UnderwaterMask.Sample(sampler__UnderwaterMask, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
-    r0.z = _smp.y;
+    r0.z = _smp.x;
     r0.xy = float2((r0.z * r0.x), (r0.z * r0.y));
     r0.xy = float2((r0.x * cb0[0].z + i.f_TEXCOORD1.x), (r0.y * cb0[0].z + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));
@@ -444,9 +444,9 @@ v2f vert(appdata v) {
     float4 cb0[1];
     cb0[0] = float4(_MainTex_TexelSize.x, _MainTex_TexelSize.y, 0.0, 0.0);
     o.f_SV_Position.xyzw = float4(v.a0.x, v.a0.y, v.a0.z, v.a0.w);
-    o.f_TEXCOORD1.zw = float2((-(cb0[0].x) * 0.0 + v.a1.x), (-(cb0[0].x) * 0.0 + v.a1.x));
+    o.f_TEXCOORD1.zw = float2((-(cb0[0].x) * 2.0 + v.a1.x), (-(cb0[0].y) * 2.0 + v.a1.y));
     o.f_TEXCOORD1.xy = float2(v.a1.x, v.a1.y);
-    o.f_TEXCOORD2.xy = float2((cb0[0].x * 0.0 + v.a1.x), (cb0[0].y * 0.0 + v.a1.y));
+    o.f_TEXCOORD2.xy = float2((cb0[0].x * 2.0 + v.a1.x), (cb0[0].y * 2.0 + v.a1.y));
     return o;
 }
 
@@ -459,20 +459,20 @@ float4 frag(v2f i) : SV_Target {
     _smp = _UnderwaterMask2.Sample(sampler__UnderwaterMask2, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.x = _smp.x;
     _smp = _UnderwaterMask2.Sample(sampler__UnderwaterMask2, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
-    r0.y = _smp.y;
+    r0.y = _smp.x;
     _smp = _UnderwaterMask2.Sample(sampler__UnderwaterMask2, float2(i.f_TEXCOORD2.x, i.f_TEXCOORD2.y));
-    r0.z = _smp.y;
-    r1.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
-    r0.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
+    r0.z = _smp.x;
+    r1.xyz = float3((r0.x * 255.0), (r0.y * 255.0), (r0.z * 255.0));
+    r0.xyz = float3((r0.x * 510.0), (r0.y * 510.0), (r0.z * 510.0));
     r0.xyz = float3(asfloat((((r0.x) >= (-(r0.x))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.y) >= (-(r0.y))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.z) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)));
-    r2.xyz = float3(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0));
-    r0.xyz = float3(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0));
+    r2.xyz = float3(((asuint(r0.x) != 0u) ? 0.5 : -0.5), ((asuint(r0.y) != 0u) ? 0.5 : -0.5), ((asuint(r0.z) != 0u) ? 0.5 : -0.5));
+    r0.xyz = float3(((asuint(r0.x) != 0u) ? 2.0 : -2.0), ((asuint(r0.y) != 0u) ? 2.0 : -2.0), ((asuint(r0.z) != 0u) ? 2.0 : -2.0));
     r1.xyz = float3((r1.x * r2.x), (r1.y * r2.y), (r1.z * r2.z));
     r1.xyz = float3(frac(r1.x), frac(r1.y), frac(r1.z));
     r0.xyz = float3((r0.x * r1.x), (r0.y * r1.y), (r0.z * r1.z));
-    r0.x = ((r0.x * 0.0) + (r0.y * 0.0) + (r0.z * 0.0));
+    r0.x = ((r0.x * 1.0) + (r0.y * 1.0) + (r0.z * 1.0));
     r0.x = asfloat((((r0.x) < (1.5)) ? 0xFFFFFFFFu : 0u));
-    o0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.x) != 0u) ? 0.0 : 0.0));
+    o0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 1.0), ((asuint(r0.x) != 0u) ? 0.0 : 1.0), ((asuint(r0.x) != 0u) ? 0.0 : 1.0), ((asuint(r0.x) != 0u) ? 0.0 : 1.0));
     return o0;
 }
 
@@ -560,7 +560,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xy = float2(_smp.x, _smp.y);
     o0.x = (-(r0.y) + r0.x);
-    o0.yzw = float3(0.0, 0.0, 0.0);
+    o0.yzw = float3(0.0, 0.0, 1.0);
     return o0;
 }
 
@@ -709,8 +709,8 @@ float4 frag(v2f i) : SV_Target {
     _smp = _UnderwaterMask.Sample(sampler__UnderwaterMask, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
     r0.x = _smp.x;
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
-    r0.yzw = float3(_smp.w, _smp.x, _smp.y);
-    r1.xy = float2((i.f_TEXCOORD1.z * 0.0 + 0.0), (i.f_TEXCOORD1.w * 0.0 + 0.0));
+    r0.yzw = float3(_smp.x, _smp.y, _smp.z);
+    r1.xy = float2((i.f_TEXCOORD1.z * 2.0 + -1.0), (i.f_TEXCOORD1.w * 2.0 + -1.0));
     r2.xyzw = float4((r1.y * cb0[4].x), (r1.y * cb0[4].y), (r1.y * cb0[4].z), (r1.y * cb0[4].w));
     r2.xyzw = float4((cb0[3].x * r1.x + r2.x), (cb0[3].y * r1.x + r2.y), (cb0[3].z * r1.x + r2.z), (cb0[3].w * r1.x + r2.w));
     r2.xyzw = float4((r2.x + cb0[6].x), (r2.y + cb0[6].y), (r2.z + cb0[6].z), (r2.w + cb0[6].w));
@@ -719,18 +719,18 @@ float4 frag(v2f i) : SV_Target {
     r1.z = ((r3.x * r3.x) + (r3.y * r3.y) + (r3.z * r3.z));
     r1.z = rsqrt(r1.z);
     r3.xyz = float3((r1.z * r3.x), (r1.z * r3.y), (r1.z * r3.z));
-    r3.xyz = float3((r3.x * 0.0), (r3.y * 0.0), (r3.z * 0.0));
+    r3.xyz = float3((r3.x * 3.0), (r3.y * -3.0), (r3.z * 3.0));
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
-    r1.z = _smp.y;
+    r1.z = _smp.x;
     r1.z = (cb1[7].z * r1.z + cb1[7].w);
-    r1.z = (0.0 / r1.z);
+    r1.z = (1.0 / r1.z);
     r1.w = (-(r2.y) + cb0[18].y);
     r2.w = (r1.z * r3.y);
     r1.w = (r2.w * 0.5 + r1.w);
     r1.w = (r1.w * 0.0016666667070239782);
     _smp = _UnderwaterAbsorptionGradient.Sample(sampler__UnderwaterAbsorptionGradient, float2(r1.w, r1.w));
     r4.xyz = float3(_smp.x, _smp.y, _smp.z);
-    r2.xz = float2((r2.x + cb0[18].x), (r2.x + cb0[18].x));
+    r2.xz = float2((r2.x + cb0[18].x), (r2.z + cb0[18].z));
     r5.xyz = float3(r2.x, r2.y, r2.z);
     r6.xyz = float3(0.0, 0.0, 0.0);
     r1.w = 0.75;
@@ -744,7 +744,7 @@ float4 frag(v2f i) : SV_Target {
         r1.w = (r1.w * 1.5);
         r7.xy = float2((r5.x * cb0[12].z + cb0[12].x), (r5.z * cb0[12].z + cb0[12].y));
         _smp = _TotalDisplacementMap.Sample(sampler__TotalDisplacementMap, float2(r7.x, r7.y));
-        r4.w = _smp.x;
+        r4.w = _smp.y;
         _smp = _SubsurfaceScattering.SampleLevel(sampler__SubsurfaceScattering, float2(r7.x, r7.y), 3.0);
         r7.xyz = float3(_smp.x, _smp.y, _smp.z);
         r4.w = (-(r4.w) + r5.y);
@@ -757,16 +757,16 @@ float4 frag(v2f i) : SV_Target {
         r4.w = min(r4.w, 0.0);
         r4.w = (-(r2.w) + r4.w);
         r8.xyz = float3((r4.w * r8.x), (r4.w * r8.y), (r4.w * r8.z));
-        r8.xyz = float3((r8.x * 0.0), (r8.y * 0.0), (r8.z * 0.0));
+        r8.xyz = float3((r8.x * 1.4426950216293335), (r8.y * 1.4426950216293335), (r8.z * 1.4426950216293335));
         r8.xyz = float3(exp2(r8.x), exp2(r8.y), exp2(r8.z));
         r6.xyz = float3((r7.x * r8.x + r6.x), (r7.y * r8.y + r6.y), (r7.z * r8.z + r6.z));
         r3.w = asfloat((asuint(r3.w) + asuint(1.401298464324817e-45)));
     }
     r2.xyz = float3((r6.x * cb0[1].x), (r6.y * cb0[1].y), (r6.z * cb0[1].z));
     r3.xyz = float3((r1.z * -(r4.x)), (r1.z * -(r4.y)), (r1.z * -(r4.z)));
-    r3.xyz = float3((r3.x * 0.0), (r3.y * 0.0), (r3.z * 0.0));
+    r3.xyz = float3((r3.x * 1.4426950216293335), (r3.y * 1.4426950216293335), (r3.z * 1.4426950216293335));
     r3.xyz = float3(exp2(r3.x), exp2(r3.y), exp2(r3.z));
-    r3.xyz = float3((-(r3.x) + 0.0), (-(r3.y) + 0.0), (-(r3.z) + 0.0));
+    r3.xyz = float3((-(r3.x) + 1.0), (-(r3.y) + 1.0), (-(r3.z) + 1.0));
     r3.xyz = float3((r0.x * r3.x), (r0.x * r3.y), (r0.x * r3.z));
     r1.w = (cb1[5].z * 0.9800000190734863);
     r1.z = asfloat((((r1.z) >= (r1.w)) ? 0xFFFFFFFFu : 0u));
@@ -774,10 +774,10 @@ float4 frag(v2f i) : SV_Target {
     r0.x = ((r2.x * r2.x) + (r2.y * r2.y) + (r2.z * r2.z));
     r0.x = sqrt(r0.x);
     r0.x = (r0.x + 1.0);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.x = (r0.x * 2.0 + -1.0);
     r0.x = (r0.x * r0.x);
-    r1.x = ((r1.x * 0.0) + (r1.y * 0.0));
+    r1.x = ((r1.x * 23.14069175720215) + (r1.y * 2.665144205093384));
     {
         float _s0, _c0; sincos(r1.x, _s0, _c0);
         r1.x = _c0;
@@ -878,9 +878,9 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, _DistortionIntensity, 0.0);
     _smp = _DistortionTex.Sample(sampler__DistortionTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xy = float2(_smp.x, _smp.y);
-    r0.xy = float2((r0.x + 0.0), (r0.y + 0.0));
+    r0.xy = float2((r0.x + -0.75), (r0.y + -0.75));
     _smp = _UnderwaterMask.Sample(sampler__UnderwaterMask, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
-    r0.z = _smp.y;
+    r0.z = _smp.x;
     r0.xy = float2((r0.z * r0.x), (r0.z * r0.y));
     r0.xy = float2((r0.x * cb0[0].z + i.f_TEXCOORD1.x), (r0.y * cb0[0].z + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));
@@ -918,9 +918,9 @@ v2f vert(appdata v) {
     float4 cb0[1];
     cb0[0] = float4(_MainTex_TexelSize.x, _MainTex_TexelSize.y, 0.0, 0.0);
     o.f_SV_Position.xyzw = float4(v.a0.x, v.a0.y, v.a0.z, v.a0.w);
-    o.f_TEXCOORD1.zw = float2((-(cb0[0].x) * 0.0 + v.a1.x), (-(cb0[0].x) * 0.0 + v.a1.x));
+    o.f_TEXCOORD1.zw = float2((-(cb0[0].x) * 2.0 + v.a1.x), (-(cb0[0].y) * 2.0 + v.a1.y));
     o.f_TEXCOORD1.xy = float2(v.a1.x, v.a1.y);
-    o.f_TEXCOORD2.xy = float2((cb0[0].x * 0.0 + v.a1.x), (cb0[0].y * 0.0 + v.a1.y));
+    o.f_TEXCOORD2.xy = float2((cb0[0].x * 2.0 + v.a1.x), (cb0[0].y * 2.0 + v.a1.y));
     return o;
 }
 
@@ -933,20 +933,20 @@ float4 frag(v2f i) : SV_Target {
     _smp = _UnderwaterMask2.Sample(sampler__UnderwaterMask2, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.x = _smp.x;
     _smp = _UnderwaterMask2.Sample(sampler__UnderwaterMask2, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
-    r0.y = _smp.y;
+    r0.y = _smp.x;
     _smp = _UnderwaterMask2.Sample(sampler__UnderwaterMask2, float2(i.f_TEXCOORD2.x, i.f_TEXCOORD2.y));
-    r0.z = _smp.y;
-    r1.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
-    r0.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
+    r0.z = _smp.x;
+    r1.xyz = float3((r0.x * 255.0), (r0.y * 255.0), (r0.z * 255.0));
+    r0.xyz = float3((r0.x * 510.0), (r0.y * 510.0), (r0.z * 510.0));
     r0.xyz = float3(asfloat((((r0.x) >= (-(r0.x))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.y) >= (-(r0.y))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.z) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)));
-    r2.xyz = float3(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0));
-    r0.xyz = float3(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0));
+    r2.xyz = float3(((asuint(r0.x) != 0u) ? 0.5 : -0.5), ((asuint(r0.y) != 0u) ? 0.5 : -0.5), ((asuint(r0.z) != 0u) ? 0.5 : -0.5));
+    r0.xyz = float3(((asuint(r0.x) != 0u) ? 2.0 : -2.0), ((asuint(r0.y) != 0u) ? 2.0 : -2.0), ((asuint(r0.z) != 0u) ? 2.0 : -2.0));
     r1.xyz = float3((r1.x * r2.x), (r1.y * r2.y), (r1.z * r2.z));
     r1.xyz = float3(frac(r1.x), frac(r1.y), frac(r1.z));
     r0.xyz = float3((r0.x * r1.x), (r0.y * r1.y), (r0.z * r1.z));
-    r0.x = ((r0.x * 0.0) + (r0.y * 0.0) + (r0.z * 0.0));
+    r0.x = ((r0.x * 1.0) + (r0.y * 1.0) + (r0.z * 1.0));
     r0.x = asfloat((((r0.x) < (1.5)) ? 0xFFFFFFFFu : 0u));
-    o0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.x) != 0u) ? 0.0 : 0.0));
+    o0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 1.0), ((asuint(r0.x) != 0u) ? 0.0 : 1.0), ((asuint(r0.x) != 0u) ? 0.0 : 1.0), ((asuint(r0.x) != 0u) ? 0.0 : 1.0));
     return o0;
 }
 

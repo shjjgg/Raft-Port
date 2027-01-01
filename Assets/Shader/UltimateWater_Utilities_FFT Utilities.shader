@@ -121,7 +121,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _SecondTex.Sample(sampler__SecondTex, float2(i.f_TEXCOORD4.z, i.f_TEXCOORD4.w));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.w = (-(r1.y) + r2.y);
-    o0.zw = float2((r0.z * cb0[4].y), (r0.z * cb0[4].y));
+    o0.zw = float2((r0.z * cb0[4].y), (r0.w * cb0[4].y));
     return o0;
 }
 
@@ -196,7 +196,7 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
     o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
-    o.f_TEXCOORD0.xy = float2((v.a1.x * 0.0 + cb0[3].x), (v.a1.y * 0.0 + cb0[3].y));
+    o.f_TEXCOORD0.xy = float2((v.a1.x * 0.5 + cb0[3].x), (v.a1.y * 0.5 + cb0[3].y));
     o.f_TEXCOORD0.zw = float2(0.0, 0.0);
     return o;
 }
@@ -214,7 +214,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[5] = float4(0.0, 0.0, _HorizontalDisplacementScale, 0.0);
     _smp = _DisplacementTex.Sample(sampler__DisplacementTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    o0.xz = float2((r0.x * cb0[5].z), (r0.x * cb0[5].z));
+    o0.xz = float2((r0.x * cb0[5].z), (r0.y * cb0[5].z));
     _smp = _HeightTex.Sample(sampler__HeightTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     o0.y = r0.x;
@@ -293,7 +293,7 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
     o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
-    o.f_TEXCOORD0.xy = float2((v.a1.x * 0.0 + cb0[3].x), (v.a1.y * 0.0 + cb0[3].y));
+    o.f_TEXCOORD0.xy = float2((v.a1.x * 0.5 + cb0[3].x), (v.a1.y * 0.5 + cb0[3].y));
     o.f_TEXCOORD0.zw = float2(0.0, 0.0);
     return o;
 }
@@ -311,7 +311,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[5] = float4(0.0, 0.0, _HorizontalDisplacementScale, 0.0);
     _smp = _DisplacementTex.Sample(sampler__DisplacementTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    o0.xz = float2((r0.x * cb0[5].z), (r0.x * cb0[5].z));
+    o0.xz = float2((r0.x * cb0[5].z), (r0.y * cb0[5].z));
     _smp = _HeightTex.Sample(sampler__HeightTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     o0.y = r0.x;
@@ -387,7 +387,7 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
     o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
-    o.f_TEXCOORD1.xyzw = float4((v.a1.x * 0.0 + cb0[3].x), (v.a1.y * 0.0 + cb0[3].y), (v.a1.x * 0.0 + cb0[3].z), (v.a1.y * 0.0 + cb0[3].w));
+    o.f_TEXCOORD1.xyzw = float4((v.a1.x * 0.5 + cb0[3].x), (v.a1.y * 0.5 + cb0[3].y), (v.a1.x * 0.5 + cb0[3].z), (v.a1.y * 0.5 + cb0[3].w));
     return o;
 }
 
@@ -400,7 +400,7 @@ float4 frag(v2f i) : SV_Target {
     o0.xy = float2(r0.x, r0.y);
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    o0.zw = float2(r0.x, r0.x);
+    o0.zw = float2(r0.x, r0.y);
     return o0;
 }
 
@@ -446,16 +446,16 @@ v2f vert(appdata v) {
     cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[3] = float4(_Offset.x, _Offset.y, _Offset.z, _Offset.w);
     o.f_SV_Position.xyzw = float4(v.a0.x, v.a0.y, v.a0.z, v.a0.w);
-    r0.xy = float2((v.a1.x * 0.0 + 0.0), (v.a1.y * 0.0 + 0.0));
-    o.f_TEXCOORD1.xy = float2((r0.x * 0.0 + cb0[3].x), (r0.y * 0.0 + cb0[3].y));
-    r0.xy = float2((v.a2.x * 0.0 + 0.0), (v.a2.y * 0.0 + 0.0));
-    o.f_TEXCOORD1.zw = float2((r0.x * 0.0 + cb0[3].x), (r0.x * 0.0 + cb0[3].x));
-    r0.xy = float2((v.a2.z * 0.0 + 0.0), (v.a2.w * 0.0 + 0.0));
-    o.f_TEXCOORD3.xy = float2((r0.x * 0.0 + cb0[3].x), (r0.y * 0.0 + cb0[3].y));
-    r0.xy = float2((v.a3.x * 0.0 + 0.0), (v.a3.y * 0.0 + 0.0));
-    o.f_TEXCOORD3.zw = float2((r0.x * 0.0 + cb0[3].x), (r0.x * 0.0 + cb0[3].x));
-    r0.xy = float2((v.a3.z * 0.0 + 0.0), (v.a3.w * 0.0 + 0.0));
-    o.f_TEXCOORD4.xy = float2((r0.x * 0.0 + cb0[3].x), (r0.y * 0.0 + cb0[3].y));
+    r0.xy = float2((v.a1.x * 1.0 + 0.0), (v.a1.y * -1.0 + 1.0));
+    o.f_TEXCOORD1.xy = float2((r0.x * 0.5 + cb0[3].x), (r0.y * 0.5 + cb0[3].y));
+    r0.xy = float2((v.a2.x * 1.0 + 0.0), (v.a2.y * -1.0 + 1.0));
+    o.f_TEXCOORD1.zw = float2((r0.x * 0.5 + cb0[3].x), (r0.y * 0.5 + cb0[3].y));
+    r0.xy = float2((v.a2.z * 1.0 + 0.0), (v.a2.w * -1.0 + 1.0));
+    o.f_TEXCOORD3.xy = float2((r0.x * 0.5 + cb0[3].x), (r0.y * 0.5 + cb0[3].y));
+    r0.xy = float2((v.a3.x * 1.0 + 0.0), (v.a3.y * -1.0 + 1.0));
+    o.f_TEXCOORD3.zw = float2((r0.x * 0.5 + cb0[3].x), (r0.y * 0.5 + cb0[3].y));
+    r0.xy = float2((v.a3.z * 1.0 + 0.0), (v.a3.w * -1.0 + 1.0));
+    o.f_TEXCOORD4.xy = float2((r0.x * 0.5 + cb0[3].x), (r0.y * 0.5 + cb0[3].y));
     return o;
 }
 
@@ -481,15 +481,15 @@ float4 frag(v2f i) : SV_Target {
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _DisplacementTex.Sample(sampler__DisplacementTex, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r0.xz = float2((r1.x + -(r2.x)), (r1.x + -(r2.x)));
-    r0.xy = float2((r0.x * cb0[4].z + 0.0), (r0.y * cb0[4].z + 0.0));
+    r0.xz = float2((r1.x + -(r2.x)), (r1.y + -(r2.y)));
+    r0.xy = float2((r0.x * cb0[4].z + 1.0), (r0.y * cb0[4].z + 1.0));
     r0.z = (r0.z * cb0[4].z);
     r0.z = (r0.z * r0.z);
     r0.x = (r0.x * r0.y + -(r0.z));
     o0.w = -(r0.x);
     _smp = _DisplacementTex.Sample(sampler__DisplacementTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    o0.xz = float2((r0.x * cb0[5].z), (r0.x * cb0[5].z));
+    o0.xz = float2((r0.x * cb0[5].z), (r0.y * cb0[5].z));
     _smp = _HeightTex.Sample(sampler__HeightTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     o0.y = r0.x;
@@ -530,15 +530,15 @@ v2f vert(appdata v) {
     cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[5] = float4(0.0, 0.0, 0.0, _WorldToPixelSpace);
-    r0.xy = float2((v.a0.x * 0.0), (v.a0.z * 0.0));
-    r0.zw = float2((v.a0.x * 0.0 + 0.0), (v.a0.x * 0.0 + 0.0));
+    r0.xy = float2((v.a0.x * 1.5), (v.a0.z * 1.5));
+    r0.zw = float2((v.a0.x * 0.75 + 0.5), (v.a0.z * 0.75 + 0.5));
     _smp = _MainTex.SampleLevel(sampler__MainTex, float2(r0.z, r0.w), 0.0);
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xy = float2((r1.x * cb0[5].w + r0.x), (r1.z * cb0[5].w + r0.y));
     o.f_TEXCOORD0.x = r1.y;
     o.f_SV_Position.y = -(r0.y);
     o.f_SV_Position.x = r0.x;
-    o.f_SV_Position.zw = float2(0.0, 0.0);
+    o.f_SV_Position.zw = float2(0.5, 1.0);
     return o;
 }
 

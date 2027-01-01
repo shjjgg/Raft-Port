@@ -99,7 +99,7 @@ float4 frag(v2f i) : SV_Target {
         r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
         r0.x = (r0.z * r1.x);
         o0.x = (r0.x / r1.y);
-        o0.yz = float2(r0.z, r0.z);
+        o0.yz = float2(r0.z, r0.w);
         o0.w = 1.0;
         return o0;
     } else {

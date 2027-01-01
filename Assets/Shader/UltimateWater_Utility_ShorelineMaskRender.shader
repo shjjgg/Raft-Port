@@ -242,9 +242,9 @@ float4 frag(v2f i) : SV_Target {
     float4 _smp;
     float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
     float4 r0 = 0.0;
-    r0.xyzw = float4((i.f_TEXCOORD0.x * 0.0), (i.f_TEXCOORD0.x * 0.0), (i.f_TEXCOORD0.x * 0.0), (i.f_TEXCOORD0.x * 0.0));
-    r0.xyzw = float4(min(r0.x, 0.0), min(r0.y, 0.0), min(r0.z, 0.0), min(r0.w, 0.0));
-    o0.xyzw = float4((-(r0.x) + 0.0), (-(r0.y) + 0.0), (-(r0.z) + 0.0), (-(r0.w) + 0.0));
+    r0.xyzw = float4((i.f_TEXCOORD0.x * 0.5), (i.f_TEXCOORD0.x * 1.0), (i.f_TEXCOORD0.x * 0.10000000149011612), (i.f_TEXCOORD0.x * 0.03999999910593033));
+    r0.xyzw = float4(min(r0.x, 1.0), min(r0.y, 1.0), min(r0.z, 1.0), min(r0.w, 1.0));
+    o0.xyzw = float4((-(r0.x) + 1.0), (-(r0.y) + 1.0), (-(r0.z) + 1.0), (-(r0.w) + 1.0));
     return o0;
 }
 

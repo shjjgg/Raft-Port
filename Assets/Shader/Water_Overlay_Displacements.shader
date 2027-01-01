@@ -103,7 +103,7 @@ fragout frag(v2f i) {
     cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[3] = float4(_Amplitude, _Spread, _Multiplier, _Fadeout);
     cb0[4] = float4(_FadePower, 0.0, 0.0, 0.0);
-    r0.xy = float2((i.f_TEXCOORD0.x + 0.0), (i.f_TEXCOORD0.y + 0.0));
+    r0.xy = float2((i.f_TEXCOORD0.x + -0.5), (i.f_TEXCOORD0.y + -0.5));
     r0.x = ((r0.x * r0.x) + (r0.y * r0.y));
     r0.x = sqrt(r0.x);
     r0.x = (r0.x + r0.x);

@@ -105,15 +105,15 @@ v2f vert(appdata v) {
     r1.xyz = float3((-(r0.x) + cb1[4].x), (-(r0.y) + cb1[4].y), (-(r0.z) + cb1[4].z));
     r1.x = ((r1.x * r1.x) + (r1.y * r1.y) + (r1.z * r1.z));
     r1.x = sqrt(r1.x);
-    r1.xyz = float3((r1.x * cb0[8].x + 0.0), (r1.x * cb0[8].y + 0.0), (r1.x * cb0[8].z + 0.0));
+    r1.xyz = float3((r1.x * cb0[8].x + -1.0), (r1.x * cb0[8].y + -1.0), (r1.x * cb0[8].z + -1.0));
     r1.xyz = float3(saturate((r1.x * cb0[6].x)), saturate((r1.y * cb0[6].x)), saturate((r1.z * cb0[6].x)));
-    r1.xyz = float3((-(r1.x) + 0.0), (-(r1.y) + 0.0), (-(r1.z) + 0.0));
+    r1.xyz = float3((-(r1.x) + 1.0), (-(r1.y) + 1.0), (-(r1.z) + 1.0));
     r2.xyzw = float4((r0.x + cb0[11].x), (r0.z + cb0[11].z), (r0.x + cb0[11].x), (r0.z + cb0[11].z));
     r3.xyzw = float4((r2.z * cb0[8].x), (r2.w * cb0[8].x), (r2.z * cb0[8].y), (r2.w * cb0[8].y));
     r2.xyzw = float4((r2.x * cb0[8].z), (r2.y * cb0[8].z), (r2.z * cb0[8].w), (r2.w * cb0[8].w));
-    r4.xyz = float3((0.0 / r1.x), (0.0 / r1.y), (0.0 / r1.z));
-    r4.xyz = float3((r4.x + 0.0), (r4.y + 0.0), (r4.z + 0.0));
-    r5.xyz = float3(asfloat((((r1.x) >= (0.0)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.y) >= (0.0)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.z) >= (0.0)) ? 0xFFFFFFFFu : 0u)));
+    r4.xyz = float3((1.0 / r1.x), (1.0 / r1.y), (1.0 / r1.z));
+    r4.xyz = float3((r4.x + -1.0), (r4.y + -1.0), (r4.z + -1.0));
+    r5.xyz = float3(asfloat((((r1.x) >= (0.05000000074505806)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.y) >= (0.05000000074505806)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.z) >= (0.05000000074505806)) ? 0xFFFFFFFFu : 0u)));
     if (asuint(r5.x) != 0u) {
         _smp = _GlobalDisplacementMap.SampleLevel(sampler__GlobalDisplacementMap, float2(r3.x, r3.y), r4.x);
         r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
@@ -139,12 +139,12 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb3[17].x * r0.x + r1.x), (cb3[17].y * r0.x + r1.y), (cb3[17].z * r0.x + r1.z), (cb3[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb3[19].x * r0.z + r1.x), (cb3[19].y * r0.z + r1.y), (cb3[19].z * r0.z + r1.z), (cb3[19].w * r0.z + r1.w));
     r1.xyzw = float4((cb3[20].x * r0.w + r1.x), (cb3[20].y * r0.w + r1.y), (cb3[20].z * r0.w + r1.z), (cb3[20].w * r0.w + r1.w));
-    r2.xz = float2((r1.x * 0.0), (r1.x * 0.0));
+    r2.xz = float2((r1.x * 0.5), (r1.w * 0.5));
     r0.w = (r1.y * cb1[5].x);
     r2.w = (r0.w * 0.5);
     o.f_TEXCOORD0.xy = float2((r2.z + r2.x), (r2.z + r2.w));
     o.f_SV_Position.xyzw = float4(r1.x, r1.y, r1.z, r1.w);
-    o.f_TEXCOORD0.zw = float2(r1.z, r1.z);
+    o.f_TEXCOORD0.zw = float2(r1.z, r1.w);
     o.f_TEXCOORD1.xyz = float3(r0.x, r0.y, r0.z);
     return o;
 }
@@ -211,7 +211,7 @@ float4 frag(v2f i) : SV_Target {
     r3.x = r0.y;
     r3.y = r1.y;
     r3.z = r2.y;
-    r0.x = ((r3.x * 0.0) + (r3.y * 0.0) + (r3.z * 0.0) + (r3.w * 0.0));
+    r0.x = ((r3.x * 1.0) + (r3.y * 1.0) + (r3.z * 1.0) + (r3.w * 1.0));
     r0.x = (r0.x + cb0[11].y);
     r0.x = (r0.x + 0.03999999910593033);
     r0.x = asfloat((((r0.x) >= (i.f_TEXCOORD1.y)) ? 0xFFFFFFFFu : 0u));
@@ -323,15 +323,15 @@ v2f vert(appdata v) {
     r1.xyz = float3((-(r0.x) + cb1[4].x), (-(r0.y) + cb1[4].y), (-(r0.z) + cb1[4].z));
     r1.x = ((r1.x * r1.x) + (r1.y * r1.y) + (r1.z * r1.z));
     r1.x = sqrt(r1.x);
-    r1.xyz = float3((r1.x * cb0[8].x + 0.0), (r1.x * cb0[8].y + 0.0), (r1.x * cb0[8].z + 0.0));
+    r1.xyz = float3((r1.x * cb0[8].x + -1.0), (r1.x * cb0[8].y + -1.0), (r1.x * cb0[8].z + -1.0));
     r1.xyz = float3(saturate((r1.x * cb0[6].x)), saturate((r1.y * cb0[6].x)), saturate((r1.z * cb0[6].x)));
-    r1.xyz = float3((-(r1.x) + 0.0), (-(r1.y) + 0.0), (-(r1.z) + 0.0));
+    r1.xyz = float3((-(r1.x) + 1.0), (-(r1.y) + 1.0), (-(r1.z) + 1.0));
     r2.xyzw = float4((r0.x + cb0[11].x), (r0.z + cb0[11].z), (r0.x + cb0[11].x), (r0.z + cb0[11].z));
     r3.xyzw = float4((r2.z * cb0[8].x), (r2.w * cb0[8].x), (r2.z * cb0[8].y), (r2.w * cb0[8].y));
     r2.xyzw = float4((r2.x * cb0[8].z), (r2.y * cb0[8].z), (r2.z * cb0[8].w), (r2.w * cb0[8].w));
-    r4.xyz = float3((0.0 / r1.x), (0.0 / r1.y), (0.0 / r1.z));
-    r4.xyz = float3((r4.x + 0.0), (r4.y + 0.0), (r4.z + 0.0));
-    r5.xyz = float3(asfloat((((r1.x) >= (0.0)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.y) >= (0.0)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.z) >= (0.0)) ? 0xFFFFFFFFu : 0u)));
+    r4.xyz = float3((1.0 / r1.x), (1.0 / r1.y), (1.0 / r1.z));
+    r4.xyz = float3((r4.x + -1.0), (r4.y + -1.0), (r4.z + -1.0));
+    r5.xyz = float3(asfloat((((r1.x) >= (0.05000000074505806)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.y) >= (0.05000000074505806)) ? 0xFFFFFFFFu : 0u)), asfloat((((r1.z) >= (0.05000000074505806)) ? 0xFFFFFFFFu : 0u)));
     if (asuint(r5.x) != 0u) {
         _smp = _GlobalDisplacementMap.SampleLevel(sampler__GlobalDisplacementMap, float2(r3.x, r3.y), r4.x);
         r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
@@ -357,12 +357,12 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb3[17].x * r0.x + r1.x), (cb3[17].y * r0.x + r1.y), (cb3[17].z * r0.x + r1.z), (cb3[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb3[19].x * r0.z + r1.x), (cb3[19].y * r0.z + r1.y), (cb3[19].z * r0.z + r1.z), (cb3[19].w * r0.z + r1.w));
     r0.xyzw = float4((cb3[20].x * r0.w + r1.x), (cb3[20].y * r0.w + r1.y), (cb3[20].z * r0.w + r1.z), (cb3[20].w * r0.w + r1.w));
-    r1.xz = float2((r0.x * 0.0), (r0.x * 0.0));
+    r1.xz = float2((r0.x * 0.5), (r0.w * 0.5));
     r1.y = (r0.y * cb1[5].x);
     r1.w = (r1.y * 0.5);
     o.f_TEXCOORD0.xy = float2((r1.z + r1.x), (r1.z + r1.w));
     o.f_SV_Position.xyzw = float4(r0.x, r0.y, r0.z, r0.w);
-    o.f_TEXCOORD0.zw = float2(r0.z, r0.z);
+    o.f_TEXCOORD0.zw = float2(r0.z, r0.w);
     return o;
 }
 

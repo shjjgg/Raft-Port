@@ -75,7 +75,7 @@ float4 frag(v2f i) : SV_Target {
     float4 _smp;
     float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
     float4 r0 = 0.0;
-    r0.xy = float2((i.f_TEXCOORD0.x + 0.0), (i.f_TEXCOORD0.y + 0.0));
+    r0.xy = float2((i.f_TEXCOORD0.x + -0.5), (i.f_TEXCOORD0.y + -0.5));
     r0.x = ((r0.x * r0.x) + (r0.y * r0.y));
     r0.x = sqrt(r0.x);
     r0.x = (r0.x + r0.x);

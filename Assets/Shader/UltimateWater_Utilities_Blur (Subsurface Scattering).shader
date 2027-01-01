@@ -92,16 +92,16 @@ float4 frag(v2f i) : SV_Target {
         r1.xy = float2((cb0[2].x * icb[(int)(r0.w)].x), (cb0[2].x * icb[(int)(r0.w)].y));
         r1.x = ((r1.x * r1.x) + (r1.y * r1.y));
         r1.x = sqrt(r1.x);
-        r1.yz = float2((icb[(int)(r0.w)].x * cb0[2].x + i.f_TEXCOORD0.x), (icb[(int)(r0.w)].x * cb0[2].x + i.f_TEXCOORD0.x));
+        r1.yz = float2((icb[(int)(r0.w)].x * cb0[2].x + i.f_TEXCOORD0.x), (icb[(int)(r0.w)].y * cb0[2].x + i.f_TEXCOORD0.y));
         _smp = _MainTex.Sample(sampler__MainTex, float2(r1.y, r1.z));
         r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
         r1.xyz = float3((r1.x * cb0[3].x), (r1.x * cb0[3].y), (r1.x * cb0[3].z));
-        r1.xyz = float3((r1.x * 0.0), (r1.y * 0.0), (r1.z * 0.0));
+        r1.xyz = float3((r1.x * 1.4426950216293335), (r1.y * 1.4426950216293335), (r1.z * 1.4426950216293335));
         r1.xyz = float3(exp2(r1.x), exp2(r1.y), exp2(r1.z));
         r0.xyz = float3((r2.x * r1.x + r0.x), (r2.y * r1.y + r0.y), (r2.z * r1.z + r0.z));
         r0.w = asfloat((asuint(r0.w) + asuint(1.401298464324817e-45)));
     }
-    o0.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
+    o0.xyz = float3((r0.x * 0.02500000037252903), (r0.y * 0.02500000037252903), (r0.z * 0.02500000037252903));
     o0.w = 1.0;
     return o0;
 }
@@ -169,7 +169,7 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
     o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
-    o.f_TEXCOORD1.xyzw = float4((v.a1.x * 0.0 + 0.0), (v.a1.y * 0.0 + 0.0), (v.a1.x * 0.0 + 0.0), (v.a1.y * 0.0 + 0.0));
+    o.f_TEXCOORD1.xyzw = float4((v.a1.x * 1.0 + 0.0), (v.a1.y * 1.0 + 0.0), (v.a1.x * 2.0 + -1.0), (v.a1.y * 2.0 + -1.0));
     return o;
 }
 
@@ -184,18 +184,18 @@ float4 frag(v2f i) : SV_Target {
     cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[4] = float4(_ScatteringParams.x, _ScatteringParams.y, 0.0, 0.0);
-    _smp = _MainTex.Sample(sampler__MainTex, float2(0.0, 0.0));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(0.6000000238418579, 0.6000000238418579));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r0.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
-    _smp = _MainTex.Sample(sampler__MainTex, float2(0.0, 0.0));
+    r0.xyz = float3((r0.x * 0.20000000298023224), (r0.y * 0.20000000298023224), (r0.z * 0.20000000298023224));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(0.4000000059604645, 0.4000000059604645));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r0.xyz = float3((r1.x * 0.0 + r0.x), (r1.y * 0.0 + r0.y), (r1.z * 0.0 + r0.z));
-    _smp = _MainTex.Sample(sampler__MainTex, float2(0.0, 0.0));
+    r0.xyz = float3((r1.x * 0.20000000298023224 + r0.x), (r1.y * 0.20000000298023224 + r0.y), (r1.z * 0.20000000298023224 + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(0.4000000059604645, 0.6000000238418579));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r0.xyz = float3((r1.x * 0.0 + r0.x), (r1.y * 0.0 + r0.y), (r1.z * 0.0 + r0.z));
-    _smp = _MainTex.Sample(sampler__MainTex, float2(0.0, 0.0));
+    r0.xyz = float3((r1.x * 0.20000000298023224 + r0.x), (r1.y * 0.20000000298023224 + r0.y), (r1.z * 0.20000000298023224 + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(0.6000000238418579, 0.4000000059604645));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r0.xyz = float3((r1.x * 0.0 + r0.x), (r1.y * 0.0 + r0.y), (r1.z * 0.0 + r0.z));
+    r0.xyz = float3((r1.x * 0.20000000298023224 + r0.x), (r1.y * 0.20000000298023224 + r0.y), (r1.z * 0.20000000298023224 + r0.z));
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyz = float3((r0.x + -(r1.x)), (r0.y + -(r1.y)), (r0.z + -(r1.z)));

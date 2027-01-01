@@ -118,7 +118,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _NormalMap.Sample(sampler__NormalMap, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r1.x = (r1.w * r1.x);
-    r0.yz = float2((r1.x * 0.0 + 0.0), (r1.x * 0.0 + 0.0));
+    r0.yz = float2((r1.x * 2.0 + -1.0), (r1.y * 2.0 + -1.0));
     r0.xy = float2((r0.x * r0.y), (r0.x * r0.z));
     r0.xy = float2((r0.x * cb0[2].x + i.f_TEXCOORD1.x), (r0.y * cb0[2].x + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));

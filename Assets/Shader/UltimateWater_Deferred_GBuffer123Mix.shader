@@ -45,7 +45,7 @@ SamplerState sampler__CameraGBufferTextureOriginal3;
 v2f vert(appdata v) {
     float4 _smp;
     v2f o = (v2f)0;
-    o.f_SV_Position.xyzw = float4((v.a0.x * 0.0), (v.a0.y * 0.0), (v.a0.z * 0.0), (v.a0.w * 0.0));
+    o.f_SV_Position.xyzw = float4((v.a0.x * 1.0), (v.a0.y * -1.0), (v.a0.z * 1.0), (v.a0.w * 1.0));
     o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
     o.f_TEXCOORD0.zw = float2(0.0, 0.0);
     return o;
@@ -68,11 +68,11 @@ fragout frag(v2f i) {
     _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = (cb0[7].z * r0.x + cb0[7].w);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     _smp = _CameraDepthTexture.SampleLevel(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.y = (cb0[7].z * r1.x + cb0[7].w);
-    r0.y = (0.0 / r0.y);
+    r0.y = (1.0 / r0.y);
     r0.x = (-(r0.y) + r0.x);
     r0.x = saturate((r0.x * 5.0));
     o.s0.w = r0.x;

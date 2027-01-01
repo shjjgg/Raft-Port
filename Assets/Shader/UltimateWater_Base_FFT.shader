@@ -86,7 +86,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_ButterflyPass, 0.0, 0.0, 0.0);
-    r0.xw = float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.x);
+    r0.xw = float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y);
     r0.y = cb0[2].x;
     _smp = _ButterflyTex.Sample(sampler__ButterflyTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.y, _smp.x, _smp.z, _smp.w);
@@ -97,10 +97,10 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.y, _smp.x, _smp.z, _smp.w);
     r0.xy = float2((r1.z * r2.y + r0.x), (r1.w * r2.y + r0.y));
-    r2.yz = float2(0.0, 0.0);
-    r0.zw = float2((r1.w * r2.x), (r1.w * r2.x));
+    r2.yz = float2(1.0, -1.0);
+    r0.zw = float2((r1.w * r2.x), (r1.z * r2.y));
     o0.xy = float2((r0.z * r2.z + r0.x), (r0.w * r2.x + r0.y));
-    o0.zw = float2(0.0, 0.0);
+    o0.zw = float2(0.0, 1.0);
     return o0;
 }
 
@@ -183,7 +183,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_ButterflyPass, 0.0, 0.0, 0.0);
-    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.y);
+    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.x);
     r0.y = cb0[2].x;
     _smp = _ButterflyTex.Sample(sampler__ButterflyTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
@@ -194,10 +194,10 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.y, _smp.x, _smp.z, _smp.w);
     r0.xy = float2((r1.z * r2.y + r0.x), (r1.w * r2.y + r0.y));
-    r2.yz = float2(0.0, 0.0);
-    r0.zw = float2((r1.w * r2.x), (r1.w * r2.x));
+    r2.yz = float2(1.0, -1.0);
+    r0.zw = float2((r1.w * r2.x), (r1.z * r2.y));
     o0.xy = float2((r0.z * r2.z + r0.x), (r0.w * r2.x + r0.y));
-    o0.zw = float2(0.0, 0.0);
+    o0.zw = float2(0.0, 1.0);
     return o0;
 }
 
@@ -279,7 +279,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_ButterflyPass, 0.0, 0.0, 0.0);
-    r0.xw = float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.x);
+    r0.xw = float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y);
     r0.y = cb0[2].x;
     _smp = _ButterflyTex.Sample(sampler__ButterflyTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.y, _smp.x, _smp.z, _smp.w);
@@ -290,7 +290,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyzw = float4((r1.z * r2.x + r0.x), (r1.w * r2.x + r0.y), (r1.z * r2.z + r0.z), (r1.w * r2.z + r0.w));
-    r1.xyzw = float4((r1.w * 0.0), (r1.z * 0.0), (r1.w * 0.0), (r1.z * 0.0));
+    r1.xyzw = float4((r1.w * -1.0), (r1.z * 1.0), (r1.w * -1.0), (r1.z * 1.0));
     o0.xyzw = float4((r1.x * r2.y + r0.x), (r1.y * r2.y + r0.y), (r1.z * r2.w + r0.z), (r1.w * r2.w + r0.w));
     return o0;
 }
@@ -373,7 +373,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_ButterflyPass, 0.0, 0.0, 0.0);
-    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.y);
+    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.x);
     r0.y = cb0[2].x;
     _smp = _ButterflyTex.Sample(sampler__ButterflyTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
@@ -384,7 +384,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyzw = float4((r1.z * r2.x + r0.x), (r1.w * r2.x + r0.y), (r1.z * r2.z + r0.z), (r1.w * r2.z + r0.w));
-    r1.xyzw = float4((r1.w * 0.0), (r1.z * 0.0), (r1.w * 0.0), (r1.z * 0.0));
+    r1.xyzw = float4((r1.w * -1.0), (r1.z * 1.0), (r1.w * -1.0), (r1.z * 1.0));
     o0.xyzw = float4((r1.x * r2.y + r0.x), (r1.y * r2.y + r0.y), (r1.z * r2.w + r0.z), (r1.w * r2.w + r0.w));
     return o0;
 }
@@ -468,7 +468,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_ButterflyPass, 0.0, 0.0, 0.0);
-    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.y);
+    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.x);
     r0.y = cb0[2].x;
     _smp = _ButterflyTex.Sample(sampler__ButterflyTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
@@ -479,10 +479,10 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.y, _smp.x, _smp.z, _smp.w);
     r0.xy = float2((r1.z * r2.y + r0.x), (r1.w * r2.y + r0.y));
-    r2.yz = float2(0.0, 0.0);
-    r0.zw = float2((r1.w * r2.x), (r1.w * r2.x));
+    r2.yz = float2(1.0, -1.0);
+    r0.zw = float2((r1.w * r2.x), (r1.z * r2.y));
     o0.xy = float2((r0.z * r2.z + r0.x), (r0.w * r2.x + r0.y));
-    o0.zw = float2(0.0, 0.0);
+    o0.zw = float2(0.0, 1.0);
     return o0;
 }
 
@@ -565,7 +565,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_ButterflyPass, 0.0, 0.0, 0.0);
-    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.y);
+    r0.xz = float2(i.f_TEXCOORD0.y, i.f_TEXCOORD0.x);
     r0.y = cb0[2].x;
     _smp = _ButterflyTex.Sample(sampler__ButterflyTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);

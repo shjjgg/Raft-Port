@@ -122,7 +122,7 @@ v2f vert(appdata v) {
     r0.z = (cb2[12].z * r1.w + r0.z);
     o.f_TEXCOORD3.z = -(r0.z);
     r0.y = (r0.y * cb0[5].x);
-    r1.xzw = float3((r0.x * 0.0), (r0.x * 0.0), (r0.w * 0.0));
+    r1.xzw = float3((r0.x * 0.5), (r0.w * 0.5), (r0.y * 0.5));
     o.f_TEXCOORD3.w = r0.w;
     o.f_TEXCOORD3.xy = float2((r1.z + r1.x), (r1.z + r1.w));
     return o;
@@ -171,14 +171,14 @@ float4 frag(v2f i) : SV_Target {
     r0.y = exp2(r0.y);
     r0.y = max(r0.y, cb0[5].z);
     r0.y = min(r0.y, 1.0);
-    r0.zw = float2((i.f_TEXCOORD3.x / i.f_TEXCOORD3.w), (i.f_TEXCOORD3.x / i.f_TEXCOORD3.w));
+    r0.zw = float2((i.f_TEXCOORD3.x / i.f_TEXCOORD3.w), (i.f_TEXCOORD3.y / i.f_TEXCOORD3.w));
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(r0.z, r0.w));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.z = (cb1[7].z * r1.x + cb1[7].w);
-    r0.z = (0.0 / r0.z);
+    r0.z = (1.0 / r0.z);
     r0.z = (r0.z + -(cb1[5].y));
     r0.w = (i.f_TEXCOORD3.z + -(cb1[5].y));
-    r0.zw = float2(max(r0.z, 0.0), max(r0.z, 0.0));
+    r0.zw = float2(max(r0.z, 0.0), max(r0.w, 0.0));
     r0.z = (-(r0.w) + r0.z);
     r0.z = saturate((r0.z / cb0[5].x));
     r1.xy = float2((i.f_TEXCOORD0.x * cb0[3].x + cb0[3].z), (i.f_TEXCOORD0.y * cb0[3].y + cb0[3].w));
@@ -301,7 +301,7 @@ v2f vert(appdata v) {
     o.f_TEXCOORD3.z = -(r1.x);
     r1.x = (r2.y * cb1[5].x);
     r1.w = (r1.x * 0.5);
-    r1.xz = float2((r2.x * 0.0), (r2.x * 0.0));
+    r1.xz = float2((r2.x * 0.5), (r2.w * 0.5));
     o.f_TEXCOORD3.w = r2.w;
     o.f_TEXCOORD3.xy = float2((r1.z + r1.x), (r1.z + r1.w));
     r1.xyz = float3((r0.y * cb0[3].x), (r0.y * cb0[3].y), (r0.y * cb0[3].z));

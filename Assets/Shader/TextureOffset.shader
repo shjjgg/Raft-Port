@@ -240,14 +240,14 @@ float4 frag(v2f i) : SV_Target {
         r3.xyz = float3((r3.x + cb4[4].x), (r3.y + cb4[4].y), (r3.z + cb4[4].z));
         r3.xyz = float3(((asuint(r1.w) != 0u) ? r3.x : i.f_TEXCOORD2.x), ((asuint(r1.w) != 0u) ? r3.y : i.f_TEXCOORD2.y), ((asuint(r1.w) != 0u) ? r3.z : i.f_TEXCOORD2.z));
         r3.xyz = float3((r3.x + -(cb4[6].x)), (r3.y + -(cb4[6].y)), (r3.z + -(cb4[6].z)));
-        r3.yzw = float3((r3.x * cb4[5].x), (r3.x * cb4[5].x), (r3.y * cb4[5].y));
+        r3.yzw = float3((r3.x * cb4[5].x), (r3.y * cb4[5].y), (r3.z * cb4[5].z));
         r1.w = (r3.y * 0.25 + 0.75);
         r2.w = (cb4[0].z * 0.5 + 0.75);
         r3.x = max(r1.w, r2.w);
         _smp = unity_ProbeVolumeSH.Sample(sampler_unity_ProbeVolumeSH, float3(r3.x, r3.z, r3.w));
         r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     } else {
-        r3.xyzw = float4(0.0, 0.0, 0.0, 0.0);
+        r3.xyzw = float4(1.0, 1.0, 1.0, 1.0);
     }
     r1.w = saturate(((r3.x * cb2[46].x) + (r3.y * cb2[46].y) + (r3.z * cb2[46].z) + (r3.w * cb2[46].w)));
     r2.w = (-(cb0[5].x) + 1.0);
@@ -318,7 +318,7 @@ float4 frag(v2f i) : SV_Target {
     r1.w = ((i.f_TEXCOORD1.x * i.f_TEXCOORD1.x) + (i.f_TEXCOORD1.y * i.f_TEXCOORD1.y) + (i.f_TEXCOORD1.z * i.f_TEXCOORD1.z));
     r1.w = rsqrt(r1.w);
     r3.xyz = float3((r1.w * i.f_TEXCOORD1.x), (r1.w * i.f_TEXCOORD1.y), (r1.w * i.f_TEXCOORD1.z));
-    r5.xyz = float3((r2.x * 0.0), (r2.y * 0.0), (r2.z * 0.0));
+    r5.xyz = float3((r2.x * 0.9599999785423279), (r2.y * 0.9599999785423279), (r2.z * 0.9599999785423279));
     r0.xyz = float3((r0.x * r0.w + cb2[0].x), (r0.y * r0.w + cb2[0].y), (r0.z * r0.w + cb2[0].z));
     r0.w = ((r0.x * r0.x) + (r0.y * r0.y) + (r0.z * r0.z));
     r0.w = max(r0.w, 0.0010000000474974513);
@@ -359,10 +359,10 @@ float4 frag(v2f i) : SV_Target {
     r1.y = (r1.w / r1.y);
     r0.w = (r0.w * r1.y);
     r0.w = (r0.w * 3.1415927410125732);
-    r0.yw = float2((r1.x * r0.y), (r1.x * r0.y));
+    r0.yw = float2((r1.x * r0.y), (r1.x * r0.w));
     r0.w = max(r0.w, 0.0);
     r0.z = (r0.z * r0.z + 1.0);
-    r0.z = (0.0 / r0.z);
+    r0.z = (1.0 / r0.z);
     r1.x = saturate((cb0[5].x + 0.04000002145767212));
     r3.xyz = float3((r0.y * r4.x), (r0.y * r4.y), (r0.y * r4.z));
     r4.xyz = float3((r4.x * r0.w), (r4.y * r0.w), (r4.z * r0.w));
@@ -371,8 +371,8 @@ float4 frag(v2f i) : SV_Target {
     r0.y = (r0.y * r0.y);
     r0.x = (r0.x * r0.y);
     r0.x = (r0.x * 0.9599999785423279 + 0.03999999910593033);
-    r0.xyw = float3((r0.x * r4.x), (r0.x * r4.y), (r0.x * r4.x));
-    r0.xyw = float3((r5.x * r3.x + r0.x), (r5.y * r3.y + r0.y), (r5.x * r3.x + r0.x));
+    r0.xyw = float3((r0.x * r4.x), (r0.x * r4.y), (r0.x * r4.z));
+    r0.xyw = float3((r5.x * r3.x + r0.x), (r5.y * r3.y + r0.y), (r5.z * r3.z + r0.w));
     r3.xyz = float3((r6.x * r0.z), (r6.y * r0.z), (r6.z * r0.z));
     r0.z = (r1.x + -0.03999999910593033);
     r0.z = (r1.z * r0.z + 0.03999999910593033);
@@ -614,14 +614,14 @@ float4 frag(v2f i) : SV_Target {
         r5.xyz = float3((r5.x + cb3[4].x), (r5.y + cb3[4].y), (r5.z + cb3[4].z));
         r5.xyz = float3(((asuint(r1.w) != 0u) ? r5.x : i.f_TEXCOORD2.x), ((asuint(r1.w) != 0u) ? r5.y : i.f_TEXCOORD2.y), ((asuint(r1.w) != 0u) ? r5.z : i.f_TEXCOORD2.z));
         r5.xyz = float3((r5.x + -(cb3[6].x)), (r5.y + -(cb3[6].y)), (r5.z + -(cb3[6].z)));
-        r5.yzw = float3((r5.x * cb3[5].x), (r5.x * cb3[5].x), (r5.y * cb3[5].y));
+        r5.yzw = float3((r5.x * cb3[5].x), (r5.y * cb3[5].y), (r5.z * cb3[5].z));
         r1.w = (r5.y * 0.25 + 0.75);
         r2.w = (cb3[0].z * 0.5 + 0.75);
         r5.x = max(r1.w, r2.w);
         _smp = unity_ProbeVolumeSH.Sample(sampler_unity_ProbeVolumeSH, float3(r5.x, r5.z, r5.w));
         r5.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     } else {
-        r5.xyzw = float4(0.0, 0.0, 0.0, 0.0);
+        r5.xyzw = float4(1.0, 1.0, 1.0, 1.0);
     }
     r1.w = saturate(((r5.x * cb2[46].x) + (r5.y * cb2[46].y) + (r5.z * cb2[46].z) + (r5.w * cb2[46].w)));
     r2.w = ((r4.x * r4.x) + (r4.y * r4.y) + (r4.z * r4.z));
@@ -632,7 +632,7 @@ float4 frag(v2f i) : SV_Target {
     r1.w = ((i.f_TEXCOORD1.x * i.f_TEXCOORD1.x) + (i.f_TEXCOORD1.y * i.f_TEXCOORD1.y) + (i.f_TEXCOORD1.z * i.f_TEXCOORD1.z));
     r1.w = rsqrt(r1.w);
     r5.xyz = float3((r1.w * i.f_TEXCOORD1.x), (r1.w * i.f_TEXCOORD1.y), (r1.w * i.f_TEXCOORD1.z));
-    r3.xyz = float3((r3.x * 0.0), (r3.y * 0.0), (r3.z * 0.0));
+    r3.xyz = float3((r3.x * 0.9599999785423279), (r3.y * 0.9599999785423279), (r3.z * 0.9599999785423279));
     r1.w = (-(cb0[9].x) + 1.0);
     r0.xyz = float3((r0.x * r0.w + r2.x), (r0.y * r0.w + r2.y), (r0.z * r0.w + r2.z));
     r0.w = ((r0.x * r0.x) + (r0.y * r0.y) + (r0.z * r0.z));
@@ -674,10 +674,10 @@ float4 frag(v2f i) : SV_Target {
     r0.z = (r0.z / r1.x);
     r0.z = (r0.z * r0.w);
     r0.z = (r0.z * 3.1415927410125732);
-    r0.yz = float2((r2.x * r0.y), (r2.x * r0.y));
+    r0.yz = float2((r2.x * r0.y), (r2.x * r0.z));
     r0.z = max(r0.z, 0.0);
     r1.xyz = float3((r0.y * r4.x), (r0.y * r4.y), (r0.y * r4.z));
-    r0.yzw = float3((r4.x * r0.z), (r4.x * r0.z), (r4.y * r0.z));
+    r0.yzw = float3((r4.x * r0.z), (r4.y * r0.z), (r4.z * r0.z));
     r0.x = (-(r0.x) + 1.0);
     r1.w = (r0.x * r0.x);
     r1.w = (r1.w * r1.w);

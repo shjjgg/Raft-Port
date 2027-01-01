@@ -111,7 +111,7 @@ float4 frag(v2f i, bool _p_SV_IsFrontFace : SV_IsFrontFace) : SV_Target {
     }
     r0.x = (r0.x * 0.5 + 0.5);
     r0.x = (r0.x * cb0[6].x);
-    r0.yzw = float3((-(cb0[4].x) + cb0[5].x), (-(cb0[4].x) + cb0[5].x), (-(cb0[4].y) + cb0[5].y));
+    r0.yzw = float3((-(cb0[4].x) + cb0[5].x), (-(cb0[4].y) + cb0[5].y), (-(cb0[4].z) + cb0[5].z));
     r0.xyz = float3((r0.x * r0.y + cb0[4].x), (r0.x * r0.z + cb0[4].y), (r0.x * r0.w + cb0[4].z));
     r1.xy = float2((i.f_TEXCOORD0.x * cb0[3].x + cb0[3].z), (i.f_TEXCOORD0.y * cb0[3].y + cb0[3].w));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));

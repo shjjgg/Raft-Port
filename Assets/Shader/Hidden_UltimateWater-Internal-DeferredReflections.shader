@@ -96,15 +96,15 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb3[20].x * r0.w + r1.x), (cb3[20].y * r0.w + r1.y), (cb3[20].z * r0.w + r1.z), (cb3[20].w * r0.w + r1.w));
     o.f_SV_Position.xyzw = float4(r1.x, r1.y, r1.z, r1.w);
     r1.y = (r1.y * cb1[5].x);
-    r2.xzw = float3((r1.x * 0.0), (r1.x * 0.0), (r1.w * 0.0));
-    o.f_TEXCOORD0.zw = float2(r1.z, r1.z);
+    r2.xzw = float3((r1.x * 0.5), (r1.w * 0.5), (r1.y * 0.5));
+    o.f_TEXCOORD0.zw = float2(r1.z, r1.w);
     o.f_TEXCOORD0.xy = float2((r2.z + r2.x), (r2.z + r2.w));
     r1.xyz = float3((r0.y * cb3[10].x), (r0.y * cb3[10].y), (r0.y * cb3[10].z));
     r1.xyz = float3((cb3[9].x * r0.x + r1.x), (cb3[9].y * r0.x + r1.y), (cb3[9].z * r0.x + r1.z));
     r0.xyz = float3((cb3[11].x * r0.z + r1.x), (cb3[11].y * r0.z + r1.y), (cb3[11].z * r0.z + r1.z));
     r0.xyz = float3((cb3[12].x * r0.w + r0.x), (cb3[12].y * r0.w + r0.y), (cb3[12].z * r0.w + r0.z));
-    r1.xyz = float3((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0));
-    r0.xyz = float3((-(r0.x) * 0.0 + v.a1.x), (-(r0.y) * 0.0 + v.a1.y), (-(r0.z) * 0.0 + v.a1.z));
+    r1.xyz = float3((r0.x * -1.0), (r0.y * -1.0), (r0.z * 1.0));
+    r0.xyz = float3((-(r0.x) * -1.0 + v.a1.x), (-(r0.y) * -1.0 + v.a1.y), (-(r0.z) * 1.0 + v.a1.z));
     o.f_TEXCOORD1.xyz = float3((cb0[4].x * r0.x + r1.x), (cb0[4].x * r0.y + r1.y), (cb0[4].x * r0.z + r1.z));
     return o;
 }
@@ -168,10 +168,10 @@ float4 frag(v2f i) : SV_Target {
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.w = (cb0[7].x * r2.x + cb0[7].y);
-    r0.w = (0.0 / r0.w);
+    r0.w = (1.0 / r0.w);
     r0.xyz = float3((r0.w * r0.x), (r0.w * r0.y), (r0.w * r0.z));
     r2.xyz = float3((r0.y * cb1[19].x), (r0.y * cb1[19].y), (r0.y * cb1[19].z));
-    r0.xyw = float3((cb1[18].x * r0.x + r2.x), (cb1[18].y * r0.x + r2.y), (cb1[18].x * r0.x + r2.x));
+    r0.xyw = float3((cb1[18].x * r0.x + r2.x), (cb1[18].y * r0.x + r2.y), (cb1[18].z * r0.x + r2.z));
     r0.xyz = float3((cb1[20].x * r0.z + r0.x), (cb1[20].y * r0.z + r0.y), (cb1[20].z * r0.z + r0.w));
     r0.xyz = float3((r0.x + cb1[21].x), (r0.y + cb1[21].y), (r0.z + cb1[21].z));
     _smp = _CameraGBufferTexture0.Sample(sampler__CameraGBufferTexture0, float2(r1.x, r1.y));
@@ -183,7 +183,7 @@ float4 frag(v2f i) : SV_Target {
     r2.y = 0.375;
     _smp = _GlobalWaterLookupTex.SampleLevel(sampler__GlobalWaterLookupTex, float2(r2.x, r2.y), 0.0);
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r1.xyz = float3((r1.x * 0.0 + 0.0), (r1.y * 0.0 + 0.0), (r1.z * 0.0 + 0.0));
+    r1.xyz = float3((r1.x * 2.0 + -1.0), (r1.y * 2.0 + -1.0), (r1.z * 2.0 + -1.0));
     r0.w = ((r1.x * r1.x) + (r1.y * r1.y) + (r1.z * r1.z));
     r0.w = rsqrt(r0.w);
     r1.xyz = float3((r0.w * r1.x), (r0.w * r1.y), (r0.w * r1.z));
@@ -196,7 +196,7 @@ float4 frag(v2f i) : SV_Target {
     r0.w = (-(r0.w) + 1.0);
     r1.w = ((r4.x * r1.x) + (r4.y * r1.y) + (r4.z * r1.z));
     r1.w = (r1.w + r1.w);
-    r5.xzw = float3((r1.x * -(r1.w) + r4.x), (r1.x * -(r1.w) + r4.x), (r1.z * -(r1.w) + r4.z));
+    r5.xzw = float3((r1.x * -(r1.w) + r4.x), (r1.z * -(r1.w) + r4.z), (r1.y * -(r1.w) + r4.y));
     r5.y = abs(r5.w);
     r1.w = asfloat((((0.0) < (cb2[2].w)) ? 0xFFFFFFFFu : 0u));
     if (asuint(r1.w) != 0u) {
@@ -232,10 +232,10 @@ float4 frag(v2f i) : SV_Target {
     r1.x = ((r1.x * -(r4.x)) + (r1.y * -(r4.y)) + (r1.z * -(r4.z)));
     r1.y = (r1.w * r1.w);
     r1.y = (r1.y * r1.y + 1.0);
-    r1.y = (0.0 / r1.y);
+    r1.y = (1.0 / r1.y);
     r0.w = (-(r0.w) + r3.w);
     r0.w = saturate((r0.w + 1.0));
-    r1.yzw = float3((r5.x * r1.y), (r5.x * r1.y), (r5.y * r1.y));
+    r1.yzw = float3((r5.x * r1.y), (r5.y * r1.y), (r5.z * r1.y));
     r1.x = (-abs(r1.x) + 1.0);
     r2.w = (r1.x * r1.x);
     r2.w = (r2.w * r2.w);
@@ -324,7 +324,7 @@ v2f vert(appdata v) {
     r0.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
     r1.x = (r0.y * cb0[5].x);
     r1.w = (r1.x * 0.5);
-    r1.xz = float2((r0.x * 0.0), (r0.x * 0.0));
+    r1.xz = float2((r0.x * 0.5), (r0.w * 0.5));
     o.f_SV_Position.xyzw = float4(r0.x, r0.y, r0.z, r0.w);
     o.f_TEXCOORD0.xy = float2((r1.z + r1.x), (r1.z + r1.w));
     return o;

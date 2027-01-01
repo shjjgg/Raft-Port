@@ -136,12 +136,12 @@ float4 frag(v2f i) : SV_Target {
     r0.x = min(r0.x, 1.0);
     r0.x = (-(r0.x) + 1.0);
     r0.y = (cb0[4].y * cb1[0].y);
-    r0.zw = float2((i.f_TEXCOORD0.x * cb0[4].z), (i.f_TEXCOORD0.x * cb0[4].z));
-    r0.yz = float2((r0.y * 0.0 + r0.z), (r0.y * 0.0 + r0.z));
+    r0.zw = float2((i.f_TEXCOORD0.x * cb0[4].z), (i.f_TEXCOORD0.y * cb0[4].z));
+    r0.yz = float2((r0.y * 0.20000000298023224 + r0.z), (r0.y * -0.6000000238418579 + r0.w));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.y, r0.z));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r0.yz = float2((r1.x * cb0[4].w + i.f_TEXCOORD0.x), (r1.x * cb0[4].w + i.f_TEXCOORD0.x));
-    r0.yz = float2((r0.y + cb0[5].x), (r0.y + cb0[5].x));
+    r0.yz = float2((r1.x * cb0[4].w + i.f_TEXCOORD0.x), (r1.y * cb0[4].w + i.f_TEXCOORD0.y));
+    r0.yz = float2((r0.y + cb0[5].x), (r0.z + cb0[5].y));
     _smp = _MainTexture.Sample(sampler__MainTexture, float2(r0.y, r0.z));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r1.xyzw = float4((r1.x * cb2[0].x), (r1.y * cb2[0].x), (r1.z * cb2[0].x), (r1.w * cb2[0].x));

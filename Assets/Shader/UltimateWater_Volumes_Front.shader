@@ -156,7 +156,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_WaterId.x, _WaterId.y, 0.0, 0.0);
     o0.x = cb0[2].x;
-    o0.yzw = float3(0.0, 0.0, 0.0);
+    o0.yzw = float3(0.0, 1.0, 0.0);
     return o0;
 }
 

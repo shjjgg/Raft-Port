@@ -93,7 +93,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = (r1.x * cb0[2].x + r0.x);
-    o0.xyzw = float4(min(r0.x, 0.0), min(r0.x, 0.0), min(r0.x, 0.0), min(r0.x, 0.0));
+    o0.xyzw = float4(min(r0.x, 1.0), min(r0.x, 1.0), min(r0.x, 1.0), min(r0.x, 1.0));
     return o0;
 }
 

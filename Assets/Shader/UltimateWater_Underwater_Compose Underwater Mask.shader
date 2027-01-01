@@ -80,8 +80,8 @@ float4 frag(v2f i) : SV_Target {
     _smp = _SubtractiveMask.Sample(sampler__SubtractiveMask, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = asfloat((((r0.z) < (900000.0)) ? 0xFFFFFFFFu : 0u));
-    r0.yz = float2(asfloat((((0.0) < (r0.z)) ? 0xFFFFFFFFu : 0u)), asfloat((((0.0) < (r0.z)) ? 0xFFFFFFFFu : 0u)));
-    o0.xyz = float3(((asuint(r0.y) != 0u) ? r0.w : 0.0), ((asuint(r0.y) != 0u) ? r0.w : 0.0), ((asuint(r0.y) != 0u) ? r0.w : 0.0));
+    r0.yz = float2(asfloat((((900000.0) < (r0.z)) ? 0xFFFFFFFFu : 0u)), asfloat((((700000.0) < (r0.z)) ? 0xFFFFFFFFu : 0u)));
+    o0.xyz = float3(((asuint(r0.y) != 0u) ? r0.w : 1.0), ((asuint(r0.y) != 0u) ? r0.w : 1.0), ((asuint(r0.y) != 0u) ? r0.w : 1.0));
     r0.x = asfloat((asuint(r0.x) & asuint(r0.z)));
     o0.w = asfloat((asuint(r0.x) & asuint(1.0)));
     return o0;

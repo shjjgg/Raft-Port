@@ -119,7 +119,7 @@ float4 frag(v2f i) : SV_Target {
     r0.x = exp2(r0.x);
     r0.x = min(r0.x, 1.0);
     r0.x = (-(r0.x) + 1.0);
-    r0.yz = float2((i.f_TEXCOORD0.x * cb0[3].x + cb0[3].z), (i.f_TEXCOORD0.x * cb0[3].x + cb0[3].z));
+    r0.yz = float2((i.f_TEXCOORD0.x * cb0[3].x + cb0[3].z), (i.f_TEXCOORD0.y * cb0[3].y + cb0[3].w));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.y, r0.z));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r1.w = saturate((r0.x * r1.w));

@@ -112,8 +112,8 @@ v2f vert(appdata v) {
     r2.xyzw = float4((cb3[19].x * r1.z + r2.x), (cb3[19].y * r1.z + r2.y), (cb3[19].z * r1.z + r2.z), (cb3[19].w * r1.z + r2.w));
     r1.xyzw = float4((cb3[20].x * r1.w + r2.x), (cb3[20].y * r1.w + r2.y), (cb3[20].z * r1.w + r2.z), (cb3[20].w * r1.w + r2.w));
     o.f_SV_Position.xyzw = float4(r1.x, r1.y, r1.z, r1.w);
-    o.f_TEXCOORD0.zw = float2(r1.z, r1.z);
-    r2.xz = float2(0.0, 0.0);
+    o.f_TEXCOORD0.zw = float2(r1.z, r1.w);
+    r2.xz = float2(0.5, 0.5);
     r2.y = cb1[5].x;
     r1.xyz = float3((r1.x * r2.z), (r1.y * r2.y), (r1.w * r2.z));
     r1.w = (r1.y * 0.5);
@@ -125,7 +125,7 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb0[14].x * r0.y + r1.x), (cb0[14].y * r0.y + r1.y), (cb0[14].z * r0.y + r1.z), (cb0[14].w * r0.y + r1.w));
     r0.xyzw = float4((cb0[15].x * r0.w + r1.x), (cb0[15].y * r0.w + r1.y), (cb0[15].z * r0.w + r1.z), (cb0[15].w * r0.w + r1.w));
     r1.xyz = float3((r2.x * r0.x), (r2.y * r0.y), (r2.z * r0.w));
-    o.f_TEXCOORD2.zw = float2(r0.z, r0.z);
+    o.f_TEXCOORD2.zw = float2(r0.z, r0.w);
     r1.w = (r1.y * 0.5);
     o.f_TEXCOORD2.xy = float2((r1.z + r1.x), (r1.z + r1.w));
     return o;
@@ -150,7 +150,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[9] = float4(_WaterTileSizeInv.x, _WaterTileSizeInv.y, _WaterTileSizeInv.z, _WaterTileSizeInv.w);
     r0.xy = float2(asfloat((((i.f_TEXCOORD2.x) >= (0.0)) ? 0xFFFFFFFFu : 0u)), asfloat((((i.f_TEXCOORD2.y) >= (0.0)) ? 0xFFFFFFFFu : 0u)));
-    r0.zw = float2(asfloat((((i.f_TEXCOORD2.w) >= (i.f_TEXCOORD2.x)) ? 0xFFFFFFFFu : 0u)), asfloat((((i.f_TEXCOORD2.w) >= (i.f_TEXCOORD2.x)) ? 0xFFFFFFFFu : 0u)));
+    r0.zw = float2(asfloat((((i.f_TEXCOORD2.w) >= (i.f_TEXCOORD2.x)) ? 0xFFFFFFFFu : 0u)), asfloat((((i.f_TEXCOORD2.w) >= (i.f_TEXCOORD2.y)) ? 0xFFFFFFFFu : 0u)));
     r0.x = asfloat((asuint(r0.z) & asuint(r0.x)));
     r0.x = asfloat((asuint(r0.y) & asuint(r0.x)));
     r0.x = asfloat((asuint(r0.w) & asuint(r0.x)));
@@ -163,7 +163,7 @@ float4 frag(v2f i) : SV_Target {
     }
     r0.x = min(r0.x, 0.9990000128746033);
     r0.x = (-(r0.x) + 1.0);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.x = log2(r0.x);
     r1.xyzw = float4((i.f_TEXCOORD1.x * cb0[9].x), (i.f_TEXCOORD1.y * cb0[9].x), (i.f_TEXCOORD1.x * cb0[9].y), (i.f_TEXCOORD1.y * cb0[9].y));
     _smp = _DisplacementDeltaMap.Sample(sampler__DisplacementDeltaMap, float2(r1.x, r1.y));
@@ -188,11 +188,11 @@ float4 frag(v2f i) : SV_Target {
     r0.x = (r0.x * -0.07213475555181503);
     r0.x = exp2(r0.x);
     r0.x = (-(r0.x) + 1.0);
-    r0.yz = float2((i.f_TEXCOORD0.x / i.f_TEXCOORD0.w), (i.f_TEXCOORD0.x / i.f_TEXCOORD0.w));
-    r0.yz = float2((r0.y * 0.0 + 0.0), (r0.y * 0.0 + 0.0));
-    r0.yz = float2((r0.y * r0.y), (r0.y * r0.y));
-    r0.yz = float2((r0.y * r0.y), (r0.y * r0.y));
-    r0.yz = float2((-(r0.y) * r0.y + 0.0), (-(r0.y) * r0.y + 0.0));
+    r0.yz = float2((i.f_TEXCOORD0.x / i.f_TEXCOORD0.w), (i.f_TEXCOORD0.y / i.f_TEXCOORD0.w));
+    r0.yz = float2((r0.y * 2.0 + -1.0), (r0.z * 2.0 + -1.0));
+    r0.yz = float2((r0.y * r0.y), (r0.z * r0.z));
+    r0.yz = float2((r0.y * r0.y), (r0.z * r0.z));
+    r0.yz = float2((-(r0.y) * r0.y + 1.0), (-(r0.z) * r0.z + 1.0));
     r0.y = min(r0.z, r0.y);
     r0.x = (r0.y * r0.x);
     o0.x = max(r0.x, 0.0);
