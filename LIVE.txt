@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T08:19:36Z
-runner_host_utc_epoch: 1798791576
+updated_utc: 2027-01-01T08:20:39Z
+runner_host_utc_epoch: 1798791639
 container_id: 83454eabcfb6
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,35 +9,6 @@ library_size: 1.5G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #18 Postprocess(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> >
- #19 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #20 InitialRefreshV2(bool)
- #21 Application::InitializeProject()
- #22 InitializeUnity(void*)
- #23 g_main_context_check
- #24 g_main_context_dispatch
- #25 g_io_channel_new_file
- #26 g_main_loop_run
- #27 gtk_main
- #28 main
- #29 __libc_init_first
- #30 __libc_start_main
- #31 _start
-
-The following files have the same name as another file, but only differ in casing and will be ignored:
-	Assets/AnimationClip/Armature|T-pose.anim
-	Assets/Mesh/TrashCan.asset
-	Assets/Mesh/Trashcan.asset
-	Assets/Mesh/TrashCan.asset.meta
-	Assets/Mesh/Trashcan.asset.meta
-	Assets/AnimationClip/Armature|T-Pose.anim.meta
-	Assets/AnimationClip/Armature|T-pose.anim.meta
-	Assets/AnimationClip/Armature|T-Pose.anim
-Case sensitive file systems are not fully supported, please move or rename these files.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
- #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
  #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
  #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
  #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
@@ -49,23 +20,51 @@ Case sensitive file systems are not fully supported, please move or rename these
  #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
  #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
  #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
- #15 ColorSpaceLiveSwitch(bool)
- #16 PlayerSettings::SyncCurrentColorSpace(bool)
- #17 CheckPlayerSettingsChanged(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_
- #18 Postprocess(core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> > const&, core::hash_set<UnityGUID, core::hash<UnityGUID>, std::equal_to<UnityGUID> >
- #19 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #20 InitialRefreshV2(bool)
- #21 Application::InitializeProject()
- #22 InitializeUnity(void*)
- #23 g_main_context_check
- #24 g_main_context_dispatch
- #25 g_io_channel_new_file
- #26 g_main_loop_run
- #27 gtk_main
- #28 main
- #29 __libc_init_first
- #30 __libc_start_main
- #31 _start
+ #15 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
+ #16 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
+ #17 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
+ #18 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
+ #19  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+ #20  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #21  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #22  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #23  (Mono JIT Code) [RaftOfflineFullBuilder.cs:134] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool)
+ #24  (Mono JIT Code) [RaftOfflineFullBuilder.cs:38] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #25 mono_get_runtime_build_info
+ #26 mono_runtime_invoke
+ #27 mono_runtime_invoke
+ #28 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #30 Application::ParseARGVCommands()
+ #31 Application::FinishLoadingProject()
+ #32 InitializeUnity(void*)
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
 
 Registering precompiled user dll's ...
-Registered in 0.010309 seconds.
+Registered in 0.008000 seconds.
+Asset Pipeline Refresh: Total: 0.280 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 95 unused Assets / (0.8 MB). Loaded Objects now: 3328.
+Memory consumption went from 373.0 MB to 372.2 MB.
+Total: 4.931933 ms (FindLiveObjects: 0.211113 ms CreateObjectMapping: 0.066379 ms MarkObjects: 4.110222 ms  DeleteObjects: 0.543327 ms)
+
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            2647.379 ms
+	Integration:            242.758 ms
+	Integration of assets:  6776.168 ms
+	Thread Wait Time:       -1.077 ms
+	Total Operation Time:   9665.228 ms
+Unloading 3 unused Assets / (31.6 KB). Loaded Objects now: 60168.
+Memory consumption went from 0.69 GB to 0.69 GB.
+Total: 27.098123 ms (FindLiveObjects: 4.989698 ms CreateObjectMapping: 1.397615 ms MarkObjects: 20.555048 ms  DeleteObjects: 0.155271 ms)
