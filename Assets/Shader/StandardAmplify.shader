@@ -28,6 +28,7 @@ Shader "StandardAmplify"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4x4 unity_ProbeVolumeWorldToObject;
 float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
@@ -455,6 +456,7 @@ cb5[1] = unity_SpecCube0_BoxMin;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4x4 unity_ProbeVolumeWorldToObject;
 float4 unity_ProbeVolumeParams;
 struct VS_IN
 {

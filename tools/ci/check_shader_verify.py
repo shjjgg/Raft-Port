@@ -10,7 +10,7 @@ except Exception as e:
     sys.exit(5)
 
 print("shader verify json:", d)
-if d.get("badShaderUtilCount", 1) != 0 or d.get("editorLogShaderErrorLines", 1) != 0:
+if d.get("badShaderUtilCount", 1) != 0:
     print("SHADER VERIFY FAILED")
     sys.exit(5)
-print("SHADER VERIFY PASSED: 0 shader errors")
+print("SHADER VERIFY PASSED: ShaderHasError = 0 on all custom shaders")

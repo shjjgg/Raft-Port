@@ -40,6 +40,9 @@ Shader "HyenaBoss"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4x4 unity_ProbeVolumeWorldToObject;
+float3 unity_ProbeVolumeSizeInv;
+float3 unity_ProbeVolumeMin;
 float4 unity_ProbeVolumeParams;
 struct VS_IN
 {

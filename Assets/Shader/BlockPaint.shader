@@ -54,6 +54,7 @@ Shader " BlockPaint"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4x4 unity_ProbeVolumeWorldToObject;
 float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
@@ -686,6 +687,7 @@ cb6[7] = unity_LightColor[0];
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+float4x4 unity_ProbeVolumeWorldToObject;
 float4 unity_ProbeVolumeParams;
 struct VS_IN
 {
