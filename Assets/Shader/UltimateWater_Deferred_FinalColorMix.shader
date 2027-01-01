@@ -17,239 +17,222 @@ Shader "UltimateWater/Deferred/FinalColorMix"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float4 texcoord : TEXCOORD;
+struct v2f {
+    float4 f_SV_Position : SV_Position;
+    float4 f_TEXCOORD0 : TEXCOORD0;
 };
-
-Texture2D _CameraDepthTexture;
-Texture2D _CameraGBufferTexture0;
-Texture2D _CameraGBufferTexture1;
-Texture2D _CameraGBufferTexture2;
-Texture2D _GlobalWaterLookupTex;
-Texture2D _RefractionTex;
-Texture2D _WaterColorTex;
-Texture2D _WaterlessDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__CameraGBufferTexture0;
-SamplerState sampler__CameraGBufferTexture1;
-SamplerState sampler__CameraGBufferTexture2;
-SamplerState sampler__GlobalWaterLookupTex;
-SamplerState sampler__RefractionTex;
-SamplerState sampler__WaterColorTex;
-SamplerState sampler__WaterlessDepthTexture;
-
 float4x4 UNITY_MATRIX_VP_INVERSE;
-float4 _EdgeBlendFactorInv;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = i.position;
-	o.texcoord = float4(i.texcoord, 0, 0);
-
-	return o;
-
+float _EdgeBlendFactorInv;
+Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+Texture2D _WaterlessDepthTexture;
+SamplerState sampler__WaterlessDepthTexture;
+Texture2D _CameraGBufferTexture0;
+SamplerState sampler__CameraGBufferTexture0;
+Texture2D _CameraGBufferTexture1;
+SamplerState sampler__CameraGBufferTexture1;
+Texture2D _CameraGBufferTexture2;
+SamplerState sampler__CameraGBufferTexture2;
+Texture2D _GlobalWaterLookupTex;
+SamplerState sampler__GlobalWaterLookupTex;
+Texture2D _RefractionTex;
+SamplerState sampler__RefractionTex;
+Texture2D _WaterColorTex;
+SamplerState sampler__WaterColorTex;
+v2f vert(appdata v) {
+    float4 _smp;
+    v2f o = (v2f)0;
+    o.f_SV_Position.xyzw = float4(v.a0.x, v.a0.y, v.a0.z, v.a0.w);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    o.f_TEXCOORD0.zw = float2(0.0, 0.0);
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[57];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[22] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[23] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[24] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[25] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[26] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[27] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[28] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[29] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[30] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[31] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[32] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[33] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[34] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[35] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[36] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[37] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[38] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[39] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[40] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[41] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[42] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[43] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[44] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[45] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[46] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[47] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[48] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[49] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[50] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[51] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[52] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[53] = float4(UNITY_MATRIX_VP_INVERSE[0][0], UNITY_MATRIX_VP_INVERSE[1][0], UNITY_MATRIX_VP_INVERSE[2][0], UNITY_MATRIX_VP_INVERSE[3][0]);
-cb0[54] = float4(UNITY_MATRIX_VP_INVERSE[0][1], UNITY_MATRIX_VP_INVERSE[1][1], UNITY_MATRIX_VP_INVERSE[2][1], UNITY_MATRIX_VP_INVERSE[3][1]);
-cb0[55] = float4(UNITY_MATRIX_VP_INVERSE[0][2], UNITY_MATRIX_VP_INVERSE[1][2], UNITY_MATRIX_VP_INVERSE[2][2], UNITY_MATRIX_VP_INVERSE[3][2]);
-cb0[56] = float4(UNITY_MATRIX_VP_INVERSE[0][3], UNITY_MATRIX_VP_INVERSE[1][3], UNITY_MATRIX_VP_INVERSE[2][3], UNITY_MATRIX_VP_INVERSE[3][3]);
-
-float4 cb1[8];
-cb1[0] = _Time;
-cb1[1] = _SinTime;
-cb1[2] = _CosTime;
-cb1[3] = unity_DeltaTime;
-cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb1[5] = _ProjectionParams;
-cb1[6] = _ScreenParams;
-cb1[7] = _ZBufferParams;
-
-float4 cb2[7];
-cb2[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[6] = float4(_EdgeBlendFactorInv.x, 0.0, 0.0, 0.0);
-
-
-	float4 o;
-
-	int4 r0;
-	float4 r1;
-	int4 r2;
-	int4 r3;
-	int4 r4;
-	float4 r5;
-	int4 r6;
-	r0.x = asint(_CameraDepthTexture.SampleLevel(sampler__CameraDepthTexture, i.texcoord.xy, i.texcoord.w));
-	r0.yzw = asint(float3(0, 0, 1));
-	r1.x = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, i.texcoord.xy, i.texcoord.w);
-	r1.yzw = float3(0, 0, 1);
-	r0.y = (r1.x < asfloat(r0.x)) ? -1 : 0;
-	if (r0.y != 0) {
-		r2.x = asint(_CameraGBufferTexture0.SampleLevel(sampler__CameraGBufferTexture0, i.texcoord.xy, i.texcoord.w));
-		r2.yzw = asint(float3(0, 0, 1));
-		r3.y = asint(_CameraGBufferTexture1.SampleLevel(sampler__CameraGBufferTexture1, i.texcoord.xy, i.texcoord.w).wxyz);
-		r3.xzw = asint(float3(1, 0, 0));
-		r4.x = asint(_CameraGBufferTexture2.SampleLevel(sampler__CameraGBufferTexture2, i.texcoord.xy, i.texcoord.w));
-		r4.yzw = asint(float3(0, 0, 1));
-		r5.x = asfloat(r2.w);
-		r5.y = 0.125;
-		r5.x = _GlobalWaterLookupTex.SampleLevel(sampler__GlobalWaterLookupTex, r5.xy, 0);
-		r5.yzw = float3(0, 0, 1);
-		r0.yzw = asint(asfloat(r4.xyz) * float3(2, 2, 2) + float3(-1, -1, -1));
-		r1.yz = i.texcoord.xy * float2(2, 2) + float2(-1, -1);
-		r6 = asint(-(r1.z) * cb0[54]);
-		r6 = asint(cb0[53] * r1.y + asfloat(r6));
-		r6 = asint(cb0[55] * asfloat(r0.x) + asfloat(r6));
-		r6 = asint(asfloat(r6) + cb0[56]);
-		r1.yzw = asfloat(r6.xyz) / asfloat(r6.www);
-		r0.x = asint(cb1[7].z * asfloat(r0.x) + cb1[7].w);
-		r0.x = asint(1 / asfloat(r0.x));
-		r1.x = cb1[7].z * r1.x + cb1[7].w;
-		r1.x = 1 / r1.x;
-		r1.yzw = -(r1.yzw) + cb1[4].xyz;
-		r2.y = asint(dot(r1.yzw, r1.yzw));
-		r2.y = asint(rsqrt(asfloat(r2.y)));
-		r1.yzw = r1.yzw * asfloat(r2.yyy);
-		r2.y = (asfloat(r4.w) < 0.5) ? -1 : 0;
-		r2.z = asint(r5.w * 0.0399999991);
-		r4.xy = asint(asfloat(r0.yw) * asfloat(r2.zz));
-		r4.z = 0;
-		r6.xyz = asint(asfloat(r4.xyz) + i.texcoord.xyw);
-		r6.x = asint(_WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, asfloat(r6.xy), asfloat(r6.z)));
-		r6.yzw = asint(float3(0, 0, 1));
-		r2.z = asint(cb1[7].z * asfloat(r6.x) + cb1[7].w);
-		r2.z = asint(1 / asfloat(r2.z));
-		r2.z = asint(-(asfloat(r0.x)) + asfloat(r2.z));
-		r2.z = asint(saturate(asfloat(r2.z) * 4));
-		r4.xyz = asint(asfloat(r4.xyz) * asfloat(r2.zzz) + i.texcoord.xyw);
-		r6.x = asint(_RefractionTex.SampleLevel(sampler__RefractionTex, asfloat(r4.xy), asfloat(r4.z)));
-		r6.yzw = asint(float3(0, 0, 1));
-		r4.x = asint(_WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, asfloat(r4.xy), asfloat(r4.z)));
-		r4.yzw = asint(float3(0, 0, 1));
-		r2.z = asint(cb1[7].z * asfloat(r4.x) + cb1[7].w);
-		r2.z = asint(1 / asfloat(r2.z));
-		r2.z = asint(-(asfloat(r0.x)) + asfloat(r2.z));
-		r4.xyz = asint(asfloat(r2.zzz) * -(r5.xyz));
-		r4.xyz = asint(asfloat(r4.xyz) * float3(1.44269502, 1.44269502, 1.44269502));
-		r4.xyz = asint(exp2(asfloat(r4.xyz)));
-		r2.z = (asfloat(r2.z) < 0) ? -1 : 0;
-		r4.xyz = (r2.zzz != 0) ? int3(0, 0, 0) : r4.xyz;
-		r4.xyz = asint(asfloat(r6.xyz) * asfloat(r4.xyz));
-		r4.xyz = (r2.yyy != 0) ? r6.xyz : r4.xyz;
-		r5.x = _WaterColorTex.SampleLevel(sampler__WaterColorTex, i.texcoord.xy, i.texcoord.w);
-		r5.yzw = float3(0, 0, 1);
-		r0.y = asint(dot(asfloat(r0.yzw), r1.yzw));
-		r3.x = asint(max(asfloat(r0.y), 0));
-		r0.y = asint(-(asfloat(r3.x)) * asfloat(r3.x) + 1);
-		r0.z = (0.562500238 >= asfloat(r0.y)) ? -1 : 0;
-		r0.w = ~r0.z;
-		r0.y = asint(-(asfloat(r0.y)) * 1.77777696 + 1);
-		r0.y = asint(sqrt(asfloat(r0.y)));
-		r6.x = (r0.z != 0) ? r0.y : r3.x;
-		r6.yzw = int3(1017585127, 1017585127, 1017585127);
-		r3 = (r2.y != 0) ? r6 : r3;
-		r0.y = r0.w & r2.y;
-		r6 = asint(-(asfloat(r3)) + float4(1, 1, 1, 1));
-		r0.z = asint(asfloat(r6.x) * asfloat(r6.x));
-		r0.z = asint(asfloat(r0.z) * asfloat(r0.z));
-		r0.z = asint(asfloat(r6.x) * asfloat(r0.z));
-		r1.yzw = asfloat(r0.zzz) * asfloat(r6.yzw) + asfloat(r3.yzw);
-		r1.yzw = -(r1.yzw) + float3(1, 1, 1);
-		r0.yzw = (r0.yyy != 0) ? int3(0, 0, 0) : asint(r1.yzw);
-		r0.yzw = asint(asfloat(r0.yzw) * asfloat(r4.xyz));
-		r1.y = cb2[6].x * 0.600000024;
-		r0.x = asint(-(asfloat(r0.x)) + r1.x);
-		r0.x = asint(saturate(abs(asfloat(r0.x)) * r1.y));
-		r1.x = _RefractionTex.SampleLevel(sampler__RefractionTex, i.texcoord.xy, i.texcoord.w);
-		r1.yzw = float3(0, 0, 1);
-		r0.yzw = asint(asfloat(r0.yzw) * asfloat(r2.xxx) + r5.xyz);
-		r0.yzw = asint(-(r1.xyz) + asfloat(r0.yzw));
-		o.xyz = asfloat(r0.xxx) * asfloat(r0.yzw) + r1.xyz;
-		o.w = 1;
-		return o;
-	} else {
-		o.x = _RefractionTex.SampleLevel(sampler__RefractionTex, i.texcoord.xy, i.texcoord.w);
-		o.yzw = float3(0, 0, 1);
-		return o;
-	}
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 r4 = 0.0;
+    float4 r5 = 0.0;
+    float4 r6 = 0.0;
+    float4 cb0[57];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[22] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[23] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[24] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[25] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[26] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[27] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[28] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[29] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[30] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[31] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[32] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[33] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[34] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[35] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[36] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[37] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[38] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[39] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[40] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[41] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[42] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[43] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[44] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[45] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[46] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[47] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[48] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[49] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[50] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[51] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[52] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[53] = float4(UNITY_MATRIX_VP_INVERSE[0][0], UNITY_MATRIX_VP_INVERSE[1][0], UNITY_MATRIX_VP_INVERSE[2][0], UNITY_MATRIX_VP_INVERSE[3][0]);
+    cb0[54] = float4(UNITY_MATRIX_VP_INVERSE[0][1], UNITY_MATRIX_VP_INVERSE[1][1], UNITY_MATRIX_VP_INVERSE[2][1], UNITY_MATRIX_VP_INVERSE[3][1]);
+    cb0[55] = float4(UNITY_MATRIX_VP_INVERSE[0][2], UNITY_MATRIX_VP_INVERSE[1][2], UNITY_MATRIX_VP_INVERSE[2][2], UNITY_MATRIX_VP_INVERSE[3][2]);
+    cb0[56] = float4(UNITY_MATRIX_VP_INVERSE[0][3], UNITY_MATRIX_VP_INVERSE[1][3], UNITY_MATRIX_VP_INVERSE[2][3], UNITY_MATRIX_VP_INVERSE[3][3]);
+    float4 cb1[8];
+    cb1[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb1[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb1[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb1[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb1[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb1[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb1[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    float4 cb2[7];
+    cb2[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[4] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[5] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[6] = float4(_EdgeBlendFactorInv, 0.0, 0.0, 0.0);
+    _smp = _CameraDepthTexture.SampleLevel(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = asfloat((((r1.x) < (r0.x)) ? 0xFFFFFFFFu : 0u));
+    if (asuint(r0.y) != 0u) {
+        _smp = _CameraGBufferTexture0.SampleLevel(sampler__CameraGBufferTexture0, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        _smp = _CameraGBufferTexture1.SampleLevel(sampler__CameraGBufferTexture1, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r3.xyzw = float4(_smp.w, _smp.x, _smp.y, _smp.z);
+        _smp = _CameraGBufferTexture2.SampleLevel(sampler__CameraGBufferTexture2, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r5.x = r2.w;
+        r5.y = 0.125;
+        _smp = _GlobalWaterLookupTex.SampleLevel(sampler__GlobalWaterLookupTex, float2(r5.x, r5.y), 0.0);
+        r5.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r0.yzw = float3((r4.x * 0.0 + 0.0), (r4.x * 0.0 + 0.0), (r4.y * 0.0 + 0.0));
+        r1.yz = float2((i.f_TEXCOORD0.x * 0.0 + 0.0), (i.f_TEXCOORD0.x * 0.0 + 0.0));
+        r6.xyzw = float4((-(r1.z) * cb0[54].x), (-(r1.z) * cb0[54].y), (-(r1.z) * cb0[54].z), (-(r1.z) * cb0[54].w));
+        r6.xyzw = float4((cb0[53].x * r1.y + r6.x), (cb0[53].y * r1.y + r6.y), (cb0[53].z * r1.y + r6.z), (cb0[53].w * r1.y + r6.w));
+        r6.xyzw = float4((cb0[55].x * r0.x + r6.x), (cb0[55].y * r0.x + r6.y), (cb0[55].z * r0.x + r6.z), (cb0[55].w * r0.x + r6.w));
+        r6.xyzw = float4((r6.x + cb0[56].x), (r6.y + cb0[56].y), (r6.z + cb0[56].z), (r6.w + cb0[56].w));
+        r1.yzw = float3((r6.x / r6.w), (r6.x / r6.w), (r6.y / r6.w));
+        r0.x = (cb1[7].z * r0.x + cb1[7].w);
+        r0.x = (0.0 / r0.x);
+        r1.x = (cb1[7].z * r1.x + cb1[7].w);
+        r1.x = (0.0 / r1.x);
+        r1.yzw = float3((-(r1.y) + cb1[4].x), (-(r1.y) + cb1[4].x), (-(r1.z) + cb1[4].y));
+        r2.y = ((r1.y * r1.y) + (r1.z * r1.z) + (r1.w * r1.w));
+        r2.y = rsqrt(r2.y);
+        r1.yzw = float3((r1.y * r2.y), (r1.y * r2.y), (r1.z * r2.y));
+        r2.y = asfloat((((r4.w) < (0.5)) ? 0xFFFFFFFFu : 0u));
+        r2.z = (r5.w * 0.03999999910593033);
+        r4.xy = float2((r0.y * r2.z), (r0.w * r2.z));
+        r4.z = 0.0;
+        r6.xyz = float3((r4.x + i.f_TEXCOORD0.x), (r4.y + i.f_TEXCOORD0.y), (r4.z + i.f_TEXCOORD0.w));
+        _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(r6.x, r6.y), r6.z);
+        r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r2.z = (cb1[7].z * r6.x + cb1[7].w);
+        r2.z = (0.0 / r2.z);
+        r2.z = (-(r0.x) + r2.z);
+        r2.z = saturate((r2.z * 4.0));
+        r4.xyz = float3((r4.x * r2.z + i.f_TEXCOORD0.x), (r4.y * r2.z + i.f_TEXCOORD0.y), (r4.z * r2.z + i.f_TEXCOORD0.w));
+        _smp = _RefractionTex.SampleLevel(sampler__RefractionTex, float2(r4.x, r4.y), r4.z);
+        r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(r4.x, r4.y), r4.z);
+        r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r2.z = (cb1[7].z * r4.x + cb1[7].w);
+        r2.z = (0.0 / r2.z);
+        r2.z = (-(r0.x) + r2.z);
+        r4.xyz = float3((r2.z * -(r5.x)), (r2.z * -(r5.y)), (r2.z * -(r5.z)));
+        r4.xyz = float3((r4.x * 0.0), (r4.y * 0.0), (r4.z * 0.0));
+        r4.xyz = float3(exp2(r4.x), exp2(r4.y), exp2(r4.z));
+        r2.z = asfloat((((r2.z) < (0.0)) ? 0xFFFFFFFFu : 0u));
+        r4.xyz = float3(((asuint(r2.z) != 0u) ? 0.0 : r4.x), ((asuint(r2.z) != 0u) ? 0.0 : r4.y), ((asuint(r2.z) != 0u) ? 0.0 : r4.z));
+        r4.xyz = float3((r6.x * r4.x), (r6.y * r4.y), (r6.z * r4.z));
+        r4.xyz = float3(((asuint(r2.y) != 0u) ? r6.x : r4.x), ((asuint(r2.y) != 0u) ? r6.y : r4.y), ((asuint(r2.y) != 0u) ? r6.z : r4.z));
+        _smp = _WaterColorTex.SampleLevel(sampler__WaterColorTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r5.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r0.y = ((r0.y * r1.y) + (r0.z * r1.z) + (r0.w * r1.w));
+        r3.x = max(r0.y, 0.0);
+        r0.y = (-(r3.x) * r3.x + 1.0);
+        r0.z = asfloat((((0.5625002384185791) >= (r0.y)) ? 0xFFFFFFFFu : 0u));
+        r0.w = asfloat(~asuint(r0.z));
+        r0.y = (-(r0.y) * 1.7777769565582275 + 1.0);
+        r0.y = sqrt(r0.y);
+        r6.x = ((asuint(r0.z) != 0u) ? r0.y : r3.x);
+        r6.yzw = float3(0.0, 0.0, 0.0);
+        r3.xyzw = float4(((asuint(r2.y) != 0u) ? r6.x : r3.x), ((asuint(r2.y) != 0u) ? r6.y : r3.y), ((asuint(r2.y) != 0u) ? r6.z : r3.z), ((asuint(r2.y) != 0u) ? r6.w : r3.w));
+        r0.y = asfloat((asuint(r0.w) & asuint(r2.y)));
+        r6.xyzw = float4((-(r3.x) + 0.0), (-(r3.y) + 0.0), (-(r3.z) + 0.0), (-(r3.w) + 0.0));
+        r0.z = (r6.x * r6.x);
+        r0.z = (r0.z * r0.z);
+        r0.z = (r6.x * r0.z);
+        r1.yzw = float3((r0.z * r6.y + r3.y), (r0.z * r6.y + r3.y), (r0.z * r6.z + r3.z));
+        r1.yzw = float3((-(r1.y) + 0.0), (-(r1.y) + 0.0), (-(r1.z) + 0.0));
+        r0.yzw = float3(((asuint(r0.y) != 0u) ? 0.0 : r1.y), ((asuint(r0.y) != 0u) ? 0.0 : r1.y), ((asuint(r0.y) != 0u) ? 0.0 : r1.z));
+        r0.yzw = float3((r0.y * r4.x), (r0.y * r4.x), (r0.z * r4.y));
+        r1.y = (cb2[6].x * 0.6000000238418579);
+        r0.x = (-(r0.x) + r1.x);
+        r0.x = saturate((abs(r0.x) * r1.y));
+        _smp = _RefractionTex.SampleLevel(sampler__RefractionTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r0.yzw = float3((r0.y * r2.x + r5.x), (r0.y * r2.x + r5.x), (r0.z * r2.x + r5.y));
+        r0.yzw = float3((-(r1.x) + r0.y), (-(r1.x) + r0.y), (-(r1.y) + r0.z));
+        o0.xyz = float3((r0.x * r0.y + r1.x), (r0.x * r0.z + r1.y), (r0.x * r0.w + r1.z));
+        o0.w = 1.0;
+        return o0;
+    } else {
+        _smp = _RefractionTex.SampleLevel(sampler__RefractionTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        o0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        return o0;
+    }
+    return o0;
 }
+
             ENDCG
         }
     }
@@ -266,239 +249,222 @@ cb2[6] = float4(_EdgeBlendFactorInv.x, 0.0, 0.0, 0.0);
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float4 texcoord : TEXCOORD;
+struct v2f {
+    float4 f_SV_Position : SV_Position;
+    float4 f_TEXCOORD0 : TEXCOORD0;
 };
-
-Texture2D _CameraDepthTexture;
-Texture2D _CameraGBufferTexture0;
-Texture2D _CameraGBufferTexture1;
-Texture2D _CameraGBufferTexture2;
-Texture2D _GlobalWaterLookupTex;
-Texture2D _RefractionTex;
-Texture2D _WaterColorTex;
-Texture2D _WaterlessDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__CameraGBufferTexture0;
-SamplerState sampler__CameraGBufferTexture1;
-SamplerState sampler__CameraGBufferTexture2;
-SamplerState sampler__GlobalWaterLookupTex;
-SamplerState sampler__RefractionTex;
-SamplerState sampler__WaterColorTex;
-SamplerState sampler__WaterlessDepthTexture;
-
 float4x4 UNITY_MATRIX_VP_INVERSE;
-float4 _EdgeBlendFactorInv;
-
-VS_OUT vert(VS_IN i)
-{
-
-
-	VS_OUT o;
-
-	o.sv_position = i.position;
-	o.texcoord = float4(i.texcoord, 0, 0);
-
-	return o;
-
+float _EdgeBlendFactorInv;
+Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+Texture2D _WaterlessDepthTexture;
+SamplerState sampler__WaterlessDepthTexture;
+Texture2D _CameraGBufferTexture0;
+SamplerState sampler__CameraGBufferTexture0;
+Texture2D _CameraGBufferTexture1;
+SamplerState sampler__CameraGBufferTexture1;
+Texture2D _CameraGBufferTexture2;
+SamplerState sampler__CameraGBufferTexture2;
+Texture2D _GlobalWaterLookupTex;
+SamplerState sampler__GlobalWaterLookupTex;
+Texture2D _RefractionTex;
+SamplerState sampler__RefractionTex;
+Texture2D _WaterColorTex;
+SamplerState sampler__WaterColorTex;
+v2f vert(appdata v) {
+    float4 _smp;
+    v2f o = (v2f)0;
+    o.f_SV_Position.xyzw = float4(v.a0.x, v.a0.y, v.a0.z, v.a0.w);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    o.f_TEXCOORD0.zw = float2(0.0, 0.0);
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[57];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[22] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[23] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[24] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[25] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[26] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[27] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[28] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[29] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[30] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[31] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[32] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[33] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[34] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[35] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[36] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[37] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[38] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[39] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[40] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[41] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[42] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[43] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[44] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[45] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[46] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[47] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[48] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[49] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[50] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[51] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[52] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[53] = float4(UNITY_MATRIX_VP_INVERSE[0][0], UNITY_MATRIX_VP_INVERSE[1][0], UNITY_MATRIX_VP_INVERSE[2][0], UNITY_MATRIX_VP_INVERSE[3][0]);
-cb0[54] = float4(UNITY_MATRIX_VP_INVERSE[0][1], UNITY_MATRIX_VP_INVERSE[1][1], UNITY_MATRIX_VP_INVERSE[2][1], UNITY_MATRIX_VP_INVERSE[3][1]);
-cb0[55] = float4(UNITY_MATRIX_VP_INVERSE[0][2], UNITY_MATRIX_VP_INVERSE[1][2], UNITY_MATRIX_VP_INVERSE[2][2], UNITY_MATRIX_VP_INVERSE[3][2]);
-cb0[56] = float4(UNITY_MATRIX_VP_INVERSE[0][3], UNITY_MATRIX_VP_INVERSE[1][3], UNITY_MATRIX_VP_INVERSE[2][3], UNITY_MATRIX_VP_INVERSE[3][3]);
-
-float4 cb1[8];
-cb1[0] = _Time;
-cb1[1] = _SinTime;
-cb1[2] = _CosTime;
-cb1[3] = unity_DeltaTime;
-cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb1[5] = _ProjectionParams;
-cb1[6] = _ScreenParams;
-cb1[7] = _ZBufferParams;
-
-float4 cb2[7];
-cb2[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb2[6] = float4(_EdgeBlendFactorInv.x, 0.0, 0.0, 0.0);
-
-
-	float4 o;
-
-	int4 r0;
-	float4 r1;
-	int4 r2;
-	int4 r3;
-	int4 r4;
-	float4 r5;
-	int4 r6;
-	r0.x = asint(_CameraDepthTexture.SampleLevel(sampler__CameraDepthTexture, i.texcoord.xy, i.texcoord.w));
-	r0.yzw = asint(float3(0, 0, 1));
-	r1.x = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, i.texcoord.xy, i.texcoord.w);
-	r1.yzw = float3(0, 0, 1);
-	r0.y = (r1.x < asfloat(r0.x)) ? -1 : 0;
-	if (r0.y != 0) {
-		r2.x = asint(_CameraGBufferTexture0.SampleLevel(sampler__CameraGBufferTexture0, i.texcoord.xy, i.texcoord.w));
-		r2.yzw = asint(float3(0, 0, 1));
-		r3.y = asint(_CameraGBufferTexture1.SampleLevel(sampler__CameraGBufferTexture1, i.texcoord.xy, i.texcoord.w).wxyz);
-		r3.xzw = asint(float3(1, 0, 0));
-		r4.x = asint(_CameraGBufferTexture2.SampleLevel(sampler__CameraGBufferTexture2, i.texcoord.xy, i.texcoord.w));
-		r4.yzw = asint(float3(0, 0, 1));
-		r5.x = asfloat(r2.w);
-		r5.y = 0.125;
-		r5.x = _GlobalWaterLookupTex.SampleLevel(sampler__GlobalWaterLookupTex, r5.xy, 0);
-		r5.yzw = float3(0, 0, 1);
-		r0.yzw = asint(asfloat(r4.xyz) * float3(2, 2, 2) + float3(-1, -1, -1));
-		r1.yz = i.texcoord.xy * float2(2, 2) + float2(-1, -1);
-		r6 = asint(-(r1.z) * cb0[54]);
-		r6 = asint(cb0[53] * r1.y + asfloat(r6));
-		r6 = asint(cb0[55] * asfloat(r0.x) + asfloat(r6));
-		r6 = asint(asfloat(r6) + cb0[56]);
-		r1.yzw = asfloat(r6.xyz) / asfloat(r6.www);
-		r0.x = asint(cb1[7].z * asfloat(r0.x) + cb1[7].w);
-		r0.x = asint(1 / asfloat(r0.x));
-		r1.x = cb1[7].z * r1.x + cb1[7].w;
-		r1.x = 1 / r1.x;
-		r1.yzw = -(r1.yzw) + cb1[4].xyz;
-		r2.y = asint(dot(r1.yzw, r1.yzw));
-		r2.y = asint(rsqrt(asfloat(r2.y)));
-		r1.yzw = r1.yzw * asfloat(r2.yyy);
-		r2.y = (asfloat(r4.w) < 0.5) ? -1 : 0;
-		r2.z = asint(r5.w * 0.0399999991);
-		r4.xy = asint(asfloat(r0.yw) * asfloat(r2.zz));
-		r4.z = 0;
-		r6.xyz = asint(asfloat(r4.xyz) + i.texcoord.xyw);
-		r6.x = asint(_WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, asfloat(r6.xy), asfloat(r6.z)));
-		r6.yzw = asint(float3(0, 0, 1));
-		r2.z = asint(cb1[7].z * asfloat(r6.x) + cb1[7].w);
-		r2.z = asint(1 / asfloat(r2.z));
-		r2.z = asint(-(asfloat(r0.x)) + asfloat(r2.z));
-		r2.z = asint(saturate(asfloat(r2.z) * 4));
-		r4.xyz = asint(asfloat(r4.xyz) * asfloat(r2.zzz) + i.texcoord.xyw);
-		r6.x = asint(_RefractionTex.SampleLevel(sampler__RefractionTex, asfloat(r4.xy), asfloat(r4.z)));
-		r6.yzw = asint(float3(0, 0, 1));
-		r4.x = asint(_WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, asfloat(r4.xy), asfloat(r4.z)));
-		r4.yzw = asint(float3(0, 0, 1));
-		r2.z = asint(cb1[7].z * asfloat(r4.x) + cb1[7].w);
-		r2.z = asint(1 / asfloat(r2.z));
-		r2.z = asint(-(asfloat(r0.x)) + asfloat(r2.z));
-		r4.xyz = asint(asfloat(r2.zzz) * -(r5.xyz));
-		r4.xyz = asint(asfloat(r4.xyz) * float3(1.44269502, 1.44269502, 1.44269502));
-		r4.xyz = asint(exp2(asfloat(r4.xyz)));
-		r2.z = (asfloat(r2.z) < 0) ? -1 : 0;
-		r4.xyz = (r2.zzz != 0) ? int3(0, 0, 0) : r4.xyz;
-		r4.xyz = asint(asfloat(r6.xyz) * asfloat(r4.xyz));
-		r4.xyz = (r2.yyy != 0) ? r6.xyz : r4.xyz;
-		r5.x = _WaterColorTex.SampleLevel(sampler__WaterColorTex, i.texcoord.xy, i.texcoord.w);
-		r5.yzw = float3(0, 0, 1);
-		r0.y = asint(dot(asfloat(r0.yzw), r1.yzw));
-		r3.x = asint(max(asfloat(r0.y), 0));
-		r0.y = asint(-(asfloat(r3.x)) * asfloat(r3.x) + 1);
-		r0.z = (0.562500238 >= asfloat(r0.y)) ? -1 : 0;
-		r0.w = ~r0.z;
-		r0.y = asint(-(asfloat(r0.y)) * 1.77777696 + 1);
-		r0.y = asint(sqrt(asfloat(r0.y)));
-		r6.x = (r0.z != 0) ? r0.y : r3.x;
-		r6.yzw = int3(1017585127, 1017585127, 1017585127);
-		r3 = (r2.y != 0) ? r6 : r3;
-		r0.y = r0.w & r2.y;
-		r6 = asint(-(asfloat(r3)) + float4(1, 1, 1, 1));
-		r0.z = asint(asfloat(r6.x) * asfloat(r6.x));
-		r0.z = asint(asfloat(r0.z) * asfloat(r0.z));
-		r0.z = asint(asfloat(r6.x) * asfloat(r0.z));
-		r1.yzw = asfloat(r0.zzz) * asfloat(r6.yzw) + asfloat(r3.yzw);
-		r1.yzw = -(r1.yzw) + float3(1, 1, 1);
-		r0.yzw = (r0.yyy != 0) ? int3(0, 0, 0) : asint(r1.yzw);
-		r0.yzw = asint(asfloat(r0.yzw) * asfloat(r4.xyz));
-		r1.y = cb2[6].x * 0.600000024;
-		r0.x = asint(-(asfloat(r0.x)) + r1.x);
-		r0.x = asint(saturate(abs(asfloat(r0.x)) * r1.y));
-		r1.x = _RefractionTex.SampleLevel(sampler__RefractionTex, i.texcoord.xy, i.texcoord.w);
-		r1.yzw = float3(0, 0, 1);
-		r0.yzw = asint(asfloat(r0.yzw) * asfloat(r2.xxx) + r5.xyz);
-		r0.yzw = asint(-(r1.xyz) + asfloat(r0.yzw));
-		o.xyz = asfloat(r0.xxx) * asfloat(r0.yzw) + r1.xyz;
-		o.w = 1;
-		return o;
-	} else {
-		o.x = _RefractionTex.SampleLevel(sampler__RefractionTex, i.texcoord.xy, i.texcoord.w);
-		o.yzw = float3(0, 0, 1);
-		return o;
-	}
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 r4 = 0.0;
+    float4 r5 = 0.0;
+    float4 r6 = 0.0;
+    float4 cb0[57];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[22] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[23] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[24] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[25] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[26] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[27] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[28] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[29] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[30] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[31] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[32] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[33] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[34] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[35] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[36] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[37] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[38] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[39] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[40] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[41] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[42] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[43] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[44] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[45] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[46] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[47] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[48] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[49] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[50] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[51] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[52] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[53] = float4(UNITY_MATRIX_VP_INVERSE[0][0], UNITY_MATRIX_VP_INVERSE[1][0], UNITY_MATRIX_VP_INVERSE[2][0], UNITY_MATRIX_VP_INVERSE[3][0]);
+    cb0[54] = float4(UNITY_MATRIX_VP_INVERSE[0][1], UNITY_MATRIX_VP_INVERSE[1][1], UNITY_MATRIX_VP_INVERSE[2][1], UNITY_MATRIX_VP_INVERSE[3][1]);
+    cb0[55] = float4(UNITY_MATRIX_VP_INVERSE[0][2], UNITY_MATRIX_VP_INVERSE[1][2], UNITY_MATRIX_VP_INVERSE[2][2], UNITY_MATRIX_VP_INVERSE[3][2]);
+    cb0[56] = float4(UNITY_MATRIX_VP_INVERSE[0][3], UNITY_MATRIX_VP_INVERSE[1][3], UNITY_MATRIX_VP_INVERSE[2][3], UNITY_MATRIX_VP_INVERSE[3][3]);
+    float4 cb1[8];
+    cb1[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb1[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb1[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb1[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb1[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb1[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb1[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    float4 cb2[7];
+    cb2[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[4] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[5] = float4(0.0, 0.0, 0.0, 0.0);
+    cb2[6] = float4(_EdgeBlendFactorInv, 0.0, 0.0, 0.0);
+    _smp = _CameraDepthTexture.SampleLevel(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = asfloat((((r1.x) < (r0.x)) ? 0xFFFFFFFFu : 0u));
+    if (asuint(r0.y) != 0u) {
+        _smp = _CameraGBufferTexture0.SampleLevel(sampler__CameraGBufferTexture0, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        _smp = _CameraGBufferTexture1.SampleLevel(sampler__CameraGBufferTexture1, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r3.xyzw = float4(_smp.w, _smp.x, _smp.y, _smp.z);
+        _smp = _CameraGBufferTexture2.SampleLevel(sampler__CameraGBufferTexture2, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r5.x = r2.w;
+        r5.y = 0.125;
+        _smp = _GlobalWaterLookupTex.SampleLevel(sampler__GlobalWaterLookupTex, float2(r5.x, r5.y), 0.0);
+        r5.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r0.yzw = float3((r4.x * 0.0 + 0.0), (r4.x * 0.0 + 0.0), (r4.y * 0.0 + 0.0));
+        r1.yz = float2((i.f_TEXCOORD0.x * 0.0 + 0.0), (i.f_TEXCOORD0.x * 0.0 + 0.0));
+        r6.xyzw = float4((-(r1.z) * cb0[54].x), (-(r1.z) * cb0[54].y), (-(r1.z) * cb0[54].z), (-(r1.z) * cb0[54].w));
+        r6.xyzw = float4((cb0[53].x * r1.y + r6.x), (cb0[53].y * r1.y + r6.y), (cb0[53].z * r1.y + r6.z), (cb0[53].w * r1.y + r6.w));
+        r6.xyzw = float4((cb0[55].x * r0.x + r6.x), (cb0[55].y * r0.x + r6.y), (cb0[55].z * r0.x + r6.z), (cb0[55].w * r0.x + r6.w));
+        r6.xyzw = float4((r6.x + cb0[56].x), (r6.y + cb0[56].y), (r6.z + cb0[56].z), (r6.w + cb0[56].w));
+        r1.yzw = float3((r6.x / r6.w), (r6.x / r6.w), (r6.y / r6.w));
+        r0.x = (cb1[7].z * r0.x + cb1[7].w);
+        r0.x = (0.0 / r0.x);
+        r1.x = (cb1[7].z * r1.x + cb1[7].w);
+        r1.x = (0.0 / r1.x);
+        r1.yzw = float3((-(r1.y) + cb1[4].x), (-(r1.y) + cb1[4].x), (-(r1.z) + cb1[4].y));
+        r2.y = ((r1.y * r1.y) + (r1.z * r1.z) + (r1.w * r1.w));
+        r2.y = rsqrt(r2.y);
+        r1.yzw = float3((r1.y * r2.y), (r1.y * r2.y), (r1.z * r2.y));
+        r2.y = asfloat((((r4.w) < (0.5)) ? 0xFFFFFFFFu : 0u));
+        r2.z = (r5.w * 0.03999999910593033);
+        r4.xy = float2((r0.y * r2.z), (r0.w * r2.z));
+        r4.z = 0.0;
+        r6.xyz = float3((r4.x + i.f_TEXCOORD0.x), (r4.y + i.f_TEXCOORD0.y), (r4.z + i.f_TEXCOORD0.w));
+        _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(r6.x, r6.y), r6.z);
+        r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r2.z = (cb1[7].z * r6.x + cb1[7].w);
+        r2.z = (0.0 / r2.z);
+        r2.z = (-(r0.x) + r2.z);
+        r2.z = saturate((r2.z * 4.0));
+        r4.xyz = float3((r4.x * r2.z + i.f_TEXCOORD0.x), (r4.y * r2.z + i.f_TEXCOORD0.y), (r4.z * r2.z + i.f_TEXCOORD0.w));
+        _smp = _RefractionTex.SampleLevel(sampler__RefractionTex, float2(r4.x, r4.y), r4.z);
+        r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        _smp = _WaterlessDepthTexture.SampleLevel(sampler__WaterlessDepthTexture, float2(r4.x, r4.y), r4.z);
+        r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r2.z = (cb1[7].z * r4.x + cb1[7].w);
+        r2.z = (0.0 / r2.z);
+        r2.z = (-(r0.x) + r2.z);
+        r4.xyz = float3((r2.z * -(r5.x)), (r2.z * -(r5.y)), (r2.z * -(r5.z)));
+        r4.xyz = float3((r4.x * 0.0), (r4.y * 0.0), (r4.z * 0.0));
+        r4.xyz = float3(exp2(r4.x), exp2(r4.y), exp2(r4.z));
+        r2.z = asfloat((((r2.z) < (0.0)) ? 0xFFFFFFFFu : 0u));
+        r4.xyz = float3(((asuint(r2.z) != 0u) ? 0.0 : r4.x), ((asuint(r2.z) != 0u) ? 0.0 : r4.y), ((asuint(r2.z) != 0u) ? 0.0 : r4.z));
+        r4.xyz = float3((r6.x * r4.x), (r6.y * r4.y), (r6.z * r4.z));
+        r4.xyz = float3(((asuint(r2.y) != 0u) ? r6.x : r4.x), ((asuint(r2.y) != 0u) ? r6.y : r4.y), ((asuint(r2.y) != 0u) ? r6.z : r4.z));
+        _smp = _WaterColorTex.SampleLevel(sampler__WaterColorTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r5.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r0.y = ((r0.y * r1.y) + (r0.z * r1.z) + (r0.w * r1.w));
+        r3.x = max(r0.y, 0.0);
+        r0.y = (-(r3.x) * r3.x + 1.0);
+        r0.z = asfloat((((0.5625002384185791) >= (r0.y)) ? 0xFFFFFFFFu : 0u));
+        r0.w = asfloat(~asuint(r0.z));
+        r0.y = (-(r0.y) * 1.7777769565582275 + 1.0);
+        r0.y = sqrt(r0.y);
+        r6.x = ((asuint(r0.z) != 0u) ? r0.y : r3.x);
+        r6.yzw = float3(0.0, 0.0, 0.0);
+        r3.xyzw = float4(((asuint(r2.y) != 0u) ? r6.x : r3.x), ((asuint(r2.y) != 0u) ? r6.y : r3.y), ((asuint(r2.y) != 0u) ? r6.z : r3.z), ((asuint(r2.y) != 0u) ? r6.w : r3.w));
+        r0.y = asfloat((asuint(r0.w) & asuint(r2.y)));
+        r6.xyzw = float4((-(r3.x) + 0.0), (-(r3.y) + 0.0), (-(r3.z) + 0.0), (-(r3.w) + 0.0));
+        r0.z = (r6.x * r6.x);
+        r0.z = (r0.z * r0.z);
+        r0.z = (r6.x * r0.z);
+        r1.yzw = float3((r0.z * r6.y + r3.y), (r0.z * r6.y + r3.y), (r0.z * r6.z + r3.z));
+        r1.yzw = float3((-(r1.y) + 0.0), (-(r1.y) + 0.0), (-(r1.z) + 0.0));
+        r0.yzw = float3(((asuint(r0.y) != 0u) ? 0.0 : r1.y), ((asuint(r0.y) != 0u) ? 0.0 : r1.y), ((asuint(r0.y) != 0u) ? 0.0 : r1.z));
+        r0.yzw = float3((r0.y * r4.x), (r0.y * r4.x), (r0.z * r4.y));
+        r1.y = (cb2[6].x * 0.6000000238418579);
+        r0.x = (-(r0.x) + r1.x);
+        r0.x = saturate((abs(r0.x) * r1.y));
+        _smp = _RefractionTex.SampleLevel(sampler__RefractionTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        r0.yzw = float3((r0.y * r2.x + r5.x), (r0.y * r2.x + r5.x), (r0.z * r2.x + r5.y));
+        r0.yzw = float3((-(r1.x) + r0.y), (-(r1.x) + r0.y), (-(r1.y) + r0.z));
+        o0.xyz = float3((r0.x * r0.y + r1.x), (r0.x * r0.z + r1.y), (r0.x * r0.w + r1.z));
+        o0.w = 1.0;
+        return o0;
+    } else {
+        _smp = _RefractionTex.SampleLevel(sampler__RefractionTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), i.f_TEXCOORD0.w);
+        o0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+        return o0;
+    }
+    return o0;
 }
+
             ENDCG
         }
     }

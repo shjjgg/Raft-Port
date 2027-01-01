@@ -112,203 +112,277 @@ SubShader {
 
 	Pass {
 		CGPROGRAM
-		#pragma target 3.0
-		#pragma vertex VertShader
-		#pragma fragment PixShader
-		#pragma shader_feature __ BEVEL_ON
-		#pragma shader_feature __ UNDERLAY_ON UNDERLAY_INNER
-		#pragma shader_feature __ GLOW_ON
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : NORMAL0;
+    float4 a2 : COLOR0;
+    float4 a3 : TEXCOORD0;
+    float4 a4 : TEXCOORD1;
+};
+struct v2f {
+    float4 f_SV_Position : SV_Position;
+    float4 f_COLOR0 : COLOR0;
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_TEXCOORD5 : TEXCOORD5;
+};
+float _FaceDilate;
+float _OutlineSoftness;
+float _OutlineWidth;
+float4x4 _EnvMatrix;
+float _WeightNormal;
+float _WeightBold;
+float _ScaleRatioA;
+float _VertexOffsetX;
+float _VertexOffsetY;
+float4 _ClipRect;
+float _MaskSoftnessX;
+float _MaskSoftnessY;
+float _GradientScale;
+float _ScaleX;
+float _ScaleY;
+float _PerspectiveFilter;
+float4 _FaceTex_ST;
+float4 _OutlineTex_ST;
+float _FaceUVSpeedX;
+float _FaceUVSpeedY;
+float4 _FaceColor;
+float _OutlineUVSpeedX;
+float _OutlineUVSpeedY;
+float4 _OutlineColor;
+Texture2D _MainTex;
+SamplerState sampler__MainTex;
+Texture2D _OutlineTex;
+SamplerState sampler__OutlineTex;
+Texture2D _FaceTex;
+SamplerState sampler__FaceTex;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[31];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[4] = float4(_FaceDilate, _OutlineSoftness, 0.0, 0.0);
+    cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[6] = float4(_OutlineWidth, 0.0, 0.0, 0.0);
+    cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[11] = float4(_EnvMatrix[0][0], _EnvMatrix[1][0], _EnvMatrix[2][0], _EnvMatrix[3][0]);
+    cb0[12] = float4(_EnvMatrix[0][1], _EnvMatrix[1][1], _EnvMatrix[2][1], _EnvMatrix[3][1]);
+    cb0[13] = float4(_EnvMatrix[0][2], _EnvMatrix[1][2], _EnvMatrix[2][2], _EnvMatrix[3][2]);
+    cb0[14] = float4(_EnvMatrix[0][3], _EnvMatrix[1][3], _EnvMatrix[2][3], _EnvMatrix[3][3]);
+    cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[22] = float4(0.0, _WeightNormal, _WeightBold, _ScaleRatioA);
+    cb0[23] = float4(0.0, 0.0, _VertexOffsetX, _VertexOffsetY);
+    cb0[24] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[25] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[26] = float4(_ClipRect.x, _ClipRect.y, _ClipRect.z, _ClipRect.w);
+    cb0[27] = float4(_MaskSoftnessX, _MaskSoftnessY, 0.0, 0.0);
+    cb0[28] = float4(_GradientScale, _ScaleX, _ScaleY, _PerspectiveFilter);
+    cb0[29] = float4(_FaceTex_ST.x, _FaceTex_ST.y, _FaceTex_ST.z, _FaceTex_ST.w);
+    cb0[30] = float4(_OutlineTex_ST.x, _OutlineTex_ST.y, _OutlineTex_ST.z, _OutlineTex_ST.w);
+    float4 cb1[7];
+    cb1[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb1[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb1[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb1[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb1[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb1[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb1[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    float4 cb2[7];
+    cb2[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb2[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb2[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb2[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    cb2[4] = float4(unity_WorldToObject[0][0], unity_WorldToObject[1][0], unity_WorldToObject[2][0], unity_WorldToObject[3][0]);
+    cb2[5] = float4(unity_WorldToObject[0][1], unity_WorldToObject[1][1], unity_WorldToObject[2][1], unity_WorldToObject[3][1]);
+    cb2[6] = float4(unity_WorldToObject[0][2], unity_WorldToObject[1][2], unity_WorldToObject[2][2], unity_WorldToObject[3][2]);
+    float4 cb3[21];
+    cb3[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb3[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb3[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb3[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb3[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb3[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb3[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb3[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb3[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb3[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb3[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb3[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb3[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb3[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb3[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb3[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb3[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb3[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb3[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb3[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb3[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    r0.xy = float2((v.a0.x + cb0[23].z), (v.a0.y + cb0[23].w));
+    r1.xyzw = float4((r0.y * cb2[1].x), (r0.y * cb2[1].y), (r0.y * cb2[1].z), (r0.y * cb2[1].w));
+    r1.xyzw = float4((cb2[0].x * r0.x + r1.x), (cb2[0].y * r0.x + r1.y), (cb2[0].z * r0.x + r1.z), (cb2[0].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[2].x * v.a0.z + r1.x), (cb2[2].y * v.a0.z + r1.y), (cb2[2].z * v.a0.z + r1.z), (cb2[2].w * v.a0.z + r1.w));
+    r2.xyzw = float4((r1.x + cb2[3].x), (r1.y + cb2[3].y), (r1.z + cb2[3].z), (r1.w + cb2[3].w));
+    r1.xyz = float3((cb2[3].x * v.a0.w + r1.x), (cb2[3].y * v.a0.w + r1.y), (cb2[3].z * v.a0.w + r1.z));
+    r1.xyz = float3((-(r1.x) + cb1[4].x), (-(r1.y) + cb1[4].y), (-(r1.z) + cb1[4].z));
+    r3.xyzw = float4((r2.y * cb3[18].x), (r2.y * cb3[18].y), (r2.y * cb3[18].z), (r2.y * cb3[18].w));
+    r3.xyzw = float4((cb3[17].x * r2.x + r3.x), (cb3[17].y * r2.x + r3.y), (cb3[17].z * r2.x + r3.z), (cb3[17].w * r2.x + r3.w));
+    r3.xyzw = float4((cb3[19].x * r2.z + r3.x), (cb3[19].y * r2.z + r3.y), (cb3[19].z * r2.z + r3.z), (cb3[19].w * r2.z + r3.w));
+    r2.xyzw = float4((cb3[20].x * r2.w + r3.x), (cb3[20].y * r2.w + r3.y), (cb3[20].z * r2.w + r3.z), (cb3[20].w * r2.w + r3.w));
+    o.f_SV_Position.xyzw = float4(r2.x, r2.y, r2.z, r2.w);
+    o.f_COLOR0.xyzw = float4(v.a2.x, v.a2.y, v.a2.z, v.a2.w);
+    o.f_TEXCOORD0.xy = float2(v.a3.x, v.a3.y);
+    r2.x = ((v.a1.x * cb2[4].x) + (v.a1.y * cb2[4].y) + (v.a1.z * cb2[4].z));
+    r2.y = ((v.a1.x * cb2[5].x) + (v.a1.y * cb2[5].y) + (v.a1.z * cb2[5].z));
+    r2.z = ((v.a1.x * cb2[6].x) + (v.a1.y * cb2[6].y) + (v.a1.z * cb2[6].z));
+    r0.z = ((r2.x * r2.x) + (r2.y * r2.y) + (r2.z * r2.z));
+    r0.z = rsqrt(r0.z);
+    r2.xyz = float3((r0.z * r2.x), (r0.z * r2.y), (r0.z * r2.z));
+    r0.z = ((r1.x * r1.x) + (r1.y * r1.y) + (r1.z * r1.z));
+    r0.z = rsqrt(r0.z);
+    r3.xyz = float3((r0.z * r1.x), (r0.z * r1.y), (r0.z * r1.z));
+    r0.z = ((r2.x * r3.x) + (r2.y * r3.y) + (r2.z * r3.z));
+    r2.xy = float2((cb1[6].y * cb3[6].x), (cb1[6].y * cb3[6].y));
+    r2.xy = float2((cb3[5].x * cb1[6].x + r2.x), (cb3[5].y * cb1[6].x + r2.y));
+    r2.xy = float2((abs(r2.x) * cb0[28].y), (abs(r2.y) * cb0[28].z));
+    r2.xy = float2((r2.w / r2.x), (r2.w / r2.y));
+    r0.w = ((r2.x * r2.x) + (r2.y * r2.y));
+    r2.xy = float2((cb0[27].x * 0.0 + r2.x), (cb0[27].y * 0.0 + r2.y));
+    o.f_TEXCOORD2.zw = float2((0.0 / r2.x), (0.0 / r2.x));
+    r0.w = rsqrt(r0.w);
+    r1.w = (abs(v.a4.y) * cb0[28].x);
+    r0.w = (r0.w * r1.w);
+    r1.w = (r0.w * 1.5);
+    r2.x = (-(cb0[28].w) + 1.0);
+    r2.x = (abs(r1.w) * r2.x);
+    r0.w = (r0.w * 1.5 + -(r2.x));
+    r0.z = (abs(r0.z) * r0.w + r2.x);
+    r0.w = asfloat((((cb3[8].w) == (0.0)) ? 0xFFFFFFFFu : 0u));
+    r2.y = ((asuint(r0.w) != 0u) ? r0.z : r1.w);
+    r0.z = asfloat((((0.0) >= (v.a4.y)) ? 0xFFFFFFFFu : 0u));
+    r0.z = asfloat((asuint(r0.z) & asuint(1.0)));
+    r0.w = (-(cb0[22].y) + cb0[22].z);
+    r0.z = (r0.z * r0.w + cb0[22].y);
+    r0.z = (r0.z * 0.25 + cb0[4].x);
+    r0.z = (r0.z * cb0[22].w);
+    r2.w = (r0.z * 0.5);
+    o.f_TEXCOORD1.yw = float2(r2.y, r2.y);
+    r0.w = (0.5 / r2.y);
+    r1.w = (-(cb0[6].x) * cb0[22].w + 1.0);
+    r1.w = (-(cb0[4].y) * cb0[22].w + r1.w);
+    r1.w = (r1.w * 0.5 + -(r0.w));
+    o.f_TEXCOORD1.x = (-(r0.z) * 0.5 + r1.w);
+    r0.z = (-(r0.z) * 0.5 + 0.5);
+    o.f_TEXCOORD1.z = (r0.w + r0.z);
+    r2.xyzw = float4(max(cb0[26].x, 0.0), max(cb0[26].y, 0.0), max(cb0[26].z, 0.0), max(cb0[26].w, 0.0));
+    r2.xyzw = float4(min(r2.x, 0.0), min(r2.y, 0.0), min(r2.z, 0.0), min(r2.w, 0.0));
+    r0.xy = float2((r0.x * 0.0 + -(r2.x)), (r0.y * 0.0 + -(r2.y)));
+    o.f_TEXCOORD2.xy = float2((-(r2.z) + r0.x), (-(r2.w) + r0.y));
+    r0.xyz = float3((r1.y * cb0[12].x), (r1.y * cb0[12].y), (r1.y * cb0[12].z));
+    r0.xyz = float3((cb0[11].x * r1.x + r0.x), (cb0[11].y * r1.x + r0.y), (cb0[11].z * r1.x + r0.z));
+    o.f_TEXCOORD3.xyz = float3((cb0[13].x * r1.z + r0.x), (cb0[13].y * r1.z + r0.y), (cb0[13].z * r1.z + r0.z));
+    r0.x = (v.a4.x * 0.000244140625);
+    r0.z = floor(r0.x);
+    r0.w = (-(r0.z) * 4096.0 + v.a4.x);
+    r0.xy = float2((r0.z * 0.0), (r0.w * 0.0));
+    o.f_TEXCOORD5.xy = float2((r0.x * cb0[29].x + cb0[29].z), (r0.y * cb0[29].y + cb0[29].w));
+    o.f_TEXCOORD5.zw = float2((r0.x * cb0[30].x + cb0[30].z), (r0.x * cb0[30].x + cb0[30].z));
+    return o;
+}
 
-		#pragma multi_compile __ UNITY_UI_CLIP_RECT
-		#pragma multi_compile __ UNITY_UI_ALPHACLIP
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[23];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(_FaceUVSpeedX, _FaceUVSpeedY, 0.0, 0.0);
+    cb0[3] = float4(_FaceColor.x, _FaceColor.y, _FaceColor.z, _FaceColor.w);
+    cb0[4] = float4(0.0, _OutlineSoftness, _OutlineUVSpeedX, _OutlineUVSpeedY);
+    cb0[5] = float4(_OutlineColor.x, _OutlineColor.y, _OutlineColor.z, _OutlineColor.w);
+    cb0[6] = float4(_OutlineWidth, 0.0, 0.0, 0.0);
+    cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[18] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[19] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[20] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[21] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[22] = float4(0.0, 0.0, 0.0, _ScaleRatioA);
+    float4 cb1[1];
+    cb1[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.x = (r0.w + -(i.f_TEXCOORD1.x));
+    r0.y = (-(r0.w) + i.f_TEXCOORD1.z);
+    r0.x = asfloat((((r0.x) < (0.0)) ? 0xFFFFFFFFu : 0u));
+    if (asuint(r0.x) != 0u) discard;
+    r0.x = (cb0[6].x * cb0[22].w);
+    r0.x = (r0.x * i.f_TEXCOORD1.y);
+    r0.z = min(r0.x, 1.0);
+    r0.x = (r0.x * 0.5);
+    r0.z = sqrt(r0.z);
+    r0.w = saturate((r0.y * i.f_TEXCOORD1.y + r0.x));
+    r0.x = (r0.y * i.f_TEXCOORD1.y + -(r0.x));
+    r0.y = (r0.z * r0.w);
+    r0.zw = float2((cb0[4].z * cb1[0].y + i.f_TEXCOORD5.z), (cb0[4].z * cb1[0].y + i.f_TEXCOORD5.z));
+    _smp = _OutlineTex.Sample(sampler__OutlineTex, float2(r0.z, r0.w));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.xyzw = float4((r1.x * cb0[5].x), (r1.y * cb0[5].y), (r1.z * cb0[5].z), (r1.w * cb0[5].w));
+    r1.xyz = float3((r1.w * r1.x), (r1.w * r1.y), (r1.w * r1.z));
+    r2.xyz = float3((i.f_COLOR0.x * cb0[3].x), (i.f_COLOR0.y * cb0[3].y), (i.f_COLOR0.z * cb0[3].z));
+    r0.zw = float2((cb0[2].x * cb1[0].y + i.f_TEXCOORD5.x), (cb0[2].x * cb1[0].y + i.f_TEXCOORD5.x));
+    _smp = _FaceTex.Sample(sampler__FaceTex, float2(r0.z, r0.w));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.xyz = float3((r2.x * r3.x), (r2.y * r3.y), (r2.z * r3.z));
+    r3.w = (r3.w * cb0[3].w);
+    r3.xyz = float3((r2.x * r3.w), (r2.y * r3.w), (r2.z * r3.w));
+    r1.xyzw = float4((r1.x + -(r3.x)), (r1.y + -(r3.y)), (r1.z + -(r3.z)), (r1.w + -(r3.w)));
+    r1.xyzw = float4((r0.y * r1.x + r3.x), (r0.y * r1.y + r3.y), (r0.y * r1.z + r3.z), (r0.y * r1.w + r3.w));
+    r0.y = (cb0[4].y * cb0[22].w);
+    r0.z = (r0.y * i.f_TEXCOORD1.y);
+    r0.y = (r0.y * i.f_TEXCOORD1.y + 1.0);
+    r0.x = (r0.z * 0.5 + r0.x);
+    r0.x = saturate((r0.x / r0.y));
+    r0.x = (-(r0.x) + 1.0);
+    r0.xyzw = float4((r0.x * r1.x), (r0.x * r1.y), (r0.x * r1.z), (r0.x * r1.w));
+    o0.xyzw = float4((r0.x * i.f_COLOR0.w), (r0.y * i.f_COLOR0.w), (r0.z * i.f_COLOR0.w), (r0.w * i.f_COLOR0.w));
+    return o0;
+}
 
-		#include "UnityCG.cginc"
-		#include "UnityUI.cginc"
-		#include "TMPro_Properties.cginc"
-		#include "TMPro.cginc"
-
-		struct vertex_t {
-			UNITY_VERTEX_INPUT_INSTANCE_ID
-			float4	position		: POSITION;
-			float3	normal			: NORMAL;
-			fixed4	color			: COLOR;
-			float2	texcoord0		: TEXCOORD0;
-			float2	texcoord1		: TEXCOORD1;
-		};
-
-
-		struct pixel_t {
-			UNITY_VERTEX_INPUT_INSTANCE_ID
-			UNITY_VERTEX_OUTPUT_STEREO
-			float4	position		: SV_POSITION;
-			fixed4	color			: COLOR;
-			float2	atlas			: TEXCOORD0;		// Atlas
-			float4	param			: TEXCOORD1;		// alphaClip, scale, bias, weight
-			float4	mask			: TEXCOORD2;		// Position in object space(xy), pixel Size(zw)
-			float3	viewDir			: TEXCOORD3;
-
-		#if (UNDERLAY_ON || UNDERLAY_INNER)
-			float4	texcoord2		: TEXCOORD4;		// u,v, scale, bias
-			fixed4	underlayColor	: COLOR1;
-		#endif
-			float4 textures			: TEXCOORD5;
-		};
-
-		// Used by Unity internally to handle Texture Tiling and Offset.
-		float4 _FaceTex_ST;
-		float4 _OutlineTex_ST;
-
-		pixel_t VertShader(vertex_t input)
-		{
-			pixel_t output;
-
-			UNITY_INITIALIZE_OUTPUT(pixel_t, output);
-			UNITY_SETUP_INSTANCE_ID(input);
-			UNITY_TRANSFER_INSTANCE_ID(input,output);
-			UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
-
-			float bold = step(input.texcoord1.y, 0);
-
-			float4 vert = input.position;
-			vert.x += _VertexOffsetX;
-			vert.y += _VertexOffsetY;
-
-			float4 vPosition = UnityObjectToClipPos(vert);
-
-			float2 pixelSize = vPosition.w;
-			pixelSize /= float2(_ScaleX, _ScaleY) * abs(mul((float2x2)UNITY_MATRIX_P, _ScreenParams.xy));
-			float scale = rsqrt(dot(pixelSize, pixelSize));
-			scale *= abs(input.texcoord1.y) * _GradientScale * (_Sharpness + 1);
-			if (UNITY_MATRIX_P[3][3] == 0) scale = lerp(abs(scale) * (1 - _PerspectiveFilter), scale, abs(dot(UnityObjectToWorldNormal(input.normal.xyz), normalize(WorldSpaceViewDir(vert)))));
-
-			float weight = lerp(_WeightNormal, _WeightBold, bold) / 4.0;
-			weight = (weight + _FaceDilate) * _ScaleRatioA * 0.5;
-
-			float bias =(.5 - weight) + (.5 / scale);
-
-			float alphaClip = (1.0 - _OutlineWidth*_ScaleRatioA - _OutlineSoftness*_ScaleRatioA);
-
-		#if GLOW_ON
-			alphaClip = min(alphaClip, 1.0 - _GlowOffset * _ScaleRatioB - _GlowOuter * _ScaleRatioB);
-		#endif
-
-			alphaClip = alphaClip / 2.0 - ( .5 / scale) - weight;
-
-		#if (UNDERLAY_ON || UNDERLAY_INNER)
-			float4 underlayColor = _UnderlayColor;
-			underlayColor.rgb *= underlayColor.a;
-
-			float bScale = scale;
-			bScale /= 1 + ((_UnderlaySoftness*_ScaleRatioC) * bScale);
-			float bBias = (0.5 - weight) * bScale - 0.5 - ((_UnderlayDilate * _ScaleRatioC) * 0.5 * bScale);
-
-			float x = -(_UnderlayOffsetX * _ScaleRatioC) * _GradientScale / _TextureWidth;
-			float y = -(_UnderlayOffsetY * _ScaleRatioC) * _GradientScale / _TextureHeight;
-			float2 bOffset = float2(x, y);
-		#endif
-
-			// Generate UV for the Masking Texture
-			float4 clampedRect = clamp(_ClipRect, -2e10, 2e10);
-			float2 maskUV = (vert.xy - clampedRect.xy) / (clampedRect.zw - clampedRect.xy);
-
-			// Support for texture tiling and offset
-			float2 textureUV = UnpackUV(input.texcoord1.x);
-			float2 faceUV = TRANSFORM_TEX(textureUV, _FaceTex);
-			float2 outlineUV = TRANSFORM_TEX(textureUV, _OutlineTex);
-
-
-			output.position = vPosition;
-			output.color = input.color;
-			output.atlas =	input.texcoord0;
-			output.param =	float4(alphaClip, scale, bias, weight);
-			output.mask = half4(vert.xy * 2 - clampedRect.xy - clampedRect.zw, 0.25 / (0.25 * half2(_MaskSoftnessX, _MaskSoftnessY) + pixelSize.xy));
-			output.viewDir =	mul((float3x3)_EnvMatrix, _WorldSpaceCameraPos.xyz - mul(unity_ObjectToWorld, vert).xyz);
-			#if (UNDERLAY_ON || UNDERLAY_INNER)
-			output.texcoord2 = float4(input.texcoord0 + bOffset, bScale, bBias);
-			output.underlayColor =	underlayColor;
-			#endif
-			output.textures = float4(faceUV, outlineUV);
-
-			return output;
-		}
-
-
-		fixed4 PixShader(pixel_t input) : SV_Target
-		{
-			UNITY_SETUP_INSTANCE_ID(input);
-
-			float c = tex2D(_MainTex, input.atlas).a;
-
-		#ifndef UNDERLAY_ON
-			clip(c - input.param.x);
-		#endif
-
-			float	scale	= input.param.y;
-			float	bias	= input.param.z;
-			float	weight	= input.param.w;
-			float	sd = (bias - c) * scale;
-
-			float outline = (_OutlineWidth * _ScaleRatioA) * scale;
-			float softness = (_OutlineSoftness * _ScaleRatioA) * scale;
-
-			half4 faceColor = _FaceColor;
-			half4 outlineColor = _OutlineColor;
-
-			faceColor.rgb *= input.color.rgb;
-
-			faceColor *= tex2D(_FaceTex, input.textures.xy + float2(_FaceUVSpeedX, _FaceUVSpeedY) * _Time.y);
-			outlineColor *= tex2D(_OutlineTex, input.textures.zw + float2(_OutlineUVSpeedX, _OutlineUVSpeedY) * _Time.y);
-
-			faceColor = GetColor(sd, faceColor, outlineColor, outline, softness);
-
-		#if BEVEL_ON
-			float3 dxy = float3(0.5 / _TextureWidth, 0.5 / _TextureHeight, 0);
-			float3 n = GetSurfaceNormal(input.atlas, weight, dxy);
-
-			float3 bump = UnpackNormal(tex2D(_BumpMap, input.textures.xy + float2(_FaceUVSpeedX, _FaceUVSpeedY) * _Time.y)).xyz;
-			bump *= lerp(_BumpFace, _BumpOutline, saturate(sd + outline * 0.5));
-			n = normalize(n- bump);
-
-			float3 light = normalize(float3(sin(_LightAngle), cos(_LightAngle), -1.0));
-
-			float3 col = GetSpecular(n, light);
-			faceColor.rgb += col*faceColor.a;
-			faceColor.rgb *= 1-(dot(n, light)*_Diffuse);
-			faceColor.rgb *= lerp(_Ambient, 1, n.z*n.z);
-
-			fixed4 reflcol = texCUBE(_Cube, reflect(input.viewDir, -n));
-			faceColor.rgb += reflcol.rgb * lerp(_ReflectFaceColor.rgb, _ReflectOutlineColor.rgb, saturate(sd + outline * 0.5)) * faceColor.a;
-		#endif
-
-		#if UNDERLAY_ON
-			float d = tex2D(_MainTex, input.texcoord2.xy).a * input.texcoord2.z;
-			faceColor += input.underlayColor * saturate(d - input.texcoord2.w) * (1 - faceColor.a);
-		#endif
-
-		#if UNDERLAY_INNER
-			float d = tex2D(_MainTex, input.texcoord2.xy).a * input.texcoord2.z;
-			faceColor += input.underlayColor * (1 - saturate(d - input.texcoord2.w)) * saturate(1 - sd) * (1 - faceColor.a);
-		#endif
-
-		#if GLOW_ON
-			float4 glowColor = GetGlowColor(sd, scale);
-			faceColor.rgb += glowColor.rgb * glowColor.a;
-		#endif
-
-		// Alternative implementation to UnityGet2DClipping with support for softness.
-		#if UNITY_UI_CLIP_RECT
-			half2 m = saturate((_ClipRect.zw - _ClipRect.xy - abs(input.mask.xy)) * input.mask.zw);
-			faceColor *= m.x * m.y;
-		#endif
-
-		#if UNITY_UI_ALPHACLIP
-			clip(faceColor.a - 0.001);
-		#endif
-
-			return faceColor * input.color.a;
-		}
-
-		ENDCG
+            ENDCG
 	}
 }
 

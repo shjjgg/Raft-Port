@@ -18,296 +18,287 @@ Shader "Hidden/BilateralBlur"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
 };
-
-Texture2D _CameraDepthTexture;
 Texture2D _MainTex;
-
-SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
+Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	float4 r4;
-	r0.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-5, 0));
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-6, 0));
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-7, 0));
-	r3.yzw = float3(0, 0, 1);
-	r4.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-7, 0));
-	r4.yzw = float3(0, 0, 1);
-	r0.w = cb0[7].z * r4.x + cb0[7].w;
-	r0.w = 1 / r0.w;
-	r4.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r4.yzw = float3(0, 0, 1);
-	r1.w = cb0[7].z * r4.x + cb0[7].w;
-	r1.w = 1 / r1.w;
-	r0.w = -(r0.w) + r1.w;
-	r0.w = abs(r0.w) * 0.5;
-	r0.w = r0.w * r0.w;
-	r0.w = r0.w * -1.44269502;
-	r0.w = exp2(r0.w);
-	r3.w = r0.w * 0.0277537704;
-	r0.w = r0.w * 0.0277537704 + 0.0854876339;
-	r3.xyz = r3.xyz * r3.www;
-	r2.xyz = r2.xyz * float3(0.0854876339, 0.0854876339, 0.0854876339) + r3.xyz;
-	o.w = r2.w;
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-6, 0));
-	r3.yzw = float3(0, 0, 1);
-	r2.w = cb0[7].z * r3.x + cb0[7].w;
-	r2.w = 1 / r2.w;
-	r2.w = r1.w + -(r2.w);
-	r2.w = abs(r2.w) * 0.5;
-	r2.w = r2.w * r2.w;
-	r2.w = r2.w * -1.44269502;
-	r2.w = exp2(r2.w);
-	r3.x = r2.w * 0.0374063700;
-	r0.w = r2.w * 0.0374063700 + r0.w;
-	r1.xyz = r3.xxx * r1.xyz + r2.xyz;
-	r2.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-5, 0));
-	r2.yzw = float3(0, 0, 1);
-	r2.x = cb0[7].z * r2.x + cb0[7].w;
-	r2.x = 1 / r2.x;
-	r2.x = r1.w + -(r2.x);
-	r2.x = abs(r2.x) * 0.5;
-	r2.x = r2.x * r2.x;
-	r2.x = r2.x * -1.44269502;
-	r2.x = exp2(r2.x);
-	r2.y = r2.x * 0.0481534190;
-	r0.w = r2.x * 0.0481534190 + r0.w;
-	r0.xyz = r2.yyy * r0.xyz + r1.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-4, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-4, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0592061132;
-	r0.w = r1.x * 0.0592061132 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-3, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-3, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0695286617;
-	r0.w = r1.x * 0.0695286617 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-2, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-2, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0779864416;
-	r0.w = r1.x * 0.0779864416 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-1, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(-1, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0835472643;
-	r0.w = r1.x * 0.0835472643 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(1, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(1, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0835472643;
-	r0.w = r1.x * 0.0835472643 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(2, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(2, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0779864416;
-	r0.w = r1.x * 0.0779864416 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(3, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(3, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0695286617;
-	r0.w = r1.x * 0.0695286617 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(4, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(4, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0592061132;
-	r0.w = r1.x * 0.0592061132 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(5, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(5, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0481534190;
-	r0.w = r1.x * 0.0481534190 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(6, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(6, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0374063700;
-	r0.w = r1.x * 0.0374063700 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(7, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(7, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0277537704;
-	r0.w = r1.x * 0.0277537704 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	o.xyz = r0.xyz / r0.www;
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 r4 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-5, 0));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-6, 0));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-7, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-7, 0));
+    r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (cb0[7].z * r4.x + cb0[7].w);
+    r0.w = (0.0 / r0.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.w = (cb0[7].z * r4.x + cb0[7].w);
+    r1.w = (0.0 / r1.w);
+    r0.w = (-(r0.w) + r1.w);
+    r0.w = (abs(r0.w) * 0.5);
+    r0.w = (r0.w * r0.w);
+    r0.w = (r0.w * -1.4426950216293335);
+    r0.w = exp2(r0.w);
+    r3.w = (r0.w * 0.027753770351409912);
+    r0.w = (r0.w * 0.027753770351409912 + 0.08548763394355774);
+    r3.xyz = float3((r3.x * r3.w), (r3.y * r3.w), (r3.z * r3.w));
+    r2.xyz = float3((r2.x * 0.0 + r3.x), (r2.y * 0.0 + r3.y), (r2.z * 0.0 + r3.z));
+    o0.w = r2.w;
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-6, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.w = (cb0[7].z * r3.x + cb0[7].w);
+    r2.w = (0.0 / r2.w);
+    r2.w = (r1.w + -(r2.w));
+    r2.w = (abs(r2.w) * 0.5);
+    r2.w = (r2.w * r2.w);
+    r2.w = (r2.w * -1.4426950216293335);
+    r2.w = exp2(r2.w);
+    r3.x = (r2.w * 0.03740637004375458);
+    r0.w = (r2.w * 0.03740637004375458 + r0.w);
+    r1.xyz = float3((r3.x * r1.x + r2.x), (r3.x * r1.y + r2.y), (r3.x * r1.z + r2.z));
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-5, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.x = (cb0[7].z * r2.x + cb0[7].w);
+    r2.x = (0.0 / r2.x);
+    r2.x = (r1.w + -(r2.x));
+    r2.x = (abs(r2.x) * 0.5);
+    r2.x = (r2.x * r2.x);
+    r2.x = (r2.x * -1.4426950216293335);
+    r2.x = exp2(r2.x);
+    r2.y = (r2.x * 0.04815341904759407);
+    r0.w = (r2.x * 0.04815341904759407 + r0.w);
+    r0.xyz = float3((r2.y * r0.x + r1.x), (r2.y * r0.y + r1.y), (r2.y * r0.z + r1.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-4, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-4, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.05920611321926117);
+    r0.w = (r1.x * 0.05920611321926117 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-3, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-3, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.06952866166830063);
+    r0.w = (r1.x * 0.06952866166830063 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-2, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-2, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07798644155263901);
+    r0.w = (r1.x * 0.07798644155263901 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-1, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-1, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.08354726433753967);
+    r0.w = (r1.x * 0.08354726433753967 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(1, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(1, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.08354726433753967);
+    r0.w = (r1.x * 0.08354726433753967 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(2, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(2, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07798644155263901);
+    r0.w = (r1.x * 0.07798644155263901 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(3, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(3, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.06952866166830063);
+    r0.w = (r1.x * 0.06952866166830063 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(4, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(4, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.05920611321926117);
+    r0.w = (r1.x * 0.05920611321926117 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(5, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(5, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.04815341904759407);
+    r0.w = (r1.x * 0.04815341904759407 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(6, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(6, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.03740637004375458);
+    r0.w = (r1.x * 0.03740637004375458 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(7, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(7, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.027753770351409912);
+    r0.w = (r1.x * 0.027753770351409912 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    o0.xyz = float3((r0.x / r0.w), (r0.y / r0.w), (r0.z / r0.w));
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -319,296 +310,287 @@ cb0[7] = _ZBufferParams;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
 };
-
-Texture2D _CameraDepthTexture;
 Texture2D _MainTex;
-
-SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__MainTex;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
+Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	float4 r4;
-	r0.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -5));
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -6));
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -7));
-	r3.yzw = float3(0, 0, 1);
-	r4.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -7));
-	r4.yzw = float3(0, 0, 1);
-	r0.w = cb0[7].z * r4.x + cb0[7].w;
-	r0.w = 1 / r0.w;
-	r4.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r4.yzw = float3(0, 0, 1);
-	r1.w = cb0[7].z * r4.x + cb0[7].w;
-	r1.w = 1 / r1.w;
-	r0.w = -(r0.w) + r1.w;
-	r0.w = abs(r0.w) * 0.5;
-	r0.w = r0.w * r0.w;
-	r0.w = r0.w * -1.44269502;
-	r0.w = exp2(r0.w);
-	r3.w = r0.w * 0.0277537704;
-	r0.w = r0.w * 0.0277537704 + 0.0854876339;
-	r3.xyz = r3.xyz * r3.www;
-	r2.xyz = r2.xyz * float3(0.0854876339, 0.0854876339, 0.0854876339) + r3.xyz;
-	o.w = r2.w;
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -6));
-	r3.yzw = float3(0, 0, 1);
-	r2.w = cb0[7].z * r3.x + cb0[7].w;
-	r2.w = 1 / r2.w;
-	r2.w = r1.w + -(r2.w);
-	r2.w = abs(r2.w) * 0.5;
-	r2.w = r2.w * r2.w;
-	r2.w = r2.w * -1.44269502;
-	r2.w = exp2(r2.w);
-	r3.x = r2.w * 0.0374063700;
-	r0.w = r2.w * 0.0374063700 + r0.w;
-	r1.xyz = r3.xxx * r1.xyz + r2.xyz;
-	r2.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -5));
-	r2.yzw = float3(0, 0, 1);
-	r2.x = cb0[7].z * r2.x + cb0[7].w;
-	r2.x = 1 / r2.x;
-	r2.x = r1.w + -(r2.x);
-	r2.x = abs(r2.x) * 0.5;
-	r2.x = r2.x * r2.x;
-	r2.x = r2.x * -1.44269502;
-	r2.x = exp2(r2.x);
-	r2.y = r2.x * 0.0481534190;
-	r0.w = r2.x * 0.0481534190 + r0.w;
-	r0.xyz = r2.yyy * r0.xyz + r1.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -4));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -4));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0592061132;
-	r0.w = r1.x * 0.0592061132 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -3));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -3));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0695286617;
-	r0.w = r1.x * 0.0695286617 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -2));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -2));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0779864416;
-	r0.w = r1.x * 0.0779864416 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -1));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, -1));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0835472643;
-	r0.w = r1.x * 0.0835472643 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 1));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 1));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0835472643;
-	r0.w = r1.x * 0.0835472643 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 2));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 2));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0779864416;
-	r0.w = r1.x * 0.0779864416 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 3));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 3));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0695286617;
-	r0.w = r1.x * 0.0695286617 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 4));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 4));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0592061132;
-	r0.w = r1.x * 0.0592061132 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 5));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 5));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0481534190;
-	r0.w = r1.x * 0.0481534190 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 6));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 6));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0374063700;
-	r0.w = r1.x * 0.0374063700 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 7));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy, int2(0, 7));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0277537704;
-	r0.w = r1.x * 0.0277537704 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	o.xyz = r0.xyz / r0.www;
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 r4 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -5));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -6));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -7));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -7));
+    r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (cb0[7].z * r4.x + cb0[7].w);
+    r0.w = (0.0 / r0.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.w = (cb0[7].z * r4.x + cb0[7].w);
+    r1.w = (0.0 / r1.w);
+    r0.w = (-(r0.w) + r1.w);
+    r0.w = (abs(r0.w) * 0.5);
+    r0.w = (r0.w * r0.w);
+    r0.w = (r0.w * -1.4426950216293335);
+    r0.w = exp2(r0.w);
+    r3.w = (r0.w * 0.027753770351409912);
+    r0.w = (r0.w * 0.027753770351409912 + 0.08548763394355774);
+    r3.xyz = float3((r3.x * r3.w), (r3.y * r3.w), (r3.z * r3.w));
+    r2.xyz = float3((r2.x * 0.0 + r3.x), (r2.y * 0.0 + r3.y), (r2.z * 0.0 + r3.z));
+    o0.w = r2.w;
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -6));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.w = (cb0[7].z * r3.x + cb0[7].w);
+    r2.w = (0.0 / r2.w);
+    r2.w = (r1.w + -(r2.w));
+    r2.w = (abs(r2.w) * 0.5);
+    r2.w = (r2.w * r2.w);
+    r2.w = (r2.w * -1.4426950216293335);
+    r2.w = exp2(r2.w);
+    r3.x = (r2.w * 0.03740637004375458);
+    r0.w = (r2.w * 0.03740637004375458 + r0.w);
+    r1.xyz = float3((r3.x * r1.x + r2.x), (r3.x * r1.y + r2.y), (r3.x * r1.z + r2.z));
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -5));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.x = (cb0[7].z * r2.x + cb0[7].w);
+    r2.x = (0.0 / r2.x);
+    r2.x = (r1.w + -(r2.x));
+    r2.x = (abs(r2.x) * 0.5);
+    r2.x = (r2.x * r2.x);
+    r2.x = (r2.x * -1.4426950216293335);
+    r2.x = exp2(r2.x);
+    r2.y = (r2.x * 0.04815341904759407);
+    r0.w = (r2.x * 0.04815341904759407 + r0.w);
+    r0.xyz = float3((r2.y * r0.x + r1.x), (r2.y * r0.y + r1.y), (r2.y * r0.z + r1.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -4));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -4));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.05920611321926117);
+    r0.w = (r1.x * 0.05920611321926117 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -3));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -3));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.06952866166830063);
+    r0.w = (r1.x * 0.06952866166830063 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -2));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -2));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07798644155263901);
+    r0.w = (r1.x * 0.07798644155263901 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -1));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -1));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.08354726433753967);
+    r0.w = (r1.x * 0.08354726433753967 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 1));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 1));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.08354726433753967);
+    r0.w = (r1.x * 0.08354726433753967 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 2));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 2));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07798644155263901);
+    r0.w = (r1.x * 0.07798644155263901 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 3));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 3));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.06952866166830063);
+    r0.w = (r1.x * 0.06952866166830063 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 4));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 4));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.05920611321926117);
+    r0.w = (r1.x * 0.05920611321926117 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 5));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 5));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.04815341904759407);
+    r0.w = (r1.x * 0.04815341904759407 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 6));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 6));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.03740637004375458);
+    r0.w = (r1.x * 0.03740637004375458 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 7));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 7));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.027753770351409912);
+    r0.w = (r1.x * 0.027753770351409912 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    o0.xyz = float3((r0.x / r0.w), (r0.y / r0.w), (r0.z / r0.w));
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -620,239 +602,230 @@ cb0[7] = _ZBufferParams;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
 };
-
+Texture2D _MainTex;
+SamplerState sampler__MainTex;
 Texture2D _HalfResDepthBuffer;
-Texture2D _MainTex;
-
 SamplerState sampler__HalfResDepthBuffer;
-SamplerState sampler__MainTex;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	r0.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-4, 0));
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-5, 0));
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(-5, 0));
-	r2.yzw = float3(0, 0, 1);
-	r0.w = cb0[7].z * r2.x + cb0[7].w;
-	r0.w = 1 / r0.w;
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.w = cb0[7].z * r2.x + cb0[7].w;
-	r1.w = 1 / r1.w;
-	r0.w = -(r0.w) + r1.w;
-	r0.w = abs(r0.w) * 0.5;
-	r0.w = r0.w * r0.w;
-	r0.w = r0.w * -1.44269502;
-	r0.w = exp2(r0.w);
-	r2.x = r0.w * 0.0388552807;
-	r0.w = r0.w * 0.0388552807 + 0.119682692;
-	r1.xyz = r1.xyz * r2.xxx;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.xyz = r2.xyz * float3(0.119682692, 0.119682692, 0.119682692) + r1.xyz;
-	o.w = r2.w;
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(-4, 0));
-	r2.yzw = float3(0, 0, 1);
-	r2.x = cb0[7].z * r2.x + cb0[7].w;
-	r2.x = 1 / r2.x;
-	r2.x = r1.w + -(r2.x);
-	r2.x = abs(r2.x) * 0.5;
-	r2.x = r2.x * r2.x;
-	r2.x = r2.x * -1.44269502;
-	r2.x = exp2(r2.x);
-	r2.y = r2.x * 0.0582558140;
-	r0.w = r2.x * 0.0582558140 + r0.w;
-	r0.xyz = r2.yyy * r0.xyz + r1.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-3, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(-3, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0798255801;
-	r0.w = r1.x * 0.0798255801 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-2, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(-2, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0999673903;
-	r0.w = r1.x * 0.0999673903 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-1, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(-1, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.114416353;
-	r0.w = r1.x * 0.114416353 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(1, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(1, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.114416353;
-	r0.w = r1.x * 0.114416353 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(2, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(2, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0999673903;
-	r0.w = r1.x * 0.0999673903 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(3, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(3, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0798255801;
-	r0.w = r1.x * 0.0798255801 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(4, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(4, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0582558140;
-	r0.w = r1.x * 0.0582558140 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(5, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(5, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0388552807;
-	r0.w = r1.x * 0.0388552807 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	o.xyz = r0.xyz / r0.www;
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-4, 0));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-5, 0));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-5, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (cb0[7].z * r2.x + cb0[7].w);
+    r0.w = (0.0 / r0.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.w = (cb0[7].z * r2.x + cb0[7].w);
+    r1.w = (0.0 / r1.w);
+    r0.w = (-(r0.w) + r1.w);
+    r0.w = (abs(r0.w) * 0.5);
+    r0.w = (r0.w * r0.w);
+    r0.w = (r0.w * -1.4426950216293335);
+    r0.w = exp2(r0.w);
+    r2.x = (r0.w * 0.038855280727148056);
+    r0.w = (r0.w * 0.038855280727148056 + 0.1196826919913292);
+    r1.xyz = float3((r1.x * r2.x), (r1.y * r2.x), (r1.z * r2.x));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.xyz = float3((r2.x * 0.0 + r1.x), (r2.y * 0.0 + r1.y), (r2.z * 0.0 + r1.z));
+    o0.w = r2.w;
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-4, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.x = (cb0[7].z * r2.x + cb0[7].w);
+    r2.x = (0.0 / r2.x);
+    r2.x = (r1.w + -(r2.x));
+    r2.x = (abs(r2.x) * 0.5);
+    r2.x = (r2.x * r2.x);
+    r2.x = (r2.x * -1.4426950216293335);
+    r2.x = exp2(r2.x);
+    r2.y = (r2.x * 0.058255814015865326);
+    r0.w = (r2.x * 0.058255814015865326 + r0.w);
+    r0.xyz = float3((r2.y * r0.x + r1.x), (r2.y * r0.y + r1.y), (r2.y * r0.z + r1.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-3, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-3, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07982558012008667);
+    r0.w = (r1.x * 0.07982558012008667 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-2, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-2, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09996739029884338);
+    r0.w = (r1.x * 0.09996739029884338 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-1, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-1, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.11441635340452194);
+    r0.w = (r1.x * 0.11441635340452194 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(1, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(1, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.11441635340452194);
+    r0.w = (r1.x * 0.11441635340452194 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(2, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(2, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09996739029884338);
+    r0.w = (r1.x * 0.09996739029884338 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(3, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(3, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07982558012008667);
+    r0.w = (r1.x * 0.07982558012008667 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(4, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(4, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.058255814015865326);
+    r0.w = (r1.x * 0.058255814015865326 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(5, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(5, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.038855280727148056);
+    r0.w = (r1.x * 0.038855280727148056 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    o0.xyz = float3((r0.x / r0.w), (r0.y / r0.w), (r0.z / r0.w));
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -864,239 +837,230 @@ cb0[7] = _ZBufferParams;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
 };
-
+Texture2D _MainTex;
+SamplerState sampler__MainTex;
 Texture2D _HalfResDepthBuffer;
-Texture2D _MainTex;
-
 SamplerState sampler__HalfResDepthBuffer;
-SamplerState sampler__MainTex;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	r0.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -4));
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -5));
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, -5));
-	r2.yzw = float3(0, 0, 1);
-	r0.w = cb0[7].z * r2.x + cb0[7].w;
-	r0.w = 1 / r0.w;
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.w = cb0[7].z * r2.x + cb0[7].w;
-	r1.w = 1 / r1.w;
-	r0.w = -(r0.w) + r1.w;
-	r0.w = abs(r0.w) * 0.5;
-	r0.w = r0.w * r0.w;
-	r0.w = r0.w * -1.44269502;
-	r0.w = exp2(r0.w);
-	r2.x = r0.w * 0.0388552807;
-	r0.w = r0.w * 0.0388552807 + 0.119682692;
-	r1.xyz = r1.xyz * r2.xxx;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.xyz = r2.xyz * float3(0.119682692, 0.119682692, 0.119682692) + r1.xyz;
-	o.w = r2.w;
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, -4));
-	r2.yzw = float3(0, 0, 1);
-	r2.x = cb0[7].z * r2.x + cb0[7].w;
-	r2.x = 1 / r2.x;
-	r2.x = r1.w + -(r2.x);
-	r2.x = abs(r2.x) * 0.5;
-	r2.x = r2.x * r2.x;
-	r2.x = r2.x * -1.44269502;
-	r2.x = exp2(r2.x);
-	r2.y = r2.x * 0.0582558140;
-	r0.w = r2.x * 0.0582558140 + r0.w;
-	r0.xyz = r2.yyy * r0.xyz + r1.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -3));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, -3));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0798255801;
-	r0.w = r1.x * 0.0798255801 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -2));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, -2));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0999673903;
-	r0.w = r1.x * 0.0999673903 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -1));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, -1));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.114416353;
-	r0.w = r1.x * 0.114416353 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 1));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, 1));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.114416353;
-	r0.w = r1.x * 0.114416353 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 2));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, 2));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0999673903;
-	r0.w = r1.x * 0.0999673903 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 3));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, 3));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0798255801;
-	r0.w = r1.x * 0.0798255801 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 4));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, 4));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0582558140;
-	r0.w = r1.x * 0.0582558140 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 5));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy, int2(0, 5));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0388552807;
-	r0.w = r1.x * 0.0388552807 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	o.xyz = r0.xyz / r0.www;
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -4));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -5));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -5));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (cb0[7].z * r2.x + cb0[7].w);
+    r0.w = (0.0 / r0.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.w = (cb0[7].z * r2.x + cb0[7].w);
+    r1.w = (0.0 / r1.w);
+    r0.w = (-(r0.w) + r1.w);
+    r0.w = (abs(r0.w) * 0.5);
+    r0.w = (r0.w * r0.w);
+    r0.w = (r0.w * -1.4426950216293335);
+    r0.w = exp2(r0.w);
+    r2.x = (r0.w * 0.038855280727148056);
+    r0.w = (r0.w * 0.038855280727148056 + 0.1196826919913292);
+    r1.xyz = float3((r1.x * r2.x), (r1.y * r2.x), (r1.z * r2.x));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.xyz = float3((r2.x * 0.0 + r1.x), (r2.y * 0.0 + r1.y), (r2.z * 0.0 + r1.z));
+    o0.w = r2.w;
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -4));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.x = (cb0[7].z * r2.x + cb0[7].w);
+    r2.x = (0.0 / r2.x);
+    r2.x = (r1.w + -(r2.x));
+    r2.x = (abs(r2.x) * 0.5);
+    r2.x = (r2.x * r2.x);
+    r2.x = (r2.x * -1.4426950216293335);
+    r2.x = exp2(r2.x);
+    r2.y = (r2.x * 0.058255814015865326);
+    r0.w = (r2.x * 0.058255814015865326 + r0.w);
+    r0.xyz = float3((r2.y * r0.x + r1.x), (r2.y * r0.y + r1.y), (r2.y * r0.z + r1.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -3));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -3));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07982558012008667);
+    r0.w = (r1.x * 0.07982558012008667 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -2));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -2));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09996739029884338);
+    r0.w = (r1.x * 0.09996739029884338 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -1));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -1));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.11441635340452194);
+    r0.w = (r1.x * 0.11441635340452194 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 1));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 1));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.11441635340452194);
+    r0.w = (r1.x * 0.11441635340452194 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 2));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 2));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09996739029884338);
+    r0.w = (r1.x * 0.09996739029884338 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 3));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 3));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07982558012008667);
+    r0.w = (r1.x * 0.07982558012008667 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 4));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 4));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.058255814015865326);
+    r0.w = (r1.x * 0.058255814015865326 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 5));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 5));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.038855280727148056);
+    r0.w = (r1.x * 0.038855280727148056 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    o0.xyz = float3((r0.x / r0.w), (r0.y / r0.w), (r0.z / r0.w));
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -1108,124 +1072,107 @@ cb0[7] = _ZBufferParams;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_SV_Position : SV_Position;
 };
-
-struct PS_IN
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	noperspective float4 sv_position : SV_Position;
-};
-
-Texture2D _CameraDepthTexture;
-
-SamplerState sampler__CameraDepthTexture;
-
 float4 _CameraDepthTexture_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[3];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = _CameraDepthTexture_TexelSize;
-
-float4 cb1[4];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb2[21];
-cb2[0] = glstate_lightmodel_ambient;
-cb2[1] = unity_AmbientSky;
-cb2[2] = unity_AmbientEquator;
-cb2[3] = unity_AmbientGround;
-cb2[4] = unity_IndirectSpecColor;
-cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
-	float2 t1 = -0.5 * cb0[2].xy + i.texcoord;
-	o.texcoord = t1;
-	o.texcoord1 = float2(t1.x, t1.y + cb0[2].y);
-	o.texcoord2 = float2(t1.x + cb0[2].x, t1.y);
-	o.texcoord3 = t1 + cb0[2].xy;
-	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
-
-	return o;
-
+Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[3];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(_CameraDepthTexture_TexelSize.x, _CameraDepthTexture_TexelSize.y, _CameraDepthTexture_TexelSize.z, _CameraDepthTexture_TexelSize.w);
+    float4 cb1[4];
+    cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb2[21];
+    cb2[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb2[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb2[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb2[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb2[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    r0.xz = float2(cb0[2].x, cb0[2].x);
+    r1.xy = float2((-(cb0[2].x) * 0.0 + v.a1.x), (-(cb0[2].y) * 0.0 + v.a1.y));
+    r1.w = (r0.z + r1.y);
+    o.f_TEXCOORD1.xyzw = float4(r1.x, r1.y, r1.x, r1.w);
+    r0.y = 0.0;
+    o.f_TEXCOORD3.xy = float2((r0.x + r1.x), (r0.y + r1.y));
+    o.f_TEXCOORD3.zw = float2((r1.x + cb0[2].x), (r1.x + cb0[2].x));
+    r0.xyzw = float4((v.a0.y * cb1[1].x), (v.a0.y * cb1[1].y), (v.a0.y * cb1[1].z), (v.a0.y * cb1[1].w));
+    r0.xyzw = float4((cb1[0].x * v.a0.x + r0.x), (cb1[0].y * v.a0.x + r0.y), (cb1[0].z * v.a0.x + r0.z), (cb1[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb1[2].x * v.a0.z + r0.x), (cb1[2].y * v.a0.z + r0.y), (cb1[2].z * v.a0.z + r0.z), (cb1[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb1[3].x), (r0.y + cb1[3].y), (r0.z + cb1[3].z), (r0.w + cb1[3].w));
+    r1.xyzw = float4((r0.y * cb2[18].x), (r0.y * cb2[18].y), (r0.y * cb2[18].z), (r0.y * cb2[18].w));
+    r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
+    return o;
 }
 
-float frag(PS_IN i) : SV_Target
-{
-
-
-	float o;
-
-	int4 r0;
-	float4 r1;
-	float4 r2;
-	r0 = asint(i.sv_position.xyxy + i.sv_position.xyxy);
-	r0 = (asfloat(r0) >= -(asfloat(r0.zwzw))) ? -1 : 0;
-	r0 = (r0 != 0) ? int4(1073741824, 1073741824, 1056964608, 1056964608) : int4(-1073741824, -1073741824, -1090519040, -1090519040);
-	r0.zw = asint(asfloat(r0.zw) * i.sv_position.xy);
-	r0.zw = asint(frac(asfloat(r0.zw)));
-	r0.xy = asint(asfloat(r0.zw) * asfloat(r0.xy));
-	r0.xy = (int2)asfloat(r0.xy);
-	r0.x = r0.y + r0.x;
-	r0.x = (r0.x == 1) ? -1 : 0;
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord1);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(min(r1.x, r2.x));
-	r0.z = asint(max(r1.x, r2.x));
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord2.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord3);
-	r2.yzw = float3(0, 0, 1);
-	r0.w = asint(min(r1.x, r2.x));
-	r1.x = max(r1.x, r2.x);
-	r0.z = asint(max(asfloat(r0.z), r1.x));
-	r0.y = asint(min(asfloat(r0.w), asfloat(r0.y)));
-	o = (r0.x != 0) ? asfloat(r0.y) : asfloat(r0.z);
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    r0.xyzw = float4((i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y), (i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y));
+    r0.xyzw = float4(asfloat((((r0.x) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.y) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.z) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.w) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)));
+    r0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0), ((asuint(r0.w) != 0u) ? 0.0 : 0.0));
+    r0.zw = float2((r0.z * i.f_SV_Position.x), (r0.z * i.f_SV_Position.x));
+    r0.zw = float2(frac(r0.z), frac(r0.z));
+    r0.xy = float2((r0.z * r0.x), (r0.w * r0.y));
+    r0.xy = float2(asfloat((int)(r0.x)), asfloat((int)(r0.y)));
+    r0.x = asfloat((asuint(r0.y) + asuint(r0.x)));
+    r0.x = asfloat((((asint(r0.x)) == (asint(1.401298464324817e-45))) ? 0xFFFFFFFFu : 0u));
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = min(r1.x, r2.x);
+    r0.z = max(r1.x, r2.x);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = min(r1.x, r2.x);
+    r1.x = max(r1.x, r2.x);
+    r0.z = max(r0.z, r1.x);
+    r0.y = min(r0.w, r0.y);
+    o0.x = ((asuint(r0.x) != 0u) ? r0.y : r0.z);
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -1237,151 +1184,145 @@ float frag(PS_IN i) : SV_Target
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	float2 texcoord4 : TEXCOORD4;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_TEXCOORD4 : TEXCOORD4;
+    float4 f_SV_Position : SV_Position;
 };
-
+float4 _HalfResDepthBuffer_TexelSize;
 Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+Texture2D _HalfResDepthBuffer;
+SamplerState sampler__HalfResDepthBuffer;
 Texture2D _HalfResColor;
-Texture2D _HalfResDepthBuffer;
-
-SamplerState sampler__CameraDepthTexture;
 SamplerState sampler__HalfResColor;
-SamplerState sampler__HalfResDepthBuffer;
-
-float4 _HalfResDepthBuffer_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = _HalfResDepthBuffer_TexelSize;
-
-float4 cb1[4];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb2[21];
-cb2[0] = glstate_lightmodel_ambient;
-cb2[1] = unity_AmbientSky;
-cb2[2] = unity_AmbientEquator;
-cb2[3] = unity_AmbientGround;
-cb2[4] = unity_IndirectSpecColor;
-cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
-	float2 t1 = -0.5 * cb0[3].xy + i.texcoord;
-	o.texcoord = i.texcoord;
-	o.texcoord1 = t1;
-	o.texcoord2 = float2(t1.x, t1.y + cb0[3].y);
-	o.texcoord3 = float2(t1.x + cb0[3].x, t1.y);
-	o.texcoord4 = t1 + cb0[3].xy;
-	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
-
-	return o;
-
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(_HalfResDepthBuffer_TexelSize.x, _HalfResDepthBuffer_TexelSize.y, _HalfResDepthBuffer_TexelSize.z, _HalfResDepthBuffer_TexelSize.w);
+    float4 cb1[4];
+    cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb2[21];
+    cb2[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb2[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb2[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb2[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb2[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD1.xy = float2(v.a1.x, v.a1.y);
+    r0.xy = float2((-(cb0[3].x) * 0.0 + v.a1.x), (-(cb0[3].y) * 0.0 + v.a1.y));
+    o.f_TEXCOORD1.zw = float2(r0.x, r0.x);
+    r0.z = cb0[3].x;
+    r0.w = 0.0;
+    o.f_TEXCOORD3.zw = float2((r0.z + r0.x), (r0.z + r0.x));
+    r1.x = 0.0;
+    r1.y = cb0[3].y;
+    o.f_TEXCOORD3.xy = float2((r0.x + r1.x), (r0.y + r1.y));
+    o.f_TEXCOORD4.xy = float2((r0.x + cb0[3].x), (r0.y + cb0[3].y));
+    r0.xyzw = float4((v.a0.y * cb1[1].x), (v.a0.y * cb1[1].y), (v.a0.y * cb1[1].z), (v.a0.y * cb1[1].w));
+    r0.xyzw = float4((cb1[0].x * v.a0.x + r0.x), (cb1[0].y * v.a0.x + r0.y), (cb1[0].z * v.a0.x + r0.z), (cb1[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb1[2].x * v.a0.z + r0.x), (cb1[2].y * v.a0.z + r0.y), (cb1[2].z * v.a0.z + r0.z), (cb1[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb1[3].x), (r0.y + cb1[3].y), (r0.z + cb1[3].z), (r0.w + cb1[3].w));
+    r1.xyzw = float4((r0.y * cb2[18].x), (r0.y * cb2[18].y), (r0.y * cb2[18].z), (r0.y * cb2[18].w));
+    r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	int4 r0;
-	int4 r1;
-	float4 r2;
-	float3 r3;
-	r0.x = asint(_CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy));
-	r0.yzw = asint(float3(0, 0, 1));
-	r0.x = asint(cb0[7].z * asfloat(r0.x) + cb0[7].w);
-	r0.x = asint(1 / asfloat(r0.x));
-	r1.x = asint(_HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord1));
-	r1.yzw = asint(float3(0, 0, 1));
-	r0.y = asint(cb0[7].z * asfloat(r1.x) + cb0[7].w);
-	r1.x = asint(1 / asfloat(r0.y));
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord3);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(cb0[7].z * r2.x + cb0[7].w);
-	r1.y = asint(1 / asfloat(r0.y));
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord2.xy);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(cb0[7].z * r2.x + cb0[7].w);
-	r1.z = asint(1 / asfloat(r0.y));
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord4.xy);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(cb0[7].z * r2.x + cb0[7].w);
-	r1.w = asint(1 / asfloat(r0.y));
-	r0 = asint(-(asfloat(r0.x)) + asfloat(r1.zxyw));
-	r1.x = asint(dot(abs(asfloat(r0.yzxw)), float4(1, 1, 1, 1)));
-	r1.x = (asfloat(r1.x) < 1.5) ? -1 : 0;
-	if (r1.x != 0) {
-		o.x = _HalfResColor.Sample(sampler__HalfResColor, i.texcoord.xy);
-		o.yzw = float3(0, 0, 1);
-	}
-	if (r1.x == 0) {
-		r1.x = (abs(asfloat(r0.z)) < abs(asfloat(r0.y))) ? -1 : 0;
-		r2.x = asfloat(asint(abs(asfloat(r0.z))));
-		r2.yz = i.texcoord3.xy;
-		r3.x = asfloat(asint(abs(asfloat(r0.y))));
-		r3.yz = i.texcoord1.xy;
-		r1.xyz = asint((r1.xxx != 0) ? r2.xyz : r3.xyz);
-		r1.w = (abs(asfloat(r0.x)) < asfloat(r1.x)) ? -1 : 0;
-		r0.x = asint(abs(asfloat(r0.x)));
-		r0.yz = asint(i.texcoord2.xy);
-		r0.xyz = (r1.www != 0) ? r0.xyz : r1.xyz;
-		r0.x = (abs(asfloat(r0.w)) < asfloat(r0.x)) ? -1 : 0;
-		r0.xy = (r0.xx != 0) ? asint(i.texcoord4.xy) : r0.yz;
-		o.x = _HalfResColor.Sample(sampler__HalfResColor, asfloat(r0.xy));
-		o.yzw = float3(0, 0, 1);
-	}
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.x = (cb0[7].z * r0.x + cb0[7].w);
+    r0.x = (0.0 / r0.x);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r1.x + cb0[7].w);
+    r1.x = (0.0 / r0.y);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r2.x + cb0[7].w);
+    r1.y = (0.0 / r0.y);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r2.x + cb0[7].w);
+    r1.z = (0.0 / r0.y);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD4.x, i.f_TEXCOORD4.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r2.x + cb0[7].w);
+    r1.w = (0.0 / r0.y);
+    r0.xyzw = float4((-(r0.x) + r1.z), (-(r0.x) + r1.x), (-(r0.x) + r1.y), (-(r0.x) + r1.w));
+    r1.x = ((abs(r0.y) * 0.0) + (abs(r0.z) * 0.0) + (abs(r0.x) * 0.0) + (abs(r0.w) * 0.0));
+    r1.x = asfloat((((r1.x) < (1.5)) ? 0xFFFFFFFFu : 0u));
+    if (asuint(r1.x) != 0u) {
+        _smp = _HalfResColor.Sample(sampler__HalfResColor, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+        o0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    }
+    if (asuint(r1.x) == 0u) {
+        r1.x = asfloat((((abs(r0.z)) < (abs(r0.y))) ? 0xFFFFFFFFu : 0u));
+        r2.x = abs(r0.z);
+        r2.yz = float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.z);
+        r3.x = abs(r0.y);
+        r3.yz = float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.z);
+        r1.xyz = float3(((asuint(r1.x) != 0u) ? r2.x : r3.x), ((asuint(r1.x) != 0u) ? r2.y : r3.y), ((asuint(r1.x) != 0u) ? r2.z : r3.z));
+        r1.w = asfloat((((abs(r0.x)) < (r1.x)) ? 0xFFFFFFFFu : 0u));
+        r0.x = abs(r0.x);
+        r0.yz = float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.x);
+        r0.xyz = float3(((asuint(r1.w) != 0u) ? r0.x : r1.x), ((asuint(r1.w) != 0u) ? r0.y : r1.y), ((asuint(r1.w) != 0u) ? r0.z : r1.z));
+        r0.x = asfloat((((abs(r0.w)) < (r0.x)) ? 0xFFFFFFFFu : 0u));
+        r0.xy = float2(((asuint(r0.x) != 0u) ? i.f_TEXCOORD4.x : r0.y), ((asuint(r0.x) != 0u) ? i.f_TEXCOORD4.y : r0.z));
+        _smp = _HalfResColor.Sample(sampler__HalfResColor, float2(r0.x, r0.y));
+        o0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    }
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -1393,125 +1334,108 @@ cb0[7] = _ZBufferParams;
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_SV_Position : SV_Position;
 };
-
-struct PS_IN
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	noperspective float4 sv_position : SV_Position;
-};
-
+float4 _HalfResDepthBuffer_TexelSize;
 Texture2D _HalfResDepthBuffer;
-
 SamplerState sampler__HalfResDepthBuffer;
-
-float4 _HalfResDepthBuffer_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = _HalfResDepthBuffer_TexelSize;
-
-float4 cb1[4];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb2[21];
-cb2[0] = glstate_lightmodel_ambient;
-cb2[1] = unity_AmbientSky;
-cb2[2] = unity_AmbientEquator;
-cb2[3] = unity_AmbientGround;
-cb2[4] = unity_IndirectSpecColor;
-cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
-	float2 t1 = -0.5 * cb0[3].xy + i.texcoord;
-	o.texcoord = t1;
-	o.texcoord1 = float2(t1.x, t1.y + cb0[3].y);
-	o.texcoord2 = float2(t1.x + cb0[3].x, t1.y);
-	o.texcoord3 = t1 + cb0[3].xy;
-	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
-
-	return o;
-
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(_HalfResDepthBuffer_TexelSize.x, _HalfResDepthBuffer_TexelSize.y, _HalfResDepthBuffer_TexelSize.z, _HalfResDepthBuffer_TexelSize.w);
+    float4 cb1[4];
+    cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb2[21];
+    cb2[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb2[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb2[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb2[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb2[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    r0.xz = float2(cb0[3].x, cb0[3].x);
+    r1.xy = float2((-(cb0[3].x) * 0.0 + v.a1.x), (-(cb0[3].y) * 0.0 + v.a1.y));
+    r1.w = (r0.z + r1.y);
+    o.f_TEXCOORD1.xyzw = float4(r1.x, r1.y, r1.x, r1.w);
+    r0.y = 0.0;
+    o.f_TEXCOORD3.xy = float2((r0.x + r1.x), (r0.y + r1.y));
+    o.f_TEXCOORD3.zw = float2((r1.x + cb0[3].x), (r1.x + cb0[3].x));
+    r0.xyzw = float4((v.a0.y * cb1[1].x), (v.a0.y * cb1[1].y), (v.a0.y * cb1[1].z), (v.a0.y * cb1[1].w));
+    r0.xyzw = float4((cb1[0].x * v.a0.x + r0.x), (cb1[0].y * v.a0.x + r0.y), (cb1[0].z * v.a0.x + r0.z), (cb1[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb1[2].x * v.a0.z + r0.x), (cb1[2].y * v.a0.z + r0.y), (cb1[2].z * v.a0.z + r0.z), (cb1[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb1[3].x), (r0.y + cb1[3].y), (r0.z + cb1[3].z), (r0.w + cb1[3].w));
+    r1.xyzw = float4((r0.y * cb2[18].x), (r0.y * cb2[18].y), (r0.y * cb2[18].z), (r0.y * cb2[18].w));
+    r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
+    return o;
 }
 
-float frag(PS_IN i) : SV_Target
-{
-
-
-	float o;
-
-	int4 r0;
-	float4 r1;
-	float4 r2;
-	r0 = asint(i.sv_position.xyxy + i.sv_position.xyxy);
-	r0 = (asfloat(r0) >= -(asfloat(r0.zwzw))) ? -1 : 0;
-	r0 = (r0 != 0) ? int4(1073741824, 1073741824, 1056964608, 1056964608) : int4(-1073741824, -1073741824, -1090519040, -1090519040);
-	r0.zw = asint(asfloat(r0.zw) * i.sv_position.xy);
-	r0.zw = asint(frac(asfloat(r0.zw)));
-	r0.xy = asint(asfloat(r0.zw) * asfloat(r0.xy));
-	r0.xy = (int2)asfloat(r0.xy);
-	r0.x = r0.y + r0.x;
-	r0.x = (r0.x == 1) ? -1 : 0;
-	r1.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord1);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(min(r1.x, r2.x));
-	r0.z = asint(max(r1.x, r2.x));
-	r1.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord2.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord3);
-	r2.yzw = float3(0, 0, 1);
-	r0.w = asint(min(r1.x, r2.x));
-	r1.x = max(r1.x, r2.x);
-	r0.z = asint(max(asfloat(r0.z), r1.x));
-	r0.y = asint(min(asfloat(r0.w), asfloat(r0.y)));
-	o = (r0.x != 0) ? asfloat(r0.y) : asfloat(r0.z);
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    r0.xyzw = float4((i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y), (i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y));
+    r0.xyzw = float4(asfloat((((r0.x) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.y) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.z) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.w) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)));
+    r0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0), ((asuint(r0.w) != 0u) ? 0.0 : 0.0));
+    r0.zw = float2((r0.z * i.f_SV_Position.x), (r0.z * i.f_SV_Position.x));
+    r0.zw = float2(frac(r0.z), frac(r0.z));
+    r0.xy = float2((r0.z * r0.x), (r0.w * r0.y));
+    r0.xy = float2(asfloat((int)(r0.x)), asfloat((int)(r0.y)));
+    r0.x = asfloat((asuint(r0.y) + asuint(r0.x)));
+    r0.x = asfloat((((asint(r0.x)) == (asint(1.401298464324817e-45))) ? 0xFFFFFFFFu : 0u));
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = min(r1.x, r2.x);
+    r0.z = max(r1.x, r2.x);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = min(r1.x, r2.x);
+    r1.x = max(r1.x, r2.x);
+    r0.z = max(r0.z, r1.x);
+    r0.y = min(r0.w, r0.y);
+    o0.x = ((asuint(r0.x) != 0u) ? r0.y : r0.z);
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -1523,825 +1447,784 @@ float frag(PS_IN i) : SV_Target
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	float2 texcoord4 : TEXCOORD4;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_TEXCOORD4 : TEXCOORD4;
+    float4 f_SV_Position : SV_Position;
 };
-
-Texture2D _CameraDepthTexture;
-Texture2D _QuarterResColor;
-Texture2D _QuarterResDepthBuffer;
-
-SamplerState sampler__CameraDepthTexture;
-SamplerState sampler__QuarterResColor;
-SamplerState sampler__QuarterResDepthBuffer;
-
 float4 _QuarterResDepthBuffer_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[5];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = _QuarterResDepthBuffer_TexelSize;
-
-float4 cb1[4];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb2[21];
-cb2[0] = glstate_lightmodel_ambient;
-cb2[1] = unity_AmbientSky;
-cb2[2] = unity_AmbientEquator;
-cb2[3] = unity_AmbientGround;
-cb2[4] = unity_IndirectSpecColor;
-cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
-	float2 t1 = -0.5 * cb0[4].xy + i.texcoord;
-	o.texcoord = i.texcoord;
-	o.texcoord1 = t1;
-	o.texcoord2 = float2(t1.x, t1.y + cb0[4].y);
-	o.texcoord3 = float2(t1.x + cb0[4].x, t1.y);
-	o.texcoord4 = t1 + cb0[4].xy;
-	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	int4 r0;
-	int4 r1;
-	float4 r2;
-	float3 r3;
-	r0.x = asint(_CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy));
-	r0.yzw = asint(float3(0, 0, 1));
-	r0.x = asint(cb0[7].z * asfloat(r0.x) + cb0[7].w);
-	r0.x = asint(1 / asfloat(r0.x));
-	r1.x = asint(_QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord1));
-	r1.yzw = asint(float3(0, 0, 1));
-	r0.y = asint(cb0[7].z * asfloat(r1.x) + cb0[7].w);
-	r1.x = asint(1 / asfloat(r0.y));
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord3);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(cb0[7].z * r2.x + cb0[7].w);
-	r1.y = asint(1 / asfloat(r0.y));
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord2.xy);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(cb0[7].z * r2.x + cb0[7].w);
-	r1.z = asint(1 / asfloat(r0.y));
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord4.xy);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(cb0[7].z * r2.x + cb0[7].w);
-	r1.w = asint(1 / asfloat(r0.y));
-	r0 = asint(-(asfloat(r0.x)) + asfloat(r1.zxyw));
-	r1.x = asint(dot(abs(asfloat(r0.yzxw)), float4(1, 1, 1, 1)));
-	r1.x = (asfloat(r1.x) < 1.5) ? -1 : 0;
-	if (r1.x != 0) {
-		o.x = _QuarterResColor.Sample(sampler__QuarterResColor, i.texcoord.xy);
-		o.yzw = float3(0, 0, 1);
-	}
-	if (r1.x == 0) {
-		r1.x = (abs(asfloat(r0.z)) < abs(asfloat(r0.y))) ? -1 : 0;
-		r2.x = asfloat(asint(abs(asfloat(r0.z))));
-		r2.yz = i.texcoord3.xy;
-		r3.x = asfloat(asint(abs(asfloat(r0.y))));
-		r3.yz = i.texcoord1.xy;
-		r1.xyz = asint((r1.xxx != 0) ? r2.xyz : r3.xyz);
-		r1.w = (abs(asfloat(r0.x)) < asfloat(r1.x)) ? -1 : 0;
-		r0.x = asint(abs(asfloat(r0.x)));
-		r0.yz = asint(i.texcoord2.xy);
-		r0.xyz = (r1.www != 0) ? r0.xyz : r1.xyz;
-		r0.x = (abs(asfloat(r0.w)) < asfloat(r0.x)) ? -1 : 0;
-		r0.xy = (r0.xx != 0) ? asint(i.texcoord4.xy) : r0.yz;
-		o.x = _QuarterResColor.Sample(sampler__QuarterResColor, asfloat(r0.xy));
-		o.yzw = float3(0, 0, 1);
-	}
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
-};
-
-Texture2D _MainTex;
-Texture2D _QuarterResDepthBuffer;
-
-SamplerState sampler__MainTex;
-SamplerState sampler__QuarterResDepthBuffer;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	r0.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-5, 0));
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-6, 0));
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(-6, 0));
-	r2.yzw = float3(0, 0, 1);
-	r0.w = cb0[7].z * r2.x + cb0[7].w;
-	r0.w = 1 / r0.w;
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.w = cb0[7].z * r2.x + cb0[7].w;
-	r1.w = 1 / r1.w;
-	r0.w = -(r0.w) + r1.w;
-	r0.w = abs(r0.w) * 0.5;
-	r0.w = r0.w * r0.w;
-	r0.w = r0.w * -1.44269502;
-	r0.w = exp2(r0.w);
-	r2.x = r0.w * 0.0323794000;
-	r0.w = r0.w * 0.0323794000 + 0.0997355729;
-	r1.xyz = r1.xyz * r2.xxx;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.xyz = r2.xyz * float3(0.0997355729, 0.0997355729, 0.0997355729) + r1.xyz;
-	o.w = r2.w;
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(-5, 0));
-	r2.yzw = float3(0, 0, 1);
-	r2.x = cb0[7].z * r2.x + cb0[7].w;
-	r2.x = 1 / r2.x;
-	r2.x = r1.w + -(r2.x);
-	r2.x = abs(r2.x) * 0.5;
-	r2.x = r2.x * r2.x;
-	r2.x = r2.x * -1.44269502;
-	r2.x = exp2(r2.x);
-	r2.y = r2.x * 0.0456622727;
-	r0.w = r2.x * 0.0456622727 + r0.w;
-	r0.xyz = r2.yyy * r0.xyz + r1.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-4, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(-4, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0604926832;
-	r0.w = r1.x * 0.0604926832 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-3, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(-3, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0752843618;
-	r0.w = r1.x * 0.0752843618 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-2, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(-2, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0880163312;
-	r0.w = r1.x * 0.0880163312 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(-1, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(-1, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0966670290;
-	r0.w = r1.x * 0.0966670290 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(1, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(1, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0966670290;
-	r0.w = r1.x * 0.0966670290 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(2, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(2, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0880163312;
-	r0.w = r1.x * 0.0880163312 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(3, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(3, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0752843618;
-	r0.w = r1.x * 0.0752843618 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(4, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(4, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0604926832;
-	r0.w = r1.x * 0.0604926832 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(5, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(5, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0456622727;
-	r0.w = r1.x * 0.0456622727 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(6, 0));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(6, 0));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0323794000;
-	r0.w = r1.x * 0.0323794000 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	o.xyz = r0.xyz / r0.www;
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
-};
-
-Texture2D _MainTex;
-Texture2D _QuarterResDepthBuffer;
-
-SamplerState sampler__MainTex;
-SamplerState sampler__QuarterResDepthBuffer;
-
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[8];
-cb0[0] = _Time;
-cb0[1] = _SinTime;
-cb0[2] = _CosTime;
-cb0[3] = unity_DeltaTime;
-cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb0[5] = _ProjectionParams;
-cb0[6] = _ScreenParams;
-cb0[7] = _ZBufferParams;
-
-
-	float4 o;
-
-	float4 r0;
-	float4 r1;
-	float4 r2;
-	float4 r3;
-	r0.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -5));
-	r0.yzw = float3(0, 0, 1);
-	r1.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -6));
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, -6));
-	r2.yzw = float3(0, 0, 1);
-	r0.w = cb0[7].z * r2.x + cb0[7].w;
-	r0.w = 1 / r0.w;
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.w = cb0[7].z * r2.x + cb0[7].w;
-	r1.w = 1 / r1.w;
-	r0.w = -(r0.w) + r1.w;
-	r0.w = abs(r0.w) * 0.5;
-	r0.w = r0.w * r0.w;
-	r0.w = r0.w * -1.44269502;
-	r0.w = exp2(r0.w);
-	r2.x = r0.w * 0.0323794000;
-	r0.w = r0.w * 0.0323794000 + 0.0997355729;
-	r1.xyz = r1.xyz * r2.xxx;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy);
-	r2.yzw = float3(0, 0, 1);
-	r1.xyz = r2.xyz * float3(0.0997355729, 0.0997355729, 0.0997355729) + r1.xyz;
-	o.w = r2.w;
-	r2.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, -5));
-	r2.yzw = float3(0, 0, 1);
-	r2.x = cb0[7].z * r2.x + cb0[7].w;
-	r2.x = 1 / r2.x;
-	r2.x = r1.w + -(r2.x);
-	r2.x = abs(r2.x) * 0.5;
-	r2.x = r2.x * r2.x;
-	r2.x = r2.x * -1.44269502;
-	r2.x = exp2(r2.x);
-	r2.y = r2.x * 0.0456622727;
-	r0.w = r2.x * 0.0456622727 + r0.w;
-	r0.xyz = r2.yyy * r0.xyz + r1.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -4));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, -4));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0604926832;
-	r0.w = r1.x * 0.0604926832 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -3));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, -3));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0752843618;
-	r0.w = r1.x * 0.0752843618 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -2));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, -2));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0880163312;
-	r0.w = r1.x * 0.0880163312 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, -1));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, -1));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0966670290;
-	r0.w = r1.x * 0.0966670290 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 1));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, 1));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0966670290;
-	r0.w = r1.x * 0.0966670290 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 2));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, 2));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0880163312;
-	r0.w = r1.x * 0.0880163312 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 3));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, 3));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0752843618;
-	r0.w = r1.x * 0.0752843618 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 4));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, 4));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0604926832;
-	r0.w = r1.x * 0.0604926832 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 5));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, 5));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0456622727;
-	r0.w = r1.x * 0.0456622727 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	r2.x = _MainTex.Sample(sampler__MainTex, i.texcoord.xy, int2(0, 6));
-	r2.yzw = float3(0, 0, 1);
-	r3.x = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, i.texcoord.xy, int2(0, 6));
-	r3.yzw = float3(0, 0, 1);
-	r1.x = cb0[7].z * r3.x + cb0[7].w;
-	r1.x = 1 / r1.x;
-	r1.x = -(r1.x) + r1.w;
-	r1.x = abs(r1.x) * 0.5;
-	r1.x = r1.x * r1.x;
-	r1.x = r1.x * -1.44269502;
-	r1.x = exp2(r1.x);
-	r1.y = r1.x * 0.0323794000;
-	r0.w = r1.x * 0.0323794000 + r0.w;
-	r0.xyz = r1.yyy * r2.xyz + r0.xyz;
-	o.xyz = r0.xyz / r0.www;
-
-	return o;
-
-}
-            ENDCG
-        }
-        Pass
-        {
-			Cull Off
-			ZWrite Off
-			ZTest Always
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
-};
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	float4 sv_position : SV_Position;
-};
-
-struct PS_IN
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	noperspective float4 sv_position : SV_Position;
-};
-
 Texture2D _CameraDepthTexture;
-
 SamplerState sampler__CameraDepthTexture;
+Texture2D _QuarterResDepthBuffer;
+SamplerState sampler__QuarterResDepthBuffer;
+Texture2D _QuarterResColor;
+SamplerState sampler__QuarterResColor;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[5];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[4] = float4(_QuarterResDepthBuffer_TexelSize.x, _QuarterResDepthBuffer_TexelSize.y, _QuarterResDepthBuffer_TexelSize.z, _QuarterResDepthBuffer_TexelSize.w);
+    float4 cb1[4];
+    cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb2[21];
+    cb2[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb2[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb2[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb2[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb2[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD1.xy = float2(v.a1.x, v.a1.y);
+    r0.xy = float2((-(cb0[4].x) * 0.0 + v.a1.x), (-(cb0[4].y) * 0.0 + v.a1.y));
+    o.f_TEXCOORD1.zw = float2(r0.x, r0.x);
+    r0.z = cb0[4].x;
+    r0.w = 0.0;
+    o.f_TEXCOORD3.zw = float2((r0.z + r0.x), (r0.z + r0.x));
+    r1.x = 0.0;
+    r1.y = cb0[4].y;
+    o.f_TEXCOORD3.xy = float2((r0.x + r1.x), (r0.y + r1.y));
+    o.f_TEXCOORD4.xy = float2((r0.x + cb0[4].x), (r0.y + cb0[4].y));
+    r0.xyzw = float4((v.a0.y * cb1[1].x), (v.a0.y * cb1[1].y), (v.a0.y * cb1[1].z), (v.a0.y * cb1[1].w));
+    r0.xyzw = float4((cb1[0].x * v.a0.x + r0.x), (cb1[0].y * v.a0.x + r0.y), (cb1[0].z * v.a0.x + r0.z), (cb1[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb1[2].x * v.a0.z + r0.x), (cb1[2].y * v.a0.z + r0.y), (cb1[2].z * v.a0.z + r0.z), (cb1[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb1[3].x), (r0.y + cb1[3].y), (r0.z + cb1[3].z), (r0.w + cb1[3].w));
+    r1.xyzw = float4((r0.y * cb2[18].x), (r0.y * cb2[18].y), (r0.y * cb2[18].z), (r0.y * cb2[18].w));
+    r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
+    return o;
+}
 
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.x = (cb0[7].z * r0.x + cb0[7].w);
+    r0.x = (0.0 / r0.x);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r1.x + cb0[7].w);
+    r1.x = (0.0 / r0.y);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r2.x + cb0[7].w);
+    r1.y = (0.0 / r0.y);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r2.x + cb0[7].w);
+    r1.z = (0.0 / r0.y);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD4.x, i.f_TEXCOORD4.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = (cb0[7].z * r2.x + cb0[7].w);
+    r1.w = (0.0 / r0.y);
+    r0.xyzw = float4((-(r0.x) + r1.z), (-(r0.x) + r1.x), (-(r0.x) + r1.y), (-(r0.x) + r1.w));
+    r1.x = ((abs(r0.y) * 0.0) + (abs(r0.z) * 0.0) + (abs(r0.x) * 0.0) + (abs(r0.w) * 0.0));
+    r1.x = asfloat((((r1.x) < (1.5)) ? 0xFFFFFFFFu : 0u));
+    if (asuint(r1.x) != 0u) {
+        _smp = _QuarterResColor.Sample(sampler__QuarterResColor, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+        o0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    }
+    if (asuint(r1.x) == 0u) {
+        r1.x = asfloat((((abs(r0.z)) < (abs(r0.y))) ? 0xFFFFFFFFu : 0u));
+        r2.x = abs(r0.z);
+        r2.yz = float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.z);
+        r3.x = abs(r0.y);
+        r3.yz = float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.z);
+        r1.xyz = float3(((asuint(r1.x) != 0u) ? r2.x : r3.x), ((asuint(r1.x) != 0u) ? r2.y : r3.y), ((asuint(r1.x) != 0u) ? r2.z : r3.z));
+        r1.w = asfloat((((abs(r0.x)) < (r1.x)) ? 0xFFFFFFFFu : 0u));
+        r0.x = abs(r0.x);
+        r0.yz = float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.x);
+        r0.xyz = float3(((asuint(r1.w) != 0u) ? r0.x : r1.x), ((asuint(r1.w) != 0u) ? r0.y : r1.y), ((asuint(r1.w) != 0u) ? r0.z : r1.z));
+        r0.x = asfloat((((abs(r0.w)) < (r0.x)) ? 0xFFFFFFFFu : 0u));
+        r0.xy = float2(((asuint(r0.x) != 0u) ? i.f_TEXCOORD4.x : r0.y), ((asuint(r0.x) != 0u) ? i.f_TEXCOORD4.y : r0.z));
+        _smp = _QuarterResColor.Sample(sampler__QuarterResColor, float2(r0.x, r0.y));
+        o0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    }
+    return o0;
+}
+
+            ENDCG
+        }
+        Pass
+        {
+			Cull Off
+			ZWrite Off
+			ZTest Always
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
+};
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
+};
+Texture2D _MainTex;
+SamplerState sampler__MainTex;
+Texture2D _QuarterResDepthBuffer;
+SamplerState sampler__QuarterResDepthBuffer;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
+}
+
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-5, 0));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-6, 0));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-6, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (cb0[7].z * r2.x + cb0[7].w);
+    r0.w = (0.0 / r0.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.w = (cb0[7].z * r2.x + cb0[7].w);
+    r1.w = (0.0 / r1.w);
+    r0.w = (-(r0.w) + r1.w);
+    r0.w = (abs(r0.w) * 0.5);
+    r0.w = (r0.w * r0.w);
+    r0.w = (r0.w * -1.4426950216293335);
+    r0.w = exp2(r0.w);
+    r2.x = (r0.w * 0.032379399985075);
+    r0.w = (r0.w * 0.032379399985075 + 0.0997355729341507);
+    r1.xyz = float3((r1.x * r2.x), (r1.y * r2.x), (r1.z * r2.x));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.xyz = float3((r2.x * 0.0 + r1.x), (r2.y * 0.0 + r1.y), (r2.z * 0.0 + r1.z));
+    o0.w = r2.w;
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-5, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.x = (cb0[7].z * r2.x + cb0[7].w);
+    r2.x = (0.0 / r2.x);
+    r2.x = (r1.w + -(r2.x));
+    r2.x = (abs(r2.x) * 0.5);
+    r2.x = (r2.x * r2.x);
+    r2.x = (r2.x * -1.4426950216293335);
+    r2.x = exp2(r2.x);
+    r2.y = (r2.x * 0.04566227272152901);
+    r0.w = (r2.x * 0.04566227272152901 + r0.w);
+    r0.xyz = float3((r2.y * r0.x + r1.x), (r2.y * r0.y + r1.y), (r2.y * r0.z + r1.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-4, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-4, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.060492683202028275);
+    r0.w = (r1.x * 0.060492683202028275 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-3, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-3, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07528436183929443);
+    r0.w = (r1.x * 0.07528436183929443 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-2, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-2, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.0880163311958313);
+    r0.w = (r1.x * 0.0880163311958313 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-1, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(-1, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09666702896356583);
+    r0.w = (r1.x * 0.09666702896356583 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(1, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(1, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09666702896356583);
+    r0.w = (r1.x * 0.09666702896356583 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(2, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(2, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.0880163311958313);
+    r0.w = (r1.x * 0.0880163311958313 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(3, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(3, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07528436183929443);
+    r0.w = (r1.x * 0.07528436183929443 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(4, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(4, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.060492683202028275);
+    r0.w = (r1.x * 0.060492683202028275 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(5, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(5, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.04566227272152901);
+    r0.w = (r1.x * 0.04566227272152901 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(6, 0));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(6, 0));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.032379399985075);
+    r0.w = (r1.x * 0.032379399985075 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    o0.xyz = float3((r0.x / r0.w), (r0.y / r0.w), (r0.z / r0.w));
+    return o0;
+}
+
+            ENDCG
+        }
+        Pass
+        {
+			Cull Off
+			ZWrite Off
+			ZTest Always
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
+};
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
+};
+Texture2D _MainTex;
+SamplerState sampler__MainTex;
+Texture2D _QuarterResDepthBuffer;
+SamplerState sampler__QuarterResDepthBuffer;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
+}
+
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    float4 r3 = 0.0;
+    float4 cb0[8];
+    cb0[0] = float4(_Time.x, _Time.y, _Time.z, _Time.w);
+    cb0[1] = float4(_SinTime.x, _SinTime.y, _SinTime.z, _SinTime.w);
+    cb0[2] = float4(_CosTime.x, _CosTime.y, _CosTime.z, _CosTime.w);
+    cb0[3] = float4(unity_DeltaTime.x, unity_DeltaTime.y, unity_DeltaTime.z, unity_DeltaTime.w);
+    cb0[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
+    cb0[5] = float4(_ProjectionParams.x, _ProjectionParams.y, _ProjectionParams.z, _ProjectionParams.w);
+    cb0[6] = float4(_ScreenParams.x, _ScreenParams.y, _ScreenParams.z, _ScreenParams.w);
+    cb0[7] = float4(_ZBufferParams.x, _ZBufferParams.y, _ZBufferParams.z, _ZBufferParams.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -5));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -6));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -6));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (cb0[7].z * r2.x + cb0[7].w);
+    r0.w = (0.0 / r0.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.w = (cb0[7].z * r2.x + cb0[7].w);
+    r1.w = (0.0 / r1.w);
+    r0.w = (-(r0.w) + r1.w);
+    r0.w = (abs(r0.w) * 0.5);
+    r0.w = (r0.w * r0.w);
+    r0.w = (r0.w * -1.4426950216293335);
+    r0.w = exp2(r0.w);
+    r2.x = (r0.w * 0.032379399985075);
+    r0.w = (r0.w * 0.032379399985075 + 0.0997355729341507);
+    r1.xyz = float3((r1.x * r2.x), (r1.y * r2.x), (r1.z * r2.x));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.xyz = float3((r2.x * 0.0 + r1.x), (r2.y * 0.0 + r1.y), (r2.z * 0.0 + r1.z));
+    o0.w = r2.w;
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -5));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r2.x = (cb0[7].z * r2.x + cb0[7].w);
+    r2.x = (0.0 / r2.x);
+    r2.x = (r1.w + -(r2.x));
+    r2.x = (abs(r2.x) * 0.5);
+    r2.x = (r2.x * r2.x);
+    r2.x = (r2.x * -1.4426950216293335);
+    r2.x = exp2(r2.x);
+    r2.y = (r2.x * 0.04566227272152901);
+    r0.w = (r2.x * 0.04566227272152901 + r0.w);
+    r0.xyz = float3((r2.y * r0.x + r1.x), (r2.y * r0.y + r1.y), (r2.y * r0.z + r1.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -4));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -4));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.060492683202028275);
+    r0.w = (r1.x * 0.060492683202028275 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -3));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -3));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07528436183929443);
+    r0.w = (r1.x * 0.07528436183929443 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -2));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -2));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.0880163311958313);
+    r0.w = (r1.x * 0.0880163311958313 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -1));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, -1));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09666702896356583);
+    r0.w = (r1.x * 0.09666702896356583 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 1));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 1));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.09666702896356583);
+    r0.w = (r1.x * 0.09666702896356583 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 2));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 2));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.0880163311958313);
+    r0.w = (r1.x * 0.0880163311958313 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 3));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 3));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.07528436183929443);
+    r0.w = (r1.x * 0.07528436183929443 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 4));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 4));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.060492683202028275);
+    r0.w = (r1.x * 0.060492683202028275 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 5));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 5));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.04566227272152901);
+    r0.w = (r1.x * 0.04566227272152901 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    _smp = _MainTex.Sample(sampler__MainTex, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 6));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _QuarterResDepthBuffer.Sample(sampler__QuarterResDepthBuffer, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y), int2(0, 6));
+    r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r1.x = (cb0[7].z * r3.x + cb0[7].w);
+    r1.x = (0.0 / r1.x);
+    r1.x = (-(r1.x) + r1.w);
+    r1.x = (abs(r1.x) * 0.5);
+    r1.x = (r1.x * r1.x);
+    r1.x = (r1.x * -1.4426950216293335);
+    r1.x = exp2(r1.x);
+    r1.y = (r1.x * 0.032379399985075);
+    r0.w = (r1.x * 0.032379399985075 + r0.w);
+    r0.xyz = float3((r1.y * r2.x + r0.x), (r1.y * r2.y + r0.y), (r1.y * r2.z + r0.z));
+    o0.xyz = float3((r0.x / r0.w), (r0.y / r0.w), (r0.z / r0.w));
+    return o0;
+}
+
+            ENDCG
+        }
+        Pass
+        {
+			Cull Off
+			ZWrite Off
+			ZTest Always
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex vert
+            #pragma fragment frag
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
+};
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_SV_Position : SV_Position;
+};
 float4 _CameraDepthTexture_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[3];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = _CameraDepthTexture_TexelSize;
-
-float4 cb1[4];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb2[21];
-cb2[0] = glstate_lightmodel_ambient;
-cb2[1] = unity_AmbientSky;
-cb2[2] = unity_AmbientEquator;
-cb2[3] = unity_AmbientGround;
-cb2[4] = unity_IndirectSpecColor;
-cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
-	float2 t1 = -0.5 * cb0[2].xy + i.texcoord;
-	o.texcoord = t1;
-	o.texcoord1 = float2(t1.x, t1.y + cb0[2].y);
-	o.texcoord2 = float2(t1.x + cb0[2].x, t1.y);
-	o.texcoord3 = t1 + cb0[2].xy;
-	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
-
-	return o;
-
+Texture2D _CameraDepthTexture;
+SamplerState sampler__CameraDepthTexture;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[3];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(_CameraDepthTexture_TexelSize.x, _CameraDepthTexture_TexelSize.y, _CameraDepthTexture_TexelSize.z, _CameraDepthTexture_TexelSize.w);
+    float4 cb1[4];
+    cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb2[21];
+    cb2[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb2[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb2[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb2[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb2[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    r0.xz = float2(cb0[2].x, cb0[2].x);
+    r1.xy = float2((-(cb0[2].x) * 0.0 + v.a1.x), (-(cb0[2].y) * 0.0 + v.a1.y));
+    r1.w = (r0.z + r1.y);
+    o.f_TEXCOORD1.xyzw = float4(r1.x, r1.y, r1.x, r1.w);
+    r0.y = 0.0;
+    o.f_TEXCOORD3.xy = float2((r0.x + r1.x), (r0.y + r1.y));
+    o.f_TEXCOORD3.zw = float2((r1.x + cb0[2].x), (r1.x + cb0[2].x));
+    r0.xyzw = float4((v.a0.y * cb1[1].x), (v.a0.y * cb1[1].y), (v.a0.y * cb1[1].z), (v.a0.y * cb1[1].w));
+    r0.xyzw = float4((cb1[0].x * v.a0.x + r0.x), (cb1[0].y * v.a0.x + r0.y), (cb1[0].z * v.a0.x + r0.z), (cb1[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb1[2].x * v.a0.z + r0.x), (cb1[2].y * v.a0.z + r0.y), (cb1[2].z * v.a0.z + r0.z), (cb1[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb1[3].x), (r0.y + cb1[3].y), (r0.z + cb1[3].z), (r0.w + cb1[3].w));
+    r1.xyzw = float4((r0.y * cb2[18].x), (r0.y * cb2[18].y), (r0.y * cb2[18].z), (r0.y * cb2[18].w));
+    r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
+    return o;
 }
 
-float frag(PS_IN i) : SV_Target
-{
-
-
-	float o;
-
-	int4 r0;
-	float4 r1;
-	float4 r2;
-	r0 = asint(i.sv_position.xyxy + i.sv_position.xyxy);
-	r0 = (asfloat(r0) >= -(asfloat(r0.zwzw))) ? -1 : 0;
-	r0 = (r0 != 0) ? int4(1073741824, 1073741824, 1056964608, 1056964608) : int4(-1073741824, -1073741824, -1090519040, -1090519040);
-	r0.zw = asint(asfloat(r0.zw) * i.sv_position.xy);
-	r0.zw = asint(frac(asfloat(r0.zw)));
-	r0.xy = asint(asfloat(r0.zw) * asfloat(r0.xy));
-	r0.xy = (int2)asfloat(r0.xy);
-	r0.x = r0.y + r0.x;
-	r0.x = (r0.x == 1) ? -1 : 0;
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord1);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(min(r1.x, r2.x));
-	r0.z = asint(max(r1.x, r2.x));
-	r1.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord2.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, i.texcoord3);
-	r2.yzw = float3(0, 0, 1);
-	r0.w = asint(min(r1.x, r2.x));
-	r1.x = max(r1.x, r2.x);
-	r0.z = asint(max(asfloat(r0.z), r1.x));
-	r0.y = asint(min(asfloat(r0.w), asfloat(r0.y)));
-	o = (r0.x != 0) ? asfloat(r0.y) : asfloat(r0.z);
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    r0.xyzw = float4((i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y), (i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y));
+    r0.xyzw = float4(asfloat((((r0.x) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.y) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.z) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.w) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)));
+    r0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0), ((asuint(r0.w) != 0u) ? 0.0 : 0.0));
+    r0.zw = float2((r0.z * i.f_SV_Position.x), (r0.z * i.f_SV_Position.x));
+    r0.zw = float2(frac(r0.z), frac(r0.z));
+    r0.xy = float2((r0.z * r0.x), (r0.w * r0.y));
+    r0.xy = float2(asfloat((int)(r0.x)), asfloat((int)(r0.y)));
+    r0.x = asfloat((asuint(r0.y) + asuint(r0.x)));
+    r0.x = asfloat((((asint(r0.x)) == (asint(1.401298464324817e-45))) ? 0xFFFFFFFFu : 0u));
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = min(r1.x, r2.x);
+    r0.z = max(r1.x, r2.x);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = min(r1.x, r2.x);
+    r1.x = max(r1.x, r2.x);
+    r0.z = max(r0.z, r1.x);
+    r0.y = min(r0.w, r0.y);
+    o0.x = ((asuint(r0.x) != 0u) ? r0.y : r0.z);
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -2353,125 +2236,108 @@ float frag(PS_IN i) : SV_Target
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_TEXCOORD1 : TEXCOORD1;
+    float4 f_TEXCOORD2 : TEXCOORD2;
+    float4 f_TEXCOORD3 : TEXCOORD3;
+    float4 f_SV_Position : SV_Position;
 };
-
-struct PS_IN
-{
-	float2 texcoord : TEXCOORD;
-	float2 texcoord1 : TEXCOORD1;
-	float2 texcoord2 : TEXCOORD2;
-	float2 texcoord3 : TEXCOORD3;
-	noperspective float4 sv_position : SV_Position;
-};
-
-Texture2D _HalfResDepthBuffer;
-
-SamplerState sampler__HalfResDepthBuffer;
-
 float4 _HalfResDepthBuffer_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = _HalfResDepthBuffer_TexelSize;
-
-float4 cb1[4];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb2[21];
-cb2[0] = glstate_lightmodel_ambient;
-cb2[1] = unity_AmbientSky;
-cb2[2] = unity_AmbientEquator;
-cb2[3] = unity_AmbientGround;
-cb2[4] = unity_IndirectSpecColor;
-cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb1[0] + i.position.y * cb1[1] + i.position.z * cb1[2] + cb1[3];
-	float2 t1 = -0.5 * cb0[3].xy + i.texcoord;
-	o.texcoord = t1;
-	o.texcoord1 = float2(t1.x, t1.y + cb0[3].y);
-	o.texcoord2 = float2(t1.x + cb0[3].x, t1.y);
-	o.texcoord3 = t1 + cb0[3].xy;
-	o.sv_position = t0.x * cb2[17] + t0.y * cb2[18] + t0.z * cb2[19] + t0.w * cb2[20];
-
-	return o;
-
+Texture2D _HalfResDepthBuffer;
+SamplerState sampler__HalfResDepthBuffer;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(_HalfResDepthBuffer_TexelSize.x, _HalfResDepthBuffer_TexelSize.y, _HalfResDepthBuffer_TexelSize.z, _HalfResDepthBuffer_TexelSize.w);
+    float4 cb1[4];
+    cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb1[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb1[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb1[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb2[21];
+    cb2[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb2[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb2[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb2[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb2[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb2[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb2[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb2[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb2[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb2[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb2[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb2[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb2[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb2[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb2[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb2[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb2[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb2[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb2[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb2[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb2[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    r0.xz = float2(cb0[3].x, cb0[3].x);
+    r1.xy = float2((-(cb0[3].x) * 0.0 + v.a1.x), (-(cb0[3].y) * 0.0 + v.a1.y));
+    r1.w = (r0.z + r1.y);
+    o.f_TEXCOORD1.xyzw = float4(r1.x, r1.y, r1.x, r1.w);
+    r0.y = 0.0;
+    o.f_TEXCOORD3.xy = float2((r0.x + r1.x), (r0.y + r1.y));
+    o.f_TEXCOORD3.zw = float2((r1.x + cb0[3].x), (r1.x + cb0[3].x));
+    r0.xyzw = float4((v.a0.y * cb1[1].x), (v.a0.y * cb1[1].y), (v.a0.y * cb1[1].z), (v.a0.y * cb1[1].w));
+    r0.xyzw = float4((cb1[0].x * v.a0.x + r0.x), (cb1[0].y * v.a0.x + r0.y), (cb1[0].z * v.a0.x + r0.z), (cb1[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb1[2].x * v.a0.z + r0.x), (cb1[2].y * v.a0.z + r0.y), (cb1[2].z * v.a0.z + r0.z), (cb1[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb1[3].x), (r0.y + cb1[3].y), (r0.z + cb1[3].z), (r0.w + cb1[3].w));
+    r1.xyzw = float4((r0.y * cb2[18].x), (r0.y * cb2[18].y), (r0.y * cb2[18].z), (r0.y * cb2[18].w));
+    r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
+    return o;
 }
 
-float frag(PS_IN i) : SV_Target
-{
-
-
-	float o;
-
-	int4 r0;
-	float4 r1;
-	float4 r2;
-	r0 = asint(i.sv_position.xyxy + i.sv_position.xyxy);
-	r0 = (asfloat(r0) >= -(asfloat(r0.zwzw))) ? -1 : 0;
-	r0 = (r0 != 0) ? int4(1073741824, 1073741824, 1056964608, 1056964608) : int4(-1073741824, -1073741824, -1090519040, -1090519040);
-	r0.zw = asint(asfloat(r0.zw) * i.sv_position.xy);
-	r0.zw = asint(frac(asfloat(r0.zw)));
-	r0.xy = asint(asfloat(r0.zw) * asfloat(r0.xy));
-	r0.xy = (int2)asfloat(r0.xy);
-	r0.x = r0.y + r0.x;
-	r0.x = (r0.x == 1) ? -1 : 0;
-	r1.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord1);
-	r2.yzw = float3(0, 0, 1);
-	r0.y = asint(min(r1.x, r2.x));
-	r0.z = asint(max(r1.x, r2.x));
-	r1.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord2.xy);
-	r1.yzw = float3(0, 0, 1);
-	r2.x = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, i.texcoord3);
-	r2.yzw = float3(0, 0, 1);
-	r0.w = asint(min(r1.x, r2.x));
-	r1.x = max(r1.x, r2.x);
-	r0.z = asint(max(asfloat(r0.z), r1.x));
-	r0.y = asint(min(asfloat(r0.w), asfloat(r0.y)));
-	o = (r0.x != 0) ? asfloat(r0.y) : asfloat(r0.z);
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 r2 = 0.0;
+    r0.xyzw = float4((i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y), (i.f_SV_Position.x + i.f_SV_Position.x), (i.f_SV_Position.y + i.f_SV_Position.y));
+    r0.xyzw = float4(asfloat((((r0.x) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.y) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.z) >= (-(r0.z))) ? 0xFFFFFFFFu : 0u)), asfloat((((r0.w) >= (-(r0.w))) ? 0xFFFFFFFFu : 0u)));
+    r0.xyzw = float4(((asuint(r0.x) != 0u) ? 0.0 : 0.0), ((asuint(r0.y) != 0u) ? 0.0 : 0.0), ((asuint(r0.z) != 0u) ? 0.0 : 0.0), ((asuint(r0.w) != 0u) ? 0.0 : 0.0));
+    r0.zw = float2((r0.z * i.f_SV_Position.x), (r0.z * i.f_SV_Position.x));
+    r0.zw = float2(frac(r0.z), frac(r0.z));
+    r0.xy = float2((r0.z * r0.x), (r0.w * r0.y));
+    r0.xy = float2(asfloat((int)(r0.x)), asfloat((int)(r0.y)));
+    r0.x = asfloat((asuint(r0.y) + asuint(r0.x)));
+    r0.x = asfloat((((asint(r0.x)) == (asint(1.401298464324817e-45))) ? 0xFFFFFFFFu : 0u));
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD1.z, i.f_TEXCOORD1.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.y = min(r1.x, r2.x);
+    r0.z = max(r1.x, r2.x);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD3.x, i.f_TEXCOORD3.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResDepthBuffer.Sample(sampler__HalfResDepthBuffer, float2(i.f_TEXCOORD3.z, i.f_TEXCOORD3.w));
+    r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = min(r1.x, r2.x);
+    r1.x = max(r1.x, r2.x);
+    r0.z = max(r0.z, r1.x);
+    r0.y = min(r0.w, r0.y);
+    o0.x = ((asuint(r0.x) != 0u) ? r0.y : r0.z);
+    return o0;
 }
+
             ENDCG
         }
         Pass
@@ -2483,98 +2349,89 @@ float frag(PS_IN i) : SV_Target
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-struct VS_IN
-{
-	float4 position : POSITION;
-	float2 texcoord : TEXCOORD;
+struct appdata {
+    float4 a0 : POSITION0;
+    float4 a1 : TEXCOORD0;
 };
-
-struct VS_OUT
-{
-	float2 texcoord : TEXCOORD;
-	float4 sv_position : SV_Position;
+struct v2f {
+    float4 f_TEXCOORD0 : TEXCOORD0;
+    float4 f_SV_Position : SV_Position;
 };
-
-Texture2D _HalfResColor;
-Texture2D _Source;
-
-SamplerState sampler__HalfResColor;
-SamplerState sampler__Source;
-
 float4 _Source_TexelSize;
-
-VS_OUT vert(VS_IN i)
-{
-float4 cb0[4];
-cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
-cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
-cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
-
-float4 cb1[21];
-cb1[0] = glstate_lightmodel_ambient;
-cb1[1] = unity_AmbientSky;
-cb1[2] = unity_AmbientEquator;
-cb1[3] = unity_AmbientGround;
-cb1[4] = unity_IndirectSpecColor;
-cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
-	o.texcoord = i.texcoord;
-	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
-
-	return o;
-
+Texture2D _Source;
+SamplerState sampler__Source;
+Texture2D _HalfResColor;
+SamplerState sampler__HalfResColor;
+v2f vert(appdata v) {
+    float4 _smp;
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    v2f o = (v2f)0;
+    float4 cb0[4];
+    cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+    cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+    cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+    cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+    float4 cb1[21];
+    cb1[0] = float4(glstate_lightmodel_ambient.x, glstate_lightmodel_ambient.y, glstate_lightmodel_ambient.z, glstate_lightmodel_ambient.w);
+    cb1[1] = float4(unity_AmbientSky.x, unity_AmbientSky.y, unity_AmbientSky.z, unity_AmbientSky.w);
+    cb1[2] = float4(unity_AmbientEquator.x, unity_AmbientEquator.y, unity_AmbientEquator.z, unity_AmbientEquator.w);
+    cb1[3] = float4(unity_AmbientGround.x, unity_AmbientGround.y, unity_AmbientGround.z, unity_AmbientGround.w);
+    cb1[4] = float4(unity_IndirectSpecColor.x, unity_IndirectSpecColor.y, unity_IndirectSpecColor.z, unity_IndirectSpecColor.w);
+    cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+    cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+    cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+    cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+    cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+    cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+    cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+    cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+    cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+    cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+    cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+    cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+    cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+    cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+    cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+    cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+    o.f_TEXCOORD0.xy = float2(v.a1.x, v.a1.y);
+    r0.xyzw = float4((v.a0.y * cb0[1].x), (v.a0.y * cb0[1].y), (v.a0.y * cb0[1].z), (v.a0.y * cb0[1].w));
+    r0.xyzw = float4((cb0[0].x * v.a0.x + r0.x), (cb0[0].y * v.a0.x + r0.y), (cb0[0].z * v.a0.x + r0.z), (cb0[0].w * v.a0.x + r0.w));
+    r0.xyzw = float4((cb0[2].x * v.a0.z + r0.x), (cb0[2].y * v.a0.z + r0.y), (cb0[2].z * v.a0.z + r0.z), (cb0[2].w * v.a0.z + r0.w));
+    r0.xyzw = float4((r0.x + cb0[3].x), (r0.y + cb0[3].y), (r0.z + cb0[3].z), (r0.w + cb0[3].w));
+    r1.xyzw = float4((r0.y * cb1[18].x), (r0.y * cb1[18].y), (r0.y * cb1[18].z), (r0.y * cb1[18].w));
+    r1.xyzw = float4((cb1[17].x * r0.x + r1.x), (cb1[17].y * r0.x + r1.y), (cb1[17].z * r0.x + r1.z), (cb1[17].w * r0.x + r1.w));
+    r1.xyzw = float4((cb1[19].x * r0.z + r1.x), (cb1[19].y * r0.z + r1.y), (cb1[19].z * r0.z + r1.z), (cb1[19].w * r0.z + r1.w));
+    o.f_SV_Position.xyzw = float4((cb1[20].x * r0.w + r1.x), (cb1[20].y * r0.w + r1.y), (cb1[20].z * r0.w + r1.z), (cb1[20].w * r0.w + r1.w));
+    return o;
 }
 
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[6];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[5] = _Source_TexelSize;
-
-
-	float4 o;
-
-	int4 r0;
-	float4 r1;
-	r0.x = (cb0[5].y < 0) ? -1 : 0;
-	r0.y = asint(-(i.texcoord.y) + 1);
-	r0.y = (r0.x != 0) ? r0.y : asint(i.texcoord.y);
-	r0.x = asint(i.texcoord.x);
-	r0.x = asint(_Source.Sample(sampler__Source, asfloat(r0.xy)));
-	r0.yzw = asint(float3(0, 0, 1));
-	r1.x = _HalfResColor.Sample(sampler__HalfResColor, i.texcoord.xy);
-	r1.yzw = float3(0, 0, 1);
-	r0.w = asint(asfloat(r0.w) * r1.w);
-	o.xyz = asfloat(r0.xyz) * r1.www + r1.xyz;
-	o.w = asfloat(r0.w);
-
-	return o;
-
+float4 frag(v2f i) : SV_Target {
+    float4 _smp;
+    float4 o0 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 r0 = 0.0;
+    float4 r1 = 0.0;
+    float4 cb0[6];
+    cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[2] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
+    cb0[5] = float4(_Source_TexelSize.x, _Source_TexelSize.y, _Source_TexelSize.z, _Source_TexelSize.w);
+    r0.x = asfloat((((cb0[5].y) < (0.0)) ? 0xFFFFFFFFu : 0u));
+    r0.y = (-(i.f_TEXCOORD0.y) + 1.0);
+    r0.y = ((asuint(r0.x) != 0u) ? r0.y : i.f_TEXCOORD0.y);
+    r0.x = i.f_TEXCOORD0.x;
+    _smp = _Source.Sample(sampler__Source, float2(r0.x, r0.y));
+    r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    _smp = _HalfResColor.Sample(sampler__HalfResColor, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
+    r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
+    r0.w = (r0.w * r1.w);
+    o0.xyz = float3((r0.x * r1.w + r1.x), (r0.y * r1.w + r1.y), (r0.z * r1.w + r1.z));
+    o0.w = r0.w;
+    return o0;
 }
+
             ENDCG
         }
     }
