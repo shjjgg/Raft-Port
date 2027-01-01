@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T07:36:12Z
-runner_host_utc_epoch: 1798788972
+updated_utc: 2027-01-01T07:37:15Z
+runner_host_utc_epoch: 1798789035
 container_id: 980e967f1ded
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 213M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Tayx.Graphy.dll" --output "/tmp/tmp2b3ba56a.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Li
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.DataPrivacy.dll" --output "/tmp/tmp1be24fc9.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/git
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.StandardEvents.dll" --output "/tmp/tmp57744133.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.Tracker.dll" --output "/tmp/tmp42f2a9d.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/w
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Burst.dll" --output "/tmp/tmp4498e4c1.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Li
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Mathematics.dll" --output "/tmp/tmp5358a978.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Collections.dll" --output "/tmp/tmp4856a97.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspa
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Formats.Fbx.Runtime.dll" --output "/tmp/tmp1951c510.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/githu
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.InputSystem.ForUI.dll" --output "/tmp/tmp31d03c60.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.InputSystem.dll" --output "/tmp/tmp3047eec7.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Netcode.Runtime.dll" --output "/tmp/tmp7d3bc715.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/wo
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Networking.Transport.dll" --output "/tmp/tmp5b8be6ce.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/gith
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Netcode.Components.dll" --output "/tmp/tmp3716e275.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Recorder.dll" --output "/tmp/tmp1cffbbed.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.dll" --output "/tmp/tmp6dc46644.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/work
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Internal.dll" --output "/tmp/tmpef39a29.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/git
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Authentication.dll" --output "/tmp/tmp589e219c.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/g
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Configuration.dll" --output "/tmp/tmp443ddc3f.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Device.dll" --output "/tmp/tmp7451b462.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/gith
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Networking.dll" --output "/tmp/tmp69cb9334.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Scheduler.dll" --output "/tmp/tmp7ae8a7b5.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/g
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Registration.dll" --output "/tmp/tmp62d4ef1f.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.RemoteConfig.dll" --output "/tmp/tmpbe3609c.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/gith
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.TextMeshPro.dll" --output "/tmp/tmp3d54ddea.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.AppleMacosStub.dll" --output "/tmp/tmp7261039b.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/As
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.AppleStub.dll" --output "/tmp/tmp6dfdac64.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.dll" --output "/tmp/tmp495dad2f.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/w
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.SecurityStub.dll" --output "/tmp/tmp47859158.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Asse
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.WinRTStub.dll" --output "/tmp/tmp6084a5db.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
-Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
-Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.Stores.dll" --output "/tmp/tmp77f9fbe2.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/g
+Start importing Assets/Texture2D/Snowmobile_L_Snowmobile_Glass_Normal.png using Guid(503eb22545962f44b83dd9f9563211fc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9708a1aecfa81dc231360cb0d90353c3') in 0.121386 seconds 
+Start importing Assets/Texture2D/Decorations_DefaultMaterial_AlbedoTransparency.png using Guid(50aeaab985c339a45858a42b0146e942) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8d698c7e95297591d17190052a3e051b') in 0.566023 seconds 
+Start importing Assets/Texture2D/Playershared_Mouth_Metallic.png using Guid(503f3a6635416bf4487778db2eba7fe0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a43d002b188fea4df11dc8456944c4bd') in 0.011737 seconds 
+Start importing Assets/Texture2D/Balboa_BuildParts_Wood_2_AlbedoTransparency.png using Guid(6062ceb7e064cec4994fa3291b8b7af7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6fe1fea3b091927bf23f67429d906a05') in 0.101414 seconds 
+Start importing Assets/Texture2D/Vines_Corals_Iron_DefaultMaterial_Normal_0.png using Guid(606500bc2e0d68441a598da5f8be611f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e8113b4a63bee931b511b0ea5b5e06e9') in 0.565653 seconds 
+Start importing Assets/Texture2D/ButtonLeftTrigger.png using Guid(60b6429a695b73f49800186ece655f09) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7aa49054bdb7cd4487e9021b1d6a8422') in 0.010678 seconds 
+Start importing Assets/Texture2D/RT_NewDeco2_Emission.png using Guid(60b87967c945f414797a9d1f15fd1aaa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6bed251e781f27547b3491038f22b73d') in 0.103244 seconds 
+Start importing Assets/Texture2D/Doll_MERT_Doll_MERT_M_MetallicSmoothness.png using Guid(60e86dcb04442bf498b84021cb6cc452) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5a62f126fc29b546f4977444af90e5fb') in 0.023844 seconds 
+Start importing Assets/Texture2D/MayorsChest_Key_AlbedoTransparency.png using Guid(60bbe91c08ea8664b8dc4f8ec12bea78) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b5d5dc3c038923c12841ca99d3c20c6') in 0.043382 seconds 
+Start importing Assets/Texture2D/CaravanHubBridges_Normal.png using Guid(60bbecad91d57f043a95cd3e01d72594) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a877c8ac4284395fab6a60566d90588f') in 0.204202 seconds 
+Start importing Assets/Texture2D/UT_JumpPuzzle_LiftMechanism_Normal.png using Guid(60cb0bd9994b3a14a9275cec1557c126) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9a3ab69f201c6df56b90c22a05dc4362') in 0.405366 seconds 
+Start importing Assets/Texture2D/Scientist_Head_Smoothness.png using Guid(605e1fa979788964fb6e171efaeb82f8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '80510f8ee2dbba2b3bfce33381bea8f0') in 0.369226 seconds 
+Start importing Assets/Texture2D/OfficeChair_DinnerTable_AlbedoTransparency.png using Guid(605f47068ba91204b82c7478d15bb3e7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '33c63cb27d593efcdd8de9fef82f61b2') in 0.105118 seconds 
+Start importing Assets/Texture2D/BuildingIcon_LadderHalfTier3.png using Guid(605f3ed71bbdf3b41adea88e206ad30e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bb113af177e1da3e0f1bcc7e318b2728') in 0.065433 seconds 
+Start importing Assets/Texture2D/PoolTable_Projector_Closet_SmallFridge_AlbedoTransparency.png using Guid(70d09d731681d9f40b428c6e0be26db7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '29a0ce34a389e8b522d1100cff74b440') in 0.112623 seconds 
+Start importing Assets/Texture2D/BigOfficeDesk_Books_Bookshelf_Bedside_Table_Frame_Flask_Normal.png using Guid(70e0304f7dd5d6a449f832be7acddadd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '09e46a02c5f2a45417f1a12820fdb7ff') in 0.212513 sec
+Start importing Assets/Texture2D/OutfitPreview_Mechanic04.png using Guid(70413437d0665284aa3538b9bbc3e59b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '84b3dace1f612ee1a1f2c36fc70903b1') in 0.031265 seconds 
+Start importing Assets/Texture2D/npcmale_shirt_01_02_AlbedoTransparency.png using Guid(70824357cfd93d949b6cbf1bf5b94312) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '46d25065e4771a26fd11d92d695e5231') in 0.097729 seconds 
+Start importing Assets/Texture2D/Rug_MetallicSmoothness.png using Guid(70232d0fab880ab47b8116e539c69b4e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bb223f5a9df1c8ef42a41cbff4994f2f') in 0.069520 seconds 
+Start importing Assets/Texture2D/RopeFence_Normal.png using Guid(709307fd6e4e31846b35828ed42abf92) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5b1c8ce50d2210ce84f91aa84b9fbe1e') in 0.183034 seconds 
+Start importing Assets/Texture2D/UT_Skyscraper_Ext_White_MetallicSmoothness.png using Guid(70047fa2249c1454c867e22c1966d882) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8eb64cbe6e45865e6d5c320153ff6452') in 0.072761 seconds 
+Start importing Assets/Texture2D/Tangaroa_Note01_Ruben1.png using Guid(70a48f320052362429077ed6fa374538) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4e8945348fedaaf3032ef2dfcc53716d') in 0.202534 seconds 
+Start importing Assets/Texture2D/TangaroaSigns_AlbedoTransparency.png using Guid(70e4dc91fee461e43a4bbb0eaf52231e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5d6d1c50afbc6d5c80f283cf991ab372') in 0.524099 seconds 
+Start importing Assets/Texture2D/Biker_SP_Biker_Head_AlbedoTransparency.png using Guid(7075219bfa7bdc940b37ded474a0210f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'daab133cd82795f6f1d626d1deac140c') in 0.401213 seconds 
+Start importing Assets/Texture2D/ClawControlBoard_Emission.png using Guid(70a6813ddcb37db49a7205b9c1fa7994) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'eebae11c9384e501aecf5b4ebaabdaad') in 0.056142 seconds 
+Start importing Assets/Texture2D/Sprinkler_Sprinkler_AlbedoTransparency.png using Guid(70b67a0beac1f864491a792d1252bc4e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3d4bb03d743566e12b4b893649cbfc66') in 0.157961 seconds 
+Start importing Assets/Texture2D/Tangaroa_Cockpit_Seats_L_Tangaroa_Cockpit_Seats_Emission.png using Guid(70c68c2daab5335478c2283d48995321) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7df569b2902ae9ee388bf5920adb2a0d') in 0.163398 seconds 
+Start importing Assets/Texture2D/TP_LaboratoryMachines01_MetallicSmoothness.png using Guid(70e7c5c964e4890488c3c777a7e9c16a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6cfca03f47f6becef2b4b713a4795208') in 0.116065 seconds 
+Start importing Assets/Texture2D/RoundedSquare_5px.png using Guid(70599c1213b8a8a42b3427baad11efff) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '23f922a2d7deabefdddca36abb20277f') in 0.008157 seconds 
+Start importing Assets/Texture2D/Armor_Leather_Low_Material_Normal.png using Guid(70caa0e3bc361884d8d0bddbacc04481) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4072ba012e78b9e125bc2efd7fefa514') in 0.290705 seconds 
+Start importing Assets/Texture2D/BuildingIcon_PillarHorTier3.png using Guid(70fb9139d4e6af4488fc0f7349574c46) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bf8981d4b6631f1a2f50380941339e0f') in 0.079722 seconds 
+Start importing Assets/Texture2D/Corals2_Substance_DefaultMaterial_Normal_0.png using Guid(704d2a5c451a2bd44b6bbb6e58932242) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e239c6cc0d2621aaa8a166b2b0576dd2') in 0.375997 seconds 
+Start importing Assets/Texture2D/InventorySortIcon.png using Guid(70ae1549121523f4e9982b942af30f86) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'af94922e17bb2e5e69e755ac93026f1d') in 0.010288 seconds 
+Start importing Assets/Texture2D/Radio_Mic_low_Radio_Station_Normal.png using Guid(80004b1349e95564a96055dfb4df383d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '883b8a253cc12e041b70de8d93d61066') in 0.438739 seconds 
+Start importing Assets/Texture2D/milkbucket_low_DefaultMaterial_AlbedoTransparency.png using Guid(80a12aedbc6372a4e9f0fd98599ecf4b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ccaa524a1e18ffc5f75c43d6352d615') in 0.171885 seconds 
+Start importing Assets/Texture2D/TP_IceSmooth_normal.png using Guid(80f11760e41711f45a930f519d62b9d6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4b231e6bcc861e123fe22322008d68fa') in 0.118547 seconds 
+Start importing Assets/Texture2D/ButlerBot_Low_ButlerBot_AlbedoTransparency.png using Guid(8062a6303004233438960b3c5dc3e695) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '52aa652eef08dba28126bb105b585625') in 0.743692 seconds 
+Start importing Assets/Texture2D/InfirmaryTools_Drapery_MetallicSmoothness.png using Guid(8026e322df983d24db95503463260647) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2df60643facd54482c612d06ca5493f9') in 0.061932 seconds 
+Start importing Assets/Texture2D/LadderDropBoxSignsCalendar_Normal.png using Guid(808629f45053be845be504ba29de1656) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8c3dabc1f8e9f3cede394deb971d2712') in 0.095085 seconds 
+Start importing Assets/Texture2D/npcmale_hair_02_Metallic.png using Guid(80a7a2a93406afd4c803a56b7e01144b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '34c1c58c2c6ca06162e167a174e71e4c') in 0.014236 seconds 
+Start importing Assets/Texture2D/DivingHelmet_Normal.png using Guid(80a8ff568f73e6340bff6345202418f9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a691030a9f6a036936558b307e076b92') in 0.109530 seconds 
+Start importing Assets/Texture2D/VP_Motherlode_Concrete_Painted_Metallic_Roughness.png using Guid(80890c7ea1e0a7f4b970aa3d6c3d9eb9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '193703e067bb51dd45d2edcaf30f45bf') in 0.085558 seconds 
+Start importing Assets/Texture2D/Bee_sprite.png using Guid(80a9fa4a7390e4143a56d2396ce4e5b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ed322f04592fc5699952c65310079237') in 0.015687 seconds 
+Start importing Assets/Texture2D/Tangaroa_Note05_Ruben5.png using Guid(800c6dda6b4f6dc4da1b9a5b5ccc6bf6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ece8c7ab8541170c42e411c18ee97a18') in 0.251939 seconds 
+Start importing Assets/Texture2D/BuildingIcon_WoodWallTier3.png using Guid(804c43e930e27b34983f4ba12481f9e4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'abfc6e7a71698550f1299aab51013fba') in 0.086987 seconds 
+Start importing Assets/Texture2D/UT_HangingBottles_Emission.png using Guid(80ec5d5feceabec4ba671e1d56027639) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '291118b342f87be55685dfcc6cfe6023') in 0.076471 seconds 
+Start importing Assets/Texture2DArray/Texture2DArray_5.png using Guid(807ddc12a074ac341883fc8d37a5da6b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '13da323a275e5f54a1c3de8abe9f7578') in 0.238460 seconds 
+Start importing Assets/Texture2D/TP_KitchenCounters_AlbedoTransparency.png using Guid(802e9983ec483fa45b4d91e6e0c59e1a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8fa9e67622286d6abbc3008c453d8304') in 0.422389 seconds 
+Start importing Assets/Texture2D/Executive_Body_P1_Smoothness.png using Guid(805e29420f74367489dc05cf8a49d92b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a59a8be5e83dccd49dd46910e190f20e') in 0.395024 seconds 
+Start importing Assets/Texture2D/TP_Telescope_AlbedoTransparency.png using Guid(80df210158f310f428f42edf7813417f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bb6c7d3a1518f58633e04ba3f4e9d230') in 0.461885 seconds 
+Start importing Assets/Texture2D/Boss_Eye_Normal.png using Guid(90b170a9273d5ce4292cf3a1448211a8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bc5855c378f5923333360b8423a8d2d6') in 0.018539 seconds 
+Start importing Assets/Texture2D/FloatingWellPackage_AlbedoTransparency.png using Guid(9022b530a6c1add4a841e4c1fd272dae) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '111d763c9b054741c36ceea6286c4428') in 0.463147 seconds 
+Start importing Assets/Texture2D/Beds_MetallicSmoothness.png using Guid(90e209c9e041ee54592f22aab363810c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c9741567b07f7b9834f54085e6317681') in 0.276252 seconds 
+Start importing Assets/Texture2D/BuildingIcon_TopRoofWood01.png using Guid(9013234325be6a64cbc3d6626f549d7f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '532ec8cfae39e554fac1de7c9cfd7a1a') in 0.091803 seconds 
+Start importing Assets/Texture2D/BalboaToolboard_AlbedoTransparency.png using Guid(9063d769ea8d58141ad5fa5309b2061c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '37e1fe1c945db1542a632821f0ed2593') in 0.127541 seconds 
+Start importing Assets/Texture2D/npcmale_shirt_01_Smoothness.png using Guid(9073408498815fa45a4a32fd6def8550) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b42c2abd98b458afb3aa454094cd58ea') in 0.099564 seconds 
+Start importing Assets/Texture2D/ToyRobot__Golden_MetallicSmoothness.png using Guid(90b3be6627e73b444a78300e0de0127a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a6f70e4897663bcbbca3df0d083f22fc') in 0.179987 seconds 
+Start importing Assets/Texture2D/TangaroaPaperPiles_AlbedoTransparency.png using Guid(90c5c51b99f280a44b7a41860f5548ee) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b42ea9880ff8cb5f8d539913f8ce9ca3') in 0.069759 seconds 
+Start importing Assets/Texture2D/VP_PoolTable_Projector_Closet_SmallFridge_Normal.png using Guid(9047fb34b14c49c41b8b1f21a27dbade) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0f549e66b4c48dedc93864bc4c5ccf69') in 0.378440 seconds 
+Start importing Assets/Texture2D/Infirmary_Ramp_MetallicSmoothness.png using Guid(9008b4f38cf5adf418337a9f8c84dff1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '492663034c7709531f835b5448872b24') in 0.129982 seconds 
