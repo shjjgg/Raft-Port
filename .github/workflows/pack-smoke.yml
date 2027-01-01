@@ -1,0 +1,25 @@
+name: Packaging Smoke Test (no Unity, fast)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/ci/**'
+      - '.github/workflows/pack-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    name: Packaging scripts smoke test (<2 min)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+      - name: Run synthetic packaging smoke test (real zipalign/apksigner/aapt)
+        shell: bash
+        run: |
+          set -e
+          python3 tools/ci/pack_smoke_test.py
