@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T06:52:27Z
-runner_host_utc_epoch: 1798786347
+updated_utc: 2027-01-01T06:53:29Z
+runner_host_utc_epoch: 1798786409
 container_id: 9fe6f28f9561
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 213M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[Licensing::Client] Successfully activated ULF license
-[Licensing::Module] Serial number assigned to (masked): "F4-UH72-DTGP-HVVW-Q2R9-XXXX"
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Serial number assigned to: "F4-UH72-DTGP-HVVW-Q2R9-XXXX"
-Pro License: NO
-Desktop is 1280 x 1024 @ 60 Hz
-Initialize udev device monitor.
-[Licensing::Client] Successfully resolved entitlement details
-[Package Manager] Server::Start -- Port 38961 was selected
-
-COMMAND LINE ARGUMENTS:
-/opt/unity/Editor/Unity
--batchmode
--logFile
-/dev/stdout
--quit
--serial
-(hidden)
--username
-2167720021@qq.com
--password
-(hidden)
--projectPath
-/BlankProject
-Successfully changed project path to: /BlankProject
-/BlankProject
-[UnityMemory] Configuration Parameters - Can be set up in boot.config
-    "memorysetup-bucket-allocator-granularity=16"
-    "memorysetup-bucket-allocator-bucket-count=8"
-    "memorysetup-bucket-allocator-block-size=33554432"
-    "memorysetup-bucket-allocator-block-count=8"
-    "memorysetup-main-allocator-block-size=16777216"
-    "memorysetup-thread-allocator-block-size=16777216"
-    "memorysetup-gfx-main-allocator-block-size=16777216"
-    "memorysetup-gfx-thread-allocator-block-size=16777216"
-    "memorysetup-cache-allocator-block-size=4194304"
-    "memorysetup-typetree-allocator-block-size=2097152"
-    "memorysetup-profiler-bucket-allocator-granularity=16"
-    "memorysetup-profiler-bucket-allocator-bucket-count=8"
-    "memorysetup-profiler-bucket-allocator-block-size=33554432"
-    "memorysetup-profiler-bucket-allocator-block-count=8"
-    "memorysetup-profiler-allocator-block-size=16777216"
-    "memorysetup-profiler-editor-allocator-block-size=1048576"
-    "memorysetup-temp-allocator-size-main=16777216"
-    "memorysetup-job-temp-allocator-block-size=2097152"
-    "memorysetup-job-temp-allocator-block-size-background=1048576"
-    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-    "memorysetup-temp-allocator-size-background-worker=32768"
-    "memorysetup-temp-allocator-size-job-worker=262144"
-    "memorysetup-temp-allocator-size-preload-manager=33554432"
-    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
-    "memorysetup-temp-allocator-size-audio-worker=65536"
-    "memorysetup-temp-allocator-size-cloud-worker=32768"
-    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
-    "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [140558590874496] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1571630715 [EditorId] 1571630715 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined multi-casting on [225.0.
-
-Player connection [140558590874496] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1571630715 [EditorId] 1571630715 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined alternative multi-castin
-
-[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
+Assets/Scripts/Game/Message_WeatherManager_SetWeather.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WeatherManager_SetWeather'
+Assets/Scripts/Game/Message_SteeringWheel_Rotate.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_SteeringWheel_Rotate'
+Assets/Scripts/Game/Message_WorldEventToggle_Off.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldEventToggle_Off'
+Assets/Scripts/Game/Message_ThrowableStandCreate.cs(69,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_ThrowableStandCreate'
+Assets/Scripts/Game/Message_WorldEventToggle_On.cs(40,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldEventToggle_On'
+Assets/Scripts/Game/Message_WorldEvent_Create.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldEvent_Create'
+Assets/Scripts/Game/Message_StoneBird_Update.cs(92,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_StoneBird_Update'
+Assets/Scripts/Game/Message_WorldInfo.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo'
+Assets/Scripts/Game/Message_WorldInfo_Create.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo_Create'
+Assets/Scripts/Game/Message_WorldManager_CreateLandmarks.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldManager_CreateLandmarks'
+Assets/Scripts/Game/Message_WorldShiftManager_WorldShift.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldShiftManager_WorldShift'
+Assets/Scripts/Game/Message_Zipline_Attach.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_Zipline_Attach'
+Assets/Scripts/Game/Message_TreasurePointManager_Spawn.cs(32,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_TreasurePointManager_Spawn'
+Assets/Scripts/Game/Message_StopCarryPosition.cs(43,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_StopCarryPosition'
+Assets/Scripts/Game/Message_Storage.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_Storage'
+Assets/Scripts/Game/Message_StopCarryObjectInterest.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_StopCarryObjectInterest'
+Assets/Scripts/Game/Message_StopCarryStack.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_StopCarryStack'
+Assets/Scripts/Game/Message_Storage_Create.cs(38,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_Storage_Create'
+Assets/Scripts/Game/Message_WorldInfo_Update.cs(77,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo_Update'
+Assets/Scripts/Game/Message_Storage_Close.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_Storage_Close'
+Assets/Scripts/Game/Message_TangaroaCockpitLaunch.cs(53,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_TangaroaCockpitLaunch'
+Assets/Scripts/Game/PersonController.cs(343,22): warning CS0618: 'StudioEventEmitter.Event' is obsolete: 'Use the EventReference field instead'
+Assets/Scripts/Game/PartyCSharpSDK/PARTY_STATE_CHANGE.cs(25,23): warning CS0219: The variable 'pARTY_STATE_CHANGE' is assigned but its value is never used
+Assets/Scripts/Game/RGD.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD'
+Assets/Scripts/Game/RGD_AI_Revive.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_Revive'
+Assets/Scripts/Game/RGD_AI_NetworkBehaviour.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_NetworkBehaviour'
+Assets/Scripts/Game/RGD_AcidPool.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AcidPool'
+Assets/Scripts/Game/PartyXBLCSharpSDK/PARTY_XBL_STATE_CHANGE.cs(22,27): warning CS0219: The variable 'pARTY_XBL_STATE_CHANGE' is assigned but its value is never used
+Assets/Scripts/Game/RGD_AnchorStationary.cs(34,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AnchorStationary'
+Assets/Scripts/Game/RGD_AnchorThrowable.cs(32,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AnchorThrowable'
+Assets/Scripts/Game/RGD_Battery.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Battery'
+Assets/Scripts/Game/RGD_BatteryCharger.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BatteryCharger'
+Assets/Scripts/Game/RGD_BeeHive.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BeeHive'
+Assets/Scripts/Game/RGD_BiofuelExtactor.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BiofuelExtactor'
+Assets/Scripts/Game/RGD_Block_BatteryCharger.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BatteryCharger'
+Assets/Scripts/Game/RGD_Block_BeeHive.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BeeHive'
+Assets/Scripts/Game/RGD_Block_CookingPot.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_CookingPot'
+Assets/Scripts/Game/RGD_Block_DetailPlank.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_DetailPlank'
+Assets/Scripts/Game/RGD_Block_BiofuelExtractor.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BiofuelExtractor'
+Assets/Scripts/Game/RGD_Block_ElectricPurifier.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_ElectricPurifier'
+Assets/Scripts/Game/RGD_Birdsnest.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Birdsnest'
+Assets/Scripts/Game/RGDTrophyHolder.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGDTrophyHolder'
+Assets/Scripts/Game/RGD_AI_State.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_State'
+Assets/Scripts/Game/RGD_Block_Fence.cs(54,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Fence'
+Assets/Scripts/Game/RGD_Block_FuelTank.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_FuelTank'
+Assets/Scripts/Game/RGD_Block.cs(246,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block'
+Assets/Scripts/Game/RGD_Block_Interactable.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Interactable'
+Assets/Scripts/Game/RGD_Block_Radio.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Radio'
+Assets/Scripts/Game/RGD_Block_Sprinkler.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Sprinkler'
+Assets/Scripts/Game/RGD_Block_WindTurbine.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_WindTurbine'
+Assets/Scripts/Game/RGD_Boar.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Boar'
+Assets/Scripts/Game/RGD_Brick.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Brick'
+Assets/Scripts/Game/RGD_CarryNetwork.cs(88,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CarryNetwork'
+Assets/Scripts/Game/RGD_Chicken_Eggs.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Chicken_Eggs'
+Assets/Scripts/Game/RGD_Block_Foundation.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Foundation'
+Assets/Scripts/Game/RGD_ClawChallengeLiftableObject.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ClawChallengeLiftableObject'
+Assets/Scripts/Game/RGD_CookingSlot.cs(44,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingSlot'
+Assets/Scripts/Game/RGD_Block_TicTacToe.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_TicTacToe'
+Assets/Scripts/Game/RGD_CookingTable_Juicer.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Juicer'
+Assets/Scripts/Game/RGD_Domestic.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic'
