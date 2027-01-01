@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T12:04:25Z
-runner_host_utc_epoch: 1798805065
+updated_utc: 2027-01-01T12:05:28Z
+runner_host_utc_epoch: 1798805128
 container_id: dcde15dc098b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 3.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[ 618/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/8258f96a118c2274895a24a19e834fb9
-[ 619/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/6e3e0afd6beb178408d91177f54c271a
-[ 620/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/2f8c6c9cc9e176041b2fda8355efef32
-[ 621/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/cef2a66ced9e8364d948d6849a522700
-[ 622/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5144870d350395647b81b7129bbd355f
-[ 623/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/9524b2e8269cd154d8c26f7f74fb22ca
-[ 624/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/c0eae1bda1761f843a1dc7b64d397854
-[ 625/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/0375d47dc09ebac47bd6744bb4c15cb6
-[ 626/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/61c78446f2407cf48a02e7a5e04e9391
-[ 627/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/0e6a0277ad8c6fc48836f2fba11f3a0f
-[ 628/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/8748709656131a4409220f99c770c705
-[ 629/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/4036746a54edf094abb956732b8b9230
-[ 630/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/941e638347909b546935fd7f35ad8cc2
-[ 631/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/698eb2d89033b0748a449cd5d429ee19
-[ 632/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/a3b10028f59eea1469169f22cc620910
-[ 633/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/c5d78ed1fe0022f48843ffe5af7ba8bb
-[ 634/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/7e7c1b54a6ef49f42a18d03b0b2ca385
-[ 635/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/63bb7edb40ba75a419b83662d6b13d61
-[ 636/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/7e6026e6142cd4849b4b79d9474acb9d
-[ 637/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/01af066aaf3106c4583d4203afbe8ff1
-[ 638/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/a2d6d748eea0f1b4b86c986180f1e34b
-[ 639/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/d310fa20300250646aa604b14bb04c2b
-[ 640/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/bf519a8eabe0d6745b2677a808bcc7e9
-[ 641/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/08fb3cc46a11a89478cd09b9bb7f6bbf
-[ 642/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/d13a6ad6d47e91b4783d0c22dff3c432
-[ 643/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5eca950f195510a459aa30e2db9454ca
-[ 644/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/412d29234bea18b429ed8eaab1bbe05a
-[ 645/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/10bfda62696710548a7b4aac490d524d
-[ 646/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/298d72bbe3c27eb49b4080bb437a60ea
-[ 647/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/1d85223af87e5044b91e9736b7e373a0
-[ 648/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5b50736858363b24b8398889fe11b6c6
-[ 649/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/73d3374bc2074bf4ea336874cf9219d0
-[ 650/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/a3fba8194854d8940b2da097d5edb267
-[ 651/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/54b76aaedbcb39943904df6b6c81ffb4
-[ 652/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/137b2a6e9a299824c9ad5c69768158f9
-[ 653/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/ad733833cc314f7478f8cc17d607579e
-[ 654/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/7ff80d1508385e844a45362209da335b
-[ 655/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/009ecaf48bb64204c89c3d91c05e8188
-[ 656/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/212e869454a433541ba365d8691af860
-[ 657/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/416bcad55691c104496850194917ba70
-[ 658/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5cded0fc0ad9ad34299cfdd2c308d89f
-[ 659/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/f4395b1962700a34eab4378d9393ae1d
-[ 660/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/b079cadb119d28d4ba8fb3c3e80e5d44
-[ 661/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5f73a5736bcd49943bb4069ba72d1a57
-[ 662/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/51e6b7ce28fc5e64a830f00977edc451
-[ 663/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/bcca9a9dc7fd9a942a855f59abcfab5f
-[ 664/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/74c832c81d69e024d90971f0cd61c94d
-[ 665/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/103e83bae5cf2ff4c8a0837495675fa6
-[ 666/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/fce151fbfbfd7664da33ce13655a6d88
-[ 667/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/8331310e1fca89d40a6378d88ad460fb
-[ 668/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/b66c3107a47c5d04c9457df9430a3476
-[ 669/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/4a0444e873c418d4bb0243be6630f163
-[ 670/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/210fc1c4d59f93f4e81d594d1fdafa39
-[ 671/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/87f95c29b4957064384c6144adf5e990
-[ 672/2818  0s] CopyFiles Library/Bee/artifacts/An
-Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
+[1115/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level30.split9
+[1122/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets26.assets.split1
+[1123/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split292
+[1125/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split212
+[1127/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split160
+[1128/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split27
+[1129/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split128
+[1130/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split1
+[1131/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split49
+[1133/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split149
+[1136/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split21
+[1140/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level34.split1
+[1142/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split89
+[1144/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split113
+[1145/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split58
+[1148/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split22
+[1151/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split167
+[1157/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split170
+[1159/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split220
+[1161/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split72
+[1167/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split48
+[1168/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split135
+[1169/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level30.split12
+[1175/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split26
+[1176/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split163
+[1177/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split172
+[1183/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split107
+[1184/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split174
+[1187/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split122
+[1188/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split115
+[1191/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets34.assets.split233
+[1192/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split106
+[1194/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split70
+[1196/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split311
+[1199/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split66
+[1200/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split41
+[1204/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split299
+[1205/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets34.assets.split64
+[1208/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split122
+[1209/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split214
+[1211/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split62
+[1216/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split98
+[1217/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split164
+[1219/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split169
+[1226/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split162
+[1227/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split16
+[1230/5646  0s] WriteText Library/Bee/artifacts/csharpactions/LauncherManifestDiag.txt_zvqu.info
+[1231/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split264
+[1233/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level29.split1
+[1234/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets24.assets.split27
+[1237/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets24.assets.split26
+[1238/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets36.assets.split148
+[1239/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets24.assets.split61
+[1241/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split160
+[1242/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets24.assets.split38
+[12Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/
 WorkingDir: /github/workspace
-ExitCode: 0 Duration: 2s2ms
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler2.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+ExitCode: 0 Duration: 2s436ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler3.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
 WorkingDir: /github/workspace
