@@ -532,6 +532,8 @@ namespace RaftPort.EditorTools
             Texture2D bgTex = bgSprite != null ? bgSprite.texture : AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
             Debug.Log("[OfflineFull] SPLASH_BG sprite=" + (bgSprite != null ? bgSprite.name + " " + bgSprite.rect.width + "x" + bgSprite.rect.height : "NULL")
                 + " tex=" + (bgTex != null ? bgTex.name + " " + bgTex.width + "x" + bgTex.height : "NULL"));
+            if (bgSprite == null)
+                throw new Exception("[OfflineFull] splash background Sprite missing (check Texture2D.png.meta textureType=8/spriteMode=1/spriteID)");
             PlayerSettings.SplashScreen.show = true;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.backgroundColor = origBgColor;
