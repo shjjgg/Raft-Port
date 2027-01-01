@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T04:21:42Z
-runner_host_utc_epoch: 1798777302
+updated_utc: 2027-01-01T04:22:45Z
+runner_host_utc_epoch: 1798777365
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Nature/SpeedTree" pass "DEFERRED" (vp)
+last_compiling_shader: Compiling shader "Hidden/TerrainEngine/Details/WavingDoublePass" pass "FORWARD" (vp)
 library_size: 3.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:134)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-LightingSettings: switching bake backend from 1 to 0.
-Compiling shader "Nature/SpeedTree" pass "FORWARD" (vp)
-    Full variant space:         5440
-    After settings filtering:   5440
-    After built-in stripping:   960
-    After scriptable stripping: 960
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 47.11 seconds. Local cache hits 234 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 726 variants (188.07s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.02s
-Compiling shader "Nature/SpeedTree" pass "FORWARD" (vp)
-    Full variant space:         3760
-    After settings filtering:   3760
-    After built-in stripping:   780
-    After scriptable stripping: 780
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 34.31 seconds. Local cache hits 193 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 587 variants (137.14s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         40
-    After settings filtering:   40
-    After built-in stripping:   120
-    After scriptable stripping: 120
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 5.24 seconds. Local cache hits 24 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (20.58s CPU time), skipped 0 variants
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.17s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Nature/SpeedTree" pass "PREPASS" (vp)
-    Full variant space:         2400
-    After settings filtering:   2400
-    After built-in stripping:   480
-    After scriptable stripping: 480
+Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "PREPASS" (vp)
+    Full variant space:         304
+    After settings filtering:   304
+    After built-in stripping:   12
+    After scriptable stripping: 12
     Processed in 0.00 seconds
     starting compilation...
-    finished in 21.20 seconds. Local cache hits 114 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 366 variants (84.70s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Nature/SpeedTree" pass "DEFERRED" (vp)
-    Full variant space:         600
-    After settings filtering:   600
-    After built-in stripping:   480
-    After scriptable stripping: 480
+    finished in 0.30 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (1.05s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "DEFERRED" (vp)
+    Full variant space:         76
+    After settings filtering:   76
+    After built-in stripping:   12
+    After scriptable stripping: 12
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.24 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.93s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "" (vp)
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   9
+    After scriptable stripping: 9
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.19 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.63s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "" (vp)
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/TerrainEngine/Details/Vertexlit in 0.00s
+    vulkan (total internal programs: 78, unique: 26)
+Compiling shader "Hidden/TerrainEngine/Details/WavingDoublePass" pass "FORWARD" (vp)
+    Full variant space:         664
+    After settings filtering:   664
+    After built-in stripping:   24
+    After scriptable stripping: 24
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.82 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (3.04s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/TerrainEngine/Details/WavingDoublePass" pass "FORWARD" (vp)
+    Full variant space:         188
+    After settings filtering:   188
+    After built-in stripping:   39
+    After scriptable stripping: 39
     Processed in 0.00 seconds
     starting compilation...
