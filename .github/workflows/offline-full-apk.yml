@@ -119,7 +119,11 @@ jobs:
         for b in bdb b0 b1 b2 b3; do
           if [ -f "_ci_cache/$b.tar" ]; then
             echo "Extracting warm cache _ci_cache/$b.tar ($(du -h _ci_cache/$b.tar | cut -f1))"
-            tar -xf "_ci_cache/$b.tar" -C . --skip-old-files || true
+            if [ "$b" = "bdb" ]; then
+              tar -xf "_ci_cache/$b.tar" -C Library --skip-old-files || true
+            else
+              tar -xf "_ci_cache/$b.tar" -C . --skip-old-files || true
+            fi
           elif [ -d "_ci_cache/$b/Library" ]; then
             cp -al "_ci_cache/$b/Library/." Library/ 2>/dev/null || cp -a "_ci_cache/$b/Library/." Library/
           fi
@@ -306,7 +310,7 @@ jobs:
           exit 0
         fi
         rm -rf _ci_cache && mkdir -p _ci_cache
-        (cd Library && ls -d ArtifactDB* SourceAssetDB* ScriptMapper* LibraryMetadata* 2>/dev/null | tar -cf ../../_ci_cache/bdb.tar --ignore-failed-read -T -) || true
+        tar -cf _ci_cache/bdb.tar --ignore-failed-read -C Library $(cd Library && ls -d ArtifactDB* SourceAssetDB* ScriptMapper* LibraryMetadata* 2>/dev/null || true) || true
         find Library/Artifacts -mindepth 1 -maxdepth 1 -type d \( -name '0*' -o -name '1*' -o -name '2*' -o -name '3*' \) > /tmp/b0.list || true
         find Library/Artifacts -mindepth 1 -maxdepth 1 -type d \( -name '4*' -o -name '5*' -o -name '6*' -o -name '7*' \) > /tmp/b1.list || true
         find Library/Artifacts -mindepth 1 -maxdepth 1 -type d \( -name '8*' -o -name '9*' -o -name 'a*' -o -name 'b*' \) > /tmp/b2.list || true
