@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T04:07:06Z
-runner_host_utc_epoch: 1798776426
+updated_utc: 2027-01-01T04:08:09Z
+runner_host_utc_epoch: 1798776489
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
-library_size: 1.8G
+last_compiling_shader: Compiling shader "MicroSplat/Terrain" pass "" (vp)
+library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Temporal Anti-aliasing in 0.00s
-    vulkan (total internal programs: 18, unique: 3)
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+Compiling shader "Hidden/Post FX/Ambient Occlusion" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.16s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
-    Full variant space:         2
-    After settings filtering:   2
-    After built-in stripping:   6
-    After scriptable stripping: 6
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.09 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.27s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+Compiling shader "Hidden/Post FX/Ambient Occlusion" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
-    Full variant space:         2
-    After settings filtering:   2
-    After built-in stripping:   6
-    After scriptable stripping: 6
+Serialized binary data for shader Hidden/Post FX/Ambient Occlusion in 0.00s
+    vulkan (total internal programs: 27, unique: 9)
+Compiling shader "TextMeshPro/Sprite" pass "Default" (vp)
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   12
+    After scriptable stripping: 12
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.36s CPU time), skipped 0 variants
+    finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.52s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Builtin Debug Views" pass "" (vp)
+Serialized binary data for shader TextMeshPro/Sprite in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Compiling shader "MicroSplat/Terrain" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.19s CPU time), skipped 0 variants
+    finished in 0.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (1.03s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Builtin Debug Views in 0.00s
-    vulkan (total internal programs: 21, unique: 7)
-Compiling shader "Hidden/Post FX/Uber Shader" pass "" (vp)
-    Full variant space:         2592
-    After settings filtering:   2592
-    After built-in stripping:   7776
-    After scriptable stripping: 7776
-    Processed in 0.02 seconds
+Compiling shader "MicroSplat/Terrain" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
     starting compilation...
-    [ 60s] 2158 / 7776 variants ready
-    [120s] 3945 / 7776 variants ready
-    [180s] 6019 / 7776 variants ready
+    finished in 0.45 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (1.22s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "MicroSplat/Terrain" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
