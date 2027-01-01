@@ -1,70 +1,71 @@
-updated_utc: 2027-01-01T14:37:08Z
-runner_host_utc_epoch: 1798814228
+updated_utc: 2027-01-01T14:38:10Z
+runner_host_utc_epoch: 1798814290
 container_id: dad087f96ce8
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: 
+last_compiling_shader: Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
 library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
- #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
- #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
- #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
- #8 Scan(ScanFilter const&)
- #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
- #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
- #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
- #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
- #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
- #15 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #16 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #17 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #18 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #19  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #20  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #21  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #22  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #23  (Mono JIT Code) [RaftOfflineFullBuilder.cs:272] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool,bool)
- #24  (Mono JIT Code) [RaftOfflineFullBuilder.cs:52] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu ()
- #25 mono_get_runtime_build_info
- #26 mono_runtime_invoke
- #27 mono_runtime_invoke
- #28 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #30 Application::ParseARGVCommands()
- #31 Application::FinishLoadingProject()
- #32 InitializeUnity(void*)
- #33 g_main_context_check
- #34 g_main_context_dispatch
- #35 g_io_channel_new_file
- #36 g_main_loop_run
- #37 gtk_main
- #38 main
- #39 __libc_init_first
- #40 __libc_start_main
- #41 _start
-
-Registering precompiled user dll's ...
-Registered in 0.006693 seconds.
-Asset Pipeline Refresh: Total: 0.249 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
-Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-Unloading 95 unused Assets / (2.6 MB). Loaded Objects now: 3324.
-Memory consumption went from 131.7 MB to 129.1 MB.
-Total: 4.039764 ms (FindLiveObjects: 0.166908 ms CreateObjectMapping: 0.071747 ms MarkObjects: 3.256756 ms  DeleteObjects: 0.543431 ms)
-
-Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+    vulkan (total internal programs: 6, unique: 2)
+Compiling shader "UltimateWater/Volumes/Front" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Volumes/Front" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UltimateWater/Volumes/Front in 0.00s
+    vulkan (total internal programs: 6, unique: 2)
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Utility/Noise" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UltimateWater/Utility/Noise in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-	Deserialize:            1965.723 ms
-	Integration:            186.082 ms
-	Integration of assets:  5326.725 ms
-	Thread Wait Time:       -0.629 ms
-	Total Operation Time:   7477.901 ms
-Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60179.
-Memory consumption went from 475.7 MB to 475.6 MB.
-Total: 24.701865 ms (FindLiveObjects: 5.080606 ms CreateObjectMapping: 1.305136 ms MarkObjects: 18.188372 ms  DeleteObjects: 0.127019 ms)
