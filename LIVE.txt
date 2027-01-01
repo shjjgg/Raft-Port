@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T01:43:30Z
-runner_host_utc_epoch: 1798767810
+updated_utc: 2027-01-01T01:44:32Z
+runner_host_utc_epoch: 1798767872
 container_id: 48ff8917dd53
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #5 mono_get_runtime_build_info
- #6 mono_runtime_invoke
- #7 mono_runtime_invoke
- #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
- #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
- #12 MonoBehaviour::RemoveFromManager()
- #13 GameObject::ActivateAwakeRecursivelyInternal(DeactivateOperation, AwakeFromLoadQueue&)
- #14 GameObject::ActivateAwakeRecursively(DeactivateOperation)
- #15 GameObject::Deactivate(DeactivateOperation)
- #16 DestroyObjectHighLevel_Internal(Object*, bool)
- #17 DestroyObjectHighLevel(Object*, bool)
- #18 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
- #19 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
- #20 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
- #21 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
- #22 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #23 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #24 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #25 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #26  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #27  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #28  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #29  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #30  (Mono JIT Code) [RaftOfflineFullBuilder.cs:100] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
- #31  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
- #32 mono_get_runtime_build_info
- #33 mono_runtime_invoke
- #34 mono_runtime_invoke
- #35 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #36 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #37 Application::ParseARGVCommands()
- #38 Application::FinishLoadingProject()
- #39 InitializeUnity(void*)
- #40 g_main_context_check
- #41 g_main_context_dispatch
- #42 g_io_channel_new_file
- #43 g_main_loop_run
- #44 gtk_main
- #45 main
- #46 __libc_init_first
- #47 __libc_start_main
- #48 _start
+	Thread Wait Time:       -0.057 ms
+	Total Operation Time:   301.285 ms
+Unloading 25 unused Assets / (1.4 MB). Loaded Objects now: 38114.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 29.279007 ms (FindLiveObjects: 3.456648 ms CreateObjectMapping: 1.270734 ms MarkObjects: 24.114223 ms  DeleteObjects: 0.436455 ms)
 
-Unloading 5441 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
+	Deserialize:            168.727 ms
+	Integration:            53.465 ms
+	Integration of assets:  11.168 ms
+	Thread Wait Time:       -0.061 ms
+	Total Operation Time:   233.300 ms
+Unloading 53 unused Assets / (1.4 MB). Loaded Objects now: 39577.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 18.827733 ms (FindLiveObjects: 2.425403 ms CreateObjectMapping: 1.093443 ms MarkObjects: 14.727004 ms  DeleteObjects: 0.580918 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+	Deserialize:            176.313 ms
+	Integration:            51.393 ms
+	Integration of assets:  10.572 ms
+	Thread Wait Time:       -0.065 ms
+	Total Operation Time:   238.212 ms
+Unloading 19 unused Assets / (1.4 MB). Loaded Objects now: 40334.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 19.630879 ms (FindLiveObjects: 2.508236 ms CreateObjectMapping: 1.061497 ms MarkObjects: 15.710471 ms  DeleteObjects: 0.349531 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+	Deserialize:            175.283 ms
+	Integration:            48.949 ms
+	Integration of assets:  10.708 ms
+	Thread Wait Time:       -0.245 ms
+	Total Operation Time:   234.694 ms
+Unloading 23 unused Assets / (1.4 MB). Loaded Objects now: 39523.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 29.443251 ms (FindLiveObjects: 2.558339 ms CreateObjectMapping: 1.089253 ms MarkObjects: 25.452281 ms  DeleteObjects: 0.341852 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+Unloading 102 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
 [Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainScene.unity'
-	Deserialize:            2623.205 ms
-	Integration:            1791.806 ms
-	Integration of assets:  1516.119 ms
-	Thread Wait Time:       -2.318 ms
-	Total Operation Time:   5928.812 ms
-Unloading 8033 unused Assets / (93.7 MB). Loaded Objects now: 62114.
-Memory consumption went from 1.35 GB to 1.26 GB.
-Total: 365.247000 ms (FindLiveObjects: 6.801727 ms CreateObjectMapping: 2.424642 ms MarkObjects: 248.724919 ms  DeleteObjects: 107.292660 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+	Deserialize:            375.625 ms
+	Integration:            453.763 ms
+	Integration of assets:  45.106 ms
+	Thread Wait Time:       -0.203 ms
+	Total Operation Time:   874.291 ms
+Unloading 104 unused Assets / (1.4 MB). Loaded Objects now: 51691.
+Memory consumption went from 0.76 GB to 0.76 GB.
+Total: 21.108870 ms (FindLiveObjects: 3.524305 ms CreateObjectMapping: 1.242558 ms MarkObjects: 15.719008 ms  DeleteObjects: 0.621918 ms)
 
-Created GICache directory at /root/.cache/unity3d/GiCache. Took: 0.005s, timestamps: [950.611 - 950.616]
-gi::BakeBackendSwitch: switching bake backend from 3 to 0.
+Opening scene 'Assets/_Scenes/Landmarks/45#Landmark_BalboaIsland.unity'
