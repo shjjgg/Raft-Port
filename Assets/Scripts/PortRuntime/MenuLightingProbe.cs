@@ -66,19 +66,56 @@ namespace RaftPort
                         PortLog.Stage("LIGHT_GUARD", tag + " re-enabled directional light " + target.name + " i=" + target.intensity.ToString("F2"));
                     }
                 }
+                // 不使用假天空盒替代，保留真实 Azure Sky 渲染结果以便验收 1:1 还原度
                 var sky = RenderSettings.skybox;
-                if (sky == null || sky.shader == null || !sky.shader.isSupported)
-                {
-                    var proc = Shader.Find("Skybox/Procedural");
-                    if (proc != null && proc.isSupported)
-                    {
-                        var m = new Material(proc) { name = "PortFallbackSkybox" };
-                        RenderSettings.skybox = m;
-                        PortLog.Stage("LIGHT_GUARD", tag + " assigned fallback Skybox/Procedural (prev=" + (sky == null ? "null" : "unsupported") + ")");
-                    }
-                }
+                PortLog.Stage("SKY_NO_SUBST", tag + " skybox=" + (sky != null ? sky.name : "null"));
             }
             catch (System.Exception e) { PortLog.Warn("LIGHT_GUARD_FAIL " + e.Message); }
+        }
+
+        static void DumpAzureSkyController()
+        {
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            foreach (var mb in Object.FindObjectsOfType<MonoBehaviour>(false))
+            {
+                if (mb == null || mb.GetType().Name != "AzureSkyController") continue;
+                var t = mb.GetType();
+                var sb = new StringBuilder("compActive=").Append(mb.isActiveAndEnabled);
+                foreach (var f in t.GetFields(flags))
+                {
+                    string fn = f.Name.ToLowerInvariant();
+                    if (fn.Contains("skymaterial") || fn.Contains("skydome") || fn == "sun" || fn.Contains("suntransform") || fn.Contains("moontransform") || fn.Contains("timetext"))
+                    {
+                        try
+                        {
+                            var v = f.GetValue(mb);
+                            var uo = v as Object;
+                            if (uo != null) sb.Append(' ').Append(f.Name).Append('=').Append(uo.name).Append("(act=").Append(uo is GameObject ? ((GameObject)uo).activeInHierarchy.ToString() : "?").Append(')');
+                            else sb.Append(' ').Append(f.Name).Append('=').Append(v == null ? "null" : v.GetType().Name);
+                        }
+                        catch { }
+                    }
+                }
+                try
+                {
+                    var of = t.GetField("options", flags);
+                    if (of != null)
+                    {
+                        var ov = of.GetValue(mb);
+                        if (ov != null)
+                        {
+                            var ot = ov.GetType();
+                            foreach (string k in new[] { "shaderMode", "cloudMode", "lightSpeed", "sunSize", "exposure" })
+                            {
+                                var pf = ot.GetField(k, flags);
+                                if (pf != null) sb.Append(" opt.").Append(k).Append('=').Append(pf.GetValue(ov));
+                            }
+                        }
+                    }
+                }
+                catch { }
+                PortLog.Stage("AZURE_CTRL", sb.ToString());
+            }
         }
 
         void Dump(string tag)
@@ -163,6 +200,9 @@ namespace RaftPort
                     PortLog.Stage("LIGHT_SKYWATER", "rendererCount=" + rends.Length + " matched=" + found + " " + sbR);
                 }
                 catch (System.Exception e) { PortLog.Warn("LIGHT_SW_ERR " + e.Message); }
+            }
+                try { DumpAzureSkyController(); }
+                catch (System.Exception e) { PortLog.Warn("AZURE_DUMP_ERR " + e.Message); }
             }
             catch (System.Exception e)
             {

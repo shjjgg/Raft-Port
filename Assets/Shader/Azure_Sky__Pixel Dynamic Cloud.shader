@@ -1,460 +1,281 @@
 Shader "Azure[Sky]/Pixel Dynamic Cloud"
 {
-    Properties
-{
-	
-        _Azure_CloudNoise ("Azure_CloudNoise", 2D) = "white" {}
-        _Azure_MoonTexture ("Azure_MoonTexture", 2D) = "white" {}
-        _Azure_StarNoiseTexture ("Azure_StarNoiseTexture", 2D) = "white" {}
-        _Azure_StarfieldTexture ("Azure_StarfieldTexture", 2D) = "white" {}
-        _Azure_SunTexture ("Azure_SunTexture", 2D) = "white" {}
-    }
-    SubShader
-    {
-        Tags { "IGNOREPROJECTOR" = "true" "PreviewType" = "Skybox" "QUEUE" = "Background" "RenderType" = "Background" }
-        LOD 200
-        Pass
-        {
-			Cull [_Azure_CullMode]
-			ZWrite Off
-			ZTest LEqual
-            CGPROGRAM
-            #pragma target 4.5
-            #pragma vertex vert
-            #pragma fragment frag
-struct VS_OUT
-{
-	float4 sv_position : SV_Position;
-	float3 texcoord : TEXCOORD;
-	float3 texcoord1 : TEXCOORD1;
-	float3 texcoord2 : TEXCOORD2;
-	float3 texcoord3 : TEXCOORD3;
-	float3 texcoord4 : TEXCOORD4;
-	float3 texcoord5 : TEXCOORD5;
-	float4 texcoord6 : TEXCOORD6;
-};
+	Properties
+	{
 
-Texture2D _Azure_CloudNoise;
-Texture2D _Azure_MoonTexture;
-TextureCube _Azure_StarNoiseTexture;
-TextureCube _Azure_StarfieldTexture;
-Texture2D _Azure_SunTexture;
-
-SamplerState sampler__Azure_CloudNoise;
-SamplerState sampler__Azure_MoonTexture;
-SamplerState sampler__Azure_StarNoiseTexture;
-SamplerState sampler__Azure_StarfieldTexture;
-SamplerState sampler__Azure_SunTexture;
-
-float4 _Azure_SunSize;
-float4 _Azure_MoonSize;
-float4 _Azure_DynamicCloudLayer1Altitude;
-float4 _Azure_DynamicCloudLayer1Direction;
-float4 _Azure_DynamicCloudLayer1Speed;
-float4x4 _Azure_SunMatrix;
-float4x4 _Azure_MoonMatrix;
-float4x4 _Azure_StarMatrix;
-float4x4 _Azure_NoiseMatrix;
-float4x4 _Azure_RelativeSunMatrix;
-float4x4 _Azure_UpMatrix;
-int4 _Azure_SunsetColorMode;
-float4 _Azure_Pi316;
-float4 _Azure_Pi14;
-float4 _Azure_Scattering;
-float4 _Azure_SunDiskIntensity;
-float4 _Azure_Pi;
-float4 _Azure_Exposure;
-float4 _Azure_NightIntensity;
-float4 _Azure_LightSpeed;
-float4 _Azure_MoonBrightRange;
-float4 _Azure_MoonEmission;
-float4 _Azure_StarfieldIntensity;
-float4 _Azure_MilkyWayIntensity;
-float4 _Azure_Kr;
-float4 _Azure_Km;
-float4 _Azure_DynamicCloudLayer1Density;
-float4 _Azure_SunDirection;
-float4 _Azure_MoonDirection;
-float4 _Azure_Br;
-float4 _Azure_Bm;
-float4 _Azure_MieG;
-float4 _Azure_StarfieldColorBalance;
-float4 _Azure_RayleighColor;
-float4 _Azure_MieColor;
-float4 _Azure_SunDiskColor;
-float4 _Azure_MoonColor;
-float4 _Azure_MoonBrightColor;
-float4 _Azure_DynamicCloudLayer1Color1;
-float4 _Azure_DynamicCloudLayer1Color2;
-
-VS_OUT vert(float4 position : POSITION)
-{
-float4 cb0[41];
-cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[2] = float4(0.0, _Azure_SunSize.x, _Azure_MoonSize.x, 0.0);
-cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[4] = float4(0.0, _Azure_DynamicCloudLayer1Altitude.x, _Azure_DynamicCloudLayer1Direction.x, _Azure_DynamicCloudLayer1Speed.x);
-cb0[5] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[6] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[7] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[8] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[9] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[10] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[11] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[12] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[13] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[14] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[15] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[16] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[17] = float4(0.0, 0.0, 0.0, 0.0);
-cb0[18] = float4(_Azure_SunMatrix[0][0], _Azure_SunMatrix[1][0], _Azure_SunMatrix[2][0], _Azure_SunMatrix[3][0]);
-cb0[19] = float4(_Azure_SunMatrix[0][1], _Azure_SunMatrix[1][1], _Azure_SunMatrix[2][1], _Azure_SunMatrix[3][1]);
-cb0[20] = float4(_Azure_SunMatrix[0][2], _Azure_SunMatrix[1][2], _Azure_SunMatrix[2][2], _Azure_SunMatrix[3][2]);
-cb0[21] = float4(_Azure_SunMatrix[0][3], _Azure_SunMatrix[1][3], _Azure_SunMatrix[2][3], _Azure_SunMatrix[3][3]);
-cb0[22] = float4(_Azure_MoonMatrix[0][0], _Azure_MoonMatrix[1][0], _Azure_MoonMatrix[2][0], _Azure_MoonMatrix[3][0]);
-cb0[23] = float4(_Azure_MoonMatrix[0][1], _Azure_MoonMatrix[1][1], _Azure_MoonMatrix[2][1], _Azure_MoonMatrix[3][1]);
-cb0[24] = float4(_Azure_MoonMatrix[0][2], _Azure_MoonMatrix[1][2], _Azure_MoonMatrix[2][2], _Azure_MoonMatrix[3][2]);
-cb0[25] = float4(_Azure_MoonMatrix[0][3], _Azure_MoonMatrix[1][3], _Azure_MoonMatrix[2][3], _Azure_MoonMatrix[3][3]);
-cb0[26] = float4(_Azure_StarMatrix[0][0], _Azure_StarMatrix[1][0], _Azure_StarMatrix[2][0], _Azure_StarMatrix[3][0]);
-cb0[27] = float4(_Azure_StarMatrix[0][1], _Azure_StarMatrix[1][1], _Azure_StarMatrix[2][1], _Azure_StarMatrix[3][1]);
-cb0[28] = float4(_Azure_StarMatrix[0][2], _Azure_StarMatrix[1][2], _Azure_StarMatrix[2][2], _Azure_StarMatrix[3][2]);
-cb0[29] = float4(_Azure_StarMatrix[0][3], _Azure_StarMatrix[1][3], _Azure_StarMatrix[2][3], _Azure_StarMatrix[3][3]);
-cb0[30] = float4(_Azure_NoiseMatrix[0][0], _Azure_NoiseMatrix[1][0], _Azure_NoiseMatrix[2][0], _Azure_NoiseMatrix[3][0]);
-cb0[31] = float4(_Azure_NoiseMatrix[0][1], _Azure_NoiseMatrix[1][1], _Azure_NoiseMatrix[2][1], _Azure_NoiseMatrix[3][1]);
-cb0[32] = float4(_Azure_NoiseMatrix[0][2], _Azure_NoiseMatrix[1][2], _Azure_NoiseMatrix[2][2], _Azure_NoiseMatrix[3][2]);
-cb0[33] = float4(_Azure_NoiseMatrix[0][3], _Azure_NoiseMatrix[1][3], _Azure_NoiseMatrix[2][3], _Azure_NoiseMatrix[3][3]);
-cb0[34] = float4(_Azure_RelativeSunMatrix[0][0], _Azure_RelativeSunMatrix[1][0], _Azure_RelativeSunMatrix[2][0], _Azure_RelativeSunMatrix[3][0]);
-cb0[35] = float4(_Azure_RelativeSunMatrix[0][1], _Azure_RelativeSunMatrix[1][1], _Azure_RelativeSunMatrix[2][1], _Azure_RelativeSunMatrix[3][1]);
-cb0[36] = float4(_Azure_RelativeSunMatrix[0][2], _Azure_RelativeSunMatrix[1][2], _Azure_RelativeSunMatrix[2][2], _Azure_RelativeSunMatrix[3][2]);
-cb0[37] = float4(_Azure_RelativeSunMatrix[0][3], _Azure_RelativeSunMatrix[1][3], _Azure_RelativeSunMatrix[2][3], _Azure_RelativeSunMatrix[3][3]);
-cb0[38] = float4(_Azure_UpMatrix[0][0], _Azure_UpMatrix[1][0], _Azure_UpMatrix[2][0], _Azure_UpMatrix[3][0]);
-cb0[39] = float4(_Azure_UpMatrix[0][1], _Azure_UpMatrix[1][1], _Azure_UpMatrix[2][1], _Azure_UpMatrix[3][1]);
-cb0[40] = float4(_Azure_UpMatrix[0][2], _Azure_UpMatrix[1][2], _Azure_UpMatrix[2][2], _Azure_UpMatrix[3][2]);
-
-float4 cb1[1];
-cb1[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
-
-float4 cb2[7];
-cb2[0] = _Time;
-cb2[1] = _SinTime;
-cb2[2] = _CosTime;
-cb2[3] = unity_DeltaTime;
-cb2[4] = float4(_WorldSpaceCameraPos.x, _WorldSpaceCameraPos.y, _WorldSpaceCameraPos.z, 0.0);
-cb2[5] = _ProjectionParams;
-cb2[6] = _ScreenParams;
-
-float4 cb3[21];
-cb3[0] = glstate_lightmodel_ambient;
-cb3[1] = unity_AmbientSky;
-cb3[2] = unity_AmbientEquator;
-cb3[3] = unity_AmbientGround;
-cb3[4] = unity_IndirectSpecColor;
-cb3[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
-cb3[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
-cb3[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
-cb3[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
-cb3[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
-cb3[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
-cb3[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
-cb3[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
-cb3[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
-cb3[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
-cb3[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
-cb3[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
-cb3[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
-cb3[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
-cb3[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
-cb3[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
-
-
-	VS_OUT o;
-
-	float4 t0 = position.x * cb2[0] + position.y * cb2[1] + position.z * cb2[2] + cb2[3];
-	float3 t1 = position.x * cb2[4].xyz + position.y * cb2[5].xyz + position.z * cb2[6].xyz;
-	float3 t2 = normalize(t1);
-	float3 t3 = t2.x * cb0[38].xyz + t2.y * cb0[39].xyz + t2.z * cb0[40].xyz;
-	float t4 = cb0[4].w * cb1[0].x;
-	float3 t5 = normalize(t3);
-	float3 t6 = t5.x * cb0[34].xyz + t5.y * cb0[35].xyz + t5.z * cb0[36].xyz;
-	float t7 = t5.x * cos(cb0[4].z) + t5.z * sin(cb0[4].z);
-	float t8 = t5.y * cb0[4].y;
-	float t9 = t5.z * cos(cb0[4].z) - t5.x * sin(cb0[4].z);
-	float3 t10 = normalize(float3(t7, t8, t9));
-	o.sv_position = t0.x * cb3[17] + t0.y * cb3[18] + t0.z * cb3[19] + t0.w * cb3[20];
-	o.texcoord = t5;
-	o.texcoord1 = (position.x * cb0[18].xyz + position.y * cb0[19].xyz + position.z * cb0[20].xyz) * cb0[2].y;
-	o.texcoord2 = float3(-0.75, 0.75, 0.75) * ((position.x * cb0[22].xyz + position.y * cb0[23].xyz + position.z * cb0[24].xyz) * cb0[2].z);
-	o.texcoord3 = t6.x * cb0[26].xyz + t6.y * cb0[27].xyz + t6.z * cb0[28].xyz;
-	o.texcoord4 = position.x * cb0[30].xyz + position.y * cb0[31].xyz + position.z * cb0[32].xyz;
-	o.texcoord5 = t10;
-	o.texcoord6 = float4(0.25 * t10.x - 0.00499999989 + 0.0500000007 * t4, 0.25 * t10.z + t4 - 0.00499999989, 0.349999994 * t10.xz + t4 * float2(0.0500000007, 1) - 0.00650000013);
-
-	return o;
-
-}
-
-float4 frag(VS_OUT i) : SV_Target
-{
-float4 cb0[18];
-cb0[0] = float4(asfloat(_Azure_SunsetColorMode.x), _Azure_Pi316.x, _Azure_Pi14.x, _Azure_Scattering.x);
-cb0[1] = float4(_Azure_SunDiskIntensity.x, _Azure_Pi.x, _Azure_Exposure.x, _Azure_NightIntensity.x);
-cb0[2] = float4(_Azure_LightSpeed.x, 0.0, _Azure_MoonSize.x, _Azure_MoonBrightRange.x);
-cb0[3] = float4(_Azure_MoonEmission.x, _Azure_StarfieldIntensity.x, _Azure_MilkyWayIntensity.x, _Azure_Kr.x);
-cb0[4] = float4(_Azure_Km.x, 0.0, 0.0, 0.0);
-cb0[5] = float4(_Azure_DynamicCloudLayer1Density.x, _Azure_SunDirection.x, _Azure_SunDirection.y, _Azure_SunDirection.z);
-cb0[6] = float4(_Azure_MoonDirection.x, _Azure_MoonDirection.y, _Azure_MoonDirection.z, 0.0);
-cb0[7] = float4(_Azure_Br.x, _Azure_Br.y, _Azure_Br.z, 0.0);
-cb0[8] = float4(_Azure_Bm.x, _Azure_Bm.y, _Azure_Bm.z, 0.0);
-cb0[9] = float4(_Azure_MieG.x, _Azure_MieG.y, _Azure_MieG.z, 0.0);
-cb0[10] = float4(_Azure_StarfieldColorBalance.x, _Azure_StarfieldColorBalance.y, _Azure_StarfieldColorBalance.z, 0.0);
-cb0[11] = _Azure_RayleighColor;
-cb0[12] = _Azure_MieColor;
-cb0[13] = _Azure_SunDiskColor;
-cb0[14] = _Azure_MoonColor;
-cb0[15] = _Azure_MoonBrightColor;
-cb0[16] = _Azure_DynamicCloudLayer1Color1;
-cb0[17] = _Azure_DynamicCloudLayer1Color2;
-
-
-	float4 o;
-
-	float4 r0;
-	int4 r1;
-	int4 r2;
-	float4 r3;
-	float4 r4;
-	float4 r5;
-	int4 r6;
-	float4 r7;
-	float4 r8;
-	r0.x = dot(i.texcoord.xyz, i.texcoord.xyz);
-	r0.x = rsqrt(r0.x);
-	r0.xyz = r0.xxx * i.texcoord.xyz;
-	r0.w = dot(r0.xyz, cb0[5].yzw);
-	r1.x = asint(saturate(dot(r0.xyz, cb0[6].xyz)));
-	r1.y = asint(cb0[5].z * 500);
-	r1.y = asint(saturate(asfloat(r1.y) / abs(cb0[2].x)));
-	if (asint(cb0[0].x) == 0) {
-		r1.z = asint(saturate(r0.y));
-		r1.w = asint(-(asfloat(r1.z)) + 1);
-		r1.w = asint(sqrt(asfloat(r1.w)));
-		r2.x = asint(asfloat(r1.z) * -0.0187292993 + 0.0742610022);
-		r2.x = asint(asfloat(r2.x) * asfloat(r1.z) + -0.212114394);
-		r1.z = asint(asfloat(r2.x) * asfloat(r1.z) + 1.57072878);
-		r1.z = asint(asfloat(r1.w) * asfloat(r1.z));
-		r1.w = asint(cos(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * 180);
-		r1.z = asint(asfloat(r1.z) / cb0[1].y);
-		r1.z = asint(-(asfloat(r1.z)) + 93.8850021);
-		r1.z = asint(log2(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * -1.25300002);
-		r1.z = asint(exp2(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * 0.150000006 + asfloat(r1.w));
-		r1.w = asint(cb0[3].w / asfloat(r1.z));
-		r1.z = asint(cb0[4].x / asfloat(r1.z));
-		r2.xyz = asint(asfloat(r1.zzz) * cb0[8].xyz);
-		r2.xyz = asint(cb0[7].xyz * asfloat(r1.www) + asfloat(r2.xyz));
-		r2.xyz = asint(asfloat(r2.xyz) * float3(-1.44269502, -1.44269502, -1.44269502));
-		r2.xyz = asint(exp2(asfloat(r2.zxy)));
-		r1.z = asint(max(cb0[5].z, 0));
-		r1.z = asint(min(asfloat(r1.z), 0.5));
-		r3.xyz = -(asfloat(r2.yzx)) + float3(1, 1, 1);
-		r4.xyz = -(asfloat(r2.yzx)) + r3.xyz;
-		r4.xyz = asfloat(r1.zzz) * r4.xyz + asfloat(r2.yzx);
-		r1.z = asint(r0.w * r0.w);
-		r1.z = asint(asfloat(r1.z) * 0.5 + 2);
-		r1.w = asint(-(cb0[9].z) * r0.w + cb0[9].y);
-		r1.w = asint(log2(asfloat(r1.w)));
-		r1.w = asint(asfloat(r1.w) * 1.5);
-		r1.w = asint(exp2(asfloat(r1.w)));
-		r1.w = asint(cb0[9].x / asfloat(r1.w));
-		r5.xyz = cb0[0].yyy * cb0[7].xyz;
-		r5.xyz = asfloat(r1.zzz) * r5.xyz;
-		r5.xyz = r5.xyz * cb0[11].xyz;
-		r6.xyz = asint(cb0[0].zzz * cb0[8].xyz);
-		r6.xyz = asint(asfloat(r1.www) * asfloat(r6.xyz));
-		r6.xyz = asint(asfloat(r6.xyz) * cb0[12].xyz);
-		r6.xyz = asint(r4.xyz * asfloat(r6.xyz));
-		r6.xyz = asint(asfloat(r1.yyy) * asfloat(r6.xyz));
-		r4.xyz = r5.xyz * r4.xyz + asfloat(r6.xyz);
-		r6.xyz = asint(cb0[7].xyz + cb0[8].xyz);
-		r4.xyz = r4.xyz / asfloat(r6.xyz);
-		r4.xyz = r4.xyz * cb0[0].www;
-		r4.xyz = r3.xyz * r4.xyz;
-		r4.xyz = asfloat(r1.yyy) * r4.xyz;
-		r5.xyz = r5.xyz / asfloat(r6.xyz);
-		r5.xyz = r5.xyz * cb0[1].www;
-		r3.xyz = r3.xyz * r5.xyz;
-	} else {
-		r1.z = asint(-(abs(r0.y)) + 1);
-		r1.z = asint(sqrt(asfloat(r1.z)));
-		r1.w = asint(abs(r0.y) * -0.0187292993 + 0.0742610022);
-		r1.w = asint(asfloat(r1.w) * abs(r0.y) + -0.212114394);
-		r1.w = asint(asfloat(r1.w) * abs(r0.y) + 1.57072878);
-		r1.z = asint(asfloat(r1.z) * asfloat(r1.w));
-		r1.w = asint(cos(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * 180);
-		r1.z = asint(asfloat(r1.z) / cb0[1].y);
-		r1.z = asint(-(asfloat(r1.z)) + 93.8850021);
-		r1.z = asint(log2(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * -1.25300002);
-		r1.z = asint(exp2(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * 0.150000006 + asfloat(r1.w));
-		r1.w = asint(cb0[3].w / asfloat(r1.z));
-		r1.z = asint(cb0[4].x / asfloat(r1.z));
-		r5.xyz = asfloat(r1.zzz) * cb0[8].xyz;
-		r5.xyz = cb0[7].xyz * asfloat(r1.www) + r5.xyz;
-		r5.xyz = r5.xyz * float3(-1.44269502, -1.44269502, -1.44269502);
-		r2.xyz = asint(exp2(r5.zxy));
-		r1.z = asint(r0.w * r0.w);
-		r1.z = asint(asfloat(r1.z) * 0.5 + 2);
-		r1.w = asint(-(cb0[9].z) * r0.w + cb0[9].y);
-		r1.w = asint(log2(asfloat(r1.w)));
-		r1.w = asint(asfloat(r1.w) * 1.5);
-		r1.w = asint(exp2(asfloat(r1.w)));
-		r1.w = asint(cb0[9].x / asfloat(r1.w));
-		r5.xyz = cb0[0].yyy * cb0[7].xyz;
-		r5.xyz = asfloat(r1.zzz) * r5.xyz;
-		r5.xyz = r5.xyz * cb0[11].xyz;
-		r6.xyz = asint(cb0[0].zzz * cb0[8].xyz);
-		r6.xyz = asint(asfloat(r1.www) * asfloat(r6.xyz));
-		r6.xyz = asint(asfloat(r6.xyz) * cb0[12].xyz);
-		r6.xyz = asint(asfloat(r6.xyz) * asfloat(r1.yyy) + r5.xyz);
-		r7.xyz = cb0[7].xyz + cb0[8].xyz;
-		r6.xyz = asint(asfloat(r6.xyz) / r7.xyz);
-		r6.xyz = asint(asfloat(r6.xyz) * cb0[0].www);
-		r2.yzw = asint(-(asfloat(r2.yzx)) + float3(1, 1, 1));
-		r6.xyz = asint(asfloat(r2.yzw) * asfloat(r6.xyz));
-		r4.xyz = asfloat(r1.yyy) * asfloat(r6.xyz);
-		r1.yzw = asint(r5.xyz / r7.xyz);
-		r1.yzw = asint(asfloat(r1.yzw) * cb0[1].www);
-		r3.xyz = asfloat(r2.yzw) * asfloat(r1.yzw);
 	}
-	r1.y = asint(saturate(r0.y * 1000));
-	r1.y = asint(asfloat(r2.x) * asfloat(r1.y));
-	r1.z = (cb0[5].x < 25) ? -1 : 0;
-	if (r1.z != 0) {
-		r5.x = _Azure_CloudNoise.Sample(sampler__Azure_CloudNoise, i.texcoord6.xy);
-		r5.yzw = float3(0, 0, 1);
-		r6.x = asint(_Azure_CloudNoise.Sample(sampler__Azure_CloudNoise, i.texcoord6.zw));
-		r6.yzw = asint(float3(0, 0, 1));
-		r2.yzw = asint(log2(cb0[16].xyz));
-		r2.yzw = asint(asfloat(r2.yzw) * float3(2.20000005, 2.20000005, 2.20000005));
-		r2.yzw = asint(exp2(asfloat(r2.yzw)));
-		r7.xyz = log2(cb0[17].xyz);
-		r7.xyz = r7.xyz * float3(2.20000005, 2.20000005, 2.20000005);
-		r7.xyz = exp2(r7.xyz);
-		r1.z = asint(r5.y + asfloat(r6.y));
-		r1.z = asint(log2(asfloat(r1.z)));
-		r1.z = asint(asfloat(r1.z) * 0.100000001);
-		r1.z = asint(exp2(asfloat(r1.z)));
-		r1.w = asint(r5.x * asfloat(r6.z));
-		r1.w = asint(log2(asfloat(r1.w)));
-		r1.w = asint(asfloat(r1.w) * 0.25);
-		r1.w = asint(exp2(asfloat(r1.w)));
-		r3.w = asfloat(r1.w) * asfloat(r1.z);
-		r4.w = log2(r3.w);
-		r4.w = r4.w * cb0[5].x;
-		r4.w = exp2(r4.w);
-		r5.x = min(r4.w, 1);
-		r5.yzw = asfloat(r1.zzz) * -(asfloat(r2.yzw)) + asfloat(r2.yzw);
-		r6.xyz = asint(-(asfloat(r2.yzw)) + r7.xyz);
-		r2.yzw = asint(asfloat(r1.www) * asfloat(r6.xyz) + asfloat(r2.yzw));
-		r2.yzw = asint(asfloat(r2.yzw) * float3(2.5, 2.5, 2.5) + -(r5.yzw));
-		r2.yzw = asint(r3.www * asfloat(r2.yzw) + r5.yzw);
-		r1.z = asint(-(r5.x) + 1);
-		r1.w = asint(i.texcoord5.y * i.texcoord5.y);
-		r1.w = asint(asfloat(r1.w) * asfloat(r1.w));
-		r1.w = asint(asfloat(r1.w) * i.texcoord5.y);
-		r1.w = asint(saturate(r4.w * asfloat(r1.w)));
-	} else {
-		r2.yzw = int3(0, 0, 0);
-		r1.zw = int2(1065353216, 0);
+	SubShader
+	{
+		Tags { "Queue"="Background" "RenderType"="Background" "PreviewType"="Skybox" "IgnoreProjector"="True" }
+	    Cull [_Azure_CullMode] // Render side
+		Fog{Mode Off}          // Don't use fog
+    	ZWrite Off             // Don't draw to bepth buffer
+
+		Pass
+		{
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+		    #pragma target 3.0
+
+			uniform int         _Azure_SunsetColorMode;
+			uniform float       _Azure_Pi316, _Azure_Pi14, _Azure_Scattering, _Azure_SunDiskIntensity, _Azure_Pi, _Azure_Exposure, _Azure_NightIntensity, _Azure_LightSpeed, _Azure_SunSize, _Azure_MoonSize,
+								_Azure_MoonBrightRange, _Azure_MoonEmission, _Azure_StarfieldIntensity, _Azure_MilkyWayIntensity, _Azure_Kr, _Azure_Km, _Azure_DynamicCloudLayer1Altitude,
+								_Azure_DynamicCloudLayer1Direction, _Azure_DynamicCloudLayer1Speed, _Azure_DynamicCloudLayer1Density;
+			uniform float3      _Azure_SunDirection, _Azure_MoonDirection, _Azure_Br, _Azure_Bm, _Azure_MieG, _Azure_StarfieldColorBalance;
+			uniform float4      _Azure_RayleighColor, _Azure_MieColor, _Azure_SunDiskColor, _Azure_MoonColor, _Azure_MoonBrightColor, _Azure_DynamicCloudLayer1Color1, _Azure_DynamicCloudLayer1Color2;
+			uniform float4x4    _Azure_SunMatrix, _Azure_MoonMatrix, _Azure_StarMatrix, _Azure_NoiseMatrix, _Azure_RelativeSunMatrix, _Azure_UpMatrix;
+			uniform sampler2D   _Azure_SunTexture, _Azure_MoonTexture, _Azure_CloudNoise;
+			uniform samplerCUBE _Azure_StarfieldTexture, _Azure_StarNoiseTexture;
+
+			struct appdata
+			{
+				float4 vertex : POSITION;
+			};
+
+			struct v2f
+			{
+				float4 Position : SV_POSITION;
+				float3 WorldPos : TEXCOORD0;
+				float3 SunPos   : TEXCOORD1;
+				float3 MoonPos  : TEXCOORD2;
+				float3 StarPos  : TEXCOORD3;
+				float3 NoiseRot : TEXCOORD4;
+				float3 CloudPos : TEXCOORD5;
+				float4 CloudUV  : TEXCOORD6;
+			};
+			
+			v2f vert (appdata v)
+			{
+				v2f Output;
+				UNITY_INITIALIZE_OUTPUT(v2f, Output);
+
+				Output.Position = UnityObjectToClipPos(v.vertex);
+				Output.WorldPos = normalize(mul((float3x3)unity_WorldToObject, v.vertex.xyz));
+				Output.WorldPos = normalize(mul((float3x3)_Azure_UpMatrix, Output.WorldPos));
+
+				//Dynamic Clouds.
+			    //--------------------------------
+			    //Position.
+				Output.CloudPos = normalize(mul((float3x3)unity_WorldToObject, v.vertex.xyz));
+				Output.CloudPos = normalize(mul((float3x3)_Azure_UpMatrix, Output.CloudPos));
+
+				//Direction.
+				float s = sin (_Azure_DynamicCloudLayer1Direction);
+                float c = cos (_Azure_DynamicCloudLayer1Direction);
+                float2x2 rotationMatrix = float2x2( c, -s, s, c);
+				Output.CloudPos.y  *= _Azure_DynamicCloudLayer1Altitude;
+				//float3 viewDir = normalize(Output.WorldPos + float3(0.0, 1.0, 0.0));
+				//Output.CloudPos.y *= dot(float3(0.0, viewDir.y + 50.0, 0), float3(0.0, -0.15, 0.0)) * -1.0;
+				Output.CloudPos.xz  = mul(Output.CloudPos.xz, rotationMatrix );
+
+				//Uv.
+				float cloudSpeed = _Azure_DynamicCloudLayer1Speed * _Time;
+				Output.CloudPos = normalize(Output.CloudPos);
+
+				Output.CloudUV.xy = Output.CloudPos.xz * 0.25 - 0.005 + float2(cloudSpeed/20, cloudSpeed);
+				Output.CloudUV.zw = Output.CloudPos.xz * 0.35 -0.0065 + float2(cloudSpeed/20, cloudSpeed);
+
+				//Matrix.
+			    //--------------------------------
+				Output.SunPos  = mul((float3x3)_Azure_SunMatrix, v.vertex.xyz) * _Azure_SunSize;
+				Output.StarPos  = mul((float3x3)_Azure_RelativeSunMatrix, Output.WorldPos);
+				Output.StarPos  = mul((float3x3)_Azure_StarMatrix, Output.StarPos);
+				Output.NoiseRot = mul((float3x3)_Azure_NoiseMatrix, v.vertex.xyz);
+				Output.MoonPos  = mul((float3x3)_Azure_MoonMatrix, v.vertex.xyz) * 0.75 * _Azure_MoonSize;
+				Output.MoonPos.x *= -1.0;
+
+				return Output;
+			}
+
+
+			bool iSphere(in float3 origin, in float3 direction, in float3 position, in float radius, out float3 normalDirection)
+			{
+				float3 rc = origin - position;
+				float c = dot(rc, rc) - (radius * radius);
+				float b = dot(direction, rc);
+				float d = b * b - c;
+				float t = -b - sqrt(abs(d));
+				float st = step(0.0, min(t, d));
+				normalDirection = normalize(-position + (origin + direction * t));
+
+				if (st > 0.0) { return true; }
+				return false;
+			}
+
+
+			float4 frag (v2f IN) : SV_Target
+			{
+				//Initializations.
+				//--------------------------------
+				float3 inScatter = float3(0.0, 0.0, 0.0);
+				float3 nightSky  = float3(0.0, 0.0, 0.0);
+				float3 fex = float3(0.0, 0.0, 0.0);
+				float  r = length(float3(0.0, _Azure_LightSpeed, 0.0));
+
+				//Directions.
+				//--------------------------------
+				float3 viewDir     = normalize(IN.WorldPos);
+				float  sunCosTheta = dot(viewDir, _Azure_SunDirection);
+				float  moonCosTheta = saturate(dot(viewDir, _Azure_MoonDirection));
+				float  sunRise     = saturate(dot(float3(0.0, 500.0, 0.0), _Azure_SunDirection) / r);
+
+				if(_Azure_SunsetColorMode == 0)
+				{
+					//Optical Depth.
+					//--------------------------------
+					float zenith = acos(saturate(dot(float3(0.0, 1.0, 0.0), viewDir)));
+					float z      = cos(zenith) + 0.15 * pow(93.885 - ((zenith * 180.0) / _Azure_Pi), -1.253);
+					float SR     = _Azure_Kr / z;
+					float SM     = _Azure_Km / z;
+
+					//Total Extinction.
+					//--------------------------------
+					fex = exp(-(_Azure_Br*SR  + _Azure_Bm*SM));
+					float  sunset = clamp(dot(float3(0.0, 1.0, 0.0), _Azure_SunDirection), 0.0, 0.5);
+					float3 extinction = lerp(fex, (1.0 - fex), sunset);
+
+					//Scattering.
+					//--------------------------------
+					//float  rayPhase = 1.0 + pow(sunCosTheta, 2.0);										 //Preetham rayleigh phase function.
+					float  rayPhase = 2.0 + 0.5 * pow(sunCosTheta, 2.0);									 //Rayleigh phase function based on the Nielsen's paper.
+					float  miePhase = _Azure_MieG.x / pow(_Azure_MieG.y - _Azure_MieG.z * sunCosTheta, 1.5); //The Henyey-Greenstein phase function.
+
+					float3 BrTheta  = _Azure_Pi316 * _Azure_Br * rayPhase * _Azure_RayleighColor.rgb * extinction;
+					float3 BmTheta  = _Azure_Pi14  * _Azure_Bm * miePhase * _Azure_MieColor.rgb * extinction * sunRise;
+					float3 BrmTheta = (BrTheta + BmTheta) / (_Azure_Br + _Azure_Bm);
+
+					inScatter  = BrmTheta * _Azure_Scattering * (1.0 - fex);
+					inScatter *= sunRise;
+
+					//Night Sky.
+					//--------------------------------
+					BrTheta  = _Azure_Pi316 * _Azure_Br * rayPhase * _Azure_RayleighColor.rgb;
+					BrmTheta = (BrTheta) / (_Azure_Br + _Azure_Bm);
+					nightSky = BrmTheta * _Azure_NightIntensity * (1.0 - fex);
+				}
+				else
+					{
+						//Optical Depth
+						//--------------------------------
+						float zenith = acos(length(viewDir.y));
+						//float zenith = acos(saturate(dot(float3(0.0, 1.0, 0.0), viewDir)));
+						float z      = cos(zenith) + 0.15 * pow(93.885 - ((zenith * 180.0) / _Azure_Pi), -1.253);
+						float SR     = _Azure_Kr / z;
+						float SM     = _Azure_Km / z;
+
+						//Total Extinction.
+						//--------------------------------
+						fex = exp(-(_Azure_Br*SR  + _Azure_Bm*SM));
+
+						//Scattering.
+						//--------------------------------
+						float  rayPhase = 2.0 + 0.5 * pow(sunCosTheta, 2.0);
+						float  miePhase = _Azure_MieG.x / pow(_Azure_MieG.y - _Azure_MieG.z * sunCosTheta, 1.5);
+
+						float3 BrTheta  = _Azure_Pi316 * _Azure_Br * rayPhase * _Azure_RayleighColor.rgb;
+						float3 BmTheta  = _Azure_Pi14  * _Azure_Bm * miePhase * _Azure_MieColor.rgb * sunRise;
+						float3 BrmTheta = (BrTheta + BmTheta) / (_Azure_Br + _Azure_Bm);
+
+						inScatter  = BrmTheta * _Azure_Scattering * (1.0 - fex);
+						inScatter *= sunRise;
+						//inScatter *= pow(max(0.5, viewDir.y + 0.5), 2.0);
+
+						//Night Sky.
+						//--------------------------------
+						nightSky = (1.0 - fex) * _Azure_RayleighColor.rgb * _Azure_NightIntensity;
+						BrmTheta = (BrTheta) / (_Azure_Br + _Azure_Bm);
+						nightSky = BrmTheta * _Azure_NightIntensity * (1.0 - fex);
+					}
+				float horizonExtinction = saturate((viewDir.y) * 1000.0) * fex.b;
+
+				//Dynamic Clouds Layer1.
+				//--------------------------------
+				float4 tex1 = tex2D(_Azure_CloudNoise, IN.CloudUV.xy );
+				float4 tex2 = tex2D(_Azure_CloudNoise, IN.CloudUV.zw );
+				float3 cloud = float3(0.0, 0.0, 0.0);
+				float  cloudAlpha = 1.0;
+				float noise1 = 1.0;
+				float noise2 = 1.0;
+				float mixCloud = 0.0;
+				if(_Azure_DynamicCloudLayer1Density<25)
+				{
+					#ifndef UNITY_COLORSPACE_GAMMA
+					_Azure_DynamicCloudLayer1Color1 = pow(_Azure_DynamicCloudLayer1Color1, 2.2);
+					_Azure_DynamicCloudLayer1Color2 = pow(_Azure_DynamicCloudLayer1Color2, 2.2);
+    				#endif
+
+					noise1 = pow(tex1.g + tex2.g, 0.1);
+					noise2 = pow(tex2.b * tex1.r, 0.25);
+
+						   cloudAlpha = saturate(pow(noise1 * noise2, _Azure_DynamicCloudLayer1Density));
+					float3 cloud1 = lerp(_Azure_DynamicCloudLayer1Color1.rgb, float3(0.0, 0.0, 0.0), noise1);
+					float3 cloud2 = lerp(_Azure_DynamicCloudLayer1Color1.rgb, _Azure_DynamicCloudLayer1Color2.rgb, noise2) * 2.5;
+						   cloud  = lerp(cloud1, cloud2, noise1 * noise2);
+						   cloudAlpha = 1.0 - cloudAlpha;
+						   mixCloud = saturate(pow(IN.CloudPos.y, 5.0) * pow(noise1 * noise2, _Azure_DynamicCloudLayer1Density));
+				}
+
+				//Sun Disk.
+				//--------------------------------
+				float3 sunTex = tex2D( _Azure_SunTexture, IN.SunPos + 0.5).rgb * _Azure_SunDiskColor * _Azure_SunDiskIntensity;
+					   sunTex = pow(sunTex, 2.0);
+					   sunTex *= fex.b * saturate(sunCosTheta) * cloudAlpha;
+
+				//Moon Sphere.
+				//--------------------------------
+				float3 rayOrigin    = float3(0.0, 0.0, 0.0);//_WorldSpaceCameraPos;
+				float3 rayDirection = viewDir;
+				float3 moonPosition = _Azure_MoonDirection * 38400.0 * _Azure_MoonSize;
+				float3 normalDirection = float3(0.0, 0.0, 0.0);
+				float3 moonColor = float3(0.0, 0.0, 0.0);
+				float4 moonTex = tex2D( _Azure_MoonTexture, IN.MoonPos.xy + 0.5) * moonCosTheta;
+				float moonMask = 1.0 - moonTex.a;
+				if(iSphere(rayOrigin, rayDirection, moonPosition, 17370.0, normalDirection))
+				{
+					float moonSphere = max(dot(normalDirection, _Azure_SunDirection), 0.0) * moonTex.a * 2.0;
+					moonColor = moonTex.rgb * moonSphere * _Azure_MoonColor.rgb * horizonExtinction;
+					moonColor *= cloudAlpha;
+				}
+
+				//Moon Bright.
+				//--------------------------------
+				float  moonRise    = saturate(dot(float3(0.0, 500.0, 0.0), _Azure_MoonDirection) / r);
+				float  bright      = 1.0 + dot(viewDir, -_Azure_MoonDirection);
+				float3 moonBright  = 1.0 / (1.0  + bright * _Azure_MoonBrightRange) * _Azure_MoonBrightColor.rgb;
+					   moonBright += 1.0 / (_Azure_MoonEmission  + bright * 200.0) * _Azure_MoonColor.rgb;
+					   moonBright  = moonBright * moonRise;
+
+				//Starfield.
+				//--------------------------------
+				float scintillation = texCUBE(_Azure_StarNoiseTexture, IN.NoiseRot) * 2.0;
+				float4 starTex   = texCUBE(_Azure_StarfieldTexture, IN.StarPos);
+				float3 stars     = starTex.rgb * starTex.a * scintillation;
+				float3 milkyWay  = pow(starTex.rgb, 1.5) * _Azure_MilkyWayIntensity;
+				float3 starfield = (stars + milkyWay) * _Azure_StarfieldColorBalance * moonMask * horizonExtinction * _Azure_StarfieldIntensity;
+					   starfield *= cloudAlpha;
+
+				//Output.
+				//--------------------------------
+				float3 OutputColor  = inScatter + sunTex + nightSky + starfield + moonColor + moonBright;
+
+				//Tonemapping.
+				OutputColor  = saturate(1.0 - exp(-_Azure_Exposure * OutputColor));
+
+				//Color Correction.
+				OutputColor = pow(OutputColor, 2.2);
+			    #ifdef UNITY_COLORSPACE_GAMMA
+			    OutputColor = pow(OutputColor, 0.4545);
+				#else
+				OutputColor = OutputColor;
+    			#endif
+
+				//Apply Clouds.
+				OutputColor = lerp(OutputColor, cloud, mixCloud);
+
+    			return float4(OutputColor, 1.0);
+			}
+			ENDCG
+		}
 	}
-	r5.xy = i.texcoord1.xy + float2(0.5, 0.5);
-	r5.x = _Azure_SunTexture.Sample(sampler__Azure_SunTexture, r5.xy);
-	r5.yzw = float3(0, 0, 1);
-	r5.xyz = r5.xyz * cb0[13].xyz;
-	r5.xyz = r5.xyz * cb0[1].xxx;
-	r5.xyz = r5.xyz * r5.xyz;
-	r0.w = saturate(r0.w);
-	r0.w = r0.w * asfloat(r2.x);
-	r0.w = asfloat(r1.z) * r0.w;
-	r6.xyz = asint(cb0[2].zzz * cb0[6].xyz);
-	r6.xyz = asint(asfloat(r6.xyz) * float3(38400, 38400, 38400));
-	r7.xy = i.texcoord2.xy + float2(0.5, 0.5);
-	r7.x = _Azure_MoonTexture.Sample(sampler__Azure_MoonTexture, r7.xy);
-	r7.yzw = float3(0, 0, 1);
-	r8 = asfloat(r1.x) * r7;
-	r1.x = asint(-(r7.w) * asfloat(r1.x) + 1);
-	r2.x = asint(dot(-(asfloat(r6.xyz)), -(asfloat(r6.xyz))));
-	r2.x = asint(asfloat(r2.x) + -301716896);
-	r3.w = dot(r0.xyz, -(asfloat(r6.xyz)));
-	r2.x = asint(r3.w * r3.w + -(asfloat(r2.x)));
-	r4.w = sqrt(abs(asfloat(r2.x)));
-	r3.w = -(r3.w) + -(r4.w);
-	r2.x = asint(min(asfloat(r2.x), r3.w));
-	r2.x = (asfloat(r2.x) >= 0) ? -1 : 0;
-	r6.xyz = asint(r0.xyz * r3.www + -(asfloat(r6.xyz)));
-	r3.w = dot(asfloat(r6.xyz), asfloat(r6.xyz));
-	r3.w = rsqrt(r3.w);
-	r6.xyz = asint(r3.www * asfloat(r6.xyz));
-	r3.w = dot(asfloat(r6.xyz), cb0[5].yzw);
-	r3.w = max(r3.w, 0);
-	r3.w = dot(r3.ww, r8.ww);
-	r6.xyz = asint(r3.www * r8.xyz);
-	r6.xyz = asint(asfloat(r6.xyz) * cb0[14].xyz);
-	r6.xyz = asint(asfloat(r1.yyy) * asfloat(r6.xyz));
-	r6.xyz = asint(asfloat(r1.zzz) * asfloat(r6.xyz));
-	r6.xyz = r2.xxx & r6.xyz;
-	r2.x = asint(cb0[6].y * 500);
-	r2.x = asint(saturate(asfloat(r2.x) / abs(cb0[2].x)));
-	r0.x = dot(r0.xyz, -(cb0[6].xyz));
-	r0.x = r0.x + 1;
-	r0.y = r0.x * cb0[2].w + 1;
-	r0.y = 1 / r0.y;
-	r0.x = r0.x * 200 + cb0[3].x;
-	r0.x = 1 / r0.x;
-	r7.xyz = r0.xxx * cb0[14].xyz;
-	r0.xyz = r0.yyy * cb0[15].xyz + r7.xyz;
-	r7.x = _Azure_StarNoiseTexture.Sample(sampler__Azure_StarNoiseTexture, i.texcoord4.xyz);
-	r7.yzw = float3(0, 0, 1);
-	r3.w = r7.x + r7.x;
-	r7.x = _Azure_StarfieldTexture.Sample(sampler__Azure_StarfieldTexture, i.texcoord3.xyz);
-	r7.yzw = float3(0, 0, 1);
-	r8.xyz = r7.www * r7.xyz;
-	r7.xyz = log2(r7.xyz);
-	r7.xyz = r7.xyz * float3(1.5, 1.5, 1.5);
-	r7.xyz = exp2(r7.xyz);
-	r7.xyz = r7.xyz * cb0[3].zzz;
-	r7.xyz = r8.xyz * r3.www + r7.xyz;
-	r7.xyz = r7.xyz * cb0[10].xyz;
-	r7.xyz = asfloat(r1.xxx) * r7.xyz;
-	r7.xyz = asfloat(r1.yyy) * r7.xyz;
-	r7.xyz = r7.xyz * cb0[3].yyy;
-	r4.xyz = r5.xyz * r0.www + r4.xyz;
-	r3.xyz = r3.xyz + r4.xyz;
-	r1.xyz = asint(r7.xyz * asfloat(r1.zzz) + r3.xyz);
-	r1.xyz = asint(asfloat(r6.xyz) + asfloat(r1.xyz));
-	r0.xyz = r0.xyz * asfloat(r2.xxx) + asfloat(r1.xyz);
-	r0.xyz = r0.xyz * -(cb0[1].zzz);
-	r0.xyz = r0.xyz * float3(1.44269502, 1.44269502, 1.44269502);
-	r0.xyz = exp2(r0.xyz);
-	r0.xyz = -(r0.xyz) + float3(1, 1, 1);
-	r0.xyz = max(r0.xyz, float3(0, 0, 0));
-	r0.xyz = log2(r0.xyz);
-	r0.xyz = r0.xyz * float3(2.20000005, 2.20000005, 2.20000005);
-	r0.xyz = exp2(r0.xyz);
-	r1.xyz = asint(-(r0.xyz) + asfloat(r2.yzw));
-	o.xyz = asfloat(r1.www) * asfloat(r1.xyz) + r0.xyz;
-	o.w = 1;
-
-	return o;
-
-}
-            ENDCG
-        }
-    }
-    Fallback Off
 }
