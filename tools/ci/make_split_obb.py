@@ -59,6 +59,14 @@ def run(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
 
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def stream_copy_entry(zin, zout, info, compress_type):
     zi = zipfile.ZipInfo(info.filename, date_time=(2024, 1, 1, 0, 0, 0))
     zi.compress_type = compress_type
@@ -119,7 +127,36 @@ def main():
             else:
                 stream_copy_entry(zin, za, info, info.compress_type)
 
-    print(f"Moved to OBB: entries={obb_count} unc={data_bytes} orig_zip={data_zip_bytes}")
+    print(f"Moved to OBB from APK: entries={obb_count} unc={data_bytes} orig_zip={data_zip_bytes}")
+
+    if obb_count < 1000:
+        import glob
+        base_dir = os.path.dirname(os.path.abspath(args.apk))
+        sib_obbs = [p for p in glob.glob(os.path.join(base_dir, "**", "*.obb"), recursive=True) if os.path.isfile(p)]
+        print("Looking for sibling Unity OBB candidates:", sib_obbs)
+        if not sib_obbs:
+            raise RuntimeError(f"Expected >1000 assets/bin/Data entries in APK or sibling OBB, got {obb_count} in APK")
+        src_obb = max(sib_obbs, key=os.path.getsize)
+        print("Merging Unity-emitted OBB:", src_obb)
+        with zipfile.ZipFile(src_obb, "r", allowZip64=True) as zo_src, \
+             zipfile.ZipFile(obb_raw, "a", compression=zipfile.ZIP_STORED, allowZip64=True) as zo_add, \
+             zipfile.ZipFile(apk_raw, "a", compression=zipfile.ZIP_STORED, allowZip64=True) as za_add:
+            with zipfile.ZipFile(apk_raw, "r") as zchk:
+                existing_apk = set(zchk.namelist())
+            for oi in zo_src.infolist():
+                on = oi.filename
+                if oi.is_dir() or is_sig_junk(on):
+                    continue
+                if on.startswith("assets/bin/Data/"):
+                    stream_copy_entry(zo_src, zo_add, oi, zipfile.ZIP_STORED)
+                    obb_count += 1
+                    data_bytes += oi.file_size
+                    data_zip_bytes += oi.compress_size
+                elif on.startswith("assets/") and on.endswith(".bank") and on not in existing_apk:
+                    stream_copy_entry(zo_src, za_add, oi, zipfile.ZIP_STORED)
+                    print("Copied bank from Unity OBB into APK:", on)
+        print(f"Total OBB after merging sibling OBB: entries={obb_count} unc={data_bytes}")
+
     if obb_count < 1000:
         raise RuntimeError(f"Expected >1000 assets/bin/Data entries in OBB, got {obb_count}")
 
@@ -130,11 +167,21 @@ def main():
     run([zipalign, "-f", "4", obb_raw, obb_aligned])
     run([zipalign, "-c", "4", obb_aligned])
 
+    # Compute final aligned OBB hash and seal it into signed APK asset assets/obb_meta.txt
+    obb_sha256 = sha256_file(obb_aligned)
+    obb_size = os.path.getsize(obb_aligned)
+    obb_name = f"main.{vc}.{pkg}.obb"
+    meta_payload = f"{obb_name}\n{obb_sha256}\n{obb_size}\n".encode("utf-8")
+    with zipfile.ZipFile(apk_raw, "a", compression=zipfile.ZIP_STORED, allowZip64=True) as za:
+        zi = zipfile.ZipInfo("assets/obb_meta.txt", date_time=(2024, 1, 1, 0, 0, 0))
+        zi.compress_type = zipfile.ZIP_STORED
+        za.writestr(zi, meta_payload)
+    print("Sealed obb_meta.txt sha256=", obb_sha256, "bytes=", obb_size)
+
     apk_aligned = os.path.join(work, "apk_aligned.apk")
     run([zipalign, "-f", "-p", "4", apk_raw, apk_aligned])
     run([zipalign, "-c", "-p", "4", apk_aligned])
 
-    obb_name = f"main.{vc}.{pkg}.obb"
     obb_out = os.path.join(args.out_dir, obb_name)
     apk_out = os.path.join(args.out_dir, "RaftCode.apk")
     shutil.move(obb_aligned, obb_out)
@@ -156,44 +203,42 @@ def main():
     if expect_fp and got != expect_fp:
         raise RuntimeError(f"Re-signed APK cert mismatch: got {got} expected {expect_fp}")
 
-    # Confirm data is gone from code APK
+    # Confirm data is gone from code APK and obb_meta.txt sealed inside matches
     with zipfile.ZipFile(apk_out, "r") as zc:
         remaining = [n for n in zc.namelist() if n.startswith("assets/bin/Data/")]
         if remaining:
             raise RuntimeError(f"Code APK still has {len(remaining)} assets/bin/Data entries")
+        sealed = zc.read("assets/obb_meta.txt").decode("utf-8").strip().splitlines()
+        if sealed[0] != obb_name or sealed[1] != obb_sha256:
+            raise RuntimeError("Sealed obb_meta.txt mismatch in signed APK")
 
-    def sha256(p):
-        h = hashlib.sha256()
-        with open(p, "rb") as f:
-            for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
-                h.update(chunk)
-        return h.hexdigest()
-
-    sums = f"{sha256(apk_out)}  RaftCode.apk\n{sha256(obb_out)}  {obb_name}\n"
+    sums = f"{sha256_file(apk_out)}  RaftCode.apk\n{obb_sha256}  {obb_name}\n"
     with open(os.path.join(args.out_dir, "SHA256SUMS.txt"), "w") as f:
         f.write(sums)
 
-    guide = f"""Raft 小代码包 + 固定资源包（本地离线运行，不联网下载资源）
-====================================================
+    guide = f"""Raft 小代码包 + 资源包（应用内自动检查 + 选择 OBB + 严格签名校验）
+================================================================
 
-两个文件都需要（只需放置一次 OBB，以后更新代码只需重装 RaftCode.apk）：
-1. RaftCode.apk  ({os.path.getsize(apk_out)} 字节)  -> 直接安装（与单包同一固定签名，可覆盖安装）
-2. {obb_name}  ({os.path.getsize(obb_out)} 字节)  -> 放到手机本地目录（必须先放好再启动游戏）：
+只需下载两个文件到手机（放在“下载/Download”文件夹即可，不用手动搬进 Android 目录）：
+1. RaftCode.apk ({os.path.getsize(apk_out)} 字节) -> 直接安装（与单包同一固定签名，可覆盖安装）
+2. {obb_name} ({os.path.getsize(obb_out)} 字节) -> 留在任意你找得到的下载目录
 
-【放置目录（首选）】
-内部存储/Android/obb/{pkg}/{obb_name}
-（完整绝对路径：/sdcard/Android/obb/{pkg}/{obb_name}）
+【使用方法】
+1. 安装并打开 Raft（首次启动会先进入蓝色“RAFT 离线资源包校验”界面）。
+2. 应用自动检查本地是否已有校验通过的 OBB；没有的话会【自动弹出系统文件选择窗口】，
+   你在窗口里找到刚下载的 {obb_name} 点一下即可。
+3. 应用会复制该文件并核对 SHA-256（期望值封装在已签名的 APK 内部，防篡改）：
+   - 校验通过：自动进入游戏；以后启动直接秒进，不用再选。
+   - 校验失败（选错文件/没下完）：明确提示并拒绝启动游戏。
 
-【放置方法 A：手机文件管理器】
-- 若系统自带“文件”不允许进入 Android/obb，请用 MT管理器 / ZArchiver / FV文件管理器，
-  在内部存储下新建 Android/obb/{pkg}/ 文件夹，把 {obb_name} 复制进去（文件名不要改！）。
-【放置方法 B：电脑 ADB（最稳，无权限限制）】
-  adb shell mkdir -p /sdcard/Android/obb/{pkg}
-  adb push {obb_name} /sdcard/Android/obb/{pkg}/{obb_name}
+【可选：提前手动放置 OBB 免首次选择】
+也可以用电脑 ADB 或支持访问 Android/obb 的文件管理器把文件放到：
+  /sdcard/Android/obb/{pkg}/{obb_name}
+进入游戏时应用也会自动识别并校验这个位置的文件。
 
-【以后修 bug 更新代码】
-只需下载新的 RaftCode.apk 覆盖安装即可，OBB 不用动、不用重下！
-若日后游戏更新涉及资源/场景/Shader 改动，会同步更新 OBB 版本（指南和 SHA256 会注明）。
+【以后修 bug 更新】
+只要 OBB 哈希没变（没改资源/场景/Shader），只需覆盖安装新的 RaftCode.apk，OBB 完全不用重下、重选！
+若某次更新改动了资源，本说明和 SHA256SUMS.txt 会写明新的 OBB SHA-256，应用会提示重新选择一次新版 OBB。
 
 SHA256:
 {sums}"""

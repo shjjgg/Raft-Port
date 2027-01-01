@@ -70,10 +70,16 @@ namespace RaftPort
             try { Application.quitting += OnAppQuit; } catch { }
             try
             {
-                if (Application.platform == RuntimePlatform.Android && GetComponent<KernelEngineTuner>() == null)
+                if (GetComponent<KernelEngineTuner>() == null)
                     gameObject.AddComponent<KernelEngineTuner>();
             }
             catch (Exception e) { PortLog.Warn("KERNEL_TUNER_ADD_FAIL " + e.Message); }
+
+            try { if (GetComponent<TouchUiClickBridge>() == null) gameObject.AddComponent<TouchUiClickBridge>(); }
+            catch (Exception e) { PortLog.Error("TOUCH_CLICK_BRIDGE_ADD_FAIL " + e.Message); }
+
+            try { if (GetComponent<MenuLightingProbe>() == null) gameObject.AddComponent<MenuLightingProbe>(); }
+            catch (Exception e) { PortLog.Warn("LIGHT_PROBE_ADD_FAIL " + e.Message); }
 
             SceneManager.sceneLoaded += (scene, mode) =>
             {

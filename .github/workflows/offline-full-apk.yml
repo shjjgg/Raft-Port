@@ -6,6 +6,14 @@ on:
         description: 全量资产 Release 标签
         required: true
         default: assets-full-v1
+      build_mode:
+        description: 构建模式：single=完整单离线APK；split=小代码APK+OBB资源包
+        required: true
+        default: single
+        type: choice
+        options:
+          - single
+          - split
 permissions:
   contents: write
   actions: write
@@ -36,35 +44,35 @@ jobs:
     - name: Restore LibImp bdb
       uses: actions/cache/restore@v4
       with:
-        path: _ci_cache/bdb
+        path: .
         key: LibImpV4-bdb-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-bdb-2021.3.45f2-
     - name: Restore LibImp b0
       uses: actions/cache/restore@v4
       with:
-        path: _ci_cache/b0
+        path: .
         key: LibImpV4-b0-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b0-2021.3.45f2-
     - name: Restore LibImp b1
       uses: actions/cache/restore@v4
       with:
-        path: _ci_cache/b1
+        path: .
         key: LibImpV4-b1-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b1-2021.3.45f2-
     - name: Restore LibImp b2
       uses: actions/cache/restore@v4
       with:
-        path: _ci_cache/b2
+        path: .
         key: LibImpV4-b2-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b2-2021.3.45f2-
     - name: Restore LibImp b3
       uses: actions/cache/restore@v4
       with:
-        path: _ci_cache/b3
+        path: .
         key: LibImpV4-b3-2021.3.45f2-${{ github.sha }}
         restore-keys: |
           LibImpV4-b3-2021.3.45f2-
@@ -120,7 +128,7 @@ jobs:
           if [ -f "_ci_cache/$b.tar" ]; then
             echo "Extracting warm cache _ci_cache/$b.tar ($(du -h _ci_cache/$b.tar | cut -f1))"
             if [ "$b" = "bdb" ]; then
-              tar -xf "_ci_cache/$b.tar" -C Library --skip-old-files || true
+              tar -xf "_ci_cache/$b.tar" -C Library || true
             else
               tar -xf "_ci_cache/$b.tar" -C . --skip-old-files || true
             fi
@@ -172,6 +180,22 @@ jobs:
         print("sign.json written bytes=", os.path.getsize("_ci_keys/sign.json"))
         PY
 
+    - name: Install OBB gate Java plugin & custom launcher manifest (split only)
+      if: inputs.build_mode == 'split'
+      shell: bash
+      run: |
+        set -e
+        mkdir -p Assets/Plugins/Android
+        cp tools/split/android/obb-gate.jar Assets/Plugins/Android/obb-gate.jar
+        cp tools/split/android/obb-gate.jar.meta Assets/Plugins/Android/obb-gate.jar.meta
+        cp tools/split/android/AndroidManifest.xml Assets/Plugins/Android/AndroidManifest.xml
+        python3 - <<'PY'
+        import zipfile, xml.etree.ElementTree as ET
+        with zipfile.ZipFile('Assets/Plugins/Android/obb-gate.jar') as z:
+            assert 'com/raft/port/OBBGateActivity.class' in z.namelist(), z.namelist()
+        ET.parse('Assets/Plugins/Android/AndroidManifest.xml')
+        print('OBB gate plugin jar & manifest installed and verified')
+        PY
     - name: Build Android offline full APK (GameCI unity-builder v4)
       timeout-minutes: 150
       uses: game-ci/unity-builder@v4
@@ -182,11 +206,11 @@ jobs:
       with:
         unityVersion: ${{ env.UNITY_VERSION }}
         targetPlatform: Android
-        buildMethod: RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull
+        buildMethod: ${{ inputs.build_mode == 'split' && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineSplit' || 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull' }}
         versioning: None
         androidExportType: androidPackage
         buildsPath: build
-        buildName: RaftOfflineFull
+        buildName: ${{ inputs.build_mode == 'split' && 'RaftSplit' || 'RaftOfflineFull' }}
         customParameters: -job-worker-count 2
     - name: Stop live Unity log mirror
       if: always()
@@ -220,7 +244,7 @@ jobs:
         print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
         PY
     - name: Verify fixed APK signature (must match pinned release certificate)
-      if: success()
+      if: success() && inputs.build_mode != 'split'
       shell: bash
       env:
         EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
@@ -256,12 +280,54 @@ jobs:
         fi
         echo "SIGNATURE VERIFY OK: fixed release key"
 
+    - name: Build OBB & re-sign small code APK (split only)
+      if: success() && inputs.build_mode == 'split'
+      shell: bash
+      env:
+        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        K_PASS: ${{ secrets.ANDROID_KEY_ALIAS_PASS }}
+        EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
+      run: |
+        set -e
+        python3 tools/ci/make_split_obb.py
+    - name: Upload code APK and OBB to Release offline-split-apk (skip unchanged OBB upload)
+      if: success() && inputs.build_mode == 'split'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        ls -lh dist/split
+        cd dist/split
+        OBB=$(ls main.*.obb | head -1)
+        [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
+        LOCAL_OBB_SHA=$(sha256sum "$OBB" | awk '{print $1}')
+        gh release view offline-split-apk -R "${{ github.repository }}" >/dev/null 2>&1 || \
+          gh release create offline-split-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}" \
+            --title "Raft Split APK + OBB (in-app OBB picker, pinned signature)" --notes "Raft split build"
+        UPLOAD_OBB=1
+        rm -rf /tmp/obb_meta_probe && mkdir -p /tmp/obb_meta_probe
+        if gh release download offline-split-apk -R "${{ github.repository }}" -p OBB_SHA256.txt -D /tmp/obb_meta_probe --clobber >/dev/null 2>&1; then
+          if [ "$(awk '{print $1}' /tmp/obb_meta_probe/OBB_SHA256.txt 2>/dev/null || true)" = "$LOCAL_OBB_SHA" ]; then
+            UPLOAD_OBB=0
+            echo "OBB unchanged ($LOCAL_OBB_SHA) - skipping 1.4GB OBB upload"
+          fi
+        fi
+        echo "$LOCAL_OBB_SHA  $OBB" > OBB_SHA256.txt
+        { cat README_INSTALL.txt; echo ""; echo "OBB asset: $OBB"; echo "OBB SHA-256: $LOCAL_OBB_SHA"; } > NOTES.md
+        gh release edit offline-split-apk -R "${{ github.repository }}" --notes-file NOTES.md || true
+        gh release upload offline-split-apk -R "${{ github.repository }}" --clobber RaftCode.apk README_INSTALL.txt OBB_SHA256.txt
+        if [ "$UPLOAD_OBB" = "1" ]; then
+          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$OBB" SHA256SUMS.txt
+        fi
+        cd - >/dev/null
     - name: Clean temporary signing secrets from workspace
       if: always()
       run: rm -rf _ci_keys || true
 
     - name: Upload APK to Release offline-full-apk (success only)
-      if: success()
+      if: success() && inputs.build_mode != 'split'
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
@@ -288,7 +354,7 @@ jobs:
           gh release upload offline-full-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
         fi
     - name: Upload Evidence & APK artifact
-      if: success()
+      if: success() && inputs.build_mode != 'split'
       uses: actions/upload-artifact@v4
       with:
         name: raft-offline-full-apk

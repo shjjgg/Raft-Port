@@ -871,18 +871,18 @@ namespace RaftPort
 
         void LateUpdate()
         {
-            if (Application.platform != RuntimePlatform.Android) return;
-            try { FeedUiPointer(); } catch { }
+            // UGUI 菜单点击改由 TouchUiClickBridge 直接走 EventSystem 射线派发。
+            // 不再每帧向 _uiMouse 注入状态，避免未配对的虚拟鼠标劫持 Pointer.current 导致真实触摸失效。
         }
 
-        bool IsOverlayOwnedFinger(int fid)
+        public bool IsOverlayOwnedFinger(int fid)
         {
             if (fid < 0) return false;
             if (_joyFinger == fid) return true;
             for (int i = 0; i < _btns.Count; i++)
             {
                 var b = _btns[i];
-                if (b != null && b.fingerId == fid) return true;
+                if (b != null && b.rt != null && b.rt.gameObject.activeInHierarchy && b.fingerId == fid) return true;
             }
             return false;
         }
