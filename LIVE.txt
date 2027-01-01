@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T10:33:56Z
-runner_host_utc_epoch: 1798799636
+updated_utc: 2027-01-01T10:34:59Z
+runner_host_utc_epoch: 1798799699
 container_id: bd52c8823043
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,62 @@ library_size: 1.5G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/GameObject/Pickup_Landmark_Mushroom 3.prefab using Guid(f5b394fd87c6cf94e9475fc7fed76d01) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd71c04034a38cd0f2a1305ef66c73b8d') in 0.001944 seconds 
-Start importing Assets/GameObject/LeafCoral_1.prefab using Guid(f5d460e53b309d3478c42de08ce7a260) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c117f5b7fab03f4e28417889cf1db1bd') in 0.001553 seconds 
-Start importing Assets/GameObject/Placeable_Cropplot_Large.prefab using Guid(f58d1f6d41858be408ab4ee3cddd1345) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2a7f49f812fa78bbc742e0a590ce9acf') in 0.002705 seconds 
-Start importing Assets/GameObject/Block_Roof_Tier3_InvCorner.prefab using Guid(067add32fce6999498eb244bf80ac357) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5db0ef8a749042786496318b7b9a4b31') in 0.001968 seconds 
-Start importing Assets/GameObject/AI_NPC_Female_Annisa.prefab using Guid(16d4e5f9ac91b1242af1c64e56ab927d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1fed2deb436f3f21404aa6ba602761a7') in 0.009188 seconds 
-Start importing Assets/GameObject/Plant_Flower_Yellow.prefab using Guid(1678d800a0b2b0049b9ea9cee84f514c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1be038fa6fa32923b23aecf73b4dd25b') in 0.002224 seconds 
-Start importing Assets/GameObject/Placeable_Anchor_Throwable.prefab using Guid(162bbb06a00bd984ba6f11debaf8eb8e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3696ef463e90c878c62f5aecbbd5127b') in 0.003201 seconds 
-Start importing Assets/GameObject/InstantiatePrefab.prefab using Guid(162e454f569104f418a7e04b0995901c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b732e517f3a1c4bbdec92c45d7ddb4b9') in 0.001946 seconds 
-Start importing Assets/GameObject/SmallBush_5.prefab using Guid(2623ba24f399acd478fc43d2e5a477bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6f0d9f3797a1f82197d105972292710e') in 0.001612 seconds 
-Start importing Assets/GameObject/EndCap.prefab using Guid(26aa3e32ec0482c4f88fa571268b5e12) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f008df37053c70f37581979e67b39dee') in 0.001594 seconds 
-Start importing Assets/GameObject/Pickup_Base_Treasure_Index2_Tier3.prefab using Guid(263e5f87e03fdda498175d160e30796d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '122c148b95c24f9ace12cac611ae8a7b') in 0.007068 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Block_Slope.prefab using Guid(26af7526d6df211468b4d7aa90f6f12a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c9e1d418872fd0552b305e7eb0def37d') in 0.001812 seconds 
-Start importing Assets/GameObject/AcaciaTree_Big2.prefab using Guid(36d40f9cc2916334d8145d33b481f551) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b655ee9fdc8fe9aa9e47beefef6d777a') in 0.002004 seconds 
-Start importing Assets/GameObject/Placeable_Recipe_SteakWithJam.prefab using Guid(3617a1f3e0a584a47aebc10084831469) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '48d8b3a975ef125f635286440fc86551') in 0.003538 seconds 
-Start importing Assets/GameObject/Explosive.prefab using Guid(3608ae1f5745ed74982145f0616c31e3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb0b0e7ec9448c4fb22b94063a81e5ae') in 0.033761 seconds 
-Start importing Assets/GameObject/Pickup_Landmark_Flower_Blue.prefab using Guid(36fcc3b7de8bc874c8536a25cf3075bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '79706fa49629caff1ec92ee13090e0d2') in 0.002368 seconds 
-Start importing Assets/GameObject/Bush.prefab using Guid(463024d39f5d6ea40b43a7a2cc7a6403) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4bc8677480a34cf0dd782a02444b8fd9') in 0.001673 seconds 
-Start importing Assets/GameObject/Placeable_CookingStand_Food_Two.prefab using Guid(4642175d26e716647ad5c20adca5faa9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fba9fb032f33bb9cfee2f9336aaf69fc') in 0.025331 seconds 
-Start importing Assets/GameObject/Placeable_HonkHorn_2_Floor.prefab using Guid(4682be1161fa95b4487375b143ba0bea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'eb9ac6146865c3c7afc2f8cd8926ff42') in 0.002067 seconds 
-Start importing Assets/GameObject/Block_Foundation.prefab using Guid(4635cb716b71cfd41b122d211f9e2d8d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e11c233d5f853046e2b3e4f50b08f18b') in 0.002779 seconds 
-Start importing Assets/GameObject/Placeable_Radio.prefab using Guid(46fa580a11c3f334ca1a656a3c177ea6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '98d948ef4cc1f0b58d826b696d248f41') in 0.004592 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Block_Wall_Door.prefab using Guid(460d9275168ff184991cb28b4ab89592) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7d0eceaa77b97a612332a8aeddfc325b') in 0.002468 seconds 
-Start importing Assets/GameObject/CostBoxCookingpotRecipe Player2.prefab using Guid(468dd462a5d22914eb14488eede21b59) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '22f9ca08df731e4ccaf3dd398095a72b') in 0.002432 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_DanglyDecoration_1_Wall.prefab using Guid(465fb345f35eebd4ab1f54684cf4052b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '56d8df0b6c9eb4fe40876d792dbd269c') in 0.002073 seconds 
-Start importing Assets/GameObject/Cactus3A.prefab using Guid(566453099fec278439bc9f9f74c2e85f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f784d2c07d5adf4b7ca3f6d7ad2f895a') in 0.001799 seconds 
-Start importing Assets/GameObject/Placeable_Flag_05_Floor.prefab using Guid(56666829597e63c4d982f313b1286944) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c5c265a4308e277ef582efc1df8269e8') in 0.002245 seconds 
-Start importing Assets/GameObject/Bush2.prefab using Guid(56f9d81cff14ffe4fba11f70ede32516) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c5ce040631bd971881d2564b1fc99f8e') in 0.001601 seconds 
-Start importing Assets/GameObject/Placeable_Temperance_Painting_2.prefab using Guid(66d457fa0fc963e4d9055b63cfd3120c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f88f8a129054977277e587b5e71929bf') in 0.002037 seconds 
-Start importing Assets/GameObject/Placeable_Rug_Round_Large.prefab using Guid(663cdab3eb02c1f40a3685f690e55a7f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd65bdd1e38e0a4b87a3279e66eb2f0a3') in 0.002226 seconds 
-Start importing Assets/GameObject/Placeable_MotivationalSign_3_Wall.prefab using Guid(76c847afc06880a4ebe4453de6872400) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '46376f287d1ea3fa8ffba15a211702f7') in 0.002167 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_Bottles_Wall.prefab using Guid(76cbf067b4794d84f89ccfd7c5e45611) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f3f9f246d46a260ecd421694458dff2e') in 0.002014 seconds 
-Start importing Assets/GameObject/Placeable_Flag_02_Ceiling.prefab using Guid(8617d8969db9a124f87b26c44b6ae969) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '62caec7eb88703bcc1c4d640af2ea5b7') in 0.001922 seconds 
-Start importing Assets/GameObject/Block_Pillar_Wood.prefab using Guid(861875db0bd972441a7a62712a97d081) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e448950b3afd47918439a09cf271d8cc') in 0.002100 seconds 
-Start importing Assets/GameObject/Plant_Watermelon.prefab using Guid(968335adf6cc92e49858ba8bc6fb70bf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7db17ded6392bc614a0e6412779591f4') in 0.001922 seconds 
-Start importing Assets/GameObject/CylinderCoral_1.prefab using Guid(9698eb2455095484c9a7082fffee5f0a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7b2f1fe13ba26d5e1623b1eac9109cf7') in 0.001567 seconds 
-Start importing Assets/GameObject/Placeable_Anchor_Stationary_Advanced.prefab using Guid(964959de7bc20d1498b7cb091641203f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '56243fef301d15787a82ee8b658b3b93') in 0.004221 seconds 
-Start importing Assets/GameObject/PineTree_Big1.prefab using Guid(969fbf3b2c9fc9c47955246db6c30150) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e81b3ed7375a8659673b97228f570f48') in 0.001891 seconds 
-Start importing Assets/GameObject/ColliderPrefab_Block_Roof_Straight_45.prefab using Guid(a6022318655bcc344ba3b88dc4752ca9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0727034ab2da31d8e9d7e19d7d532a44') in 0.001789 seconds 
-Start importing Assets/GameObject/Placeable_Utopia_LightBottleYellow_Ceiling.prefab using Guid(a68bec30e910567469c5f9fdd4dcd8f6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a21129a3f52faeb1b3f9d7d029469d19') in 0.001951 seconds 
-Start importing Assets/GameObject/PipeCollider_Cross3up.prefab using Guid(b6208f723500a8a4a8bb38eddb53554c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0d8033361405eff8c308bf4e63cd74ee') in 0.001787 seconds 
-Start importing Assets/GameObject/Placeable_Flower_Monstera_Floor.prefab using Guid(b6473b6f267a33d45a265a9fe09cf9fa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f4baa936321fb35ed07e3c3d4ecbaf93') in 0.002127 seconds 
-Start importing Assets/GameObject/CaravanIsland_SmallRock_3.prefab using Guid(b698ee930bad4c441af1bd2ae3c3cd69) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fb52a901b55193687cbddc588a5d655b') in 0.001739 seconds 
-Start importing Assets/GameObject/Reef_Barrel4.prefab using Guid(b609c8e0ff2c47a4ab3cfa2df371d63b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd3505035034e7c693444c500349a7f68') in 0.001758 seconds 
-Start importing Assets/GameObject/Placeable_Cropplot_Medium_Floor.prefab using Guid(b69da6daea1dfc64fb41ee3bf28f1b6c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '50c8f79698816a375678bf579ece91c3') in 0.002667 seconds 
-Start importing Assets/GameObject/Player2.prefab using Guid(c63042bc5bf050843bfddc15ea1b5895) Importer(-1,00000000000000000000000000000000) NullReferenceException: Object reference not set to an instance of an object
-  at UltimateWater.MaskModule.OnValidate (UltimateWater.WaterCamera waterCamera) [0x00005] in /github/workspace/Assets/Scripts/Game/UltimateWater/MaskModule.cs:50 
-  at UltimateWater.WaterCamera.OnValidate () [0x0000b] in /github/workspace/Assets/Scripts/Game/UltimateWater/WaterCamera.cs:706 
+ #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
+ #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
+ #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
+ #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
+ #8 Scan(ScanFilter const&)
+ #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
+ #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
+ #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
+ #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
+ #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
+ #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
+ #15 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
+ #16 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
+ #17 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
+ #18 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
+ #19  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+ #20  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #21  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #22  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #23  (Mono JIT Code) [RaftOfflineFullBuilder.cs:225] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool)
+ #24  (Mono JIT Code) [RaftOfflineFullBuilder.cs:43] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit ()
+ #25 mono_get_runtime_build_info
+ #26 mono_runtime_invoke
+ #27 mono_runtime_invoke
+ #28 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #29 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #30 Application::ParseARGVCommands()
+ #31 Application::FinishLoadingProject()
+ #32 InitializeUnity(void*)
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
 
-(Filename: Assets/Scripts/Game/UltimateWater/MaskModule.cs Line: 50)
+Registering precompiled user dll's ...
+Registered in 0.004693 seconds.
+Asset Pipeline Refresh: Total: 0.297 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 96 unused Assets / (2.6 MB). Loaded Objects now: 3337.
+Memory consumption went from 378.1 MB to 375.5 MB.
+Total: 6.533799 ms (FindLiveObjects: 0.257511 ms CreateObjectMapping: 0.079032 ms MarkObjects: 5.479599 ms  DeleteObjects: 0.716439 ms)
 
-NullReferenceException: Object reference not set to an instance of an object
-  at UltimateWater.UnderwaterIME.OnValidate () [0x00000] in /github/workspace/Assets/Scripts/Game/UltimateWater/UnderwaterIME.cs:165 
-
-(Filename: Assets/Scripts/Game/UltimateWater/UnderwaterIME.cs Line: 165)
-
-NullReferenceException: Object reference not set to an instance of an object
-  at UltimateWater.WaterDropsIME.OnValidate () [0x00000] in /github/workspace/Assets/Scripts/Game/UltimateWater/WaterDropsIME.cs:203 
-
-(Filename: Assets/Scripts/Game/UltimateWater/WaterDropsIME.cs Line: 203)
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            2675.180 ms
+	Integration:            249.840 ms
+	Integration of assets:  7239.649 ms
+	Thread Wait Time:       -2.106 ms
+	Total Operation Time:   10162.562 ms
+Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60177.
+Memory consumption went from 0.70 GB to 0.70 GB.
+Total: 32.431712 ms (FindLiveObjects: 4.656439 ms CreateObjectMapping: 1.769317 ms MarkObjects: 25.820966 ms  DeleteObjects: 0.184059 ms)
