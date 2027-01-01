@@ -370,8 +370,9 @@ jobs:
       run: |
         set -e
         echo "has_db=0" >> "$GITHUB_OUTPUT"
-        if [ ! -d Library/Artifacts ] || [ -z "$(ls -A Library/Artifacts 2>/dev/null)" ]; then
-          echo "Library/Artifacts is empty; skip caching cold-import artifacts"
+        ART_COUNT=$(find Library/Artifacts -type f 2>/dev/null | head -n 5001 | wc -l)
+        if [ "$ART_COUNT" -lt 5000 ]; then
+          echo "Library/Artifacts only has $ART_COUNT files (<5000); skip caching partial/cold import"
           exit 0
         fi
         rm -rf _ci_cache && mkdir -p _ci_cache
@@ -395,7 +396,8 @@ jobs:
             tar -cf "_ci_cache/$b.tar" --ignore-failed-read -T "/tmp/$b.list" || true
           fi
         done
-        if [ -s _ci_cache/b0.tar ]; then echo "has_db=1" >> "$GITHUB_OUTPUT"; fi
+        B0SZ=$(stat -c%s _ci_cache/b0.tar 2>/dev/null || echo 0)
+        if [ "$B0SZ" -gt 20000000 ]; then echo "has_db=1" >> "$GITHUB_OUTPUT"; else echo "b0.tar too small ($B0SZ bytes); skip cache save"; fi
         ls -lh _ci_cache/ || true
     - name: Save LibCache bdb
       if: always() && steps.stage_cache.outcome == 'success' && steps.stage_cache.outputs.has_db == '1'
