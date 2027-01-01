@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T04:22:45Z
-runner_host_utc_epoch: 1798777365
+updated_utc: 2027-01-01T04:23:47Z
+runner_host_utc_epoch: 1798777427
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Hidden/TerrainEngine/Details/WavingDoublePass" pass "FORWARD" (vp)
-library_size: 3.2G
+last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+library_size: 4.6G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.17s CPU time), skipped 0 variants
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "PREPASS" (vp)
-    Full variant space:         304
-    After settings filtering:   304
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.30 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (1.05s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "DEFERRED" (vp)
-    Full variant space:         76
-    After settings filtering:   76
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.24 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.93s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "" (vp)
-    Full variant space:         12
-    After settings filtering:   12
-    After built-in stripping:   9
-    After scriptable stripping: 9
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.19 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.63s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/TerrainEngine/Details/Vertexlit" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
     After built-in stripping:   3
     After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/TerrainEngine/Details/Vertexlit in 0.00s
-    vulkan (total internal programs: 78, unique: 26)
-Compiling shader "Hidden/TerrainEngine/Details/WavingDoublePass" pass "FORWARD" (vp)
-    Full variant space:         664
-    After settings filtering:   664
-    After built-in stripping:   24
-    After scriptable stripping: 24
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.82 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (3.04s CPU time), skipped 0 variants
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/TerrainEngine/Details/WavingDoublePass" pass "FORWARD" (vp)
-    Full variant space:         188
-    After settings filtering:   188
-    After built-in stripping:   39
-    After scriptable stripping: 39
-    Processed in 0.00 seconds
-    starting compilation...
+Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:134)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+DisplayProgressbar: Initializing
+Android PostProcess task "Initializing" took 3.0365 ms
+DisplayProgressbar: Check gradle project collisions
+Android PostProcess task "Check gradle project collisions" took 1.3693 ms
+DisplayProgressbar: Preparing banner
+Android PostProcess task "Preparing banner" took 3.4383 ms
+DisplayProgressbar: Incremental Player Build
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s446ms
+[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 1s334ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+WorkingDir: /github/workspace
