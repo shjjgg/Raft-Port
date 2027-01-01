@@ -59,6 +59,8 @@ class Writer:
         self.pos += len(b)
 
     def _header(self, nb, method, flag, crc, csize, usize):
+        if csize > 0xFFFFFFFF or usize > 0xFFFFFFFF:
+            raise RuntimeError(f"entry exceeds ZIP32 size limit: {nb!r} csize={csize} usize={usize}")
         flag &= ~0x08  # no data descriptor
         mt, md = _dos_time_date()
         hdr = struct.pack(
@@ -69,6 +71,8 @@ class Writer:
         self._write(nb)
 
     def _central_record(self, nb, method, flag, crc, csize, usize, ext_attr, offset):
+        if offset > 0xFFFFFFFF:
+            raise RuntimeError(f"local header offset exceeds ZIP32 limit: {nb!r} offset={offset}")
         flag &= ~0x08
         mt, md = _dos_time_date()
         rec = struct.pack(
@@ -104,11 +108,47 @@ class Writer:
         self._central_record(nb, 8, flag, crc, len(comp), usize, ext_attr if ext_attr else (0o100644 << 16), local_off)
         self.count += 1
 
+    def add_stream(self, name, src, usize, crc, method=0, ext_attr=0):
+        """Write one entry from an already-open binary stream (usually zip entry)."""
+        nb, flag = _name_bytes(name, 0)
+        local_off = self.pos
+        self._header(nb, method, flag, crc, usize, usize if method == 0 else 0)
+        # NOTE: for method=8 caller must supply compressed payload via add_deflated;
+        # this helper is for STORED entries only (method=0).
+        if method != 0:
+            raise ValueError("add_stream only supports STORED (method=0)")
+        remain = usize
+        seen = 0
+        while remain > 0:
+            b = src.read(min(CHUNK, remain))
+            if not b:
+                raise RuntimeError(f"unexpected EOF in stream for {name}: got {seen}/{usize}")
+            self._write(b)
+            seen += len(b)
+            remain -= len(b)
+        if seen != usize:
+            raise RuntimeError(f"size mismatch for {name}: {seen}!={usize}")
+        self._central_record(nb, method, flag, crc, usize, usize, ext_attr, local_off)
+        self.count += 1
+
+    def add_bytes(self, name, data, ext_attr=0):
+        crc = zlib.crc32(data) & 0xFFFFFFFF
+        nb, flag = _name_bytes(name, 0)
+        local_off = self.pos
+        self._header(nb, 0, flag, crc, len(data), len(data))
+        self._write(data)
+        self._central_record(nb, 0, flag, crc, len(data), len(data), ext_attr if ext_attr else (0o100644 << 16), local_off)
+        self.count += 1
+
     def close(self):
+        if self.count > 0xFFFF:
+            raise RuntimeError(f"ZIP32 entry limit exceeded: {self.count}")
         cdir_off = self.pos
         for rec in self.central:
             self._write(rec)
         cdir_size = self.pos - cdir_off
+        if cdir_off > 0xFFFFFFFF or cdir_size > 0xFFFFFFFF:
+            raise RuntimeError(f"ZIP32 limit exceeded: cdir_off={cdir_off} cdir_size={cdir_size}")
         eocd = struct.pack(
             "<IHHHHIIH",
             0x06054B50, 0, 0, self.count, self.count, cdir_size, cdir_off, 0,

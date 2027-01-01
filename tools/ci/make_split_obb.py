@@ -110,26 +110,41 @@ def main():
         print("aapt badging failed, fallback:", e)
     print(f"Package={pkg} versionCode={vc}")
 
+    import fastzip
+
     obb_raw = os.path.join(work, "obb_raw.obb")
     apk_raw = os.path.join(work, "apk_raw.apk")
     obb_count = 0
     data_bytes = 0
     data_zip_bytes = 0
+    apk_names = set()
 
-    with zipfile.ZipFile(args.apk, "r", allowZip64=True) as zin, \
-         zipfile.ZipFile(obb_raw, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as zo, \
-         zipfile.ZipFile(apk_raw, "w", allowZip64=True) as za:
-        for info in zin.infolist():
-            n = info.filename
-            if info.is_dir() or is_sig_junk(n):
-                continue
-            if n.startswith("assets/bin/Data/"):
-                stream_copy_entry(zin, zo, info, zipfile.ZIP_STORED)
-                obb_count += 1
-                data_bytes += info.file_size
-                data_zip_bytes += info.compress_size
-            else:
-                stream_copy_entry(zin, za, info, info.compress_type)
+    # NOTE: Python's zipfile switches to ZIP64 EOCD once offsets exceed its internal
+    # 2GB threshold (ZIP64_LIMIT = 2^31-1). Android's zipalign/libziparchive rejects
+    # ZIP64 OBBs. Our fastzip writer emits a strictly standard ZIP32 archive (valid up
+    # to 4GB) so the ~2.8GB OBB stays readable by zipalign and AssetManager.
+    obb_w = fastzip.Writer(obb_raw)
+    apk_w = fastzip.Writer(apk_raw)
+    src_fd = os.open(args.apk, os.O_RDONLY)
+    try:
+        with zipfile.ZipFile(args.apk, "r", allowZip64=True) as zin:
+            for info in zin.infolist():
+                n = info.filename
+                if info.is_dir() or is_sig_junk(n):
+                    continue
+                if n.startswith("assets/bin/Data/"):
+                    with zin.open(info, "r") as src:
+                        obb_w.add_stream(n, src, info.file_size, info.CRC, method=0, ext_attr=info.external_attr)
+                    obb_count += 1
+                    data_bytes += info.file_size
+                    data_zip_bytes += info.compress_size
+                else:
+                    off, _m, _crc, _csz, _usz, ext_attr, _flag = fastzip.local_data_offset(zin, info)
+                    apk_w.add_raw(src_fd, args.apk, off, info.compress_size, info.file_size,
+                                  info.CRC, info.compress_type, n, ext_attr=ext_attr)
+                    apk_names.add(n)
+    finally:
+        os.close(src_fd)
 
     print(f"Moved to OBB from APK: entries={obb_count} unc={data_bytes} orig_zip={data_zip_bytes}")
 
@@ -139,28 +154,40 @@ def main():
         sib_obbs = [p for p in glob.glob(os.path.join(base_dir, "**", "*.obb"), recursive=True) if os.path.isfile(p)]
         print("Looking for sibling Unity OBB candidates:", sib_obbs)
         if not sib_obbs:
+            obb_w.close(); apk_w.close()
             raise RuntimeError(f"Expected >1000 assets/bin/Data entries in APK or sibling OBB, got {obb_count} in APK")
         src_obb = max(sib_obbs, key=os.path.getsize)
         print("Merging Unity-emitted OBB:", src_obb)
-        with zipfile.ZipFile(src_obb, "r", allowZip64=True) as zo_src, \
-             zipfile.ZipFile(obb_raw, "a", compression=zipfile.ZIP_STORED, allowZip64=True) as zo_add, \
-             zipfile.ZipFile(apk_raw, "a", compression=zipfile.ZIP_STORED, allowZip64=True) as za_add:
-            with zipfile.ZipFile(apk_raw, "r") as zchk:
-                existing_apk = set(zchk.namelist())
-            for oi in zo_src.infolist():
-                on = oi.filename
-                if oi.is_dir() or is_sig_junk(on):
-                    continue
-                if on.startswith("assets/bin/Data/"):
-                    stream_copy_entry(zo_src, zo_add, oi, zipfile.ZIP_STORED)
-                    obb_count += 1
-                    data_bytes += oi.file_size
-                    data_zip_bytes += oi.compress_size
-                elif on.startswith("assets/") and on.endswith(".bank") and on not in existing_apk:
-                    stream_copy_entry(zo_src, za_add, oi, zipfile.ZIP_STORED)
-                    print("Copied bank from Unity OBB into APK:", on)
+        obb_fd = os.open(src_obb, os.O_RDONLY)
+        try:
+            with zipfile.ZipFile(src_obb, "r", allowZip64=True) as zo_src:
+                for oi in zo_src.infolist():
+                    on = oi.filename
+                    if oi.is_dir() or is_sig_junk(on):
+                        continue
+                    if on.startswith("assets/bin/Data/"):
+                        if oi.compress_type == 0:
+                            off, _m, _crc, _csz, _usz, ext_attr, _flag = fastzip.local_data_offset(zo_src, oi)
+                            obb_w.add_raw(obb_fd, src_obb, off, oi.compress_size, oi.file_size,
+                                          oi.CRC, 0, on, ext_attr=ext_attr)
+                        else:
+                            with zo_src.open(oi, "r") as src:
+                                obb_w.add_stream(on, src, oi.file_size, oi.CRC, method=0, ext_attr=oi.external_attr)
+                        obb_count += 1
+                        data_bytes += oi.file_size
+                        data_zip_bytes += oi.compress_size
+                    elif on.startswith("assets/") and on.endswith(".bank") and on not in apk_names:
+                        with zo_src.open(oi, "r") as src:
+                            payload = src.read()
+                        apk_w.add_bytes(on, payload)
+                        apk_names.add(on)
+                        print("Copied bank from Unity OBB into APK:", on)
+        finally:
+            os.close(obb_fd)
         print(f"Total OBB after merging sibling OBB: entries={obb_count} unc={data_bytes}")
 
+    obb_w.close()
+    apk_w.close()
     if obb_count < 1000:
         raise RuntimeError(f"Expected >1000 assets/bin/Data entries in OBB, got {obb_count}")
 
