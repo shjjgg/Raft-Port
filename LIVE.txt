@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T11:59:14Z
-runner_host_utc_epoch: 1798804754
+updated_utc: 2027-01-01T12:00:16Z
+runner_host_utc_epoch: 1798804816
 container_id: dcde15dc098b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,62 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #51 gtk_main
- #52 main
- #53 __libc_init_first
- #54 __libc_start_main
- #55 _start
+ #50 __libc_init_first
+ #51 __libc_start_main
+ #52 _start
 
-Unloading 1591 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1004 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1.unity'
-	Deserialize:            358.309 ms
-	Integration:            713.581 ms
-	Integration of assets:  41.655 ms
-	Thread Wait Time:       -0.159 ms
-	Total Operation Time:   1113.386 ms
-Unloading 3715 unused Assets / (191.6 MB). Loaded Objects now: 49573.
-Memory consumption went from 1.30 GB to 1.12 GB.
-Total: 43.064180 ms (FindLiveObjects: 4.628903 ms CreateObjectMapping: 1.890299 ms MarkObjects: 16.440865 ms  DeleteObjects: 20.103433 ms)
+Script 'LaserChallenge_ReflectiveRaycast' on GameObject MirrorChallenge_Caster has possibly missing Required Components!
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:248)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
 
-Opening scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
-Unloading 278 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
-	Deserialize:            193.094 ms
-	Integration:            52.565 ms
-	Integration of assets:  29.421 ms
-	Thread Wait Time:       -0.066 ms
-	Total Operation Time:   275.014 ms
-Unloading 64 unused Assets / (5.4 MB). Loaded Objects now: 39549.
-Memory consumption went from 0.64 GB to 0.63 GB.
-Total: 29.920658 ms (FindLiveObjects: 3.343612 ms CreateObjectMapping: 1.253741 ms MarkObjects: 24.800860 ms  DeleteObjects: 0.521613 ms)
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
 
-Opening scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
-Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
-	Deserialize:            336.503 ms
-	Integration:            77.791 ms
-	Integration of assets:  27.926 ms
-	Thread Wait Time:       -0.130 ms
-	Total Operation Time:   442.090 ms
-Unloading 43 unused Assets / (5.4 MB). Loaded Objects now: 50562.
-Memory consumption went from 0.64 GB to 0.63 GB.
-Total: 23.363219 ms (FindLiveObjects: 3.942630 ms CreateObjectMapping: 1.356913 ms MarkObjects: 16.327313 ms  DeleteObjects: 1.735490 ms)
+Script 'LaserChallenge_ReflectiveRaycast' on GameObject MirrorChallenge_Caster has possibly missing Required Components!
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:248)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
 
-Opening scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate03" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate02" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate01" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Unloading 521 Unused Serialized files (Serialized files now loaded: 0)
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+[Licensing::Client] Successfully resolved entitlement details
+Loaded scene 'Assets/_Scenes/Landmarks/55#Landmark_Temperance#.unity'
+	Deserialize:            777.007 ms
+	Integration:            2033.895 ms
+	Integration of assets:  5212.046 ms
+	Thread Wait Time:       -0.281 ms
+	Total Operation Time:   8022.667 ms
+Unloading 1379 unused Assets / (174.4 MB). Loaded Objects now: 62610.
+Memory consumption went from 1.21 GB to 1.04 GB.
+Total: 38.855573 ms (FindLiveObjects: 5.495049 ms CreateObjectMapping: 2.227780 ms MarkObjects: 25.847508 ms  DeleteObjects: 5.284325 ms)
+
+Couldn't create a Convex Mesh from source mesh "Cube" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:248)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+Opening scene 'Assets/_Scenes/Landmarks/56#Landmark_Utopia#.unity'
+Unloading 1999 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
-	Deserialize:            5091.600 ms
-	Integration:            834.676 ms
-	Integration of assets:  42.156 ms
-	Thread Wait Time:       -3.247 ms
-	Total Operation Time:   5965.184 ms
-Unloading 580 unused Assets / (6.4 MB). Loaded Objects now: 173385.
-Memory consumption went from 0.94 GB to 0.94 GB.
-Total: 53.315349 ms (FindLiveObjects: 16.537245 ms CreateObjectMapping: 2.798665 ms MarkObjects: 31.430210 ms  DeleteObjects: 2.546745 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/56#Landmark_Utopia#.unity'
+	Deserialize:            1190.977 ms
+	Integration:            3294.113 ms
+	Integration of assets:  52.386 ms
+	Thread Wait Time:       -0.712 ms
+	Total Operation Time:   4536.763 ms
+Unloading 2993 unused Assets / (27.8 MB). Loaded Objects now: 62365.
+Memory consumption went from 1.29 GB to 1.27 GB.
+Total: 42.803994 ms (FindLiveObjects: 6.168757 ms CreateObjectMapping: 2.621975 ms MarkObjects: 18.985436 ms  DeleteObjects: 15.027066 ms)
