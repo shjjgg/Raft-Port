@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T10:03:14Z
-runner_host_utc_epoch: 1798797794
+updated_utc: 2027-01-01T10:04:15Z
+runner_host_utc_epoch: 1798797855
 container_id: 90fc3afb45ef
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,57 +9,63 @@ library_size: 294M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Randomizing machine ID for personal license activation
-Updating Android SDK with auto detected target API version
-Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                
-Updated Android SDK.
-Running as root
-GIT_CONFIG_EXTENSIONS unset skipping
----------- git config --list -------------
-filter.lfs.clean=git-lfs clean -- %f
-filter.lfs.smudge=git-lfs smudge -- %f
-filter.lfs.process=git-lfs filter-process
-filter.lfs.required=true
----------- git config --list --show-origin -------------
-file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
-file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
-file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
-file:/etc/gitconfig	filter.lfs.required=true
-GIT_PRIVATE_TOKEN unset skipping
----------- git config --list -------------
-filter.lfs.clean=git-lfs clean -- %f
-filter.lfs.smudge=git-lfs smudge -- %f
-filter.lfs.process=git-lfs filter-process
-filter.lfs.required=true
----------- git config --list --show-origin -------------
-file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
-file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
-file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
-file:/etc/gitconfig	filter.lfs.required=true
-Requesting activation
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-CreateDirectory '/root/.cache/unity3d' failed:  (current dir: /github/workspace)
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/PlayFab.dll" --output "/tmp/tmp36a255bd.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Librar
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Sirenix.OdinInspector.Attributes.dll" --output "/tmp/tmp4c20d5eb.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.UI.dll" --output "/tmp/tmp63f7dd1f.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Tayx.Graphy.dll" --output "/tmp/tmp99af01c.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Lib
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.DataPrivacy.dll" --output "/tmp/tmp6fb4234e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/git
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.StandardEvents.dll" --output "/tmp/tmp44fcb279.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Analytics.Tracker.dll" --output "/tmp/tmp2cd2f41e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Burst.dll" --output "/tmp/tmpb58ea.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Libra
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Mathematics.dll" --output "/tmp/tmp636b9d21.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Collections.dll" --output "/tmp/tmpa6e5b0f.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspa
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Formats.Fbx.Runtime.dll" --output "/tmp/tmp265d0c24.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/githu
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.InputSystem.ForUI.dll" --output "/tmp/tmp7bb36991.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.InputSystem.dll" --output "/tmp/tmp37b9718e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Netcode.Runtime.dll" --output "/tmp/tmp5df587d2.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/wo
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Networking.Transport.dll" --output "/tmp/tmp7b7fa9b5.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/gith
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Netcode.Components.dll" --output "/tmp/tmp4d2ee02e.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Recorder.dll" --output "/tmp/tmp56c92532.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.dll" --output "/tmp/tmp16fb9fb7.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/work
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Internal.dll" --output "/tmp/tmp1ef45c18.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/gi
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Authentication.dll" --output "/tmp/tmp51ba6e70.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/g
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Configuration.dll" --output "/tmp/tmp37550a58.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Device.dll" --output "/tmp/tmp4a5850d0.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/gith
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Networking.dll" --output "/tmp/tmp4bb9e012.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Scheduler.dll" --output "/tmp/tmp5ab75bce.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/g
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.Core.Registration.dll" --output "/tmp/tmp78287269.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Services.RemoteConfig.dll" --output "/tmp/tmp40ae53d1.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/git
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.TextMeshPro.dll" --output "/tmp/tmp7ff47844.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/worksp
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.AppleMacosStub.dll" --output "/tmp/tmp5f78eff6.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/As
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.AppleStub.dll" --output "/tmp/tmp4e6587a3.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/UnityEngine.Purchasing.dll" --output "/tmp/tmp3ccf3294.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/w
