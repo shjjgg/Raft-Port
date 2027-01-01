@@ -1,11 +1,11 @@
-updated_utc: 2027-01-01T11:25:15Z
-runner_host_utc_epoch: 1798802715
+updated_utc: 2027-01-01T11:26:18Z
+runner_host_utc_epoch: 1798802778
 container_id: 5859e96f8f50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-library_size: 2.1G
+library_size: 13G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
