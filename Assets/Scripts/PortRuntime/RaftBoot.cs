@@ -17,7 +17,7 @@ namespace RaftPort
         void Awake()
         {
             DontDestroyOnLoad(gameObject);
-            Application.targetFrameRate = 60;
+            // RaftPort: 帧率由原版 GameManager.targetFrameRate / GraphicsSettingsBox 自行设置，这里不再覆写。
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
             // 强制横屏（P4.2 / P4.3.3）：manifest 锁定 LandscapeLeft，运行时再兜底；

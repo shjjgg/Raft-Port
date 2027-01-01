@@ -291,7 +291,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 			OnWorldReceived = null;
 			OnWorldReceivedLate = null;
 			CurrentRequestJoinAuthSetting = RequestJoinAuthSetting.ALLOW_NONE;
-			SteamFriends.ClearRichPresence();
+			if (SteamManager.Initialized) SteamFriends.ClearRichPresence();
 			AchievementHandler.OnLeaveGame();
 			GameManager.Password = string.Empty;
 			gameManagerStartCalled = false;
@@ -370,7 +370,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		{
 			OnWorldReceivedLate();
 		}
-		if (isHost && CurrentRequestJoinAuthSetting != RequestJoinAuthSetting.ALLOW_NONE && CurrentRequestJoinAuthSetting != RequestJoinAuthSetting.INVITE_ONLY)
+		if (isHost && SteamManager.Initialized && CurrentRequestJoinAuthSetting != RequestJoinAuthSetting.ALLOW_NONE && CurrentRequestJoinAuthSetting != RequestJoinAuthSetting.INVITE_ONLY)
 		{
 			if (GameManager.HasPassword)
 			{
@@ -1057,6 +1057,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 
 	private void SessionRequest(P2PSessionRequest_t data)
 	{
+		if (!SteamManager.Initialized) return;
 		SteamNetworking.AcceptP2PSessionWithUser(data.m_steamIDRemote);
 	}
 
@@ -1339,7 +1340,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 
 	public void CancelTryingToConnect(CSteamID connectingTo)
 	{
-		SteamNetworking.CloseP2PSessionWithUser(connectingTo);
+		if (SteamManager.Initialized) SteamNetworking.CloseP2PSessionWithUser(connectingTo);
 	}
 
 	private void JoinNetwork(GameInfo gameInfo)
@@ -1494,7 +1495,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		{
 			LoadScene(GameSceneName);
 		}
-		m_currentSteamHost = SteamUser.GetSteamID();
+		m_currentSteamHost = SteamManager.Initialized ? SteamUser.GetSteamID() : new CSteamID(SteamManager.OfflineSteamID);
 	}
 
 	private void Platform_RequestWorldAsClient()
@@ -1553,7 +1554,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 		}
 		if (steamID == localSteamID)
 		{
-			networkPlayer.SetSmallSteamProfile(SteamUser.GetSteamID());
+			networkPlayer.SetSmallSteamProfile(SteamManager.Initialized ? SteamUser.GetSteamID() : new CSteamID(SteamManager.OfflineSteamID));
 			return;
 		}
 		PlayFabPlayer playFabPlayerFromNetworkId2 = GetPlayFabPlayerFromNetworkId(steamID);
@@ -2047,6 +2048,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 
 	public void TryToJoinGame(CSteamID hostId, string password)
 	{
+		if (!SteamManager.Initialized) return;
 		if (m_currentSteamHost != hostId)
 		{
 			GameManager.Password = password;
@@ -2059,6 +2061,7 @@ public class Raft_Network : MonoBehaviour, SceneEventInterface, RaftPort.LanTran
 
 	private void SendInitiateResultSteam(CSteamID remoteID, InitiateResult result)
 	{
+		if (!SteamManager.Initialized) return;
 		Message_InitiateConnectionResultSteam message_InitiateConnectionResultSteam = new Message_InitiateConnectionResultSteam(Messages.InitiateResultSteam, result, EncodeConString(currentNetworkId, GameManager.GameMode, GameManager.Crossplay));
 		using FastBufferWriter writer = new FastBufferWriter(256, Allocator.Temp, 10485760);
 		message_InitiateConnectionResultSteam.SerializeFast(writer);

@@ -59,7 +59,7 @@ public class BigPictureInputField : MonoBehaviour, ISubmitHandler, IEventSystemH
 
 	public void OnSubmit(BaseEventData eventData)
 	{
-		if (SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad && SteamUtils.IsSteamInBigPictureMode())
+		if (SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad && SteamManager.Initialized && SteamUtils.IsSteamInBigPictureMode())
 		{
 			open = SteamUtils.ShowGamepadTextInput(EGamepadTextInputMode.k_EGamepadTextInputModeNormal, EGamepadTextInputLineMode.k_EGamepadTextInputLineModeSingleLine, _label, (uint)_inputField.characterLimit, _inputField.text);
 		}

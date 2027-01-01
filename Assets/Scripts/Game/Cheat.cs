@@ -247,7 +247,7 @@ public class Cheat : MonoBehaviour_ID_Network
 		{
 			return false;
 		}
-		return AllowCheatsForUser(SteamUser.GetSteamID());
+		return AllowCheatsForUser(SteamManager.Initialized ? SteamUser.GetSteamID() : new CSteamID(SteamManager.OfflineSteamID));
 	}
 
 	public static bool AllowCheatsForUser(CSteamID cSteamID)

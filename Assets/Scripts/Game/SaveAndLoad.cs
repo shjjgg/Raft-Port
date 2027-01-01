@@ -640,7 +640,7 @@ public class SaveAndLoad : MonoBehaviour, SceneEventInterface
 			SaveWorld();
 		}
 		SaveUser();
-		SteamUserStats.StoreStats();
+		if (SteamManager.Initialized) SteamUserStats.StoreStats();
 		if (!sendRemoteMessage)
 		{
 			return;

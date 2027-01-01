@@ -157,7 +157,7 @@ public static class AchievementHandler
 		}
 		if (storeStats)
 		{
-			storeStats = !SteamUserStats.StoreStats();
+			storeStats = SteamManager.Initialized && !SteamUserStats.StoreStats();
 		}
 	}
 
@@ -207,8 +207,11 @@ public static class AchievementHandler
 		BlockCreator.PlaceBlockCallStackAlways = (Action<Block, Network_Player, bool, int>)Delegate.Remove(BlockCreator.PlaceBlockCallStackAlways, new Action<Block, Network_Player, bool, int>(OnCreateBlock));
 		BlockCreator.RemoveBlockCallStackAlways = (Action<List<Block>, Network_Player>)Delegate.Remove(BlockCreator.RemoveBlockCallStackAlways, new Action<List<Block>, Network_Player>(OnRemoveBlock));
 		OnLeaveGame();
-		SteamUserStats.ResetAllStats(bAchievementsToo: true);
-		SteamUserStats.RequestCurrentStats();
+		if (SteamManager.Initialized)
+		{
+			SteamUserStats.ResetAllStats(bAchievementsToo: true);
+			SteamUserStats.RequestCurrentStats();
+		}
 	}
 
 	public static void AddCapturedAnimal(int count = 1)
@@ -829,7 +832,7 @@ public static class AchievementHandler
 		if (ach != null)
 		{
 			ach.achieved = true;
-			SteamUserStats.SetAchievement(ach.type.ToString());
+			if (SteamManager.Initialized) SteamUserStats.SetAchievement(ach.type.ToString());
 			storeStats = true;
 		}
 	}

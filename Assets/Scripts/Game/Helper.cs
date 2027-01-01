@@ -1174,18 +1174,21 @@ public class Helper
 
 	public static Sprite GetLargeSteamAvatarFromID(CSteamID steamID)
 	{
+		if (!SteamManager.Initialized) return null;
 		int largeFriendAvatar = SteamFriends.GetLargeFriendAvatar(steamID);
 		return GetSteamAvatarFromID(steamID, largeFriendAvatar);
 	}
 
 	public static Sprite GetMediumSteamAvatarFromID(CSteamID steamID)
 	{
+		if (!SteamManager.Initialized) return null;
 		int mediumFriendAvatar = SteamFriends.GetMediumFriendAvatar(steamID);
 		return GetSteamAvatarFromID(steamID, mediumFriendAvatar);
 	}
 
 	public static Sprite GetSmallSteamAvatarFromID(CSteamID steamID)
 	{
+		if (!SteamManager.Initialized) return null;
 		int smallFriendAvatar = SteamFriends.GetSmallFriendAvatar(steamID);
 		return GetSteamAvatarFromID(steamID, smallFriendAvatar);
 	}

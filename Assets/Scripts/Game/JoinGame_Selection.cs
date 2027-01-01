@@ -45,13 +45,14 @@ public class JoinGame_Selection : MonoBehaviour
 	{
 		this.steamID = steamID;
 		this.passwordProtected = passwordProtected;
-		text_GameName.text = SteamFriends.GetFriendPersonaName(steamID);
+		text_GameName.text = SteamManager.Initialized ? SteamFriends.GetFriendPersonaName(steamID) : string.Empty;
 		image_passwordLock.gameObject.SetActive(passwordProtected);
 		StartCoroutine(SetAvatar(image_Avatar, steamID));
 	}
 
 	private IEnumerator SetAvatar(Image target, CSteamID steamid)
 	{
+		if (!SteamManager.Initialized) yield break;
 		int FriendAvatar = SteamFriends.GetMediumFriendAvatar(steamid);
 		while (FriendAvatar == -1)
 		{

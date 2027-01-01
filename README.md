@@ -26,7 +26,7 @@
 - Editor 构建入口：`Assets/Editor/RaftOfflineFullBuilder.cs`
   - 类：`RaftPort.EditorTools.RaftOfflineFullBuilder`
   - 方法：`BuildOfflineFull()`
-- 运行期脚本目录：`Assets/Scripts/PortRuntime/`（`RaftOfflineRuntime.cs`、`TouchControlsOverlay.cs`、`TouchInputState.cs`、`TouchSettingsInjector.cs`、`LanMenuUI.cs`、`LanTransport.cs`、`FmodAndroidInit.cs`、`KernelEngineTuner.cs`、`PortLog.cs` 等）。
+- 运行期脚本目录：`Assets/Scripts/PortRuntime/`（`RaftOfflineRuntime.cs`、`TouchControlsOverlay.cs`、`TouchInputState.cs`、`TouchSettingsInjector.cs`、`LanMenuUI.cs`、`LanTransport.cs`、`FmodAndroidInit.cs`、`PortStreamingAssets.cs`、`PortLog.cs` 等）。
 
 ### 工作流关键阶段
 
@@ -59,7 +59,7 @@ bash -n tools/ci/mirror_unity_log.sh
 - 触屏按钮与“局域网联机”入口**只在进入世界后出现**，主菜单不叠加浮窗与摇杆。
 - 情境动态按钮：抛出钩索后出现加速收钩钮；入水后出现下潜/上浮钮；建造模式出现旋转/对齐/拆除等情境钮；建造手册可打开。
 - 启动画面保留蓝底与原 Logo 序列（Axolot → Redbeet → SpeedTree & FMOD，`Assets/Texture2D/Texture2D.png` 蓝底）。
-- 运行期内存与日志优化（`KernelEngineTuner.cs` 托管堆护栏、`PortLog.cs` 后台异步写日志、`RaftOfflineRuntime.cs` 协程化卸载与 Interactive GC），不修改画质、物理步长与帧率上限。
+- 运行期日志优化（`PortLog.cs` 后台异步写日志）；`PortStreamingAssets.cs` 仅解决 Android 读 APK 内 StreamingAssets（Haptics WAV）的平台差异。
 
 ## 5. 文档索引
 

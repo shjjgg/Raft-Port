@@ -9,6 +9,6 @@ public class Achievement
 	public Achievement(AchievementType type)
 	{
 		this.type = type;
-		SteamUserStats.GetAchievement(type.ToString(), out achieved);
+		if (SteamManager.Initialized) SteamUserStats.GetAchievement(type.ToString(), out achieved);
 	}
 }

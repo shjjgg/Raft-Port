@@ -181,7 +181,7 @@ public class JoinGameBoxConsole : MenuBox
 		{
 			yield return null;
 		}
-		string gameInfoString = SteamFriends.GetFriendRichPresence(session.steamID, Raft_Network.PresenceKeyGameInfo);
+		string gameInfoString = SteamManager.Initialized ? SteamFriends.GetFriendRichPresence(session.steamID, Raft_Network.PresenceKeyGameInfo) : string.Empty;
 		if (gameInfoString == string.Empty)
 		{
 			yield return null;
@@ -234,7 +234,7 @@ public class JoinGameBoxConsole : MenuBox
 
 	private void GetFriendsInMultiplayer()
 	{
-		int friendCount = SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagAll);
+		int friendCount = SteamManager.Initialized ? SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagAll) : 0;
 		for (int i = 0; i < friendCount; i++)
 		{
 			CSteamID friendByIndex = SteamFriends.GetFriendByIndex(i, EFriendFlags.k_EFriendFlagAll);

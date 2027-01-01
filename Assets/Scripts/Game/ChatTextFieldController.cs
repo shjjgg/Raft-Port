@@ -151,7 +151,7 @@ public class ChatTextFieldController : MonoBehaviour
 			Network_Player playerFromID = network.GetPlayerFromID(p_steamID);
 			if (playerFromID != null)
 			{
-				CSteamID cSteamID = ((!playerFromID.IsLocalPlayer) ? new CSteamID(network.GetPlatformSpecificId(p_steamID)) : SteamUser.GetSteamID());
+				CSteamID cSteamID = ((!playerFromID.IsLocalPlayer) ? new CSteamID(network.GetPlatformSpecificId(p_steamID)) : (SteamManager.Initialized ? SteamUser.GetSteamID() : new CSteamID(SteamManager.OfflineSteamID)));
 				if (Cheat.AllowCheatsForUser(cSteamID) && p_message != string.Empty)
 				{
 					currentPrevMessageIndex = 0;

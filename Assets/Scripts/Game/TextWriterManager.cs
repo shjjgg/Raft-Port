@@ -214,7 +214,7 @@ public class TextWriterManager : MonoBehaviour
 			inputField.text = textWriterObj.GetText();
 			inputField.lineType = InputField.LineType.MultiLineSubmit;
 			inputField.ActivateInputField();
-			if (SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad && SteamUtils.IsSteamInBigPictureMode())
+			if (SimpleMonoBehaviourSingleton<CustomInputConfig>.Instance.Gamepad && SteamManager.Initialized && SteamUtils.IsSteamInBigPictureMode())
 			{
 				SteamUtils.ShowGamepadTextInput(EGamepadTextInputMode.k_EGamepadTextInputModeNormal, EGamepadTextInputLineMode.k_EGamepadTextInputLineModeMultipleLines, "Text", 33u, inputField.text);
 			}

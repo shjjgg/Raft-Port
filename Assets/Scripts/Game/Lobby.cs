@@ -314,6 +314,7 @@ public class Lobby : MenuBox
 
 	public void Button_OpenProfile()
 	{
+		if (!SteamManager.Initialized) return;
 		ComponentManager<SoundManager>.Value.PlayUI_Click();
 		Lobby_Selection lobby_Selection = null;
 		SteamFriends.ActivateGameOverlayToUser("steamid", new CSteamID(ulong.Parse((socialTabGroup.SelectedTabButton.tabIndex switch
@@ -358,6 +359,7 @@ public class Lobby : MenuBox
 
 	public void InviteFriend()
 	{
+		if (!SteamManager.Initialized) return;
 		ComponentManager<SoundManager>.Value.PlayUI_Click();
 		Debug.Log($"Invite {selectedFriendMember}");
 		string text = network.CurrentSteamHost.ToString();
@@ -430,7 +432,7 @@ public class Lobby : MenuBox
 		}
 		friendMembers.Clear();
 		friendsScrollRect.content.DetachChildren();
-		int friendCount = SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagAll);
+		int friendCount = SteamManager.Initialized ? SteamFriends.GetFriendCount(EFriendFlags.k_EFriendFlagAll) : 0;
 		for (int j = 0; j < friendCount; j++)
 		{
 			CSteamID friendByIndex = SteamFriends.GetFriendByIndex(j, EFriendFlags.k_EFriendFlagAll);

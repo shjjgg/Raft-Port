@@ -45,7 +45,14 @@ public class HapticAudio
 	{
 		if (filepath != string.Empty)
 		{
-			byte[] array = File.ReadAllBytes(Application.streamingAssetsPath + "/Haptics/" + filepath + ".wav");
+			// RaftPort: Android 上 StreamingAssets 在 APK 内，改走 AssetManager 读取（原版 PC 为 File.ReadAllBytes）。
+			byte[] array = RaftPort.PortStreamingAssets.ReadAllBytes("Haptics/" + filepath + ".wav");
+			if (array == null || array.Length < 44)
+			{
+				samples = new float[0];
+				frequencey = 1f;
+				return;
+			}
 			int num = BitConverter.ToInt32(array, 16);
 			BitConverter.ToUInt16(array, 20);
 			BitConverter.ToUInt16(array, 22);
