@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T09:33:36Z
-runner_host_utc_epoch: 1798796016
+updated_utc: 2027-01-01T09:34:38Z
+runner_host_utc_epoch: 1798796078
 container_id: 3a1b35cbad76
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 1.4G
+library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_scientist/vl_scientist/VL_Scientist2.asset using Guid(b85a73d5747182844937ad93b15550ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e394
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/vl_dettodialogue/VL_DettoDialogue_12_1.asset using Guid(b84b93196de72ca4aa6634c740f6236b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b5e22994e4feda17f92dc7c2ad3a
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_balboa/DialogueData_Balboa_DollNote5.asset using Guid(b85b3b73f41255943a6246f01fbe1578) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e1a41ef62195c
-Start importing Assets/Mesh/Stairwell_Stairs_7.asset using Guid(b8cb884b7dff40f47ad99b540a863989) Importer(-1,00000000000000000000000000000000) Main Object Name 'Stairwell_Stairs' does not match filename 'Stairwell_Stairs_7'
- -> (artifact id: 'b7ef60c58de11c866f1ce27ec6679537') in 0.035293 seconds 
-Start importing Assets/MonoBehaviour/Dropper_Plant_Tree_AcaciaBig.asset using Guid(b81d29c249d783f4baa55dfc1d2888f1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1e3059b8828673b98fedb1eea6c545b1') in 0.001761 seconds 
-Start importing Assets/Resources/iitems/equipment/OxygenBottle.asset using Guid(b85d554f63959cc43809737a9ee00507) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f1c01b32b501e3c08a3d5be3784a61e8') in 0.001086 seconds 
-Start importing Assets/Mesh/TP_ComputerChallenge_Poster_RB.asset using Guid(b87d46fbddbe2dc44bc421e8d005471c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '27256e89c81ab120295578c1d53d5ffa') in 0.001330 seconds 
-Start importing Assets/Mesh/TP_PictureFrame04.asset using Guid(b87e2bf1b1f81b448882de559f6be8b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f9ad8d169e0f9e06316e122e9375003b') in 0.001487 seconds 
-Start importing Assets/Mesh/EngineControls.asset using Guid(b84ff95cbfe713242aa469cd91c028c9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5b3a9a6fc5842f949989f02a3195cd1a') in 0.003193 seconds 
-Start importing Assets/Mesh/TangaroaBushes.asset using Guid(b8afc11c0bf5dca4f8493fe7c4ef7178) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c92d6c52c4b3d77adebf8bb1aa835fda') in 0.029050 seconds 
-Start importing Assets/Mesh/BoardWithPapers.asset using Guid(c8f02648c9c659f46b050a062ff6e8f6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ec6c752877db76e0f0141b968c5913b') in 0.001982 seconds 
-Start importing Assets/Mesh/RT_Duct.asset using Guid(c8528584256863443a8a57d2b354e6f7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a86272d9bd8c2f9ce8f4cf6db6a7e3d3') in 0.002426 seconds 
-Start importing Assets/Sprite/s02_01_w.asset using Guid(c862fc1972447f04cb86934baec06489) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '66a243c243b6976013316e2ec498cfd1') in 0.001502 seconds 
-Start importing Assets/Sprite/Item_Recipe_DrinkRedbeetShot.asset using Guid(c8626e67876246c41b0a1bdf8400cafe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fec54ba5d23385cd499ff496d9892e81') in 0.001041 seconds 
-Start importing Assets/Mesh/TP_SeleneDrawers.asset using Guid(c8c2703fb7066c94ba487041b64eb512) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1663d0e0f8e546dce6add48b23b879fc') in 0.002260 seconds 
-Start importing Assets/Mesh/Block_Wall_Door_Tier3_Long_DoorL.asset using Guid(c823d1700ba0e344590d9158a1bf3f62) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1d8f5e9ca81464ffe4c04eb914b92f6e') in 0.002189 seconds 
-Start importing Assets/Mesh/TangaroaUndergroundWalls_0.asset using Guid(c863505d1fecf114db495e723a8ad2be) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaUndergroundWalls' does not match filename 'TangaroaUndergroundWalls_0'
- -> (artifact id: '4d5561a26b5ec01dc8f9d83e77357817') in 0.021973 seconds 
-Start importing Assets/Mesh/Rock2.asset using Guid(c804e49ba4e9fdd4aab25f12e6bd8d47) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '74a38b3142de202e5514a13422466c34') in 0.002486 seconds 
-Start importing Assets/Mesh/Painting_William.asset using Guid(c825871131d69f74480870bd7c3563bb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '753cb2a1abec784e6f796d9c0c0c98df') in 0.002137 seconds 
-Start importing Assets/Resources/resourceregenerativeso/ResourceRegenerative_Wool.asset using Guid(c88590cc4d16fe642b0d978523cf9ad3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '35b52e8d14bde3b865b2609a5d762fc7') in 0.001630 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/DialogueData_DettoDialogue_23.asset using Guid(c8b5eca01040a344494846a03449a4bc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b26f936f7d3106b1d7adadd130dedb54') in
-Start importing Assets/Mesh/TangaroaUndergroundCeiling_NoLamp_0.asset using Guid(c88636ac05e3da342a98983181c817ce) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaUndergroundCeiling_NoLamp' does not match filename 'TangaroaUndergroundCe
- -> (artifact id: '63ad889a1393a2e82d64e324c20ec71a') in 0.008352 seconds 
-Start importing Assets/Sprite/TabBackground.asset using Guid(c81823d61e8deec4389d73241bf0db42) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cb83f8227242fb78b0aea6f28740e313') in 0.001410 seconds 
-Start importing Assets/Resources/colors/BluePurple_Normal.asset using Guid(c828ed53c7c203644b4d0529ab452161) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '813405d7c76c29b0e6f54ab0119fc710') in 0.001993 seconds 
-Start importing Assets/Mesh/Sign.asset using Guid(c8281e38ae1d719448e730752a1324ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b1939ea65bceff94c25206130fb68de1') in 0.002007 seconds 
-Start importing Assets/Mesh/Deco_Lantern_DPS_Wall.asset using Guid(c8b829b2b91b2a041ba2465288079800) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1befa272475bd3bbd3176d70b91f4ea0') in 0.004446 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_Chair_Basic.asset using Guid(c869501f3686d0d419df331c51269b2e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '992623ff4b9106bcca03e725e7ce9e06') in 0.001304 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofDialogue_9.asset using Guid(c84a15beb82b4344d89f7dce8d5116f0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c024ab4948ea2c6666b4fe19c9b3dd25') in 0.
-Start importing Assets/Mesh/Clock_Hand.asset using Guid(c86a70231fdec16459ec9fdee3952eb8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f66863b71f16438fab919a0ca0af0de') in 0.001831 seconds 
-Start importing Assets/Mesh/BalboaBridge_Shimmer.asset using Guid(c8ba5702dd9bb264e88190b1fbfb04da) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'befdf77d52d2b9ad26495ec0bcd3d51a') in 0.002440 seconds 
-Start importing Assets/Mesh/und_tunnel_CrossT_Pocket.asset using Guid(c8ea7ea2b3c7e784c85e79fe3697d565) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6fce1e9b42ea98104db0db48fcf4f454') in 0.004125 seconds 
-Start importing Assets/Mesh/Scarecrow_Separate.asset using Guid(c83b2b61db68b8945b68fc5b08e42a52) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '63c8469565be188b7e832979123faef9') in 0.003592 seconds 
-Start importing Assets/Mesh/CaravanIntPropsVariant1_2.asset using Guid(c8bbbb699b98f7345b0e016fdfce504e) Importer(-1,00000000000000000000000000000000) Main Object Name 'CaravanIntPropsVariant1' does not match filename 'CaravanIntPropsVariant1_2'
- -> (artifact id: '5525b33f6b81c19788c4991d4efb2e48') in 0.030111 seconds 
-Start importing Assets/Mesh/UT_HutSmall01_col.asset using Guid(c89c232d1270d1642b0b8ab7cf1662d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b0f937f23b8111c9c9cfb72ffa7fbea') in 0.002092 seconds 
-Start importing Assets/Mesh/VP_Folder03.asset using Guid(c82d4505ded14cc4bacd21c014a4d473) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bd1e5c3ebd4a3b6ba0ff092bceb7c11d') in 0.001858 seconds 
-Start importing Assets/Mesh/Tangaroa_Apartment_Glass_6.asset using Guid(c8ad87b532eb02148a59a24df6c33de0) Importer(-1,00000000000000000000000000000000) Main Object Name 'Tangaroa_Apartment_Glass' does not match filename 'Tangaroa_Apartment_Glass_6'
- -> (artifact id: '338f9bc339e25534ee209669ebcbdf63') in 0.002005 seconds 
-Start importing Assets/MonoBehaviour/ItemYield_Pickup_Landmark_RadioPickup.asset using Guid(c83e9659c27078642a514eeb8a9bca99) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da365c543d12176a956dba60f4b01c8e') in 0.001253 seconds 
-Start importing Assets/Sprite/TP_Note04_Bruno4.asset using Guid(c8ae866f9f1c90644a51edfc192fd196) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da38f1f75ef752b81c6329c886e4fc47') in 0.001405 seconds 
-Start importing Assets/Mesh/StorageProps_Medium3.asset using Guid(c84f12f02489cd84692e2a013bc7cb74) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3f87648a0df46943760d6939eaa7cca5') in 0.002238 seconds 
-Start importing Assets/Mesh/VP_Ext_FloorBrokenSmall01.asset using Guid(c88fd2e75ec436c4fa5e644e46521006) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f8b3f661d718d8100e592dc619cc288b') in 0.001481 seconds 
-Start importing Assets/Mesh/Clay2Low.asset using Guid(d830efa5948e0ac4d92be97624d18b44) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9f0b0bc43c569e70ad01e749390cf57f') in 0.001541 seconds 
-Start importing Assets/Resources/previous_remoted_steamusers/SteamUser_Joe.asset using Guid(d8507d65fbcce134d9b7af40646d443f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '82e23197df8ff172bdd9169b41cf57c4') in 0.001272 seconds 
-Start importing Assets/Mesh/Pillars.asset using Guid(d80202f57f3b958469fe3462303d6e5a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'efe37a81d1a95b5ac7550b893d8b45b6') in 0.011401 seconds 
-Start importing Assets/Mesh/UT_MarketCrateSmall02_Mango.asset using Guid(d822bfc34afe06a44bd3be10b6af8a18) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f3eeebc7368aaaafd7874007d234e804') in 0.003714 seconds 
-Start importing Assets/Mesh/RT_RadarScreen.asset using Guid(d8338aa5f424a4d4b8ffdefe65afbd22) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a98156e184871bec6ae140b6db1eb1f2') in 0.002464 seconds 
-Start importing Assets/Mesh/Plane.000.asset using Guid(d8a42e28e7665dc44b15c683768ae540) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e77113ef27eed9f91d39a6975d6d9305') in 0.001619 seconds 
-Start importing Assets/Mesh/RT_PipeDownStraight.asset using Guid(d8c45b9abc9240543b0f1cc3e8dff5b9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '532c59d8e7a861e47f51afa1e0aa96e8') in 0.001589 seconds 
-Start importing Assets/Mesh/TangaroaUndergroundCeiling_LampOff.asset using Guid(d8e460a85b09c5e4b81ca9525db32e55) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2c750b9f0cd2f6fa386cde5d06e6b6b2') in 0.005251 seconds 
-Start importing Assets/Mesh/TP_SeleneComputerChallenge_Button0.asset using Guid(d885aa3dfe0b8a347a60aa81009656a1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '25c7d31e297fbf55d325fb7721f95aa1') in 0.002989 seconds 
-Start importing Assets/Sprite/Item_ScareCrow.asset using Guid(d8e685b9287f81c4db4a5a9f299cc1be) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a7a6557e6574fd6fd1ed4d78f6bc7140') in 0.001121 seconds 
-Start importing Assets/Mesh/Block_Roof_Thatch_XJunction.asset using Guid(d807a9b737003cd4e90c9fffc4e4b316) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dc1f2970249711837fa51059de0db11a') in 0.002185 seconds 
-Start importing Assets/Sprite/OutfitButton_Rouhi03.asset using Guid(d8276762265393943943c0059274ebf4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f32207c61a5131af4b7b201467689d0b') in 0.001484 seconds 
-Start importing Assets/Resources/iitems/materials/Head_HyenaBoss.asset using Guid(d857d5b5d3efa794589d14663c9d3251) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8a74f436155d6bdd0074957113d0d417') in 0.001115 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/vl_olofdialogue/VL_OlofDialogue_5_1.asset using Guid(d8485bea08e99624284ca51b9aa19fb9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e7acd91d1bd5c21c88583b7392f4b4d3
-Start importing Assets/Mesh/Deco_TableSmallRound_wall.asset using Guid(d848ab0ab65a9244d944df78ec489648) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3fbbab1839453d4898848f725110be28') in 0.001944 seconds 
+Assets/Scripts/Game/RGD_CookingSlot.cs(44,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingSlot'
+Assets/Scripts/Game/RGD_CookingTable_Juicer.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Juicer'
+Assets/Scripts/Game/RGD_CookingStand.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingStand'
+Assets/Scripts/Game/RGD_CookingTable_Pot.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Pot'
+Assets/Scripts/Game/RGD_Cookingstand_Smelter_Electric.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cookingstand_Smelter_Electric'
+Assets/Scripts/Game/RGD_Domestic.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic'
+Assets/Scripts/Game/RGD_Cropplot.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cropplot'
+Assets/Scripts/Game/RGD_Domestic_Chicken.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Chicken'
+Assets/Scripts/Game/RGD_Domestic_Resource.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Resource'
+Assets/Scripts/Game/RGD_Door.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Door'
+Assets/Scripts/Game/RGD_Egg.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Egg'
+Assets/Scripts/Game/RGD_Elevator.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Elevator'
+Assets/Scripts/Game/RGD_Extractor.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Extractor'
+Assets/Scripts/Game/RGD_FloatingItem.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_FloatingItem'
+Assets/Scripts/Game/RGD_Fuel.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Fuel'
+Assets/Scripts/Game/RGD_ItemCollector.cs(40,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ItemCollector'
+Assets/Scripts/Game/RGD_ItemInstance.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ItemInstance'
+Assets/Scripts/Game/RGD_Keypad.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Keypad'
+Assets/Scripts/Game/RGD_Landmark.cs(59,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Landmark'
+Assets/Scripts/Game/RGD_LandmarkItem_CarryNetworked.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_CarryNetworked'
+Assets/Scripts/Game/RGD_LandmarkItem.cs(48,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem'
+Assets/Scripts/Game/RGD_LandmarkItem_ChallengePipe.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ChallengePipe'
+Assets/Scripts/Game/RGD_LandmarkItem_CharacterUnlock.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_CharacterUnlock'
+Assets/Scripts/Game/RGD_LandmarkItem_ClawChallenge.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ClawChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_ComputerChallenge.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ComputerChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_Elevator.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_Elevator'
+Assets/Scripts/Game/RGD_LandmarkItem_JusticeScale.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_JusticeScale'
+Assets/Scripts/Game/RGD_LandmarkItem_Keypad.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_Keypad'
+Assets/Scripts/Game/RGD_LandmarkItem_PickupItem.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_PickupItem'
+Assets/Scripts/Game/RGD_LandmarkItem_QuestEvent.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_QuestEvent'
+Assets/Scripts/Game/RGD_LandmarkItem_QuestEvent_OneWay.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_QuestEvent_OneWay'
+Assets/Scripts/Game/RGD_LandmarkItem_SeleneFightChallenge.cs(30,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_SeleneFightChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_SnowmobileShed.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_SnowmobileShed'
+Assets/Scripts/Game/RGD_LandmarkItem_StarChallenge.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_StarChallenge'
+Assets/Scripts/Game/RGD_LandmarkItem_TangaroaCockpitLaunch.cs(54,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_TangaroaCockpitLaunch'
+Assets/Scripts/Game/RGD_LandmarkItem_TradingPost.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_TradingPost'
+Assets/Scripts/Game/RGD_LandmarkItem_VendingMachine.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_VendingMachine'
+Assets/Scripts/Game/RGD_LandmarkSpawner.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkSpawner'
+Assets/Scripts/Game/RGD_Landmark_Raft.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Landmark_Raft'
+Assets/Scripts/Game/RGD_MeshPath.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_MeshPath'
+Assets/Scripts/Game/RGD_MotorWheel.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_MotorWheel'
+Assets/Scripts/Game/RGD_NoteBook.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_NoteBook'
+Assets/Scripts/Game/RGD_PlantationSlot.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_PlantationSlot'
+Assets/Scripts/Game/RGD_PickupItem.cs(82,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_PickupItem'
+Assets/Scripts/Game/RGD_QuestItem.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_QuestItem'
+Assets/Scripts/Game/RGD_RadioPlayer.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RadioPlayer'
+Assets/Scripts/Game/RGD_Reciever.cs(50,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Reciever'
+Assets/Scripts/Game/RGD_RecieverFrequencies.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RecieverFrequencies'
+Assets/Scripts/Game/RGD_Recycler.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Recycler'
+Assets/Scripts/Game/RGD_ResearchTable.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTable'
+Assets/Scripts/Game/RGD_RotationComponent.cs(22,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RotationComponent'
+Assets/Scripts/Game/RGD_ResearchTableWorld.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTableWorld'
+Assets/Scripts/Game/RGD_Sail.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sail'
+Assets/Scripts/Game/RGD_Scarecrow.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Scarecrow'
+Assets/Scripts/Game/RGD_Settings_Character.cs(113,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Settings_Character'
+Assets/Scripts/Game/RGD_Shark_State_BiteRaft.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Shark_State_BiteRaft'
+Assets/Scripts/Game/RGD_Slot.cs(56,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Slot'
+Assets/Scripts/Game/RGD_SnowmobileSeat.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_SnowmobileSeat'
+Assets/Scripts/Game/RGD_Sprinkler.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sprinkler'
+Assets/Scripts/Game/RGD_StateMachine.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_StateMac
