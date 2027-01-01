@@ -371,60 +371,6 @@ jobs:
         [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
         python3 tools/ci/make_render_pack.py --obb "$OBB" --out dist/render/RaftRenderPack.zip --workers 4
         ls -lh dist/render
-    - name: Assemble single full APK from code APK + OBB (render-pack mode)
-      if: success() && inputs.build_mode == 'render-pack'
-      shell: bash
-      env:
-        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-        K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        K_PASS: ${{ secrets.ANDROID_KEY_ALIAS_PASS }}
-        EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
-      run: |
-        set -e
-        OBB=$(ls dist/split/main.*.obb | head -1)
-        [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
-        PACK="dist/render/RaftRenderPack.zip"
-        [ -f "$PACK" ] || PACK="$OBB"
-        echo "Assembling render-pack full APK using $PACK"
-        python3 tools/ci/assemble_full_apk.py --code-apk dist/split/RaftCode.apk --obb "$PACK" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
-        ls -lh dist/full
-    - name: Download render pack OBB & assemble full APK from code-only APK (code mode)
-      if: success() && inputs.build_mode == 'code'
-      shell: bash
-      env:
-        GH_TOKEN: ${{ github.token }}
-        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-        K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        K_PASS: ${{ secrets.ANDROID_KEY_ALIAS_PASS }}
-        EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
-      run: |
-        set -e
-        rm -rf /tmp/render_pack && mkdir -p /tmp/render_pack
-        PACK=""
-        if gh release download offline-split-apk -R "${{ github.repository }}" -p 'RaftRenderPack.zip' -D /tmp/render_pack --clobber >/dev/null 2>&1; then
-          gh release download offline-split-apk -R "${{ github.repository }}" -p 'RENDER_PACK_SHA256.txt' -D /tmp/render_pack --clobber >/dev/null 2>&1 || true
-          if [ -f /tmp/render_pack/RENDER_PACK_SHA256.txt ]; then
-            (cd /tmp/render_pack && sha256sum -c RENDER_PACK_SHA256.txt)
-          fi
-          PACK=/tmp/render_pack/RaftRenderPack.zip
-          echo "Using compressed reusable render pack: $PACK ($(stat -c%s "$PACK") bytes)"
-        else
-          echo "RaftRenderPack.zip not found in release; falling back to OBB"
-          gh release download offline-split-apk -R "${{ github.repository }}" -p 'main.*.obb' -D /tmp/render_pack --clobber
-          gh release download offline-split-apk -R "${{ github.repository }}" -p OBB_SHA256.txt -D /tmp/render_pack --clobber >/dev/null 2>&1 || true
-          if [ -f /tmp/render_pack/OBB_SHA256.txt ]; then
-            (cd /tmp/render_pack && sha256sum -c OBB_SHA256.txt)
-          fi
-          PACK=$(ls /tmp/render_pack/main.*.obb | head -1)
-          echo "Using render pack OBB: $PACK ($(stat -c%s "$PACK") bytes)"
-        fi
-        [ -n "$PACK" ] && [ -f "$PACK" ] || { echo "render pack missing"; exit 1; }
-        CODE_APK="build/AndroidCode/RaftCodeOnly.apk"
-        [ -f "$CODE_APK" ] || CODE_APK=$(ls -S build/**/*.apk 2>/dev/null | head -1)
-        [ -f "$CODE_APK" ] || { echo "code-only APK missing"; exit 1; }
-        echo "Using code-only APK: $CODE_APK ($(stat -c%s "$CODE_APK") bytes)"
-        python3 tools/ci/assemble_full_apk.py --code-apk "$CODE_APK" --obb "$PACK" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
-        ls -lh dist/full
     - name: Upload code APK and OBB to Release offline-split-apk (skip unchanged OBB upload)
       if: success() && (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split')
       continue-on-error: true
@@ -476,12 +422,29 @@ jobs:
           fi
         fi
         cd - >/dev/null
+    - name: Upload code-only APK to Release offline-split-apk (code mode)
+      if: success() && inputs.build_mode == 'code'
+      continue-on-error: true
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        APK="build/AndroidCode/RaftCodeOnly.apk"
+        [ -f "$APK" ] || { echo "code-only APK missing"; exit 1; }
+        gh release view offline-split-apk -R "${{ github.repository }}" >/dev/null 2>&1 || \
+          gh release create offline-split-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}" \
+            --title "Raft Split APK + OBB (in-app OBB picker, pinned signature)" --notes "Raft split build"
+        cp "$APK" /tmp/RaftCode.apk
+        (cd /tmp && sha256sum RaftCode.apk > RAFT_CODE_SHA256.txt)
+        gh release upload offline-split-apk -R "${{ github.repository }}" --clobber /tmp/RaftCode.apk /tmp/RAFT_CODE_SHA256.txt
+        echo "Uploaded code-only APK as RaftCode.apk ($(stat -c%s /tmp/RaftCode.apk) bytes)"
     - name: Clean temporary signing secrets from workspace
       if: always()
       run: rm -rf _ci_keys || true
 
     - name: Upload APK to Release offline-shaderfix-apk (always when APK exists)
-      if: always() && (inputs.build_mode == 'single' || inputs.build_mode == 'render-pack' || inputs.build_mode == 'code')
+      if: always() && inputs.build_mode == 'single'
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
@@ -512,15 +475,13 @@ jobs:
           (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
           gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
         fi
-    - name: Upload Evidence & APK artifact
-      if: always() && inputs.build_mode != 'split'
+    - name: Upload Evidence & APK artifact (single/split)
+      if: always() && (inputs.build_mode == 'single' || inputs.build_mode == 'split')
       uses: actions/upload-artifact@v4
       with:
         name: raft-offline-shaderfix-apk
         compression-level: 0
         path: |
-          dist/full/RaftOfflineFull.apk
-          dist/full/SHA256SUMS.txt
           build/**/*.apk
           Evidence/**
         if-no-files-found: warn
@@ -650,5 +611,126 @@ jobs:
         path: |
           Evidence/**
           Library/Bee/backend_*.*
+        if-no-files-found: warn
+        retention-days: 7
+
+  assemble-publish:
+    name: Assemble full APK & publish (no Unity)
+    needs: build-offline-full
+    if: needs.build-offline-full.result == 'success' && (inputs.build_mode == 'render-pack' || inputs.build_mode == 'code')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 1
+        lfs: false
+    - name: Free disk space fast
+      shell: bash
+      run: |
+        set -e
+        df -h .
+        AVAIL_GB=$(df --output=avail -BG . | tail -1 | tr -dc '0-9')
+        echo "Available disk: ${AVAIL_GB}G"
+        if [ "${AVAIL_GB:-0}" -lt 20 ]; then
+          sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
+          df -h .
+        else
+          echo "Disk already sufficient; skip destructive cleanup"
+        fi
+    - name: Materialize fixed Android release keystore (never random debug key)
+      shell: bash
+      env:
+        KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        K_PASS: ${{ secrets.ANDROID_KEY_ALIAS_PASS }}
+      run: |
+        set -e
+        mkdir -p _ci_keys
+        printf '%s' "$KS_B64" | base64 -d > _ci_keys/raft.keystore
+        keytool -list -keystore _ci_keys/raft.keystore -storepass "$KS_PASS" -alias "$K_ALIAS" | head -8
+        python3 - <<'PYKEY'
+        import json, os
+        obj = {
+            "keystorePath": "_ci_keys/raft.keystore",
+            "storePass": os.environ["KS_PASS"],
+            "alias": os.environ["K_ALIAS"],
+            "keyPass": os.environ["K_PASS"],
+        }
+        open("_ci_keys/sign.json", "w").write(json.dumps(obj))
+        print("sign.json written bytes=", os.path.getsize("_ci_keys/sign.json"))
+        PYKEY
+    - name: Download code APK & render pack from Release offline-split-apk
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        rm -rf /tmp/assemble_inputs && mkdir -p /tmp/assemble_inputs
+        gh release download offline-split-apk -R "${{ github.repository }}" \
+          -p 'RaftCode.apk' -p 'RAFT_CODE_SHA256.txt' -p 'RaftRenderPack.zip' -p 'RENDER_PACK_SHA256.txt' \
+          -D /tmp/assemble_inputs --clobber
+        ls -lh /tmp/assemble_inputs
+        cd /tmp/assemble_inputs
+        if [ -f RENDER_PACK_SHA256.txt ]; then sha256sum -c RENDER_PACK_SHA256.txt; fi
+        if [ -f RAFT_CODE_SHA256.txt ]; then sha256sum -c RAFT_CODE_SHA256.txt; fi
+        [ -s RaftCode.apk ] && [ -s RaftRenderPack.zip ]
+    - name: Assemble full APK from code APK + render pack
+      shell: bash
+      env:
+        EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
+      run: |
+        set -e
+        python3 tools/ci/assemble_full_apk.py \
+          --code-apk /tmp/assemble_inputs/RaftCode.apk \
+          --obb /tmp/assemble_inputs/RaftRenderPack.zip \
+          --ks _ci_keys/raft.keystore \
+          --expect-fp "$EXPECT_FP" \
+          --out-dir dist/full
+        ls -lh dist/full
+    - name: Clean temporary signing secrets from workspace
+      if: always()
+      run: rm -rf _ci_keys || true
+    - name: Upload APK to Release offline-shaderfix-apk
+      if: always() && hashFiles('dist/full/RaftOfflineFull.apk') != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        APK="dist/full/RaftOfflineFull.apk"
+        [ -f "$APK" ] || { echo "no assembled APK found"; exit 1; }
+        SIZE=$(stat -c%s "$APK")
+        echo "Assembled APK: $APK ($SIZE bytes)"
+        mkdir -p /tmp/apkparts
+        if [ "$SIZE" -lt 1800000000 ]; then
+          cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+          (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+          gh release view offline-shaderfix-apk -R "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create offline-shaderfix-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}" \
+              --title "Raft Offline Full APK (all assets embedded)" --notes "Single offline APK."
+          gh api repos/${{ github.repository }}/releases/tags/offline-shaderfix-apk --jq '.assets[].id' | while read AID; do
+            ANAME=$(gh api repos/${{ github.repository }}/releases/assets/$AID --jq '.name')
+            case "$ANAME" in RaftOfflineFull.apk.part_*) gh api -X DELETE repos/${{ github.repository }}/releases/assets/$AID >/dev/null || true;; esac
+          done
+          gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/SHA256SUMS.txt
+        else
+          cp "$APK" /tmp/apkparts/RaftOfflineFull.apk
+          split -b 1800M -d /tmp/apkparts/RaftOfflineFull.apk /tmp/apkparts/RaftOfflineFull.apk.part_
+          (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
+          gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
+        fi
+    - name: Upload Evidence & final APK artifact
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: raft-offline-shaderfix-apk
+        compression-level: 0
+        path: |
+          dist/full/RaftOfflineFull.apk
+          dist/full/SHA256SUMS.txt
+          Evidence/**
         if-no-files-found: warn
         retention-days: 7
