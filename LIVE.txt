@@ -1,6 +1,6 @@
-updated_utc: 2027-01-01T06:51:26Z
-runner_host_utc_epoch: 1798786286
-container_id: 
+updated_utc: 2027-01-01T06:52:27Z
+runner_host_utc_epoch: 1798786347
+container_id: 9fe6f28f9561
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
@@ -9,4 +9,63 @@ library_size: 213M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+[Licensing::Client] Successfully activated ULF license
+[Licensing::Module] Serial number assigned to (masked): "F4-UH72-DTGP-HVVW-Q2R9-XXXX"
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "F4-UH72-DTGP-HVVW-Q2R9-XXXX"
+Pro License: NO
+Desktop is 1280 x 1024 @ 60 Hz
+Initialize udev device monitor.
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Server::Start -- Port 38961 was selected
 
+COMMAND LINE ARGUMENTS:
+/opt/unity/Editor/Unity
+-batchmode
+-logFile
+/dev/stdout
+-quit
+-serial
+(hidden)
+-username
+2167720021@qq.com
+-password
+(hidden)
+-projectPath
+/BlankProject
+Successfully changed project path to: /BlankProject
+/BlankProject
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [140558590874496] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1571630715 [EditorId] 1571630715 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined multi-casting on [225.0.
+
+Player connection [140558590874496] Host "[IP] 172.17.0.2 [Port] 55496 [Flags] 2 [Guid] 1571630715 [EditorId] 1571630715 [Version] 1048832 [Id] LinuxEditor(16,172.17.0.2) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" joined alternative multi-castin
+
+[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
