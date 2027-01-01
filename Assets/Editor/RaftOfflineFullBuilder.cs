@@ -321,6 +321,10 @@ namespace RaftPort.EditorTools
             }
             var so = new SerializedObject(all[0]);
 
+            PlayerSettings.SplashScreen.show = true;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+            var showProp = so.FindProperty("m_ShowUnitySplashScreen");
+            if (showProp != null) showProp.intValue = 1;
             var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
             if (bgColor != null) bgColor.colorValue = new Color(13f / 255f, 66f / 255f, 86f / 255f, 1f);
 

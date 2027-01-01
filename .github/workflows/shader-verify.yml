@@ -104,6 +104,7 @@ jobs:
         done
         rm -rf _ci_cache
     - name: Build-free Shader Verify in Unity (GameCI unity-builder v4)
+      continue-on-error: true
       timeout-minutes: 35
       uses: game-ci/unity-builder@v4
       env:
@@ -123,3 +124,4 @@ jobs:
       if: always()
       run: |
         cat Evidence/shader_verify.json 2>/dev/null || echo "missing shader_verify.json"
+        python3 tools/ci/check_shader_verify.py
