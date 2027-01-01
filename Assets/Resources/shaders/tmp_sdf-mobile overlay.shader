@@ -227,8 +227,8 @@ v2f vert(appdata v) {
     r1.xy = float2((abs(r1.x) * cb0[28].y), (abs(r1.y) * cb0[28].z));
     r1.xy = float2((r2.w / r1.x), (r2.w / r1.y));
     r0.w = ((r1.x * r1.x) + (r1.y * r1.y));
-    r1.xy = float2((cb0[27].x * 0.0 + r1.x), (cb0[27].y * 0.0 + r1.y));
-    o.f_TEXCOORD2.zw = float2((0.0 / r1.x), (0.0 / r1.x));
+    r1.xy = float2((cb0[27].x * 0.25 + r1.x), (cb0[27].y * 0.25 + r1.y));
+    o.f_TEXCOORD2.zw = float2((0.25 / r1.x), (0.25 / r1.y));
     r0.w = rsqrt(r0.w);
     r1.x = (abs(v.a4.y) * cb0[28].x);
     r0.w = (r0.w * r1.x);
@@ -249,13 +249,13 @@ v2f vert(appdata v) {
     r0.w = min(r0.w, 1.0);
     r0.w = sqrt(r0.w);
     o.f_COLOR1.xyzw = float4((r0.w * r4.x + r3.x), (r0.w * r4.y + r3.y), (r0.w * r4.z + r3.z), (r0.w * r4.w + r3.w));
-    r2.xyzw = float4(max(cb0[26].x, 0.0), max(cb0[26].y, 0.0), max(cb0[26].z, 0.0), max(cb0[26].w, 0.0));
-    r2.xyzw = float4(min(r2.x, 0.0), min(r2.y, 0.0), min(r2.z, 0.0), min(r2.w, 0.0));
-    r1.yz = float2((r0.x + -(r2.x)), (r0.x + -(r2.x)));
-    r0.xy = float2((r0.x * 0.0 + -(r2.x)), (r0.y * 0.0 + -(r2.y)));
+    r2.xyzw = float4(max(cb0[26].x, -20000000000.0), max(cb0[26].y, -20000000000.0), max(cb0[26].z, -20000000000.0), max(cb0[26].w, -20000000000.0));
+    r2.xyzw = float4(min(r2.x, 20000000000.0), min(r2.y, 20000000000.0), min(r2.z, 20000000000.0), min(r2.w, 20000000000.0));
+    r1.yz = float2((r0.x + -(r2.x)), (r0.y + -(r2.y)));
+    r0.xy = float2((r0.x * 2.0 + -(r2.x)), (r0.y * 2.0 + -(r2.y)));
     o.f_TEXCOORD2.xy = float2((-(r2.z) + r0.x), (-(r2.w) + r0.y));
     r0.xy = float2((-(r2.x) + r2.z), (-(r2.y) + r2.w));
-    o.f_TEXCOORD0.zw = float2((r1.y / r0.x), (r1.y / r0.x));
+    o.f_TEXCOORD0.zw = float2((r1.y / r0.x), (r1.z / r0.y));
     o.f_TEXCOORD0.xy = float2(v.a3.x, v.a3.y);
     r0.x = asfloat((((0.0) >= (v.a4.y)) ? 0xFFFFFFFFu : 0u));
     r0.x = asfloat((asuint(r0.x) & asuint(1.0)));
@@ -267,7 +267,7 @@ v2f vert(appdata v) {
     r1.w = (r0.x * r1.x + -0.5);
     o.f_TEXCOORD1.y = (-(r0.z) * r1.x + r1.w);
     o.f_TEXCOORD1.z = (r0.z * r1.x + r1.w);
-    o.f_TEXCOORD1.xw = float2(r1.x, r1.x);
+    o.f_TEXCOORD1.xw = float2(r1.x, r1.w);
     return o;
 }
 

@@ -385,13 +385,13 @@ v2f vert(appdata v) {
     r1.xyzw = float4((cb2[17].x * r0.x + r1.x), (cb2[17].y * r0.x + r1.y), (cb2[17].z * r0.x + r1.z), (cb2[17].w * r0.x + r1.w));
     r1.xyzw = float4((cb2[19].x * r0.z + r1.x), (cb2[19].y * r0.z + r1.y), (cb2[19].z * r0.z + r1.z), (cb2[19].w * r0.z + r1.w));
     o.f_SV_Position.xyzw = float4((cb2[20].x * r0.w + r1.x), (cb2[20].y * r0.w + r1.y), (cb2[20].z * r0.w + r1.z), (cb2[20].w * r0.w + r1.w));
-    o.f_TEXCOORD1.zw = float2((v.a1.x * cb0[3].x + cb0[3].z), (v.a1.x * cb0[3].x + cb0[3].z));
+    o.f_TEXCOORD1.zw = float2((v.a1.x * cb0[3].x + cb0[3].z), (v.a1.y * cb0[3].y + cb0[3].w));
     o.f_TEXCOORD1.xy = float2(v.a1.x, v.a1.y);
     r0.x = asfloat((((cb0[2].y) < (0.0)) ? 0xFFFFFFFFu : 0u));
     r0.y = (-(v.a1.y) + 1.0);
     r0.y = ((asuint(r0.x) != 0u) ? r0.y : v.a1.y);
     r0.x = v.a1.x;
-    o.f_TEXCOORD3.zw = float2((r0.x * cb0[3].x + cb0[3].z), (r0.x * cb0[3].x + cb0[3].z));
+    o.f_TEXCOORD3.zw = float2((r0.x * cb0[3].x + cb0[3].z), (r0.y * cb0[3].y + cb0[3].w));
     o.f_TEXCOORD3.xy = float2(r0.x, r0.y);
     return o;
 }

@@ -181,7 +181,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = (cb1[7].x * r0.x + cb1[7].y);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.x = (r0.x * cb1[5].z + -(cb1[5].y));
     r0.x = (r0.x * cb0[5].x);
     r0.x = (r0.x * -(r0.x));
@@ -292,7 +292,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD0.x, i.f_TEXCOORD0.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = (cb1[7].x * r0.x + cb1[7].y);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.y = (r0.x * cb1[5].z + -(cb1[5].y));
     r0.x = asfloat((((r0.x) < (0.9998999834060669)) ? 0xFFFFFFFFu : 0u));
     r0.x = asfloat((asuint(r0.x) & asuint(1.0)));

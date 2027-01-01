@@ -110,7 +110,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = (cb1[7].z * r0.x + cb1[7].w);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.y = (r0.x + -(cb0[4].x));
     r0.x = max(r0.x, 9.999999747378752e-06);
     r0.y = (r0.y * cb0[4].y);
@@ -214,30 +214,30 @@ float4 frag(v2f i) : SV_Target {
     cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[5] = float4(0.0, _TaaParams.x, _TaaParams.y, _TaaParams.z);
-    r0.xy = float2((cb0[2].y * 0.0), (cb0[2].y * 0.0));
+    r0.xy = float2((cb0[2].y * -0.0), (cb0[2].y * -1.0));
     r1.xy = float2((i.f_TEXCOORD1.x + -(cb0[5].y)), (i.f_TEXCOORD1.y + -(cb0[5].z)));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r1.x, r1.y));
-    r0.w = _smp.y;
-    r1.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y));
+    r0.w = _smp.x;
+    r1.xyzw = float4((-(cb0[2].x) * 1.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 1.0 + i.f_TEXCOORD1.y));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r1.x, r1.y));
     r1.x = _smp.x;
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r1.z, r1.w));
-    r0.z = _smp.y;
+    r0.z = _smp.x;
     r1.y = asfloat((((r1.x) < (r0.w)) ? 0xFFFFFFFFu : 0u));
     r2.z = ((asuint(r1.y) != 0u) ? r1.x : r0.w);
     r1.x = max(r0.w, r1.x);
     r1.x = max(r0.z, r1.x);
     r1.z = asfloat((((r0.z) < (r2.z)) ? 0xFFFFFFFFu : 0u));
-    r3.xy = float2((cb0[2].x * 0.0), (cb0[2].y * 0.0));
-    r3.zw = float2(-(r3.x), -(r3.x));
+    r3.xy = float2((cb0[2].x * 1.0), (cb0[2].y * 0.0));
+    r3.zw = float2(-(r3.x), -(r3.y));
     r2.xy = float2(asfloat((asuint(r1.y) & asuint(r3.z))), asfloat((asuint(r1.y) & asuint(r3.w))));
     r0.xyz = float3(((asuint(r1.z) != 0u) ? r0.x : r2.x), ((asuint(r1.z) != 0u) ? r0.y : r2.y), ((asuint(r1.z) != 0u) ? r0.z : r2.z));
-    r2.xy = float2((cb0[2].y * 0.0), (cb0[2].y * 0.0));
-    r4.xyzw = float4((cb0[2].y * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y), (cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
+    r2.xy = float2((cb0[2].y * 0.0), (cb0[2].y * 1.0));
+    r4.xyzw = float4((cb0[2].y * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 1.0 + i.f_TEXCOORD1.y), (cb0[2].x * 1.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r4.x, r4.y));
-    r2.z = _smp.y;
+    r2.z = _smp.x;
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r4.z, r4.w));
-    r1.y = _smp.y;
+    r1.y = _smp.x;
     r1.z = asfloat((((r2.z) < (r0.z)) ? 0xFFFFFFFFu : 0u));
     r1.x = max(r1.x, r2.z);
     r1.x = max(r1.y, r1.x);
@@ -348,7 +348,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[2] = float4(_MainTex_TexelSize.x, _MainTex_TexelSize.y, _MainTex_TexelSize.z, _MainTex_TexelSize.w);
     cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[4] = float4(0.0, 0.0, _MaxCoC, 0.0);
-    r0.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y));
+    r0.xyzw = float4((-(cb0[2].x) * 0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y), (-(cb0[2].x) * -0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.z, r0.w));
     r1.xyz = float3(_smp.x, _smp.y, _smp.z);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));
@@ -356,9 +356,9 @@ float4 frag(v2f i) : SV_Target {
     r0.w = max(r1.z, r1.y);
     r0.w = max(r0.w, r1.x);
     r0.w = (r0.w + 1.0);
-    r2.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.w), (-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.w));
+    r2.xyzw = float4((-(cb0[2].x) * 0.5 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.w), (-(cb0[2].x) * -0.5 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.w));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r2.z, r2.w));
-    r1.w = _smp.y;
+    r1.w = _smp.x;
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r2.x, r2.y));
     r2.x = _smp.x;
     r2.x = (r2.x * 2.0 + -1.0);
@@ -371,19 +371,19 @@ float4 frag(v2f i) : SV_Target {
     r2.y = (abs(r2.x) / r2.y);
     r0.xyz = float3((r0.x * r2.y + r1.x), (r0.y * r2.y + r1.y), (r0.z * r2.y + r1.z));
     r0.w = (r0.w + r2.y);
-    r3.xyzw = float4((cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y), (cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
+    r3.xyzw = float4((cb0[2].x * -0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y), (cb0[2].x * 0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r3.x, r3.y));
     r1.xyz = float3(_smp.x, _smp.y, _smp.z);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r3.z, r3.w));
-    r2.yzw = float3(_smp.w, _smp.x, _smp.y);
+    r2.yzw = float3(_smp.x, _smp.y, _smp.z);
     r3.x = max(r1.z, r1.y);
     r3.x = max(r1.x, r3.x);
     r3.x = (r3.x + 1.0);
-    r4.xyzw = float4((cb0[2].x * 0.0 + i.f_TEXCOORD1.z), (cb0[2].y * 0.0 + i.f_TEXCOORD1.w), (cb0[2].x * 0.0 + i.f_TEXCOORD1.z), (cb0[2].y * 0.0 + i.f_TEXCOORD1.w));
+    r4.xyzw = float4((cb0[2].x * -0.5 + i.f_TEXCOORD1.z), (cb0[2].y * 0.5 + i.f_TEXCOORD1.w), (cb0[2].x * 0.5 + i.f_TEXCOORD1.z), (cb0[2].y * 0.5 + i.f_TEXCOORD1.w));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r4.x, r4.y));
-    r3.y = _smp.y;
+    r3.y = _smp.x;
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r4.z, r4.w));
-    r3.z = _smp.y;
+    r3.z = _smp.x;
     r3.z = (r3.z * 2.0 + -1.0);
     r3.y = (r3.y * 2.0 + -1.0);
     r3.x = (abs(r3.y) / r3.x);
@@ -406,7 +406,7 @@ float4 frag(v2f i) : SV_Target {
     r0.w = ((asuint(r1.y) != 0u) ? r0.w : r1.x);
     r0.w = (r0.w * cb0[4].z);
     r1.x = (cb0[2].y + cb0[2].y);
-    r1.x = (0.0 / r1.x);
+    r1.x = (1.0 / r1.x);
     r1.x = saturate((abs(r0.w) * r1.x));
     o0.w = r0.w;
     r0.w = (r1.x * -2.0 + 3.0);
@@ -518,7 +518,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(2.2420775429197073e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -659,7 +659,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(3.0828566215145976e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -800,7 +800,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(6.025583396596713e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -941,7 +941,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(9.949219096706201e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -1063,20 +1063,20 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_MainTex_TexelSize.x, _MainTex_TexelSize.y, _MainTex_TexelSize.z, _MainTex_TexelSize.w);
-    r0.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y));
+    r0.xyzw = float4((-(cb0[2].x) * 0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y), (-(cb0[2].x) * -0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.z, r0.w));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyzw = float4((r0.x + r1.x), (r0.y + r1.y), (r0.z + r1.z), (r0.w + r1.w));
-    r1.xyzw = float4((cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y), (cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
+    r1.xyzw = float4((cb0[2].x * -0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y), (cb0[2].x * 0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.z, r1.w));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyzw = float4((r0.x + r2.x), (r0.y + r2.y), (r0.z + r2.z), (r0.w + r2.w));
     r0.xyzw = float4((r1.x + r0.x), (r1.y + r0.y), (r1.z + r0.z), (r1.w + r0.w));
-    o0.xyzw = float4((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0), (r0.w * 0.0));
+    o0.xyzw = float4((r0.x * 0.25), (r0.y * 0.25), (r0.z * 0.25), (r0.w * 0.25));
     return o0;
 }
 
@@ -1184,7 +1184,7 @@ float4 frag(v2f i) : SV_Target {
     _smp = _CameraDepthTexture.Sample(sampler__CameraDepthTexture, float2(i.f_TEXCOORD1.x, i.f_TEXCOORD1.y));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.x = (cb1[7].z * r0.x + cb1[7].w);
-    r0.x = (0.0 / r0.x);
+    r0.x = (1.0 / r0.x);
     r0.y = (r0.x + -(cb0[4].x));
     r0.x = max(r0.x, 9.999999747378752e-06);
     r0.y = (r0.y * cb0[4].y);
@@ -1289,11 +1289,11 @@ float4 frag(v2f i) : SV_Target {
     cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[4] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[5] = float4(0.0, _TaaParams.x, _TaaParams.y, _TaaParams.z);
-    r0.xy = float2((cb0[2].y * 0.0), (cb0[2].y * 0.0));
+    r0.xy = float2((cb0[2].y * -0.0), (cb0[2].y * -1.0));
     r1.xy = float2((i.f_TEXCOORD1.x + -(cb0[5].y)), (i.f_TEXCOORD1.y + -(cb0[5].z)));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r1.x, r1.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
-    r2.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y));
+    r2.xyzw = float4((-(cb0[2].x) * 1.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 1.0 + i.f_TEXCOORD1.y));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r2.x, r2.y));
     r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r2.z, r2.w));
@@ -1304,12 +1304,12 @@ float4 frag(v2f i) : SV_Target {
     r1.y = max(r2.x, r1.y);
     r1.z = asfloat((((r2.x) < (r4.z)) ? 0xFFFFFFFFu : 0u));
     r0.z = r2.x;
-    r2.xy = float2((cb0[2].x * 0.0), (cb0[2].y * 0.0));
-    r2.zw = float2(-(r2.x), -(r2.x));
+    r2.xy = float2((cb0[2].x * 1.0), (cb0[2].y * 0.0));
+    r2.zw = float2(-(r2.x), -(r2.y));
     r4.xy = float2(asfloat((asuint(r0.w) & asuint(r2.z))), asfloat((asuint(r0.w) & asuint(r2.w))));
     r0.xyz = float3(((asuint(r1.z) != 0u) ? r0.x : r4.x), ((asuint(r1.z) != 0u) ? r0.y : r4.y), ((asuint(r1.z) != 0u) ? r0.z : r4.z));
-    r3.xy = float2((cb0[2].y * 0.0), (cb0[2].y * 0.0));
-    r4.xyzw = float4((cb0[2].y * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y), (cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
+    r3.xy = float2((cb0[2].y * 0.0), (cb0[2].y * 1.0));
+    r4.xyzw = float4((cb0[2].y * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 1.0 + i.f_TEXCOORD1.y), (cb0[2].x * 1.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r4.x, r4.y));
     r5.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r4.z, r4.w));
@@ -1427,7 +1427,7 @@ float4 frag(v2f i) : SV_Target {
     cb0[2] = float4(_MainTex_TexelSize.x, _MainTex_TexelSize.y, _MainTex_TexelSize.z, _MainTex_TexelSize.w);
     cb0[3] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[4] = float4(0.0, 0.0, _MaxCoC, 0.0);
-    r0.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y));
+    r0.xyzw = float4((-(cb0[2].x) * 0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y), (-(cb0[2].x) * -0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.z, r0.w));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));
@@ -1435,7 +1435,7 @@ float4 frag(v2f i) : SV_Target {
     r0.w = max(r1.z, r1.y);
     r0.w = max(r0.w, r1.x);
     r0.w = (r0.w + 1.0);
-    r2.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.w), (-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.w));
+    r2.xyzw = float4((-(cb0[2].x) * 0.5 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.w), (-(cb0[2].x) * -0.5 + i.f_TEXCOORD1.z), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.w));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r2.z, r2.w));
     r3.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r2.x, r2.y));
@@ -1450,7 +1450,7 @@ float4 frag(v2f i) : SV_Target {
     r2.y = (abs(r1.w) / r2.y);
     r0.xyz = float3((r0.x * r2.y + r1.x), (r0.y * r2.y + r1.y), (r0.z * r2.y + r1.z));
     r0.w = (r0.w + r2.y);
-    r3.xyzw = float4((cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y), (cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
+    r3.xyzw = float4((cb0[2].x * -0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y), (cb0[2].x * 0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r3.x, r3.y));
     r4.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r3.z, r3.w));
@@ -1458,7 +1458,7 @@ float4 frag(v2f i) : SV_Target {
     r1.x = max(r4.z, r4.y);
     r1.x = max(r1.x, r4.x);
     r1.x = (r1.x + 1.0);
-    r5.xyzw = float4((cb0[2].x * 0.0 + i.f_TEXCOORD1.z), (cb0[2].y * 0.0 + i.f_TEXCOORD1.w), (cb0[2].x * 0.0 + i.f_TEXCOORD1.z), (cb0[2].y * 0.0 + i.f_TEXCOORD1.w));
+    r5.xyzw = float4((cb0[2].x * -0.5 + i.f_TEXCOORD1.z), (cb0[2].y * 0.5 + i.f_TEXCOORD1.w), (cb0[2].x * 0.5 + i.f_TEXCOORD1.z), (cb0[2].y * 0.5 + i.f_TEXCOORD1.w));
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r5.x, r5.y));
     r6.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _CoCTex.Sample(sampler__CoCTex, float2(r5.z, r5.w));
@@ -1485,7 +1485,7 @@ float4 frag(v2f i) : SV_Target {
     r0.w = ((asuint(r1.y) != 0u) ? r0.w : r1.x);
     r0.w = (r0.w * cb0[4].z);
     r1.x = (cb0[2].y + cb0[2].y);
-    r1.x = (0.0 / r1.x);
+    r1.x = (1.0 / r1.x);
     r1.x = saturate((abs(r0.w) * r1.x));
     o0.w = r0.w;
     r0.w = (r1.x * -2.0 + 3.0);
@@ -1597,7 +1597,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(2.2420775429197073e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -1738,7 +1738,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(3.0828566215145976e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -1879,7 +1879,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(6.025583396596713e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -2020,7 +2020,7 @@ float4 frag(v2f i) : SV_Target {
     while (true) {
         r0.z = asfloat((((asint(r0.y)) >= (asint(9.949219096706201e-44))) ? 0xFFFFFFFFu : 0u));
         if (asuint(r0.z) != 0u) break;
-        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].x));
+        r4.yz = float2((cb0[4].z * icb[(int)(r0.y)].x), (cb0[4].z * icb[(int)(r0.y)].y));
         r0.z = ((r4.y * r4.y) + (r4.z * r4.z));
         r0.z = sqrt(r0.z);
         r4.x = (r4.y * cb0[5].x);
@@ -2142,20 +2142,20 @@ float4 frag(v2f i) : SV_Target {
     cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
     cb0[2] = float4(_MainTex_TexelSize.x, _MainTex_TexelSize.y, _MainTex_TexelSize.z, _MainTex_TexelSize.w);
-    r0.xyzw = float4((-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y), (-(cb0[2].x) * 0.0 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.0 + i.f_TEXCOORD1.y));
+    r0.xyzw = float4((-(cb0[2].x) * 0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y), (-(cb0[2].x) * -0.5 + i.f_TEXCOORD1.x), (-(cb0[2].y) * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.x, r0.y));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r0.z, r0.w));
     r0.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyzw = float4((r0.x + r1.x), (r0.y + r1.y), (r0.z + r1.z), (r0.w + r1.w));
-    r1.xyzw = float4((cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y), (cb0[2].x * 0.0 + i.f_TEXCOORD1.x), (cb0[2].y * 0.0 + i.f_TEXCOORD1.y));
+    r1.xyzw = float4((cb0[2].x * -0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y), (cb0[2].x * 0.5 + i.f_TEXCOORD1.x), (cb0[2].y * 0.5 + i.f_TEXCOORD1.y));
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.x, r1.y));
     r2.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     _smp = _MainTex.Sample(sampler__MainTex, float2(r1.z, r1.w));
     r1.xyzw = float4(_smp.x, _smp.y, _smp.z, _smp.w);
     r0.xyzw = float4((r0.x + r2.x), (r0.y + r2.y), (r0.z + r2.z), (r0.w + r2.w));
     r0.xyzw = float4((r1.x + r0.x), (r1.y + r0.y), (r1.z + r0.z), (r1.w + r0.w));
-    o0.xyzw = float4((r0.x * 0.0), (r0.y * 0.0), (r0.z * 0.0), (r0.w * 0.0));
+    o0.xyzw = float4((r0.x * 0.25), (r0.y * 0.25), (r0.z * 0.25), (r0.w * 0.25));
     return o0;
 }
 
