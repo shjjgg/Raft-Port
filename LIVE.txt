@@ -1,6 +1,6 @@
-updated_utc: 2027-01-01T11:06:36Z
-runner_host_utc_epoch: 1798801596
-container_id: 
+updated_utc: 2027-01-01T11:07:37Z
+runner_host_utc_epoch: 1798801657
+container_id: 5859e96f8f50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
@@ -9,4 +9,63 @@ library_size: 339M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+ #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
+ #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
+ #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
+ #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
+ #8 Scan(ScanFilter const&)
+ #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
+ #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
+ #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
+ #12 InitialRefreshV2(bool)
+ #13 Application::InitializeProject()
+ #14 InitializeUnity(void*)
+ #15 g_main_context_check
+ #16 g_main_context_dispatch
+ #17 g_io_channel_new_file
+ #18 g_main_loop_run
+ #19 gtk_main
+ #20 main
+ #21 __libc_init_first
+ #22 __libc_start_main
+ #23 _start
 
+Registering precompiled user dll's ...
+Registered in 0.006932 seconds.
+Start importing Assets/StreamingAssets/VO_olof_english.bank using Guid(d223863a0017d93d3aa4f889d1e24752) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bedc017363d4b3773f07e27ac67afca7') in 0.008684 seconds 
+Start importing Assets/StreamingAssets/Data.rgd using Guid(d2c6d149be8bf90e49f2f8e2b74dc2aa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd8774ded33712239da5f88da0589a902') in 0.000693 seconds 
+Start importing Assets/StreamingAssets/VO_logs_english.bank using Guid(b5abedff7cc02cc56ae3e91981dbf7cb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b6736636a6483dae781b47da82b95953') in 0.000606 seconds 
+Start importing Assets/StreamingAssets/MasterBank.strings.bank using Guid(d5a3302e74edf6293a2fddc7a39f710d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '82e2005e27463aba773512d489c462d1') in 0.000596 seconds 
+Start importing Assets/StreamingAssets/VO_npc_english.bank using Guid(ea4c976b292419af8a83a9a9e51cc4bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9694053d234028815861ffc0b193e014') in 0.000621 seconds 
+Start importing Assets/StreamingAssets/UnityServicesProjectConfiguration.json using Guid(7b0ed3b217e9c47c190239450ddd22b3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7f07d626d6c78fff77929bbd5200a531') in 0.000615 seconds 
+Start importing Assets/StreamingAssets/MasterBank.bank using Guid(8bb2ae49eb419b8bb8a3e8f90e261772) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0844da9c1017e5f2384ce87ba6639c24') in 0.000581 seconds 
+Start importing Assets/StreamingAssets/Haptics/TakeDamageHaptics.wav using Guid(60924569f72ab500c97cc47cd85d87a4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f8f070c563be7422986f7b671a4be6f3') in 0.000661 seconds 
+Start importing Assets/StreamingAssets/Haptics/Snowmobile.wav using Guid(70f0409bf65f2eb9994339ecd540c776) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '505b1f794b2cd7975aaba4b9a2c11009') in 0.000652 seconds 
+Start importing Assets/StreamingAssets/Haptics/CaravanRocket.wav using Guid(a0f383c7dd4ddb1198079c2017d6a899) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f41b4d0fe56841374d725658eb013cab') in 0.000668 seconds 
+Start importing Assets/StreamingAssets/Haptics/TangaroaLaunch.wav using Guid(f1ff2536b0b2584bb9f83964e92f9612) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dd6f15932fb8c108b01a53caaca2c2ac') in 0.000665 seconds 
+Start importing Assets/StreamingAssets/Haptics/ContainerDrop.wav using Guid(521d7f42a52f31bd98e95129f188e385) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a38256da76cbaf3450ed51edf30476c1') in 0.000655 seconds 
+Start importing Assets/StreamingAssets/Haptics/BossRumble.wav using Guid(82b11054b19332688994f6baad9d0a3f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '17f132918044cc26463c908a0d26121a') in 0.000634 seconds 
+Start importing Assets/StreamingAssets/Haptics/DrowningHaptics.wav using Guid(e295ef6019e356d74806ad1d0d390414) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b0bfff3e30a3556d033e0adb2ccbaa49') in 0.000657 seconds 
+Start importing Assets/StreamingAssets/Haptics/HungryHaptics.wav using Guid(1420f1688ee453b80b237eccd17ec3e1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ea73483aa51fb4b77ae0c835c8f5a2a8') in 0.000653 seconds 
+Start importing Assets/StreamingAssets/Haptics/Harpoon.wav using Guid(d58c78e5322305c10b0f0dcb171f64f0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9deea447439f58269fd9d57612b84e1a') in 0.000667 seconds 
+Start importing Assets/StreamingAssets/Haptics/TangaroaFlood.wav using Guid(665573e66a8e548f696e0d57ff01a17b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9d17754d929136931f29bf310405de5c') in 0.000629 seconds 
+Start importing Assets/StreamingAssets/Haptics/SharkBiteRaftHaptics.wav using Guid(775497347a71222a6b26bfd685f29306) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6709ec93ea26d5ec1c83073c1c62af14') in 0.000635 seconds 
+Start importing Assets/StreamingAssets/Haptics/BalboaBridge.wav using Guid(c716669185b0bbb16813be47d3af64f6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9d2f77af6a22ff243d069b69db51234e') in 0.000698 seconds 
+Start importing Assets/StreamingAssets/Haptics/Splash.wav using Guid(283499ef3b89c527d9d5c352b8be5e2a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3cdf3c70932783156352531fef353ca8') in 0.000725 seconds 
+Start importing Assets/StreamingAssets/Haptics/Zipline.wav using Guid(193425399ca19a46b817e94d65cb5a59) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0b92d75cd36c2aa65a28fb9c85478f1a') in 0.000666 seconds 
+Start importing Assets/StreamingAssets/Haptics/IceBreak.wav using Guid(193ef406e73ac21499969a4be94745d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '168b3ac732f59532217a2158c313c024') in 0.000673 seconds 
+Start importing Assets/StreamingAssets/Haptics/ThirstyHaptics.wav using Guid(bab5735d57fe77847b8544293a5b7dcf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e3368b2c7e18c02cb40d6b329d6b8262') in 0.000669 seconds 
+Start importing Assets/StreamingAssets/Haptics/AxeHit.wav using Guid(fa395c87eb64ae05fae7ccc059bda6d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f1dbd39b083218e4922fffdd0ea7e618') in 0.000628 seconds 
+Start importing Assets/StreamingAssets/Haptics/FishBobHaptics.wav using Guid(6b4220f0ac4333bd8b12f29d8637eb04) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '583c4340315d50a15041bd2250e759f1') in 0.000629 seconds 
+Start importing Assets/StreamingAssets/Haptics/DoorExplosion.wav using Guid(4c40ad2c7efbf168bba92c8bc4380141) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3692691c16b99988f522ab0150559a59') in 0.000642 seconds 
+Start importing Assets/StreamingAssets/Haptics/AlfaLand.wav using Guid(6c606cbf4dd79e364886e3fa0234ef3b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7e3fcb7ba3ffa468f4a719c3548d7502') in 0.000651 seconds 
+Start importing Assets/StreamingAssets/Haptics/SeleneDoor.wav using Guid(8c7e3ba5f58187122a76f24bedf71368) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0e59e941c70fc69ac29e93c2b82ecb96') in 0.000657 seconds 
+Start importing Assets/StreamingAssets/Haptics/Build.wav using Guid(9c13f211c5cea8a32a1d8e55425e1f41) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c3b5b69605b0638fb236d72ea9c8736f') in 0.000647 seconds 
+Start importing Assets/StreamingAssets/Haptics/LowAir.wav using Guid(ec5481250ab2b067995651981e00b076) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '40d7a00103b27ab0f7839a0711fb0ae4') in 0.000639 seconds 
+Start importing Assets/StreamingAssets/Haptics/SharkStabbed.wav using Guid(5dc82e9e1612fcb5cb6179de977ad744) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3642b869092980edeab1a3670839c7ad') in 0.000631 seconds 
+Start importing Assets/StreamingAssets/Haptics/BossSmashWall.wav using Guid(dd4453eb1e951412897f3b0fd1e88250) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '627a56ff06d34abb8ee06d54c70de0fe') in 0.000631 seconds 
+Start importing Assets/StreamingAssets/Haptics/TangaroaDoor.wav using Guid(dd9d35d7254c6c0a1b181110328e94d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ea73d307dcff296dfed1035fa137a200') in 0.000653 seconds 
+Start importing Assets/StreamingAssets/Haptics/HookHit.wav using Guid(4e513ef6113ffb2f688c1d9c4b56421f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '319ae20a603f30068af26209263771e4') in 0.000647 seconds 
+Start importing Assets/StreamingAssets/Haptics/ReactorError.wav using Guid(bff0da7f58c64d8dba1edcafb5afef5c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0be5bf3ff740d444ea36cf9599952cbb') in 0.000626 seconds 
+Start importing Assets/StreamingAssets/Haptics/Dynamite.wav using Guid(ff58385b864b641e4803c93e4f1e706a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f3786b85e83bddedd1582eaddd239e71') in 0.000637 seconds 
+Start importing Assets/Texture2D/Tangaroa_OutdoorFurniture_Normal.png using Guid(00a067c87793ca242aef150b31a68214) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fd3469f4c631a8ff94325147b2bb5ebb') in 0.208225 seconds 
