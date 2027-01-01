@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T01:45:34Z
-runner_host_utc_epoch: 1798767934
+updated_utc: 2027-01-01T01:46:36Z
+runner_host_utc_epoch: 1798767996
 container_id: 48ff8917dd53
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,6 +9,20 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+ #50 __libc_init_first
+ #51 __libc_start_main
+ #52 _start
+
+Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 Scripting::DestroyObjectFromScripting(PPtr<Object>, float, ScriptingExceptionPtr*)
+ #3 Object_CUSTOM_Destroy(ScriptingBackendNativeObjectPtrOpaque*, float)
+ #4  (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Object:Destroy (UnityEngine.Object,single)
+ #5 mono_get_runtime_build_info
+ #6 mono_runtime_invoke
+ #7 mono_runtime_invoke
  #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
  #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
  #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
@@ -21,50 +35,36 @@ library_size: 1.9G
  #17 PreDestroyRecursive(GameObject&, unsigned long*)
  #18 PreDestroyRecursive(GameObject&, unsigned long*)
  #19 PreDestroyRecursive(GameObject&, unsigned long*)
- #20 PreDestroyRecursive(GameObject&, unsigned long*)
- #21 DestroyObjectHighLevel_Internal(Object*, bool)
- #22 DestroyObjectHighLevel(Object*, bool)
- #23 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
- #24 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
- #25 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
- #26 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
- #27 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #28 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #29 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #30 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #31  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #32  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #33  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #34  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #35  (Mono JIT Code) [RaftOfflineFullBuilder.cs:100] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
- #36  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
- #37 mono_get_runtime_build_info
+ #20 DestroyObjectHighLevel_Internal(Object*, bool)
+ #21 DestroyObjectHighLevel(Object*, bool)
+ #22 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
+ #23 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
+ #24 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
+ #25 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
+ #26 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
+ #27 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
+ #28 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
+ #29 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
+ #30  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+ #31  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #32  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #33  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #34  (Mono JIT Code) [RaftOfflineFullBuilder.cs:100] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #35  (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+ #36 mono_get_runtime_build_info
+ #37 mono_runtime_invoke
  #38 mono_runtime_invoke
- #39 mono_runtime_invoke
- #40 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #41 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #42 Application::ParseARGVCommands()
- #43 Application::FinishLoadingProject()
- #44 InitializeUnity(void*)
- #45 g_main_context_check
- #46 g_main_context_dispatch
- #47 g_io_channel_new_file
- #48 g_main_loop_run
- #49 gtk_main
- #50 main
- #51 __libc_init_first
- #52 __libc_start_main
- #53 _start
-
-Unloading 1277 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-[Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Assets/_Scenes/Landmarks/50#Landmark_Tangaroa#.unity'
-	Deserialize:            7798.182 ms
-	Integration:            1382.060 ms
-	Integration of assets:  4974.711 ms
-	Thread Wait Time:       -6.129 ms
-	Total Operation Time:   14148.824 ms
-Unloading 1386 unused Assets / (116.2 MB). Loaded Objects now: 282374.
-Memory consumption went from 1.59 GB to 1.47 GB.
-Total: 87.573321 ms (FindLiveObjects: 24.789898 ms CreateObjectMapping: 3.203867 ms MarkObjects: 52.640507 ms  DeleteObjects: 6.938137 ms)
+ #39 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #40 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #41 Application::ParseARGVCommands()
+ #42 Application::FinishLoadingProject()
+ #43 InitializeUnity(void*)
+ #44 g_main_context_check
+ #45 g_main_context_dispatch
+ #46 g_io_channel_new_file
+ #47 g_main_loop_run
+ #48 gtk_main
+ #49 main
+ #50 __libc_init_first
+ #51 __libc_start_main
+ #52 _start
