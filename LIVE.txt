@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T01:47:38Z
-runner_host_utc_epoch: 1798768058
+updated_utc: 2027-01-01T01:48:40Z
+runner_host_utc_epoch: 1798768120
 container_id: 48ff8917dd53
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "TextMeshPro/Bitmap" pass "" (vp)
-library_size: 1.9G
+last_compiling_shader: Compiling shader "UltimateWater/Utilities/Blur (Subsurface Scattering)" pass "" (vp)
+library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 0.00 seconds. Local cache hits 6 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    finished in 0.04 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Bloom in 0.00s
-    vulkan (total internal programs: 24, unique: 7)
-Compiling compute shader "Ripples - Setup"
-    starting stripping...
-    finished in 0.00 seconds. 2 of 2 variants left
-    2 variants, starting compilation...
-    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 1 variants
-Compiling shader "UltimateWater/Dynamic/Simulation" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader UltimateWater/Dynamic/Simulation in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "Hidden/Post FX/Blit" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Blit in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "TextMeshPro/Bitmap" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
-    After built-in stripping:   12
-    After scriptable stripping: 12
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 12 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Bitmap in 0.00s
+Serialized binary data for shader Rope_Amplify in 0.00s
     vulkan (total internal programs: 12, unique: 4)
+Compiling shader "UltimateWater/Utilities/Blur (Subsurface Scattering)" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.17s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Utilities/Blur (Subsurface Scattering)" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UltimateWater/Utilities/Blur (Subsurface Scattering) in 0.00s
+    vulkan (total internal programs: 6, unique: 2)
+Compiling shader "UltimateWater/Utility/ShorelineMaskRender" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Utility/ShorelineMaskRender" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "UltimateWater/Utility/ShorelineMaskRender" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.08s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UltimateWater/Utility/ShorelineMaskRender in 0.00s
+    vulkan (total internal programs: 9, unique: 3)
+Compiling shader "Terrain_Boulders" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
