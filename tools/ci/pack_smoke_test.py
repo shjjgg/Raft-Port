@@ -145,7 +145,6 @@ def main():
         entries = [
             ("lib/arm64-v8a/libil2cpp.so", b"IL2CPP-SMOKE-" * 4000, zipfile.ZIP_DEFLATED),
             ("classes.dex", b"dex\nsmoke\n" * 1000, zipfile.ZIP_DEFLATED),
-            ("assets/bin/Data/globalgamemanagers", b"APK-GM" * 100, zipfile.ZIP_DEFLATED),
         ]
         for i in range(557):
             entries.append((
