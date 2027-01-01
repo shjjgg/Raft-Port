@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T15:23:50Z
-runner_host_utc_epoch: 1798817030
+updated_utc: 2027-01-01T15:24:52Z
+runner_host_utc_epoch: 1798817092
 container_id: 9f8ba2c4322c
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 284M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Assets/Scripts/Game/Message_WorldEventToggle_Off.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldEventToggle_Off'
-Assets/Scripts/Game/Message_TreasurePoint_Create.cs(38,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_TreasurePoint_Create'
-Assets/Scripts/Game/Message_ThrowableComponent_Throw.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_ThrowableComponent_Throw'
-Assets/Scripts/Game/Message_StopCarryObjectInterest.cs(24,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_StopCarryObjectInterest'
-Assets/Scripts/Game/Message_TreasurePoint_Move.cs(63,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_TreasurePoint_Move'
-Assets/Scripts/Game/Message_TrophyBoardCreate.cs(38,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_TrophyBoardCreate'
-Assets/Scripts/Game/Message_WorldInfo.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo'
-Assets/Scripts/Game/Message_WorldManager_CreateLandmarks.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldManager_CreateLandmarks'
-Assets/Scripts/Game/Message_WorldShiftManager_WorldShift.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldShiftManager_WorldShift'
-Assets/Scripts/Game/Message_WorldEventToggle_On.cs(40,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldEventToggle_On'
-Assets/Scripts/Game/Message_WorldEvent_Create.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldEvent_Create'
-Assets/Scripts/Game/Message_WorldInfo_Update.cs(77,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo_Update'
-Assets/Scripts/Game/Message_WorldInfo_Create.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo_Create'
-Assets/Scripts/Game/Message_Zipline_Attach.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_Zipline_Attach'
-Assets/Scripts/Game/PersonController.cs(343,22): warning CS0618: 'StudioEventEmitter.Event' is obsolete: 'Use the EventReference field instead'
-Assets/Scripts/Game/RGDTrophyHolder.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGDTrophyHolder'
-Assets/Scripts/Game/RGD_AI_Revive.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_Revive'
-Assets/Scripts/Game/RGD_AI_NetworkBehaviour.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_NetworkBehaviour'
-Assets/Scripts/Game/RGD_AI_State.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_State'
-Assets/Scripts/Game/RGD_AcidPool.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AcidPool'
-Assets/Scripts/Game/RGD_AnchorStationary.cs(34,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AnchorStationary'
-Assets/Scripts/Game/RGD_AnchorThrowable.cs(32,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AnchorThrowable'
-Assets/Scripts/Game/RGD.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD'
-Assets/Scripts/Game/RGD_Battery.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Battery'
-Assets/Scripts/Game/PartyXBLCSharpSDK/PARTY_XBL_STATE_CHANGE.cs(22,27): warning CS0219: The variable 'pARTY_XBL_STATE_CHANGE' is assigned but its value is never used
-Assets/Scripts/Game/RGD_BatteryCharger.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BatteryCharger'
-Assets/Scripts/Game/RGD_BiofuelExtactor.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BiofuelExtactor'
-Assets/Scripts/Game/RGD_Block_BatteryCharger.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BatteryCharger'
-Assets/Scripts/Game/RGD_Block_BeeHive.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BeeHive'
-Assets/Scripts/Game/RGD_Block_BiofuelExtractor.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BiofuelExtractor'
-Assets/Scripts/Game/RGD_Birdsnest.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Birdsnest'
-Assets/Scripts/Game/RGD_BeeHive.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BeeHive'
-Assets/Scripts/Game/RGD_Block_DetailPlank.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_DetailPlank'
-Assets/Scripts/Game/RGD_Block_ElectricPurifier.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_ElectricPurifier'
-Assets/Scripts/Game/RGD_Block_Fence.cs(54,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Fence'
-Assets/Scripts/Game/RGD_Block_CookingPot.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_CookingPot'
-Assets/Scripts/Game/RGD_Block_Foundation.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Foundation'
-Assets/Scripts/Game/RGD_Block_FuelTank.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_FuelTank'
-Assets/Scripts/Game/RGD_Block_Radio.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Radio'
-Assets/Scripts/Game/RGD_Block.cs(246,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block'
-Assets/Scripts/Game/RGD_Block_WindTurbine.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_WindTurbine'
-Assets/Scripts/Game/RGD_Brick.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Brick'
-Assets/Scripts/Game/RGD_CarryNetwork.cs(88,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CarryNetwork'
-Assets/Scripts/Game/RGD_Boar.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Boar'
-Assets/Scripts/Game/RGD_ChunkPoint.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ChunkPoint'
-Assets/Scripts/Game/RGD_Chicken_Eggs.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Chicken_Eggs'
-Assets/Scripts/Game/PartyCSharpSDK/PARTY_STATE_CHANGE.cs(25,23): warning CS0219: The variable 'pARTY_STATE_CHANGE' is assigned but its value is never used
-Assets/Scripts/Game/RGD_CookingSlot.cs(44,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingSlot'
-Assets/Scripts/Game/RGD_CookingStand.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingStand'
-Assets/Scripts/Game/RGD_ClawChallengeLiftableObject.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ClawChallengeLiftableObject'
-Assets/Scripts/Game/RGD_CookingTable_Pot.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Pot'
-Assets/Scripts/Game/RGD_CookingPot_Slot.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingPot_Slot'
-Assets/Scripts/Game/RGD_Cookingstand_Smelter_Electric.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cookingstand_Smelter_Electric'
-Assets/Scripts/Game/RGD_CookingTable_Juicer.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Juicer'
-Assets/Scripts/Game/RGD_Block_Interactable.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Interactable'
-Assets/Scripts/Game/RGD_Domestic.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic'
-Assets/Scripts/Game/RGD_Domestic_Chicken.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Chicken'
-Assets/Scripts/Game/RGD_Domestic_Resource.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Resource'
-Assets/Scripts/Game/RGD_Door.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Door'
-Assets/Scripts/Game/RGD_Egg.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side
+Start importing Assets/Texture2D/ButtonLeftStickClick_0.png using Guid(01abce0e31faf4646989bb623ab5ec71) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '352ce7b211c2a9f99f932b77936b00f2') in 0.010236 seconds 
+Start importing Assets/Texture2D/TP_LaserChallenge_MirrorAssets02_MetallicSmoothness.png using Guid(013c3674f618d964892024faf68bb456) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0e72c4f60e3c7824be3e35cee21f1dd1') in 0.099834 seconds 
+Start importing Assets/Texture2D/ButtonRightTrigger.png using Guid(015dbcf537786234d9b4851081d02b72) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '21c556898a6cceb198d4dba86c2c7acc') in 0.009407 seconds 
+Start importing Assets/Texture2D/StreetSigns_low_StreetSigns_AlbedoTransparency.png using Guid(015e703bb34a9f043b41e517114e4f52) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ac1600bb08d715ae2179ad7176b16efb') in 0.212487 seconds 
+Start importing Assets/Texture2D/male_npc_body_Metallic.png using Guid(016e643703874424dbb28dbcea9ed340) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ac83075180cc55acda4ef1a3e158aa08') in 0.028412 seconds 
+Start importing Assets/Texture2D/Snowmobile_L_Snowmobile_Glass_AlbedoTransparency.png using Guid(017e91368a98cd942b10718879c4302c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '27ec19c08c8fba341ab4e3e0ae2c3791') in 0.090665 seconds 
+Start importing Assets/Texture2D/npcfemale_hair_02_Normal.png using Guid(018fa1dfc9c46684da7a43980f61fc72) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0c0264516048dc66f302769059266c34') in 0.252657 seconds 
+Start importing Assets/Texture2D/BuildHUD_IconBG_Bright.png using Guid(018f734615ceb9a4b87f54f8cb7c35df) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '92b4783579d40cc9f79b4d212d73bd46') in 0.009104 seconds 
+Start importing Assets/Texture2D/AcaciaTree_Big1_Billboard_Color.png using Guid(11003fb319070c740b70cc23f199f9b7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5d05fd379463aed846b51d4b568d151e') in 3.838102 seconds 
+Start importing Assets/Texture2D/Stairwell_Lamps_AlbedoTransparency.png using Guid(11201770aa5f46343b83fa446a4dcd77) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b70105633d8b565a7fa8c2897addac7d') in 0.294965 seconds 
+Start importing Assets/Texture2D/UT_HutWall_Straight_normal.png using Guid(1190496bc4a801d45a159a372329f85d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f08a29f7cfaf6b838153e0bd5a7cb0fe') in 0.148890 seconds 
+Start importing Assets/Texture2D/BuildingIcon_StairTier3.png using Guid(11511c232fff47a4fb9559fd24a51d93) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '95c25e56c7f552cd18fcd1c2df5c8d9c') in 0.086510 seconds 
+Start importing Assets/Texture2D/VP_Stall_ShowerWDrapes_DinnerChair_Normal.png using Guid(11c12b0cf951d8346bb3a79bffb4b2d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '735553a0bcba9f125907f93c28555236') in 0.370673 seconds 
+Start importing Assets/Texture2D/VP_ForemanOffice_Props01_Normal.png using Guid(11b4918d2a8726a458b245ac6bbbca56) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fefcfb1968d0441107529b2b477642c7') in 0.164202 seconds 
+Start importing Assets/Texture2D/TangaroaCockpit_Flotation_Access_Normal.png using Guid(11367ba598fffbe4daf0743f547d4e88) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c9e95c13281c132c0af002e640a2071f') in 0.127210 seconds 
+Start importing Assets/Texture2D/PolarBear_AlbedoTransparency.png using Guid(11a9f40129e65de4098187678d286c8a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '58070f62f9141f526e3097f55edfed7a') in 0.109604 seconds 
+Start importing Assets/Texture2D/Barrel_specular.png using Guid(113d59a87cd372240b2fcbcdea9331ea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '59d2d456dc743333e117a09c0e34eafc') in 0.079754 seconds 
+Start importing Assets/Texture2D/FamilyPhoto_Scientist.png using Guid(114db6f9f4a16a64cb24ca7ac2999332) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3bb1c4afd181df80113089c149dcf3c0') in 0.346233 seconds 
+Start importing Assets/Texture2D/Hook_Texture_DefaultMaterial_Normal.png using Guid(11fdb001f03b3164c9a03e2b87b65e6c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd369eb6fee189397e8e3b511d2341ecc') in 0.509662 seconds 
+Start importing Assets/Texture2D/Detto_Head_Metallic.png using Guid(112e986a99bd764428af9056121eb65a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c875f5eaf192291cdf931551ed1821e5') in 0.031764 seconds 
+Start importing Assets/Texture2D/BeehivePlaceable_MetallicSmoothness.png using Guid(117fe1678c0cf9543ac0fa2c6337c310) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3df0d45474acd24aadafc4ffa3a48f5e') in 0.203890 seconds 
+Start importing Assets/Texture2D/UT_DettosWorkshop_MetallicSmoothness.png using Guid(2190165158fb0b049a031d71cb4a2e6a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c76b85e32a4d80b5c8f1f190dfd177f0') in 0.504243 seconds 
+Start importing Assets/Cubemap/DefaultReflectionProbeCubemap.png using Guid(2154e0df61cbf25448098cbb86483b51) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bafd42f7b72c3009145fa081b2bd2404') in 0.016908 seconds 
+Start importing Assets/Texture2D/Deco_MetalLantern_Emission.png using Guid(2166f9cb8dc76d54c934a5d3fe7a6e7d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c241492244462fb83db909a64d963da0') in 0.025411 seconds 
+Start importing Assets/Cubemap/Cubemap_14.png using Guid(2196ed6c8be7c614fa878884de089e16) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ef315373ca4d35794c18b17eeb89f0ec') in 0.016309 seconds 
+Start importing Assets/Texture2D/Crack_normal.png using Guid(21c6fb87f700d9244b0f335d6c6a3468) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '14d5ffd16f25adcb0bf175bb3747488c') in 0.238055 seconds 
+Start importing Assets/Texture2D/Deco_Trashcan_Normal.png using Guid(2157ce2e7e2440948b1861cc31f6b369) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '93f00d81e6cf7f80dcac77fdbd434bc9') in 0.073461 seconds 
+Start importing Assets/Texture2D/FoundationScrap_Doors_Substance_DefaultMaterial_AlbedoTransparency.png using Guid(212923c881d445d4c9f3f30ad771c3b5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '92769265b029a940ed00cb3028263a0c') in 0.148323
+Start importing Assets/Texture2D/Stairwell_Lamps_Emission.png using Guid(21c9b8870fbbabf478761cb51a743a93) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd0d6652e0c7be049c92ee98ada6f4182') in 0.165081 seconds 
+Start importing Assets/Texture2D/Lightbulb_MetallicSmoothness.png using Guid(219a8747167a6984097dc9962dda4a3c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e6d4037e0605d8690814ac922c32662f') in 0.009359 seconds 
+Start importing Assets/Texture2D/Deco_StringLights_AlbedoTransparency.png using Guid(212badbf108e5f146a854339ba18db71) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b6e2517317090601ab224e86a5bd70be') in 0.011531 seconds 
+Start importing Assets/Texture2D/npcfemale_head02_a1_AlbedoTransparency.png using Guid(21eb55e5b3140df428ea16f0fd2f9875) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2cd239bc680e75e44d3669dd80bc9b94') in 0.072887 seconds 
+Start importing Assets/Texture2D/VP_Stall_ShowerWDrapes_DinnerChair_MetallicSmoothness.png using Guid(219caccb44c996d4ea2fc0e45b6c98ce) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2bb9b783383ecd43319ed1d4cf514ad5') in 0.084678 seconds 
+Start importing Assets/Texture2D/Raft_Female_Character_Hair_A.png using Guid(31c1e8ef70bf0e14ba00b398bb9f76ab) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dee2d4b7f4b3eadc9d415dc5675616d4') in 0.024713 seconds 
+Start importing Assets/Texture2D/DivingHelmet_MetallicSmoothness.png using Guid(31e198ea8b5ae3843a665da0ac37a104) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b7bebd57d19ec23513d82b3294f3cd61') in 0.079015 seconds 
+Start importing Assets/Texture2D/Desk_Chair_new_Desk_Chair_M_MetallicSmoothness.png using Guid(31f176cd1878d6043a2ae98192c0679f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5afd3731f8f2de646642db91ae76b8a7') in 0.073905 seconds 
+Start importing Assets/Texture2D/GrowLights_Emission.png using Guid(31f20b2ae2522e04ea811f320f469528) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1d924e77ea784ba22b16cd28ed6b43a0') in 0.050158 seconds 
+Start importing Assets/Texture2D/Cacti_Normal.png using Guid(3123451fcc8ccc24c9b0dcc223abc911) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4593f7848dad826d5baf11c719067622') in 0.320018 seconds 
+Start importing Assets/Texture2D/UT_Skyscraper_Int_MarbleFloor_Blue_normal.png using Guid(31149fdecedc6cd4684c0b4b4550b1c0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '09152573d873d83e8ea5f5ec73ee359c') in 0.037760 seconds 
+Start importing Assets/Texture2D/Executive_Body_P2_AlbedoTransparency.png using Guid(3105632075c6dce419a256f00d948f9c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ba956b128137a4ec1231a12a3272fa4f') in 0.379267 seconds 
+Start importing Assets/Texture2D/Doll_B_stand_Doll_B_stand_M_MetallicSmoothness.png using Guid(31161acd7d4c3ba48a0a0fda8e33fd25) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '64ca987b3c37d66b82af37c4ccb3de76') in 0.033126 seconds 
+Start importing Assets/Texture2D/UT_HangingGoods02_Normal.png using Guid(314697d45a25b5b49b78685a1f311e2f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '545973e65ad2823b706beb61a29297b2') in 0.291687 seconds 
+Start importing Assets/Texture2D/Stairwell_Gate_Emission.png using Guid(3166cd9214885c04696cd8fc35f93b35) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '283fd7a85b1ba07108a740aafc6987ac') in 0.115158 seconds 
+Start importing Assets/Cubemap/Cubemap_4.png using Guid(31a8303914db924498f936a46db4db9b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0ae85c66706cfc5f65011111a5c511d6') in 0.016527 seconds 
+Start importing Assets/Texture2D/Smelter2_Assembled_Smelter2_BaseMap.png using Guid(313bbc31885b2394c9278ae76fe00945) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ebcc8f599b87392aa9abc9ab4e031400') in 0.546409 seconds 
+Start importing Assets/Texture2D/Vines_Corals_Iron_DefaultMaterial_Normal.png using Guid(312c93f116462f645a62c2f6272d604f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5a10aa55362a5070d42325641ecf3866') in 0.658864 seconds 
+Start importing Assets/Texture2D/CaravanIsland_SandGroundTex_basecolor.png using Guid(318dc153d2b241d4685ef20f76b157cb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd1d2ba318ce8859dd7ce2bc0a871fa72') in 0.302953 seconds 
+Start importing Assets/Texture2D/OutfitButton_Biker05.png using Guid(31beb0007df5a124283d219db7bd40ef) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ada62650f6e722d1e0417d29e56434b') in 0.011165 seconds 
+Start importing Assets/Texture2D/Tangaroa_Hallway_Floor_basecolor.png using Guid(310f001eb9344794fba7dd0c354cff6a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7a507df944763358816751ee59434180') in 0.325508 seconds 
+Start importing Assets/Texture2D/Clock_Kitchenfan_Towelsfloor_MetallicSmoothness.png using Guid(318f0b9021d5ba648abc84849caa81ee) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8a70d0b68f5bbbe33f1ac3c8b92843ac') in 0.070587 seconds 
+Start importing Assets/Resources/bluenoise64/LDR_LLL1_12.png using Guid(31afb6604a6f5904998c4370a417c9c0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '960a156a5ca4b98688dbd7ff26667f9e') in 0.012170 seconds 
+Start importing Assets/Texture2D/VP_MotherlodeElevatorHatch_MetallicSmoothness.png using Guid(41211ae51efd5b745820d960198fa35d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '066856f6e177ff2defb9d4e66fe33152') in 0.083409 seconds 
+Start importing Assets/Texture2D/Boat_Deck_PoolTiles_Metallic_Roughness.png using Guid(41513bb167876d54da267690271c1399) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f55784e89d014cf7d12c021e7d404044') in 0.247170 seconds 
+Start importing Assets/Texture2D/CheckboxBG.png using Guid(41f12e256c64fdf4ba5cb8d61e660bec) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'abbb5c5b0074e7335110542fb893ff4c') in 0.005037 seconds 
+Start importing Assets/Texture2D/TP_Note02_Bruno2.png using Guid(41e4e60f54e48164fb3ffbd49706d369) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4772cb2deab720ac65e23b2c6067941e') in 0.119290 seconds 
+Start importing Assets/Texture2D/TP_ElectricalBuilding_AlbedoTransparency.png using Guid(4125c76dc31d95d418b2c05bdcff9bf3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7cedc907830177e9fc5c08d0a8d3a23a') in 0.370144 seconds 
+Start importing Assets/Texture2D/VP_GlassBridge_MetallicSmoothness.png using Guid(41095b9c4055a304794aebccc1a75ebd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '119f81eecfa4966139dd20c9d94a28f8') in 0.066343 seconds 
+Start importing Assets/Texture2D/npcmale_pants_03_Smoothness.png using Guid(41cb4e74662c3d941a724bfbdbd738ac) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '141171a997dbe4d430c5e5ebb96d7d3d') in 0.091494 seconds 
+Start importing Assets/Texture2D/UT_Necklaces_Normal.png using Guid(41dc2b9ead35ceb4eab64415a7ef93f4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '05d38080ad32d10c08ddd2a5a52b4616') in 0.108028 seconds 
+Start importing Assets/Texture2D/VP_Corals_AlbedoTransparency.png using Guid(41ec723e9f9013f4f980b72cd016fe66) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '29a1ee2c9fe0cf068f8d04b43a5fd341') in 0.403547 seconds 
