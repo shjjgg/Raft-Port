@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T12:52:20Z
-runner_host_utc_epoch: 1798807940
+updated_utc: 2027-01-01T12:53:22Z
+runner_host_utc_epoch: 1798808002
 container_id: 804f05512e50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 13G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[1347/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split90
-[1348/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets32.assets.split2
-[1349/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split233
-[1360/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets21.assets.split2
-[1361/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split268
-[1362/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split47
-[1366/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split280
-[1371/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split365
-[1373/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split35
-[1377/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split146
-[1380/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets39.assets.split4
-[1381/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split148
-[1386/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split142
-[1395/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split40
-[1396/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split234
-[1398/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split115
-[1399/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split9
-[1400/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split169
-[1407/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split327
-[1409/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split41
-[1410/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split152
-[1411/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split254
-[1416/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split55
-[1417/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split33
-[1419/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split103
-[1430/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split189
-[1437/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split45
-[1438/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split137
-[1443/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split132
-[1444/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split17
-[1446/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split30
-[1447/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split39
-[1449/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split18
-[1451/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split159
-[1455/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets1.assets.split8
-[1457/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split195
-[1473/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split123
-[1474/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split54
-[1476/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split107
-[1477/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level36.split5
-[1482/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets35.assets.split173
-[1486/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split147
-[1499/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets22.assets.split1
-[1500/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split12
-[1501/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets29.assets.split109
-[1507/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets30.assets.split286
-[1514/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets13.assets.split4
-[1515/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level34.split11
-[1516/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets34.assets.split156
-[1519/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level36.split3
-[1524/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets34.assets.split23
-[1526/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets34.assets.split195
-[1527/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets25.assets.split5
-[1528/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/sharedassets34.assets.split210
-[1530/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/level35.split2
-[1540/5646  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngine
-WorkingDir: /github/workspace
-ExitCode: 0 Duration: 1s717ms
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler3.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
-WorkingDir: /github/workspace
+[5781/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/FMODUnity.cpp
+[5803/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Autodesk.Fbx_CodeGen.c
+[5823/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__8.cpp
+[5832/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/FbxBuildTestAssets.cpp
+[5852/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__89.cpp
+[5853/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/com.rlabrecque.steamworks.net_CodeGen.c
+[5855/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Drawing.cpp
+[5856/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UI_CodeGen.c
+[5857/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__22.cpp
+[5858/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__26.cpp
+[5859/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__68.cpp
+[5861/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/analytics.json
+[5862/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.InputSystem__8.cpp
+[5863/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics__3.cpp
+[5864/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Environments_CodeGen.c
+[5871/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule.cpp
+[5872/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppGenericInstDefinitions.c
+[5886/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__9.cpp
+[5896/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Networking.cpp
+[5897/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__5.cpp
+[5898/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/NavMeshComponents_CodeGen.c
+[5902/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.TextMeshPro.cpp
+[5903/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Data__4.cpp
+[5904/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.TextMeshPro__4.cpp
+[5905/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/GenericMethods__5.cpp
+[5906/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.Purchasing_CodeGen.c
+[5907/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Runtime.CompilerServices.Unsafe_CodeGen.c
+[5908/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/MeshExtension_CodeGen.c
+[5909/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.InputSystem__3.cpp
+[5910/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/__Generated_CodeGen.c
+[5911/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics__4.cpp
+[5912/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml.cpp
+[5913/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppMetadataRegistration.c
+[5914/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__49.cpp
+[5915/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__10.cpp
+[5916/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Purchasing.Common.cpp
+[5917/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__18.cpp
+[5927/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule__3.cpp
+[5967/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Newtonsoft.Json__5.cpp
+[5995/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.CoreModule.cpp
+[6019/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__1.cpp
+[6134/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__11.cpp
+[6135/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__7.cpp
+[6136/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__3.cpp
+[6137/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__1.cpp
+[6138/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__6.cpp
+[6139/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__5.cpp
+[6140/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__4.cpp
+[6141/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UnityWebRequestTextureModule_CodeGen.c
+[6143/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Sirenix.OdinInspector.Attributes_CodeGen.c
+[6144/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__10.cpp
+[6145/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsNativeModule.cpp
+[6146/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule_CodeGen.c
+[6147/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics__5.cpp
+[6148/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__16.cpp
+[6149/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TilemapModule.cpp
+[6150DisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
+Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 15.9185 ms
+Android PostProcess task "Performance Reporting Symbol Upload" took 1.766 ms
+DisplayProgressbar: Building Gradle project
