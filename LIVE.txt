@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T08:04:54Z
-runner_host_utc_epoch: 1798790694
+updated_utc: 2027-01-01T08:05:56Z
+runner_host_utc_epoch: 1798790756
 container_id: 83454eabcfb6
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,63 @@ library_size: 213M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-			BackupInstance (0ms)
-			ReleaseScriptingObjects (0ms)
-			CreateAndSetChildDomain (1ms)
-		EndReloadAssembly (368ms)
-			LoadAssemblies (52ms)
-			RebuildTransferFunctionScriptingTraits (0ms)
-			SetupTypeCache (86ms)
-			ReleaseScriptCaches (0ms)
-			RebuildScriptCaches (24ms)
-			SetupLoadedEditorAssemblies (222ms)
-				LogAssemblyErrors (0ms)
-				InitializePlatformSupportModulesInManaged (108ms)
-				SetLoadedEditorAssemblies (0ms)
-				RefreshPlugins (0ms)
-				BeforeProcessingInitializeOnLoad (1ms)
-				ProcessInitializeOnLoadAttributes (82ms)
-				ProcessInitializeOnLoadMethodAttributes (30ms)
-				AfterProcessingInitializeOnLoad (0ms)
-				EditorAssembliesLoaded (0ms)
-			ExecutionOrderSort2 (0ms)
-			AwakeInstancesAfterBackupRestoration (0ms)
-Platform modules already initialized, skipping
+Assets/Scripts/Game/Message_WorldInfo_Create.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo_Create'
+Assets/Scripts/Game/Message_WorldInfo_Update.cs(77,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_WorldInfo_Update'
+Assets/Scripts/Game/Message_Zipline_Attach.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'Message_Zipline_Attach'
+Assets/Scripts/Game/PersonController.cs(343,22): warning CS0618: 'StudioEventEmitter.Event' is obsolete: 'Use the EventReference field instead'
+Assets/Scripts/Game/RGD.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD'
+Assets/Scripts/Game/RGDTrophyHolder.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGDTrophyHolder'
+Assets/Scripts/Game/PartyXBLCSharpSDK/PARTY_XBL_STATE_CHANGE.cs(22,27): warning CS0219: The variable 'pARTY_XBL_STATE_CHANGE' is assigned but its value is never used
+Assets/Scripts/Game/RGD_AI_NetworkBehaviour.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_NetworkBehaviour'
+Assets/Scripts/Game/RGD_AI_Revive.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_Revive'
+Assets/Scripts/Game/RGD_AcidPool.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AcidPool'
+Assets/Scripts/Game/RGD_AnchorThrowable.cs(32,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AnchorThrowable'
+Assets/Scripts/Game/RGD_Battery.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Battery'
+Assets/Scripts/Game/RGD_BeeHive.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BeeHive'
+Assets/Scripts/Game/RGD_AI_State.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AI_State'
+Assets/Scripts/Game/RGD_BiofuelExtactor.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BiofuelExtactor'
+Assets/Scripts/Game/RGD_AnchorStationary.cs(34,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_AnchorStationary'
+Assets/Scripts/Game/RGD_Birdsnest.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Birdsnest'
+Assets/Scripts/Game/RGD_BatteryCharger.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_BatteryCharger'
+Assets/Scripts/Game/RGD_Block_BeeHive.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BeeHive'
+Assets/Scripts/Game/RGD_Block_BiofuelExtractor.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BiofuelExtractor'
+Assets/Scripts/Game/RGD_Block_DetailPlank.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_DetailPlank'
+Assets/Scripts/Game/RGD_Block_ElectricPurifier.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_ElectricPurifier'
+Assets/Scripts/Game/RGD_Block_BatteryCharger.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_BatteryCharger'
+Assets/Scripts/Game/RGD_Block_CookingPot.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_CookingPot'
+Assets/Scripts/Game/RGD_Block_Fence.cs(54,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Fence'
+Assets/Scripts/Game/RGD_Block_FuelTank.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_FuelTank'
+Assets/Scripts/Game/RGD_Block_Interactable.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Interactable'
+Assets/Scripts/Game/RGD_Block_Radio.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Radio'
+Assets/Scripts/Game/RGD_Block_Sprinkler.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Sprinkler'
+Assets/Scripts/Game/RGD_Block_TicTacToe.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_TicTacToe'
+Assets/Scripts/Game/RGD_Block_WindTurbine.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_WindTurbine'
+Assets/Scripts/Game/RGD_Brick.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Brick'
+Assets/Scripts/Game/RGD_Boar.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Boar'
+Assets/Scripts/Game/RGD_Block_Foundation.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block_Foundation'
+Assets/Scripts/Game/RGD_CarryNetwork.cs(88,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CarryNetwork'
+Assets/Scripts/Game/RGD_Chicken_Eggs.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Chicken_Eggs'
+Assets/Scripts/Game/RGD_ChunkPoint.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ChunkPoint'
+Assets/Scripts/Game/RGD_CookingPot_Slot.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingPot_Slot'
+Assets/Scripts/Game/RGD_CookingTable_Pot.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Pot'
+Assets/Scripts/Game/RGD_ClawChallengeLiftableObject.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ClawChallengeLiftableObject'
+Assets/Scripts/Game/RGD_Cookingstand_Smelter_Electric.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cookingstand_Smelter_Electric'
+Assets/Scripts/Game/RGD_Domestic.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic'
+Assets/Scripts/Game/RGD_Domestic_Chicken.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Chicken'
+Assets/Scripts/Game/RGD_Block.cs(246,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Block'
+Assets/Scripts/Game/RGD_Door.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Door'
+Assets/Scripts/Game/RGD_Cropplot.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cropplot'
+Assets/Scripts/Game/RGD_CookingSlot.cs(44,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingSlot'
+Assets/Scripts/Game/RGD_CookingTable_Juicer.cs(21,7): warning CS0253: Possi
+[ApiUpdater] Total time: 5573ms, Parse response file: 46ms, Collect updater configs: 351ms, Update: 5172ms, Save: 4ms Files: 2 modified / 2 visited / 2411 total (Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.dll).
+[API Updater] Updated Files:
+Skipping ScriptUpdater consent dialog. Consent declined based on command line parameters.
+Finished running ScriptUpdaters
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler2.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure ScriptAssemblies
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 0s41ms
+*** Tundra build success (0.01 seconds), 0 items updated, 149 evaluated
+AssetDatabase: script compilation time: 18.009845s
 [Licensing::Client] Successfully resolved entitlement details
+Begin MonoManager ReloadAssembly
 [Licensing::Client] Successfully resolved entitlement details
-Application.AssetDatabase Initial Refresh Start
-The following files have the same name as another file, but only differ in casing and will be ignored:
-	Assets/AnimationClip/Armature|T-pose.anim.meta
-	Assets/AnimationClip/Armature|T-Pose.anim.meta
-	Assets/AnimationClip/Armature|T-Pose.anim
-	Assets/Mesh/TrashCan.asset
-	Assets/Mesh/Trashcan.asset
-	Assets/Mesh/Trashcan.asset.meta
-	Assets/Mesh/TrashCan.asset.meta
-	Assets/AnimationClip/Armature|T-pose.anim
-Case sensitive file systems are not fully supported, please move or rename these files.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
- #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
- #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
- #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
- #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
- #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
- #8 Scan(ScanFilter const&)
- #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
- #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
- #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #12 InitialRefreshV2(bool)
- #13 Application::InitializeProject()
- #14 InitializeUnity(void*)
- #15 g_main_context_check
- #16 g_main_context_dispatch
- #17 g_io_channel_new_file
- #18 g_main_loop_run
- #19 gtk_main
- #20 main
- #21 __libc_init_first
- #22 __libc_start_main
- #23 _start
