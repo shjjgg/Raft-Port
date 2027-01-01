@@ -32,17 +32,33 @@ jobs:
       with:
         fetch-depth: 1
         lfs: false
+    - name: Prefetch Unity Docker image in background
+      shell: bash
+      run: |
+        set -e
+        nohup docker pull unityci/editor:ubuntu-2021.3.45f2-android-3 > /tmp/docker_pull.log 2>&1 &
+        echo $! > /tmp/docker_pull.pid
+        echo "docker pull started pid=$(cat /tmp/docker_pull.pid)"
     - name: Shader static preflight
       shell: bash
       run: |
         set -e
         python3 tools/shader_direct_v3/audit_shaders.py --shader-dir Assets/Shader --static
     - name: Free disk space fast
+      shell: bash
       run: |
-        set -x
-        sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell                       /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
-        docker system prune -af --volumes >/dev/null 2>&1 || true
+        set -e
         df -h .
+        AVAIL_GB=$(df --output=avail -BG . | tail -1 | tr -dc '0-9')
+        echo "Available disk: ${AVAIL_GB}G"
+        if [ "${AVAIL_GB:-0}" -lt 45 ]; then
+          set -x
+          sudo rm -rf /opt/hostedtoolcache /opt/ghc /usr/local/.ghcup /usr/share/dotnet /usr/share/powershell                       /usr/local/share/powershell /opt/microsoft/azure-cli /opt/az /usr/local/azure-cli 2>/dev/null || true
+          docker system prune -af --volumes >/dev/null 2>&1 || true
+          df -h .
+        else
+          echo "Disk already sufficient; skip destructive cleanup"
+        fi
     - name: Restore LibImp bdb
       if: inputs.build_mode != 'code'
       uses: actions/cache/restore@v4
@@ -234,6 +250,24 @@ jobs:
         ET.parse('Assets/Plugins/Android/AndroidManifest.xml')
         print('OBB gate plugin jar & manifest installed and verified')
         PY
+    - name: Wait for Unity Docker image prefetch
+      shell: bash
+      run: |
+        set -e
+        PID=$(cat /tmp/docker_pull.pid 2>/dev/null || true)
+        if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; then
+          echo "Waiting for docker pull pid=$PID (up to 6 min)..."
+          for i in $(seq 1 72); do
+            if ! kill -0 "$PID" 2>/dev/null; then break; fi
+            sleep 5
+          done
+        fi
+        tail -5 /tmp/docker_pull.log || true
+        if docker image inspect unityci/editor:ubuntu-2021.3.45f2-android-3 >/dev/null 2>&1; then
+          echo "Unity editor image is locally present"
+        else
+          echo "WARN: prefetch did not complete; game-ci action will pull"
+        fi
     - name: Build Android offline full APK (GameCI unity-builder v4)
       timeout-minutes: 150
       uses: game-ci/unity-builder@v4
@@ -328,6 +362,15 @@ jobs:
       run: |
         set -e
         python3 tools/ci/make_split_obb.py
+    - name: Build reusable render pack zip (parallel deflate)
+      if: success() && inputs.build_mode == 'render-pack'
+      shell: bash
+      run: |
+        set -e
+        OBB=$(ls dist/split/main.*.obb | head -1)
+        [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
+        python3 tools/ci/make_render_pack.py --obb "$OBB" --out dist/render/RaftRenderPack.zip --workers 4
+        ls -lh dist/render
     - name: Assemble single full APK from code APK + OBB (render-pack mode)
       if: success() && inputs.build_mode == 'render-pack'
       shell: bash
@@ -340,7 +383,10 @@ jobs:
         set -e
         OBB=$(ls dist/split/main.*.obb | head -1)
         [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
-        python3 tools/ci/assemble_full_apk.py --code-apk dist/split/RaftCode.apk --obb "$OBB" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
+        PACK="dist/render/RaftRenderPack.zip"
+        [ -f "$PACK" ] || PACK="$OBB"
+        echo "Assembling render-pack full APK using $PACK"
+        python3 tools/ci/assemble_full_apk.py --code-apk dist/split/RaftCode.apk --obb "$PACK" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
         ls -lh dist/full
     - name: Download render pack OBB & assemble full APK from code-only APK (code mode)
       if: success() && inputs.build_mode == 'code'
@@ -354,19 +400,30 @@ jobs:
       run: |
         set -e
         rm -rf /tmp/render_pack && mkdir -p /tmp/render_pack
-        gh release download offline-split-apk -R "${{ github.repository }}" -p 'main.*.obb' -D /tmp/render_pack --clobber
-        gh release download offline-split-apk -R "${{ github.repository }}" -p OBB_SHA256.txt -D /tmp/render_pack --clobber >/dev/null 2>&1 || true
-        if [ -f /tmp/render_pack/OBB_SHA256.txt ]; then
-          (cd /tmp/render_pack && sha256sum -c OBB_SHA256.txt)
+        PACK=""
+        if gh release download offline-split-apk -R "${{ github.repository }}" -p 'RaftRenderPack.zip' -D /tmp/render_pack --clobber >/dev/null 2>&1; then
+          gh release download offline-split-apk -R "${{ github.repository }}" -p 'RENDER_PACK_SHA256.txt' -D /tmp/render_pack --clobber >/dev/null 2>&1 || true
+          if [ -f /tmp/render_pack/RENDER_PACK_SHA256.txt ]; then
+            (cd /tmp/render_pack && sha256sum -c RENDER_PACK_SHA256.txt)
+          fi
+          PACK=/tmp/render_pack/RaftRenderPack.zip
+          echo "Using compressed reusable render pack: $PACK ($(stat -c%s "$PACK") bytes)"
+        else
+          echo "RaftRenderPack.zip not found in release; falling back to OBB"
+          gh release download offline-split-apk -R "${{ github.repository }}" -p 'main.*.obb' -D /tmp/render_pack --clobber
+          gh release download offline-split-apk -R "${{ github.repository }}" -p OBB_SHA256.txt -D /tmp/render_pack --clobber >/dev/null 2>&1 || true
+          if [ -f /tmp/render_pack/OBB_SHA256.txt ]; then
+            (cd /tmp/render_pack && sha256sum -c OBB_SHA256.txt)
+          fi
+          PACK=$(ls /tmp/render_pack/main.*.obb | head -1)
+          echo "Using render pack OBB: $PACK ($(stat -c%s "$PACK") bytes)"
         fi
-        OBB=$(ls /tmp/render_pack/main.*.obb | head -1)
-        [ -n "$OBB" ] || { echo "render pack OBB missing"; exit 1; }
+        [ -n "$PACK" ] && [ -f "$PACK" ] || { echo "render pack missing"; exit 1; }
         CODE_APK="build/AndroidCode/RaftCodeOnly.apk"
         [ -f "$CODE_APK" ] || CODE_APK=$(ls -S build/**/*.apk 2>/dev/null | head -1)
         [ -f "$CODE_APK" ] || { echo "code-only APK missing"; exit 1; }
         echo "Using code-only APK: $CODE_APK ($(stat -c%s "$CODE_APK") bytes)"
-        echo "Using render pack OBB: $OBB ($(stat -c%s "$OBB") bytes)"
-        python3 tools/ci/assemble_full_apk.py --code-apk "$CODE_APK" --obb "$OBB" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
+        python3 tools/ci/assemble_full_apk.py --code-apk "$CODE_APK" --obb "$PACK" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
         ls -lh dist/full
     - name: Upload code APK and OBB to Release offline-split-apk (skip unchanged OBB upload)
       if: success() && (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split')
@@ -397,6 +454,9 @@ jobs:
         gh release upload offline-split-apk -R "${{ github.repository }}" --clobber RaftCode.apk README_INSTALL.txt OBB_SHA256.txt
         if [ "$UPLOAD_OBB" = "1" ]; then
           gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$OBB" SHA256SUMS.txt
+        fi
+        if [ -f dist/render/RaftRenderPack.zip ]; then
+          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber dist/render/RaftRenderPack.zip dist/render/RENDER_PACK_SHA256.txt
         fi
         cd - >/dev/null
     - name: Clean temporary signing secrets from workspace

@@ -58,6 +58,7 @@ namespace RaftPort.EditorTools
                 PlayerSettings.Android.useAPKExpansionFiles = false;
 
                 Directory.CreateDirectory("Assets/Scenes");
+                AssetDatabase.Refresh();
                 string scenePath = "Assets/Scenes/PortCodeOnlyEmpty.unity";
                 if (File.Exists(scenePath))
                     AssetDatabase.DeleteAsset(scenePath);

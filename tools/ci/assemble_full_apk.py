@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Assemble a single offline full APK from split code APK + OBB resource pack.
+"""Assemble a single offline full APK from a code APK + full data pack (OBB or render pack zip).
 
-This is the fast packaging path: Unity builds the split code APK + OBB once, then this
-tool assembles the single full APK without running Unity again.
-
-Inputs:
-  --code-apk  dist/split/RaftCode.apk (signed split code APK, no assets/bin/Data)
-  --obb       dist/split/main.<versionCode>.<package>.obb (ZIP_STORED data entries)
-Output:
-  --out-dir   dist/full/RaftOfflineFull.apk (zipaligned, fixed-key signed) + SHA256SUMS.txt
+Fast path:
+  - code APK entries are raw-copied (no recompression)
+  - pack entries that are already DEFLATED (RaftRenderPack.zip) are raw-copied
+  - pack entries that are STORED (raw OBB) are deflate-compressed in parallel threads
+  - zipalign + apksigner with the fixed release key
 """
 import argparse
 import hashlib
@@ -17,11 +14,13 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import zipfile
 
-SIG_JUNK = ("META-INF/MANIFEST.MF",)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fastzip
+
 COPY_CHUNK = 8 * 1024 * 1024
-FIXED_DATE = (2024, 1, 1, 0, 0, 0)
 CODE_MANAGED_PREFIX = "assets/bin/Data/Managed/"
 CODE_COUPLED_FILES = {
     "assets/bin/Data/RuntimeInitializeOnLoads.json",
@@ -33,7 +32,7 @@ CODE_COUPLED_FILES = {
 def is_sig_junk(name: str) -> bool:
     u = name.upper()
     if u.startswith("META-INF/"):
-        return u.endswith(".SF") or u.endswith(".RSA") or u.endswith(".DSA") or u.endswith(".EC") or name == "META-INF/MANIFEST.MF"
+        return u.endswith(".SF") or u.endswith(".RSA") or u.endswith(".DSA") or u.endswith(".EC") or u == "META-INF/MANIFEST.MF"
     return False
 
 
@@ -84,29 +83,22 @@ def sha256_file(p: str) -> str:
     return h.hexdigest()
 
 
-def copy_entry(zin, zout, info, compress_type):
-    zi = zipfile.ZipInfo(info.filename, date_time=FIXED_DATE)
-    zi.compress_type = compress_type
-    zi.external_attr = info.external_attr
-    zi.create_system = info.create_system
-    with zin.open(info, "r") as src, zout.open(zi, mode="w", force_zip64=True) as dst:
-        shutil.copyfileobj(src, dst, COPY_CHUNK)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--code-apk", default="dist/split/RaftCode.apk")
-    ap.add_argument("--obb", required=True)
+    ap.add_argument("--obb", required=True, help="OBB or RaftRenderPack.zip")
     ap.add_argument("--ks", default="_ci_keys/raft.keystore")
     ap.add_argument("--expect-fp", default="")
     ap.add_argument("--out-dir", default="dist/full")
     ap.add_argument("--compress-level", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
+    t0 = time.time()
 
     if not os.path.isfile(args.code_apk):
         raise RuntimeError("code APK missing: " + args.code_apk)
     if not os.path.isfile(args.obb):
-        raise RuntimeError("OBB missing: " + args.obb)
+        raise RuntimeError("pack missing: " + args.obb)
 
     ks_pass = os.environ["KS_PASS"]
     k_pass = os.environ.get("K_PASS") or ks_pass
@@ -119,73 +111,122 @@ def main():
     os.makedirs(work, exist_ok=True)
     raw_apk = os.path.join(work, "full_raw.apk")
 
-    # Detect code-only APK (contains its own IL2CPP metadata Data) vs split code APK (no Data).
     with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc:
         code_names = set(zc.namelist())
     code_only = "assets/bin/Data/Managed/Metadata/global-metadata.dat" in code_names
-    print("ASSEMBLE_MODE", "code-only+render-pack" if code_only else "split-code+obb-same-build")
+    with zipfile.ZipFile(args.obb, "r", allowZip64=True) as zo:
+        pack_names = set(zo.namelist())
+        pack_methods = {i.filename: i.compress_type for i in zo.infolist() if not i.is_dir()}
+        pack_is_render = any(m == zipfile.ZIP_DEFLATED for m in pack_methods.values())
+    print("ASSEMBLE_MODE", "code-only+render-pack" if code_only else "split-code+full-pack",
+          "packType=" + ("render-pack(deflated)" if pack_is_render else "obb(stored)"))
+
     code_meta_sha = ""
     pack_gm_sha = ""
     if code_only:
         with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc:
             code_meta_sha = hashlib.sha256(zc.read("assets/bin/Data/Managed/Metadata/global-metadata.dat")).hexdigest()
+        if "assets/bin/Data/globalgamemanagers" not in pack_names:
+            raise RuntimeError("Data pack missing assets/bin/Data/globalgamemanagers")
         with zipfile.ZipFile(args.obb, "r", allowZip64=True) as zo:
-            if "assets/bin/Data/globalgamemanagers" not in zo.namelist():
-                raise RuntimeError("Render pack OBB missing assets/bin/Data/globalgamemanagers")
             pack_gm_sha = hashlib.sha256(zo.read("assets/bin/Data/globalgamemanagers")).hexdigest()
     else:
-        # Verify sealed obb_meta in split code APK matches the supplied OBB (integrity guard).
         with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc:
             if "assets/obb_meta.txt" in code_names:
                 lines = zc.read("assets/obb_meta.txt").decode("utf-8").strip().splitlines()
                 if len(lines) >= 3:
                     meta_name, meta_sha, meta_size = lines[0].strip(), lines[1].strip().lower(), int(lines[2].strip())
-                    if os.path.basename(args.obb) != meta_name:
-                        print(f"WARN OBB basename {os.path.basename(args.obb)} != sealed {meta_name}; verifying hash anyway")
-                    if os.path.getsize(args.obb) != meta_size:
-                        raise RuntimeError(f"OBB size mismatch: {os.path.getsize(args.obb)} != sealed {meta_size}")
-                    got_sha = sha256_file(args.obb).lower()
-                    if got_sha != meta_sha:
-                        raise RuntimeError(f"OBB sha256 mismatch: {got_sha} != sealed {meta_sha}")
-                    print("OBB sealed metadata verified:", meta_name, meta_sha)
+                    if os.path.basename(args.obb) == meta_name or args.obb.endswith(".obb"):
+                        if args.obb.endswith(".obb"):
+                            if os.path.getsize(args.obb) != meta_size:
+                                raise RuntimeError(f"OBB size mismatch: {os.path.getsize(args.obb)} != sealed {meta_size}")
+                            got_sha = sha256_file(args.obb).lower()
+                            if got_sha != meta_sha:
+                                raise RuntimeError(f"OBB sha256 mismatch: {got_sha} != sealed {meta_sha}")
+                            print("OBB sealed metadata verified:", meta_name, meta_sha)
+                    elif args.obb.endswith("RaftRenderPack.zip"):
+                        print("Using separate render pack zip; obb_meta sealed values not applicable")
 
     data_count = 0
     data_unc = 0
     kept_code_data = set()
     skipped_pack_data = 0
-    with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc, \
-         zipfile.ZipFile(args.obb, "r", allowZip64=True) as zo, \
-         zipfile.ZipFile(raw_apk, "w", allowZip64=True, compression=zipfile.ZIP_DEFLATED,
-                          compresslevel=args.compress_level) as zout:
-        for info in zc.infolist():
-            n = info.filename
-            if info.is_dir() or is_sig_junk(n):
-                continue
-            if n.startswith("assets/bin/Data/"):
-                if code_only and (is_code_prefix(n) or is_code_file(n)):
-                    # Keep code-coupled data from the freshly built code-only APK.
-                    copy_entry(zc, zout, info, info.compress_type)
-                    kept_code_data.add(n)
+    seen = set()
+
+    fd_code = os.open(args.code_apk, os.O_RDONLY)
+    fd_pack = os.open(args.obb, os.O_RDONLY)
+    try:
+        with zipfile.ZipFile(args.code_apk, "r", allowZip64=True) as zc, \
+             zipfile.ZipFile(args.obb, "r", allowZip64=True) as zo:
+            w = fastzip.Writer(raw_apk)
+            try:
+                # ---- code APK entries (raw copy) ----
+                for info in zc.infolist():
+                    n = info.filename
+                    if info.is_dir() or is_sig_junk(n):
+                        continue
+                    if n.startswith("assets/bin/Data/"):
+                        if code_only and (is_code_prefix(n) or is_code_file(n)):
+                            pass
+                        else:
+                            continue
+                    if n in seen:
+                        raise RuntimeError("duplicate entry from code APK: " + n)
+                    seen.add(n)
+                    off, method, crc, csize, usize, ext, flags = fastzip.local_data_offset(zc, info)
+                    if method not in (0, 8):
+                        raise RuntimeError(f"unsupported method {method} for {n}")
+                    w.add_raw(fd_code, args.code_apk, off, csize, usize, crc, method, n, ext)
+                    if n.startswith("assets/bin/Data/"):
+                        kept_code_data.add(n)
+                        data_count += 1
+                        data_unc += usize
+
+                # ---- pack entries ----
+                raw_pack = []
+                compress_pack = []
+                for info in zo.infolist():
+                    n = info.filename
+                    if info.is_dir() or is_sig_junk(n):
+                        continue
+                    if not n.startswith("assets/bin/Data/"):
+                        continue
+                    if code_only and (is_code_prefix(n) or (is_code_file(n) and n in kept_code_data)):
+                        skipped_pack_data += 1
+                        continue
+                    if n in seen:
+                        raise RuntimeError("duplicate entry from pack: " + n)
+                    seen.add(n)
+                    off, method, crc, csize, usize, ext, flags = fastzip.local_data_offset(zo, info)
+                    if method == 8:
+                        raw_pack.append((n, off, csize, usize, crc, ext))
+                    elif method == 0:
+                        compress_pack.append({"name": n, "offset": off, "size": usize, "ext_attr": ext})
+                        data_unc += usize
+                    else:
+                        raise RuntimeError(f"unsupported pack method {method} for {n}")
+                for n, off, csize, usize, crc, ext in raw_pack:
+                    w.add_raw(fd_pack, args.obb, off, csize, usize, crc, 8, n, ext)
                     data_count += 1
-                    data_unc += info.file_size
-                # Else drop minimal data from code APK; full data comes from render pack.
-                continue
-            copy_entry(zc, zout, info, info.compress_type)
-        for info in zo.infolist():
-            n = info.filename
-            if info.is_dir() or is_sig_junk(n):
-                continue
-            if not n.startswith("assets/bin/Data/"):
-                continue
-            if code_only and (is_code_prefix(n) or (is_code_file(n) and n in kept_code_data)):
-                skipped_pack_data += 1
-                continue
-            copy_entry(zo, zout, info, zipfile.ZIP_DEFLATED)
-            data_count += 1
-            data_unc += info.file_size
-    print(f"Assembled Data entries={data_count} unc={data_unc} keptCodeData={len(kept_code_data)} skippedPackCodeData={skipped_pack_data}")
+                    data_unc += usize
+                if compress_pack:
+                    for i, (n, crc, usize, comp, ext) in enumerate(
+                            fastzip.compress_entries_parallel(fd_pack, compress_pack, level=args.compress_level,
+                                                              workers=args.workers)):
+                        w.add_deflated(n, crc, usize, comp, ext)
+                        data_count += 1
+                        if (i + 1) % 1000 == 0:
+                            print(f"  compressed pack {i + 1}/{len(compress_pack)}", flush=True)
+            finally:
+                w.close()
+    finally:
+        os.close(fd_code)
+        os.close(fd_pack)
+
+    print(f"Assembled Data entries={data_count} unc={data_unc} keptCodeData={len(kept_code_data)} "
+          f"skippedPackCodeData={skipped_pack_data} rawZip={time.time() - t0:.1f}s", flush=True)
     if data_count < 1000:
-        raise RuntimeError(f"Expected >1000 assets/bin/Data entries from OBB, got {data_count}")
+        raise RuntimeError(f"Expected >1000 assets/bin/Data entries from pack, got {data_count}")
     if code_only and "assets/bin/Data/Managed/Metadata/global-metadata.dat" not in kept_code_data:
         raise RuntimeError("Code-only APK had no Managed/Metadata/global-metadata.dat kept")
 
@@ -229,10 +270,10 @@ def main():
             if got_meta != code_meta_sha:
                 raise RuntimeError("Assembled APK global-metadata.dat is not from code-only APK")
             if got_gm != pack_gm_sha:
-                raise RuntimeError("Assembled APK globalgamemanagers is not from render pack OBB")
+                raise RuntimeError("Assembled APK globalgamemanagers is not from render pack")
             print("Code-only metadata pinned; render-pack globalgamemanagers pinned")
     size = os.path.getsize(out_apk)
-    print(f"ASSEMBLE_FULL_DONE apk={out_apk} bytes={size} dataEntries={data_count}")
+    print(f"ASSEMBLE_FULL_DONE apk={out_apk} bytes={size} dataEntries={data_count} total={time.time() - t0:.1f}s")
     with open(os.path.join(args.out_dir, "SHA256SUMS.txt"), "w") as f:
         f.write(f"{sha256_file(out_apk)}  RaftOfflineFull.apk\n")
 
