@@ -1,6 +1,6 @@
-updated_utc: 2027-01-01T14:25:46Z
-runner_host_utc_epoch: 1798813546
-container_id: 
+updated_utc: 2027-01-01T14:26:48Z
+runner_host_utc_epoch: 1798813608
+container_id: dad087f96ce8
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
@@ -10,3 +10,62 @@ library_size: 202M
 
 ===== docker logs tail =====
 
+total 64K
+drwxr-xr-x 12 1001 1001 4.0K Jan  1 14:26 .
+drwxr-xr-x  4 root root 4.0K Jan  1 14:26 ..
+drwxr-xr-x  7 1001 1001 4.0K Jan  1 14:25 .git
+-rw-r--r--  1 1001 1001  229 Jan  1 14:22 .gitattributes
+drwxr-xr-x  3 1001 1001 4.0K Jan  1 14:22 .github
+-rw-r--r--  1 1001 1001  446 Jan  1 14:22 .gitignore
+drwxr-xr-x 29 1001 1001 4.0K Dec 27 06:43 Assets
+drwxr-xr-x  4 1001 1001 4.0K Jan  1 14:25 Library
+drwxr-xr-x  2 1001 1001 4.0K Jan  1 14:22 Packages
+drwxr-xr-x  2 1001 1001 4.0K Jan  1 14:22 ProjectSettings
+-rw-r--r--  1 1001 1001 8.0K Jan  1 14:22 README.md
+drwxr-xr-x  2 1001 1001 4.0K Jan  1 14:26 _ci_keys
+drwxr-xr-x  3 root root 4.0K Jan  1 14:26 build
+drwxr-xr-x  2 1001 1001 4.0K Jan  1 14:22 docs
+drwxr-xr-x  6 1001 1001 4.0K Jan  1 14:22 tools
+
+###########################
+#    Building project     #
+###########################
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "enableEntitlementLicensing": true,
+    "disableUserLogin": false,
+    "disableCollabWindow": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": ""
+
+Unity Editor version:    2021.3.45f2 (88f88f591b2e)
+Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+Kernel version:          7.0.0-1024-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2027-01-01T14:26:47.576599Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.15.4+eee609c
+  Session Id:              62ba630fe5914f74ba757680f7802b9d
+  Correlation Id:          375bbee4ef6476106117e4fd0513d0aa
+  External correlation Id: 2396660205437000462
+  Machine Id:              050eBS0HBToSYU5l+dbGmvM2syk=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.00s, validation: 0.01s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2027-01-01T14:26:47.587679Z"
+Entitlement-based licensing initiated
+[Licensing::Module] Error: Access token is unavailable; failed to update
