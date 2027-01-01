@@ -241,12 +241,26 @@ namespace RaftPort
             }
         }
 
+        static bool ProbeSplashFinished()
+        {
+            try
+            {
+                System.Type t = System.Type.GetType("UnityEngine.SplashScreen, UnityEngine.CoreModule");
+                if (t == null) t = System.Type.GetType("UnityEngine.SplashScreen");
+                if (t == null) return false;
+                var p = t.GetProperty("isFinished", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+                if (p == null) return false;
+                object v = p.GetValue(null);
+                return v is bool && (bool)v;
+            }
+            catch { return false; }
+        }
+
         void Start()
         {
             try
             {
-                bool sf = false;
-                try { sf = SplashScreen.isFinished; } catch { }
+                bool sf = ProbeSplashFinished();
                 PortLog.Stage("PROBE_START", "frame=" + Time.frameCount + " splashFinished=" + sf);
                 StartCoroutine(ProbeCoroutine());
             }
@@ -256,13 +270,13 @@ namespace RaftPort
         IEnumerator ProbeCoroutine()
         {
             yield return null;
-            PortLog.Stage("PROBE_COROUTINE_NULL", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            PortLog.Stage("PROBE_COROUTINE_NULL", "frame=" + Time.frameCount + " splashFinished=" + ProbeSplashFinished());
             yield return new WaitForEndOfFrame();
-            PortLog.Stage("PROBE_COROUTINE_EOF", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            PortLog.Stage("PROBE_COROUTINE_EOF", "frame=" + Time.frameCount + " splashFinished=" + ProbeSplashFinished());
             yield return new WaitForSecondsRealtime(1f);
-            PortLog.Stage("PROBE_COROUTINE_1S", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            PortLog.Stage("PROBE_COROUTINE_1S", "frame=" + Time.frameCount + " splashFinished=" + ProbeSplashFinished());
             yield return new WaitForSecondsRealtime(3f);
-            PortLog.Stage("PROBE_COROUTINE_4S", "frame=" + Time.frameCount + " splashFinished=" + SplashScreen.isFinished);
+            PortLog.Stage("PROBE_COROUTINE_4S", "frame=" + Time.frameCount + " splashFinished=" + ProbeSplashFinished());
         }
 
         void LateUpdate()
@@ -462,7 +476,7 @@ namespace RaftPort
             int updateTick = _probeUpdateTicks + 1;
             _probeUpdateTicks = updateTick;
             _probeFrame = Time.frameCount;
-            try { _probeSplashFinished = SplashScreen.isFinished; } catch { }
+            try { _probeSplashFinished = ProbeSplashFinished(); } catch { }
             if (updateTick <= 8)
             {
                 PortLog.Stage("PROBE_UPDATE", "tick=" + updateTick + " frame=" + Time.frameCount
