@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T12:15:57Z
-runner_host_utc_epoch: 1798805757
-container_id: dcde15dc098b
+updated_utc: 2027-01-01T12:23:14Z
+runner_host_utc_epoch: 1798806194
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 13G
+library_size: 237M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[Performance] Application.Shutdown.Progress                                                                              :        1 samples, Peak.   223 us (1.0x), Avg.   223 us, Total. 222.6 us (0.0%)
-[Performance] Application.Shutdown.GICleanupManagers                                                                     :        1 samples, Peak.  4.52 ms (1.0x), Avg.  4.52 ms, Total. 4.521 ms (0.0%)
-[Performance] Application.Shutdown.MenuCleanupClass                                                                      :        1 samples, Peak.  5.47 ms (1.0x), Avg.  5.47 ms, Total. 5.471 ms (0.0%)
-[Performance] Application.Shutdown.ADBSaveStateBeforeShutdown                                                            :        1 samples, Peak.  11.5 us (1.0x), Avg.  11.5 us, Total. 11.48 us (0.0%)
-[Performance] Application.Shutdown.RemoteShutdown                                                                        :        1 samples, Peak.  2.87 us (1.0x), Avg.  2.87 us, Total. 2.866 us (0.0%)
-[Performance] Application.Shutdown.CleanupVCProvider                                                                     :        1 samples, Peak.   210 us (1.0x), Avg.   210 us, Total. 209.5 us (0.0%)
-[Performance] Application.Shutdown.InputShutdown                                                                         :        1 samples, Peak.  8.60 us (1.0x), Avg.  8.60 us, Total. 8.596 us (0.0%)
-[Performance] Application.Shutdown.GizmoManagerDestroy                                                                   :        1 samples, Peak.  1.64 ms (1.0x), Avg.  1.64 ms, Total. 1.638 ms (0.0%)
-[Performance] Application.Shutdown.ProfilerSession                                                                       :        1 samples, Peak.  1.98 ms (1.0x), Avg.  1.98 ms, Total. 1.983 ms (0.0%)
-[Performance] Application.Shutdown.ReleaseGfxWindowOnAllGUIViews                                                         :        1 samples, Peak.  1.55 us (1.0x), Avg.  1.55 us, Total. 1.553 us (0.0%)
-[Performance] Application.Shutdown.CleanupEngine                                                                         :        1 samples, Peak.  5.70 s (1.0x), Avg.  5.70 s, Total. 5.696 s (0.2%)
-[Performance] Application.Shutdown.CleanupAssetDatabase                                                                  :        1 samples, Peak.   131 ms (1.0x), Avg.   131 ms, Total. 131.0 ms (0.0%)
-[Performance] Application.Shutdown.ScriptCompilationCleanUp                                                              :        1 samples, Peak.  8.01 us (1.0x), Avg.  8.01 us, Total. 8.015 us (0.0%)
-[Performance] Application.Shutdown.DestroyJobSystem                                                                      :        1 samples, Peak.  33.5 ms (1.0x), Avg.  33.5 ms, Total. 33.54 ms (0.0%)
-[Performance] Application.Shutdown.CleanupPersistentManager                                                              :        1 samples, Peak.  67.0 ms (1.0x), Avg.  67.0 ms, Total. 66.98 ms (0.0%)
-[Performance] Application.Shutdown.CleanupAsyncReadManager                                                               :        1 samples, Peak.  1.53 ms (1.0x), Avg.  1.53 ms, Total. 1.526 ms (0.0%)
-[Performance] Application.Shutdown.CleanupMono                                                                           :        1 samples, Peak.   576 ms (1.0x), Avg.   576 ms, Total. 576.4 ms (0.0%)
-[Performance] Application.Shutdown.CleanupStdConverters                                                                  :        1 samples, Peak.  12.4 us (1.0x), Avg.  12.4 us, Total. 12.41 us (0.0%)
-[Performance] Application.Shutdown.UnloadAllPlatformSupportModuleNativeDlls                                              :        1 samples, Peak.   691 ns (1.0x), Avg.   691 ns, Total. 691.0 ns (0.0%)
-[Performance] Application.Shutdown.UnloadAllPlatformSupportNativeLibraries                                               :        1 samples, Peak.   281 ns (1.0x), Avg.   281 ns, Total. 281.0 ns (0.0%)
-[Performance] Application.Shutdown.CleanupAutoDocumentation                                                              :        1 samples, Peak.  3.71 ms (1.0x), Avg.  3.71 ms, Total. 3.714 ms (0.0%)
-[Performance] Application.Shutdown.ShaderNameManagerDestroy                                                              :        1 samples, Peak.   173 us (1.0x), Avg.   173 us, Total. 173.4 us (0.0%)
-[Performance] Application.Shutdown.CleanupCacheServer                                                                    :        1 samples, Peak.   311 ns (1.0x), Avg.   311 ns, Total. 311.0 ns (0.0%)
-[Performance] Application.Shutdown.Virtualization_Shutdown                                                               :        1 samples, Peak.   481 ns (1.0x), Avg.   481 ns, Total. 481.0 ns (0.0%)
-[Performance] Application.Shutdown.DevConnections                                                                        :        1 samples, Peak.  63.1 us (1.0x), Avg.  63.1 us, Total. 63.10 us (0.0%)
-Exiting batchmode successfully now!
-Build succeeded
 
-###########################
-#       Build output      #
-###########################
-
-total 8.0K
-drwxr-xr-x 2 root root 4.0K Jan  1 11:37 .
-drwxr-xr-x 4 root root 4.0K Jan  1 11:53 ..
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
