@@ -47,7 +47,10 @@ public class ReflectionProbeUpdater : MonoBehaviour
 	private void Awake()
 	{
 		probe = GetComponent<ReflectionProbe>();
-		SetResolution(SkyManager.DesiredReflectionResolution);
+		// Unity clamps reflection-probe cubemaps to a 16px minimum (PC build logs the same clamp
+		// for Resolution8). Request 16 explicitly so probe.resolution never mismatches the
+		// desired value and never rebuilds the cubemap targets every frame.
+		SetResolution(Mathf.Max(16, SkyManager.DesiredReflectionResolution));
 	}
 
 	private void OnDisable()
@@ -67,8 +70,8 @@ public class ReflectionProbeUpdater : MonoBehaviour
 		}
 		else if (SkyManager.ReflectionMode != ReflectionType.None)
 		{
-			int desiredReflectionResolution = SkyManager.DesiredReflectionResolution;
-			if (desiredReflectionResolution >= 8 && probe.resolution != desiredReflectionResolution)
+			int desiredReflectionResolution = Mathf.Max(16, SkyManager.DesiredReflectionResolution);
+			if (SkyManager.DesiredReflectionResolution > 0 && probe.resolution != desiredReflectionResolution)
 			{
 				SetResolution(desiredReflectionResolution);
 			}
@@ -127,10 +130,17 @@ public class ReflectionProbeUpdater : MonoBehaviour
 
 	private void SetResolution(int resolution)
 	{
-		if (resolution < 8)
+		if (resolution < 16)
 		{
-			resolution = 8;
+			resolution = 16;
 		}
+		// Release the previous runtime targets before replacing them; otherwise a resolution change
+		// leaks four cubemap RenderTextures plus a Cubemap each time on Android/Vulkan.
+		if (renderTexture0 != null) { renderTexture0.Release(); Destroy(renderTexture0); }
+		if (renderTexture1 != null) { renderTexture1.Release(); Destroy(renderTexture1); }
+		if (renderTextureTMP != null) { renderTextureTMP.Release(); Destroy(renderTextureTMP); }
+		if (renderTextureCombined != null) { renderTextureCombined.Release(); Destroy(renderTextureCombined); }
+		if (cubemapCurrent != null) { Destroy(cubemapCurrent); cubemapCurrent = null; }
 		renderTexture0 = new RenderTexture(resolution, resolution, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default);
 		renderTexture0.dimension = TextureDimension.Cube;
 		renderTexture0.antiAliasing = 1;

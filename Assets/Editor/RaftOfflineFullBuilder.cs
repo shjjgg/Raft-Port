@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -520,6 +520,16 @@ namespace RaftPort.EditorTools
             }
 
             Color origBgColor = new Color(1f, 1f, 1f, 0f);
+            // PC build embeds its landscape splash background as Texture2D.png (2048x1152, pixel-identical
+            // to the PC globalgamemanagers background texture). Assign it explicitly: clearing it leaves
+            // the Android launch window pure white for the whole engine/bootstrap load.
+            Texture2D bgTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
+            if (bgTex == null)
+            {
+                foreach (var o in AssetDatabase.LoadAllAssetsAtPath("Assets/Texture2D/Texture2D.png"))
+                    if (o is Texture2D t) { bgTex = t; break; }
+            }
+            Debug.Log("[OfflineFull] SPLASH_BG tex=" + (bgTex != null ? bgTex.name + " " + bgTex.width + "x" + bgTex.height : "NULL"));
             PlayerSettings.SplashScreen.show = true;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.backgroundColor = origBgColor;
@@ -578,8 +588,13 @@ namespace RaftPort.EditorTools
                 }
                 var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
                 if (bgColor != null && bgColor.propertyType == SerializedPropertyType.Color) bgColor.colorValue = origBgColor;
-                foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "m_SplashScreenBackgroundPortrait",
-                                              "splashScreenBackgroundSourceLandscape", "splashScreenBackgroundSourcePortrait" })
+                foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "splashScreenBackgroundSourceLandscape" })
+                {
+                    var pr = so.FindProperty(bp);
+                    if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference)
+                        pr.objectReferenceValue = bgTex;
+                }
+                foreach (string bp in new[] { "m_SplashScreenBackgroundPortrait", "splashScreenBackgroundSourcePortrait" })
                 {
                     var pr = so.FindProperty(bp);
                     if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference)

@@ -216,6 +216,28 @@ namespace RaftPort
             catch (Exception e) { PortLog.Warn("PROBE_PLAYERLOOP_FAIL " + e.Message); }
         }
 
+        static void ProbeMapCounts(out int total, out int kgsl)
+        {
+            total = -1;
+            kgsl = -1;
+            try
+            {
+                int t = 0, k = 0;
+                using (var sr = new System.IO.StreamReader("/proc/self/maps"))
+                {
+                    string line;
+                    while ((line = sr.ReadLine()) != null)
+                    {
+                        t++;
+                        if (line.IndexOf("/kgsl-3d0", StringComparison.Ordinal) >= 0) k++;
+                    }
+                }
+                total = t;
+                kgsl = k;
+            }
+            catch { }
+        }
+
         void ProbeWatchdogLoop()
         {
             int tick = 0;
@@ -227,6 +249,10 @@ namespace RaftPort
                 try
                 {
                     double t = (DateTime.UtcNow - start).TotalSeconds;
+                    int maps = -1, kgsl = -1;
+                    // Sample VMA count every 2s: Android max_map_count (~65530) exhaustion in the
+                    // Adreno driver was the direct cause of the vulkan.adreno.so null-deref crash.
+                    if ((tick & 1) == 1) ProbeMapCounts(out maps, out kgsl);
                     PortLog.Watchdog("tick=" + tick + " t=" + t.ToString("F1")
                         + " frame=" + _probeFrame
                         + " late=" + _probeLateFrame
@@ -235,6 +261,7 @@ namespace RaftPort
                         + " preRender=" + _probePreRenderCalls
                         + " postRender=" + _probePostRenderCalls
                         + " canvas=" + _probeCanvasCalls
+                        + " maps=" + maps + " kgsl=" + kgsl
                         + " splashFinished=" + (_probeSplashFinished ? "1" : "0"));
                 }
                 catch { }

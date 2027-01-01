@@ -42,6 +42,13 @@ public class VolumetricLightRenderer : MonoBehaviour
 
 	private VolumtericResolution _currentResolution = VolumtericResolution.Half;
 
+	// Platform guard: compare against the camera size we actually built for instead of reading back
+	// RenderTexture.width/height. On some Vulkan/Android drivers the read-back width can differ from
+	// the requested pixelWidth, which made Update() rebuild every render target every frame.
+	private int _lastPixelWidth = -1;
+
+	private int _lastPixelHeight = -1;
+
 	private Texture2D _ditheringTexture;
 
 	private Texture3D _noiseTexture;
@@ -209,6 +216,8 @@ public class VolumetricLightRenderer : MonoBehaviour
 	{
 		int pixelWidth = _camera.pixelWidth;
 		int pixelHeight = _camera.pixelHeight;
+		_lastPixelWidth = pixelWidth;
+		_lastPixelHeight = pixelHeight;
 		if (_volumeLightTexture != null)
 		{
 			_volumeLightTexture.Release();
@@ -342,7 +351,7 @@ public class VolumetricLightRenderer : MonoBehaviour
 			_currentResolution = Resolution;
 			ChangeResolution();
 		}
-		if (_volumeLightTexture.width != _camera.pixelWidth || _volumeLightTexture.height != _camera.pixelHeight)
+		if (_volumeLightTexture == null || _lastPixelWidth != _camera.pixelWidth || _lastPixelHeight != _camera.pixelHeight)
 		{
 			ChangeResolution();
 		}
