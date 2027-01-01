@@ -1,6 +1,6 @@
-updated_utc: 2027-01-01T02:35:46Z
-runner_host_utc_epoch: 1798770946
-container_id: 
+updated_utc: 2027-01-01T02:36:48Z
+runner_host_utc_epoch: 1798771008
+container_id: 27f7a5abb547
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
@@ -9,4 +9,63 @@ library_size: 220M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+file:/etc/gitconfig	filter.lfs.required=true
+GIT_PRIVATE_TOKEN unset skipping
+---------- git config --list -------------
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
+filter.lfs.required=true
+---------- git config --list --show-origin -------------
+file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:/etc/gitconfig	filter.lfs.required=true
+Requesting activation
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "enableEntitlementLicensing": true,
+    "disableUserLogin": false,
+    "disableCollabWindow": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": ""
 
+Unity Editor version:    2021.3.45f2 (88f88f591b2e)
+Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+Kernel version:          7.0.0-1024-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+CreateDirectory '/root/.cache/unity3d' failed:  (current dir: /github/workspace)
+User 2167720021@qq.com logged in successfully
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 117)
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2027-01-01T02:36:46.201164Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.15.4+eee609c
+  Session Id:              1f33ceabb829432ca1039851f9f5e9ac
+  Correlation Id:          13ac719cc83da93cda05d164f3c20faa
+  External correlation Id: 386566918461152305
+  Machine Id:              mHxApyJHFEu6jU4eN/BezVabaQQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.44s, validation: 0.07s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2027-01-01T02:36:46.269501Z"
+[Licensing::Module] Connected to LicensingClient (PId: 117, launch time: 0.00, total connection time: 0.51s)
+Entitlement-based licensing initiated
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token DuQ-pBCd67...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully activated the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
