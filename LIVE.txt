@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T09:15:42Z
-runner_host_utc_epoch: 1798794942
+updated_utc: 2027-01-01T09:16:45Z
+runner_host_utc_epoch: 1798795005
 container_id: 3a1b35cbad76
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 262M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
-file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
-file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
-file:/etc/gitconfig	filter.lfs.required=true
-GIT_PRIVATE_TOKEN unset skipping
----------- git config --list -------------
-filter.lfs.clean=git-lfs clean -- %f
-filter.lfs.smudge=git-lfs smudge -- %f
-filter.lfs.process=git-lfs filter-process
-filter.lfs.required=true
----------- git config --list --show-origin -------------
-file:/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
-file:/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
-file:/etc/gitconfig	filter.lfs.process=git-lfs filter-process
-file:/etc/gitconfig	filter.lfs.required=true
-Requesting activation
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-CreateDirectory '/root/.cache/unity3d' failed:  (current dir: /github/workspace)
-User 2167720021@qq.com logged in successfully
-[Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
-[Licensing::Module] Successfully launched the LicensingClient (PId: 117)
-[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2027-01-01T09:15:40.457762Z"
-[SignatureVerifier] Application signature verification not supported on this platform.
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.15.4+eee609c
-  Session Id:              2c5f6b4237ad461ebf4dc00f34ee6e82
-  Correlation Id:          026c7a68bfb164255585a7e151601eed
-  External correlation Id: 184163824537899420
-  Machine Id:              zpStobrQXbSIZ1eLSgrUJsgrAMY=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.45s, validation: 0.08s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2027-01-01T09:15:40.533891Z"
-[Licensing::Module] Connected to LicensingClient (PId: 117, launch time: 0.00, total connection time: 0.53s)
-Entitlement-based licensing initiated
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token KUKR47_olt...
+Start importing Assets/Scripts/Game/NetworkIDTag.cs using Guid(efd0f99c4cd846b8cb98f157bbc2c6bd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '44ca6e3444dc47b3f83943d0ae3ce82f') in 0.003062 seconds 
+Start importing Assets/Scripts/Game/Message_AnimalCaptured.cs using Guid(ef722c5e8c819927d9f469c64f72006d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '535fb296c672a10574db439508fca26a') in 0.002676 seconds 
+Start importing Assets/Scripts/Game/ChatVisibilityController.cs using Guid(efc35421b01d55ddb65d899bc92cd176) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '474890f625849f9bf523bf511c1fa779') in 0.000999 seconds 
+Start importing Assets/Scripts/Game/I2/Loc/LocalizeTargetDesc_Type.cs using Guid(ef2ae7345f6a4ffe48787eb36761279d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4113c5247f552fe90fd37eeba34dadc8') in 0.002212 seconds 
+Start importing Assets/Scripts/Game/RGD_AnchorStationary.cs using Guid(ef8daf81cb78762326b03dd320c84a30) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2a059e786e0fa55fc12b8b4b757ceee7') in 0.001063 seconds 
+Start importing Assets/Scripts/Game/SceneEventInterface.cs using Guid(efcd9c1e3dc0ece236c2eb3eea409bc1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '319818c8d3ef9d2a0036677e545b9730') in 0.000937 seconds 
+Start importing Assets/Scripts/Game/MeasureRotationDelta_Animator.cs using Guid(ffb4cc6c3b911696076dbc9f04796249) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '22a18757612d008a081f66746d357e4a') in 0.000971 seconds 
+Start importing Assets/Scripts/Game/TriggerBoxExitAction.cs using Guid(ff751bfc396af6da0e49ad363c0bdf21) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '69774091a31dfdf5d9728fa6cdc0f6b4') in 0.000999 seconds 
+Start importing Assets/Scripts/Game/AI_NetworkBehaviour_HyenaBoss.cs using Guid(ffb5e72790a4d410e6e3a306acb59e80) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '01cd5e8a27e342c758f5d47cc804f1b3') in 0.001010 seconds 
+Start importing Assets/Scripts/Game/RecipeMenuItem.cs using Guid(ff88461bcc11768c615812a65958f73e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e380cb970c878f74207457b581b797ad') in 0.001019 seconds 
+Start importing Assets/Scripts/Game/Network_UserId.cs using Guid(ffa9094e947bdbb7100df86dabc1c9ab) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '16876f023a3f59406762839eccf00dbc') in 0.000972 seconds 
+Start importing Assets/Scripts/Game/ConnectingBox.cs using Guid(ffab8f3a7df6b788f24e9a4ed28d07ef) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '51cea836f5438ba3fe52c1223aa6418e') in 0.000967 seconds 
+Start importing Assets/Scripts/Game/AI_StateMachine_Boss_Varuna.cs using Guid(ff9c4118f01b2e50e22446534acc75ff) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0bf6c2bed0b3e68f13f463cdbb26ffae') in 0.001087 seconds 
+Start importing Packages/com.unity.modules.ui/package.ModuleCompilationTrigger using Guid(51fa60bb2bd1e5bc74e8cc95a7bfd5b7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4f99d6b7342e664f7c4774830ea9151f') in 0.000659 seconds 
+Start importing Packages/com.unity.modules.unityanalytics/package.ModuleCompilationTrigger using Guid(71136fc5cf34f2cc10be0e33c0b08019) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '443d6d2fb1b91ae25609308e804454ef') in 0.000581 seconds 
+Start importing Packages/com.unity.modules.tilemap/package.ModuleCompilationTrigger using Guid(a1c42005fe7c5d78585a77ce396a5eea) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '670cae442cdfe353f34cf6942a7869bd') in 0.000547 seconds 
+Start importing Packages/com.unity.modules.assetbundle/package.ModuleCompilationTrigger using Guid(222fc39b0c85d800342910da2cd64781) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e79dc439f1ed8ab8b20d36f36850a3f7') in 0.000516 seconds 
+Start importing Packages/com.unity.modules.unitywebrequest/package.ModuleCompilationTrigger using Guid(d2ec2d1228c8e67cdd913cb5609176a2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4cbdec77c2ac30d69e563d1a79f9e8e2') in 0.000584 seconds 
+Start importing Packages/com.unity.modules.ai/package.ModuleCompilationTrigger using Guid(e2d09a26ce46dc617b54e49a534ace20) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e17f2626ef2636a3575b146ec6a4631') in 0.000561 seconds 
+Start importing Packages/com.unity.modules.terrain/package.ModuleCompilationTrigger using Guid(23032f4383e95e772bce465c5896d0fd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '44ac51c681621c0669feec9069bfae13') in 0.000523 seconds 
+Start importing Packages/com.unity.modules.imageconversion/package.ModuleCompilationTrigger using Guid(830a36a23cf3ab1e61fa47940a6dc35e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0542ff9aac84be0009b07abdd72c6c4b') in 0.000589 seconds 
+Start importing Packages/com.unity.modules.unitywebrequesttexture/package.ModuleCompilationTrigger using Guid(a31a332ce3485f00f7df8d987302a29c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd6a6f4d6f44f37988278e56031a4bc15') in 0.000523 seco
+Start importing Packages/com.unity.modules.audio/package.ModuleCompilationTrigger using Guid(042dc296246916648e55a43d0eeb2036) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b2bd9c4f6f5347aff8ffd9adf9c01b19') in 0.000575 seconds 
+Start importing Packages/com.unity.modules.unitywebrequestaudio/package.ModuleCompilationTrigger using Guid(553737203d61a8109f9544a97201e1aa) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7e6caa88dbb9cf40c06c1eee4f27ec3d') in 0.000575 second
+Start importing Packages/com.unity.modules.vr/package.ModuleCompilationTrigger using Guid(b5bd8fa6f4c55ab6f09322b86d18b0e3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f2fbf90ba624f863059fa7393cede135') in 0.000527 seconds 
+Start importing Packages/com.unity.modules.vehicles/package.ModuleCompilationTrigger using Guid(e5c46c19ce0ce2e0103aa6f82df1043a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c7035dcff3e7d3c4c62cacfe08eca03f') in 0.000547 seconds 
+Start importing Packages/com.unity.modules.unitywebrequestassetbundle/package.ModuleCompilationTrigger using Guid(7610600f5c83e01041a6fe849d39279f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd1486fc647aa4639c63257024e32d4a5') in 0.000547 
+Start importing Packages/com.unity.modules.jsonserialize/package.ModuleCompilationTrigger using Guid(e6a135e3ea9cb46795d1b0e05ac3e1e5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '179fbda628a916b8d253721b1e49f45f') in 0.000516 seconds 
+Start importing Packages/com.unity.modules.video/package.ModuleCompilationTrigger using Guid(f62135e79edb837b2d2ee3c524da864c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bbaa0678316a0710a852f3aef77c0bf1') in 0.000567 seconds 
+Start importing Packages/com.unity.modules.particlesystem/package.ModuleCompilationTrigger using Guid(17f093324b67f5bd57e55b546736750e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cd924bbe232848a3ca2620edb2b5f46f') in 0.000512 seconds 
+Start importing Packages/com.unity.modules.xr/package.ModuleCompilationTrigger using Guid(c7a8b0317f4e68556d7509828e9e211e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c092f0b6e8715f8b39540597fdb40b72') in 0.000640 seconds 
+Start importing Packages/com.unity.modules.cloth/package.ModuleCompilationTrigger using Guid(082fbee38a82835433261a5e9c00e267) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7eccbb52a11d99c0d7d9277f0a017475') in 0.000497 seconds 
+Start importing Packages/com.unity.modules.androidjni/package.ModuleCompilationTrigger using Guid(c82e859b16636ddd2ca4a1f63fd34938) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '205817ba669e0e6b351c6e82d63113a1') in 0.000479 seconds 
+Start importing Packages/com.unity.modules.director/package.ModuleCompilationTrigger using Guid(c88e90bad18cceb5d182d0c805883056) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6d4fe3625cba9350122cb8b05048247d') in 0.000521 seconds 
+Start importing Packages/com.unity.modules.wind/package.ModuleCompilationTrigger using Guid(2adec19fac7df68adf1fd6eb83197bb1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '15e7ce18d8def8b8f2bd06cfe969b024') in 0.000467 seconds 
+Start importing Packages/com.unity.modules.uielements/package.ModuleCompilationTrigger using Guid(8a752aaaadd2410dd9a84e01c1bace9f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4773ffb31a2de01287ee552603e8d7cf') in 0.000552 seconds 
+Start importing Packages/com.unity.modules.uielementsnative/package.ModuleCompilationTrigger using Guid(8a1b58db370eafcb946dbce44ce054ae) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '83075fada9b5314a5bbf4e3d32c65a3c') in 0.000681 seconds 
+Start importing Packages/com.unity.modules.umbra/package.ModuleCompilationTrigger using Guid(1b6246f2248883964991eac9e9b4817c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'aa6a7d66b465c171c40b0b79c4753916') in 0.000524 seconds 
+Start importing Packages/com.unity.modules.terrainphysics/package.ModuleCompilationTrigger using Guid(cbb1a39d56ce4d9ac1a46ac505893fa7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3f06407a1f76b2118d8c09fb2f22c3cd') in 0.000566 seconds 
+Start importing Packages/com.unity.modules.animation/package.ModuleCompilationTrigger using Guid(db8e609a39b9b231fccc54e5fa4cbd1b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cc0bd340e800b8ca15c18eab5636292c') in 0.000494 seconds 
+Start importing Packages/com.unity.modules.physics/package.ModuleCompilationTrigger using Guid(5c1ee4056d0ac7ad3c5a16597fcaa38a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b82a50f5af77343cba972b38531a38a') in 0.000495 seconds 
+Start importing Packages/com.unity.modules.subsystems/package.ModuleCompilationTrigger using Guid(8d4bc6bfa28760b29f13174d6b6ea710) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c2814b6c2993e8e882ff890e64ad0a6f') in 0.000491 seconds 
+Start importing Packages/com.unity.modules.screencapture/package.ModuleCompilationTrigger using Guid(cd561f5f687aed43bf280c27a84f79e3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '274072eeb65f55249b4bdfbc347dac35') in 0.000541 seconds 
+Start importing Packages/com.unity.modules.unitywebrequestwww/package.ModuleCompilationTrigger using Guid(ae87256f29d9c8b50490f4caf75b2c41) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e350502fcf6deec7cbb3d53b4e7109a0') in 0.000549 seconds 
+Start importing Packages/com.unity.modules.imgui/package.ModuleCompilationTrigger using Guid(be13c398521e3c1ad21fb9da30ab2ab6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '723283324acefc0c72d80fb1d2552556') in 0.000621 seconds 
+Start importing Packages/com.unity.modules.physics2d/package.ModuleCompilationTrigger using Guid(fe6a6957b37b61417b457a1e0541791d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '84ae7d43c25d4e88823596a24be44728') in 0.000520 seconds 
+[ScriptCompilation] Requested script compilation because: InitialRefresh: Force Refresh Recompile flag enabled
+[API Updater] Processing imported assemblies took 156 ms (45/45 assembly(ies)).
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/FMODUnityResonance.dll" --output "/tmp/tmp4223cdc7.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/works
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/FMODUnity.dll" --output "/tmp/tmp77c3d5d0.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/Libr
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/Unity.Timeline.dll" --output "/tmp/tmp57b188c.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/FbxBuildTestAssets.dll" --output "/tmp/tmp67ed098a.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/works
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/JBooth.MicroSplat.Core.dll" --output "/tmp/tmp565a8941.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/w
+Filename: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono
+Arguments: "/opt/unity/Editor/Data/Tools/ScriptUpdater/AssemblyUpdater.exe" update -a "Assets/Plugins/MeshExtension.dll" --output "/tmp/tmp129ca922.tmp" --api-version 2021.3.45f2  -s "/opt/unity/Editor/Data/Managed:+/github/workspace/Assets:+/github/workspace/
