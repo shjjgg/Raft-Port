@@ -1,33 +1,14 @@
-updated_utc: 2027-01-01T04:13:21Z
-runner_host_utc_epoch: 1798776801
+updated_utc: 2027-01-01T04:14:24Z
+runner_host_utc_epoch: 1798776864
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
+last_compiling_shader: Compiling shader "Nature/SpeedTree8" pass "DEFERRED" (vp)
 library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 0.48 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.86s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Particles/Standard Unlit in 0.00s
-    vulkan (total internal programs: 48, unique: 16)
-Compiling shader "Sprites/Diffuse" pass "FORWARD" (vp)
-    Full variant space:         44
-    After settings filtering:   44
-    After built-in stripping:   96
-    After scriptable stripping: 96
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 2.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (9.40s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Sprites/Diffuse" pass "FORWARD" (vp)
-    Full variant space:         20
-    After settings filtering:   20
-    After built-in stripping:   60
-    After scriptable stripping: 60
-    Processed in 0.00 seconds
     starting compilation...
     finished in 1.36 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 60 variants (5.32s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
@@ -69,3 +50,22 @@ Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
     starting compilation...
     [ 60s] 449 / 1920 variants ready
     [121s] 888 / 1920 variants ready
+    [181s] 1572 / 1920 variants ready
+    finished in 195.85 seconds. Local cache hits 476 (0.14s CPU time), remote cache hits 0 (0.00s CPU time), compiled 1444 variants (782.61s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.03s
+Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
+    Full variant space:         800
+    After settings filtering:   800
+    After built-in stripping:   600
+    After scriptable stripping: 600
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 29.28 seconds. Local cache hits 148 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 452 variants (116.80s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.01s
+Compiling shader "Nature/SpeedTree8" pass "DEFERRED" (vp)
+    Full variant space:         3040
+    After settings filtering:   3040
+    After built-in stripping:   960
+    After scriptable stripping: 960
+    Processed in 0.00 seconds
+    starting compilation...
