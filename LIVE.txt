@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T11:23:10Z
-runner_host_utc_epoch: 1798802590
+updated_utc: 2027-01-01T11:24:13Z
+runner_host_utc_epoch: 1798802653
 container_id: 5859e96f8f50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
-    vulkan (total internal programs: 12, unique: 4)
-Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:248)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
-
-[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
-
-DisplayProgressbar: Initializing
-Android PostProcess task "Initializing" took 1.9468 ms
-DisplayProgressbar: Check gradle project collisions
-Android PostProcess task "Check gradle project collisions" took 0.6368 ms
-DisplayProgressbar: Preparing banner
-Android PostProcess task "Preparing banner" took 2.449 ms
-DisplayProgressbar: Incremental Player Build
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
+[ 619/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/43f400c3dff13b045a53213ed8722f6a
+[ 620/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/ed9adff18ebcbf84a810cf00263c2d56
+[ 621/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/72e564fc1a4d9d743ae9d5d5698003e0
+[ 622/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/ee7b17b87be70874cbd887676d444860
+[ 623/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/4b14d74bcc2dbd54ba44f1a5c4528165
+[ 624/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/589e2dab94e80534384b0f4983c5c47b
+[ 625/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/932a758219a314441bb847e261050486
+[ 626/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/45e73f8ad1295be42889522544caca06
+[ 627/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/4ab7ff5d654152a4f82894d14813d647
+[ 628/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5accfa91c7811804f936c66df1ed2f4a
+[ 629/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/e82cb523cc9909248a353feb4130e3a0
+[ 630/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/82e28c2d4f44cd74985b88675a649697
+[ 631/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/6e2971ff7fb0f464cbc51df654eb7b2e
+[ 632/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/26da727c269304746b466e97128c5d00
+[ 633/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/3301c93ad00c0e146b299bf441ea1e44
+[ 634/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/823af008bc213ba4b9692b8cf6556cf8
+[ 635/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/01af066aaf3106c4583d4203afbe8ff1
+[ 636/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/3d2999c2a6001704e9afee500a8708ac
+[ 637/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/07a9726535bcc7b47b9891d41c28fade
+[ 638/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/7929676d6229eeb46a16cc9fee965b1a
+[ 639/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/a618de8b27261ab478877497ca3bad42
+[ 640/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/07d98fa48b4311c41a6eb67a001e6c7f
+[ 641/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/d61bcd249ecf5a1409188ad765a86f08
+[ 642/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/b49886828f75aae428d0b214f4f45afe
+[ 643/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/1d85223af87e5044b91e9736b7e373a0
+[ 644/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/969fbf3b2c9fc9c47955246db6c30150
+[ 645/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/1427062ec066f244297e0fc1fc93bdf7
+[ 646/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/64b97e0d8855bff4899a4ef77037d4ba
+[ 647/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/24b77577496b922409084fab856bcf87
+[ 648/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5062925f9b968654fbc644d53dff1e35
+[ 649/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5cd3500846cd1d747bdebdbaa6718de5
+[ 650/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/ca8981204493b7a44a714d203cbb1ab6
+[ 651/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/3d77380a5afe8304fb03ed6586a9b032
+[ 652/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/5848aa1f438e76a4ca1e0d47e856143f
+[ 653/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/87f95c29b4957064384c6144adf5e990
+[ 654/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/6f143ad0d16c7b94faf5c1aaca59cd71
+[ 655/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/20eab597c2924444e8bafc18810ce6b1
+[ 656/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/597afaa1a5c27174e843ab579467d90a
+[ 657/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/01f063a45100e9d4f8c17d02b9208e91
+[ 658/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/b954e85d22602ff40b350dbe4b06b451
+[ 659/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/0e6a0277ad8c6fc48836f2fba11f3a0f
+[ 660/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/f4395b1962700a34eab4378d9393ae1d
+[ 661/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/11ed0fc0762c70d459373c5eb8cc7806
+[ 662/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/ccf63b3b4ac3e7543814cd1a788bfe5b
+[ 663/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/41d998006cacd80408dac3a010bea608
+[ 664/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/eaf5eaef0e0dd064791f9c2493d3a5bc
+[ 665/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/e883834a56174e646b2e76333d1a3dd7
+[ 666/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/8f55164b4def59a4c8a34134f203669d
+[ 667/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/f2cd03c58ca7a62438babf9bf7b8a8de
+[ 668/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/64de796930914114ba0293a238f96320
+[ 669/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/140b552647790d444a3bfd0d4ed2adf7
+[ 670/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/0f08401c36fd59440930b0ea6b62036a
+[ 671/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/248783b92a542bb49ab9a214ecf9d50c
+[ 672/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/70f6cb45a8ebdaf4fb935c8cb225b831
+[ 673/2818  0s] CopyFiles Library/Bee/artifacts/Android/Obb/assets/bin/Data/97d38e674e85c68439709517f2367e33
+[ 674/2818  0s] CopyFiles Library/Bee/artifacts/AnStarting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/u
 WorkingDir: /github/workspace
-ExitCode: 4 Duration: 0s697ms
-[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
-Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
-WorkingDir: /github/workspace
-ExitCode: 0 Duration: 1s425ms
-Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+ExitCode: 0 Duration: 1s659ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler2.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
 WorkingDir: /github/workspace
