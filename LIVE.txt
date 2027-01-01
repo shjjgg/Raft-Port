@@ -1,14 +1,39 @@
-updated_utc: 2027-01-01T09:43:00Z
-runner_host_utc_epoch: 1798796580
+updated_utc: 2027-01-01T09:44:03Z
+runner_host_utc_epoch: 1798796643
 container_id: 3a1b35cbad76
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-shader_errors_total: 15
+shader_errors_total: 596
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Hidden/Post FX/Lut Generator" pass "" (vp)
+last_compiling_shader: Compiling shader "Hidden/TerrainEngine/CrossBlendNeighbors" pass "" (vp)
 library_size: 2.0G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Blit Copy Highest Mip" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/TerrainEngine/TerrainLayerUtils in 0.00s
+    vulkan (total internal programs: 9, unique: 3)
+Compiling shader "Hidden/TerrainEngine/CrossBlendNeighbors" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/TerrainEngine/CrossBlendNeighbors in 0.00s
+    vulkan (total internal programs: 3, unique: 1)
+Asset 'Rat_Animator': Transition 'AnyState -> MoveBlendTree' in state 'AnyState' doesn't have an Exit Time or any condition, transition will be ignored
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
 UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
 UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
@@ -18,54 +43,29 @@ RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Edito
 
 [/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
 
-Compiling shader "Hidden/Post FX/Fog" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.04s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Fog" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.01 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.04s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Fog in 0.00s
-    vulkan (total internal programs: 0, unique: 0)
-Shader error in 'Hidden/Post FX/Fog': redefinition of '_MainTex_ST' at line 105 (on vulkan)
+Asset 'Scarab_Animator': Transition 'AnyState -> MoveBlendTree' in state 'AnyState' doesn't have an Exit Time or any condition, transition will be ignored
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:134)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
 
-Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER2 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PBS_USE_BRDF2
-Disabled keywords: FOG_EXP FOG_EXP2 FOG_LINEAR SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGIST
-Shader error in 'Hidden/Post FX/Fog': redefinition of '_MainTex_ST' at line 216 (on vulkan)
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
 
-Compiling Subshader: 0, Pass: , Vertex program with <no keywords>
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PBS_USE_BRDF2
-Disabled keywords: FOG_EXP FOG_EXP2 FOG_LINEAR SHADER_API_GLES30 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGIST
-Compiling compute shader "Ripples - Transfer"
-    starting stripping...
-    finished in 0.00 seconds. 2 of 2 variants left
-    2 variants, starting compilation...
-    finished in 0.00 seconds. Local cache hits 0, remote cache hits 0, compiled 2 variants
-Compiling shader "Hidden/Post FX/Lut Generator" pass "" (vp)
-    Full variant space:         3
-    After settings filtering:   3
-    After built-in stripping:   9
-    After scriptable stripping: 9
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.21s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Lut Generator in 0.00s
-    vulkan (total internal programs: 0, unique: 0)
-Shader error in 'Hidden/Post FX/Lut Generator': redefinition of '_MainTex_ST' at line 136 (on vulkan)
-
-Compiling Subshader: 0, Pass: , Vertex program with TONEMAPPING_NEUTRAL
-Platform defines: SHADER_API_MOBILE UNITY_ENABLE_REFLECTION_BUFFERS UNITY_HARDWARE_TIER1 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_NO_CUBEMAP_ARRAY UNITY_NO_DXT5nm UNITY_NO_FULL_STANDARD_SHADER UNITY_NO_RGBM UNITY_NO_SCREENSPACE_SHADOWS UNITY_PBS_USE_BRDF3
-Disabled keywords: SHADER_API_GLES30 TONEMAPPING_FILMIC UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_NATIVE_SHADOW_LOOKUPS UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HALF_PRECISION_FRAGMENT_SHADER_REGISTERS UNITY
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
