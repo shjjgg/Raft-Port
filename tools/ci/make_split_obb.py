@@ -72,7 +72,11 @@ def stream_copy_entry(zin, zout, info, compress_type):
     zi.compress_type = compress_type
     zi.external_attr = info.external_attr
     zi.create_system = info.create_system
-    with zin.open(info, "r") as src, zout.open(zi, mode="w", force_zip64=True) as dst:
+    # Android's zipalign/libziparchive rejects local headers carrying forced ZIP64
+    # extras, even when sizes fit in 32 bits. Only request ZIP64 for truly huge entries;
+    # the central directory still switches to ZIP64 automatically when offsets need it.
+    need_zip64 = info.file_size >= 0xFFFFFFFF
+    with zin.open(info, "r") as src, zout.open(zi, mode="w", force_zip64=need_zip64) as dst:
         shutil.copyfileobj(src, dst, 8 * 1024 * 1024)
 
 
