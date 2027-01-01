@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T08:58:51Z
-runner_host_utc_epoch: 1798793931
+updated_utc: 2027-01-01T08:59:54Z
+runner_host_utc_epoch: 1798793994
 container_id: 4dab28c84e77
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,62 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #5 mono_get_runtime_build_info
- #6 mono_runtime_invoke
- #7 mono_runtime_invoke
- #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
- #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
- #12 MonoBehaviour::RemoveFromManager()
- #13 GameObject::ActivateAwakeRecursivelyInternal(DeactivateOperation, AwakeFromLoadQueue&)
- #14 GameObject::ActivateAwakeRecursively(DeactivateOperation)
- #15 GameObject::Deactivate(DeactivateOperation)
- #16 DestroyObjectHighLevel_Internal(Object*, bool)
- #17 DestroyObjectHighLevel(Object*, bool)
- #18 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
- #19 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
- #20 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
- #21 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
- #22 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #23 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #24 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #25 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #26  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #27  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #28  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #29  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #30  (Mono JIT Code) [RaftOfflineFullBuilder.cs:134] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool)
- #31  (Mono JIT Code) [RaftOfflineFullBuilder.cs:38] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
- #32 mono_get_runtime_build_info
- #33 mono_runtime_invoke
- #34 mono_runtime_invoke
- #35 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #36 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #37 Application::ParseARGVCommands()
- #38 Application::FinishLoadingProject()
- #39 InitializeUnity(void*)
- #40 g_main_context_check
- #41 g_main_context_dispatch
- #42 g_io_channel_new_file
- #43 g_main_loop_run
- #44 gtk_main
- #45 main
- #46 __libc_init_first
- #47 __libc_start_main
- #48 _start
+	Integration:            69.524 ms
+	Integration of assets:  48.574 ms
+	Thread Wait Time:       -0.229 ms
+	Total Operation Time:   409.023 ms
+Unloading 25 unused Assets / (1.4 MB). Loaded Objects now: 38107.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 23.725196 ms (FindLiveObjects: 3.025648 ms CreateObjectMapping: 0.861858 ms MarkObjects: 19.266952 ms  DeleteObjects: 0.570066 ms)
 
-Unloading 5450 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-[Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainScene.unity'
-	Deserialize:            3156.955 ms
-	Integration:            2948.340 ms
-	Integration of assets:  612.968 ms
-	Thread Wait Time:       -0.975 ms
-	Total Operation Time:   6717.288 ms
-Unloading 8042 unused Assets / (99.5 MB). Loaded Objects now: 62107.
-Memory consumption went from 1.35 GB to 1.25 GB.
-Total: 721.959789 ms (FindLiveObjects: 170.107286 ms CreateObjectMapping: 2.784050 ms MarkObjects: 346.057826 ms  DeleteObjects: 203.007613 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/41#Landmark_Small#8.unity'
+	Deserialize:            134.207 ms
+	Integration:            40.074 ms
+	Integration of assets:  9.862 ms
+	Thread Wait Time:       -0.020 ms
+	Total Operation Time:   184.123 ms
+Unloading 53 unused Assets / (1.4 MB). Loaded Objects now: 39570.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 18.261060 ms (FindLiveObjects: 2.828777 ms CreateObjectMapping: 0.782230 ms MarkObjects: 14.054269 ms  DeleteObjects: 0.595453 ms)
 
-Created GICache directory at /root/.cache/unity3d/GiCache. Took: 0.011s, timestamps: [939.005 - 939.017]
-gi::BakeBackendSwitch: switching bake backend from 3 to 0.
+Opening scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/42#Landmark_Small#9.unity'
+	Deserialize:            167.219 ms
+	Integration:            41.863 ms
+	Integration of assets:  11.552 ms
+	Thread Wait Time:       -0.075 ms
+	Total Operation Time:   220.559 ms
+Unloading 19 unused Assets / (1.4 MB). Loaded Objects now: 40327.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 17.354415 ms (FindLiveObjects: 2.948844 ms CreateObjectMapping: 0.710544 ms MarkObjects: 13.440989 ms  DeleteObjects: 0.253636 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+Unloading 36 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/43#Landmark_Small#10.unity'
+	Deserialize:            354.456 ms
+	Integration:            40.275 ms
+	Integration of assets:  36.540 ms
+	Thread Wait Time:       -0.161 ms
+	Total Operation Time:   431.111 ms
+Unloading 23 unused Assets / (1.4 MB). Loaded Objects now: 39516.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 23.369147 ms (FindLiveObjects: 3.127219 ms CreateObjectMapping: 1.117257 ms MarkObjects: 18.808622 ms  DeleteObjects: 0.315287 ms)
+
+Opening scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+Unloading 102 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Landmarks/44#Landmark_Vasagatan.unity'
+	Deserialize:            734.176 ms
+	Integration:            419.862 ms
+	Integration of assets:  50.594 ms
+	Thread Wait Time:       -0.221 ms
+	Total Operation Time:   1204.410 ms
+Unloading 104 unused Assets / (1.4 MB). Loaded Objects now: 51684.
+Memory consumption went from 0.76 GB to 0.76 GB.
+Total: 18.617077 ms (FindLiveObjects: 3.841078 ms CreateObjectMapping: 0.886665 ms MarkObjects: 13.299269 ms  DeleteObjects: 0.589454 ms)
