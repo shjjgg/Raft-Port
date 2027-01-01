@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T09:05:07Z
-runner_host_utc_epoch: 1798794307
+updated_utc: 2027-01-01T09:06:09Z
+runner_host_utc_epoch: 1798794369
 container_id: 4dab28c84e77
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
-shader_errors_total: 116
+shader_errors_total: 596
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Graphy/Graph Standard" pass "" (vp)
+last_compiling_shader: Compiling shader "Particles/Standard Surface" pass "DEFERRED" (vp)
 library_size: 2.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    finished in 0.00 seconds. Local cache hits 3 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader UltimateWater/Utility/Map Local Displacements in 0.00s
-    vulkan (total internal programs: 9, unique: 2)
-Compiling shader "UltimateWater/Underwater/Compose Underwater Mask" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
+
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+Compiling compute shader "ConvertDepthToArray"
+    starting stripping...
+    finished in 0.00 seconds. 1 of 1 variants left
+    1 variants, starting compilation...
+    finished in 0.00 seconds. Local cache hits 0, remote cache hits 0, compiled 1 variants
+LightingSettings: switching bake backend from 1 to 0.
+LightingSettings: switching bake backend from 1 to 0.
+Compiling shader "Particles/Standard Surface" pass "ShadowCaster" (vp)
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   24
+    After scriptable stripping: 24
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.03 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.07s CPU time), skipped 0 variants
+    finished in 0.00 seconds. Local cache hits 24 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader UltimateWater/Underwater/Compose Underwater Mask in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "DrinkingGlass" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
+Compiling shader "Particles/Standard Surface" pass "FORWARD" (vp)
+    Full variant space:         1056
+    After settings filtering:   1056
+    After built-in stripping:   192
+    After scriptable stripping: 192
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.39s CPU time), skipped 0 variants
+    finished in 0.15 seconds. Local cache hits 192 (0.61s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "DrinkingGlass" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
+Compiling shader "Particles/Standard Surface" pass "DEFERRED" (vp)
+    Full variant space:         96
+    After settings filtering:   96
+    After built-in stripping:   96
+    After scriptable stripping: 96
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.13 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.34s CPU time), skipped 0 variants
+    finished in 0.18 seconds. Local cache hits 96 (0.73s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "DrinkingGlass" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "DrinkingGlass" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader DrinkingGlass in 0.00s
-    vulkan (total internal programs: 12, unique: 4)
-Compiling shader "Graphy/Graph Standard" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
+Serialized binary data for shader Particles/Standard Surface in 0.00s
+    vulkan (total internal programs: 312, unique: 168)
+Compressed shader 'Particles/Standard Surface' on vulkan from 1.15MB to 0.10MB
+Compressed shader 'Particles/Standard Surface' in 0.01s
