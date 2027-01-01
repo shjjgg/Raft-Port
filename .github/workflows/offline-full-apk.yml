@@ -7,9 +7,9 @@ on:
         required: true
         default: assets-full-v1
       build_mode:
-        description: 构建模式：render-pack=全量渲染/资源构建并组装完整APK（更新OBB资源包）；code=仅代码APK+复用OBB组装完整APK；split=仅拆分包；single=旧直出完整APK
+        description: 构建模式：code=仅代码APK+复用OBB组装完整APK（默认，日常改代码用）；render-pack=全量渲染/资源构建并组装完整APK（仅资产/Shader/场景变化时用）；split=仅拆分包；single=旧直出完整APK
         required: true
-        default: render-pack
+        default: code
         type: choice
         options:
           - render-pack
