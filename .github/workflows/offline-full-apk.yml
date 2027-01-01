@@ -7,13 +7,14 @@ on:
         required: true
         default: assets-full-v1
       build_mode:
-        description: 构建模式：code=仅代码APK+复用OBB组装完整APK（默认，日常改代码用）；render-pack=全量渲染/资源构建并组装完整APK（仅资产/Shader/场景变化时用）；split=仅拆分包；single=旧直出完整APK
+        description: 构建模式：code=仅代码APK+复用OBB组装完整APK（默认）；mainmenu=只编译MainMenuScene并单独出单APK（快速验证主菜单）；render-pack=全量40场景构建并组装完整APK（仅资产/Shader/场景变化时用）；split=仅拆分包；single=旧直出完整APK
         required: true
         default: code
         type: choice
         options:
           - render-pack
           - code
+          - mainmenu
           - split
           - single
 permissions:
@@ -278,11 +279,11 @@ jobs:
       with:
         unityVersion: ${{ env.UNITY_VERSION }}
         targetPlatform: Android
-        buildMethod: ${{ inputs.build_mode == 'code' && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineCodeOnly' || (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split') && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineSplit' || 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull' }}
+        buildMethod: ${{ inputs.build_mode == 'code' && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineCodeOnly' || inputs.build_mode == 'mainmenu' && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineMainMenu' || (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split') && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineSplit' || 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull' }}
         versioning: None
         androidExportType: androidPackage
         buildsPath: build
-        buildName: ${{ inputs.build_mode == 'code' && 'RaftCodeOnly' || (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split') && 'RaftSplit' || 'RaftOfflineFull' }}
+        buildName: ${{ inputs.build_mode == 'code' && 'RaftCodeOnly' || inputs.build_mode == 'mainmenu' && 'RaftMainMenu' || (inputs.build_mode == 'render-pack' || inputs.build_mode == 'split') && 'RaftSplit' || 'RaftOfflineFull' }}
     - name: Stop live Unity log mirror
       if: always()
       run: touch /tmp/stop_unity_log_mirror
@@ -315,13 +316,17 @@ jobs:
         print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
         PY
     - name: Verify fixed APK signature (must match pinned release certificate)
-      if: success() && inputs.build_mode == 'single'
+      if: success() && (inputs.build_mode == 'single' || inputs.build_mode == 'mainmenu')
       shell: bash
       env:
         EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
       run: |
         set -e
-        APK="build/Android/RaftOfflineFull.apk"
+        if [ "${{ inputs.build_mode }}" = "mainmenu" ]; then
+          APK="build/Android/RaftMainMenu.apk"
+        else
+          APK="build/Android/RaftOfflineFull.apk"
+        fi
         if [ ! -f "$APK" ]; then APK=$(ls -S build/**/*.apk 2>/dev/null | head -1); fi
         APKSIGNER=""
         for d in "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/* /usr/local/lib/android/sdk/build-tools/*; do
@@ -475,8 +480,26 @@ jobs:
           (cd /tmp/apkparts && sha256sum RaftOfflineFull.apk > SHA256SUMS.txt)
           gh release upload offline-shaderfix-apk -R "${{ github.repository }}" --clobber /tmp/apkparts/RaftOfflineFull.apk.part_* /tmp/apkparts/SHA256SUMS.txt
         fi
-    - name: Upload Evidence & APK artifact (single/split)
-      if: always() && (inputs.build_mode == 'single' || inputs.build_mode == 'split')
+    - name: Upload mainmenu APK to Release offline-mainmenu-apk
+      if: always() && inputs.build_mode == 'mainmenu'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        APK="build/Android/RaftMainMenu.apk"
+        if [ ! -f "$APK" ]; then echo "mainmenu APK missing"; exit 1; fi
+        SIZE=$(stat -c%s "$APK")
+        echo "MainMenu APK: $APK ($SIZE bytes)"
+        mkdir -p /tmp/mainmenu_apk
+        cp "$APK" /tmp/mainmenu_apk/RaftMainMenu.apk
+        (cd /tmp/mainmenu_apk && sha256sum RaftMainMenu.apk > SHA256SUMS.txt)
+        gh release view offline-mainmenu-apk -R "${{ github.repository }}" >/dev/null 2>&1 || \
+          gh release create offline-mainmenu-apk -R "${{ github.repository }}" --target "${{ github.ref_name }}" \
+            --title "Raft MainMenu-only APK (single scene build)" --notes "Only MainMenuScene is compiled into this APK."
+        gh release upload offline-mainmenu-apk -R "${{ github.repository }}" --clobber /tmp/mainmenu_apk/RaftMainMenu.apk /tmp/mainmenu_apk/SHA256SUMS.txt
+    - name: Upload Evidence & APK artifact (single/split/mainmenu)
+      if: always() && (inputs.build_mode == 'single' || inputs.build_mode == 'split' || inputs.build_mode == 'mainmenu')
       uses: actions/upload-artifact@v4
       with:
         name: raft-offline-shaderfix-apk

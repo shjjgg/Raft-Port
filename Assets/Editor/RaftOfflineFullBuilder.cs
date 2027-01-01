@@ -42,6 +42,15 @@ namespace RaftPort.EditorTools
             BuildCore(true);
         }
 
+        /// <summary>
+        /// 只编译主菜单场景（MainMenuScene）的单 APK 构建入口，主要用于快速验证主菜单/启动画面。
+        /// 仍需完整项目资产在场以解析 MainMenuScene 的引用，但 BuildPlayer.scenes 只包含 MainMenuScene。
+        /// </summary>
+        public static void BuildOfflineMainMenu()
+        {
+            BuildCore(false, true);
+        }
+
 
         /// <summary>
         /// 独立代码 APK 构建入口（GameCI buildMethod = RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineCodeOnly）。
@@ -156,9 +165,9 @@ namespace RaftPort.EditorTools
             catch (Exception e) { Debug.LogWarning("[OfflineCode] ClearAlwaysIncludedShaders skipped: " + e.Message); }
         }
 
-        static void BuildCore(bool split)
+        static void BuildCore(bool split, bool mainMenuOnly = false)
         {
-            string outApk = split ? "build/AndroidSplit/RaftSplit.apk" : OutputApk;
+            string outApk = mainMenuOnly ? "build/Android/RaftMainMenu.apk" : (split ? "build/AndroidSplit/RaftSplit.apk" : OutputApk);
             try
             {
                 RaftBuilder.Configure();
@@ -171,15 +180,30 @@ namespace RaftPort.EditorTools
                 BuildPortFullAssetKeeper();
                 EnsureBlueSplash();
 
-                var scenes = EditorBuildSettings.scenes
-                    .Where(s => s.enabled && !string.IsNullOrEmpty(s.path) && !s.path.EndsWith("Boot.unity"))
-                    .Select(s => s.path)
-                    .ToArray();
+                string[] scenes;
+                if (mainMenuOnly)
+                {
+                    var main = EditorBuildSettings.scenes
+                        .Where(s => s.enabled && !string.IsNullOrEmpty(s.path) && s.path.Contains("MainMenuScene"))
+                        .Select(s => s.path)
+                        .ToArray();
+                    if (main.Length == 0)
+                        throw new Exception("MainMenuScene not found in EditorBuildSettings");
+                    scenes = new[] { main[0] };
+                    Debug.Log("[OfflineMainMenu] BUILD_SCOPE=mainmenu scene=" + scenes[0]);
+                }
+                else
+                {
+                    scenes = EditorBuildSettings.scenes
+                        .Where(s => s.enabled && !string.IsNullOrEmpty(s.path) && !s.path.EndsWith("Boot.unity"))
+                        .Select(s => s.path)
+                        .ToArray();
 
-                if (scenes.Length != 40)
-                    throw new Exception("Expected 40 build scenes for full offline build, got " + scenes.Length);
-                if (!scenes[0].Contains("MainMenuScene") || !scenes[1].EndsWith("/MainScene.unity"))
-                    throw new Exception("Unexpected scene order: [0]=" + scenes[0] + " [1]=" + scenes[1]);
+                    if (scenes.Length != 40)
+                        throw new Exception("Expected 40 build scenes for full offline build, got " + scenes.Length);
+                    if (!scenes[0].Contains("MainMenuScene") || !scenes[1].EndsWith("/MainScene.unity"))
+                        throw new Exception("Unexpected scene order: [0]=" + scenes[0] + " [1]=" + scenes[1]);
+                }
 
                 Directory.CreateDirectory(Path.GetDirectoryName(outApk) ?? (split ? "build/AndroidSplit" : "build/Android"));
                 Directory.CreateDirectory(EvidenceDir);
