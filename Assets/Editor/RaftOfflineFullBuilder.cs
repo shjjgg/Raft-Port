@@ -520,16 +520,18 @@ namespace RaftPort.EditorTools
             }
 
             Color origBgColor = new Color(1f, 1f, 1f, 0f);
-            // PC build embeds its landscape splash background as Texture2D.png (2048x1152, pixel-identical
-            // to the PC globalgamemanagers background texture). Assign it explicitly: clearing it leaves
-            // the Android launch window pure white for the whole engine/bootstrap load.
-            Texture2D bgTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
-            if (bgTex == null)
+            // Unity's splash background image field is a Sprite reference (fileID 21300000), not a
+            // Texture2D; assigning the Texture2D left the built PlayerSettings background null.
+            // Texture2D.png is imported as a single Sprite and carries the original PC pixels (2048x1152).
+            Sprite bgSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Texture2D/Texture2D.png");
+            if (bgSprite == null)
             {
                 foreach (var o in AssetDatabase.LoadAllAssetsAtPath("Assets/Texture2D/Texture2D.png"))
-                    if (o is Texture2D t) { bgTex = t; break; }
+                    if (o is Sprite s) { bgSprite = s; break; }
             }
-            Debug.Log("[OfflineFull] SPLASH_BG tex=" + (bgTex != null ? bgTex.name + " " + bgTex.width + "x" + bgTex.height : "NULL"));
+            Texture2D bgTex = bgSprite != null ? bgSprite.texture : AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/Texture2D.png");
+            Debug.Log("[OfflineFull] SPLASH_BG sprite=" + (bgSprite != null ? bgSprite.name + " " + bgSprite.rect.width + "x" + bgSprite.rect.height : "NULL")
+                + " tex=" + (bgTex != null ? bgTex.name + " " + bgTex.width + "x" + bgTex.height : "NULL"));
             PlayerSettings.SplashScreen.show = true;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.backgroundColor = origBgColor;
@@ -588,11 +590,15 @@ namespace RaftPort.EditorTools
                 }
                 var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
                 if (bgColor != null && bgColor.propertyType == SerializedPropertyType.Color) bgColor.colorValue = origBgColor;
-                foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "splashScreenBackgroundSourceLandscape" })
+                var bgLandscape = so.FindProperty("splashScreenBackgroundSourceLandscape");
+                if (bgLandscape != null && bgLandscape.propertyType == SerializedPropertyType.ObjectReference)
                 {
-                    var pr = so.FindProperty(bp);
-                    if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference)
-                        pr.objectReferenceValue = bgTex;
+                    bgLandscape.objectReferenceValue = bgSprite;
+                    Debug.Log("[OfflineFull] SPLASH_BG_ASSIGN prop=splashScreenBackgroundSourceLandscape value=" + (bgLandscape.objectReferenceValue != null ? bgLandscape.objectReferenceValue.name : "null"));
+                }
+                else
+                {
+                    Debug.LogError("[OfflineFull] SPLASH_BG_ASSIGN missing property splashScreenBackgroundSourceLandscape");
                 }
                 foreach (string bp in new[] { "m_SplashScreenBackgroundPortrait", "splashScreenBackgroundSourcePortrait" })
                 {
@@ -628,10 +634,10 @@ namespace RaftPort.EditorTools
                 AssetDatabase.SaveAssets();
                 var so2 = new SerializedObject(all[0]);
                 var chk = so2.FindProperty("m_SplashScreenLogos");
-                var bgL = so2.FindProperty("m_SplashScreenBackgroundLandscape");
+                var bgL = so2.FindProperty("splashScreenBackgroundSourceLandscape");
                 Debug.Log("[OfflineFull] SPLASH_FINAL_READBACK official=" + officialLogosOk
                     + " logoCount=" + (chk != null && chk.isArray ? chk.arraySize : -1)
-                    + " bgLandscape=" + (bgL != null && bgL.objectReferenceValue != null ? bgL.objectReferenceValue.name : "null"));
+                    + " bgSprite=" + (bgL != null && bgL.objectReferenceValue != null ? bgL.objectReferenceValue.name : "null"));
             }
         }
 
