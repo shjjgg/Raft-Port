@@ -433,6 +433,7 @@ jobs:
       run: |
         set -e
         ls -lh dist/split
+        RENDER_DIR="$(pwd)/dist/render"
         cd dist/split
         OBB=$(ls main.*.obb | head -1)
         [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
@@ -455,8 +456,8 @@ jobs:
         if [ "$UPLOAD_OBB" = "1" ]; then
           gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$OBB" SHA256SUMS.txt
         fi
-        if [ -f dist/render/RaftRenderPack.zip ]; then
-          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber dist/render/RaftRenderPack.zip dist/render/RENDER_PACK_SHA256.txt
+        if [ -f "$RENDER_DIR/RaftRenderPack.zip" ]; then
+          gh release upload offline-split-apk -R "${{ github.repository }}" --clobber "$RENDER_DIR/RaftRenderPack.zip" "$RENDER_DIR/RENDER_PACK_SHA256.txt"
         fi
         cd - >/dev/null
     - name: Clean temporary signing secrets from workspace
