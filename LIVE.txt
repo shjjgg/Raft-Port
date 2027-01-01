@@ -1,70 +1,12 @@
-updated_utc: 2027-01-01T17:01:28Z
-runner_host_utc_epoch: 1798822888
-container_id: 35fb23f48801
+updated_utc: 2027-01-01T17:08:43Z
+runner_host_utc_epoch: 1798823323
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 1.8G
+library_size: 415M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Scanning for USB devices : 0.127ms
-Initializing Unity extensions:
-[Licensing::Client] Successfully resolved entitlement details
-UpdateMenuTitleForLanguage: 10
-[MODES] ModeService[none].Initialize
-[MODES] ModeService[none].LoadModes
-[MODES] Loading mode Default (0) for mode-current-id-Raft
-ProgressiveSceneManager::Cancel()
-Unloading 6387 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 6462 unused Assets / (3.6 MB). Loaded Objects now: 3279.
-Memory consumption went from 321.2 MB to 317.6 MB.
-Total: 7.975086 ms (FindLiveObjects: 0.688063 ms CreateObjectMapping: 0.271487 ms MarkObjects: 3.988970 ms  DeleteObjects: 3.025243 ms)
 
-The following files have the same name as another file, but only differ in casing and will be ignored:
-	Assets/AnimationClip/Armature|T-Pose.anim
-	Assets/Mesh/TrashCan.asset
-	Assets/Mesh/Trashcan.asset
-	Assets/Mesh/TrashCan.asset.meta
-	Assets/Mesh/Trashcan.asset.meta
-	Assets/AnimationClip/Armature|T-pose.anim.meta
-	Assets/AnimationClip/Armature|T-Pose.anim.meta
-	Assets/AnimationClip/Armature|T-pose.anim
-Case sensitive file systems are not fully supported, please move or rename these files.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 IgnoreFilesForCaseSensitiveFileSystems(dynamic_array<DirEntry, 0ul>&)
- #3 SourceAssetDBReadTxn::RefreshStage1_EnumerateFiles(dynamic_array<core::pair<UnityGUID, core::basic_string<char, core::StringStorageDefault<char> >, true>, 0ul> const&, ScanFilter const&, dynamic_block_array<FileEntryInfo, 32ul>&, dynamic_array<DirEntry, 0u
- #4 core::function_ref<void (SourceAssetDBWriteTxn&)>::function_ref<SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3, (void*)0>(SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)::$_3&&)::{lambda(void*, SourceAssetDBWriteTx
- #5 LMDB_Transaction::Run(core::function_ref<void (LMDB_Transaction&)>)
- #6 SourceAssetDBWriteTxn::Run(core::function_ref<void (SourceAssetDBWriteTxn&)>)
- #7 SourceAssetScanner::Refresh(ScanFilter const&, GuidReservations&)
- #8 Scan(ScanFilter const&)
- #9 Scan(ScanFilter const&, core::hash_set<core::basic_string<char, core::StringStorageDefault<char> >, core::hash<core::basic_string<char, core::StringStorageDefault<char> > >, std::equal_to<core::basic_string<char, core::StringStorageDefault<char> > > >&, Po
- #10 RefreshInternalV2(AssetDatabase::UpdateAssetOptions, ScanFilter const&, InternalRefreshFlagsV2)
- #11 StopAssetImportingV2Internal(AssetDatabase::UpdateAssetOptions, InternalRefreshFlagsV2, ScanFilter const*, char const*)
- #12 RefreshV2(AssetDatabase::UpdateAssetOptions)
- #13 VerifyAssetsForBuildTargetV2(AssetDatabase::CancelBehaviour, bool, bool)
- #14 AssetDatabase::VerifyAssetsForBuildTarget(AssetDatabase::CancelBehaviour, AssetDatabase::SkipProcessingBehaviour, bool, bool)
- #15 EditorOnlyPlayerSettings::SetPlatformAutomaticGraphicsAPIs(BuildTargetPlatform, bool)
- #16 PlayerSettingsBindings::SetUseDefaultGraphicsAPIsImpl(BuildTargetPlatform, bool)
- #17  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.PlayerSettings:SetUseDefaultGraphicsAPIsImpl (UnityEditor.BuildTarget,bool)
- #18  (Mono JIT Code) [RaftOfflineFullBuilder.cs:52] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu ()
- #19 mono_get_runtime_build_info
- #20 mono_runtime_invoke
- #21 mono_runtime_invoke
- #22 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #23 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #24 Application::ParseARGVCommands()
- #25 Application::FinishLoadingProject()
- #26 InitializeUnity(void*)
- #27 g_main_context_check
- #28 g_main_context_dispatch
- #29 g_io_channel_new_file
- #30 g_main_loop_run
- #31 gtk_main
- #32 main
- #33 __libc_init_first
- #34 __libc_start_main
- #35 _start
