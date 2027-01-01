@@ -34,12 +34,24 @@ namespace RaftPort.EditorTools
 
         public static void BuildOfflineFull()
         {
+            BuildCore(false);
+        }
+
+        public static void BuildOfflineSplit()
+        {
+            BuildCore(true);
+        }
+
+        static void BuildCore(bool split)
+        {
+            string outApk = split ? "build/AndroidSplit/RaftSplit.apk" : OutputApk;
             try
             {
                 RaftBuilder.Configure();
-                // 局域网联机需要 Android INTERNET 权限才能收发本地 socket 数据包（APK 本身完全离线、零网络下载）。
+                // 局域网联机需要 Android INTERNET 权限才能收发本地 socket 数据包（运行时零网络下载）。
                 PlayerSettings.Android.forceInternetPermission = true;
-                PlayerSettings.Android.useAPKExpansionFiles = false;
+                // split 模式开启原生 OBB 挂载支持，构建后由 make_split_obb.py 把 assets/bin/Data 拆到 main.<vc>.<pkg>.obb。
+                PlayerSettings.Android.useAPKExpansionFiles = split;
 
                 RaftBuilder.EnsureAlwaysIncludedShaders();
                 BuildPortFullAssetKeeper();
@@ -55,13 +67,13 @@ namespace RaftPort.EditorTools
                 if (!scenes[0].Contains("MainMenuScene") || !scenes[1].EndsWith("/MainScene.unity"))
                     throw new Exception("Unexpected scene order: [0]=" + scenes[0] + " [1]=" + scenes[1]);
 
-                Directory.CreateDirectory(Path.GetDirectoryName(OutputApk) ?? "build/Android");
+                Directory.CreateDirectory(Path.GetDirectoryName(outApk) ?? (split ? "build/AndroidSplit" : "build/Android"));
                 Directory.CreateDirectory(EvidenceDir);
 
                 var opts = new BuildPlayerOptions
                 {
                     scenes = scenes,
-                    locationPathName = OutputApk,
+                    locationPathName = outApk,
                     target = BuildTarget.Android,
                     options = BuildOptions.None,
                 };
@@ -112,7 +124,7 @@ namespace RaftPort.EditorTools
                 Debug.Log("[OfflineFull] Post-build shader gate: ShaderHasError count = " + postBadShaders);
                 BuildSummary s = report.summary;
 
-                long apkBytes = File.Exists(OutputApk) ? new FileInfo(OutputApk).Length : 0L;
+                long apkBytes = File.Exists(outApk) ? new FileInfo(outApk).Length : 0L;
                 var sb = new StringBuilder();
                 sb.AppendLine("{");
                 sb.AppendLine("  \"result\": \"" + s.result + "\",");
@@ -122,7 +134,7 @@ namespace RaftPort.EditorTools
                 sb.AppendLine("  \"totalTime\": \"" + s.totalTime + "\",");
                 sb.AppendLine("  \"apkBytes\": " + apkBytes + ",");
                 sb.AppendLine("  \"sceneCount\": " + scenes.Length + ",");
-                sb.AppendLine("  \"outputPath\": \"" + OutputApk + "\"");
+                sb.AppendLine("  \"outputPath\": \"" + outApk + "\"");
                 sb.AppendLine("}");
                 File.WriteAllText(Path.Combine(EvidenceDir, "build_report.json"), sb.ToString());
                 Debug.Log("[OfflineFull] BUILD_RESULT " + s.result + " apkBytes=" + apkBytes + " totalSize=" + s.totalSize
