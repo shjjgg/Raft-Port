@@ -74,7 +74,6 @@ namespace RaftPort
                 eligibleForClick = true,
                 pointerCurrentRaycast = rr,
                 pointerPressRaycast = rr,
-                pointerPress = pressGo,
                 rawPointerPress = rawGo
             };
         }
