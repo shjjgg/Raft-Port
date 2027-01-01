@@ -134,6 +134,7 @@ def main():
             '<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
             'package="com.redbeet.raft.smoke" android:versionCode="10001" '
             'android:versionName="1.0">\n'
+            '  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>\n'
             '  <application android:label="RaftSmoke"/>\n'
             '</manifest>\n'
         )
@@ -212,8 +213,6 @@ def main():
             raise RuntimeError(f"expected 1 OBB, got {obbs}")
         obb = obbs[0]
         code_split_apk = os.path.join(work, "dist/split/RaftCode.apk")
-        for apk in (obb, code_split_apk):
-            pass
         run([zipalign, "-c", "4", obb], work)
         run([zipalign, "-c", "-p", "4", code_split_apk], work)
         with zipfile.ZipFile(obb) as z:

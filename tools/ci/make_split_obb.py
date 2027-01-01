@@ -227,7 +227,7 @@ def main():
         "--out", apk_out,
         apk_aligned,
     ])
-    cert_out = subprocess.check_output([apksigner, "verify", "--verbose", "--print-certs", apk_out], text=True)
+    cert_out = subprocess.check_output([apksigner, "verify", "--verbose", "--print-certs", "--min-sdk-version", "26", apk_out], text=True)
     print(cert_out)
     m = re.search(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", cert_out, re.IGNORECASE)
     got = m.group(1).upper() if m else ""
