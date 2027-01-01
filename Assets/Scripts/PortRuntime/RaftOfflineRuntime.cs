@@ -34,12 +34,15 @@ namespace RaftPort
         bool _lowMemPending;
         bool _sceneCleanPending;
         bool _maintRunning;
+        int _deviceRamMb;
+        float _rssSoftLimitMb = 1200f;
 
         void Awake()
         {
             DontDestroyOnLoad(gameObject);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             PortLog.Init();
+            InitMemoryPolicy();
             Application.lowMemory += OnLowMemory;
             EnforceLandscape();
             ApplyPerformanceTuning();
@@ -88,14 +91,19 @@ namespace RaftPort
                 + " persistent=" + Application.persistentDataPath);
         }
 
-        static void ApplyQualityTuning(bool log)
+        void InitMemoryPolicy()
         {
-            // Do NOT downgrade shadows/reflections/AA/softParticles/skinWeights:
-            // leave PC quality settings intact; only keep GC latency stable for memory pressure.
-            if (log)
-                PortLog.Stage("PERF_QUALITY", "keepPCQuality gc=Interactive aa=" + QualitySettings.antiAliasing
-                    + " rtRefl=" + QualitySettings.realtimeReflectionProbes
-                    + " softParticles=" + QualitySettings.softParticles);
+            // Android-only memory pressure policy (no gameplay/quality changes).
+            // Unity systemMemorySize reports total device RAM (MB). Trigger async cleanup at 30%
+            // of total RAM, capped at 2000 MB, so low-RAM devices clean earlier than the old fixed 1650 MB.
+            try { _deviceRamMb = SystemInfo.systemMemorySize; } catch { _deviceRamMb = 0; }
+            if (_deviceRamMb > 0)
+                _rssSoftLimitMb = Mathf.Clamp(_deviceRamMb * 0.30f, 512f, 2000f);
+            else
+                _rssSoftLimitMb = 1200f;
+            PortLog.Stage("MEM_POLICY", "deviceRamMb=" + _deviceRamMb
+                + " rssSoftLimitMb=" + _rssSoftLimitMb.ToString("F0")
+                + " gfxMemMb=" + SystemInfo.graphicsMemorySize);
         }
 
         static void ApplyPerformanceTuning()
@@ -142,6 +150,34 @@ namespace RaftPort
             return 0f;
         }
 
+        static long ReadMemAvailableMb()
+        {
+            try
+            {
+                if (System.IO.File.Exists("/proc/meminfo"))
+                {
+                    using (var sr = new System.IO.StreamReader("/proc/meminfo"))
+                    {
+                        string line;
+                        while ((line = sr.ReadLine()) != null)
+                        {
+                            if (line.StartsWith("MemAvailable:"))
+                            {
+                                string v = line.Substring(13).Trim();
+                                int sp = v.IndexOf(' ');
+                                if (sp > 0) v = v.Substring(0, sp);
+                                long kb;
+                                if (long.TryParse(v, out kb)) return kb / 1024L;
+                                return -1;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+            return -1;
+        }
+
         static void OnAppQuit() { try { PortLog.Flush(); } catch { } }
 
         void OnApplicationPause(bool paused)
@@ -172,9 +208,10 @@ namespace RaftPort
         void OnLowMemory()
         {
             // Never run UnloadUnusedAssets / GC synchronously inside OS low-memory callback (causes frame freeze).
-            // Just flag it; the async coroutine below spreads work across frames.
+            // Flag it and let Update start maintenance on the next frame without waiting for the 10s poll timer.
             _lowMemPending = true;
-            try { PortLog.Warn("LOW_MEMORY_CALLBACK queued async maintenance"); } catch { }
+            _maintCooldown = 0f;
+            try { PortLog.Warn("LOW_MEMORY_CALLBACK queued immediate async maintenance"); } catch { }
         }
 
         void StartMaintenance(string reason)
@@ -189,26 +226,43 @@ namespace RaftPort
             _maintRunning = true;
             _lowMemPending = false;
             _sceneCleanPending = false;
-            _maintCooldown = reason == "low_memory" ? 45f : 90f;
+            _maintCooldown = reason == "low_memory" ? 15f
+                : reason == "sys_pressure" ? 20f : 45f;
             yield return null;
 
             float rssBefore = ReadProcessRssMb();
             long monoBefore = 0, monoAfter = 0;
+            long unityAllocBefore = 0, unityAllocAfter = 0;
+            long unityReservedBefore = 0, unityReservedAfter = 0;
+            long availBefore = ReadMemAvailableMb();
             try { monoBefore = Profiler.GetMonoUsedSizeLong(); } catch { }
+            try { unityAllocBefore = Profiler.GetTotalAllocatedMemoryLong(); unityReservedBefore = Profiler.GetTotalReservedMemoryLong(); } catch { }
+
+            // Full managed collection BEFORE UnloadUnusedAssets so managed references released by GC
+            // can actually be reclaimed by Unity's native unloader. This is triggered only by scene unload,
+            // OS low-memory, system pressure or RSS threshold; a brief pause is accepted to avoid Android OOM kill.
+            try { GC.Collect(); } catch { }
+            yield return null;
 
             AsyncOperation op = null;
             try { op = Resources.UnloadUnusedAssets(); } catch { }
             if (op != null) yield return op;
 
-            // Non-blocking generation-0 collection only (no full-heap blocking collect in gameplay).
-            try { GC.Collect(0); } catch { }
+            // Second collection cleans managed wrappers created during UnloadUnusedAssets.
+            try { GC.Collect(); } catch { }
+            yield return null;
 
             float rssAfter = ReadProcessRssMb();
+            long availAfter = ReadMemAvailableMb();
             try { monoAfter = Profiler.GetMonoUsedSizeLong(); } catch { }
+            try { unityAllocAfter = Profiler.GetTotalAllocatedMemoryLong(); unityReservedAfter = Profiler.GetTotalReservedMemoryLong(); } catch { }
             PortLog.Stage("MEM_CLEANUP_ASYNC",
                 "reason=" + reason
                 + " rssBeforeMb=" + rssBefore.ToString("F0") + " rssAfterMb=" + rssAfter.ToString("F0")
-                + " monoBeforeMb=" + (monoBefore / 1048576L) + " monoAfterMb=" + (monoAfter / 1048576L));
+                + " monoBeforeMb=" + (monoBefore / 1048576L) + " monoAfterMb=" + (monoAfter / 1048576L)
+                + " unityAllocBeforeMb=" + (unityAllocBefore / 1048576L) + " unityAllocAfterMb=" + (unityAllocAfter / 1048576L)
+                + " unityReservedBeforeMb=" + (unityReservedBefore / 1048576L) + " unityReservedAfterMb=" + (unityReservedAfter / 1048576L)
+                + " sysAvailBeforeMb=" + availBefore + " sysAvailAfterMb=" + availAfter);
             _maintRunning = false;
         }
 
@@ -224,15 +278,23 @@ namespace RaftPort
                 if (_sceneCleanDelay <= 0f && _sceneCleanPending && _maintCooldown <= 0f)
                     StartMaintenance("scene_unload");
             }
+            // Respond to OS low-memory callback on the very next frame instead of waiting up to 10s.
+            if (_lowMemPending && !_maintRunning && _maintCooldown <= 0f)
+                StartMaintenance("low_memory");
+
             if (_memCleanAccum >= 10f)
             {
                 _memCleanAccum = 0f;
-                float rssNow = ReadProcessRssMb();
-                if (_maintCooldown <= 0f)
+                if (_maintCooldown <= 0f && !_maintRunning)
                 {
+                    float rssNow = ReadProcessRssMb();
+                    long availNow = ReadMemAvailableMb();
+                    bool sysPressure = availNow >= 0 && (availNow < 400L
+                        || (_deviceRamMb > 0 && availNow < _deviceRamMb * 0.08f));
                     if (_lowMemPending) StartMaintenance("low_memory");
+                    else if (sysPressure) StartMaintenance("sys_pressure");
                     else if (_sceneCleanPending) StartMaintenance("scene_unload");
-                    else if (rssNow > 1650f) StartMaintenance("rss_threshold");
+                    else if (rssNow > _rssSoftLimitMb) StartMaintenance("rss_threshold");
                 }
             }
             _orientTimer += Time.unscaledDeltaTime;
@@ -264,13 +326,16 @@ namespace RaftPort
                     string qname = "";
                     try { qname = QualitySettings.names[QualitySettings.GetQualityLevel()]; } catch { }
                     float hwmMb = ReadPeakRssMb();
-                    long monoUsedMb = 0, nativeReservedMb = 0;
-                    try { monoUsedMb = Profiler.GetMonoUsedSizeLong() / 1048576L; nativeReservedMb = Profiler.GetTotalReservedMemoryLong() / 1048576L; } catch { }
+                    long monoUsedMb = 0, nativeReservedMb = 0, unityAllocMb = 0;
+                    try { monoUsedMb = Profiler.GetMonoUsedSizeLong() / 1048576L; nativeReservedMb = Profiler.GetTotalReservedMemoryLong() / 1048576L; unityAllocMb = Profiler.GetTotalAllocatedMemoryLong() / 1048576L; } catch { }
+                    long availMb = ReadMemAvailableMb();
                     PortLog.Stage("FPS_STAT", "avgFps=" + avgFps.ToString("F1") + " worstFrameMs=" + worstMs.ToString("F1")
                         + " rssMb=" + rssMb.ToString("F0") + " peakRssMb=" + _peakRssMb.ToString("F0")
-                        + " hwmRssMb=" + hwmMb.ToString("F0")
+                        + " hwmRssMb=" + hwmMb.ToString("F0") + " rssLimitMb=" + _rssSoftLimitMb.ToString("F0")
+                        + " sysAvailMb=" + availMb
                         + " scenes=" + SceneManager.sceneCount
                         + " monoHeapMb=" + (mem / (1024 * 1024)) + " monoUsedMb=" + monoUsedMb
+                        + " unityAllocMb=" + unityAllocMb
                         + " nativeReservedMb=" + nativeReservedMb + " memDeltaMb=" + memDeltaMb
                         + " quality=" + qname);
                 }
