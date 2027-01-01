@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T12:13:52Z
-runner_host_utc_epoch: 1798805632
+updated_utc: 2027-01-01T12:14:55Z
+runner_host_utc_epoch: 1798805695
 container_id: dcde15dc098b
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,10 +9,6 @@ library_size: 13G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[5777/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__12.cpp
-[5782/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.Purchasing.AppleMacosStub_CodeGen.c
-[5799/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__1.cpp
-[5804/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.ImageConversionModule.cpp
 [5856/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule__2.cpp
 [5857/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics__4.cpp
 [5858/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TextCoreTextEngineModule__1.cpp
@@ -69,3 +65,7 @@ DisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
 Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 9.745 ms
 Android PostProcess task "Performance Reporting Symbol Upload" took 1.7385 ms
 DisplayProgressbar: Building Gradle project
+Android PostProcess task "Building Gradle project" took 66722.9366 ms
+DisplayProgressbar: Processing Mapping File
+Android PostProcess task "Processing Mapping File" took 1.5765 ms
+DisplayProgressbar: Moving output package(s)
