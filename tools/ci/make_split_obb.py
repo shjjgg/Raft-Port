@@ -229,7 +229,7 @@ def main():
     ])
     cert_out = subprocess.check_output([apksigner, "verify", "--verbose", "--print-certs", apk_out], text=True)
     print(cert_out)
-    m = re.search(r"Signer #1 certificate SHA-256 digest:\s*([0-9a-fA-F]+)", cert_out)
+    m = re.search(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", cert_out, re.IGNORECASE)
     got = m.group(1).upper() if m else ""
     if expect_fp and got != expect_fp:
         raise RuntimeError(f"Re-signed APK cert mismatch: got {got} expected {expect_fp}")
