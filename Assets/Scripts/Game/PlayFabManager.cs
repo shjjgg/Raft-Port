@@ -57,10 +57,6 @@ public class PlayFabManager : SimpleMonoBehaviourSingleton<PlayFabManager>
 
 	public string GetSteamAuthTicket()
 	{
-		if (!SteamManager.Initialized)
-		{
-			return string.Empty;
-		}
 		byte[] array = new byte[1024];
 		SteamNetworkingIdentity pSteamNetworkingIdentity = default;
 		pSteamNetworkingIdentity.m_eType = ESteamNetworkingIdentityType.k_ESteamNetworkingIdentityType_SteamID;
@@ -85,8 +81,7 @@ public class PlayFabManager : SimpleMonoBehaviourSingleton<PlayFabManager>
 		}
 		else
 		{
-			// RaftPort: 离线运行未接入 Steam，跳过 Steam 登录（走匿名/其它登录路径），不再报错。
-			Debug.Log("[RaftPort] Steam not initialized, skipping Steam login.");
+			Debug.LogError("Called to quick or not logged on");
 		}
 	}
 

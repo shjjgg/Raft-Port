@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -744,12 +744,7 @@ namespace PlayFab.Party
 		private void InitializeImpl()
 		{
 #if UNITY_ANDROID && !UNITY_EDITOR
-			// RaftPort: Android 无 PartyWin32 原生库（PlayFab Party 多人语音/联机走 Windows 原生），直接跳过初始化，保持 NotInitialized。
-			if (_playFabMultiplayerManagerState <= _InternalPlayFabMultiplayerManagerState.NotInitialized)
-			{
-				_playFabMultiplayerManagerState = _InternalPlayFabMultiplayerManagerState.NotInitialized;
-			}
-			return;
+			return; // Android platform adaptation: PartyWin32 native library does not exist on Android; leave Party NotInitialized.
 #endif
 			if (_playFabMultiplayerManagerState <= _InternalPlayFabMultiplayerManagerState.NotInitialized)
 			{

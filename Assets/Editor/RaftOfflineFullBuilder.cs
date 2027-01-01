@@ -82,7 +82,29 @@ namespace RaftPort.EditorTools
                 foreach (string g in AssetDatabase.FindAssets("t:Shader", new[] { "Assets/Shader" }))
                 {
                     var sh = AssetDatabase.LoadAssetAtPath<Shader>(AssetDatabase.GUIDToAssetPath(g));
-                    if (sh != null && ShaderHasErrorViaReflection(sh)) preBadShaders++;
+                    if (sh != null && ShaderHasErrorViaReflection(sh))
+                    {
+                        preBadShaders++;
+                        Debug.LogError("[OfflineFull] BAD_SHADER name=" + sh.name + " path=" + AssetDatabase.GetAssetPath(sh));
+                        try
+                        {
+                            var t = typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.ShaderUtil");
+                            var gm = t.GetMethod("GetShaderMessages", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                            if (gm != null)
+                            {
+                                var msgs = (System.Array)gm.Invoke(null, new object[] { sh });
+                                foreach (var m in msgs)
+                                {
+                                    var tt = m.GetType();
+                                    var sev = tt.GetProperty("severity", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                                    var msg = tt.GetProperty("message", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                                    var plat = tt.GetProperty("platform", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+                                    Debug.LogError("[OfflineFull] SHADER_MSG " + sh.name + " sev=" + (sev != null ? sev.GetValue(m) : null) + " plat=" + (plat != null ? plat.GetValue(m) : null) + " : " + (msg != null ? msg.GetValue(m) : null));
+                                }
+                            }
+                        }
+                        catch (System.Exception ex) { Debug.LogWarning("[OfflineFull] GetShaderMessages failed: " + ex.Message); }
+                    }
                 }
                 Debug.Log("[OfflineFull] Pre-build shader gate: ShaderHasError count = " + preBadShaders);
                 if (preBadShaders > 0)

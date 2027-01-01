@@ -1,230 +1,642 @@
-// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
-
-
-
 Shader "UltimateWater/Base/FFT"
 {
     Properties
+{
+		_MainTex ("", 2D) = "" {}
+		_ButterflyTex ("", 2D) = "" {}
+		_ButterflyPass ("", Float) = 0
+	}
+    SubShader
     {
-        _MainTex("", 2D) = "" {}
-        _ButterflyTex("", 2D) = "" {}
-    }
-
-        CGINCLUDE
-
-        #include "UnityCG.cginc"
-
-        struct VertexInput
-    {
-        float4 vertex	: POSITION;
-        float2 uv0		: TEXCOORD0;
-    };
-
-    struct VertexOutput
-    {
-        float4 pos	: SV_POSITION;
-        half2 uv	: TEXCOORD0;
-    };
-
-    sampler2D _MainTex;
-    sampler2D _ButterflyTex;
-    half _ButterflyPass;
-
-    VertexOutput vert(VertexInput vi)
-    {
-        VertexOutput vo;
-
-        vo.pos = UnityObjectToClipPos(vi.vertex);
-        vo.uv = vi.uv0;
-
-        return vo;
-    }
-
-    ///
-    /// FFT
-    ///
-    inline float4 FFT_1(sampler2D tex, half2 uv1, half2 uv2, float2 weights)
-    {
-        float2 a1 = tex2D(tex, uv1).xy;
-        float2 b1 = tex2D(tex, uv2).xy;
-
-        return float4(a1 + weights.xy * b1.xx + weights.yx * float2(-1, 1) * b1.yy, 0, 1);
-    }
-
-    inline float4 FFT_2(sampler2D tex, half2 uv1, half2 uv2, float2 weights)
-    {
-        float4 a1 = tex2D(tex, uv1).xyzw;
-        float4 b1 = tex2D(tex, uv2).xyzw;
-
-        return a1 + weights.xyxy * b1.xxzz + weights.yxyx * float4(-1, 1, -1, 1) * b1.yyww;
-    }
-
-    ///
-    /// Single FFT
-    ///
-    float4 hfft_1(VertexOutput In) : SV_Target
-    {
-        float4 butterfly = tex2D(_ButterflyTex, half2(In.uv.x, _ButterflyPass));
-
-        half2 indices = butterfly.rg;
-        float2 weights = butterfly.ba;
-
-        return FFT_1(_MainTex, half2(indices.x, In.uv.y), half2(indices.y, In.uv.y), weights);
-    }
-
-        float4 vfft_1(VertexOutput In) : SV_Target
-    {
-        float4 butterfly = tex2D(_ButterflyTex, half2(In.uv.y, _ButterflyPass));
-
-        half2 indices = butterfly.rg;
-        float2 weights = butterfly.ba;
-
-        return FFT_1(_MainTex, half2(In.uv.x, indices.x), half2(In.uv.x, indices.y), weights);
-    }
-
-        ///
-        /// Two FFTs at a time
-        ///
-        float4 hfft_2(VertexOutput In) : SV_Target
-    {
-        float4 butterfly = tex2D(_ButterflyTex, half2(In.uv.x, _ButterflyPass));
-
-        half2 indices = butterfly.rg;
-        float2 weights = butterfly.ba;
-
-        return FFT_2(_MainTex, half2(indices.x, In.uv.y), half2(indices.y, In.uv.y), weights);
-    }
-
-        float4 vfft_2(VertexOutput In) : SV_Target
-    {
-        float4 butterfly = tex2D(_ButterflyTex, half2(In.uv.y, _ButterflyPass));
-
-        half2 indices = butterfly.rg;
-        float2 weights = butterfly.ba;
-
-        return FFT_2(_MainTex, half2(In.uv.x, indices.x), half2(In.uv.x, indices.y), weights);
-    }
-
-        ///
-        /// Real-valued output versions
-        ///
-        float4 vfft_1r(VertexOutput In) : SV_Target
-    {
-        float4 butterfly = tex2D(_ButterflyTex, half2(In.uv.y, _ButterflyPass));
-
-        half2 indices = butterfly.rg;
-        float2 weights = butterfly.ba;
-
-        return FFT_1(_MainTex, half2(In.uv.x, indices.x), half2(In.uv.x, indices.y), weights).rgba;
-    }
-
-        float4 vfft_2r(VertexOutput In) : SV_Target
-    {
-        float4 butterfly = tex2D(_ButterflyTex, half2(In.uv.y, _ButterflyPass));
-
-        half2 indices = butterfly.rg;
-        float2 weights = butterfly.ba;
-
-        return FFT_2(_MainTex, half2(In.uv.x, indices.x), half2(In.uv.x, indices.y), weights).rbbb;
-    }
-
-        ENDCG
-
-        SubShader
-    {
-        Cull Off
-            ZWrite Off
-            ZTest Always
-            Blend Off
-
-            Pass
+        
+        LOD 200
+        Pass
         {
-            Name "hFFT1"
-            ColorMask RG
-
+			Cull Off
+			ZWrite Off
+			ZTest Always
+			ColorMask BA
             CGPROGRAM
-
-            #pragma target 2.0
-
+            #pragma target 4.5
             #pragma vertex vert
-            #pragma fragment hfft_1
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _ButterflyTex;
+Texture2D _MainTex;
+
+SamplerState sampler__ButterflyTex;
+SamplerState sampler__MainTex;
+
+float4 _ButterflyPass;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_ButterflyPass.x, 0.0, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	float4 r2;
+	r0.xw = i.texcoord.xy;
+	r0.y = cb0[2].x;
+	r1.y = _ButterflyTex.Sample(sampler__ButterflyTex, r0.xy).yxzw;
+	r1.xzw = float3(0, 0, 1);
+	r0.z = r1.y;
+	r0.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r0.yzw = float3(0, 0, 1);
+	r1.y = i.texcoord.y;
+	r2.y = _MainTex.Sample(sampler__MainTex, r1.xy).yxzw;
+	r2.xzw = float3(0, 0, 1);
+	r0.xy = r1.zw * r2.yy + r0.xy;
+	r2.yz = float2(1, -1);
+	r0.zw = r1.wz * r2.xy;
+	o.xy = r0.zw * r2.zx + r0.xy;
+	o.zw = float2(0, 1);
+
+	return o;
+
+}
             ENDCG
         }
-
-            Pass
+        Pass
         {
-            Name "vFFT1"
-            ColorMask RG
-
+			Cull Off
+			ZWrite Off
+			ZTest Always
+			ColorMask BA
             CGPROGRAM
-
-            #pragma target 2.0
-
+            #pragma target 4.5
             #pragma vertex vert
-            #pragma fragment vfft_1
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _ButterflyTex;
+Texture2D _MainTex;
+
+SamplerState sampler__ButterflyTex;
+SamplerState sampler__MainTex;
+
+float4 _ButterflyPass;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_ButterflyPass.x, 0.0, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	float4 r2;
+	r0.xz = i.texcoord.yx;
+	r0.y = cb0[2].x;
+	r1.x = _ButterflyTex.Sample(sampler__ButterflyTex, r0.xy);
+	r1.yzw = float3(0, 0, 1);
+	r0.w = r1.x;
+	r0.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r0.yzw = float3(0, 0, 1);
+	r1.x = i.texcoord.x;
+	r2.y = _MainTex.Sample(sampler__MainTex, r1.xy).yxzw;
+	r2.xzw = float3(0, 0, 1);
+	r0.xy = r1.zw * r2.yy + r0.xy;
+	r2.yz = float2(1, -1);
+	r0.zw = r1.wz * r2.xy;
+	o.xy = r0.zw * r2.zx + r0.xy;
+	o.zw = float2(0, 1);
+
+	return o;
+
+}
             ENDCG
         }
-
-            Pass
+        Pass
         {
-            Name "hFFT2"
-            ColorMask RGBA
-
+			Cull Off
+			ZWrite Off
+			ZTest Always
             CGPROGRAM
-
-            #pragma target 2.0
-
+            #pragma target 4.5
             #pragma vertex vert
-            #pragma fragment hfft_2
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _ButterflyTex;
+Texture2D _MainTex;
+
+SamplerState sampler__ButterflyTex;
+SamplerState sampler__MainTex;
+
+float4 _ButterflyPass;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_ButterflyPass.x, 0.0, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	float4 r2;
+	r0.xw = i.texcoord.xy;
+	r0.y = cb0[2].x;
+	r1.y = _ButterflyTex.Sample(sampler__ButterflyTex, r0.xy).yxzw;
+	r1.xzw = float3(0, 0, 1);
+	r0.z = r1.y;
+	r0.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r0.yzw = float3(0, 0, 1);
+	r1.y = i.texcoord.y;
+	r2.x = _MainTex.Sample(sampler__MainTex, r1.xy);
+	r2.yzw = float3(0, 0, 1);
+	r0 = r1.zwzw * r2.xxzz + r0;
+	r1 = r1.wzwz * float4(-1, 1, -1, 1);
+	o = r1 * r2.yyww + r0;
+
+	return o;
+
+}
             ENDCG
         }
-
-            Pass
+        Pass
         {
-            Name "vFFT2"
-            ColorMask RGBA
-
+			Cull Off
+			ZWrite Off
+			ZTest Always
             CGPROGRAM
-
-            #pragma target 2.0
-
+            #pragma target 4.5
             #pragma vertex vert
-            #pragma fragment vfft_2
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _ButterflyTex;
+Texture2D _MainTex;
+
+SamplerState sampler__ButterflyTex;
+SamplerState sampler__MainTex;
+
+float4 _ButterflyPass;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_ButterflyPass.x, 0.0, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	float4 r2;
+	r0.xz = i.texcoord.yx;
+	r0.y = cb0[2].x;
+	r1.x = _ButterflyTex.Sample(sampler__ButterflyTex, r0.xy);
+	r1.yzw = float3(0, 0, 1);
+	r0.w = r1.x;
+	r0.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r0.yzw = float3(0, 0, 1);
+	r1.x = i.texcoord.x;
+	r2.x = _MainTex.Sample(sampler__MainTex, r1.xy);
+	r2.yzw = float3(0, 0, 1);
+	r0 = r1.zwzw * r2.xxzz + r0;
+	r1 = r1.wzwz * float4(-1, 1, -1, 1);
+	o = r1 * r2.yyww + r0;
+
+	return o;
+
+}
             ENDCG
         }
-
-            Pass
+        Pass
         {
-            Name "vFFT1r"
-            ColorMask R
-
+			Cull Off
+			ZWrite Off
+			ZTest Always
+			ColorMask A
             CGPROGRAM
-
-            #pragma target 2.0
-
+            #pragma target 4.5
             #pragma vertex vert
-            #pragma fragment vfft_1r
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _ButterflyTex;
+Texture2D _MainTex;
+
+SamplerState sampler__ButterflyTex;
+SamplerState sampler__MainTex;
+
+float4 _ButterflyPass;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_ButterflyPass.x, 0.0, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	float4 r2;
+	r0.xz = i.texcoord.yx;
+	r0.y = cb0[2].x;
+	r1.x = _ButterflyTex.Sample(sampler__ButterflyTex, r0.xy);
+	r1.yzw = float3(0, 0, 1);
+	r0.w = r1.x;
+	r0.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r0.yzw = float3(0, 0, 1);
+	r1.x = i.texcoord.x;
+	r2.y = _MainTex.Sample(sampler__MainTex, r1.xy).yxzw;
+	r2.xzw = float3(0, 0, 1);
+	r0.xy = r1.zw * r2.yy + r0.xy;
+	r2.yz = float2(1, -1);
+	r0.zw = r1.wz * r2.xy;
+	o.xy = r0.zw * r2.zx + r0.xy;
+	o.zw = float2(0, 1);
+
+	return o;
+
+}
             ENDCG
         }
-
-            Pass
+        Pass
         {
-            Name "vFFT2r"
-            ColorMask RG
-
+			Cull Off
+			ZWrite Off
+			ZTest Always
+			ColorMask BA
             CGPROGRAM
-
-            #pragma target 2.0
-
+            #pragma target 4.5
             #pragma vertex vert
-            #pragma fragment vfft_2r
+            #pragma fragment frag
+struct VS_IN
+{
+	float4 position : POSITION;
+	float2 texcoord : TEXCOORD;
+};
 
+struct VS_OUT
+{
+	float4 sv_position : SV_Position;
+	float2 texcoord : TEXCOORD;
+};
+
+Texture2D _ButterflyTex;
+Texture2D _MainTex;
+
+SamplerState sampler__ButterflyTex;
+SamplerState sampler__MainTex;
+
+float4 _ButterflyPass;
+
+VS_OUT vert(VS_IN i)
+{
+float4 cb0[4];
+cb0[0] = float4(unity_ObjectToWorld[0][0], unity_ObjectToWorld[1][0], unity_ObjectToWorld[2][0], unity_ObjectToWorld[3][0]);
+cb0[1] = float4(unity_ObjectToWorld[0][1], unity_ObjectToWorld[1][1], unity_ObjectToWorld[2][1], unity_ObjectToWorld[3][1]);
+cb0[2] = float4(unity_ObjectToWorld[0][2], unity_ObjectToWorld[1][2], unity_ObjectToWorld[2][2], unity_ObjectToWorld[3][2]);
+cb0[3] = float4(unity_ObjectToWorld[0][3], unity_ObjectToWorld[1][3], unity_ObjectToWorld[2][3], unity_ObjectToWorld[3][3]);
+
+float4 cb1[21];
+cb1[0] = glstate_lightmodel_ambient;
+cb1[1] = unity_AmbientSky;
+cb1[2] = unity_AmbientEquator;
+cb1[3] = unity_AmbientGround;
+cb1[4] = unity_IndirectSpecColor;
+cb1[5] = float4(glstate_matrix_projection[0][0], glstate_matrix_projection[1][0], glstate_matrix_projection[2][0], glstate_matrix_projection[3][0]);
+cb1[6] = float4(glstate_matrix_projection[0][1], glstate_matrix_projection[1][1], glstate_matrix_projection[2][1], glstate_matrix_projection[3][1]);
+cb1[7] = float4(glstate_matrix_projection[0][2], glstate_matrix_projection[1][2], glstate_matrix_projection[2][2], glstate_matrix_projection[3][2]);
+cb1[8] = float4(glstate_matrix_projection[0][3], glstate_matrix_projection[1][3], glstate_matrix_projection[2][3], glstate_matrix_projection[3][3]);
+cb1[9] = float4(unity_MatrixV[0][0], unity_MatrixV[1][0], unity_MatrixV[2][0], unity_MatrixV[3][0]);
+cb1[10] = float4(unity_MatrixV[0][1], unity_MatrixV[1][1], unity_MatrixV[2][1], unity_MatrixV[3][1]);
+cb1[11] = float4(unity_MatrixV[0][2], unity_MatrixV[1][2], unity_MatrixV[2][2], unity_MatrixV[3][2]);
+cb1[12] = float4(unity_MatrixV[0][3], unity_MatrixV[1][3], unity_MatrixV[2][3], unity_MatrixV[3][3]);
+cb1[13] = float4(unity_MatrixInvV[0][0], unity_MatrixInvV[1][0], unity_MatrixInvV[2][0], unity_MatrixInvV[3][0]);
+cb1[14] = float4(unity_MatrixInvV[0][1], unity_MatrixInvV[1][1], unity_MatrixInvV[2][1], unity_MatrixInvV[3][1]);
+cb1[15] = float4(unity_MatrixInvV[0][2], unity_MatrixInvV[1][2], unity_MatrixInvV[2][2], unity_MatrixInvV[3][2]);
+cb1[16] = float4(unity_MatrixInvV[0][3], unity_MatrixInvV[1][3], unity_MatrixInvV[2][3], unity_MatrixInvV[3][3]);
+cb1[17] = float4(unity_MatrixVP[0][0], unity_MatrixVP[1][0], unity_MatrixVP[2][0], unity_MatrixVP[3][0]);
+cb1[18] = float4(unity_MatrixVP[0][1], unity_MatrixVP[1][1], unity_MatrixVP[2][1], unity_MatrixVP[3][1]);
+cb1[19] = float4(unity_MatrixVP[0][2], unity_MatrixVP[1][2], unity_MatrixVP[2][2], unity_MatrixVP[3][2]);
+cb1[20] = float4(unity_MatrixVP[0][3], unity_MatrixVP[1][3], unity_MatrixVP[2][3], unity_MatrixVP[3][3]);
+
+
+	VS_OUT o;
+
+	float4 t0 = i.position.x * cb0[0] + i.position.y * cb0[1] + i.position.z * cb0[2] + cb0[3];
+	o.sv_position = t0.x * cb1[17] + t0.y * cb1[18] + t0.z * cb1[19] + t0.w * cb1[20];
+	o.texcoord = i.texcoord;
+
+	return o;
+
+}
+
+float4 frag(VS_OUT i) : SV_Target
+{
+float4 cb0[3];
+cb0[0] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[1] = float4(0.0, 0.0, 0.0, 0.0);
+cb0[2] = float4(_ButterflyPass.x, 0.0, 0.0, 0.0);
+
+
+	float4 o;
+
+	float4 r0;
+	float4 r1;
+	float4 r2;
+	r0.xz = i.texcoord.yx;
+	r0.y = cb0[2].x;
+	r1.x = _ButterflyTex.Sample(sampler__ButterflyTex, r0.xy);
+	r1.yzw = float3(0, 0, 1);
+	r0.w = r1.x;
+	r0.x = _MainTex.Sample(sampler__MainTex, r0.zw);
+	r0.yzw = float3(0, 0, 1);
+	r1.x = i.texcoord.x;
+	r2.x = _MainTex.Sample(sampler__MainTex, r1.xy);
+	r2.yzw = float3(0, 0, 1);
+	r0 = r1.z * r2.xzzz + r0.xzzz;
+	o = -(r1.w) * r2.ywww + r0;
+
+	return o;
+
+}
             ENDCG
         }
     }
+    Fallback Off
 }

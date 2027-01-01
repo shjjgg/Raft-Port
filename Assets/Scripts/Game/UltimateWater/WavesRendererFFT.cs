@@ -418,7 +418,6 @@ namespace UltimateWater
 		internal void Validate()
 		{
 			_Dx11FFT = _Water.ShaderSet.GetComputeShader("DX11 FFT");
-			_Dx11FFTUsable = ProbeComputeShader(_Dx11FFT);
 			if (_FFTShader == null)
 			{
 				_FFTShader = Shader.Find("UltimateWater/Base/FFT");
@@ -446,30 +445,10 @@ namespace UltimateWater
 			}
 		}
 
-		private bool _Dx11FFTUsable;
-
-		private static bool ProbeComputeShader(ComputeShader shader)
-		{
-if (shader == null || !SystemInfo.supportsComputeShaders)
-			{
-				return false;
-			}
-			try
-			{
-				return shader.FindKernel("Butterfly") >= 0;
-			}
-			catch
-			{
-				return false;
-			}
-		}
-
 		private GpuFFT ChooseBestFFTAlgorithm(bool twoChannels)
 		{
 			int finalResolution = _WindWaves.FinalResolution;
-			// 原版 "DX11 FFT" 资产只含 Windows DXBC 变体，Android/Vulkan 上 kernel 数为 0，
-			// 探针失败时回退到像素着色器 FFT（shader UltimateWater/Base/FFT）。
-			GpuFFT gpuFFT = ((_Data.ForcePixelShader || !_Dx11FFTUsable || !SystemInfo.supportsComputeShaders || finalResolution > 512) ? ((GpuFFT)new PixelShaderFFT(_FFTShader, finalResolution, _WindWaves.FinalHighPrecision || finalResolution >= 2048, twoChannels)) : ((GpuFFT)new Dx11FFT(_Dx11FFT, finalResolution, _WindWaves.FinalHighPrecision || finalResolution >= 2048, twoChannels)));
+			GpuFFT gpuFFT = ((_Data.ForcePixelShader || !(_Dx11FFT != null) || !SystemInfo.supportsComputeShaders || finalResolution > 512) ? ((GpuFFT)new PixelShaderFFT(_FFTShader, finalResolution, _WindWaves.FinalHighPrecision || finalResolution >= 2048, twoChannels)) : ((GpuFFT)new Dx11FFT(_Dx11FFT, finalResolution, _WindWaves.FinalHighPrecision || finalResolution >= 2048, twoChannels)));
 			gpuFFT.SetupMaterials();
 			return gpuFFT;
 		}

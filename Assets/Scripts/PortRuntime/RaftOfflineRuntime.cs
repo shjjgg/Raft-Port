@@ -38,8 +38,6 @@ namespace RaftPort
         void Awake()
         {
             DontDestroyOnLoad(gameObject);
-            Application.targetFrameRate = 60;
-            QualitySettings.vSyncCount = 0;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             PortLog.Init();
             Application.lowMemory += OnLowMemory;
@@ -68,12 +66,6 @@ namespace RaftPort
                 _sceneCleanDelay = 6f;
             };
             try { Application.quitting += OnAppQuit; } catch { }
-            try
-            {
-                if (GetComponent<KernelEngineTuner>() == null)
-                    gameObject.AddComponent<KernelEngineTuner>();
-            }
-            catch (Exception e) { PortLog.Warn("KERNEL_TUNER_ADD_FAIL " + e.Message); }
 
             try { if (GetComponent<TouchUiClickBridge>() == null) gameObject.AddComponent<TouchUiClickBridge>(); }
             catch (Exception e) { PortLog.Error("TOUCH_CLICK_BRIDGE_ADD_FAIL " + e.Message); }
@@ -100,7 +92,6 @@ namespace RaftPort
         {
             // Do NOT downgrade shadows/reflections/AA/softParticles/skinWeights:
             // leave PC quality settings intact; only keep GC latency stable for memory pressure.
-            try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.Interactive; } catch { }
             if (log)
                 PortLog.Stage("PERF_QUALITY", "keepPCQuality gc=Interactive aa=" + QualitySettings.antiAliasing
                     + " rtRefl=" + QualitySettings.realtimeReflectionProbes
@@ -109,13 +100,8 @@ namespace RaftPort
 
         static void ApplyPerformanceTuning()
         {
-            try { Physics.reuseCollisionCallbacks = true; }
-            catch (Exception e) { PortLog.Warn("PERF_PHYSICS_FAIL " + e.Message); }
-
-            try { Application.backgroundLoadingPriority = ThreadPriority.Normal; }
-            catch (Exception e) { PortLog.Warn("PERF_LOADPRIO_FAIL " + e.Message); }
-
-            ApplyQualityTuning(true);
+            // Strict original fidelity: do not override vSync, targetFrameRate, backgroundLoadingPriority, or GC settings.
+            PortLog.Stage("PERF_OBSERVE", "observeOnly vSync=" + QualitySettings.vSyncCount + " targetFps=" + Application.targetFrameRate + " bgLoadPrio=" + Application.backgroundLoadingPriority);
 
             PortLog.Stage("PERF_TUNING", "vSync=" + QualitySettings.vSyncCount + " targetFps=" + Application.targetFrameRate
                 + " reuseCollisionCb=" + Physics.reuseCollisionCallbacks + " bgLoadPrio=" + Application.backgroundLoadingPriority);
@@ -254,16 +240,6 @@ namespace RaftPort
             {
                 _orientTimer = 0f;
                 EnforceLandscape();
-                if (QualitySettings.vSyncCount != 0) QualitySettings.vSyncCount = 0;
-                if (Application.targetFrameRate != 60) Application.targetFrameRate = 60;
-                // Adaptive background streaming priority only (runtime property, not a saved config):
-                // yield CPU to main thread while playing in a world; normal priority on menus/loads.
-                try
-                {
-                    ThreadPriority wantPrio = LoadSceneManager.IsGameSceneLoaded ? ThreadPriority.BelowNormal : ThreadPriority.Normal;
-                    if (Application.backgroundLoadingPriority != wantPrio) Application.backgroundLoadingPriority = wantPrio;
-                }
-                catch { }
                 // do not force re-apply quality overrides
             }
 

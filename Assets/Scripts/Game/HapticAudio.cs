@@ -66,7 +66,7 @@ public class HapticAudio
 	public void Start()
 	{
 		startTime = 0f;
-		isPlaying = samples != null && samples.Length > 0 && frequencey > 0f;
+		isPlaying = true;
 	}
 
 	public void Stop()
@@ -76,12 +76,6 @@ public class HapticAudio
 
 	public bool Update(out float intensity)
 	{
-		if (samples == null || samples.Length == 0 || frequencey <= 0f)
-		{
-			isPlaying = false;
-			intensity = 0f;
-			return false;
-		}
 		if (isPlaying)
 		{
 			if (Time.timeScale == 0f)
