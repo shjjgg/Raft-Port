@@ -193,7 +193,7 @@ jobs:
         mkdir -p Assets/Plugins/Android
         # Recompile gate jar from source so embedded-data bypass is always current.
         JAVAC=$(command -v javac || true)
-        ANDROID_JAR=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" /usr/local/lib/android/sdk /usr/lib/android-sdk -maxdepth 3 -name android.jar 2>/dev/null | sort -V | tail -1 || true)
+        ANDROID_JAR=$(find /usr/local/lib/android/sdk "${ANDROID_HOME:-/usr/local/lib/android/sdk}" /usr/lib/android-sdk -maxdepth 4 -name android.jar 2>/dev/null | sort -V | tail -1 || true)
         if [ -z "$JAVAC" ] || [ -z "$ANDROID_JAR" ]; then
           echo "ERROR: javac ($JAVAC) or android.jar ($ANDROID_JAR) missing; cannot rebuild obb-gate.jar"
           exit 1
