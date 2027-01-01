@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T10:52:41Z
-runner_host_utc_epoch: 1798800761
+updated_utc: 2027-01-01T10:53:43Z
+runner_host_utc_epoch: 1798800823
 container_id: bd52c8823043
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,10 +9,6 @@ library_size: 13G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[5586/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__19.cpp
-[5587/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.SpatialTracking_CodeGen.c
-[5588/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Collections.LowLevel.ILSupport_CodeGen.c
-[5589/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Formats.Fbx.Runtime.cpp
 [5590/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__40.cpp
 [5591/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/JBooth.MicroSplat.Core.cpp
 [5592/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.AssetBundleModule.cpp
@@ -69,3 +65,7 @@ library_size: 13G
 Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 4.2309 ms
 Android PostProcess task "Performance Reporting Symbol Upload" took 1.0835 ms
 DisplayProgressbar: Building Gradle project
+Android PostProcess task "Building Gradle project" took 75629.9426 ms
+DisplayProgressbar: Processing Mapping File
+Android PostProcess task "Processing Mapping File" took 0.6173 ms
+DisplayProgressbar: Moving output package(s)
