@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T09:01:59Z
-runner_host_utc_epoch: 1798794119
+updated_utc: 2027-01-01T09:03:01Z
+runner_host_utc_epoch: 1798794181
 container_id: 4dab28c84e77
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,63 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #51 gtk_main
- #52 main
- #53 __libc_init_first
- #54 __libc_start_main
- #55 _start
+Dependency assembly - System.Windows.Forms.DataVisualization.dll
+Dependency assembly - System.Threading.dll
+Dependency assembly - System.ComponentModel.dll
+Dependency assembly - System.Threading.Thread.dll
+Dependency assembly - System.Diagnostics.FileVersionInfo.dll
+Dependency assembly - System.Drawing.Primitives.dll
+Dependency assembly - System.Web.Services.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - System.Xml.Serialization.dll
+Dependency assembly - System.Security.Cryptography.Cng.dll
+Dependency assembly - System.Threading.Overlapped.dll
+Dependency assembly - UnityEngine.UI.dll
+Dependency assembly - System.ServiceModel.Routing.dll
+Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
+Dependency assembly - System.Runtime.Serialization.Json.dll
+Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
+Dependency assembly - System.Design.dll
+Dependency assembly - Newtonsoft.Json.dll
+Dependency assembly - System.ServiceModel.Activation.dll
+Dependency assembly - Unity.Services.Core.Scheduler.dll
+Dependency assembly - System.ComponentModel.Annotations.dll
+Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
+Dependency assembly - System.Reflection.TypeExtensions.dll
+Dependency assembly - mscorlib.dll
+Dependency assembly - System.Runtime.Handles.dll
+Dependency assembly - System.Data.Linq.dll
+Dependency assembly - System.Web.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - Unity.Timeline.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - UnityEngine.Purchasing.AppleCore.dll
+Dependency assembly - Unity.Analytics.StandardEvents.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.Data.Services.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - System.Net.dll
 
-Unloading 1602 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1.unity'
-	Deserialize:            276.722 ms
-	Integration:            695.779 ms
-	Integration of assets:  39.090 ms
-	Thread Wait Time:       -0.142 ms
-	Total Operation Time:   1011.449 ms
-Unloading 3869 unused Assets / (102.9 MB). Loaded Objects now: 47894.
-Memory consumption went from 1.43 GB to 1.33 GB.
-Total: 33.877987 ms (FindLiveObjects: 3.920977 ms CreateObjectMapping: 0.881468 ms MarkObjects: 14.229218 ms  DeleteObjects: 14.845913 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
-Unloading 278 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
-	Deserialize:            139.820 ms
-	Integration:            42.522 ms
-	Integration of assets:  18.520 ms
-	Thread Wait Time:       -0.027 ms
-	Total Operation Time:   200.835 ms
-Unloading 66 unused Assets / (5.4 MB). Loaded Objects now: 37868.
-Memory consumption went from 0.83 GB to 0.83 GB.
-Total: 17.494953 ms (FindLiveObjects: 2.967823 ms CreateObjectMapping: 0.735171 ms MarkObjects: 13.279048 ms  DeleteObjects: 0.512570 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
-Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
-	Deserialize:            250.913 ms
-	Integration:            98.203 ms
-	Integration of assets:  22.281 ms
-	Thread Wait Time:       -0.065 ms
-	Total Operation Time:   371.332 ms
-Unloading 43 unused Assets / (5.4 MB). Loaded Objects now: 48881.
-Memory consumption went from 0.83 GB to 0.83 GB.
-Total: 17.510866 ms (FindLiveObjects: 3.564989 ms CreateObjectMapping: 0.805755 ms MarkObjects: 12.769924 ms  DeleteObjects: 0.369678 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate01" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate02" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Couldn't create a Convex Mesh from source mesh "VP_CoralDigitate03" within the maximum polygons limit (256). The partial hull will be used. Consider simplifying your mesh.
-Unloading 549 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/54#Landmark_VarunaPoint#.unity'
-	Deserialize:            6404.256 ms
-	Integration:            1124.575 ms
-	Integration of assets:  72.554 ms
-	Thread Wait Time:       -3.413 ms
-	Total Operation Time:   7597.973 ms
-Unloading 580 unused Assets / (7.1 MB). Loaded Objects now: 171732.
-Memory consumption went from 1.14 GB to 1.13 GB.
-Total: 48.090850 ms (FindLiveObjects: 15.694853 ms CreateObjectMapping: 1.873599 ms MarkObjects: 27.731639 ms  DeleteObjects: 2.789568 ms)
+DisplayProgressbar: Fetching assembly references
