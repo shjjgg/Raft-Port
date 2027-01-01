@@ -56,6 +56,9 @@ namespace RaftPort.EditorTools
                 RaftBuilder.Configure();
                 PlayerSettings.Android.forceInternetPermission = true;
                 PlayerSettings.Android.useAPKExpansionFiles = false;
+                // Code-only APK discards its Data; render pack supplies shaders/globalgamemanagers.
+                // Clear AlwaysIncludedShaders so Unity does not spend time compiling 300+ unused variants.
+                ClearAlwaysIncludedShadersForCodeOnly();
 
                 Directory.CreateDirectory("Assets/Scenes");
                 AssetDatabase.Refresh();
@@ -132,6 +135,25 @@ namespace RaftPort.EditorTools
                 try { WriteEditorLogTail(); } catch { }
                 EditorApplication.Exit(1);
             }
+        }
+
+
+        static void ClearAlwaysIncludedShadersForCodeOnly()
+        {
+            try
+            {
+                var gs = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset");
+                if (gs == null || gs.Length == 0) return;
+                var so = new SerializedObject(gs[0]);
+                var arr = so.FindProperty("m_AlwaysIncludedShaders");
+                if (arr == null || !arr.isArray) return;
+                int before = arr.arraySize;
+                arr.ClearArray();
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[OfflineCode] Cleared AlwaysIncludedShaders count=" + before + " for code-only build");
+            }
+            catch (Exception e) { Debug.LogWarning("[OfflineCode] ClearAlwaysIncludedShaders skipped: " + e.Message); }
         }
 
         static void BuildCore(bool split)
