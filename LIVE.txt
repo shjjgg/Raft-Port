@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T04:38:23Z
-runner_host_utc_epoch: 1798778303
-container_id: 988ed6aae4b1
+updated_utc: 2027-01-01T06:50:25Z
+runner_host_utc_epoch: 1798786225
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 18G
+library_size: 213M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_7.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
- 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
- 0.1 kb	 0.0% Assets/_Scenes/Landmarks/56#Landmark_Utopia#/56#Landmark_Utopia#Settings.lighting
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/ItemYield_ButlerBot.asset
- 0.1 kb	 0.0% Assets/Resources/BillingMode.json
- 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainScene/MainSceneSettings.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/59#Landmark_TemperanceSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/58#Landmark_TemperanceSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/57#Landmark_TemperanceSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/44#Landmark_Vasagatan/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/43#Landmark_Small#10/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/42#Landmark_Small#9/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/41#Landmark_Small#8/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/40#Landmark_Small#7/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/39#Landmark_Small#6/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/38#Landmark_Small#5/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/37#Landmark_Small#4/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/36#Landmark_Small#3/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/35#Landmark_Small#2/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/34#Landmark_Small#1/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/33#Landmark_Boat#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/32#Landmark_Big#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/31#Landmark_Pilot#/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/30#Landmark_Big#Twin peak/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/29#Landmark_Big#Cresent/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/28#Landmark_Big#OG/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/21#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/19#Landmark_Radar#Big radio tower/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/18#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/17#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/16#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/_Scenes/Landmarks/15#Landmark_Raft#Floating raft/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/Resources/Data.asset
- 0.0 kb	 0.0% Assets/PhysicMaterial/Snowmobile.physicMaterial
- 0.0 kb	 0.0% Assets/PhysicMaterial/SlipperyFish.physicMaterial
- 0.0 kb	 0.0% Assets/PhysicMaterial/Cliff.physicMaterial
--------------------------------------------------------------------------------
+
