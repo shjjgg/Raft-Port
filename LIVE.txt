@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T14:46:29Z
-runner_host_utc_epoch: 1798814789
-container_id: dad087f96ce8
+updated_utc: 2027-01-01T15:21:43Z
+runner_host_utc_epoch: 1798816903
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 15G
+library_size: 284M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[Performance] Application.Shutdown.UnloadAllPlatformSupportNativeLibraries                                               :        1 samples, Peak.   221 ns (1.0x), Avg.   221 ns, Total. 221.0 ns (0.0%)
-[Performance] Application.Shutdown.CleanupAutoDocumentation                                                              :        1 samples, Peak.  5.32 ms (1.0x), Avg.  5.32 ms, Total. 5.317 ms (0.0%)
-[Performance] Application.Shutdown.ShaderNameManagerDestroy                                                              :        1 samples, Peak.   304 us (1.0x), Avg.   304 us, Total. 303.6 us (0.0%)
-[Performance] Application.Shutdown.CleanupCacheServer                                                                    :        1 samples, Peak.   300 ns (1.0x), Avg.   300 ns, Total. 300.0 ns (0.0%)
-[Performance] Application.Shutdown.Virtualization_Shutdown                                                               :        1 samples, Peak.   711 ns (1.0x), Avg.   711 ns, Total. 711.0 ns (0.0%)
-[Performance] Application.Shutdown.DevConnections                                                                        :        1 samples, Peak.   201 us (1.0x), Avg.   201 us, Total. 201.4 us (0.0%)
-Exiting batchmode successfully now!
-Build succeeded
 
-###########################
-#       Build output      #
-###########################
-
-total 597M
-drwxr-xr-x 2 root root 4.0K Jan  1 14:45 .
-drwxr-xr-x 3 root root 4.0K Jan  1 14:26 ..
--rw-r--r-- 1 root root 597M Jan  1 14:45 RaftMainMenu.apk
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-User 2167720021@qq.com logged in successfully
-[Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
-[Licensing::Module] Successfully launched the LicensingClient (PId: 6978)
-[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2027-01-01T14:46:29.113596Z"
-[SignatureVerifier] Application signature verification not supported on this platform.
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.15.4+eee609c
-  Session Id:              2fc26a08618f4120aeb39ccb1cba3aa5
-  Correlation Id:          9f41681ab1332a7a5df5474edbea0cfc
-  External correlation Id: 2586225120244450187
-  Machine Id:              050eBS0HBToSYU5l+dbGmvM2syk=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.41s, validation: 0.04s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2027-01-01T14:46:29.154378Z"
-[Licensing::Module] Connected to LicensingClient (PId: 6978, launch time: 0.00, total connection time: 0.45s)
-Entitlement-based licensing initiated
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token XuCx6N12Rd...
