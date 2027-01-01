@@ -1,18 +1,14 @@
-updated_utc: 2027-01-01T12:53:22Z
-runner_host_utc_epoch: 1798808002
+updated_utc: 2027-01-01T12:54:25Z
+runner_host_utc_epoch: 1798808065
 container_id: 804f05512e50
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-library_size: 13G
+library_size: 20G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[5781/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/FMODUnity.cpp
-[5803/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Autodesk.Fbx_CodeGen.c
-[5823/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__8.cpp
-[5832/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/FbxBuildTestAssets.cpp
 [5852/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__89.cpp
 [5853/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/com.rlabrecque.steamworks.net_CodeGen.c
 [5855/6796  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Drawing.cpp
@@ -69,3 +65,7 @@ library_size: 13G
 Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 15.9185 ms
 Android PostProcess task "Performance Reporting Symbol Upload" took 1.766 ms
 DisplayProgressbar: Building Gradle project
+Android PostProcess task "Building Gradle project" took 63778.456 ms
+DisplayProgressbar: Processing Mapping File
+Android PostProcess task "Processing Mapping File" took 0.7082 ms
+DisplayProgressbar: Moving output package(s)
