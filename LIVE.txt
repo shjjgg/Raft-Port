@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T11:31:29Z
-runner_host_utc_epoch: 1798803089
-container_id: 5859e96f8f50
+updated_utc: 2027-01-01T11:36:19Z
+runner_host_utc_epoch: 1798803379
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 20G
+library_size: 524M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[Performance] Application.InitializeManagedCompilationPipeline                                                           :        1 samples, Peak.  35.8 ms (1.0x), Avg.  35.8 ms, Total. 35.83 ms (0.0%)
-[Performance] Application.ExecuteStartups                                                                                :        1 samples, Peak.  22.1 ms (1.0x), Avg.  22.1 ms, Total. 22.06 ms (0.0%)
-[Performance] Menu.RegisterMenuInterface                                                                                 :       26 samples, Peak.  1.23 us (5.7x), Avg.   216 ns, Total. 5.618 us (0.0%)
-[Performance] Gizmo.RebuildRenderers                                                                                     :        2 samples, Peak.  20.7 ms (1.3x), Avg.  16.1 ms, Total. 32.21 ms (0.0%)
-[Performance] Gizmo.AddGizmoRenderers                                                                                    :      166 samples, Peak.  1.11 ms (51.0x), Avg.  21.8 us, Total. 3.618 ms (0.0%)
-[Performance] Application.editorInitializingProject                                                                      :        1 samples, Peak.  17.5 us (1.0x), Avg.  17.5 us, Total. 17.51 us (0.0%)
-[Performance] Application.InitializeMenu                                                                                 :        1 samples, Peak.   309 ms (1.0x), Avg.   309 ms, Total. 309.2 ms (0.0%)
-[Performance] Menu.RebuildAll                                                                                            :        1 samples, Peak.   309 ms (1.0x), Avg.   309 ms, Total. 309.2 ms (0.0%)
-[Performance] Menu.BuildRegisteredMenuInterfaces                                                                         :        1 samples, Peak.   309 ms (1.0x), Avg.   309 ms, Total. 308.8 ms (0.0%)
-[Performance] Menu.FilterMenuItem                                                                                        :     1745 samples, Peak.  7.77 ms (1636.7x), Avg.  4.75 us, Total. 8.288 ms (0.0%)
-[Performance] UpdateAllMenus                                                                                             :        1 samples, Peak.   320 us (1.0x), Avg.   320 us, Total. 320.1 us (0.0%)
-[Performance] EditorSceneManager.sceneClosing: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneClosing       :       44 samples, Peak.   247 us (20.5x), Avg.  12.0 us, Total. 528.7 us (0.0%)
-[Performance] EditorSceneManager.sceneClosed: callback in UnityEditor.Search.SearchMonitor                               :       44 samples, Peak.   137 us (23.1x), Avg.  5.95 us, Total. 261.8 us (0.0%)
-[Performance] EditorSceneManager.activeSceneChangedInEditMode: callback in UnityEditor.Search.SearchMonitor              :       44 samples, Peak.  16.3 us (8.7x), Avg.  1.87 us, Total. 82.16 us (0.0%)
-[Performance] GUIView.RepaintAll.PlayerLoopController                                                                    :        4 samples, Peak.  2.31 us (2.1x), Avg.  1.08 us, Total. 4.316 us (0.0%)
-[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnNewSceneCreated :        3 samples, Peak.   266 us (2.7x), Avg.  97.7 us, Total. 293.1 us (0.0%)
-[Performance] EditorSceneManager.newSceneCreated: UnityEditor.SceneManagement.StageNavigationManager.OnNewSceneCreated   :        3 samples, Peak.  76.7 us (2.9x), Avg.  26.6 us, Total. 79.84 us (0.0%)
-[Performance] Application.InvokeFinishedLoadingProject                                                                   :        1 samples, Peak.  20.6 ms (1.0x), Avg.  20.6 ms, Total. 20.61 ms (0.0%)
-[Performance] ProcessService.OnProjectLoaded                                                                             :        1 samples, Peak.  79.2 us (1.0x), Avg.  79.2 us, Total. 79.16 us (0.0%)
-[Performance] Inspector.InitOrRebuild                                                                                    :       42 samples, Peak.  30.2 ms (13.7x), Avg.  2.21 ms, Total. 92.62 ms (0.0%)
-[Performance] GenerateAssemblyTypeInfos                                                                                  :        2 samples, Peak.   956 ms (1.0x), Avg.   947 ms, Total. 1.895 s (0.1%)
-[Performance] AssetDatabase.Refresh                                                                                      :        1 samples, Peak.   167 ms (1.0x), Avg.   167 ms, Total. 166.5 ms (0.0%)
-[Performance] EditorSceneManager.sceneOpened: callback in UnityEditor.Search.SearchMonitor                               :       40 samples, Peak.  35.3 us (14.3x), Avg.  2.46 us, Total. 98.48 us (0.0%)
-[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneVisibilityManager.EditorSceneManagerOnSceneOpened         :       40 samples, Peak.   510 us (9.1x), Avg.  56.2 us, Total. 2.247 ms (0.0%)
-[Performance] EditorSceneManager.sceneOpened: UnityEditor.SceneManagement.StageNavigationManager.OnSceneOpened           :       40 samples, Peak.   121 us (22.5x), Avg.  5.36 us, Total. 214.3 us (0.0%)
-[Performance] EditorApplication.quitting: UnityEditor.Search.SearchMonitor.OnQuitting                                    :        1 samples, Peak.  6.21 ms (1.0x), Avg.  6.21 ms, Total. 6.211 ms (0.0%)
-[Performance] EditorApplication.quitting: callback in UnityEditor.TextCore.Text.EditorEventCallbacks                     :        1 samples, Peak.   291 ms (1.0x), Avg.   291 ms, Total. 291.1 ms (0.0%)
-[Performance] Application.Shutdown.PauseProfilerSession                                                                  :        1 samples, Peak.  1.66 ms (1.0x), Avg.  1.66 ms, Total. 1.661 ms (0.0%)
-[Performance] Application.Shutdown.PauseAssetImportWorkers                                                               :        1 samples, Peak.  16.4 ms (1.0x), Avg.  16.4 ms, Total. 16.40 ms (0.0%)
-[Performance] Application.Shutdown.SaveAssets                                                                            :        1 samples, Peak.   356 ms (1.0x), Avg.   356 ms, Total. 355.6 ms (0.0%)
-[Performance] Application.Shutdown.CleanupRenderPipeline                                                                 :        1 samples, Peak.  3.15 us (1.0x), Avg.  3.15 us, Total. 3.145 us (0.0%)
-[Performance] Application.Shutdown.StopPreloadManager                                                                    :        1 samples, Peak.  13.8 ms (1.0x), Avg.  13.8 ms, Total. 13.77 ms (0.0%)
-[Performance] Application.Shutdown.DestroyWorld                                                                          :        1 samples, Peak.  2.88 ms (1.0x), Avg.  2.88 ms, Total. 2.877 ms (0.0%)
-[Performance] Application.Shutdown.CleanupAfterLoad                                                                      :        1 samples, Peak.  45.8 ms (1.0x), Avg.  45.8 ms, Total. 45.82 ms (0.0%)
-[Performance] Application.Shutdown.Progress                                                                              :        1 samples, Peak.   599 us (1.0x), Avg.   599 us, Total. 598.5 us (0.0%)
-[Performance] Application.Shutdown.GICleanupManagers                                                                     :        1 samples, Peak.  3.27 ms (1.0x), Avg.  3.27 ms, Total. 3.266 ms (0.0%)
-[Performance] Application.Shutdown.MenuCleanupClass                                                                      :        1 samples, Peak.  7.37 ms (1.0x), Avg.  7.37 ms, Total. 7.367 ms (0.0%)
-[Performance] Application.Shutdown.ADBSaveStateBeforeShutdown                                                            :        1 samples, Peak.  10.8 us (1.0x), Avg.  10.8 us, Total. 10.84 us (0.0%)
-[Performance] Application.Shutdown.RemoteShutdown                                                                        :        1 samples, Peak.  2.33 us (1.0x), Avg.  2.33 us, Total. 2.334 us (0.0%)
-[Performance] Application.Shutdown.CleanupVCProvider                                                                     :        1 samples, Peak.   207 us (1.0x), Avg.   207 us, Total. 207.4 us (0.0%)
-[Performance] Application.Shutdown.InputShutdown                                                                         :        1 samples, Peak.   179 us (1.0x), Avg.   179 us, Total. 179.1 us (0.0%)
-[Performance] Application.Shutdown.GizmoManagerDestroy                                                                   :        1 samples, Peak.   455 us (1.0x), Avg.   455 us, Total. 454.9 us (0.0%)
-[Performance] Application.Shutdown.ProfilerSession                                                                       :        1 samples, Peak.  2.18 ms (1.0x), Avg.  2.18 ms, Total. 2.177 ms (0.0%)
-[Performance] Application.Shutdown.ReleaseGfxWindowOnAllGUIViews                                                         :        1 samples, Peak.  1.07 us (1.0x), Avg.  1.07 us, Total. 1.071 us (0.0%)
-[Performance] Application.Shutdown.CleanupEngine                                                                         :        1 samples, Peak.  4.36 s (1.0x), Avg.  4.36 s, Total. 4.360 s (0.3%)
-[Performance] Application.Shutdown.CleanupAssetDatabase                                                                  :        1 samples, Peak.  86.0 ms (1.0x), Avg.  86.0 ms, Total. 85.97 ms (0.0%)
-[Performance] Application.Shutdown.ScriptCompilationCleanUp                                                              :        1 samples, Peak.   358 us (1.0x), Avg.   358 us, Total. 358.5 us (0.0%)
-[Performance] Application.Shutdown.DestroyJobSystem                                                                      :        1 samples, Peak.  24.8 ms (1.0x), Avg.  24.8 ms, Total. 24.80 ms (0.0%)
-[Performance] Application.Shutdown.CleanupPersistentManager                                                              :        1 samples, Peak.  54.5 ms (1.0x), Avg.  54.5 ms, Total. 54.46 ms (0.0%)
-[Performance] Application.Shutdown.CleanupAsyncReadManager                                                               :        1 samples, Peak.  1.45 ms (1.0x), Avg.  1.45 ms, Total. 1.446 ms (0.0%)
-[Performance] Application.Shutdown.CleanupMono                                                                           :        1 samples, Peak.   687 ms (1.0x), Avg.   687 ms, Total. 686.6 ms (0.0%)
-[Performance] Application.Shutdown.CleanupStdConverters                                                                  :        1 samples, Peak.  14.1 us (1.0x), Avg.  14.1 us, Total. 14.08 us (0.0%)
-[Performance] Application.Shutdown.UnloadAllPlatformSupportModuleNativeDlls                                              :        1 samples, Peak.   711 ns (1.0x), Avg.   711 ns, Total. 711.0 ns (0.0%)
-[Performance] Application.Shutdown.UnloadAllPlatformSupportNativeLibraries                                               :        1 samples, Peak.   311 ns (1.0x), Avg.   311 ns, Total. 311.0 ns (0.0%)
-[Performance] Application.Shutdown.CleanupAutoDocumentation                                                              :        1 samples, Peak.  6.78 ms (1.0x), Avg.  6.78 ms, Total. 6.785 ms (0.0%)
-[Performance] Application.Shutdown.ShaderNameManagerDestroy                                                              :        1 samples, Peak.   494 us (1.0x), Avg.   494 us, Total. 493.8 us (0.0%)
-[Performance] Application.Shutdown.CleanupCacheServer                                                                    :        1 samples, Peak.   371 ns (1.0x), Avg.   371 ns, Total. 371.0 ns (0.0%)
-[Performance] Application.Shutdown.Virtualization_Shutdown                                                               :        1 samples, Peak.   631 ns (1.0x), Avg.   631 ns, Total. 631.0 ns (0.0%)
-[Performance] Application.Shutdown.DevConnections                                                                        :        1 samples, Peak.  73.4 us (1.0x), Avg.  73.4 us, Total. 73.44 us (0.0%)
-Exiting batchmode successfully now!
+
