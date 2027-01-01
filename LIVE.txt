@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T09:35:41Z
-runner_host_utc_epoch: 1798796141
+updated_utc: 2027-01-01T09:36:44Z
+runner_host_utc_epoch: 1798796204
 container_id: 3a1b35cbad76
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,63 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- #33 g_main_context_check
- #34 g_main_context_dispatch
- #35 g_io_channel_new_file
- #36 g_main_loop_run
- #37 gtk_main
- #38 main
- #39 __libc_init_first
- #40 __libc_start_main
- #41 _start
-
-Registering precompiled user dll's ...
-Registered in 0.008850 seconds.
-Asset Pipeline Refresh: Total: 0.331 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-	Summary:
-		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=331 ms
-		Asset DB Callback time: managed=0 ms, native=0 ms
-		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
-		Project Asset Count: scripts=2818, non-scripts=16024
-		Asset File Changes: new=0, changed=0, moved=0, deleted=0
-		Scan Filter Count: 1
-	InvokeBeforeRefreshCallbacks: 0.002ms
-	ApplyChangesToAssetFolders: 0.077ms
-	Scan: 180.170ms
-	OnSourceAssetsModified: 0.001ms
-	InitializeImportedAssetsSnapshot: 5.140ms
-	GetAllGuidsForCategorization: 1.058ms
-	CategorizeAssets: 106.935ms
-	ImportOutOfDateAssets: 7.001ms (2.217ms without children)
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.150ms
-		InitializingProgressBar: 0.000ms
-		PostProcessAllAssetNotificationsAddChangedAssets: 1.073ms
-		OnDemandSchedulerStart: 0.560ms
-	ReloadSourceAssets: 0.740ms
-	UnloadImportedAssets: 0.948ms
-	GatherAllCurrentPrimaryArtifactRevisions: 0.524ms
-	UnloadStreamsBegin: 0.248ms
-	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.753ms
-	GetLoadedSourceAssetsSnapshot: 0.529ms
-	PersistCurrentRevisions: 0.584ms
-	UnloadStreamsEnd: 0.161ms
-	Untracked: 26.455ms
-Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
-Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-Unloading 95 unused Assets / (2.3 MB). Loaded Objects now: 3328.
-Memory consumption went from 375.7 MB to 373.4 MB.
-Total: 5.957054 ms (FindLiveObjects: 0.191237 ms CreateObjectMapping: 0.097382 ms MarkObjects: 4.865808 ms  DeleteObjects: 0.801856 ms)
-
-Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
-	Deserialize:            2533.877 ms
-	Integration:            276.124 ms
-	Integration of assets:  7866.583 ms
 	Thread Wait Time:       -0.894 ms
 	Total Operation Time:   10675.690 ms
 Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60168.
 Memory consumption went from 0.70 GB to 0.70 GB.
 Total: 39.866708 ms (FindLiveObjects: 5.270893 ms CreateObjectMapping: 2.095580 ms MarkObjects: 32.338794 ms  DeleteObjects: 0.160520 ms)
+
+Opening scene 'Assets/_Scenes/Semih/Latest/MainScene.unity'
+Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently.
+ #0 GetStacktrace(int)
+ #1 DebugStringToFile(DebugStringToFileData const&)
+ #2 Scripting::DestroyObjectFromScripting(PPtr<Object>, float, ScriptingExceptionPtr*)
+ #3 Object_CUSTOM_Destroy(ScriptingBackendNativeObjectPtrOpaque*, float)
+ #4  (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Object:Destroy (UnityEngine.Object,single)
+ #5 mono_get_runtime_build_info
+ #6 mono_runtime_invoke
+ #7 mono_runtime_invoke
+ #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
+ #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
+ #12 MonoBehaviour::RemoveFromManager()
+ #13 GameObject::ActivateAwakeRecursivelyInternal(DeactivateOperation, AwakeFromLoadQueue&)
+ #14 GameObject::ActivateAwakeRecursively(DeactivateOperation)
+ #15 GameObject::Deactivate(DeactivateOperation)
+ #16 DestroyObjectHighLevel_Internal(Object*, bool)
+ #17 DestroyObjectHighLevel(Object*, bool)
+ #18 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
+ #19 EditorSceneManager::RestoreSceneBackups(std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, EditorSceneManager::PlayModeChange)
+ #20 EditorSceneManager::OpenSceneForBuild(core::basic_string<char, core::StringStorageDefault<char> > const&, core::basic_string<char, core::StringStorageDefault<char> > const&)
+ #21 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
+ #22 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
+ #23 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
+ #24 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
+ #25 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
+ #26  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+ #27  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #28  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #29  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #30  (Mono JIT Code) [RaftOfflineFullBuilder.cs:134] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool)
+ #31  (Mono JIT Code) [RaftOfflineFullBuilder.cs:38] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #32 mono_get_runtime_build_info
+ #33 mono_runtime_invoke
+ #34 mono_runtime_invoke
+ #35 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #36 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #37 Application::ParseARGVCommands()
+ #38 Application::FinishLoadingProject()
+ #39 InitializeUnity(void*)
+ #40 g_main_context_check
+ #41 g_main_context_dispatch
+ #42 g_io_channel_new_file
+ #43 g_main_loop_run
+ #44 gtk_main
+ #45 main
+ #46 __libc_init_first
+ #47 __libc_start_main
+ #48 _start
+
+Unloading 5450 Unused Serialized files (Serialized files now loaded: 0)
