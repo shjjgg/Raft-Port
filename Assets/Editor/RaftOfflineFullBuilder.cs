@@ -355,106 +355,102 @@ namespace RaftPort.EditorTools
                     + " texGuid=" + (logoTex[i] != null ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(logoTex[i])) : "-"));
             }
 
-            // Official PlayerSettings APIs (native setters serialize correct PPtrs for Unity SplashScreen).
+            // Official PlayerSettings.SplashScreen basic APIs first
             Color deepBlue = new Color(13f / 255f, 66f / 255f, 86f / 255f, 1f);
             PlayerSettings.SplashScreen.show = true;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.backgroundColor = deepBlue;
 
-            var spType = typeof(PlayerSettings);
-            var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
 
-            Action<string, object> setStaticProp = (name, val) =>
-            {
-                try
-                {
-                    var pr = spType.GetProperty(name, flags);
-                    if (pr != null && pr.CanWrite) { pr.SetValue(null, val, null); Debug.Log("[OfflineFull] SetPlayerSettingsProp OK " + name); }
-                    else Debug.LogWarning("[OfflineFull] SetPlayerSettingsProp missing/no-set: " + name);
-                }
-                catch (Exception ex) { Debug.LogWarning("[OfflineFull] SetPlayerSettingsProp err " + name + ": " + ex.Message); }
-            };
-            setStaticProp("SplashScreenBackgroundLandscape", bgTex);
-            setStaticProp("SplashScreenBackgroundPortrait", bgTex);
-            setStaticProp("splashScreenBackgroundSourceLandscape", bgTex);
-            setStaticProp("splashScreenBackgroundSourcePortrait", bgTex);
-
-            // Also set via SerializedObject SplashScreen wrapper (m_SplashScreen* properties)
-            var all = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
-            if (all != null && all.Length > 0)
-            {
-                var so = new SerializedObject(all[0]);
-                var showProp = so.FindProperty("m_ShowUnitySplashScreen");
-                if (showProp != null) showProp.intValue = 1;
-                var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
-                if (bgColor != null) bgColor.colorValue = deepBlue;
-                foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "m_SplashScreenBackgroundPortrait", "splashScreenBackgroundSourceLandscape", "splashScreenBackgroundSourcePortrait" })
-                {
-                    var pr = so.FindProperty(bp);
-                    if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference) pr.objectReferenceValue = bgTex;
-                }
-                so.ApplyModifiedPropertiesWithoutUndo();
-            }
-
-            // Official PlayerSettings.SplashScreenLogos native API
+            // Try nested PlayerSettings.SplashScreen.logos official API if present
             try
             {
-                var lpProp = spType.GetProperty("SplashScreenLogos", flags);
-                if (lpProp != null)
+                var ssType = typeof(PlayerSettings.SplashScreen);
+                var lpProp = ssType.GetProperty("logos", flags);
+                if (lpProp != null && lpProp.CanWrite)
                 {
                     Type itemType = lpProp.PropertyType.GetElementType();
                     Array arr = Array.CreateInstance(itemType, 3);
                     for (int i = 0; i < 3; i++)
                     {
                         object item = Activator.CreateInstance(itemType);
-                        foreach (string mn in new[] { "logo", "Logo" })
-                        {
-                            var f = itemType.GetField(mn, flags | System.Reflection.BindingFlags.Instance);
-                            if (f != null) { f.SetValue(item, logoTex[i]); break; }
-                            var pr = itemType.GetProperty(mn, flags | System.Reflection.BindingFlags.Instance);
-                            if (pr != null && pr.CanWrite) { pr.SetValue(item, logoTex[i], null); break; }
-                        }
-                        foreach (string dn in new[] { "duration", "Duration" })
-                        {
-                            var f = itemType.GetField(dn, flags | System.Reflection.BindingFlags.Instance);
-                            if (f != null) { f.SetValue(item, Convert.ChangeType(1.5f, f.FieldType)); break; }
-                            var pr = itemType.GetProperty(dn, flags | System.Reflection.BindingFlags.Instance);
-                            if (pr != null && pr.CanWrite) { pr.SetValue(item, Convert.ChangeType(1.5f, pr.PropertyType), null); break; }
-                        }
+                        var lf = itemType.GetField("logo", flags);
+                        if (lf != null) lf.SetValue(item, logoTex[i]);
+                        var df = itemType.GetField("duration", flags);
+                        if (df != null) df.SetValue(item, Convert.ChangeType(2.0f, df.FieldType));
                         arr.SetValue(item, i);
                     }
                     lpProp.SetValue(null, arr, null);
-                    AssetDatabase.SaveAssets();
+                    Debug.Log("[OfflineFull] Set PlayerSettings.SplashScreen.logos via nested API OK");
+                }
+            }
+            catch (Exception ex) { Debug.LogWarning("[OfflineFull] nested logos API err: " + ex.Message); }
 
-                    Array check = (Array)lpProp.GetValue(null, null);
-                    int apiNonNull = 0;
-                    if (check != null)
+            // Direct serialized write with strict propertyType checks (Sprite refs must be replaced by Texture2D)
+            var all = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (all != null && all.Length > 0)
+            {
+                var so = new SerializedObject(all[0]);
+                var showProp = so.FindProperty("m_ShowUnitySplashScreen");
+                if (showProp != null)
+                {
+                    if (showProp.propertyType == SerializedPropertyType.Boolean) showProp.boolValue = true;
+                    else if (showProp.propertyType == SerializedPropertyType.Integer) showProp.intValue = 1;
+                }
+                var ulProp = so.FindProperty("m_ShowUnitySplashLogo");
+                if (ulProp != null)
+                {
+                    if (ulProp.propertyType == SerializedPropertyType.Boolean) ulProp.boolValue = false;
+                    else if (ulProp.propertyType == SerializedPropertyType.Integer) ulProp.intValue = 0;
+                }
+                var bgColor = so.FindProperty("m_SplashScreenBackgroundColor");
+                if (bgColor != null && bgColor.propertyType == SerializedPropertyType.Color) bgColor.colorValue = deepBlue;
+                foreach (string bp in new[] { "m_SplashScreenBackgroundLandscape", "m_SplashScreenBackgroundPortrait" })
+                {
+                    var pr = so.FindProperty(bp);
+                    if (pr != null && pr.propertyType == SerializedPropertyType.ObjectReference && bgTex != null)
+                        pr.objectReferenceValue = bgTex;
+                }
+                var logosProp = so.FindProperty("m_SplashScreenLogos");
+                if (logosProp != null && logosProp.isArray)
+                {
+                    logosProp.ClearArray();
+                    for (int i = 0; i < 3; i++)
                     {
-                        foreach (object item in check)
+                        if (logoTex[i] == null) continue;
+                        logosProp.InsertArrayElementAtIndex(i);
+                        var el = logosProp.GetArrayElementAtIndex(i);
+                        var lp = el.FindPropertyRelative("logo");
+                        if (lp != null && lp.propertyType == SerializedPropertyType.ObjectReference)
+                            lp.objectReferenceValue = logoTex[i];
+                        var dp = el.FindPropertyRelative("duration");
+                        if (dp != null)
                         {
-                            object v = null;
-                            var f = itemType.GetField("logo", flags | System.Reflection.BindingFlags.Instance);
-                            if (f != null) v = f.GetValue(item);
-                            if (v == null)
-                            {
-                                var pr = itemType.GetProperty("logo", flags | System.Reflection.BindingFlags.Instance);
-                                if (pr != null) v = pr.GetValue(item, null);
-                            }
-                            if (v is Texture2D) apiNonNull++;
+                            if (dp.propertyType == SerializedPropertyType.Float) dp.floatValue = 2.0f;
+                            else if (dp.propertyType == SerializedPropertyType.Integer) dp.intValue = 2;
                         }
                     }
-                    Debug.Log("[OfflineFull] Splash official API nonNullLogoApiReadback=" + apiNonNull + " show=" + PlayerSettings.SplashScreen.show);
                 }
-                else
+                bool applied = so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+
+                var so2 = new SerializedObject(all[0]);
+                var chk = so2.FindProperty("m_SplashScreenLogos");
+                int nonNullTex = 0;
+                if (chk != null && chk.isArray)
                 {
-                    Debug.LogError("[OfflineFull] SplashScreenLogos property NOT found on PlayerSettings");
+                    for (int i = 0; i < chk.arraySize; i++)
+                    {
+                        var lp2 = chk.GetArrayElementAtIndex(i).FindPropertyRelative("logo");
+                        if (lp2 != null && lp2.objectReferenceValue is Texture2D) nonNullTex++;
+                    }
                 }
+                var bgL = so2.FindProperty("m_SplashScreenBackgroundLandscape");
+                Debug.Log("[OfflineFull] SPLASH_FINAL_READBACK applied=" + applied + " nonNullTexLogos=" + nonNullTex
+                    + " bgLandscape=" + (bgL != null && bgL.objectReferenceValue != null ? bgL.objectReferenceValue.name : "NULL")
+                    + " show=" + PlayerSettings.SplashScreen.show);
             }
-            catch (Exception ex)
-            {
-                Debug.LogException(ex);
-            }
-            AssetDatabase.SaveAssets();
         }
 
         static void BuildPortFullAssetKeeper()
