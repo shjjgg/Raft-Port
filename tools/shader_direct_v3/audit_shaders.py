@@ -90,10 +90,10 @@ def check_static(shader_dir):
         text = strip_comments(open(fp, encoding='utf-8', errors='replace').read())
         if not re.search(r'^\s*Shader\s+"[^"]+"', text, re.M):
             issues.append(fn + ': missing Shader "..." header')
-        if len(re.findall(r'\bCGPROGRAM\b', text)) != len(re.findall(r'\bENDCG\b', text)):
+        if len(re.findall(r'\bCGPROGRAM\b', text)) + len(re.findall(r'\bCGINCLUDE\b', text)) != len(re.findall(r'\bENDCG\b', text)):
             issues.append(fn + ': CGPROGRAM / ENDCG count mismatch')
 
-        blocks = re.findall(r'\bCGPROGRAM\b(.*?)\bENDCG\b', text, re.S)
+        blocks = re.findall(r'\b(?:CGPROGRAM|CGINCLUDE)\b(.*?)\bENDCG\b', text, re.S)
         total_blocks += len(blocks)
         for bi, b in enumerate(blocks):
             brace_depth = 0

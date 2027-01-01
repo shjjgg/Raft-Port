@@ -211,7 +211,6 @@ jobs:
         androidExportType: androidPackage
         buildsPath: build
         buildName: ${{ inputs.build_mode == 'split' && 'RaftSplit' || 'RaftOfflineFull' }}
-        customParameters: -job-worker-count 2
     - name: Stop live Unity log mirror
       if: always()
       run: touch /tmp/stop_unity_log_mirror
