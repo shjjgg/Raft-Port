@@ -1,0 +1,29 @@
+name: cg-header-probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Dump Unity 2021 built-in CG include headers and paths
+        run: |
+          docker run --rm --entrypoint /bin/bash unityci/editor:ubuntu-2021.3.45f2-android-3 -c '
+            echo "===CGINCLUDES LIST==="
+            ls -la /opt/unity/Editor/Data/CGIncludes/ 2>/dev/null || true
+            echo "===UNITY_EDITOR_TOOLS==="
+            find /opt/unity/Editor/Data -maxdepth 4 -iname "*dxc*" -o -iname "*hlslcc*" -o -iname "*ShaderCompiler*" 2>/dev/null | head -40
+            for f in HLSLSupport.cginc UnityShaderVariables.cginc UnityLightingCommon.cginc UnityCG.cginc UnityStandardBRDF.cginc UnityLightingCommon.cginc; do
+              P=$(find /opt/unity/Editor/Data -name "$f" 2>/dev/null | head -1)
+              echo "===FILE $f PATH=$P==="
+              [ -n "$P" ] && cat "$P"
+            done
+          ' > /tmp/cg_dump.txt 2>&1
+          wc -l /tmp/cg_dump.txt
+          cat /tmp/cg_dump.txt
+      - name: Upload CG headers dump artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cg-headers
+          path: /tmp/cg_dump.txt
+          retention-days: 7
