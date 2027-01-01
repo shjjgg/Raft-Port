@@ -1,71 +1,12 @@
-updated_utc: 2027-01-01T02:24:29Z
-runner_host_utc_epoch: 1798770269
-container_id: 18a1acffdb8d
+updated_utc: 2027-01-01T02:34:44Z
+runner_host_utc_epoch: 1798770884
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 1.2G
+library_size: 220M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Mesh/TP_Selene_ComputerRoom_HangingCable01.asset using Guid(a552ed291a9825f4caec1a2369b203d4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd4db06ab3be4f72b20530e3f49db3bb1') in 0.000562 seconds 
-Start importing Assets/Mesh/VP_Int_CeilingOffice.asset using Guid(a5828342f2994524d8ff45c5fa407ec1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ba4ef21153412f2e4ffbab312747e7e8') in 0.000590 seconds 
-Start importing Assets/Mesh/VP_Int_Wall_Broken04.asset using Guid(a5e2d0f136e44a9408754aa5dc392585) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1e512df5fb8aab269fe09cf32e0018cf') in 0.000663 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_playablecharacters/dialoguedata_scientist/vl_scientist/VL_Scientist3.asset using Guid(a56306c89c8d423498608c506542ba51) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2b68
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/vl_olofencounter/VL_Olof_MarketPlaceIntro_1.asset using Guid(a514f7c818fe875408348276863149ba) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a9ca47183448da867a57212b
-Start importing Assets/Sprite/OutfitButton_Mechanic02.asset using Guid(a52411647a230fd4dbecab0246079d05) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8b46fee7eedb12ab393d5bd0122e4c55') in 0.000570 seconds 
-Start importing Assets/Sprite/Item_Bolt.asset using Guid(a544798ecc324504497ba50a51864428) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9c7412304e3cb5fb108b92377d6c6f9e') in 0.000516 seconds 
-Start importing Assets/Mesh/Caravans.asset using Guid(a5447f75ee887264bb242d89703f5793) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c98612f34fa04cfc68b49e486b71ad51') in 0.011004 seconds 
-Start importing Assets/Sprite/Item_TrophyBoard_Small.asset using Guid(a584f56eb4ea55a47a8bceef1922e069) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '063c239d76bc2bc0dcdbbd2fa1c6072b') in 0.000510 seconds 
-Start importing Assets/Resources/iitems/equipment/Equipment_LeatherChest.asset using Guid(a545c973b06366e4694024385b3320f5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c409e8899bceb6d7be5ef6cf08285315') in 0.000612 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_bruno/vl_brunodialogue/VL_BrunoDialogue_8.asset using Guid(a5f6f64ef4a9fa149ab8888b33fee007) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '15ec2b19318c39accef39611fb57eac
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_radiotower/vl_radiotower/VL_RadioTower_Note1_1.asset using Guid(a539b34a52d622c4eafaf8ae9a3a7ea8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd077
-Start importing Assets/Resources/fuelvalueassets/fuelvaluecompost/FuelValue_Raw_Salmon_CompostTank.asset using Guid(a5491036972793140927103e706f6db4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5de38cb6db1add70eb5a1f3e1e73fb11') in 0.00056
-Start importing Assets/Mesh/Doll_B_Head.asset using Guid(a5b9127456398c64e8b14cab5e1fd18c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f00765d047809466d362913d29e0018e') in 0.000616 seconds 
-Start importing Assets/Mesh/TP_Selene_Int_Tunnel_Ladder_Bot.asset using Guid(a50a634aa4204ed4f945a6c60a441ad8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '10351e22fcb85f3c4d38ebaa3807bae5') in 0.001026 seconds 
-Start importing Assets/Sprite/Note05_Olof01.asset using Guid(a51a1db6b8e18a843bd4bb63b42487af) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9af88a659314257cae90b686ba761adf') in 0.000579 seconds 
-Start importing Assets/Sprite/OutfitButton_Mechanic01.asset using Guid(a5ba5c713cb4acb4e8571c2bb4eb756a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fa84e2183373e5dea2671ab7d03fafef') in 0.000534 seconds 
-Start importing Assets/Resources/steamusers/SteamUser_Ilayda.asset using Guid(a57be3c6de6e0d14e9fbd64f6fe8ba72) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a2007e4639dad735541658cf1c0883e1') in 0.000551 seconds 
-Start importing Assets/Mesh/Harbour_Tires_Crates.asset using Guid(a55cc22ffede86645a80f94e8347f866) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dfa78b563ca592bca279163e344bc8fd') in 0.005035 seconds 
-Start importing Assets/Mesh/und_tunnel_Ladder_Bot.asset using Guid(a56c91805f8f9c0489765a7d189150ef) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3dd1ce165d355f21527b954ddbb76a54') in 0.001455 seconds 
-Start importing Assets/Sprite/Item_Leftovers.asset using Guid(a54d215c9822db64a93737202452e8bf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8f4ed4217d7c73e3851c6244e0479531') in 0.000470 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_caravan/vl_caravan/VL_Caravan_DettosJournal1_2.asset using Guid(a52e1a0915dd2c34ab45c56c237bd072) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '95e0
-Start importing Assets/Resources/seavine pickup.asset using Guid(a59e5fc1dedb3bd46b849c2fdceaecb4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a8c1fa2fbf8dea6b44780bc75b57a758') in 0.005120 seconds 
-Start importing Assets/Sprite/ButtonRightTrigger_0.asset using Guid(a5deaede4bf90a14680e51c7de356cf1) Importer(-1,00000000000000000000000000000000) Main Object Name 'ButtonRightTrigger' does not match filename 'ButtonRightTrigger_0'
- -> (artifact id: '24b35c98da9e588c8cd9cfb041256796') in 0.000671 seconds 
-Start importing Assets/Mesh/Reef_Barrel3.asset using Guid(a53f50e2d9d49d9469a7a6407919c5ed) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2a6ba5e8d0c508c86c16ddacf6e20292') in 0.000626 seconds 
-Start importing Assets/Resources/iitems/seeds/Seed_Banana.asset using Guid(a53fc7d750057c74eb0a38c2cc049670) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '91ca5d71966b5c8ba88af460e96c0812') in 0.000659 seconds 
-Start importing Assets/Resources/craftingcategoryorderassets/CraftingCategoryOrder_Decorations.asset using Guid(a56fe03a87718b24cbf9a3a7d630334a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '13df6d40e6c34b60e828190a45815c78') in 0.001215 se
-Start importing Assets/_Scenes/Landmarks/37#Landmark_Small#4/LightingData.asset using Guid(a59fd6e2610c99f48ab41bdeae2b5f31) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3d97902d2ee60e52caa46bddfa015136') in 0.000729 seconds 
-Start importing Assets/Resources/iitems/food/DrinkingGlass_CoconutBeat.asset using Guid(b500b3cbe36c9fd45ba2523b1c655e79) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0560d43a6361174fdde055d222ff1ed4') in 0.000666 seconds 
-Start importing Assets/Mesh/VP_AngleGrinder_col.asset using Guid(b510f9fd230e906458f900779927943d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd973b233b11df491381f58acf3c68ac2') in 0.000683 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_tangaroa/DialogueData_Tangaroa_RiotLog.asset using Guid(b5303129c6d335349b80fde72193d6f0) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '72bbc8b36434
-Start importing Assets/Mesh/Deco_Trashcan_Lid.asset using Guid(b5b020c7dc038ce448bcabc3229ab69a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3374d298f5ca216f36e56a5bea15f62b') in 0.000906 seconds 
-Start importing Assets/Sprite/Item_Plant_03.asset using Guid(b5c09f7698d85e34cad0212159c69617) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a24011ab9938ea3d64c653b1f0bec27a') in 0.000470 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_temperance/vl_temperance/VL_Temperance_Bruno5_1.asset using Guid(b5f0466351837674da30aa8f1be59001) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '954
-Start importing Assets/Sprite/OutfitButton_Rouhi05.asset using Guid(b512d5277fe532e408a4285fd4202c17) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '5d04e1c10ec8ffa728d7dbcf919f3e9f') in 0.000464 seconds 
-Start importing Assets/Resources/iitems/food/Raw_Shark.asset using Guid(b513ba02fcab8e64fbc6b4856be68727) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4e3d4aff39732451fdca1f22065db8ad') in 0.000478 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_balboa/vl_balboa/VL_Balboa_DollNote5_1.asset using Guid(b5f346ab305aaef4ba4e7a7e5843c60c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '30bc36205ed1
-Start importing Assets/Mesh/WoodenBoxes_0.asset using Guid(b5351a2f298600845beb891abb933c2e) Importer(-1,00000000000000000000000000000000) Main Object Name 'WoodenBoxes' does not match filename 'WoodenBoxes_0'
- -> (artifact id: '4b4b847248c4b8a7e6ef3031c5fc583b') in 0.002353 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_Temperance_Plant_1.asset using Guid(b5853733286d0b94cb1e10f2f3adafd7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9ac37f5119474c0ede13f4a3a8db9738') in 0.000429 seconds 
-Start importing Assets/Mesh/MailboxLampPostFirehydrantTrashcan_1.asset using Guid(b5a7beba0f082744a8fae5e6b8d2513e) Importer(-1,00000000000000000000000000000000) Main Object Name 'MailboxLampPostFirehydrantTrashcan' does not match filename 'MailboxLampPostFire
- -> (artifact id: 'd80c7eb59848cf3929017e945228fea7') in 0.004843 seconds 
-Start importing Assets/Resources/so_questitems/so_questitems balboa/Balboa_WildBerries.asset using Guid(b5b72cd3d3f0ec44eb237316cfa5a1ca) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'eae6323f9de8f1048111a936d0abdf5f') in 0.000543 seconds 
-Start importing Assets/Mesh/TP_SafeHandle.asset using Guid(b539c82ef80338d4caff62970a55c115) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '42d1548303eeb8ffd16958004b7ab2ba') in 0.000543 seconds 
-Start importing Assets/Mesh/Balboa_Shack_Floor.asset using Guid(b54aa299df05b7c44abae869c0c23d0a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a38203926b3b64768f7f1647973e87e9') in 0.001031 seconds 
-Start importing Assets/Mesh/Notepad.asset using Guid(b55a8b4e5e9dc4d4b9b5d84c326f6f8d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4cc80612139f3d291b7c6a79b91c7b14') in 0.000511 seconds 
-Start importing Assets/Resources/iitems/buildable items/Block_Stair_Wood.asset using Guid(b57ad566d1db3724a9dedacaf2c4d424) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'db667dfd7480b01f1b50b5aa97f7e3af') in 0.000436 seconds 
-Start importing Assets/Sprite/DarkbrownGrunge.asset using Guid(b52bc2bbb0badf944b807e43205c1888) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '76e49893878131bf4c18230a38468133') in 0.000446 seconds 
-Start importing Assets/Mesh/Pipe_3Crossing.asset using Guid(b51da2d774da0db469bfef4d69e8f7ce) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '276e2a1a583e900fb2b4262801bb4ff9') in 0.000542 seconds 
-Start importing Assets/Sprite/Item_Leather.asset using Guid(b54d589c6741a504f842de7dea095a00) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '583381353d5dc5b090f538a3593258f8') in 0.000435 seconds 
-Start importing Assets/Resources/iitems/food/ClayPlate_Sushi.asset using Guid(b54d2c9c297c81045bfa4cda919d4324) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '44870a3bb42141f3e7fac35b4cc5a7c3') in 0.000435 seconds 
-Start importing Assets/Mesh/SnowBlockParticle.018.asset using Guid(b59d3bfd1e234ad4586a9b7cec8a2cba) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3d84e1ee0dd4414e17ea60abefefe53b') in 0.000486 seconds 
-Start importing Assets/Resources/objectplacementassets/cliffassets/Leaf Coral 1.asset using Guid(b50e224d81546d946bee979bffbefd83) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e7b9542499da01e1ef65235d9ae76e47') in 0.000584 seconds 
-Start importing Assets/Mesh/FishingBait_Simple.asset using Guid(b5be77ba3301c7f459ba4e95332839eb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a89b41999c9c14882e12d349ff8b9da3') in 0.000831 seconds 
-Start importing Assets/MonoBehaviour/EnvironmentProbe_SemiDark.asset using Guid(b56fac566902b8b4fbe63a3ad47920d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a9f719dcd21df01e75a7e51b06b8bf77') in 0.000594 seconds 
-Start importing Assets/Mesh/UT_EndRoom_Painting01.asset using Guid(c530f77c62ce4f648980b54669e06afc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '97e715f714b9bba7a3cc3c8f5ee3ee37') in 0.000576 seconds 
-Start importing Assets/Resources/iitems/materials/Nail.asset using Guid(c5805d38a41076a4fae9108f0c89ed15) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8134c7f2b2c5dd3753b75f1480c0e09f') in 0.000438 seconds 
-Start importing Assets/Mesh/RopeFence_0.asset using Guid(c5d065dba2f0b764f87aba8da47b3068) Importer(-1,00000000000000000000000000000000) Main Object Name 'RopeFence' does not match filename 'RopeFence_0'
- -> (artifact id: '1674efd3930dcfd53b6dbfb3a083a166') in 0.001958 seconds 
+
