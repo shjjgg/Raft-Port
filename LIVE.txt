@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T03:55:35Z
-runner_host_utc_epoch: 1798775735
+updated_utc: 2027-01-01T03:56:37Z
+runner_host_utc_epoch: 1798775797
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,63 @@ library_size: 1.2G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Start importing Assets/Mesh/WoodBoard_02.asset using Guid(b07be804a8113ee4fba5b43d31552b48) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '49b02f0cd1090c8e316459bd083f3c74') in 0.001113 seconds 
-Start importing Assets/Mesh/VP_ApexCrane_Top_Collider.asset using Guid(b0ab096bf736f2c448544ebcb3510d9a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '57dd6065e4d7b6dfe7b66d3c692228e7') in 0.005010 seconds 
-Start importing Assets/MonoBehaviour/ItemYield_StoneBird_Caravan.asset using Guid(b07cc8fbfb3e74a45b6da7eb955549b9) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1250e37fdd3921404c76b9d41ff78286') in 0.003044 seconds 
-Start importing Assets/Mesh/LlamaShaved_Nametag.asset using Guid(b08cda43c906ae747a18c22b2a0b2fa6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b7eb02b79e265b8898d6ad23fbad3a51') in 0.001302 seconds 
-Start importing Assets/Mesh/UT_HookRoom_Rig_Wheel.asset using Guid(b0cc72d8ff03f7648a1ce45894eb0973) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '47c2996624168f782cae27732bab507b') in 0.001359 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_Firework.asset using Guid(b03dcd7e7e62fea489b2eb07c453fe42) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '418663a6615074500d4100bdc7033e21') in 0.002370 seconds 
-Start importing Assets/Mesh/Caravans_0.asset using Guid(b0edef4d0d2aba04a899b5f97a350bd9) Importer(-1,00000000000000000000000000000000) Main Object Name 'Caravans' does not match filename 'Caravans_0'
- -> (artifact id: 'a9addd5946b4253841efdf11f4fa7cec') in 0.016580 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_oliver/vl_oliver/VL_Oliver_Dialogue5.asset using Guid(b0fdc85509ba04543a568dcb9eaf49e5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fb515510da3545f7765
-Start importing Assets/Resources/iitems/food/Raw_Drumstick.asset using Guid(b06ec7451ea40414d9e0063d29f845e2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ffec635d9ae773eb1241030895f48dac') in 0.000795 seconds 
-Start importing Assets/Mesh/Sprinklers.asset using Guid(b09ee86f7c8d46441abfd6971f5c55fb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '14a79b26755afb96a0a0eb3e11071ceb') in 0.007360 seconds 
-Start importing Assets/Mesh/Doll_Triplet.asset using Guid(b0ae26bc039815348b19cb673636099c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1f2390a46823394bb6d1fce485c48ce0') in 0.003904 seconds 
-Start importing Assets/Mesh/Goat_Nametag.asset using Guid(b02f4303091e0a34ca03aa4ae2689adb) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd831aefe35c0de96921985af5055ac8b') in 0.001358 seconds 
-Start importing Assets/Mesh/Balboa_Buildparts.asset using Guid(b08f358d058f9be49acc9aad44672279) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6ed9c38c50e403b76f0af6013fc75de6') in 0.004745 seconds 
-Start importing Assets/Mesh/Mirror_01.asset using Guid(c030c67a6361c8a4d934eb5a1c80662a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0b25469cbc609acc189388742529d36b') in 0.001537 seconds 
-Start importing Assets/Mesh/WaterPuzzle01_R01_T01.asset using Guid(c05058ef25850ce41ab62b1e5c096aec) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cf8c6d1bc17b7d33ec1dcafe589353b3') in 0.002440 seconds 
-Start importing Assets/Mesh/Plant_Destroyed_6.asset using Guid(c0e1f067a210628448cb04ff0d168c8e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '60c49e6d0af3939cd4ff030046906380') in 0.001910 seconds 
-Start importing Assets/Resources/iitems/placeable items/Placeable_Anchor_Throwable.asset using Guid(c092f825597404d4a812611ac47c7a77) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '270851106d413ff41e848d1beed6afaf') in 0.001509 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_hanne/DialogueData_HanneDialogue_12.asset using Guid(c05362ea90060bc4fbb4ec9b8521ee7d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7b64ad14939bc7f36bd402472be8dfa0') in
-Start importing Assets/Mesh/TP_YogaMat02.asset using Guid(c063eb7408505954db13fff146c74a64) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'cfdebae54553b20d28aa197e729211c2') in 0.001117 seconds 
-Start importing Assets/Mesh/VP_MotherlodeWallDecal2B.asset using Guid(c0c3ba53c6738684a848ab7542559c44) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ce71ac600ed96e3c3d79a1194a3d110b') in 0.001082 seconds 
-Start importing Assets/Resources/fuelvalueassets/fuelvaluecompost/animal_heads/FuelValue_Head_Hyena_CompostTank.asset using Guid(c0e340784b3840d4e833077f437fab22) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '44d54fd5cc7524f6d5b4937a8d1ced32
-Start importing Assets/Mesh/Dome_Glass_02.asset using Guid(c0647e836158eb545a3f79719fe5a60c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b9f0ceb05c22ba1f9ad67f5939929cd1') in 0.001598 seconds 
-Start importing Assets/Mesh/Fence_End_L.asset using Guid(c074fdcaca520de42a66b169a112e0b6) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '341d8b0a5428b0ee8cb2aa4d984d9d9c') in 0.001567 seconds 
-Start importing Assets/Avatar/PufferfishAvatar.asset using Guid(c065370958530da4b8c47546b6a05cb7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '7a318cfaffda5a918c2840ef0954bf44') in 0.001534 seconds 
-Start importing Assets/Resources/PlayFabSharedSettings.asset using Guid(c0165afadd6f8574b827f3a0a99a57f2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a7df4b939b2223fe67d898284ee10c93') in 0.001385 seconds 
-Start importing Assets/Sprite/RecieverErrorBox.asset using Guid(c01794866fe4b794baa376d74bab39dc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e15260312a855a1034649fee352ec790') in 0.001144 seconds 
-Start importing Assets/Sprite/InventorySortIntoStorage.asset using Guid(c0c72251da1064c42be38d6cb9843abe) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2176b519b623a1d6ce46ab7a5eb48a89') in 0.001126 seconds 
-Start importing Assets/Mesh/Block_Pillar_Horizontal_Wood.asset using Guid(c0e7778a4c9355f428fe3bba9b52517b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a6a4a585134e917e6582ff25ac531ac3') in 0.001271 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_notebook/dialoguedata_radiotower/vl_radiotower/VL_RadioTower_Note4_7.asset using Guid(c03a9c7bdd49e8e4695bd9e948275afd) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c44a
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofEncounter_LarsIntro.asset using Guid(c0eae1bda1761f843a1dc7b64d397854) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '621a48954e9bf11726b48b1fbf8bafa
-Start importing Assets/Resources/iitems/blueprints/Blueprint_Reciever.asset using Guid(c02b3959681346448acefafad3cef6ad) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'bb8a09b49d7e3dc66116acc8925c7dd3') in 0.003247 seconds 
-Start importing Assets/Mesh/TangaroaBushes_10.asset using Guid(c09c1c893a61f2a40916434050f7057c) Importer(-1,00000000000000000000000000000000) Main Object Name 'TangaroaBushes' does not match filename 'TangaroaBushes_10'
- -> (artifact id: '8be9049a59d3e1afad17d7568c12defe') in 0.033789 seconds 
-Start importing Assets/Mesh/VP_Wagon_4.asset using Guid(c05d0088e6f8adc4791a5f77f06de948) Importer(-1,00000000000000000000000000000000) Main Object Name 'VP_Wagon' does not match filename 'VP_Wagon_4'
- -> (artifact id: '3f37d90fcd6579fc2918ed0d129ac1cf') in 0.012979 seconds 
-Start importing Assets/Sprite/Armor_Leather_Chest.asset using Guid(c00e88638960c9e4985d0235a6704fe2) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6a698bcf875ccebd869a9bef1617d4fb') in 0.001160 seconds 
-Start importing Assets/Mesh/Block_HalfFloor_Triangular_Tier3.asset using Guid(c0de484a29e98ec478fa885e4e1b536a) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f2400c22a672b8f3b984f2f3c0bf7ff5') in 0.001772 seconds 
-Start importing Assets/Mesh/Sign_Ground_02.asset using Guid(c0bf184d63ed6d44f9be92d0d51c7264) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '26c8fa6552cf63ac35e15b4777338cf8') in 0.001113 seconds 
-Start importing Assets/NavMeshData/NavMesh-Navmesh_Landmark31.asset using Guid(d0a081b0fc37a6343b456b8cfd20a66d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3370e66608e1147758be67b486cf736f') in 0.002148 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_detto/vl_dettodialogue/VL_DettoDialogue_38.asset using Guid(d0c0ad3eb983793439906a9202fcdd24) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '4da7525bdfb4c904ce46fdf29d4aa8
-Start importing Assets/Mesh/Pennant_poles.013.asset using Guid(d0d1dc888ed31154eb90e80f68d12812) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e1f832ba1a716654e87f40fa955c841e') in 0.001401 seconds 
-Start importing Assets/Sprite/Item_DecoChair01.asset using Guid(d042b33ce062c6140b25d48e62f14d35) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'be35f5d3bff87e160c7f32da7c955e87') in 0.001159 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_olof/DialogueData_OlofEncounter_HyenaIntro.asset using Guid(d084e426f431a4346bb1c03badc947c5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dbe1514e6ae39cecea3de2d25a85fd
-Start importing Assets/Mesh/Clock_1.asset using Guid(d0a4bd9cb7a1baf4a93aa8b44599708f) Importer(-1,00000000000000000000000000000000) Main Object Name 'Clock' does not match filename 'Clock_1'
- -> (artifact id: '8699f7935e22e7892082c2c7ff55a94b') in 0.002605 seconds 
-Start importing Assets/Mesh/Tangaroa_Buildings_WallsBevel_2.asset using Guid(d0b50139d9506f84b9e5e6703da206f3) Importer(-1,00000000000000000000000000000000) Main Object Name 'Tangaroa_Buildings_WallsBevel' does not match filename 'Tangaroa_Buildings_WallsBevel
- -> (artifact id: '90ba2f835dbd4e81c968a8164be7d2a7') in 0.028121 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_hanne/vl_hannedialogue/VL_HanneDialogue_10_1.asset using Guid(d0f5852f2676bfd4d95d2aba78f92b1f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b3706b82cfa4b29374bcaf895c21
-Start importing Assets/Mesh/Deco_Flag_02_DPS_Ceiling.asset using Guid(d076fe6d3088fd544a0489825222a41c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd8b835895cf878f878b8fdcc122ec2f9') in 0.001655 seconds 
-Start importing Assets/Mesh/BigPalm2_LOD2.asset using Guid(d0c6a6ff4a7c2c547b8927b4badd8f26) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6bb82903f614ed903413612606775ae2') in 0.001923 seconds 
-Start importing Assets/Mesh/Block_Wall_Gate_Thatch_DoorR.asset using Guid(d0e6a56bb6b81b94abc0fed095b316d8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3b67efc18c5f2679f187ed5885333b76') in 0.001312 seconds 
-Start importing Assets/Resources/fuelvalueassets/fuelvaluecompost/animal_heads/FuelValue_Head_Boar_CompostTank.asset using Guid(d00716370c85de44e9e5e8393da68ce4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6ed3f5349f18643acb75bbae7e11551a'
-Start importing Assets/Mesh/Plane.000_0.asset using Guid(d057f16f788467642971a800e68dc984) Importer(-1,00000000000000000000000000000000) Main Object Name 'Plane.000' does not match filename 'Plane.000_0'
- -> (artifact id: '754f3972dcfdd05b9da34e9852ce720c') in 0.001638 seconds 
-Start importing Assets/Mesh/Plane.036.asset using Guid(d0e8cc52c3a77804d8dcf6973c09072d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '689ff4b2588eba60db5c7e46b11e35e2') in 0.001863 seconds 
-Start importing Assets/Resources/so_dialogue/dialoguedata/dialoguedata_npc/dialoguedata_ulla/DialogueData_Ulla_Dialogue.asset using Guid(d0f8d60337d713d4aabb3079b4f203e1) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6403b8b0e8b518d19b9b1f6b
-Start importing Assets/Resources/iitems/other/HealingSalve.asset using Guid(d06a2557e3f7e3f44b871bc1240d004e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8982156798cb3b6195145df56731b4d6') in 0.002070 seconds 
-Start importing Assets/Mesh/Deco_Flag_02_DPS_Wall.asset using Guid(d09a615cbb798d344a92ab659509f37d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6e8c848845015e0acce6b53826cb04cd') in 0.001704 seconds 
-Start importing Assets/Mesh/UT_HutSmall02_A.asset using Guid(d0bbda20ff2e4db49b2c3f3e7a43e412) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1908cceac96f7377629d950a762add87') in 0.016666 seconds 
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:116)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 116)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+[OfflineFull] PREBUILD_MEM rssMb=-1 -> -1 affOrig=0x0 affinityCapped=False
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:PrepareBuildMemoryAndParallelism (intptr&) (at Assets/Editor/RaftOfflineFullBuilder.cs:600)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:129)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 600)
+
+Registering precompiled user dll's ...
+Registered in 0.004572 seconds.
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ab758d26e358ffba96722fdf8f34d758') in 0.001582 seconds 
+Refreshing native plugins compatible for Editor in 1.81 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh: Total: 0.056 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[OfflineFull] FIXED_SIGN_APPLIED exists=True useCustom=True aliasPropSet=True keyPassPropSet=True
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RaftPort.EditorTools.RaftOfflineFullBuilder:ConfigureFixedSigning () (at Assets/Editor/RaftOfflineFullBuilder.cs:563)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:133)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
+
+(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 563)
+
+DisplayProgressbar: Checking prerequisites
+PlayerSettings->Active Input Handling is set to Both, this is unsupported on Android and might cause issues with input and application performance. Please choose only one active input handling.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:ValidateInputHandling ()
+UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:Execute (UnityEditor.Android.PostProcessor.PostProcessorContext)
+UnityEditor.Android.PostProcessor.PostProcessRunner:RunAllTasks (UnityEditor.Android.PostProcessor.PostProcessorContext)
+UnityEditor.Android.PostProcessAndroidPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions)
+UnityEditor.Android.AndroidBuildPostprocessor:PrepareForBuild (UnityEditor.BuildPlayerOptions)
+UnityEditor.PostprocessBuildPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs:162)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:134)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
+
+(Filename: /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs Line: 162)
+
+Android PostProcess task "Checking prerequisites" took 10.1946 ms
+DisplayProgressbar: Detect Java Development Kit (JDK)
+Android PostProcess task "Detect Java Development Kit (JDK)" took 316.0589 ms
+DisplayProgressbar: Detecting Android SDK
