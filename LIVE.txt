@@ -1,17 +1,20 @@
-updated_utc: 2027-01-01T15:38:22Z
-runner_host_utc_epoch: 1798817902
+updated_utc: 2027-01-01T15:39:24Z
+runner_host_utc_epoch: 1798817964
 container_id: 9f8ba2c4322c
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "TextMeshPro/Bitmap" pass "" (vp)
+last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
 library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
     finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
@@ -20,7 +23,7 @@ Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
     starting compilation...
     finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
@@ -29,14 +32,7 @@ Compiling shader "Hidden/Post FX/Bloom" pass "" (vp)
     starting compilation...
     finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Bloom in 0.00s
-    vulkan (total internal programs: 12, unique: 3)
-Compiling compute shader "Ripples - Setup"
-    starting stripping...
-    finished in 0.00 seconds. 2 of 2 variants left
-    2 variants, starting compilation...
-    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 1 variants
-Compiling shader "UltimateWater/Dynamic/Simulation" pass "" (vp)
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
@@ -45,27 +41,31 @@ Compiling shader "UltimateWater/Dynamic/Simulation" pass "" (vp)
     starting compilation...
     finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader UltimateWater/Dynamic/Simulation in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "Hidden/Post FX/Blit" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Hidden/Post FX/Blit in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "TextMeshPro/Bitmap" pass "" (vp)
-    Full variant space:         1
-    After settings filtering:   1
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Bitmap in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
+Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool,bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:272)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu () (at Assets/Editor/RaftOfflineFullBuilder.cs:51)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+DisplayProgressbar: Initializing
+Android PostProcess task "Initializing" took 1.9738 ms
+DisplayProgressbar: Check gradle project collisions
+Android PostProcess task "Check gradle project collisions" took 0.5414 ms
+DisplayProgressbar: Preparing banner
+Android PostProcess task "Preparing banner" took 3.4111 ms
+DisplayProgressbar: Incremental Player Build
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s593ms
+[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 1s264ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+WorkingDir: /github/workspace
