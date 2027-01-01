@@ -1,71 +1,70 @@
-updated_utc: 2027-01-01T03:56:37Z
-runner_host_utc_epoch: 1798775797
+updated_utc: 2027-01-01T03:57:39Z
+runner_host_utc_epoch: 1798775859
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 1.2G
+library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:116)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
-
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 116)
-
-Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-[OfflineFull] PREBUILD_MEM rssMb=-1 -> -1 affOrig=0x0 affinityCapped=False
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:PrepareBuildMemoryAndParallelism (intptr&) (at Assets/Editor/RaftOfflineFullBuilder.cs:600)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:129)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
-
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 600)
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
 
 Registering precompiled user dll's ...
-Registered in 0.004572 seconds.
-Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ab758d26e358ffba96722fdf8f34d758') in 0.001582 seconds 
-Refreshing native plugins compatible for Editor in 1.81 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh: Total: 0.056 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-[OfflineFull] FIXED_SIGN_APPLIED exists=True useCustom=True aliasPropSet=True keyPassPropSet=True
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:ConfigureFixedSigning () (at Assets/Editor/RaftOfflineFullBuilder.cs:563)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:133)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
+Registered in 0.004649 seconds.
+Asset Pipeline Refresh: Total: 0.336 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=336 ms
+		Asset DB Callback time: managed=0 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2818, non-scripts=16024
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeBeforeRefreshCallbacks: 0.002ms
+	ApplyChangesToAssetFolders: 0.051ms
+	Scan: 167.117ms
+	OnSourceAssetsModified: 0.001ms
+	InitializeImportedAssetsSnapshot: 4.558ms
+	GetAllGuidsForCategorization: 0.641ms
+	CategorizeAssets: 126.227ms
+	ImportOutOfDateAssets: 8.074ms (2.598ms without children)
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.616ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 1.082ms
+		OnDemandSchedulerStart: 0.776ms
+	ReloadSourceAssets: 0.689ms
+	UnloadImportedAssets: 1.169ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.715ms
+	UnloadStreamsBegin: 0.361ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 1.147ms
+	GetLoadedSourceAssetsSnapshot: 0.450ms
+	PersistCurrentRevisions: 0.830ms
+	UnloadStreamsEnd: 0.245ms
+	Untracked: 23.762ms
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 95 unused Assets / (0.9 MB). Loaded Objects now: 3337.
+Memory consumption went from 370.2 MB to 369.3 MB.
+Total: 5.358419 ms (FindLiveObjects: 0.255841 ms CreateObjectMapping: 0.068148 ms MarkObjects: 4.550355 ms  DeleteObjects: 0.483116 ms)
 
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 563)
-
-DisplayProgressbar: Checking prerequisites
-PlayerSettings->Active Input Handling is set to Both, this is unsupported on Android and might cause issues with input and application performance. Please choose only one active input handling.
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:ValidateInputHandling ()
-UnityEditor.Android.PostProcessor.Tasks.CheckPrerequisites:Execute (UnityEditor.Android.PostProcessor.PostProcessorContext)
-UnityEditor.Android.PostProcessor.PostProcessRunner:RunAllTasks (UnityEditor.Android.PostProcessor.PostProcessorContext)
-UnityEditor.Android.PostProcessAndroidPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions)
-UnityEditor.Android.AndroidBuildPostprocessor:PrepareForBuild (UnityEditor.BuildPlayerOptions)
-UnityEditor.PostprocessBuildPlayer:PrepareForBuild (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs:162)
-UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
-UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
-UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:134)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull () (at Assets/Editor/RaftOfflineFullBuilder.cs:37)
-
-(Filename: /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/PostprocessBuildPlayer.cs Line: 162)
-
-Android PostProcess task "Checking prerequisites" took 10.1946 ms
-DisplayProgressbar: Detect Java Development Kit (JDK)
-Android PostProcess task "Detect Java Development Kit (JDK)" took 316.0589 ms
-DisplayProgressbar: Detecting Android SDK
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            2838.941 ms
+	Integration:            260.112 ms
+	Integration of assets:  7334.003 ms
+	Thread Wait Time:       -1.720 ms
+	Total Operation Time:   10431.336 ms
+Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60177.
+Memory consumption went from 0.69 GB to 0.69 GB.
+Total: 32.551592 ms (FindLiveObjects: 4.138841 ms CreateObjectMapping: 1.732974 ms MarkObjects: 26.462612 ms  DeleteObjects: 0.216193 ms)
