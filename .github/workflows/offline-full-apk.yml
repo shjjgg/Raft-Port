@@ -7,13 +7,14 @@ on:
         required: true
         default: assets-full-v1
       build_mode:
-        description: 构建模式：single=完整单离线APK；split=小代码APK+OBB资源包
+        description: 构建模式：assemble=小代码APK+OBB并组装完整单APK（推荐）；split=仅小代码APK+OBB；single=Unity直接出完整APK
         required: true
-        default: single
+        default: assemble
         type: choice
         options:
-          - single
+          - assemble
           - split
+          - single
 permissions:
   contents: write
   actions: write
@@ -92,7 +93,11 @@ jobs:
         gh release download "${{ inputs.asset_tag }}" -R "${{ github.repository }}" \
           -p 'full_clean_300m.part_*' -D /tmp/fullassets
         ls -lh /tmp/fullassets
-        cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
+        if command -v pigz >/dev/null 2>&1; then
+          cat /tmp/fullassets/full_clean_300m.part_* | pigz -dc | tar -xpf - -C .
+        else
+          cat /tmp/fullassets/full_clean_300m.part_* | tar -xzpf - -C .
+        fi
         rm -rf /tmp/fullassets
         # 确保仓库直译/补丁 shader 不被覆盖
         git checkout -- Assets/Resources/shaders Assets/Shader || true
@@ -180,12 +185,23 @@ jobs:
         print("sign.json written bytes=", os.path.getsize("_ci_keys/sign.json"))
         PY
 
-    - name: Install OBB gate Java plugin & custom launcher manifest (split only)
-      if: inputs.build_mode == 'split'
+    - name: Install OBB gate Java plugin & custom launcher manifest (split/assemble)
+      if: inputs.build_mode != 'single'
       shell: bash
       run: |
         set -e
         mkdir -p Assets/Plugins/Android
+        # Recompile gate jar from source so embedded-data bypass is always current.
+        JAVAC=$(command -v javac || true)
+        ANDROID_JAR=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" /usr/local/lib/android/sdk /usr/lib/android-sdk -maxdepth 3 -name android.jar 2>/dev/null | sort -V | tail -1 || true)
+        if [ -z "$JAVAC" ] || [ -z "$ANDROID_JAR" ]; then
+          echo "ERROR: javac ($JAVAC) or android.jar ($ANDROID_JAR) missing; cannot rebuild obb-gate.jar"
+          exit 1
+        fi
+        rm -rf /tmp/obbgate_classes && mkdir -p /tmp/obbgate_classes
+        "$JAVAC" -source 8 -target 8 -encoding UTF-8 -classpath "$ANDROID_JAR" -d /tmp/obbgate_classes tools/split/android/OBBGateActivity.java
+        (cd /tmp/obbgate_classes && jar cf "$GITHUB_WORKSPACE/tools/split/android/obb-gate.jar" com)
+        echo "Rebuilt obb-gate.jar from source (embedded-data bypass included)"
         cp tools/split/android/obb-gate.jar Assets/Plugins/Android/obb-gate.jar
         cp tools/split/android/obb-gate.jar.meta Assets/Plugins/Android/obb-gate.jar.meta
         cp tools/split/android/AndroidManifest.xml Assets/Plugins/Android/AndroidManifest.xml
@@ -206,11 +222,11 @@ jobs:
       with:
         unityVersion: ${{ env.UNITY_VERSION }}
         targetPlatform: Android
-        buildMethod: ${{ inputs.build_mode == 'split' && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineSplit' || 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull' }}
+        buildMethod: ${{ inputs.build_mode != 'single' && 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineSplit' || 'RaftPort.EditorTools.RaftOfflineFullBuilder.BuildOfflineFull' }}
         versioning: None
         androidExportType: androidPackage
         buildsPath: build
-        buildName: ${{ inputs.build_mode == 'split' && 'RaftSplit' || 'RaftOfflineFull' }}
+        buildName: ${{ inputs.build_mode != 'single' && 'RaftSplit' || 'RaftOfflineFull' }}
     - name: Stop live Unity log mirror
       if: always()
       run: touch /tmp/stop_unity_log_mirror
@@ -243,7 +259,7 @@ jobs:
         print('has android.permission.INTERNET string:', b'android.permission.INTERNET' in manifest)
         PY
     - name: Verify fixed APK signature (must match pinned release certificate)
-      if: success() && inputs.build_mode != 'split'
+      if: success() && inputs.build_mode == 'single'
       shell: bash
       env:
         EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
@@ -279,8 +295,8 @@ jobs:
         fi
         echo "SIGNATURE VERIFY OK: fixed release key"
 
-    - name: Build OBB & re-sign small code APK (split only)
-      if: success() && inputs.build_mode == 'split'
+    - name: Build OBB & re-sign small code APK (split/assemble)
+      if: success() && inputs.build_mode != 'single'
       shell: bash
       env:
         KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
@@ -290,8 +306,22 @@ jobs:
       run: |
         set -e
         python3 tools/ci/make_split_obb.py
+    - name: Assemble single full APK from code APK + OBB (assemble mode)
+      if: success() && inputs.build_mode == 'assemble'
+      shell: bash
+      env:
+        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        K_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        K_PASS: ${{ secrets.ANDROID_KEY_ALIAS_PASS }}
+        EXPECT_FP: ${{ secrets.ANDROID_CERT_SHA256 }}
+      run: |
+        set -e
+        OBB=$(ls dist/split/main.*.obb | head -1)
+        [ -n "$OBB" ] || { echo "OBB missing"; exit 1; }
+        python3 tools/ci/assemble_full_apk.py --code-apk dist/split/RaftCode.apk --obb "$OBB" --ks _ci_keys/raft.keystore --expect-fp "$EXPECT_FP" --out-dir dist/full
+        ls -lh dist/full
     - name: Upload code APK and OBB to Release offline-split-apk (skip unchanged OBB upload)
-      if: success() && inputs.build_mode == 'split'
+      if: success() && inputs.build_mode != 'single'
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
@@ -331,7 +361,12 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         set -e
-        APK=$(ls -S build/**/*.apk build/*.apk 2>/dev/null | head -1 || true)
+        if [ "${{ inputs.build_mode }}" = "assemble" ]; then
+          APK="dist/full/RaftOfflineFull.apk"
+        else
+          APK="build/Android/RaftOfflineFull.apk"
+        fi
+        if [ ! -f "$APK" ]; then APK=$(ls -S build/**/*.apk dist/full/*.apk build/*.apk 2>/dev/null | head -1 || true); fi
         if [ -z "$APK" ]; then echo "no apk produced"; exit 1; fi
         SIZE=$(stat -c%s "$APK")
         mkdir -p /tmp/apkparts
@@ -359,6 +394,8 @@ jobs:
         name: raft-offline-shaderfix-apk
         compression-level: 0
         path: |
+          dist/full/RaftOfflineFull.apk
+          dist/full/SHA256SUMS.txt
           build/**/*.apk
           Evidence/**
         if-no-files-found: warn

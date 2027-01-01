@@ -68,6 +68,13 @@ public class OBBGateActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
 
+        // Assembled single full APK keeps assets/bin/Data inside the APK (no external OBB needed).
+        // Detect embedded Unity data and jump straight to UnityPlayerActivity.
+        if (hasEmbeddedUnityData()) {
+            finishAndLaunch();
+            return;
+        }
+
         obbDir = getObbDir();
         if (obbDir == null) {
             obbDir = new File(getFilesDir(), "obb_fallback");
@@ -89,6 +96,22 @@ public class OBBGateActivity extends Activity {
 
         setPickEnabled(true);
         startInitialCheck();
+    }
+
+    private boolean hasEmbeddedUnityData() {
+        try {
+            InputStream in = getAssets().open("bin/Data/globalgamemanagers");
+            if (in != null) {
+                try { in.close(); } catch (Throwable ignored) { }
+                return true;
+            }
+        } catch (Throwable ignored) { }
+        try {
+            String[] entries = getAssets().list("bin/Data");
+            return entries != null && entries.length > 0;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     private void buildUi() {
@@ -360,8 +383,10 @@ public class OBBGateActivity extends Activity {
                 finish();
             } catch (Throwable t) {
                 launchedUnity = false;
-                statusView.setText("启动游戏主界面失败: " + t.getMessage());
-                statusView.setTextColor(Color.rgb(255, 120, 110));
+                if (statusView != null) {
+                    statusView.setText("启动游戏主界面失败: " + t.getMessage());
+                    statusView.setTextColor(Color.rgb(255, 120, 110));
+                }
             }
         });
     }
