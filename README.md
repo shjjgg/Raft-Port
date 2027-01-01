@@ -65,6 +65,7 @@ bash -n tools/ci/mirror_unity_log.sh
 
 - `docs/SHADER_AUDIT.md`：Shader 多反编译工具交叉核验、内置变量重定义矩阵、纹理维度根因与已知死路。
 - `docs/CI_RUNBOOK.md`：GitHub Actions 触发、实时监控、日志 blob 滞后规律、缓存结构与常见故障处理。
+- `docs/GAME_LOGIC_ALIGNMENT.md`：游戏逻辑对齐原版审计（30 个 Game 脚本差异逐文件分类与原因、PortRuntime 移植层说明、已回退的非必要偏差、LZ4 托管替代验证）。
 - `docs/PORT_PLAN.md`：【历史归档】旧“资产/代码分离 + AssetBundle”方案，仅作背景参考。
 - `docs/SHADER_PLAN.md`：【历史参考】早期 Shader 路线规划（其中 wine / `cmd_Decompiler.exe` 路线已废弃且禁用）。
 
