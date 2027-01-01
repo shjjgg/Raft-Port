@@ -1,18 +1,14 @@
-updated_utc: 2027-01-01T14:13:56Z
-runner_host_utc_epoch: 1798812836
+updated_utc: 2027-01-01T14:14:59Z
+runner_host_utc_epoch: 1798812899
 container_id: 8af459a79642
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
-library_size: 5.3G
+library_size: 12G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[4004/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TerrainModule.cpp
-[4005/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__73.cpp
-[4006/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Core_CodeGen.c
-[4007/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsNativeModule_CodeGen.c
 [4008/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__9.cpp
 [4009/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.UIElementsModule__7.cpp
 [4010/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__37.cpp
@@ -69,3 +65,7 @@ library_size: 5.3G
 [4061/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.RemoteConfig.Editor.Core.cpp
 [4062/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.RemoteConfig.Editor.Core_CodeGen.c
 [4063/4652  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/GenericMethods__11.cpp
+[4064/4652  0s] CopyFiles /github/workspace/LibDisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
+Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 13.7514 ms
+Android PostProcess task "Performance Reporting Symbol Upload" took 2.0934 ms
+DisplayProgressbar: Building Gradle project
