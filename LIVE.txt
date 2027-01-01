@@ -1,19 +1,20 @@
-updated_utc: 2027-01-01T10:41:11Z
-runner_host_utc_epoch: 1798800071
+updated_utc: 2027-01-01T10:42:15Z
+runner_host_utc_epoch: 1798800135
 container_id: bd52c8823043
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "TextMeshPro/Mobile/Distance Field" pass "" (vp)
+last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
 library_size: 2.3G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    vulkan (total internal programs: 4131, unique: 1689)
-Shader warning in 'Nature/SpeedTree8': Automatically setting target of LOD_FADE_CROSSFADE to 3.0 at line 43
-Compressed shader 'Nature/SpeedTree8' on vulkan from 17.23MB to 2.46MB
-Compressed shader 'Nature/SpeedTree8' in 0.26s
-Compiling shader "TextMeshPro/Distance Field" pass "" (vp)
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
@@ -22,38 +23,7 @@ Compiling shader "TextMeshPro/Distance Field" pass "" (vp)
     starting compilation...
     finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Distance Field in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling shader "TextMeshPro/Distance Field (Surface)" pass "FORWARD" (vp)
-    Full variant space:         24
-    After settings filtering:   24
-    After built-in stripping:   9
-    After scriptable stripping: 9
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 9 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "TextMeshPro/Distance Field (Surface)" pass "FORWARD" (vp)
-    Full variant space:         20
-    After settings filtering:   20
-    After built-in stripping:   15
-    After scriptable stripping: 15
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 15 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Compiling shader "TextMeshPro/Distance Field (Surface)" pass "Caster" (vp)
-    Full variant space:         2
-    After settings filtering:   2
-    After built-in stripping:   6
-    After scriptable stripping: 6
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.00 seconds. Local cache hits 6 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Distance Field (Surface) in 0.00s
-    vulkan (total internal programs: 30, unique: 10)
-Compiling shader "TextMeshPro/Mobile/Distance Field" pass "" (vp)
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
     Full variant space:         1
     After settings filtering:   1
     After built-in stripping:   3
@@ -62,10 +32,40 @@ Compiling shader "TextMeshPro/Mobile/Distance Field" pass "" (vp)
     starting compilation...
     finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Serialized binary data for shader TextMeshPro/Mobile/Distance Field in 0.00s
-    vulkan (total internal programs: 3, unique: 1)
-Compiling compute shader "DX11 FFT"
-    starting stripping...
-    finished in 0.00 seconds. 20 of 20 variants left
-    20 variants, starting compilation...
-    finished in 2.27 seconds. Local cache hits 0, remote cache hits 0, compiled 20 variants
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:225)
+RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineSplit () (at Assets/Editor/RaftOfflineFullBuilder.cs:42)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
+
+DisplayProgressbar: Initializing
+Android PostProcess task "Initializing" took 1.9542 ms
+DisplayProgressbar: Check gradle project collisions
+Android PostProcess task "Check gradle project collisions" took 1.1843 ms
+DisplayProgressbar: Preparing banner
+Android PostProcess task "Preparing banner" took 2.1682 ms
+DisplayProgressbar: Incremental Player Build
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s550ms
+[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 1s299ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+WorkingDir: /github/workspace
