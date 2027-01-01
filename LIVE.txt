@@ -1,71 +1,71 @@
-updated_utc: 2027-01-01T04:10:13Z
-runner_host_utc_epoch: 1798776613
+updated_utc: 2027-01-01T04:11:16Z
+runner_host_utc_epoch: 1798776676
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Standard" pass "FORWARD" (vp)
+last_compiling_shader: Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
 library_size: 2.1G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-    After built-in stripping:   9
-    After scriptable stripping: 9
     Processed in 0.00 seconds
     starting compilation...
-    finished in 0.21 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.80s CPU time), skipped 0 variants
+    finished in 0.48 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.86s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Legacy Shaders/Transparent/VertexLit" pass "" (vp)
-    Full variant space:         4
-    After settings filtering:   4
-    After built-in stripping:   3
-    After scriptable stripping: 3
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.00s
-Serialized binary data for shader Legacy Shaders/Transparent/VertexLit in 0.00s
-    vulkan (total internal programs: 12, unique: 4)
-Compiling shader "Standard" pass "FORWARD" (vp)
-    Full variant space:         12616
-    After settings filtering:   12616
-    After built-in stripping:   912
-    After scriptable stripping: 912
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 34.77 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 912 variants (138.87s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Standard" pass "FORWARD_DELTA" (vp)
-    Full variant space:         2444
-    After settings filtering:   2444
-    After built-in stripping:   507
-    After scriptable stripping: 507
-    Processed in 0.00 seconds
-    starting compilation...
-    finished in 15.91 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 507 variants (63.53s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Standard" pass "ShadowCaster" (vp)
-    Full variant space:         32
-    After settings filtering:   32
+Serialized binary data for shader Particles/Standard Unlit in 0.00s
+    vulkan (total internal programs: 48, unique: 16)
+Compiling shader "Sprites/Diffuse" pass "FORWARD" (vp)
+    Full variant space:         44
+    After settings filtering:   44
     After built-in stripping:   96
     After scriptable stripping: 96
     Processed in 0.00 seconds
     starting compilation...
-    finished in 1.51 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (5.95s CPU time), skipped 0 variants
+    finished in 2.38 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 96 variants (9.40s CPU time), skipped 0 variants
     Prepared data for serialisation in 0.00s
-Compiling shader "Standard" pass "DEFERRED" (vp)
-    Full variant space:         1444
-    After settings filtering:   1444
-    After built-in stripping:   456
-    After scriptable stripping: 456
+Compiling shader "Sprites/Diffuse" pass "FORWARD" (vp)
+    Full variant space:         20
+    After settings filtering:   20
+    After built-in stripping:   60
+    After scriptable stripping: 60
     Processed in 0.00 seconds
     starting compilation...
-    finished in 13.74 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 456 variants (54.84s CPU time), skipped 0 variants
-    Prepared data for serialisation in 0.01s
-Compiling shader "Standard" pass "FORWARD" (vp)
-    Full variant space:         3952
-    After settings filtering:   3952
-    After built-in stripping:   456
-    After scriptable stripping: 456
+    finished in 1.36 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 60 variants (5.32s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   12
+    After scriptable stripping: 12
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.24 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.85s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Sprites/Diffuse" pass "PREPASS" (vp)
+    Full variant space:         16
+    After settings filtering:   16
+    After built-in stripping:   48
+    After scriptable stripping: 48
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.99 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (3.85s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Sprites/Diffuse" pass "DEFERRED" (vp)
+    Full variant space:         16
+    After settings filtering:   16
+    After built-in stripping:   48
+    After scriptable stripping: 48
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.98 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 48 variants (3.89s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Sprites/Diffuse in 0.00s
+    vulkan (total internal programs: 264, unique: 88)
+Compiling shader "Nature/SpeedTree8" pass "FORWARD" (vp)
+    Full variant space:         26560
+    After settings filtering:   26560
+    After built-in stripping:   1920
+    After scriptable stripping: 1920
     Processed in 0.00 seconds
     starting compilation...
