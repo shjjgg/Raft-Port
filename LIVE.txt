@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T09:34:38Z
-runner_host_utc_epoch: 1798796078
+updated_utc: 2027-01-01T09:35:41Z
+runner_host_utc_epoch: 1798796141
 container_id: 3a1b35cbad76
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,63 +9,62 @@ library_size: 1.9G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-Assets/Scripts/Game/RGD_CookingSlot.cs(44,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingSlot'
-Assets/Scripts/Game/RGD_CookingTable_Juicer.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Juicer'
-Assets/Scripts/Game/RGD_CookingStand.cs(46,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingStand'
-Assets/Scripts/Game/RGD_CookingTable_Pot.cs(21,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_CookingTable_Pot'
-Assets/Scripts/Game/RGD_Cookingstand_Smelter_Electric.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cookingstand_Smelter_Electric'
-Assets/Scripts/Game/RGD_Domestic.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic'
-Assets/Scripts/Game/RGD_Cropplot.cs(41,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Cropplot'
-Assets/Scripts/Game/RGD_Domestic_Chicken.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Chicken'
-Assets/Scripts/Game/RGD_Domestic_Resource.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Domestic_Resource'
-Assets/Scripts/Game/RGD_Door.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Door'
-Assets/Scripts/Game/RGD_Egg.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Egg'
-Assets/Scripts/Game/RGD_Elevator.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Elevator'
-Assets/Scripts/Game/RGD_Extractor.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Extractor'
-Assets/Scripts/Game/RGD_FloatingItem.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_FloatingItem'
-Assets/Scripts/Game/RGD_Fuel.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Fuel'
-Assets/Scripts/Game/RGD_ItemCollector.cs(40,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ItemCollector'
-Assets/Scripts/Game/RGD_ItemInstance.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ItemInstance'
-Assets/Scripts/Game/RGD_Keypad.cs(51,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Keypad'
-Assets/Scripts/Game/RGD_Landmark.cs(59,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Landmark'
-Assets/Scripts/Game/RGD_LandmarkItem_CarryNetworked.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_CarryNetworked'
-Assets/Scripts/Game/RGD_LandmarkItem.cs(48,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem'
-Assets/Scripts/Game/RGD_LandmarkItem_ChallengePipe.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ChallengePipe'
-Assets/Scripts/Game/RGD_LandmarkItem_CharacterUnlock.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_CharacterUnlock'
-Assets/Scripts/Game/RGD_LandmarkItem_ClawChallenge.cs(33,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ClawChallenge'
-Assets/Scripts/Game/RGD_LandmarkItem_ComputerChallenge.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_ComputerChallenge'
-Assets/Scripts/Game/RGD_LandmarkItem_Elevator.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_Elevator'
-Assets/Scripts/Game/RGD_LandmarkItem_JusticeScale.cs(39,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_JusticeScale'
-Assets/Scripts/Game/RGD_LandmarkItem_Keypad.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_Keypad'
-Assets/Scripts/Game/RGD_LandmarkItem_PickupItem.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_PickupItem'
-Assets/Scripts/Game/RGD_LandmarkItem_QuestEvent.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_QuestEvent'
-Assets/Scripts/Game/RGD_LandmarkItem_QuestEvent_OneWay.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_QuestEvent_OneWay'
-Assets/Scripts/Game/RGD_LandmarkItem_SeleneFightChallenge.cs(30,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_SeleneFightChallenge'
-Assets/Scripts/Game/RGD_LandmarkItem_SnowmobileShed.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_SnowmobileShed'
-Assets/Scripts/Game/RGD_LandmarkItem_StarChallenge.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_StarChallenge'
-Assets/Scripts/Game/RGD_LandmarkItem_TangaroaCockpitLaunch.cs(54,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_TangaroaCockpitLaunch'
-Assets/Scripts/Game/RGD_LandmarkItem_TradingPost.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_TradingPost'
-Assets/Scripts/Game/RGD_LandmarkItem_VendingMachine.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkItem_VendingMachine'
-Assets/Scripts/Game/RGD_LandmarkSpawner.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_LandmarkSpawner'
-Assets/Scripts/Game/RGD_Landmark_Raft.cs(28,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Landmark_Raft'
-Assets/Scripts/Game/RGD_MeshPath.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_MeshPath'
-Assets/Scripts/Game/RGD_MotorWheel.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_MotorWheel'
-Assets/Scripts/Game/RGD_NoteBook.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_NoteBook'
-Assets/Scripts/Game/RGD_PlantationSlot.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_PlantationSlot'
-Assets/Scripts/Game/RGD_PickupItem.cs(82,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_PickupItem'
-Assets/Scripts/Game/RGD_QuestItem.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_QuestItem'
-Assets/Scripts/Game/RGD_RadioPlayer.cs(31,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RadioPlayer'
-Assets/Scripts/Game/RGD_Reciever.cs(50,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Reciever'
-Assets/Scripts/Game/RGD_RecieverFrequencies.cs(35,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RecieverFrequencies'
-Assets/Scripts/Game/RGD_Recycler.cs(26,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Recycler'
-Assets/Scripts/Game/RGD_ResearchTable.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTable'
-Assets/Scripts/Game/RGD_RotationComponent.cs(22,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_RotationComponent'
-Assets/Scripts/Game/RGD_ResearchTableWorld.cs(49,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_ResearchTableWorld'
-Assets/Scripts/Game/RGD_Sail.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sail'
-Assets/Scripts/Game/RGD_Scarecrow.cs(25,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Scarecrow'
-Assets/Scripts/Game/RGD_Settings_Character.cs(113,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Settings_Character'
-Assets/Scripts/Game/RGD_Shark_State_BiteRaft.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Shark_State_BiteRaft'
-Assets/Scripts/Game/RGD_Slot.cs(56,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Slot'
-Assets/Scripts/Game/RGD_SnowmobileSeat.cs(27,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_SnowmobileSeat'
-Assets/Scripts/Game/RGD_Sprinkler.cs(29,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_Sprinkler'
-Assets/Scripts/Game/RGD_StateMachine.cs(37,7): warning CS0253: Possible unintended reference comparison; to get a value comparison, cast the right hand side to type 'RGD_StateMac
+ #33 g_main_context_check
+ #34 g_main_context_dispatch
+ #35 g_io_channel_new_file
+ #36 g_main_loop_run
+ #37 gtk_main
+ #38 main
+ #39 __libc_init_first
+ #40 __libc_start_main
+ #41 _start
+
+Registering precompiled user dll's ...
+Registered in 0.008850 seconds.
+Asset Pipeline Refresh: Total: 0.331 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=331 ms
+		Asset DB Callback time: managed=0 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2818, non-scripts=16024
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeBeforeRefreshCallbacks: 0.002ms
+	ApplyChangesToAssetFolders: 0.077ms
+	Scan: 180.170ms
+	OnSourceAssetsModified: 0.001ms
+	InitializeImportedAssetsSnapshot: 5.140ms
+	GetAllGuidsForCategorization: 1.058ms
+	CategorizeAssets: 106.935ms
+	ImportOutOfDateAssets: 7.001ms (2.217ms without children)
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.150ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 1.073ms
+		OnDemandSchedulerStart: 0.560ms
+	ReloadSourceAssets: 0.740ms
+	UnloadImportedAssets: 0.948ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.524ms
+	UnloadStreamsBegin: 0.248ms
+	LoadedImportedAssetsSnapshotReleaseGCHandles: 0.753ms
+	GetLoadedSourceAssetsSnapshot: 0.529ms
+	PersistCurrentRevisions: 0.584ms
+	UnloadStreamsEnd: 0.161ms
+	Untracked: 26.455ms
+Warning! Using more than 1 pixel lights on a mobile device may decrease performance severely. You can change the mobile quality settings in 'Project Settings -> Quality Settings'.
+Opening scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+Unloading 95 unused Assets / (2.3 MB). Loaded Objects now: 3328.
+Memory consumption went from 375.7 MB to 373.4 MB.
+Total: 5.957054 ms (FindLiveObjects: 0.191237 ms CreateObjectMapping: 0.097382 ms MarkObjects: 4.865808 ms  DeleteObjects: 0.801856 ms)
+
+Unloading 2578 Unused Serialized files (Serialized files now loaded: 0)
+LightingSettings: switching bake backend from 1 to 0.
+Loaded scene 'Assets/_Scenes/Semih/Latest/MainMenuScene.unity'
+	Deserialize:            2533.877 ms
+	Integration:            276.124 ms
+	Integration of assets:  7866.583 ms
+	Thread Wait Time:       -0.894 ms
+	Total Operation Time:   10675.690 ms
+Unloading 3 unused Assets / (31.5 KB). Loaded Objects now: 60168.
+Memory consumption went from 0.70 GB to 0.70 GB.
+Total: 39.866708 ms (FindLiveObjects: 5.270893 ms CreateObjectMapping: 2.095580 ms MarkObjects: 32.338794 ms  DeleteObjects: 0.160520 ms)
