@@ -315,6 +315,12 @@ public class Hotbar : MonoBehaviour
 
 	public void ReselectCurrentSlot()
 	{
+		// Startup ordering on Android: NoteBookUI.SetBookHiddenLate can fire before this local player's
+		// inventory/hotbar is bound. Guard the null instead of throwing a one-off NRE during world load.
+		if (playerNetwork == null || playerNetwork.Inventory == null)
+		{
+			return;
+		}
 		if (playerNetwork.IsLocalPlayer)
 		{
 			Slot slot = playerNetwork.Inventory.GetSlot(slotIndex);

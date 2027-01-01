@@ -62,6 +62,7 @@ git diff --name-status 4ded89d..HEAD | grep -v '^A'
 | `PortRuntime/LanTransport.cs` | UDP 游戏包格式改为 `[0x42][senderId][targetId][excludeId][lz4Len][lz4Bytes]`；主机校验发送者后本地投递，并把广播/定向包中继给其他已连接客户端（排除 sender/exclude） | 修复 3 人及以上联机时不可靠消息（移动/同步）无法被主机转发到其他客户端 |
 | `PortRuntime/TouchControlsOverlay.cs` | LAN 模态面板打开时隐藏游戏触屏 HUD 并释放/清空全部触屏输入状态，面板关闭后恢复 | 避免 LAN 面板与跳/用/摇杆等屏幕位置重叠时触屏直触层抢占点击导致 UI 点不到或误触发游戏动作 |
 | `GameManager.cs` / `GeneralSettingsBox.cs` | `Cursor.SetCursor` 调用加 `Application.platform != RuntimePlatform.Android` 守卫 | Android 无硬件光标，Unity 对非 RGBA32 光标贴图每次调用都报错并产生日志/主线程开销；PC 分支保持原样 |
+| `Hotbar.cs` | `ReselectCurrentSlot` 在 `playerNetwork == null || playerNetwork.Inventory == null` 时直接返回 | 真机旧日志显示 `NoteBookUI.SetBookHiddenLate -> Hotbar.ReselectCurrentSlot` 在进入世界初始化阶段抛一次 NRE；仅为加载时序空引用保护，不改变正常流程行为 |
 
 ## 2. 原版工程其它部分
 
