@@ -1,5 +1,5 @@
-updated_utc: 2027-01-01T04:00:52Z
-runner_host_utc_epoch: 1798776052
+updated_utc: 2027-01-01T04:01:54Z
+runner_host_utc_epoch: 1798776114
 container_id: 988ed6aae4b1
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
@@ -9,62 +9,62 @@ library_size: 1.7G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-	Integration:            1367.367 ms
-	Integration of assets:  4784.549 ms
-	Thread Wait Time:       -1.571 ms
-	Total Operation Time:   7452.291 ms
-Unloading 893 unused Assets / (4.1 MB). Loaded Objects now: 101893.
-Memory consumption went from 1.06 GB to 1.05 GB.
-Total: 33.977172 ms (FindLiveObjects: 7.599426 ms CreateObjectMapping: 1.957165 ms MarkObjects: 20.741583 ms  DeleteObjects: 3.678084 ms)
+ #35  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+ #36  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+ #37  (Mono JIT Code) [RaftOfflineFullBuilder.cs:134] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool)
+ #38  (Mono JIT Code) [RaftOfflineFullBuilder.cs:38] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineFull ()
+ #39 mono_get_runtime_build_info
+ #40 mono_runtime_invoke
+ #41 mono_runtime_invoke
+ #42 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
+ #43 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
+ #44 Application::ParseARGVCommands()
+ #45 Application::FinishLoadingProject()
+ #46 InitializeUnity(void*)
+ #47 g_main_context_check
+ #48 g_main_context_dispatch
+ #49 g_io_channel_new_file
+ #50 g_main_loop_run
+ #51 gtk_main
+ #52 main
+ #53 __libc_init_first
+ #54 __libc_start_main
+ #55 _start
 
-Opening scene 'Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1.unity'
-Unloading 1072 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1602 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/46#Landmark_BalboaSmall#1.unity'
-	Deserialize:            144.016 ms
-	Integration:            74.495 ms
-	Integration of assets:  30.584 ms
-	Thread Wait Time:       -0.025 ms
-	Total Operation Time:   249.070 ms
-Unloading 2360 unused Assets / (35.5 MB). Loaded Objects now: 36130.
-Memory consumption went from 1.05 GB to 1.01 GB.
-Total: 34.465702 ms (FindLiveObjects: 2.752781 ms CreateObjectMapping: 1.178461 ms MarkObjects: 17.555215 ms  DeleteObjects: 12.978246 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/51#Landmark_CaravanSmall#1.unity'
+	Deserialize:            304.190 ms
+	Integration:            693.593 ms
+	Integration of assets:  39.306 ms
+	Thread Wait Time:       -0.109 ms
+	Total Operation Time:   1036.980 ms
+Unloading 3869 unused Assets / (148.0 MB). Loaded Objects now: 47903.
+Memory consumption went from 1.43 GB to 1.28 GB.
+Total: 43.234038 ms (FindLiveObjects: 3.820306 ms CreateObjectMapping: 1.306197 ms MarkObjects: 16.363608 ms  DeleteObjects: 21.742899 ms)
 
-Opening scene 'Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2.unity'
-Unloading 38 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
+Unloading 278 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/47#Landmark_BalboaSmall#2.unity'
-	Deserialize:            153.050 ms
-	Integration:            63.868 ms
-	Integration of assets:  21.479 ms
-	Thread Wait Time:       -0.024 ms
-	Total Operation Time:   238.373 ms
-Unloading 23 unused Assets / (5.4 MB). Loaded Objects now: 37438.
-Memory consumption went from 0.77 GB to 0.76 GB.
-Total: 19.677070 ms (FindLiveObjects: 3.086751 ms CreateObjectMapping: 1.092373 ms MarkObjects: 15.204695 ms  DeleteObjects: 0.292276 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/52#Landmark_CaravanSmall#2.unity'
+	Deserialize:            161.102 ms
+	Integration:            54.173 ms
+	Integration of assets:  25.589 ms
+	Thread Wait Time:       -0.068 ms
+	Total Operation Time:   240.796 ms
+Unloading 66 unused Assets / (5.4 MB). Loaded Objects now: 37877.
+Memory consumption went from 0.83 GB to 0.83 GB.
+Total: 17.583559 ms (FindLiveObjects: 2.459919 ms CreateObjectMapping: 1.126502 ms MarkObjects: 13.466932 ms  DeleteObjects: 0.529341 ms)
 
-Opening scene 'Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3.unity'
-Unloading 43 Unused Serialized files (Serialized files now loaded: 0)
+Opening scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
+Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
 LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/48#Landmark_BalboaSmall#3.unity'
-	Deserialize:            121.626 ms
-	Integration:            39.281 ms
-	Integration of assets:  19.939 ms
-	Thread Wait Time:       -0.047 ms
-	Total Operation Time:   180.798 ms
-Unloading 23 unused Assets / (5.4 MB). Loaded Objects now: 34692.
-Memory consumption went from 0.77 GB to 0.77 GB.
-Total: 19.764438 ms (FindLiveObjects: 2.479356 ms CreateObjectMapping: 1.056757 ms MarkObjects: 15.834305 ms  DeleteObjects: 0.393042 ms)
-
-Opening scene 'Assets/_Scenes/Landmarks/49#Landmark_CaravanIsland#RealDeal.unity'
-Unloading 493 Unused Serialized files (Serialized files now loaded: 0)
-LightingSettings: switching bake backend from 1 to 0.
-Loaded scene 'Assets/_Scenes/Landmarks/49#Landmark_CaravanIsland#RealDeal.unity'
-	Deserialize:            3503.466 ms
-	Integration:            1090.743 ms
-	Integration of assets:  190.751 ms
-	Thread Wait Time:       -2.287 ms
-	Total Operation Time:   4782.673 ms
-Unloading 186 unused Assets / (5.4 MB). Loaded Objects now: 97509.
-Memory consumption went from 0.96 GB to 0.96 GB.
-Total: 36.089122 ms (FindLiveObjects: 7.160345 ms CreateObjectMapping: 1.885621 ms MarkObjects: 25.904169 ms  DeleteObjects: 1.138088 ms)
+Loaded scene 'Assets/_Scenes/Landmarks/53#Landmark_CaravanSmall#3.unity'
+	Deserialize:            287.799 ms
+	Integration:            81.791 ms
+	Integration of assets:  22.765 ms
+	Thread Wait Time:       -0.140 ms
+	Total Operation Time:   392.214 ms
+Unloading 43 unused Assets / (5.4 MB). Loaded Objects now: 48890.
+Memory consumption went from 0.83 GB to 0.82 GB.
+Total: 20.373805 ms (FindLiveObjects: 3.298730 ms CreateObjectMapping: 1.249641 ms MarkObjects: 15.411168 ms  DeleteObjects: 0.413217 ms)
