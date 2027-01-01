@@ -370,7 +370,8 @@ jobs:
       run: |
         set -e
         echo "has_db=0" >> "$GITHUB_OUTPUT"
-        ART_COUNT=$(find Library/Artifacts -type f 2>/dev/null | head -n 5001 | wc -l)
+        ART_COUNT=$(find Library/Artifacts -type f 2>/dev/null | wc -l | tr -d '[:space:]' || true)
+        ART_COUNT=${ART_COUNT:-0}
         if [ "$ART_COUNT" -lt 5000 ]; then
           echo "Library/Artifacts only has $ART_COUNT files (<5000); skip caching partial/cold import"
           exit 0
