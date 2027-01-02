@@ -67,6 +67,24 @@ jobs:
           ls -d mono/mini/arm64 mono/arch/arm 2>&1 || true
           grep -n "aarch64\|androidarch" external/buildscripts/build.pl | head -n 40 || true
 
+      - name: Patch Unity build script for CI system tools
+        run: |
+          cd unity-mono
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("external/buildscripts/build.pl")
+          s = p.read_text()
+          s = s.replace('system("source","~/.profile");', '# patched: CI does not need interactive profile')
+          old = '\tif ($externalBuildDeps ne "")\n\t{\n\t\tprint "\\n";\n\t\tprint ">>> Building autoconf, texinfo, automake, and libtool if needed...\\n";'
+          new = '\tif (0 && $externalBuildDeps ne "")\n\t{\n\t\tprint "\\n";\n\t\tprint ">>> [patched] skip building bundled autoconf/texinfo/automake/libtool; using system tools\\n";'
+          if old in s:
+              s = s.replace(old, new)
+          else:
+              print("WARN: bundled-tools block signature not found")
+          p.write_text(s)
+          PY
+          grep -n "skip building bundled\|patched: CI" external/buildscripts/build.pl || true
+
       - name: Build Mono runtime for Android arm64
         run: |
           cd unity-mono
@@ -85,6 +103,7 @@ jobs:
         if: always()
         run: |
           cd unity-mono
+          mkdir -p "$GITHUB_WORKSPACE/artifacts"
           echo "=== output tree ==="
           find builds -maxdepth 5 -type f 2>/dev/null | sort || true
           OUT="builds/embedruntimes/android/${{ inputs.android_arch }}"
@@ -96,7 +115,6 @@ jobs:
               readelf -h "$f" | grep -E 'Class:|Machine:' || true
               readelf -d "$f" | grep NEEDED || true
             done
-            mkdir -p "$GITHUB_WORKSPACE/artifacts"
             cp -a "$OUT"/. "$GITHUB_WORKSPACE/artifacts/"
           fi
           cp "$GITHUB_WORKSPACE/mono-arm64-build.log" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
