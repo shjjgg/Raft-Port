@@ -1,0 +1,121 @@
+name: Build Unity Mono ARM64 runtime (Raft experiment)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mono_ref:
+        description: "Unity-Technologies/mono branch/tag"
+        required: true
+        default: "unity-2021.3-mbe"
+      android_arch:
+        description: "Android target arch argument for build.pl"
+        required: true
+        default: "aarch64"
+
+jobs:
+  build-mono-arm64:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout Unity Mono source
+        uses: actions/checkout@v4
+        with:
+          repository: Unity-Technologies/mono
+          ref: ${{ inputs.mono_ref }}
+          path: unity-mono
+          submodules: false
+          fetch-depth: 1
+
+      - name: Install host build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake libtool pkg-config texinfo python-is-python3 unzip curl file binutils
+          autoconf --version | head -n 1
+          python --version
+
+      - name: Cache Android NDK r19c
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/android-ndk-r19c-linux-x86_64.zip
+          key: android-ndk-r19c-linux-x86_64
+
+      - name: Download Android NDK r19c
+        run: |
+          mkdir -p ~/.cache
+          if [ ! -f ~/.cache/android-ndk-r19c-linux-x86_64.zip ]; then
+            curl -fL --retry 3 --connect-timeout 30 -o ~/.cache/android-ndk-r19c-linux-x86_64.zip \
+              https://dl.google.com/android/repository/android-ndk-r19c-linux-x86_64.zip
+          fi
+          ls -lh ~/.cache/android-ndk-r19c-linux-x86_64.zip
+
+      - name: Prepare Stevedore-style dependency directory
+        run: |
+          cd unity-mono
+          mkdir -p .deps
+          rm -rf .deps/android-ndk-linux .deps/android-ndk-r19c
+          unzip -q ~/.cache/android-ndk-r19c-linux-x86_64.zip -d .deps
+          mv .deps/android-ndk-r19c .deps/android-ndk-linux
+          test -x .deps/android-ndk-linux/ndk-build
+          test -x .deps/android-ndk-linux/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang
+          echo "NDK_TOOLCHAIN_BIN=$PWD/.deps/android-ndk-linux/toolchains/llvm/prebuilt/linux-x86_64/bin" >> $GITHUB_ENV
+          echo "MONO_SOURCE_COMMIT=$(git rev-parse HEAD)" >> $GITHUB_ENV
+
+      - name: Inspect Mono Android aarch64 support
+        run: |
+          cd unity-mono
+          echo "Mono commit: $MONO_SOURCE_COMMIT"
+          ls -d mono/mini/arm64 mono/arch/arm 2>&1 || true
+          grep -n "aarch64\|androidarch" external/buildscripts/build.pl | head -n 40 || true
+
+      - name: Build Mono runtime for Android arm64
+        run: |
+          cd unity-mono
+          set -o pipefail
+          perl external/buildscripts/build.pl \
+            --build=1 \
+            --clean=1 \
+            --artifact=1 \
+            --arch32=0 \
+            --androidarch=${{ inputs.android_arch }} \
+            --stevedorebuilddeps=0 \
+            --builddeps="$PWD/.deps" \
+            --jobs=$(nproc) 2>&1 | tee "$GITHUB_WORKSPACE/mono-arm64-build.log"
+
+      - name: Verify and package artifacts
+        if: always()
+        run: |
+          cd unity-mono
+          echo "=== output tree ==="
+          find builds -maxdepth 5 -type f 2>/dev/null | sort || true
+          OUT="builds/embedruntimes/android/${{ inputs.android_arch }}"
+          if [ -d "$OUT" ]; then
+            ls -lh "$OUT"
+            for f in "$OUT"/*.so; do
+              [ -f "$f" ] || continue
+              file "$f"
+              readelf -h "$f" | grep -E 'Class:|Machine:' || true
+              readelf -d "$f" | grep NEEDED || true
+            done
+            mkdir -p "$GITHUB_WORKSPACE/artifacts"
+            cp -a "$OUT"/. "$GITHUB_WORKSPACE/artifacts/"
+          fi
+          cp "$GITHUB_WORKSPACE/mono-arm64-build.log" "$GITHUB_WORKSPACE/artifacts/" 2>/dev/null || true
+          echo "MONO_SOURCE_COMMIT=$MONO_SOURCE_COMMIT" > "$GITHUB_WORKSPACE/artifacts/BUILD_INFO.txt"
+          echo "MONO_REF=${{ inputs.mono_ref }}" >> "$GITHUB_WORKSPACE/artifacts/BUILD_INFO.txt"
+          echo "TARGET_ARCH=${{ inputs.android_arch }}" >> "$GITHUB_WORKSPACE/artifacts/BUILD_INFO.txt"
+
+      - name: Upload Mono ARM64 artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-mono-android-${{ inputs.android_arch }}
+          path: artifacts/
+          if-no-files-found: warn
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mono-arm64-build-log
+          path: mono-arm64-build.log
+          if-no-files-found: ignore
