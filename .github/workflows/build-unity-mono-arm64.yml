@@ -29,7 +29,7 @@ jobs:
       - name: Install host build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential autoconf automake libtool pkg-config texinfo python-is-python3 unzip curl file binutils
+          sudo apt-get install -y build-essential autoconf automake libtool libtool-bin pkg-config texinfo python-is-python3 unzip curl file binutils
           autoconf --version | head -n 1
           python --version
 
@@ -72,18 +72,38 @@ jobs:
           cd unity-mono
           python3 - <<'PY'
           from pathlib import Path
+
           p = Path("external/buildscripts/build.pl")
           s = p.read_text()
+
           s = s.replace('system("source","~/.profile");', '# patched: CI does not need interactive profile')
-          old = '\tif ($externalBuildDeps ne "")\n\t{\n\t\tprint "\\n";\n\t\tprint ">>> Building autoconf, texinfo, automake, and libtool if needed...\\n";'
-          new = '\tif (0 && $externalBuildDeps ne "")\n\t{\n\t\tprint "\\n";\n\t\tprint ">>> [patched] skip building bundled autoconf/texinfo/automake/libtool; using system tools\\n";'
-          if old in s:
-              s = s.replace(old, new)
-          else:
-              print("WARN: bundled-tools block signature not found")
+
+          clean_line = 'system(@commandPrefix, ("make","clean")) eq 0 or die ("failed to make clean\\n");'
+          n_clean = s.count(clean_line)
+          s = s.replace(clean_line, 'print(">>> [patched] skip make clean after fresh autogen/configure\\n");')
+          print("patched make-clean lines:", n_clean)
+
+          sgen_line = 'push @configureparams, "--with-sgen=no";'
+          if 'ac_cv_header_zlib_h=no' not in s:
+              s = s.replace(sgen_line, sgen_line + '\n\t\tpush @configureparams, "ac_cv_header_zlib_h=no";', 1)
+
           p.write_text(s)
+          print("zlib patch present:", 'ac_cv_header_zlib_h=no' in s)
           PY
-          grep -n "skip building bundled\|patched: CI" external/buildscripts/build.pl || true
+          cat > scripts/update_submodules.sh <<'SH'
+          #!/bin/sh
+          if test -e .git; then
+            git submodule update --init --jobs 8 || true
+            git -C external/bdwgc submodule update --init --jobs 8 libatomic_ops || true
+          fi
+          if ! test -e external/corefx/README.md; then
+            echo "Error: Couldn't find the required submodules."
+            exit 1
+          fi
+          SH
+          chmod +x scripts/update_submodules.sh
+          grep -n 'skip make clean\|ac_cv_header_zlib_h\|patched: CI' external/buildscripts/build.pl || true
+          cat scripts/update_submodules.sh
 
       - name: Build Mono runtime for Android arm64
         run: |
