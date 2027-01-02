@@ -222,6 +222,7 @@ jobs:
       run: |
         set -e
         ls -lh build/Android/ 2>/dev/null || true
+        cat Evidence/hybridclr_spike_progress.txt 2>/dev/null || true
         cat Evidence/hybridclr_spike_prepare.txt 2>/dev/null || true
         cat Evidence/hybridclr_spike_error.txt 2>/dev/null || true
         cat Evidence/build_report.json 2>/dev/null || true

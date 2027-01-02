@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using HybridCLR.Editor;
 using HybridCLR.Editor.Commands;
 using HybridCLR.Editor.Installer;
@@ -40,7 +41,7 @@ namespace RaftPort.EditorTools
                 EnsureInstalled();
 
                 Debug.Log(LogTag + " GENERATE_ALL_BEGIN");
-                PrebuildCommand.GenerateAll();
+                GenerateAllMainMenuScoped();
                 Debug.Log(LogTag + " GENERATE_ALL_END");
 
                 StageProbeDll();
@@ -101,6 +102,68 @@ namespace RaftPort.EditorTools
                 throw new Exception("HybridCLR local il2cpp install failed");
             Debug.Log(LogTag + " INSTALL_READY version=" + installer.InstalledLibil2cppVersion
                 + " localIl2cpp=" + SettingsUtil.LocalIl2CppDir);
+        }
+
+        static void LogStage(string stage)
+        {
+            string line = DateTime.UtcNow.ToString("HH:mm:ss") + " " + stage;
+            Debug.Log(LogTag + " STAGE " + line);
+            try
+            {
+                Directory.CreateDirectory("Evidence");
+                File.AppendAllText("Evidence/hybridclr_spike_progress.txt", line + "\n");
+            }
+            catch { }
+        }
+
+        static void GenerateAllMainMenuScoped()
+        {
+            BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
+            var installer = new InstallerController();
+            if (!installer.HasInstalledHybridCLR())
+                throw new Exception("HybridCLR local il2cpp is not installed before GenerateAll");
+
+            LogStage("COMPILE_DLL_BEGIN");
+            CompileDllCommand.CompileDll(target, EditorUserBuildSettings.development);
+            LogStage("COMPILE_DLL_END");
+
+            LogStage("IL2CPP_DEF_BEGIN");
+            Il2CppDefGeneratorCommand.GenerateIl2CppDef();
+            LogStage("IL2CPP_DEF_END");
+
+            LogStage("LINK_XML_BEGIN");
+            LinkGeneratorCommand.GenerateLinkXml(target);
+            LogStage("LINK_XML_END");
+
+            // HybridCLR's StripAOTDllCommand builds every enabled scene. In this Raft project
+            // scene 55 (Landmark_Temperance) stalls build-time scene processing, so scope the
+            // stripped-AOT probe build to MainMenuScene and restore the project list immediately.
+            EditorBuildSettingsScene[] originalScenes = EditorBuildSettings.scenes;
+            try
+            {
+                var main = originalScenes
+                    .Where(s => s.enabled && !string.IsNullOrEmpty(s.path) && s.path.Contains("MainMenuScene"))
+                    .ToArray();
+                if (main.Length == 0)
+                    throw new Exception("MainMenuScene not found in EditorBuildSettings");
+                EditorBuildSettings.scenes = new[] { main[0] };
+                LogStage("STRIP_AOT_BEGIN scenes=1 path=" + main[0].path);
+                StripAOTDllCommand.GenerateStripedAOTDlls(target);
+                LogStage("STRIP_AOT_END");
+            }
+            finally
+            {
+                EditorBuildSettings.scenes = originalScenes;
+                LogStage("SCENES_RESTORED count=" + EditorBuildSettings.scenes.Length);
+            }
+
+            LogStage("METHOD_BRIDGE_BEGIN");
+            MethodBridgeGeneratorCommand.GenerateMethodBridgeAndReversePInvokeWrapper(target);
+            LogStage("METHOD_BRIDGE_END");
+
+            LogStage("AOT_REF_BEGIN");
+            AOTReferenceGeneratorCommand.GenerateAOTGenericReference(target);
+            LogStage("AOT_REF_END");
         }
 
         static void StageProbeDll()
