@@ -1,6 +1,8 @@
 using System;
+using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
 
 public static class MonoHostSelfTest
@@ -58,6 +60,48 @@ public static class MonoHostSelfTest
         catch (Exception ex)
         {
             sb.AppendLine("FLOAT_DIRECT_EX=" + ex.GetType().FullName + ": " + ex.Message);
+        }
+
+        try
+        {
+            BinaryProbePayload payload = new BinaryProbePayload
+            {
+                Label = "raft-settings-probe",
+                Count = 3,
+                Values = new float[] { 1f, 7.5f, -2.25f }
+            };
+
+            BinaryFormatter formatter = new BinaryFormatter();
+            MemoryStream stream = new MemoryStream();
+            formatter.Serialize(stream, payload);
+            byte[] serialized = stream.ToArray();
+            stream.Dispose();
+
+            MemoryStream input = new MemoryStream(serialized);
+            BinaryProbePayload copy = (BinaryProbePayload)formatter.Deserialize(input);
+            input.Dispose();
+
+            bool roundTripOk = copy != null &&
+                copy.Label == payload.Label &&
+                copy.Count == payload.Count &&
+                copy.Values != null &&
+                copy.Values.Length == payload.Values.Length &&
+                copy.Values[0] == payload.Values[0] &&
+                copy.Values[1] == payload.Values[1] &&
+                copy.Values[2] == payload.Values[2];
+
+            sb.AppendLine("BINARY_FORMAT_LEN=" + serialized.Length);
+            sb.AppendLine("BINARY_FORMAT_ROUNDTRIP=" + (roundTripOk ? "OK" : "MISMATCH"));
+            sb.AppendLine("BINARY_FORMAT_VALUES=" +
+                Safe(() => copy.Values[0].ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                    copy.Values[1].ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                    copy.Values[2].ToString("F2", System.Globalization.CultureInfo.InvariantCulture)));
+        }
+        catch (Exception ex)
+        {
+            sb.AppendLine("BINARY_FORMAT_EX=" + ex.GetType().FullName + ": " + ex.Message);
+            for (Exception cur = ex.InnerException; cur != null; cur = cur.InnerException)
+                sb.AppendLine("BINARY_FORMAT_INNER=" + cur.GetType().FullName + ": " + cur.Message);
         }
 
         try
@@ -129,6 +173,14 @@ public static class MonoHostSelfTest
 
         sb.AppendLine("SELFTEST_MANAGED_DONE");
         return sb.ToString();
+    }
+
+    [Serializable]
+    sealed class BinaryProbePayload
+    {
+        public string Label;
+        public int Count;
+        public float[] Values;
     }
 
     static string NumberFormatterProbe()

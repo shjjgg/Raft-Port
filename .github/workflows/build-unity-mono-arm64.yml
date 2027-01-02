@@ -17,6 +17,12 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 240
     steps:
+      - name: Checkout Raft port tooling
+        uses: actions/checkout@v4
+        with:
+          path: raft-port
+          fetch-depth: 1
+
       - name: Checkout Unity Mono source
         uses: actions/checkout@v4
         with:
@@ -112,6 +118,11 @@ jobs:
           SH
           chmod +x scripts/update_submodules.sh
           grep -n 'skip make clean\|ac_cv_header_zlib_h\|patched: CI\|if (0 && $externalBuildDeps' external/buildscripts/build.pl || true
+
+      - name: Apply Raft Android runtime compatibility patches
+        run: |
+          python3 raft-port/tools/mono64/patches/apply_runtime_patches.py unity-mono
+          grep -n "RAFT_NON_WINDOWS_ECVT_S\|raft_ecvt_s_android" unity-mono/mono/metadata/icall.c
 
       - name: Build Mono runtime for Android arm64
         run: |
