@@ -21,6 +21,7 @@ public class SO_HapticStringEvents : ScriptableObject
 
 	public void Initialize(GameObject gameObject)
 	{
+		RaftPort.PortLog.Stage("HAPTIC_INIT_BEGIN", "count=" + (hapticEvents != null ? hapticEvents.Length : -1));
 		Entry[] array = hapticEvents;
 		for (int i = 0; i < array.Length; i++)
 		{
@@ -31,6 +32,7 @@ public class SO_HapticStringEvents : ScriptableObject
 			}
 			catch (Exception value)
 			{
+				RaftPort.PortLog.Warn("HAPTIC_INIT_ERR i=" + i + " " + value.GetType().Name + ": " + value.Message);
 				Console.WriteLine(value);
 			}
 		}
@@ -38,6 +40,7 @@ public class SO_HapticStringEvents : ScriptableObject
 		{
 			dictionary = hapticEvents.ToDictionary((Entry x) => x.hapticEvent, (Entry x) => x.hapticAudio);
 		}
+		RaftPort.PortLog.Stage("HAPTIC_INIT_END", "count=" + (hapticEvents != null ? hapticEvents.Length : -1));
 	}
 
 	public void StopAll()

@@ -45,56 +45,72 @@ namespace RaftPort
         private static byte[] ReadViaAssetManager(string relativePath)
         {
             using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+            using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
             {
-                AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity");
                 if (activity == null)
                 {
                     return null;
                 }
-                AndroidJavaObject assets = activity.Call<AndroidJavaObject>("getAssets");
-                AndroidJavaObject stream = null;
-                try
+                using (AndroidJavaObject assets = activity.Call<AndroidJavaObject>("getAssets"))
                 {
-                    stream = assets.Call<AndroidJavaObject>("open", relativePath);
-                }
-                catch (Exception)
-                {
-                    return null; // FileNotFoundException
-                }
-                using (stream)
-                {
-                    if (stream == null)
+                    AndroidJavaObject stream = null;
+                    try
                     {
-                        return null;
+                        stream = assets.Call<AndroidJavaObject>("open", relativePath);
                     }
-                    IntPtr raw = stream.GetRawObject();
-                    IntPtr readMid = AndroidJNIHelper.GetMethodID(raw, "read", "([B)I", false);
-                    int capacity = 0;
-                    try { capacity = stream.Call<int>("available"); }
-                    catch (Exception) { }
-                    using (MemoryStream ms = new MemoryStream(Math.Max(capacity, 4096)))
+                    catch (Exception)
                     {
-                        const int CHUNK = 32768;
-                        while (true)
+                        return null; // FileNotFoundException
+                    }
+                    using (stream)
+                    {
+                        if (stream == null)
                         {
-                            IntPtr jarr = AndroidJNI.NewByteArray(CHUNK);
-                            if (jarr == IntPtr.Zero)
-                            {
-                                break;
-                            }
-                            jvalue[] args = new jvalue[1];
-                            args[0].l = jarr;
-                            int n = AndroidJNI.CallIntMethod(raw, readMid, args);
-                            if (n <= 0)
-                            {
-                                AndroidJNI.DeleteLocalRef(jarr);
-                                break;
-                            }
-                            byte[] buf = AndroidJNI.FromByteArray(jarr);
-                            AndroidJNI.DeleteLocalRef(jarr);
-                            ms.Write(buf, 0, n);
+                            return null;
                         }
-                        return ms.ToArray();
+                        IntPtr raw = stream.GetRawObject();
+                        // GetMethodID needs the object's jclass, not the instance jobject.
+                        IntPtr clazz = AndroidJNI.GetObjectClass(raw);
+                        if (clazz == IntPtr.Zero)
+                        {
+                            return null;
+                        }
+                        IntPtr readMid;
+                        try
+                        {
+                            readMid = AndroidJNIHelper.GetMethodID(clazz, "read", "([B)I", false);
+                        }
+                        finally
+                        {
+                            AndroidJNI.DeleteLocalRef(clazz);
+                        }
+                        int capacity = 0;
+                        try { capacity = stream.Call<int>("available"); }
+                        catch (Exception) { }
+                        using (MemoryStream ms = new MemoryStream(Math.Max(capacity, 4096)))
+                        {
+                            const int CHUNK = 32768;
+                            while (true)
+                            {
+                                IntPtr jarr = AndroidJNI.NewByteArray(CHUNK);
+                                if (jarr == IntPtr.Zero)
+                                {
+                                    break;
+                                }
+                                jvalue[] args = new jvalue[1];
+                                args[0].l = jarr;
+                                int n = AndroidJNI.CallIntMethod(raw, readMid, args);
+                                if (n <= 0)
+                                {
+                                    AndroidJNI.DeleteLocalRef(jarr);
+                                    break;
+                                }
+                                byte[] buf = AndroidJNI.FromByteArray(jarr);
+                                AndroidJNI.DeleteLocalRef(jarr);
+                                ms.Write(buf, 0, n);
+                            }
+                            return ms.ToArray();
+                        }
                     }
                 }
             }
