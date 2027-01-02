@@ -24,7 +24,11 @@ namespace RaftPort
         static int _installed;
         static string _path;
         static string _backtracePath;
+        static string _shaderPath;
         static long _writtenBytes;
+        static long _shaderWrittenBytes;
+        static readonly object ShaderGate = new object();
+        const long MaxShaderLogBytes = 16L * 1024 * 1024;
         static LoggerCallback _loggerCallback;
         static AborterCallback _aborterCallback;
 
@@ -74,8 +78,10 @@ namespace RaftPort
                 Directory.CreateDirectory(dir);
                 _path = Path.Combine(dir, "android-native.log");
                 _backtracePath = Path.Combine(dir, "abort-backtrace.log");
+                _shaderPath = Path.Combine(dir, "shader-upload.log");
 
                 TryWrite("=== AndroidNativeLogHook install " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " ===");
+                TryWriteShader("=== shader-upload capture install " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " ===");
 
                 _loggerCallback = OnLogMessage;
                 _aborterCallback = OnAborter;
@@ -101,6 +107,11 @@ namespace RaftPort
                 int priority = message.Priority;
                 string tag = ReadUtf8(message.Tag);
                 string text = ReadUtf8(message.Message);
+
+                if (IsShaderDiagnostic(priority, tag, text))
+                {
+                    TryWriteShader(DateTime.Now.ToString("HH:mm:ss.fff") + " [" + PriorityName(priority) + "] " + tag + ": " + text);
+                }
 
                 if (!ShouldPersist(priority, tag, text)) return;
 
@@ -154,6 +165,48 @@ namespace RaftPort
 
             // Continue with Android's normal abort path so tombstone generation remains unchanged.
             try { __android_log_default_aborter(abortMessage); } catch { }
+        }
+
+        static bool IsShaderDiagnostic(int priority, string tag, string text)
+        {
+            // Unity logs the shader variant it uploads to the GPU driver at Debug level when
+            // Project Settings > Graphics > Log Shader Compilation is enabled. The last line
+            // written before vkCreateGraphicsPipelines usually names the crashing shader.
+            if (priority < 3) return false;
+            if (string.IsNullOrEmpty(text)) return false;
+
+            if (text.IndexOf("Uploaded shader variant", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (text.IndexOf("GPU driver", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (text.IndexOf("shader", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                (priority >= AndroidLogWarn || (!string.IsNullOrEmpty(tag) && tag.IndexOf("Unity", StringComparison.OrdinalIgnoreCase) >= 0)))
+                return true;
+            if (text.IndexOf("vkCreate", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (text.IndexOf("vulkan", StringComparison.OrdinalIgnoreCase) >= 0 && priority >= AndroidLogWarn) return true;
+            return false;
+        }
+
+        static void TryWriteShader(string line)
+        {
+            if (string.IsNullOrEmpty(_shaderPath) || string.IsNullOrEmpty(line)) return;
+
+            lock (ShaderGate)
+            {
+                try
+                {
+                    if (_shaderWrittenBytes >= MaxShaderLogBytes) return;
+                    string payload = line.Replace("\r", " ").Replace("\n", "\\n") + "\n";
+                    byte[] bytes = Encoding.UTF8.GetBytes(payload);
+                    if (_shaderWrittenBytes + bytes.Length > MaxShaderLogBytes) return;
+                    // Open/append/close synchronously so the line survives an immediate SIGSEGV
+                    // in the GPU driver after the upload log call.
+                    File.AppendAllText(_shaderPath, payload, Encoding.UTF8);
+                    _shaderWrittenBytes += bytes.Length;
+                }
+                catch
+                {
+                    // Never affect rendering because of diagnostic file I/O.
+                }
+            }
         }
 
         static bool ShouldPersist(int priority, string tag, string text)
