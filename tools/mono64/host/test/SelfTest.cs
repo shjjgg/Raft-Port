@@ -43,6 +43,13 @@ public static class MonoHostSelfTest
             sb.AppendLine("STRING_FORMAT=" + Safe(() => string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:R}", add)));
             sb.AppendLine("DOUBLE_BITS=" + DoubleBitsHex(7.5));
             sb.AppendLine("DOUBLE_TOSTRING=" + Safe(() => 7.5.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
+            sb.AppendLine("ECVT_CASES=" + Safe(() =>
+                7.5f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                1.2345f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                9.999f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                1234.5f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                0.001f.ToString("E2", System.Globalization.CultureInfo.InvariantCulture) + "|" +
+                7.5.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)));
             sb.AppendLine("PARSE_BITS=" + FloatBitsHex(float.Parse("7.5", System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture)));
             decimal dec = (decimal)7.5f;
             sb.AppendLine("DECIMAL_TOSTRING=" + Safe(() => dec.ToString(System.Globalization.CultureInfo.InvariantCulture)));

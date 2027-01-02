@@ -1,6 +1,8 @@
 #include <jni.h>
 #include <dlfcn.h>
 #include <signal.h>
+#include <ctype.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -20,6 +22,7 @@ typedef struct _MonoString MonoString;
 
 extern void mono_config_parse(const char *filename);
 extern MonoDomain *mono_jit_init_version(const char *domain_name, const char *runtime_version);
+extern void mono_add_internal_call(const char *name, const void *method);
 
 /*
  * Defined by Mono mini-runtime. The normal --interpreter option reaches
@@ -119,6 +122,72 @@ static void describe_exception(const char *where, MonoObject *exc) {
     log_line("%s: EXCEPTION object=%p (ToString failed)", where, (void *)exc);
 }
 
+/*
+ * Unity Mono's non-Windows build leaves
+ * ves_icall_System_Runtime_RuntimeImports_ecvt_s() empty. The Raft BCL uses
+ * the CoreRT Number formatter, so Single/Double formatting sees an empty
+ * digit buffer and prints zero. Provide the same ecvt contract locally and
+ * override the icall after runtime initialization.
+ */
+static int g_raft_ecvt_call_count;
+
+static void raft_ecvt_s(unsigned char *buffer, int size_in_bytes,
+                        double value, int count, int *decimal_point, int *sign) {
+    if (decimal_point != NULL) *decimal_point = 0;
+    if (sign != NULL) *sign = 0;
+    if (buffer == NULL || size_in_bytes <= 0) return;
+    buffer[0] = 0;
+
+    if (!isfinite(value)) return;
+    if (sign != NULL) *sign = signbit(value) ? 1 : 0;
+
+    if (count < 1) count = 1;
+    if (count > 32) count = 32;
+    if (size_in_bytes < count + 1) count = size_in_bytes - 1;
+    if (count < 1) return;
+
+    char temp[128];
+    int printed = snprintf(temp, sizeof(temp), "%.*e", count - 1, value);
+    if (printed <= 0 || (size_t)printed >= sizeof(temp)) return;
+
+    int exponent = 0;
+    char *exponent_pos = strpbrk(temp, "eE");
+    if (exponent_pos != NULL) {
+        *exponent_pos = 0;
+        char *p = exponent_pos + 1;
+        int exponent_sign = 1;
+        if (*p == '-') {
+            exponent_sign = -1;
+            p++;
+        } else if (*p == '+') {
+            p++;
+        }
+        while (*p >= '0' && *p <= '9') {
+            exponent = exponent * 10 + (*p - '0');
+            p++;
+        }
+        exponent *= exponent_sign;
+    }
+
+    int digits = 0;
+    for (const char *p = temp; *p != 0 && digits < count; ++p) {
+        if (*p >= '0' && *p <= '9') {
+            buffer[digits++] = (unsigned char)*p;
+        }
+    }
+    while (digits < count) buffer[digits++] = '0';
+    buffer[digits] = 0;
+
+    if (decimal_point != NULL) *decimal_point = exponent + 1;
+
+    int call_index = g_raft_ecvt_call_count++;
+    if (call_index < 12) {
+        raft_logf("ECVT_FIX call=%d value=%.17g count=%d dec=%d sign=%d digits=%s",
+                  call_index, value, count, exponent + 1,
+                  sign != NULL ? *sign : 0, buffer);
+    }
+}
+
 JNIEXPORT void JNICALL
 Java_com_raftport_monohost_MainActivity_nativeInitLog(
         JNIEnv *env, jobject thiz,
@@ -186,6 +255,11 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     log_line("BEFORE mono_jit_init_version");
     MonoDomain *domain = mono_jit_init_version("RaftMono64", "v4.0.30319");
     log_line("mono_jit_init_version -> %p", (void *)domain);
+    if (domain) {
+        mono_add_internal_call("System.Runtime.RuntimeImports::_ecvt_s",
+                               (const void *)raft_ecvt_s);
+        log_line("ECVT_ICALL_OVERRIDE_REGISTERED");
+    }
     if (!domain) {
         log_line("MONO_INIT_FAILED");
         (*env)->ReleaseStringUTFChars(env, files_dir_j, files_dir);
