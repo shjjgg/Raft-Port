@@ -18,6 +18,7 @@ typedef struct _MonoObject MonoObject;
 typedef struct _MonoString MonoString;
 
 extern void mono_config_parse(const char *filename);
+extern void mono_jit_parse_options(int argc, char **argv);
 extern MonoDomain *mono_jit_init_version(const char *domain_name, const char *runtime_version);
 extern MonoAssembly *mono_domain_assembly_open(MonoDomain *domain, const char *name);
 extern MonoImage *mono_assembly_get_image(MonoAssembly *assembly);
@@ -94,11 +95,18 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     log_line("RaftMono64 host start, ptr_size=%u", (unsigned)sizeof(void *));
     setenv("MONO_PATH", managed_dir, 1);
     setenv("RAFT_MANAGED_DIR", managed_dir, 1);
+    setenv("RAFT_MONO_USE_INTERPRETER", "1", 1);
     setenv("TMPDIR", tmp_dir, 1);
     setenv("HOME", files_dir, 1);
 
     mono_config_parse(NULL);
     log_line("mono_config_parse done");
+
+    if (getenv("RAFT_MONO_USE_INTERPRETER") != NULL) {
+        char *jit_options[] = { (char *)"--interpreter" };
+        mono_jit_parse_options(1, jit_options);
+        log_line("mono_jit_parse_options --interpreter done");
+    }
 
     MonoDomain *domain = mono_jit_init_version("RaftMono64", "v4.0.30319");
     log_line("mono_jit_init_version -> %p", (void *)domain);

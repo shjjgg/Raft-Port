@@ -38,6 +38,8 @@ public static class MonoHostSelfTest
             sb.AppendLine("MATH_CEIL=" + FloatToIntTrunc((float)Math.Ceiling(7.1f)));
             sb.AppendLine("MATH_ROUND=" + FloatToIntTrunc((float)Math.Round(7.5f, MidpointRounding.ToEven)));
             sb.AppendLine("TOSTRING_F2=" + Safe(() => 7.5f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)));
+            sb.AppendLine("TOSTRING_F2_751=" + Safe(() => 7.51f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)));
+            sb.AppendLine("TOSTRING_G_12345=" + Safe(() => 1.2345f.ToString("G", System.Globalization.CultureInfo.InvariantCulture)));
             sb.AppendLine("STRING_FORMAT=" + Safe(() => string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:R}", add)));
             sb.AppendLine("DOUBLE_BITS=" + DoubleBitsHex(7.5));
             sb.AppendLine("DOUBLE_TOSTRING=" + Safe(() => 7.5.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
