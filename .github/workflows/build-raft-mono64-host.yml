@@ -1,0 +1,120 @@
+name: Build Raft Mono ARM64 host APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      mono_run_id:
+        description: "Run ID containing unity-mono-android-aarch64 artifact"
+        required: true
+        default: "53238071818"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-host-apk:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk-headless mono-devel unzip zip curl file binutils
+
+      - name: Download Mono ARM64 runtime artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts/mono
+          gh run download "${{ inputs.mono_run_id }}" -R "${{ github.repository }}" \
+            -n unity-mono-android-aarch64 -D artifacts/mono
+          ls -lh artifacts/mono
+          test -f artifacts/mono/libmonobdwgc-2.0.so
+          test -f artifacts/mono/libmono-native.so
+
+      - name: Cache Android NDK r19c
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/android-ndk-r19c-linux-x86_64.zip
+          key: android-ndk-r19c-linux-x86_64
+
+      - name: Download Android NDK r19c
+        run: |
+          mkdir -p ~/.cache
+          if [ ! -f ~/.cache/android-ndk-r19c-linux-x86_64.zip ]; then
+            curl -fL --retry 3 --connect-timeout 30 -o ~/.cache/android-ndk-r19c-linux-x86_64.zip \
+              https://dl.google.com/android/repository/android-ndk-r19c-linux-x86_64.zip
+          fi
+          rm -rf /tmp/ndk /tmp/ndkbin
+          mkdir -p /tmp/ndk
+          unzip -q ~/.cache/android-ndk-r19c-linux-x86_64.zip -d /tmp/ndk
+          mv /tmp/ndk/android-ndk-r19c /tmp/ndk/bin
+          ls /tmp/ndk/bin/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
+
+      - name: Build ARM64 Mono host APK
+        run: |
+          set -euxo pipefail
+          cd "$GITHUB_WORKSPACE"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$SDK"
+          BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
+          PLATFORM_JAR="$(ls -d "$SDK"/platforms/android-*/android.jar | sort -V | tail -1)"
+          echo "SDK=$SDK BT=$BT PLATFORM_JAR=$PLATFORM_JAR"
+          test -x "$BT/aapt2"
+          test -x "$BT/d8"
+          test -x "$BT/zipalign"
+          test -x "$BT/apksigner"
+          JAVA_HOME_DIR="$(dirname "$(dirname "$(readlink -f "$(which javac)")")")"
+          echo "JAVA_HOME_DIR=$JAVA_HOME_DIR"
+
+          rm -rf apkbuild
+          mkdir -p apkbuild/classes apkbuild/dex apkbuild/assets/managed apkbuild/lib/arm64-v8a
+          cp tools/mono64/host/managed/*.dll apkbuild/assets/managed/
+          mcs -nostdlib -r:tools/mono64/host/managed/mscorlib.dll -target:library \
+            -out:apkbuild/assets/managed/SelfTest.dll tools/mono64/host/test/SelfTest.cs
+
+          cp artifacts/mono/libmonobdwgc-2.0.so apkbuild/lib/arm64-v8a/libmonoboehm-2.0.so
+          cp artifacts/mono/libmono-native.so apkbuild/lib/arm64-v8a/
+          cp artifacts/mono/libMonoPosixHelper.so apkbuild/lib/arm64-v8a/
+
+          CC=/tmp/ndk/bin/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
+          "$CC" -shared -fPIC -O2 -I"$JAVA_HOME_DIR/include" -I"$JAVA_HOME_DIR/include/linux" \
+            -o apkbuild/lib/arm64-v8a/libraftmonohost.so \
+            tools/mono64/host/jni/raftmonohost.c \
+            apkbuild/lib/arm64-v8a/libmonoboehm-2.0.so \
+            apkbuild/lib/arm64-v8a/libmono-native.so \
+            -llog
+          file apkbuild/lib/arm64-v8a/libraftmonohost.so
+          readelf -d apkbuild/lib/arm64-v8a/libraftmonohost.so | grep NEEDED
+
+          javac -encoding UTF-8 -source 8 -target 8 -classpath "$PLATFORM_JAR" \
+            -d apkbuild/classes \
+            tools/mono64/host/src/com/raftport/monohost/MainActivity.java
+          find apkbuild/classes -name '*.class' -print0 | xargs -0 "$BT/d8" --min-api 26 --lib "$PLATFORM_JAR" --output apkbuild/dex
+
+          "$BT/aapt2" link -o apkbuild/base.apk -I "$PLATFORM_JAR" \
+            --manifest tools/mono64/host/AndroidManifest.xml
+          (cd apkbuild && zip -q -j base.apk dex/classes.dex && zip -q -r base.apk assets && zip -q -0 -r base.apk lib)
+          "$BT/zipalign" -f -p 4 apkbuild/base.apk apkbuild/aligned.apk
+          keytool -genkeypair -keystore apkbuild/debug.keystore -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          "$BT/apksigner" sign --ks apkbuild/debug.keystore --ks-pass pass:android --key-pass pass:android \
+            --out apkbuild/RaftMono64Host.apk apkbuild/aligned.apk
+          "$BT/apksigner" verify --verbose apkbuild/RaftMono64Host.apk
+          ls -lh apkbuild/RaftMono64Host.apk
+          sha256sum apkbuild/RaftMono64Host.apk | tee apkbuild/RaftMono64Host.apk.sha256
+
+      - name: Upload host APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: raft-mono64-host-apk
+          path: |
+            apkbuild/RaftMono64Host.apk
+            apkbuild/RaftMono64Host.apk.sha256
+          if-no-files-found: error
