@@ -17,8 +17,19 @@ typedef struct _MonoObject MonoObject;
 typedef struct _MonoString MonoString;
 
 extern void mono_config_parse(const char *filename);
-extern void mono_jit_parse_options(int argc, char **argv);
 extern MonoDomain *mono_jit_init_version(const char *domain_name, const char *runtime_version);
+
+/*
+ * Defined by Mono mini-runtime. The normal --interpreter option reaches
+ * mono_check_interp_supported(), which aborts for this cross-built target.
+ * Set the same runtime state directly before mini_init().
+ */
+extern int mono_use_interpreter;
+struct raft_mono_ee_features {
+    int use_aot_trampolines;
+    int force_use_interpreter;
+};
+extern struct raft_mono_ee_features mono_ee_features;
 extern MonoAssembly *mono_domain_assembly_open(MonoDomain *domain, const char *name);
 extern MonoImage *mono_assembly_get_image(MonoAssembly *assembly);
 extern const char *mono_image_get_name(MonoImage *image);
@@ -101,10 +112,12 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     log_line("mono_config_parse done");
 
     if (getenv("RAFT_MONO_USE_INTERPRETER") != NULL) {
-        char *jit_options[] = { (char *)"--interpreter" };
-        log_line("BEFORE mono_jit_parse_options --interpreter");
-        mono_jit_parse_options(1, jit_options);
-        log_line("mono_jit_parse_options --interpreter done");
+        log_line("BEFORE direct interpreter state set");
+        mono_use_interpreter = 1;
+        mono_ee_features.use_aot_trampolines = 1;
+        mono_ee_features.force_use_interpreter = 1;
+        log_line("interpreter state set mono_use_interpreter=%d force=%d",
+                 mono_use_interpreter, mono_ee_features.force_use_interpreter);
     }
 
     log_line("BEFORE mono_jit_init_version");

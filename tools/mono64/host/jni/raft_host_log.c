@@ -240,8 +240,12 @@ static void crash_handler(int sig, siginfo_t *info, void *context) {
         write_all_fd(g_external_fd, msg, (size_t)n);
     }
 
+    fsync_best_effort(g_internal_fd);
+    fsync_best_effort(g_external_fd);
+
     struct crash_unwind_state st = { g_internal_fd, 0 };
     crash_write(g_internal_fd, "CRASH_BACKTRACE_BEGIN\n");
+    fsync_best_effort(g_internal_fd);
     _Unwind_Backtrace(crash_unwind_callback, &st);
     crash_write(g_internal_fd, "CRASH_BACKTRACE_END\n");
 

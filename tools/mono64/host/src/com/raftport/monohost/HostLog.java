@@ -30,6 +30,7 @@ final class HostLog {
     static final String LOG_NAME = "mono_host.log";
     static final String PREV_LOG_NAME = "mono_host.prev.log";
     static final String STDIO_NAME = "mono_stdio.log";
+    static final String STDIO_PREV_NAME = "mono_stdio.prev.log";
     static final String DOWNLOAD_NAME = "RaftMono64Host.log";
     static final String DOWNLOAD_CRASH_NAME = "RaftMono64Host-crash.log";
 
@@ -50,13 +51,14 @@ final class HostLog {
         File internalDir = appContext.getFilesDir();
         internalLog = new File(internalDir, LOG_NAME);
         stdioLog = new File(internalDir, STDIO_NAME);
-        rotate(internalLog);
+        rotate(internalLog, PREV_LOG_NAME);
+        rotate(stdioLog, STDIO_PREV_NAME);
 
         File externalDir = appContext.getExternalFilesDir(null);
         if (externalDir != null) {
             if (!externalDir.exists()) externalDir.mkdirs();
             externalLog = new File(externalDir, LOG_NAME);
-            rotate(externalLog);
+            rotate(externalLog, PREV_LOG_NAME);
         }
 
         installUncaughtHandler();
@@ -129,9 +131,9 @@ final class HostLog {
         }
     }
 
-    private static void rotate(File file) {
+    private static void rotate(File file, String prevName) {
         if (file == null || !file.exists()) return;
-        File prev = new File(file.getParentFile(), PREV_LOG_NAME);
+        File prev = new File(file.getParentFile(), prevName);
         try {
             if (prev.exists() && !prev.delete()) {
                 append(file, "JAVA_LOG_ROTATE_DELETE_FAIL prev=" + prev.getAbsolutePath() + "\n");
@@ -178,7 +180,12 @@ final class HostLog {
             String text = readFile(prev);
             if (text == null) return;
             if (text.contains("NATIVE_CRASH_BEGIN") || text.contains("JAVA_UNCAUGHT_EXCEPTION")) {
-                String result = exportTextToDownloads(text, DOWNLOAD_CRASH_NAME);
+                File stdioPrev = new File(internalLog.getParentFile(), STDIO_PREV_NAME);
+                String stdio = readTail(stdioPrev, 65536);
+                String bundle = text + "\n\n===== MONO_STDIO_BEGIN =====\n"
+                        + (stdio != null ? stdio : "(no stdio log)")
+                        + "\n===== MONO_STDIO_END =====\n";
+                String result = exportTextToDownloads(bundle, DOWNLOAD_CRASH_NAME);
                 i("PREVIOUS_CRASH_EXPORT " + result);
             }
         } catch (Throwable t) {
@@ -275,6 +282,26 @@ final class HostLog {
             return new String(bos.toByteArray(), "UTF-8");
         } catch (Throwable t) {
             return "LOG_READ_FAIL=" + t;
+        }
+    }
+
+    private static String readTail(File file, int maxBytes) {
+        if (file == null || !file.exists()) return null;
+        try (FileInputStream in = new FileInputStream(file)) {
+            long remaining = file.length();
+            long skip = Math.max(0, remaining - maxBytes);
+            while (skip > 0) {
+                long skipped = in.skip(skip);
+                if (skipped <= 0) break;
+                skip -= skipped;
+            }
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            return new String(bos.toByteArray(), "UTF-8");
+        } catch (Throwable t) {
+            return "STDIO_READ_FAIL=" + t;
         }
     }
 
