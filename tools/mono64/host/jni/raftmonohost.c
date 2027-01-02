@@ -142,8 +142,8 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
             log_line("Raft image=%s", mono_image_get_name(rimg));
             MonoClass *ext = mono_class_from_name(rimg, "", "ExtensionMethods");
             log_line("Raft class ExtensionMethods -> %p", (void *)ext);
-            MonoMethod *big = ext ? mono_class_get_method_from_name(ext, "BiggestOfValues", 4) : NULL;
-            log_line("Raft method ExtensionMethods.BiggestOfValues(4 args) -> %p", (void *)big);
+            MonoMethod *big = ext ? mono_class_get_method_from_name(ext, "BiggestOfValues", 1) : NULL;
+            log_line("Raft method ExtensionMethods.BiggestOfValues(float[] args) -> %p", (void *)big);
             MonoClass *boid = mono_class_from_name(rimg, "", "BoidHelper");
             log_line("Raft class BoidHelper -> %p", (void *)boid);
             MonoClass *rgd = mono_class_from_name(rimg, "", "RGD_Block");

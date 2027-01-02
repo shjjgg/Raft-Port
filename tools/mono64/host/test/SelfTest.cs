@@ -15,8 +15,6 @@ public static class MonoHostSelfTest
         {
             Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
             sb.AppendLine("LOADED_ASSEMBLIES=" + loaded.Length);
-            for (int i = 0; i < loaded.Length && i < 20; i++)
-                sb.AppendLine("ASM[" + i + "]=" + loaded[i].GetName().Name);
         }
         catch (Exception ex)
         {
@@ -35,26 +33,30 @@ public static class MonoHostSelfTest
             Type ext = Type.GetType("ExtensionMethods,Assembly-CSharp", true);
             sb.AppendLine("TYPE_STRICT ExtensionMethods=" + ext.FullName);
 
-            MethodInfo biggest = ext.GetMethod(
-                "BiggestOfValues",
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static,
-                null,
-                new[] { typeof(float), typeof(float), typeof(float), typeof(float) },
-                null);
-            sb.AppendLine("METHOD BiggestOfValues=" + (biggest == null ? "NULL" : biggest.ToString()));
-
-            if (biggest != null)
+            MethodInfo[] methods = ext.GetMethods(
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+            MethodInfo biggest = null;
+            foreach (MethodInfo m in methods)
             {
-                object result = biggest.Invoke(null, new object[] { 1f, 7.5f, -2f, 3f });
-                sb.AppendLine("INVOKE BiggestOfValues(1,7.5,-2,3)=" + result);
+                if (m.Name != "BiggestOfValues") continue;
+                sb.AppendLine("FOUND_METHOD=" + m.ToString());
+                ParameterInfo[] ps = m.GetParameters();
+                if (ps.Length == 1 && ps[0].ParameterType == typeof(float[]))
+                    biggest = m;
             }
+
+            if (biggest == null)
+                sb.AppendLine("METHOD BiggestOfValues(float[]) NOT_FOUND");
+            else
+                sb.AppendLine("INVOKE BiggestOfValues(1,7.5,-2,3)=" +
+                    biggest.Invoke(null, new object[] { new float[] { 1f, 7.5f, -2f, 3f } }));
         }
         catch (ReflectionTypeLoadException ex)
         {
             sb.AppendLine("REFLECTION_TYPE_LOAD_EX: " + ex.Message);
             if (ex.LoaderExceptions != null)
             {
-                for (int i = 0; i < ex.LoaderExceptions.Length && i < 20; i++)
+                for (int i = 0; i < ex.LoaderExceptions.Length && i < 30; i++)
                 {
                     Exception le = ex.LoaderExceptions[i];
                     sb.AppendLine("LOADER[" + i + "]=" + (le == null ? "null" : le.GetType().FullName + ": " + le.Message));
