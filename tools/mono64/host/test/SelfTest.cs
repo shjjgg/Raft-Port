@@ -13,6 +13,23 @@ public static class MonoHostSelfTest
 
         try
         {
+            float add = 1f + 7.5f;
+            float[] values = { 1f, 7.5f, -2f, 3f };
+            float directMax = values[0];
+            for (int i = 1; i < values.Length; i++)
+                if (values[i] > directMax) directMax = values[i];
+            sb.AppendLine("FLOAT_ADD=" + add);
+            sb.AppendLine("FLOAT_ARRAY_LEN=" + values.Length);
+            sb.AppendLine("FLOAT_ARRAY_ITEMS=" + values[0] + "," + values[1] + "," + values[2] + "," + values[3]);
+            sb.AppendLine("FLOAT_DIRECT_MAX=" + directMax);
+        }
+        catch (Exception ex)
+        {
+            sb.AppendLine("FLOAT_DIRECT_EX=" + ex.GetType().FullName + ": " + ex.Message);
+        }
+
+        try
+        {
             Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
             sb.AppendLine("LOADED_ASSEMBLIES=" + loaded.Length);
         }
@@ -46,10 +63,16 @@ public static class MonoHostSelfTest
             }
 
             if (biggest == null)
+            {
                 sb.AppendLine("METHOD BiggestOfValues(float[]) NOT_FOUND");
+            }
             else
-                sb.AppendLine("INVOKE BiggestOfValues(1,7.5,-2,3)=" +
-                    biggest.Invoke(null, new object[] { new float[] { 1f, 7.5f, -2f, 3f } }));
+            {
+                object one = biggest.Invoke(null, new object[] { new float[] { 7.5f } });
+                object many = biggest.Invoke(null, new object[] { new float[] { 1f, 7.5f, -2f, 3f } });
+                sb.AppendLine("INVOKE BiggestOfValues([7.5])=" + one + " type=" + (one == null ? "null" : one.GetType().FullName));
+                sb.AppendLine("INVOKE BiggestOfValues(1,7.5,-2,3)=" + many + " type=" + (many == null ? "null" : many.GetType().FullName));
+            }
         }
         catch (ReflectionTypeLoadException ex)
         {
