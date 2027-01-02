@@ -1,14 +1,9 @@
 package com.raftport.monohost;
 
 import android.app.Activity;
-import android.content.ContentValues;
-import android.net.Uri;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.os.Build;
 import android.os.Bundle;
-import android.provider.MediaStore;
-import android.util.Log;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -19,19 +14,17 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 public class MainActivity extends Activity {
-    private static final String TAG = "RaftMono64";
-    private static final String LOG_NAME = "mono_host.log";
-    private static final String DOWNLOAD_NAME = "RaftMono64Host.log";
+    private TextView statusView;
 
-    static {
-        System.loadLibrary("raftmonohost");
-    }
-
+    private native void nativeInitLog(String internalPath, String externalPath, String stdioPath);
     private native String runSelfTest(String filesDir);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        HostLog.init(getApplicationContext());
+        HostLog.i("Activity onCreate");
 
         TextView tv = new TextView(this);
         tv.setText("Raft Mono ARM64 host: starting...\n");
@@ -44,13 +37,29 @@ public class MainActivity extends Activity {
         sv.addView(tv, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(sv);
+        statusView = tv;
 
-        StringBuilder out = new StringBuilder();
+        StringBuilder ui = new StringBuilder();
+        try {
+            System.loadLibrary("raftmonohost");
+            HostLog.i("libraftmonohost loaded");
+            nativeInitLog(
+                    HostLog.getInternalLogFile().getAbsolutePath(),
+                    HostLog.getExternalLogFile() != null
+                            ? HostLog.getExternalLogFile().getAbsolutePath() : null,
+                    HostLog.getStdioLogFile().getAbsolutePath());
+        } catch (Throwable t) {
+            HostLog.e("NATIVE_LOG_INIT_FAIL", t);
+            ui.append("NATIVE_LOG_INIT_FAIL: ").append(t).append('\n');
+        }
+
         try {
             File filesDir = getFilesDir();
             File managed = new File(filesDir, "managed");
             managed.mkdirs();
             new File(filesDir, "tmp").mkdirs();
+
+            HostLog.i("copy managed assets begin");
             String[] names = getAssets().list("managed");
             int copied = 0;
             if (names != null) {
@@ -64,99 +73,39 @@ public class MainActivity extends Activity {
                     copied++;
                 }
             }
-            out.append("Copied managed assets: ").append(copied).append("\n");
+            HostLog.i("copy managed assets end count=" + copied);
+            ui.append("Copied managed assets: ").append(copied).append("\n");
+
+            HostLog.i("before native runSelfTest");
             String nativeLog = runSelfTest(filesDir.getAbsolutePath());
-            out.append(nativeLog == null ? "(null native result)" : nativeLog);
+            HostLog.i("after native runSelfTest returned=" + (nativeLog != null ? nativeLog.length() : 0));
+            ui.append(nativeLog == null ? "(null native result)" : nativeLog);
         } catch (Throwable t) {
-            out.append("HOST_EXCEPTION: ").append(Log.getStackTraceString(t));
+            HostLog.e("HOST_EXCEPTION", t);
+            ui.append("HOST_EXCEPTION: ").append(t).append('\n');
         }
 
-        byte[] utf8;
+        String downloadLocation;
         try {
-            utf8 = out.toString().getBytes("UTF-8");
+            downloadLocation = HostLog.exportCurrentToDownloads();
         } catch (Throwable t) {
-            utf8 = out.toString().getBytes();
+            HostLog.e("DOWNLOAD_EXPORT_FAIL", t);
+            downloadLocation = "DOWNLOAD_EXPORT_FAIL=" + t;
         }
 
         StringBuilder locations = new StringBuilder();
-        writeInternalLog(utf8, locations);
-        writeExternalLog(utf8, locations);
-        writeDownloadLog(utf8, locations);
-
-        String finalText = out.toString() + "\n" + locations;
-        Log.i(TAG, finalText);
-        tv.setText(finalText);
-    }
-
-    private void writeInternalLog(byte[] data, StringBuilder locations) {
-        File file = new File(getFilesDir(), LOG_NAME);
-        try (FileOutputStream fo = new FileOutputStream(file)) {
-            fo.write(data);
-            fo.flush();
-            locations.append("LOG_INTERNAL=").append(file.getAbsolutePath()).append("\n");
-        } catch (Throwable t) {
-            locations.append("LOG_INTERNAL_FAIL=").append(t).append("\n");
-        }
-    }
-
-    private void writeExternalLog(byte[] data, StringBuilder locations) {
-        File dir = getExternalFilesDir(null);
-        if (dir == null) {
+        locations.append('\n');
+        locations.append("LOG_INTERNAL=").append(HostLog.getInternalLogFile().getAbsolutePath()).append('\n');
+        if (HostLog.getExternalLogFile() != null) {
+            locations.append("LOG_EXTERNAL=").append(HostLog.getExternalLogFile().getAbsolutePath()).append('\n');
+        } else {
             locations.append("LOG_EXTERNAL_UNAVAILABLE\n");
-            return;
         }
-        try {
-            if (!dir.exists() && !dir.mkdirs()) {
-                locations.append("LOG_EXTERNAL_MKDIRS_FAIL=").append(dir.getAbsolutePath()).append("\n");
-                return;
-            }
-            File file = new File(dir, LOG_NAME);
-            try (FileOutputStream fo = new FileOutputStream(file)) {
-                fo.write(data);
-                fo.flush();
-            }
-            locations.append("LOG_EXTERNAL=").append(file.getAbsolutePath()).append("\n");
-        } catch (Throwable t) {
-            locations.append("LOG_EXTERNAL_FAIL=").append(t).append("\n");
-        }
-    }
+        locations.append("LOG_STDIO=").append(HostLog.getStdioLogFile().getAbsolutePath()).append('\n');
+        locations.append(downloadLocation).append('\n');
 
-    private void writeDownloadLog(byte[] data, StringBuilder locations) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            locations.append("LOG_DOWNLOAD_SKIP=requires Android 10+\n");
-            return;
-        }
-
-        Uri uri = null;
-        try {
-            ContentValues values = new ContentValues();
-            values.put(MediaStore.Downloads.DISPLAY_NAME, DOWNLOAD_NAME);
-            values.put(MediaStore.Downloads.MIME_TYPE, "text/plain");
-            values.put(MediaStore.Downloads.RELATIVE_PATH, "Download/");
-            values.put(MediaStore.Downloads.IS_PENDING, 1);
-
-            uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-            if (uri == null) {
-                locations.append("LOG_DOWNLOAD_INSERT_NULL\n");
-                return;
-            }
-
-            try (OutputStream os = getContentResolver().openOutputStream(uri)) {
-                if (os == null) throw new IllegalStateException("openOutputStream returned null");
-                os.write(data);
-                os.flush();
-            }
-
-            ContentValues done = new ContentValues();
-            done.put(MediaStore.Downloads.IS_PENDING, 0);
-            getContentResolver().update(uri, done, null, null);
-            locations.append("LOG_DOWNLOAD=Download/").append(DOWNLOAD_NAME)
-                     .append(" uri=").append(uri).append("\n");
-        } catch (Throwable t) {
-            locations.append("LOG_DOWNLOAD_FAIL=").append(t).append("\n");
-            if (uri != null) {
-                try { getContentResolver().delete(uri, null, null); } catch (Throwable ignored) { }
-            }
-        }
+        String finalText = ui + locations;
+        HostLog.i("UI_DONE\n" + locations);
+        tv.setText(finalText);
     }
 }

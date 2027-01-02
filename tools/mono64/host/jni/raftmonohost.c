@@ -1,5 +1,4 @@
 #include <jni.h>
-#include <android/log.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -7,7 +6,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#define LOG_TAG "RaftMono64Host"
+#include "raft_host_log.h"
 
 typedef struct _MonoDomain MonoDomain;
 typedef struct _MonoAssembly MonoAssembly;
@@ -31,32 +30,13 @@ extern char *mono_string_to_utf8(MonoString *string);
 extern MonoString *mono_object_to_string(MonoObject *obj, MonoObject **exc);
 extern void mono_free(void *ptr);
 
-static char g_log[65536];
-static size_t g_log_len = 0;
-
-static void append_log(const char *fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-    int avail = (int)(sizeof(g_log) - g_log_len - 1);
-    if (avail > 0) {
-        int n = vsnprintf(g_log + g_log_len, (size_t)avail, fmt, ap);
-        if (n > 0) {
-            if (n > avail) n = avail;
-            g_log_len += (size_t)n;
-        }
-    }
-    va_end(ap);
-    g_log[g_log_len < sizeof(g_log) ? g_log_len : sizeof(g_log) - 1] = 0;
-}
-
 static void log_line(const char *fmt, ...) {
-    char line[1024];
+    char line[4096];
     va_list ap;
     va_start(ap, fmt);
     vsnprintf(line, sizeof(line), fmt, ap);
     va_end(ap);
-    append_log("%s\n", line);
-    __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "%s", line);
+    raft_logf("%s", line);
 }
 
 static void describe_exception(const char *where, MonoObject *exc) {
@@ -74,11 +54,27 @@ static void describe_exception(const char *where, MonoObject *exc) {
     log_line("%s: EXCEPTION object=%p (ToString failed)", where, (void *)exc);
 }
 
+JNIEXPORT void JNICALL
+Java_com_raftport_monohost_MainActivity_nativeInitLog(
+        JNIEnv *env, jobject thiz,
+        jstring internal_path_j, jstring external_path_j, jstring stdio_path_j) {
+    (void)thiz;
+    const char *internal_path = internal_path_j ? (*env)->GetStringUTFChars(env, internal_path_j, NULL) : NULL;
+    const char *external_path = external_path_j ? (*env)->GetStringUTFChars(env, external_path_j, NULL) : NULL;
+    const char *stdio_path = stdio_path_j ? (*env)->GetStringUTFChars(env, stdio_path_j, NULL) : NULL;
+
+    raft_log_init(internal_path, external_path);
+    if (stdio_path) raft_log_redirect_stdio(stdio_path);
+    raft_logf("NATIVE_LOG_INIT_FROM_JAVA");
+
+    if (internal_path) (*env)->ReleaseStringUTFChars(env, internal_path_j, internal_path);
+    if (external_path) (*env)->ReleaseStringUTFChars(env, external_path_j, external_path);
+    if (stdio_path) (*env)->ReleaseStringUTFChars(env, stdio_path_j, stdio_path);
+}
+
 JNIEXPORT jstring JNICALL
 Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, jstring files_dir_j) {
     (void)thiz;
-    g_log_len = 0;
-    g_log[0] = 0;
 
     const char *files_dir = (*env)->GetStringUTFChars(env, files_dir_j, NULL);
     if (!files_dir) return (*env)->NewStringUTF(env, "GetStringUTFChars failed");
@@ -93,29 +89,34 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     snprintf(raft_asm, sizeof(raft_asm), "%s/managed/Assembly-CSharp.dll", files_dir);
 
     log_line("RaftMono64 host start, ptr_size=%u", (unsigned)sizeof(void *));
+    raft_log_install_crash_handler();
     setenv("MONO_PATH", managed_dir, 1);
     setenv("RAFT_MANAGED_DIR", managed_dir, 1);
     setenv("RAFT_MONO_USE_INTERPRETER", "1", 1);
     setenv("TMPDIR", tmp_dir, 1);
     setenv("HOME", files_dir, 1);
 
+    log_line("BEFORE mono_config_parse");
     mono_config_parse(NULL);
     log_line("mono_config_parse done");
 
     if (getenv("RAFT_MONO_USE_INTERPRETER") != NULL) {
         char *jit_options[] = { (char *)"--interpreter" };
+        log_line("BEFORE mono_jit_parse_options --interpreter");
         mono_jit_parse_options(1, jit_options);
         log_line("mono_jit_parse_options --interpreter done");
     }
 
+    log_line("BEFORE mono_jit_init_version");
     MonoDomain *domain = mono_jit_init_version("RaftMono64", "v4.0.30319");
     log_line("mono_jit_init_version -> %p", (void *)domain);
     if (!domain) {
         log_line("MONO_INIT_FAILED");
         (*env)->ReleaseStringUTFChars(env, files_dir_j, files_dir);
-        return (*env)->NewStringUTF(env, g_log);
+        return (*env)->NewStringUTF(env, raft_log_buffer());
     }
 
+    log_line("BEFORE open SelfTest.dll");
     MonoAssembly *self_asm = mono_domain_assembly_open(domain, self_test);
     log_line("SelfTest assembly -> %p", (void *)self_asm);
     if (self_asm) {
@@ -128,7 +129,9 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
         log_line("SelfTest Run method -> %p", (void *)run);
         if (run) {
             MonoObject *exc = NULL;
+            log_line("BEFORE invoke SelfTest.Run");
             MonoObject *res = mono_runtime_invoke(run, NULL, NULL, &exc);
+            log_line("AFTER invoke SelfTest.Run exc=%p", (void *)exc);
             if (exc) {
                 describe_exception("SelfTest.Run", exc);
             } else if (res) {
@@ -142,6 +145,7 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     }
 
     log_line("--- loading original Raft Assembly-CSharp.dll ---");
+    log_line("BEFORE open Assembly-CSharp.dll");
     MonoAssembly *raft = mono_domain_assembly_open(domain, raft_asm);
     log_line("Raft assembly -> %p", (void *)raft);
     if (raft) {
@@ -161,5 +165,5 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
 
     log_line("RAFT_MONO64_HOST_DONE");
     (*env)->ReleaseStringUTFChars(env, files_dir_j, files_dir);
-    return (*env)->NewStringUTF(env, g_log);
+    return (*env)->NewStringUTF(env, raft_log_buffer());
 }

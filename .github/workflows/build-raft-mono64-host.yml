@@ -87,15 +87,18 @@ jobs:
           "$CC" -shared -fPIC -O2 -I"$JAVA_HOME_DIR/include" -I"$JAVA_HOME_DIR/include/linux" \
             -o apkbuild/lib/arm64-v8a/libraftmonohost.so \
             tools/mono64/host/jni/raftmonohost.c \
+            tools/mono64/host/jni/raft_host_log.c \
             apkbuild/lib/arm64-v8a/libmonoboehm-2.0.so \
             apkbuild/lib/arm64-v8a/libmono-native.so \
-            -llog
+            -llog -ldl
           file apkbuild/lib/arm64-v8a/libraftmonohost.so
           readelf -d apkbuild/lib/arm64-v8a/libraftmonohost.so | grep NEEDED
 
           javac -encoding UTF-8 -source 8 -target 8 -classpath "$PLATFORM_JAR" \
+            -sourcepath tools/mono64/host/src \
             -d apkbuild/classes \
-            tools/mono64/host/src/com/raftport/monohost/MainActivity.java
+            tools/mono64/host/src/com/raftport/monohost/MainActivity.java \
+            tools/mono64/host/src/com/raftport/monohost/HostLog.java
           find apkbuild/classes -name '*.class' -print0 | xargs -0 "$BT/d8" --min-api 26 --lib "$PLATFORM_JAR" --output apkbuild/dex
 
           "$BT/aapt2" link -o apkbuild/base.apk -I "$PLATFORM_JAR" \
