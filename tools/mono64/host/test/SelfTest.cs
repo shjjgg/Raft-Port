@@ -19,9 +19,15 @@ public static class MonoHostSelfTest
             for (int i = 1; i < values.Length; i++)
                 if (values[i] > directMax) directMax = values[i];
             sb.AppendLine("FLOAT_ADD=" + add);
+            sb.AppendLine("FLOAT_ADD_INV=" + add.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+            sb.AppendLine("FLOAT_ADD_BITS=" + FloatBitsHex(add));
+            sb.AppendLine("FLOAT_CONST_BITS=" + FloatBitsHex(7.5f));
             sb.AppendLine("FLOAT_ARRAY_LEN=" + values.Length);
             sb.AppendLine("FLOAT_ARRAY_ITEMS=" + values[0] + "," + values[1] + "," + values[2] + "," + values[3]);
+            sb.AppendLine("FLOAT_ARRAY_BITS=" + FloatBitsHex(values[0]) + "," + FloatBitsHex(values[1]) + "," + FloatBitsHex(values[2]) + "," + FloatBitsHex(values[3]));
             sb.AppendLine("FLOAT_DIRECT_MAX=" + directMax);
+            sb.AppendLine("FLOAT_DIRECT_MAX_BITS=" + FloatBitsHex(directMax));
+            sb.AppendLine("FLOAT_CMP_7_5=" + (directMax == 7.5f ? 1 : 0));
         }
         catch (Exception ex)
         {
@@ -71,7 +77,9 @@ public static class MonoHostSelfTest
                 object one = biggest.Invoke(null, new object[] { new float[] { 7.5f } });
                 object many = biggest.Invoke(null, new object[] { new float[] { 1f, 7.5f, -2f, 3f } });
                 sb.AppendLine("INVOKE BiggestOfValues([7.5])=" + one + " type=" + (one == null ? "null" : one.GetType().FullName));
+                sb.AppendLine("INVOKE_BITS BiggestOfValues([7.5])=" + ObjectFloatBitsHex(one));
                 sb.AppendLine("INVOKE BiggestOfValues(1,7.5,-2,3)=" + many + " type=" + (many == null ? "null" : many.GetType().FullName));
+                sb.AppendLine("INVOKE_BITS BiggestOfValues(1,7.5,-2,3)=" + ObjectFloatBitsHex(many));
             }
         }
         catch (ReflectionTypeLoadException ex)
@@ -95,5 +103,25 @@ public static class MonoHostSelfTest
 
         sb.AppendLine("SELFTEST_MANAGED_DONE");
         return sb.ToString();
+    }
+
+    static string FloatBitsHex(float value)
+    {
+        byte[] bytes = BitConverter.GetBytes(value);
+        int bits = BitConverter.ToInt32(bytes, 0);
+        return "0x" + bits.ToString("X8", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    static string ObjectFloatBitsHex(object value)
+    {
+        if (value == null) return "NULL";
+        try
+        {
+            return FloatBitsHex(Convert.ToSingle(value, System.Globalization.CultureInfo.InvariantCulture));
+        }
+        catch (Exception ex)
+        {
+            return "EX:" + ex.GetType().Name;
+        }
     }
 }
