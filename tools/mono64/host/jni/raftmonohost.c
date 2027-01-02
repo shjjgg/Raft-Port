@@ -93,6 +93,7 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
 
     log_line("RaftMono64 host start, ptr_size=%u", (unsigned)sizeof(void *));
     setenv("MONO_PATH", managed_dir, 1);
+    setenv("RAFT_MANAGED_DIR", managed_dir, 1);
     setenv("TMPDIR", tmp_dir, 1);
     setenv("HOME", files_dir, 1);
 
