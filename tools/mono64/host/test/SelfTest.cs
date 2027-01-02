@@ -28,6 +28,21 @@ public static class MonoHostSelfTest
             sb.AppendLine("FLOAT_DIRECT_MAX=" + directMax);
             sb.AppendLine("FLOAT_DIRECT_MAX_BITS=" + FloatBitsHex(directMax));
             sb.AppendLine("FLOAT_CMP_7_5=" + (directMax == 7.5f ? 1 : 0));
+
+            sb.AppendLine("F2I_POS=" + FloatToIntTrunc(7.5f));
+            sb.AppendLine("F2I_NEG=" + FloatToIntTrunc(-2.9f));
+            sb.AppendLine("F2I_ADD=" + FloatToIntTrunc(add));
+            sb.AppendLine("CONVERT_I32_7_5=" + Convert.ToInt32(7.5f, System.Globalization.CultureInfo.InvariantCulture));
+            sb.AppendLine("MATH_FLOOR=" + FloatToIntTrunc((float)Math.Floor(7.9f)));
+            sb.AppendLine("MATH_CEIL=" + FloatToIntTrunc((float)Math.Ceiling(7.1f)));
+            sb.AppendLine("MATH_ROUND=" + FloatToIntTrunc((float)Math.Round(7.5f, MidpointRounding.ToEven)));
+            sb.AppendLine("TOSTRING_F2=" + Safe(() => 7.5f.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)));
+            sb.AppendLine("STRING_FORMAT=" + Safe(() => string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:R}", add)));
+            sb.AppendLine("DOUBLE_BITS=" + DoubleBitsHex(7.5));
+            sb.AppendLine("DOUBLE_TOSTRING=" + Safe(() => 7.5.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
+            sb.AppendLine("PARSE_BITS=" + FloatBitsHex(float.Parse("7.5", System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture)));
+            decimal dec = (decimal)7.5f;
+            sb.AppendLine("DECIMAL_TOSTRING=" + Safe(() => dec.ToString(System.Globalization.CultureInfo.InvariantCulture)));
         }
         catch (Exception ex)
         {
@@ -110,6 +125,24 @@ public static class MonoHostSelfTest
         byte[] bytes = BitConverter.GetBytes(value);
         int bits = BitConverter.ToInt32(bytes, 0);
         return "0x" + bits.ToString("X8", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    static string DoubleBitsHex(double value)
+    {
+        byte[] bytes = BitConverter.GetBytes(value);
+        long bits = BitConverter.ToInt64(bytes, 0);
+        return "0x" + bits.ToString("X16", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    static int FloatToIntTrunc(float value)
+    {
+        return (int)value;
+    }
+
+    static string Safe(Func<string> action)
+    {
+        try { return action(); }
+        catch (Exception ex) { return "EX:" + ex.GetType().Name + ":" + ex.Message; }
     }
 
     static string ObjectFloatBitsHex(object value)
