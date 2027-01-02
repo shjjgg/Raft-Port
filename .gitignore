@@ -40,3 +40,8 @@ __pycache__/
 # Local staged CI caches and reverse-engineering scratch
 _ci_cache/
 _ci_keys/
+
+# HybridCLR spike generated/runtime data
+HybridCLRData/
+Assets/HybridCLRGenerate/
+Assets/HybridCLRGenerate.meta
