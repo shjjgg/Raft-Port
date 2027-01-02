@@ -63,6 +63,12 @@ namespace RaftPort
             DontDestroyOnLoad(gameObject);
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             PortLog.Init();
+            try
+            {
+                AndroidNativeLogHook.Install();
+                PortLog.Stage("NATIVE_LOG_HOOK", "path=" + AndroidNativeLogHook.LogPath);
+            }
+            catch (Exception e) { PortLog.Warn("NATIVE_LOG_HOOK_INSTALL_FAIL " + e.Message); }
             StartBootProbes();
             InitMemoryPolicy();
             Application.lowMemory += OnLowMemory;
