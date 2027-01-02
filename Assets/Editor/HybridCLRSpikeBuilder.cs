@@ -32,6 +32,9 @@ namespace RaftPort.EditorTools
                         throw new Exception("Unable to switch active build target to Android");
                 }
                 EditorUserBuildSettings.development = false;
+                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+                Debug.Log(LogTag + " ARCH targetArchitectures=" + PlayerSettings.Android.targetArchitectures
+                    + " scriptingBackend=" + PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android));
 
                 ConfigureHybridCLR();
                 EnsureInstalled();
