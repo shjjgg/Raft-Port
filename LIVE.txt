@@ -1,71 +1,12 @@
-updated_utc: 2027-01-02T03:39:06Z
-runner_host_utc_epoch: 1798861146
-container_id: c5842803690a
+updated_utc: 2027-01-02T04:06:24Z
+runner_host_utc_epoch: 1798862784
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 11G
+library_size: 413M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
- 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
- 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
- 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
- 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
- 0.1 kb	 0.0% Assets/Resources/BillingMode.json
- 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
- 0.0 kb	 0.0% Assets/Resources/Data.asset
--------------------------------------------------------------------------------
-Unloading 68 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 68 unused Assets / (23.1 KB). Loaded Objects now: 29703.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 832.242231 ms (FindLiveObjects: 119.793661 ms CreateObjectMapping: 1.677893 ms MarkObjects: 709.123260 ms  DeleteObjects: 1.645984 ms)
 
-Build Finished, Result: Success.
-Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-[Licensing::Client] Successfully resolved entitlement details
-Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            11.590 ms
-	Integration:            321.357 ms
-	Integration of assets:  0.006 ms
-	Thread Wait Time:       0.006 ms
-	Total Operation Time:   332.959 ms
-Unloading 0 unused Assets / (0 B). Loaded Objects now: 29696.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 32.809475 ms (FindLiveObjects: 2.885444 ms CreateObjectMapping: 1.461029 ms MarkObjects: 28.434590 ms  DeleteObjects: 0.026399 ms)
-
-[OfflineFull] Post-build shader gate: ShaderHasError count = 0
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool,bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:284)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu () (at Assets/Editor/RaftOfflineFullBuilder.cs:51)
-
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 284)
-
-[OfflineFull] BUILD_RESULT Succeeded apkBytes=626507019 totalSize=2498900355 errors=3 warnings=109 time=00:11:15.8032649
-UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool,bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:300)
-RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu () (at Assets/Editor/RaftOfflineFullBuilder.cs:51)
-
-(Filename: Assets/Editor/RaftOfflineFullBuilder.cs Line: 300)
-
-Batchmode quit successfully invoked - shutting down!
