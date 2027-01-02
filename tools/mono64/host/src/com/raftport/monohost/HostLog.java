@@ -61,6 +61,7 @@ final class HostLog {
             rotate(externalLog, PREV_LOG_NAME);
         }
 
+        mergePreviousStdio();
         installUncaughtHandler();
         i("JAVA_LOG_INIT internal=" + internalLog.getAbsolutePath()
                 + " external=" + (externalLog != null ? externalLog.getAbsolutePath() : "unavailable")
@@ -172,6 +173,21 @@ final class HostLog {
                 }
             }
         });
+    }
+
+    private static void mergePreviousStdio() {
+        try {
+            File stdioPrev = new File(internalLog.getParentFile(), STDIO_PREV_NAME);
+            String stdio = readTail(stdioPrev, 65536);
+            if (stdio == null || stdio.trim().isEmpty()) return;
+            String merged = "\n===== PREVIOUS_MONO_STDIO_BEGIN =====\n"
+                    + stdio
+                    + "\n===== PREVIOUS_MONO_STDIO_END =====\n";
+            append(internalLog, merged);
+            append(externalLog, merged);
+        } catch (Throwable t) {
+            Log.e(TAG, "merge previous stdio failed", t);
+        }
     }
 
     private static void exportPreviousCrashIfPresent() {

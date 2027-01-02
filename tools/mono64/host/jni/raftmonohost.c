@@ -30,6 +30,10 @@ struct raft_mono_ee_features {
     int force_use_interpreter;
 };
 extern struct raft_mono_ee_features mono_ee_features;
+
+typedef void (*raft_mono_log_func)(const char *log_domain, int log_level,
+                                   const char *message, void *user_data);
+extern void monoeg_log_set_default_handler(raft_mono_log_func log_func, void *user_data);
 extern MonoAssembly *mono_domain_assembly_open(MonoDomain *domain, const char *name);
 extern MonoImage *mono_assembly_get_image(MonoAssembly *assembly);
 extern const char *mono_image_get_name(MonoImage *image);
@@ -48,6 +52,15 @@ static void log_line(const char *fmt, ...) {
     vsnprintf(line, sizeof(line), fmt, ap);
     va_end(ap);
     raft_logf("%s", line);
+}
+
+static void raft_mono_log_handler(const char *log_domain, int log_level,
+                                  const char *message, void *user_data) {
+    (void)user_data;
+    raft_logf("MONO_GLOG domain=%s level=0x%x message=%s",
+              log_domain ? log_domain : "(null)",
+              (unsigned)log_level,
+              message ? message : "(null)");
 }
 
 static void describe_exception(const char *where, MonoObject *exc) {
@@ -77,6 +90,9 @@ Java_com_raftport_monohost_MainActivity_nativeInitLog(
     raft_log_init(internal_path, external_path);
     if (stdio_path) raft_log_redirect_stdio(stdio_path);
     raft_logf("NATIVE_LOG_INIT_FROM_JAVA");
+
+    monoeg_log_set_default_handler(raft_mono_log_handler, NULL);
+    raft_logf("MONO_GLOG_HANDLER_INSTALLED");
 
     if (internal_path) (*env)->ReleaseStringUTFChars(env, internal_path_j, internal_path);
     if (external_path) (*env)->ReleaseStringUTFChars(env, external_path_j, external_path);
