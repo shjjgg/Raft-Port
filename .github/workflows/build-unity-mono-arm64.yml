@@ -72,23 +72,32 @@ jobs:
           cd unity-mono
           python3 - <<'PY'
           from pathlib import Path
-
           p = Path("external/buildscripts/build.pl")
-          s = p.read_text()
-
+          lines = p.read_text().splitlines(True)
+          out = []
+          skipped_bundled = 0
+          added_zlib = 0
+          for i, line in enumerate(lines):
+              if line.strip() == 'if ($externalBuildDeps ne "")' and i + 1 < len(lines) and lines[i + 1].strip() == '{':
+                  out.append(line.replace('if ($externalBuildDeps ne "")', 'if (0 && $externalBuildDeps ne "")'))
+                  skipped_bundled += 1
+                  continue
+              if line.strip() == 'push @configureparams, "--with-sgen=no";':
+                  out.append(line)
+                  out.append('\t\tpush @configureparams, "ac_cv_header_zlib_h=no";\n')
+                  added_zlib += 1
+                  continue
+              if line.strip() == 'system(@commandPrefix, ("make","clean")) eq 0 or die ("failed to make clean\\n");':
+                  out.append('\t\t\t\tprint(">>> [patched] skip make clean after fresh autogen/configure\\n");\n')
+                  continue
+              out.append(line)
+          s = ''.join(out)
           s = s.replace('system("source","~/.profile");', '# patched: CI does not need interactive profile')
-
-          clean_line = 'system(@commandPrefix, ("make","clean")) eq 0 or die ("failed to make clean\\n");'
-          n_clean = s.count(clean_line)
-          s = s.replace(clean_line, 'print(">>> [patched] skip make clean after fresh autogen/configure\\n");')
-          print("patched make-clean lines:", n_clean)
-
-          sgen_line = 'push @configureparams, "--with-sgen=no";'
-          if 'ac_cv_header_zlib_h=no' not in s:
-              s = s.replace(sgen_line, sgen_line + '\n\t\tpush @configureparams, "ac_cv_header_zlib_h=no";', 1)
-
           p.write_text(s)
-          print("zlib patch present:", 'ac_cv_header_zlib_h=no' in s)
+          print("skipped_bundled:", skipped_bundled, "added_zlib:", added_zlib)
+          assert skipped_bundled == 1, "bundled tools block not patched"
+          assert added_zlib == 1, "zlib configure flag not added"
+          assert 'failed to make clean' not in s, "make clean call still present"
           PY
           cat > scripts/update_submodules.sh <<'SH'
           #!/bin/sh
@@ -102,8 +111,7 @@ jobs:
           fi
           SH
           chmod +x scripts/update_submodules.sh
-          grep -n 'skip make clean\|ac_cv_header_zlib_h\|patched: CI' external/buildscripts/build.pl || true
-          cat scripts/update_submodules.sh
+          grep -n 'skip make clean\|ac_cv_header_zlib_h\|patched: CI\|if (0 && $externalBuildDeps' external/buildscripts/build.pl || true
 
       - name: Build Mono runtime for Android arm64
         run: |
