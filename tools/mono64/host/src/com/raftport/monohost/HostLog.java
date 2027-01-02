@@ -186,7 +186,7 @@ final class HostLog {
         }
     }
 
-    private static String exportCurrentToDownloads(File file, String displayName) {
+    private static String exportFileToDownloads(File file, String displayName) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return "DOWNLOAD_SKIP=requires Android 10+; external="
                     + (externalLog != null ? externalLog.getAbsolutePath() : "unavailable");

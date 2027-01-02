@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
         locations.append("LOG_STDIO=").append(HostLog.getStdioLogFile().getAbsolutePath()).append('\n');
         locations.append(downloadLocation).append('\n');
 
-        String finalText = ui + locations;
+        String finalText = ui.append(locations).toString();
         HostLog.i("UI_DONE\n" + locations);
         tv.setText(finalText);
     }
