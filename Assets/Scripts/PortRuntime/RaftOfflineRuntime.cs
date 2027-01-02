@@ -52,6 +52,7 @@ namespace RaftPort
         volatile bool _probeStop;
         int _probeLateLogs;
         int _probeTickLogs;
+        static int _probeFirstChance;
         float _probeTickAccum;
         Thread _probeWatchdog;
         static readonly List<PlayerLoopSystem.UpdateFunction> _loopProbeDelegates = new List<PlayerLoopSystem.UpdateFunction>();
@@ -74,6 +75,16 @@ namespace RaftPort
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
             {
                 try { PortLog.Error("UNHANDLED " + e.ExceptionObject); } catch { }
+            };
+            AppDomain.CurrentDomain.FirstChanceException += (s, e) =>
+            {
+                try
+                {
+                    int n = Interlocked.Increment(ref _probeFirstChance);
+                    if (n <= 40)
+                        PortLog.Warn("PROBE_FIRSTCHANCE #" + n + " " + e.Exception.GetType().FullName + ": " + e.Exception.Message);
+                }
+                catch { }
             };
 
             // LAN UI & offline socket discovery (inert until user opens LAN panel).
@@ -204,7 +215,35 @@ namespace RaftPort
                     _loopProbeDelegates.Add(beginSys.updateDelegate);
                     _loopProbeDelegates.Add(endSys.updateDelegate);
                     systems.Add(beginSys);
-                    systems.AddRange(stage.subSystemList);
+                    for (int j = 0; j < stage.subSystemList.Length; j++)
+                    {
+                        PlayerLoopSystem sys = stage.subSystemList[j];
+                        string sysName = sys.type != null ? sys.type.Name : ("sys" + j);
+                        string label = stageName + "." + sysName;
+                        var subBegin = new PlayerLoopSystem
+                        {
+                            type = typeof(BootProbeMarker),
+                            updateDelegate = () =>
+                            {
+                                try { if (Time.frameCount <= 2) PortLog.Stage("PROBE_SYS_BEGIN", label + " frame=" + Time.frameCount); }
+                                catch { }
+                            }
+                        };
+                        var subEnd = new PlayerLoopSystem
+                        {
+                            type = typeof(BootProbeMarker),
+                            updateDelegate = () =>
+                            {
+                                try { if (Time.frameCount <= 2) PortLog.Stage("PROBE_SYS_END", label + " frame=" + Time.frameCount); }
+                                catch { }
+                            }
+                        };
+                        _loopProbeDelegates.Add(subBegin.updateDelegate);
+                        _loopProbeDelegates.Add(subEnd.updateDelegate);
+                        systems.Add(subBegin);
+                        systems.Add(sys);
+                        systems.Add(subEnd);
+                    }
                     systems.Add(endSys);
                     stage.subSystemList = systems.ToArray();
                     loop.subSystemList[i] = stage;
@@ -216,13 +255,12 @@ namespace RaftPort
             catch (Exception e) { PortLog.Warn("PROBE_PLAYERLOOP_FAIL " + e.Message); }
         }
 
-        static void ProbeMapCounts(out int total, out int kgsl)
+        static void ProbeMaps(out int total, out int kgsl, out int anon)
         {
-            total = -1;
-            kgsl = -1;
+            total = -1; kgsl = -1; anon = -1;
             try
             {
-                int t = 0, k = 0;
+                int t = 0, k = 0, a = 0;
                 using (var sr = new System.IO.StreamReader("/proc/self/maps"))
                 {
                     string line;
@@ -230,12 +268,106 @@ namespace RaftPort
                     {
                         t++;
                         if (line.IndexOf("/kgsl-3d0", StringComparison.Ordinal) >= 0) k++;
+                        else if (line.IndexOf("[anon:", StringComparison.Ordinal) >= 0 || line.IndexOf("[stack", StringComparison.Ordinal) >= 0) a++;
                     }
                 }
-                total = t;
-                kgsl = k;
+                total = t; kgsl = k; anon = a;
             }
             catch { }
+        }
+
+        static string ProbeReadSmall(string path, int maxLen)
+        {
+            try
+            {
+                if (!System.IO.File.Exists(path)) return "NA";
+                string s = System.IO.File.ReadAllText(path).Trim();
+                if (s.Length > maxLen) s = s.Substring(0, maxLen);
+                return s.Replace('\n', ' ').Replace('\r', ' ');
+            }
+            catch (Exception e) { return "ERR:" + e.GetType().Name; }
+        }
+
+        static void ProbeTaskInfo(string taskDir, out string comm, out string state, out long utime, out long stime)
+        {
+            comm = "?"; state = "?"; utime = -1; stime = -1;
+            try
+            {
+                comm = System.IO.File.ReadAllText(taskDir + "/comm").Trim();
+                string stat = System.IO.File.ReadAllText(taskDir + "/stat");
+                int rp = stat.LastIndexOf(')');
+                if (rp > 0 && rp + 2 < stat.Length)
+                {
+                    string[] f = stat.Substring(rp + 2).Split(' ');
+                    // After "pid (comm) ": field index 0=state(3), 11=utime(14), 12=stime(15)
+                    if (f.Length > 12)
+                    {
+                        state = f[0];
+                        long.TryParse(f[11], out utime);
+                        long.TryParse(f[12], out stime);
+                    }
+                }
+            }
+            catch { }
+        }
+
+        static string ProbeProcSnapshot()
+        {
+            try
+            {
+                string mainTid = "0", mainInfo = "NA", gfxInfo = "NA", gfxTid = "0";
+                int threadCount = 0;
+                var names = new System.Text.StringBuilder(256);
+                string[] dirs = null;
+                try { dirs = System.IO.Directory.GetDirectories("/proc/self/task"); } catch { dirs = new string[0]; }
+                foreach (string d in dirs)
+                {
+                    threadCount++;
+                    string comm, st; long ut, stt;
+                    ProbeTaskInfo(d, out comm, out st, out ut, out stt);
+                    string tid = d.Substring(d.LastIndexOf('/') + 1);
+                    if (comm == "UnityMain")
+                    {
+                        mainTid = tid;
+                        string sys = ProbeReadSmall(d + "/syscall", 100);
+                        string wchan = ProbeReadSmall(d + "/wchan", 60);
+                        mainInfo = "tid=" + tid + " st=" + st + " cpu=" + (ut + stt) + " wchan=" + wchan + " sys=" + sys;
+                    }
+                    if (comm != null && comm.IndexOf("Gfx", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        gfxTid = tid;
+                        gfxInfo = "tid=" + tid + " name=" + comm + " st=" + st + " cpu=" + (ut + stt);
+                    }
+                    if (names.Length < 240 && comm != "RaftPortLogIO")
+                    {
+                        if (names.Length > 0) names.Append(',');
+                        names.Append(comm).Append(':').Append(st);
+                    }
+                }
+                int fds = -1;
+                try { fds = System.IO.Directory.GetFiles("/proc/self/fd").Length; } catch { }
+                string vmSize = "?", vmRss = "?", rssAnon = "?", rssFile = "?", thInStatus = "?";
+                try
+                {
+                    string status = System.IO.File.ReadAllText("/proc/self/status");
+                    foreach (string ln in status.Split('\n'))
+                    {
+                        if (ln.StartsWith("VmSize:", StringComparison.Ordinal)) vmSize = ln.Trim();
+                        else if (ln.StartsWith("VmRSS:", StringComparison.Ordinal)) vmRss = ln.Trim();
+                        else if (ln.StartsWith("RssAnon:", StringComparison.Ordinal)) rssAnon = ln.Trim();
+                        else if (ln.StartsWith("RssFile:", StringComparison.Ordinal)) rssFile = ln.Trim();
+                        else if (ln.StartsWith("Threads:", StringComparison.Ordinal)) thInStatus = ln.Trim();
+                    }
+                }
+                catch { }
+                int maps = -1, kgsl = -1, anon = -1;
+                ProbeMaps(out maps, out kgsl, out anon);
+                return "main{" + mainInfo + "} gfx{" + gfxInfo + "} th=" + threadCount + " fds=" + fds
+                    + " " + vmSize + " " + vmRss + " " + rssAnon + " " + rssFile + " " + thInStatus
+                    + " maps=" + maps + " kgsl=" + kgsl + " anon=" + anon
+                    + " tasks=[" + names + "]";
+            }
+            catch (Exception e) { return "PROC_ERR:" + e.GetType().Name + ":" + e.Message; }
         }
 
         void ProbeWatchdogLoop()
@@ -252,7 +384,8 @@ namespace RaftPort
                     int maps = -1, kgsl = -1;
                     // Sample VMA count every 2s: Android max_map_count (~65530) exhaustion in the
                     // Adreno driver was the direct cause of the vulkan.adreno.so null-deref crash.
-                    if ((tick & 1) == 1) ProbeMapCounts(out maps, out kgsl);
+                    if ((tick & 1) == 1) { int anon = -1; ProbeMaps(out maps, out kgsl, out anon); }
+                    string proc = ProbeProcSnapshot();
                     PortLog.Watchdog("tick=" + tick + " t=" + t.ToString("F1")
                         + " frame=" + _probeFrame
                         + " late=" + _probeLateFrame
@@ -262,7 +395,9 @@ namespace RaftPort
                         + " postRender=" + _probePostRenderCalls
                         + " canvas=" + _probeCanvasCalls
                         + " maps=" + maps + " kgsl=" + kgsl
-                        + " splashFinished=" + (_probeSplashFinished ? "1" : "0"));
+                        + " splashFinished=" + (_probeSplashFinished ? "1" : "0")
+                        + " " + proc);
+                    PortLog.Flush();
                 }
                 catch { }
             }

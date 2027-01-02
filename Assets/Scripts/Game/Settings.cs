@@ -238,13 +238,21 @@ public class Settings : MenuBox, SceneEventInterface
 	private void StartBoxes()
 	{
 		OptionsMenuBox[] array = optionMenuboxes;
-		foreach (OptionsMenuBox optionsMenuBox in array)
+		RaftPort.PortLog.Stage("SETTINGS_STARTBOXES_BEGIN", "count=" + (array != null ? array.Length : -1));
+		if (array != null)
 		{
-			if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
+			for (int si = 0; si < array.Length; si++)
 			{
-				optionsMenuBox.SettingStart();
+				OptionsMenuBox optionsMenuBox = array[si];
+				if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
+				{
+					RaftPort.PortLog.Stage("SETTINGS_STARTBOX_BEGIN", "i=" + si + " type=" + optionsMenuBox.GetType().Name);
+					optionsMenuBox.SettingStart();
+					RaftPort.PortLog.Stage("SETTINGS_STARTBOX_END", "i=" + si + " type=" + optionsMenuBox.GetType().Name);
+				}
 			}
 		}
+		RaftPort.PortLog.Stage("SETTINGS_STARTBOXES_END", "count=" + (array != null ? array.Length : -1));
 	}
 
 	private void SetCorrectPosition()
@@ -307,15 +315,24 @@ public class Settings : MenuBox, SceneEventInterface
 
 	private void LoadAllBoxes()
 	{
-		Load();
 		OptionsMenuBox[] array = optionMenuboxes;
-		foreach (OptionsMenuBox optionsMenuBox in array)
+		RaftPort.PortLog.Stage("SETTINGS_LOADBOXES_BEGIN", "count=" + (array != null ? array.Length : -1));
+		Load();
+		RaftPort.PortLog.Stage("SETTINGS_LOADBOXES_AFTER_LOAD", "count=" + (array != null ? array.Length : -1));
+		if (array != null)
 		{
-			if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
+			for (int bi = 0; bi < array.Length; bi++)
 			{
-				optionsMenuBox.Load(Current);
+				OptionsMenuBox optionsMenuBox = array[bi];
+				if (optionsMenuBox.GetBoxVisibility() == BoxVisibility.Pc || optionsMenuBox.GetBoxVisibility() == BoxVisibility.Both)
+				{
+					RaftPort.PortLog.Stage("SETTINGS_BOX_LOAD_BEGIN", "i=" + bi + " type=" + optionsMenuBox.GetType().Name);
+					optionsMenuBox.Load(Current);
+					RaftPort.PortLog.Stage("SETTINGS_BOX_LOAD_END", "i=" + bi + " type=" + optionsMenuBox.GetType().Name);
+				}
 			}
 		}
+		RaftPort.PortLog.Stage("SETTINGS_LOADBOXES_END", "count=" + (array != null ? array.Length : -1));
 	}
 
 	public void LoadAsync()
@@ -325,23 +342,31 @@ public class Settings : MenuBox, SceneEventInterface
 	public RGD_Settings Load()
 	{
 		Debug.Log("Loading settings " + SavePath);
+		try { RaftPort.PortLog.Stage("SETTINGS_LOAD_BEGIN", "path=" + SavePath + " exists=" + File.Exists(SavePath)); } catch { }
 		if (File.Exists(SavePath))
 		{
 			BinaryFormatter binaryFormatter = new BinaryFormatter();
+			try { RaftPort.PortLog.Stage("SETTINGS_LOAD_OPEN_BEGIN", "path=" + SavePath); } catch { }
 			FileStream fileStream = FileManager.OpenFile(SavePath, FileMode.Open);
 			if (fileStream == null)
 			{
 				Helper.LogBuild("Unable to open settings file, does it have read&write permissions?");
+				try { RaftPort.PortLog.Warn("SETTINGS_LOAD_OPEN_NULL"); } catch { }
 			}
 			else
 			{
 				settings = null;
+				long fileLen = -1;
+				try { fileLen = fileStream.Length; } catch { }
+				try { RaftPort.PortLog.Stage("SETTINGS_LOAD_DESERIALIZE_BEGIN", "len=" + fileLen); } catch { }
 				try
 				{
 					settings = (RGD_Settings)binaryFormatter.Deserialize(fileStream);
+					try { RaftPort.PortLog.Stage("SETTINGS_LOAD_DESERIALIZE_END", "settingsNull=" + (settings == null)); } catch { }
 				}
 				catch (Exception message)
 				{
+					try { RaftPort.PortLog.Error("SETTINGS_LOAD_DESERIALIZE_EX " + message.GetType().Name + ": " + message.Message); } catch { }
 					Debug.Log(message);
 					fileStream.Close();
 				}
@@ -352,6 +377,7 @@ public class Settings : MenuBox, SceneEventInterface
 		{
 			settings = new RGD_Settings();
 		}
+		try { RaftPort.PortLog.Stage("SETTINGS_LOAD_END", "settingsNull=" + (settings == null)); } catch { }
 		return settings;
 	}
 }

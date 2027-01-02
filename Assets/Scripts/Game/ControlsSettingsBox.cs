@@ -138,6 +138,7 @@ public class ControlsSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
+		RaftPort.PortLog.Stage("CONTROLSET_LOAD_BEGIN");
 		base.Load(settings);
 		RGD_Settings_Controls controls = settings.controls;
 		mouseInvertYToggle.isOn = controls.invertMouseY;
@@ -152,6 +153,7 @@ public class ControlsSettingsBox : OptionsMenuBox
 		vibrationText.text = vibrationSlider.value.ToString("F1");
 		toggleRunToggle.isOn = controls.toggleRun;
 		toggleCrouch.isOn = controls.toggleCrouch;
+		RaftPort.PortLog.Stage("CONTROLSET_KEYBINDS_BEGIN", "count=" + (keybindInterfaces != null ? keybindInterfaces.Length : -1));
 		InitializeKeybindInterfaces();
 		MyInput.Keybinds.Clear();
 		for (int i = 0; i < keybindInterfaces.Length; i++)
@@ -177,6 +179,7 @@ public class ControlsSettingsBox : OptionsMenuBox
 			}
 			MyInput.Keybinds.Add(keybindInterface.Identifier, keybindInterface.Keybind);
 		}
+		RaftPort.PortLog.Stage("CONTROLSET_LOAD_END");
 	}
 
 	public void SetKeybindsToDefaultValue()

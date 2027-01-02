@@ -39,11 +39,13 @@ public class ConsoleGraphicsSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
+		RaftPort.PortLog.Stage("CONSOLEGFX_LOAD_BEGIN");
 		base.Load(settings);
 		brightnessSlider.value = settings.graphics.brightness;
 		ColorGradingModel.Settings settings2 = postEffects.colorGrading.settings;
 		settings2.basic.postExposure = settings.graphics.brightness;
 		postEffects.colorGrading.settings = settings2;
+		RaftPort.PortLog.Stage("CONSOLEGFX_LOAD_END");
 	}
 
 	public void OnQualityChange()

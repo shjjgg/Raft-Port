@@ -179,28 +179,38 @@ public class GraphicsSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
+		RaftPort.PortLog.Stage("GFX_LOAD_BEGIN", "type=" + GetType().Name);
 		base.Load(settings);
 		lastLoadedSetting = settings;
+		RaftPort.PortLog.Stage("GFX_LOAD_INIT_BEGIN", "resolutions=" + Screen.resolutions.Length);
 		Initialize();
+		RaftPort.PortLog.Stage("GFX_LOAD_INIT_END", "options=" + qualitySettingsDropdown.options.Count);
 		qualitySettingsDropdown.value = settings.graphics.overallQuality;
 		qualitySettingsDropdown.RefreshShownValue();
 		if (QualitySettings.GetQualityLevel() != settings.graphics.overallQuality)
 		{
+			RaftPort.PortLog.Stage("GFX_LOAD_QUALITY_BEGIN", "from=" + QualitySettings.GetQualityLevel() + " to=" + settings.graphics.overallQuality);
 			QualitySettings.SetQualityLevel(settings.graphics.overallQuality);
+			RaftPort.PortLog.Stage("GFX_LOAD_QUALITY_END", "now=" + QualitySettings.GetQualityLevel());
 		}
 		waterQualityDropdown.value = settings.graphics.waterQuality;
 		waterQualityDropdown.RefreshShownValue();
 		if (PlaywayWater != null && WaterQualitySettings.Instance.GetQualityLevel() != waterQualityDropdown.value)
 		{
+			RaftPort.PortLog.Stage("GFX_LOAD_WATER_BEGIN", "from=" + WaterQualitySettings.Instance.GetQualityLevel() + " to=" + waterQualityDropdown.value);
 			WaterQualitySettings.Instance.SetQualityLevel(waterQualityDropdown.value);
+			RaftPort.PortLog.Stage("GFX_LOAD_WATER_END", "now=" + WaterQualitySettings.Instance.GetQualityLevel());
 		}
 		if (Screen.resolutions.Length == 0)
 		{
 			Invoke("LoadResolutionAndFullscreenModeLate", 0.3f);
+			RaftPort.PortLog.Stage("GFX_LOAD_RES_LATE", "resolutions=0");
 		}
 		else
 		{
+			RaftPort.PortLog.Stage("GFX_LOAD_RES_BEGIN", "resolutions=" + Screen.resolutions.Length);
 			LoadResolutionAndFullscreenMode(settings);
+			RaftPort.PortLog.Stage("GFX_LOAD_RES_END", "resolutions=" + Screen.resolutions.Length);
 		}
 		if (QualitySettings.vSyncCount != settings.graphics.vsync)
 		{
@@ -230,11 +240,16 @@ public class GraphicsSettingsBox : OptionsMenuBox
 		shadowDistanceSlider.value = settings.graphics.shadowDistance;
 		fpsCapDropdown.value = settings.graphics.fpsIndex;
 		fpsCapDropdown.RefreshShownValue();
+		RaftPort.PortLog.Stage("GFX_LOAD_FPSCAP_BEGIN", "index=" + fpsCapDropdown.value);
 		OnFPSCapChange();
+		RaftPort.PortLog.Stage("GFX_LOAD_FPSCAP_END", "target=" + Application.targetFrameRate);
 		reflectionsDropdown.value = settings.graphics.reflectionDropDownValue;
 		reflectionsDropdown.RefreshShownValue();
+		RaftPort.PortLog.Stage("GFX_LOAD_REFLECTIONS_BEGIN", "index=" + reflectionsDropdown.value);
 		OnReflectionsChange();
+		RaftPort.PortLog.Stage("GFX_LOAD_REFLECTIONS_END");
 		FOVSlider.value = settings.graphics.FOVValue;
+		RaftPort.PortLog.Stage("GFX_LOAD_END");
 	}
 
 	public void OnQualityChange()

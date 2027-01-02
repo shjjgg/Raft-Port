@@ -112,6 +112,7 @@ public class GeneralSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
+		RaftPort.PortLog.Stage("GENERALSET_LOAD_BEGIN");
 		base.Load(settings);
 		RGD_Settings_General general = settings.general;
 		toggle_QuickBuild.isOn = (AllowQuickBuild = general.quickBuild);
@@ -123,6 +124,7 @@ public class GeneralSettingsBox : OptionsMenuBox
 		toggle_CursorInvert.isOn = (CursorInverted = general.cursorInvert);
 		toggle_AutoPlayNotes.isOn = (AutoPlayNotes = general.autoPlayNotes);
 		RefreshCursorInvert();
+		RaftPort.PortLog.Stage("GENERALSET_LOAD_END");
 	}
 
 	private void QuickBuildChanged()

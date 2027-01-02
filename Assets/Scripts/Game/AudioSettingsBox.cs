@@ -205,8 +205,11 @@ public class AudioSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
+		RaftPort.PortLog.Stage("AUDIOSET_LOAD_BEGIN");
 		base.Load(settings);
+		RaftPort.PortLog.Stage("AUDIOSET_INITDROPDOWN_BEGIN");
 		InitializeDropdowns();
+		RaftPort.PortLog.Stage("AUDIOSET_INITDROPDOWN_END");
 		MasterVolume = settings.audio.masterVolume * masterVolumeSlider.MaxValue;
 		MusicVolume = settings.audio.musicVolume * masterVolumeSlider.MaxValue;
 		AmbienceVolume = settings.audio.ambienceVolume * masterVolumeSlider.MaxValue;
@@ -226,6 +229,7 @@ public class AudioSettingsBox : OptionsMenuBox
 		}
 		IsMuted = settings.audio.isMuted;
 		VoicechatDisabled = settings.audio.voiceChatDisabled;
+		RaftPort.PortLog.Stage("AUDIOSET_LOAD_END");
 	}
 
 	private void LateLoad()
