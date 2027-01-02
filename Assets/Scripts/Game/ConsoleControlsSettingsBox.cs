@@ -82,7 +82,7 @@ public class ConsoleControlsSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
-		RaftPort.PortLog.Stage("CONSOLECTRL_LOAD_BEGIN");
+		RaftPort.PortLog.Stage("CONSOLECTRL_LOAD_BEGIN", "");
 		base.Load(settings);
 		cursorSlider.value = settings.controls.cursorSensitivity;
 		OnCursorSliderChange();
@@ -91,7 +91,7 @@ public class ConsoleControlsSettingsBox : OptionsMenuBox
 		lookInvertYToggle.isOn = settings.controls.invertStickY;
 		toggleRunToggle.isOn = settings.controls.toggleRun;
 		toggleCrouch.isOn = settings.controls.toggleCrouch;
-		RaftPort.PortLog.Stage("CONSOLECTRL_LOAD_END");
+		RaftPort.PortLog.Stage("CONSOLECTRL_LOAD_END", "");
 	}
 
 	public void OnSensitivitySliderChange()

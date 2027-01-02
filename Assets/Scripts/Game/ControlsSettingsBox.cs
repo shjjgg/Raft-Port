@@ -138,7 +138,7 @@ public class ControlsSettingsBox : OptionsMenuBox
 
 	public override void Load(RGD_Settings settings)
 	{
-		RaftPort.PortLog.Stage("CONTROLSET_LOAD_BEGIN");
+		RaftPort.PortLog.Stage("CONTROLSET_LOAD_BEGIN", "");
 		base.Load(settings);
 		RGD_Settings_Controls controls = settings.controls;
 		mouseInvertYToggle.isOn = controls.invertMouseY;
@@ -179,7 +179,7 @@ public class ControlsSettingsBox : OptionsMenuBox
 			}
 			MyInput.Keybinds.Add(keybindInterface.Identifier, keybindInterface.Keybind);
 		}
-		RaftPort.PortLog.Stage("CONTROLSET_LOAD_END");
+		RaftPort.PortLog.Stage("CONTROLSET_LOAD_END", "");
 	}
 
 	public void SetKeybindsToDefaultValue()

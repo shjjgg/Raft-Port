@@ -247,9 +247,9 @@ public class GraphicsSettingsBox : OptionsMenuBox
 		reflectionsDropdown.RefreshShownValue();
 		RaftPort.PortLog.Stage("GFX_LOAD_REFLECTIONS_BEGIN", "index=" + reflectionsDropdown.value);
 		OnReflectionsChange();
-		RaftPort.PortLog.Stage("GFX_LOAD_REFLECTIONS_END");
+		RaftPort.PortLog.Stage("GFX_LOAD_REFLECTIONS_END", "");
 		FOVSlider.value = settings.graphics.FOVValue;
-		RaftPort.PortLog.Stage("GFX_LOAD_END");
+		RaftPort.PortLog.Stage("GFX_LOAD_END", "");
 	}
 
 	public void OnQualityChange()
