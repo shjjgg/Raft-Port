@@ -23,6 +23,7 @@ namespace RaftPort
         static readonly object FileGate = new object();
         static int _installed;
         static string _path;
+        static string _backtracePath;
         static long _writtenBytes;
         static LoggerCallback _loggerCallback;
         static AborterCallback _aborterCallback;
@@ -57,6 +58,9 @@ namespace RaftPort
         [DllImport("log", CallingConvention = CallingConvention.Cdecl)]
         static extern void __android_log_default_aborter(IntPtr abortMessage);
 
+        [DllImport("raftabortdiag", CallingConvention = CallingConvention.Cdecl)]
+        static extern void raft_abort_capture_backtrace([MarshalAs(UnmanagedType.LPStr)] string path);
+
         public static string LogPath { get { return _path; } }
 
         public static void Install()
@@ -69,6 +73,7 @@ namespace RaftPort
                 string dir = Path.Combine(Application.persistentDataPath, "logs");
                 Directory.CreateDirectory(dir);
                 _path = Path.Combine(dir, "android-native.log");
+                _backtracePath = Path.Combine(dir, "abort-backtrace.log");
 
                 TryWrite("=== AndroidNativeLogHook install " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " ===");
 
@@ -118,11 +123,34 @@ namespace RaftPort
         [MonoPInvokeCallback(typeof(AborterCallback))]
         static void OnAborter(IntPtr abortMessage)
         {
+            string message = string.Empty;
             try
             {
-                TryWrite("ANDROID_ABORTER: " + ReadUtf8(abortMessage));
+                message = ReadUtf8(abortMessage);
+                TryWrite("ANDROID_ABORTER: " + message);
             }
             catch { }
+
+            try
+            {
+                if (!string.IsNullOrEmpty(_backtracePath))
+                {
+                    string managedStack;
+                    try { managedStack = Environment.StackTrace; }
+                    catch (Exception stackEx) { managedStack = "<stack unavailable: " + stackEx.GetType().Name + ">"; }
+
+                    File.AppendAllText(_backtracePath,
+                        DateTime.Now.ToString("HH:mm:ss.fff") + " ANDROID_ABORTER: " + message + "\n"
+                        + "=== MANAGED_STACK_BEGIN ===\n" + managedStack
+                        + "\n=== MANAGED_STACK_END ===\n",
+                        Encoding.UTF8);
+                    raft_abort_capture_backtrace(_backtracePath);
+                }
+            }
+            catch (Exception e)
+            {
+                TryWrite("BACKTRACE_CAPTURE_FAIL " + e.GetType().FullName + ": " + e.Message);
+            }
 
             // Continue with Android's normal abort path so tombstone generation remains unchanged.
             try { __android_log_default_aborter(abortMessage); } catch { }
