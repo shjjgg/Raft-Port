@@ -1,14 +1,51 @@
-updated_utc: 2027-01-02T04:18:47Z
-runner_host_utc_epoch: 1798863527
+updated_utc: 2027-01-02T04:19:49Z
+runner_host_utc_epoch: 1798863589
 container_id: 59a5c1ca82a9
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: 
+last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
 library_size: 1.8G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+    starting compilation...
+    finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/MicroSplat/Terrain_Base-455847255 in 0.00s
+    vulkan (total internal programs: 12, unique: 4)
+Invalid texture used for cursor - check importer settings or texture creation. Texture must be RGBA32, readable, have alphaIsTransparency enabled and have no mip chain.
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:37)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:465)
 UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:351)
 UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs:325)
 RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool,bool) (at Assets/Editor/RaftOfflineFullBuilder.cs:272)
@@ -16,56 +53,19 @@ RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu () (at Assets/E
 
 [/home/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline.bindings.cs line 465]
 
-Destroy may not be called from edit mode! Use DestroyImmediate instead.
-Destroying an object in edit mode destroys it permanently.
- #0 GetStacktrace(int)
- #1 DebugStringToFile(DebugStringToFileData const&)
- #2 Scripting::DestroyObjectFromScripting(PPtr<Object>, float, ScriptingExceptionPtr*)
- #3 Object_CUSTOM_Destroy(ScriptingBackendNativeObjectPtrOpaque*, float)
- #4  (Mono JIT Code) (wrapper managed-to-native) UnityEngine.Object:Destroy (UnityEngine.Object,single)
- #5 mono_get_runtime_build_info
- #6 mono_runtime_invoke
- #7 mono_runtime_invoke
- #8 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #9 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #10 ScriptingInvocation::InvokeChecked(ScriptingExceptionPtr*)
- #11 SerializableManagedRef::CallMethod(Object&, ScriptingMethodPtr)
- #12 MonoBehaviour::RemoveFromManager()
- #13 GameObject::ActivateAwakeRecursivelyInternal(DeactivateOperation, AwakeFromLoadQueue&)
- #14 GameObject::ActivateAwakeRecursively(DeactivateOperation)
- #15 GameObject::Deactivate(DeactivateOperation)
- #16 DestroyObjectHighLevel_Internal(Object*, bool)
- #17 DestroyObjectHighLevel(Object*, bool)
- #18 DestroyWorldObjects(dynamic_array<int, 0ul> const&)
- #19 DestroyWorld(bool, void (*)(UnityScene&), void (*)(UnityScene&))
- #20 EditorSceneManager::NewScene(NewSceneParameters const&)
- #21 BuildPlayerData(BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, BuildCompression const&, dynamic_array<core::basic_string<char, core::StringStorageDefault<char> >, 0ul> const&, AssetBundleBuildData*, std::vector<EditorSceneBackup, 
- #22 DoBuildPlayer_Build(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, BuildPlayerOptions, BuildTargetPlatformGroup, BuildTargetPlatform, dynamic_array<core::basic_string<char, core::S
- #23 DoBuildPlayer(BuildPlayerSetup const&, std::vector<EditorSceneBackup, stl_allocator<EditorSceneBackup, (MemLabelIdentifier)124, 16> >&, core::basic_string<char, core::StringStorageDefault<char> >, dynamic_array<core::basic_string<char, core::StringStorage
- #24 BuildPlayer(BuildPlayerSetup const&, BuildReporting::BuildReport&)
- #25 BuildPipeline_CUSTOM_BuildPlayerInternalNoCheck(ScriptingBackendNativeArrayPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, ScriptingBackendNativeStringPtrOpaque*, BuildTargetPlatformGroup, BuildTargetPlatform, int, BuildPlayerOptions, ScriptingBackend
- #26  (Mono JIT Code) (wrapper managed-to-native) UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
- #27  (Mono JIT Code) [BuildPipeline.bindings.cs:465] UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #28  (Mono JIT Code) [BuildPipeline.bindings.cs:351] UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
- #29  (Mono JIT Code) [BuildPipeline.bindings.cs:326] UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
- #30  (Mono JIT Code) [RaftOfflineFullBuilder.cs:272] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildCore (bool,bool)
- #31  (Mono JIT Code) [RaftOfflineFullBuilder.cs:52] RaftPort.EditorTools.RaftOfflineFullBuilder:BuildOfflineMainMenu ()
- #32 mono_get_runtime_build_info
- #33 mono_runtime_invoke
- #34 mono_runtime_invoke
- #35 scripting_method_invoke(ScriptingMethodPtr, ScriptingObjectPtr, ScriptingArguments&, ScriptingExceptionPtr*, bool)
- #36 ScriptingInvocation::Invoke(ScriptingExceptionPtr*, bool)
- #37 Application::ParseARGVCommands()
- #38 Application::FinishLoadingProject()
- #39 InitializeUnity(void*)
- #40 g_main_context_check
- #41 g_main_context_dispatch
- #42 g_io_channel_new_file
- #43 g_main_loop_run
- #44 gtk_main
- #45 main
- #46 __libc_init_first
- #47 __libc_start_main
- #48 _start
-
-Unloading 5021 Unused Serialized files (Serialized files now loaded: 0)
+DisplayProgressbar: Initializing
+Android PostProcess task "Initializing" took 1.6987 ms
+DisplayProgressbar: Check gradle project collisions
+Android PostProcess task "Check gradle project collisions" took 0.8586 ms
+DisplayProgressbar: Preparing banner
+Android PostProcess task "Preparing banner" took 1.7487 ms
+DisplayProgressbar: Incremental Player Build
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure Player
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s356ms
+[             ] Require frontend run.  Library/Bee/Player0857283b.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/AndroidPlayerBuildProgram.exe" "/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/Bee:/opt/unity/Editor/Data/Tools/BuildPipeline" "Library/Bee
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 0s794ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/Player0857283b.dag" --continue-on-failure --dagfilejson="Library/Bee/Player0857283b.dag.json" Player
+WorkingDir: /github/workspace
