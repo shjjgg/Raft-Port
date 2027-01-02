@@ -104,6 +104,8 @@ public static class MonoHostSelfTest
                 sb.AppendLine("BINARY_FORMAT_INNER=" + cur.GetType().FullName + ": " + cur.Message);
         }
 
+        sb.AppendLine(RaftSettingsFormatterProbe());
+
         try
         {
             Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
@@ -181,6 +183,136 @@ public static class MonoHostSelfTest
         public string Label;
         public int Count;
         public float[] Values;
+    }
+
+    static string RaftSettingsFormatterProbe()
+    {
+        StringBuilder p = new StringBuilder();
+        string file = null;
+
+        try
+        {
+            string managedDir = Environment.GetEnvironmentVariable("RAFT_MANAGED_DIR");
+            if (string.IsNullOrEmpty(managedDir)) managedDir = ".";
+            string dllPath = Path.Combine(managedDir, "Assembly-CSharp.dll");
+            p.AppendLine("RAFT_SETTINGS_DLL_EXISTS=" + File.Exists(dllPath));
+
+            Assembly raft = Assembly.LoadFrom(dllPath);
+            Type settingsType = raft.GetType("RGD_Settings", true);
+            object settings = Activator.CreateInstance(settingsType);
+
+            object graphics = FieldValue(settings, "graphics");
+            object audio = FieldValue(settings, "audio");
+            object general = FieldValue(settings, "general");
+
+            SetFieldValue(graphics, "fpsIndex", 3);
+            SetFieldValue(graphics, "brightness", 0.25f);
+            SetFieldValue(audio, "masterVolume", 0.75f);
+            SetFieldValue(general, "autoSave", false);
+
+            object expectedFps = FieldValue(graphics, "fpsIndex");
+            object expectedBrightness = FieldValue(graphics, "brightness");
+            object expectedShadow = FieldValue(graphics, "shadowType");
+            object expectedVolume = FieldValue(audio, "masterVolume");
+            object expectedAutoSave = FieldValue(general, "autoSave");
+
+            string home = Environment.GetEnvironmentVariable("HOME");
+            if (string.IsNullOrEmpty(home)) home = Path.GetTempPath();
+            file = Path.Combine(home, "raft-mono-settings-probe.rgd");
+
+            BinaryFormatter formatter = new BinaryFormatter();
+            FileStream writeStream = File.Create(file);
+            try
+            {
+                formatter.Serialize(writeStream, settings);
+            }
+            finally
+            {
+                writeStream.Close();
+            }
+
+            p.AppendLine("RAFT_SETTINGS_FILE_LEN=" + new FileInfo(file).Length);
+
+            object loaded;
+            FileStream readStream = File.OpenRead(file);
+            try
+            {
+                loaded = formatter.Deserialize(readStream);
+            }
+            finally
+            {
+                readStream.Close();
+            }
+
+            object loadedGraphics = FieldValue(loaded, "graphics");
+            object loadedAudio = FieldValue(loaded, "audio");
+            object loadedGeneral = FieldValue(loaded, "general");
+
+            object actualFps = FieldValue(loadedGraphics, "fpsIndex");
+            object actualBrightness = FieldValue(loadedGraphics, "brightness");
+            object actualShadow = FieldValue(loadedGraphics, "shadowType");
+            object actualVolume = FieldValue(loadedAudio, "masterVolume");
+            object actualAutoSave = FieldValue(loadedGeneral, "autoSave");
+
+            bool roundTripOk =
+                Equals(expectedFps, actualFps) &&
+                Equals(expectedBrightness, actualBrightness) &&
+                Equals(expectedShadow, actualShadow) &&
+                Equals(expectedVolume, actualVolume) &&
+                Equals(expectedAutoSave, actualAutoSave);
+
+            p.AppendLine("RAFT_SETTINGS_ROUNDTRIP=" + (roundTripOk ? "OK" : "MISMATCH"));
+            p.AppendLine("RAFT_SETTINGS_VALUES=fps=" + Convert.ToString(actualFps, System.Globalization.CultureInfo.InvariantCulture) +
+                " brightness=" + Convert.ToString(actualBrightness, System.Globalization.CultureInfo.InvariantCulture) +
+                " shadow=" + Convert.ToString(actualShadow, System.Globalization.CultureInfo.InvariantCulture) +
+                " volume=" + Convert.ToString(actualVolume, System.Globalization.CultureInfo.InvariantCulture) +
+                " autoSave=" + Convert.ToString(actualAutoSave, System.Globalization.CultureInfo.InvariantCulture));
+        }
+        catch (ReflectionTypeLoadException ex)
+        {
+            p.AppendLine("RAFT_SETTINGS_TYPELOAD_EX=" + ex.GetType().FullName + ": " + ex.Message);
+            if (ex.LoaderExceptions != null)
+            {
+                for (int i = 0; i < ex.LoaderExceptions.Length && i < 20; i++)
+                {
+                    Exception le = ex.LoaderExceptions[i];
+                    p.AppendLine("RAFT_SETTINGS_LOADER[" + i + "]=" + (le == null ? "null" : le.GetType().FullName + ": " + le.Message));
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            p.AppendLine("RAFT_SETTINGS_EX=" + ex.GetType().FullName + ": " + ex.Message);
+            for (Exception cur = ex.InnerException; cur != null; cur = cur.InnerException)
+                p.AppendLine("RAFT_SETTINGS_INNER=" + cur.GetType().FullName + ": " + cur.Message);
+        }
+        finally
+        {
+            if (file != null)
+            {
+                try { File.Delete(file); } catch { }
+            }
+        }
+
+        return p.ToString().TrimEnd();
+    }
+
+    static object FieldValue(object obj, string name)
+    {
+        if (obj == null) throw new ArgumentNullException(nameof(obj));
+        FieldInfo field = obj.GetType().GetField(name,
+            BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        if (field == null) throw new MissingFieldException(obj.GetType().FullName, name);
+        return field.GetValue(obj);
+    }
+
+    static void SetFieldValue(object obj, string name, object value)
+    {
+        if (obj == null) throw new ArgumentNullException(nameof(obj));
+        FieldInfo field = obj.GetType().GetField(name,
+            BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        if (field == null) throw new MissingFieldException(obj.GetType().FullName, name);
+        field.SetValue(obj, value);
     }
 
     static string NumberFormatterProbe()

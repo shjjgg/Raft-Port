@@ -6,7 +6,7 @@ on:
       mono_run_id:
         description: "Run ID containing unity-mono-android-aarch64 artifact"
         required: true
-        default: "53238071818"
+        default: "53259289838"
 
 permissions:
   contents: read
