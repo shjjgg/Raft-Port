@@ -251,7 +251,7 @@ jobs:
           strings /tmp/hybridclr_apkcheck/lib/arm64-v8a/libil2cpp.so | grep -m 10 -i 'HybridCLR' || echo 'NO_HYBRIDCLR_STRING_IN_LIBIL2CPP'
         fi
         if [ -f build/Android/RaftMainMenu.apk ]; then
-          sha256sum build/Android/RaftMainMenu.apk | tee build/Android/RaftMainMenu.apk.sha256
+          sha256sum build/Android/RaftMainMenu.apk
         fi
     - name: Upload HybridCLR spike artifacts
       if: always()
