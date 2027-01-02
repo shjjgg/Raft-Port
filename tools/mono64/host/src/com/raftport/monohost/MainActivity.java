@@ -1,9 +1,13 @@
 package com.raftport.monohost;
 
 import android.app.Activity;
+import android.content.ContentValues;
+import android.net.Uri;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.util.Log;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
@@ -16,6 +20,8 @@ import java.io.OutputStream;
 
 public class MainActivity extends Activity {
     private static final String TAG = "RaftMono64";
+    private static final String LOG_NAME = "mono_host.log";
+    private static final String DOWNLOAD_NAME = "RaftMono64Host.log";
 
     static {
         System.loadLibrary("raftmonohost");
@@ -65,14 +71,92 @@ public class MainActivity extends Activity {
             out.append("HOST_EXCEPTION: ").append(Log.getStackTraceString(t));
         }
 
-        final String text = out.toString();
-        Log.i(TAG, text);
-        tv.setText(text);
+        byte[] utf8;
         try {
-            FileOutputStream fo = new FileOutputStream(new File(getFilesDir(), "mono_host.log"));
-            fo.write(text.getBytes("UTF-8"));
-            fo.close();
-        } catch (Throwable ignored) {
+            utf8 = out.toString().getBytes("UTF-8");
+        } catch (Throwable t) {
+            utf8 = out.toString().getBytes();
+        }
+
+        StringBuilder locations = new StringBuilder();
+        writeInternalLog(utf8, locations);
+        writeExternalLog(utf8, locations);
+        writeDownloadLog(utf8, locations);
+
+        String finalText = out.toString() + "\n" + locations;
+        Log.i(TAG, finalText);
+        tv.setText(finalText);
+    }
+
+    private void writeInternalLog(byte[] data, StringBuilder locations) {
+        File file = new File(getFilesDir(), LOG_NAME);
+        try (FileOutputStream fo = new FileOutputStream(file)) {
+            fo.write(data);
+            fo.flush();
+            locations.append("LOG_INTERNAL=").append(file.getAbsolutePath()).append("\n");
+        } catch (Throwable t) {
+            locations.append("LOG_INTERNAL_FAIL=").append(t).append("\n");
+        }
+    }
+
+    private void writeExternalLog(byte[] data, StringBuilder locations) {
+        File dir = getExternalFilesDir(null);
+        if (dir == null) {
+            locations.append("LOG_EXTERNAL_UNAVAILABLE\n");
+            return;
+        }
+        try {
+            if (!dir.exists() && !dir.mkdirs()) {
+                locations.append("LOG_EXTERNAL_MKDIRS_FAIL=").append(dir.getAbsolutePath()).append("\n");
+                return;
+            }
+            File file = new File(dir, LOG_NAME);
+            try (FileOutputStream fo = new FileOutputStream(file)) {
+                fo.write(data);
+                fo.flush();
+            }
+            locations.append("LOG_EXTERNAL=").append(file.getAbsolutePath()).append("\n");
+        } catch (Throwable t) {
+            locations.append("LOG_EXTERNAL_FAIL=").append(t).append("\n");
+        }
+    }
+
+    private void writeDownloadLog(byte[] data, StringBuilder locations) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            locations.append("LOG_DOWNLOAD_SKIP=requires Android 10+\n");
+            return;
+        }
+
+        Uri uri = null;
+        try {
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Downloads.DISPLAY_NAME, DOWNLOAD_NAME);
+            values.put(MediaStore.Downloads.MIME_TYPE, "text/plain");
+            values.put(MediaStore.Downloads.RELATIVE_PATH, "Download/");
+            values.put(MediaStore.Downloads.IS_PENDING, 1);
+
+            uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            if (uri == null) {
+                locations.append("LOG_DOWNLOAD_INSERT_NULL\n");
+                return;
+            }
+
+            try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+                if (os == null) throw new IllegalStateException("openOutputStream returned null");
+                os.write(data);
+                os.flush();
+            }
+
+            ContentValues done = new ContentValues();
+            done.put(MediaStore.Downloads.IS_PENDING, 0);
+            getContentResolver().update(uri, done, null, null);
+            locations.append("LOG_DOWNLOAD=Download/").append(DOWNLOAD_NAME)
+                     .append(" uri=").append(uri).append("\n");
+        } catch (Throwable t) {
+            locations.append("LOG_DOWNLOAD_FAIL=").append(t).append("\n");
+            if (uri != null) {
+                try { getContentResolver().delete(uri, null, null); } catch (Throwable ignored) { }
+            }
         }
     }
 }
