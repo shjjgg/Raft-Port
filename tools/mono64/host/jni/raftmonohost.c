@@ -1,4 +1,6 @@
 #include <jni.h>
+#include <dlfcn.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -31,9 +33,13 @@ struct raft_mono_ee_features {
 };
 extern struct raft_mono_ee_features mono_ee_features;
 
-typedef void (*raft_mono_log_func)(const char *log_domain, int log_level,
-                                   const char *message, void *user_data);
-extern void monoeg_log_set_default_handler(raft_mono_log_func log_func, void *user_data);
+typedef int raft_mono_bool;
+typedef void (*raft_mono_print_func)(const char *string, raft_mono_bool is_stdout);
+typedef void (*raft_mono_log_func)(const char *log_domain, const char *log_level,
+                                   const char *message, raft_mono_bool fatal, void *user_data);
+extern void mono_trace_set_log_handler(raft_mono_log_func callback, void *user_data);
+extern void mono_trace_set_print_handler(raft_mono_print_func callback);
+extern void mono_trace_set_printerr_handler(raft_mono_print_func callback);
 extern MonoAssembly *mono_domain_assembly_open(MonoDomain *domain, const char *name);
 extern MonoImage *mono_assembly_get_image(MonoAssembly *assembly);
 extern const char *mono_image_get_name(MonoImage *image);
@@ -54,13 +60,48 @@ static void log_line(const char *fmt, ...) {
     raft_logf("%s", line);
 }
 
-static void raft_mono_log_handler(const char *log_domain, int log_level,
-                                  const char *message, void *user_data) {
-    (void)user_data;
-    raft_logf("MONO_GLOG domain=%s level=0x%x message=%s",
-              log_domain ? log_domain : "(null)",
-              (unsigned)log_level,
+static volatile sig_atomic_t g_mono_fatal_aborting = 0;
+
+static void raft_mono_print_handler(const char *message, raft_mono_bool is_stdout) {
+    raft_logf("MONO_PRINT_%s %s", is_stdout ? "OUT" : "ERR",
               message ? message : "(null)");
+}
+
+static void raft_mono_log_handler(const char *log_domain, const char *log_level,
+                                  const char *message, raft_mono_bool fatal,
+                                  void *user_data) {
+    (void)user_data;
+    raft_logf("MONO_LOG domain=%s level=%s fatal=%d message=%s",
+              log_domain ? log_domain : "(null)",
+              log_level ? log_level : "(null)",
+              fatal ? 1 : 0,
+              message ? message : "(null)");
+
+    /* The Mono log-handler contract requires fatal callbacks to terminate. */
+    if (fatal && !g_mono_fatal_aborting) {
+        g_mono_fatal_aborting = 1;
+        raft_log_dump_stdio_tail();
+        fsync(STDOUT_FILENO);
+        fsync(STDERR_FILENO);
+        signal(SIGABRT, SIG_DFL);
+        abort();
+    }
+}
+
+static void install_mono_diagnostic_handlers(const char *where) {
+    mono_trace_set_log_handler(raft_mono_log_handler, NULL);
+    mono_trace_set_print_handler(raft_mono_print_handler);
+    mono_trace_set_printerr_handler(raft_mono_print_handler);
+
+    Dl_info info;
+    memset(&info, 0, sizeof(info));
+    if (dladdr((const void *)mono_jit_init_version, &info) != 0) {
+        raft_logf("MONO_MODULE at=%s base=%p path=%s", where,
+                  info.dli_fbase, info.dli_fname ? info.dli_fname : "(unknown)");
+    } else {
+        raft_logf("MONO_MODULE dladdr failed at=%s", where);
+    }
+    raft_logf("MONO_TRACE_HANDLERS_INSTALLED at=%s", where);
 }
 
 static void describe_exception(const char *where, MonoObject *exc) {
@@ -91,9 +132,6 @@ Java_com_raftport_monohost_MainActivity_nativeInitLog(
     if (stdio_path) raft_log_redirect_stdio(stdio_path);
     raft_logf("NATIVE_LOG_INIT_FROM_JAVA");
 
-    monoeg_log_set_default_handler(raft_mono_log_handler, NULL);
-    raft_logf("MONO_GLOG_HANDLER_INSTALLED");
-
     if (internal_path) (*env)->ReleaseStringUTFChars(env, internal_path_j, internal_path);
     if (external_path) (*env)->ReleaseStringUTFChars(env, external_path_j, external_path);
     if (stdio_path) (*env)->ReleaseStringUTFChars(env, stdio_path_j, stdio_path);
@@ -119,7 +157,6 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     raft_log_install_crash_handler();
     setenv("MONO_PATH", managed_dir, 1);
     setenv("RAFT_MANAGED_DIR", managed_dir, 1);
-    setenv("RAFT_MONO_USE_INTERPRETER", "1", 1);
     setenv("TMPDIR", tmp_dir, 1);
     setenv("HOME", files_dir, 1);
 
@@ -127,13 +164,23 @@ Java_com_raftport_monohost_MainActivity_runSelfTest(JNIEnv *env, jobject thiz, j
     mono_config_parse(NULL);
     log_line("mono_config_parse done");
 
-    if (getenv("RAFT_MONO_USE_INTERPRETER") != NULL) {
+    install_mono_diagnostic_handlers("after mono_config_parse");
+
+    /*
+     * The interpreter is an explicit experiment now. Forcing it before
+     * mini_init() aborts on this cross-built runtime and is not required for
+     * the JIT/reflection diagnostic path.
+     */
+    const char *enable_interp = getenv("RAFT_MONO_ENABLE_INTERP");
+    if (enable_interp != NULL && enable_interp[0] == '1') {
         log_line("BEFORE direct interpreter state set");
         mono_use_interpreter = 1;
         mono_ee_features.use_aot_trampolines = 1;
         mono_ee_features.force_use_interpreter = 1;
         log_line("interpreter state set mono_use_interpreter=%d force=%d",
                  mono_use_interpreter, mono_ee_features.force_use_interpreter);
+    } else {
+        log_line("interpreter state untouched; using default JIT mode");
     }
 
     log_line("BEFORE mono_jit_init_version");

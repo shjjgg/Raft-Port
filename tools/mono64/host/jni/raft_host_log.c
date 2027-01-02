@@ -10,8 +10,9 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
-#include <unwind.h>
 #include <signal.h>
+#include <ucontext.h>
+#include <sys/stat.h>
 #include <sys/types.h>
 
 #define RAFT_LOG_TAG "RaftMono64Host"
@@ -22,6 +23,7 @@ static char g_ring[RAFT_LOG_RING_SIZE];
 static size_t g_ring_len = 0;
 static int g_internal_fd = -1;
 static int g_external_fd = -1;
+static char g_stdio_path[1024];
 static volatile sig_atomic_t g_crash_handler_installed = 0;
 
 static void write_all_fd(int fd, const char *data, size_t length) {
@@ -152,8 +154,17 @@ void raft_log_init(const char *internal_path, const char *external_path) {
     raft_log_install_crash_handler();
 }
 
+void raft_log_set_stdio_path(const char *stdio_path) {
+    g_stdio_path[0] = 0;
+    if (stdio_path != NULL) {
+        strncpy(g_stdio_path, stdio_path, sizeof(g_stdio_path) - 1);
+        g_stdio_path[sizeof(g_stdio_path) - 1] = 0;
+    }
+}
+
 void raft_log_redirect_stdio(const char *stdio_path) {
     if (stdio_path == NULL) return;
+    raft_log_set_stdio_path(stdio_path);
     int fd = open(stdio_path, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0600);
     if (fd < 0) {
         raft_logf("STDIO_REDIRECT_OPEN_FAIL path=%s", stdio_path);
@@ -199,22 +210,99 @@ static void crash_write_hex(int fd, uintptr_t value) {
     write_all_fd(fd, buf, (size_t)pos);
 }
 
-struct crash_unwind_state {
-    int fd;
-    int count;
-};
+static void crash_dump_stdio(int out_fd) {
+    if (out_fd < 0 || g_stdio_path[0] == 0) return;
 
-static _Unwind_Reason_Code crash_unwind_callback(struct _Unwind_Context *ctx, void *arg) {
-    struct crash_unwind_state *st = (struct crash_unwind_state *)arg;
-    if (st == NULL || st->count >= 48) return _URC_END_OF_STACK;
+    int in_fd = open(g_stdio_path, O_RDONLY | O_CLOEXEC);
+    if (in_fd < 0) {
+        crash_write(out_fd, "CRASH_STDIO_OPEN_FAIL\n");
+        return;
+    }
 
-    uintptr_t pc = (uintptr_t)_Unwind_GetIP(ctx);
-    if (pc == 0) return _URC_NO_REASON;
+    struct stat st;
+    off_t start = 0;
+    if (fstat(in_fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_size > 65536) {
+        start = st.st_size - 65536;
+        if (lseek(in_fd, start, SEEK_SET) < 0) start = 0;
+    }
 
-    crash_write(st->fd, "CRASH_PC ");
-    crash_write_hex(st->fd, pc);
-    st->count++;
-    return _URC_NO_REASON;
+    crash_write(out_fd, "===== CRASH_STDIO_TAIL_BEGIN =====\n");
+    char buf[4096];
+    for (;;) {
+        ssize_t n = read(in_fd, buf, sizeof(buf));
+        if (n > 0) {
+            write_all_fd(out_fd, buf, (size_t)n);
+        } else if (n < 0 && errno == EINTR) {
+            continue;
+        } else {
+            break;
+        }
+    }
+    crash_write(out_fd, "\n===== CRASH_STDIO_TAIL_END =====\n");
+    close(in_fd);
+}
+
+void raft_log_dump_stdio_tail(void) {
+    crash_dump_stdio(g_internal_fd);
+    crash_dump_stdio(g_external_fd);
+    fsync_best_effort(g_internal_fd);
+    fsync_best_effort(g_external_fd);
+}
+
+static int valid_frame_ptr(uintptr_t fp) {
+    return fp >= 0x10000 && (fp & 0xfu) == 0;
+}
+
+static void crash_dump_context(int out_fd, int sig, void *context) {
+    uintptr_t pc = 0;
+    uintptr_t lr = 0;
+    uintptr_t fp = 0;
+
+#if defined(__aarch64__)
+    if (context != NULL) {
+        const ucontext_t *uc = (const ucontext_t *)context;
+        pc = (uintptr_t)uc->uc_mcontext.pc;
+        lr = (uintptr_t)uc->uc_mcontext.regs[30];
+        fp = (uintptr_t)uc->uc_mcontext.regs[29];
+    }
+#else
+    (void)context;
+#endif
+
+    crash_write(out_fd, "CRASH_REG pc=");
+    crash_write_hex(out_fd, pc);
+    crash_write(out_fd, "CRASH_REG lr=");
+    crash_write_hex(out_fd, lr);
+    crash_write(out_fd, "CRASH_REG fp=");
+    crash_write_hex(out_fd, fp);
+
+    /*
+     * _Unwind_Backtrace() can allocate or take runtime locks after a crash
+     * inside Mono. For SIGABRT the AArch64 frame chain is normally intact and
+     * direct frame records are enough to symbolize with the unstripped .so.
+     */
+    if (sig != SIGABRT || !valid_frame_ptr(fp)) return;
+
+    crash_write(out_fd, "CRASH_FRAME_CHAIN_BEGIN\n");
+    uintptr_t prev = 0;
+    for (int i = 0; i < 48 && valid_frame_ptr(fp) && fp != prev; ++i) {
+        uintptr_t next_fp = 0;
+        uintptr_t ret_addr = 0;
+        memcpy(&next_fp, (const void *)fp, sizeof(next_fp));
+        memcpy(&ret_addr, (const void *)(fp + sizeof(uintptr_t)), sizeof(ret_addr));
+
+        char label[40];
+        int n = snprintf(label, sizeof(label), "FRAME[%d] fp=", i);
+        if (n > 0) write_all_fd(out_fd, label, (size_t)n);
+        crash_write_hex(out_fd, fp);
+        crash_write(out_fd, " ret=");
+        crash_write_hex(out_fd, ret_addr);
+
+        if (!valid_frame_ptr(next_fp) || next_fp <= fp) break;
+        prev = fp;
+        fp = next_fp;
+    }
+    crash_write(out_fd, "CRASH_FRAME_CHAIN_END\n");
 }
 
 static struct sigaction g_old_segv;
@@ -224,13 +312,11 @@ static struct sigaction g_old_ill;
 static struct sigaction g_old_fpe;
 
 static void crash_handler(int sig, siginfo_t *info, void *context) {
-    (void)context;
-
     static const char banner[] = "\n=== NATIVE_CRASH_BEGIN ===\n";
     write_all_fd(g_internal_fd, banner, sizeof(banner) - 1);
     write_all_fd(g_external_fd, banner, sizeof(banner) - 1);
 
-    char msg[160];
+    char msg[192];
     int n = snprintf(msg, sizeof(msg),
                      "NATIVE_CRASH signal=%d code=%d fault_addr=%p\n",
                      sig, info ? info->si_code : 0,
@@ -240,14 +326,10 @@ static void crash_handler(int sig, siginfo_t *info, void *context) {
         write_all_fd(g_external_fd, msg, (size_t)n);
     }
 
-    fsync_best_effort(g_internal_fd);
-    fsync_best_effort(g_external_fd);
-
-    struct crash_unwind_state st = { g_internal_fd, 0 };
-    crash_write(g_internal_fd, "CRASH_BACKTRACE_BEGIN\n");
-    fsync_best_effort(g_internal_fd);
-    _Unwind_Backtrace(crash_unwind_callback, &st);
-    crash_write(g_internal_fd, "CRASH_BACKTRACE_END\n");
+    crash_dump_context(g_internal_fd, sig, context);
+    crash_dump_context(g_external_fd, sig, context);
+    crash_dump_stdio(g_internal_fd);
+    crash_dump_stdio(g_external_fd);
 
     fsync_best_effort(g_internal_fd);
     fsync_best_effort(g_external_fd);

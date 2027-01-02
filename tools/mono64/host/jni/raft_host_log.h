@@ -16,6 +16,8 @@ extern "C" {
  */
 void raft_log_init(const char *internal_path, const char *external_path);
 void raft_log_redirect_stdio(const char *stdio_path);
+void raft_log_set_stdio_path(const char *stdio_path);
+void raft_log_dump_stdio_tail(void);
 void raft_log_install_crash_handler(void);
 void raft_logf(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 void raft_log_write(const char *data, size_t length);
