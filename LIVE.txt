@@ -1,71 +1,71 @@
-updated_utc: 2027-01-02T05:49:55Z
-runner_host_utc_epoch: 1798868995
+updated_utc: 2027-01-02T05:50:58Z
+runner_host_utc_epoch: 1798869058
 container_id: 19a25279fdf4
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
-last_compiling_shader: Compiling shader "Hidden/MicroSplat/Terrain_Base-455847255" pass "" (vp)
+last_compiling_shader: 
 library_size: 12G
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[4155/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core_CodeGen.c
-[4156/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.Purchasing.cpp
-[4157/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Core__4.cpp
-[4158/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__45.cpp
-[4159/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine_CodeGen.c
-[4160/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__6.cpp
-[4161/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__65.cpp
-[4162/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.InputSystem__7.cpp
-[4163/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__26.cpp
-[4164/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.InputSystem.cpp
-[4165/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Recorder.Base_CodeGen.c
-[4166/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Mathematics__9.cpp
-[4167/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCCalculateFieldValues1.cpp
-[4168/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCCalculateFieldValues2.cpp
-[4169/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCCalculateFieldValues5.cpp
-[4170/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCCalculateFieldValues4.cpp
-[4171/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCCalculateFieldValues3.cpp
-[4172/4660  3s] C_Android_arm64 Library/Bee/artifacts/Android/d8kzr/ce5932tbo95z.o
-[4173/4660  0s] CopyFiles /github/workspace/Library/Bee/artifacts/Android/il2cppOutput/build/arm64-v8a/Data/Resources/Newtonsoft.Json.dll-resources.dat
-[4174/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__24.cpp
-[4175/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppCCalculateFieldValues.cpp
-[4176/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System__1.cpp
-[4177/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/mscorlib__9.cpp
-[4178/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__37.cpp
-[4179/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__12.cpp
-[4180/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__29.cpp
-[4181/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.TLSModule.cpp
-[4182/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppGenericAdjustorThunkTable.c
-[4183/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__17.cpp
-[4184/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__11.cpp
-[4185/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Il2CppReversePInvokeWrapperTable.cpp
-[4186/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System__11.cpp
-[4187/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/GenericMethods__16.cpp
-[4188/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__7.cpp
-[4189/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/JBooth.MicroSplat.Core_CodeGen.c
-[4190/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__88.cpp
-[4191/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.VFXModule_CodeGen.c
-[4192/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Newtonsoft.Json__7.cpp
-[4193/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__79.cpp
-[4194/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__44.cpp
-[4195/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Xml__13.cpp
-[4196/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System__5.cpp
-[4197/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__28.cpp
-[4198/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__21.cpp
-[4199/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__80.cpp
-[4200/4660  0s] CopyFiles /github/workspace/Library/Bee/artifacts/Android/il2cppOutput/build/arm64-v8a/Data/Resources/mscorlib.dll-resources.dat
-[4201/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__29.cpp
-[4202/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.AnimationModule_CodeGen.c
-[4203/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/UnityEngine.AnimationModule.cpp
-[4204/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/System.Data.cpp
-[4205/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Generics__48.cpp
-[4206/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Internal_CodeGen.c
-[4207/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Unity.Services.Core.Internal.cpp
-[4208/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__39.cpp
-[4209/4660  0s] CopyFiles /github/workspace/Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/il2cppOutput/Assembly-CSharp__31.cpp
-[4210/4660  0s] CopyFiles /github/wo
-DisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
-Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 5.275 ms
-Android PostProcess task "Performance Reporting Symbol Upload" took 0.8754 ms
-DisplayProgressbar: Building Gradle project
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Delight.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Charlutt.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Aliosha.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_Expiration_8min.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_Cooldown_10min.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Semih.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Petter.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Liam.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Joe.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Ilayda.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Gum.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Ellen.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Daniel.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Bear.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Astro.asset
+ 0.1 kb	 0.0% Assets/Resources/steamusers/SteamUser_Andre.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Timur.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Larry.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Johan.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Citra.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/playablecharacters_voiceactors/VoiceActor_Suit.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/playablecharacters_voiceactors/VoiceActor_Mechanic.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/playablecharacters_voiceactors/VoiceActor_Biker.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Ruben.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Johan.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Henry.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Hanne.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Detto.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Bruno.asset
+ 0.1 kb	 0.0% Assets/Resources/so_addressableconnections/AddressableConnectionData.asset
+ 0.1 kb	 0.0% Assets/Resources/sirenix/GlobalSerializationConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Petter.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Liam.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Joe.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Ilayda.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Gum.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Bear.asset
+ 0.1 kb	 0.0% Assets/Resources/previous_remoted_steamusers/SteamUser_Astro.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_7.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_6.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_5.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_4.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_3.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_2.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_1.asset
+ 0.1 kb	 0.0% Assets/Resources/patterns/Pattern_0.asset
+ 0.1 kb	 0.0% Assets/Resources/SO_EditorSceneSwitcherInfo.asset
+ 0.1 kb	 0.0% Assets/MonoBehaviour/Restriction_RaftInChunkpoint.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ulla.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Owl.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Noah.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Max.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Isac.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/utopia_voiceactors/VoiceActor_Ika.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/so_voiceactors/importantcharacters_voiceactors/VoiceActor_Olof.asset
+ 0.1 kb	 0.0% Assets/Resources/so_dialogue/dialoguesettings/AI_DialogueSetting1.asset
+ 0.1 kb	 0.0% Assets/Resources/BillingMode.json
+ 0.0 kb	 0.0% Assets/_Scenes/Semih/Latest/MainMenuScene/Settings.lighting.lighting
+ 0.0 kb	 0.0% Assets/Resources/Data.asset
+-------------------------------------------------------------------------------
