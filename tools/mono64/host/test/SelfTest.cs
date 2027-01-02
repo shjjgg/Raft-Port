@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 
 public static class MonoHostSelfTest
@@ -43,6 +44,7 @@ public static class MonoHostSelfTest
             sb.AppendLine("PARSE_BITS=" + FloatBitsHex(float.Parse("7.5", System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture)));
             decimal dec = (decimal)7.5f;
             sb.AppendLine("DECIMAL_TOSTRING=" + Safe(() => dec.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            sb.AppendLine(NumberFormatterProbe());
         }
         catch (Exception ex)
         {
@@ -118,6 +120,117 @@ public static class MonoHostSelfTest
 
         sb.AppendLine("SELFTEST_MANAGED_DONE");
         return sb.ToString();
+    }
+
+    static string NumberFormatterProbe()
+    {
+        StringBuilder p = new StringBuilder();
+        try
+        {
+            Type nfType = Type.GetType("System.NumberFormatter,mscorlib");
+            if (nfType == null) return "NF_TYPE=NULL";
+
+            const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+            p.AppendLine("NF_TYPE=" + nfType.FullName);
+
+            string[] pointerFields =
+            {
+                "MantissaBitsTable", "TensExponentTable", "DigitLowerTable",
+                "DigitUpperTable", "TenPowersList", "DecHexDigits"
+            };
+            IntPtr mantissa = IntPtr.Zero;
+            IntPtr tens = IntPtr.Zero;
+            foreach (string name in pointerFields)
+            {
+                FieldInfo fi = nfType.GetField(name, all);
+                object boxed = fi == null ? null : fi.GetValue(null);
+                IntPtr ptr = PointerToIntPtr(boxed);
+                p.AppendLine("NF_PTR " + name + "=" + ptr.ToString("X16"));
+                if (name == "MantissaBitsTable") mantissa = ptr;
+                if (name == "TensExponentTable") tens = ptr;
+            }
+
+            double value = 7.5;
+            long bits = BitConverter.DoubleToInt64Bits(value);
+            int exponent = (int)(bits >> 52) & 0x7ff;
+            p.AppendLine("NF_INPUT_BITS=" + bits.ToString("X16") + " E=" + exponent);
+            if (mantissa != IntPtr.Zero)
+                p.AppendLine("NF_TABLE_MANTISSA_E=" + Marshal.ReadInt64(mantissa, exponent * 8).ToString("X16"));
+            if (tens != IntPtr.Zero)
+                p.AppendLine("NF_TABLE_TENS_E=" + Marshal.ReadInt32(tens, exponent * 4));
+
+            object instance = Activator.CreateInstance(
+                nfType,
+                BindingFlags.NonPublic | BindingFlags.Instance,
+                null,
+                new object[] { System.Threading.Thread.CurrentThread },
+                System.Globalization.CultureInfo.InvariantCulture);
+
+            MethodInfo init = null;
+            foreach (MethodInfo m in nfType.GetMethods(all))
+            {
+                ParameterInfo[] ps = m.GetParameters();
+                if (m.Name == "Init" && ps.Length == 3 &&
+                    ps[0].ParameterType == typeof(string) &&
+                    ps[1].ParameterType == typeof(double) &&
+                    ps[2].ParameterType == typeof(int))
+                {
+                    init = m;
+                    break;
+                }
+            }
+            if (init == null) return p.AppendLine("NF_INIT=NOT_FOUND").ToString();
+
+            init.Invoke(instance, new object[] { "F2", value, 15 });
+            foreach (string name in new[] { "_digitsLen", "_offset", "_decPointPos", "_val1", "_val2", "_val3", "_val4", "_positive", "_specifier", "_precision" })
+            {
+                FieldInfo fi = nfType.GetField(name, all);
+                object v = fi == null ? "<missing>" : fi.GetValue(instance);
+                p.AppendLine("NF_STATE " + name + "=" + (v == null ? "null" : v.ToString()));
+            }
+
+            MethodInfo format = null;
+            foreach (MethodInfo m in nfType.GetMethods(all))
+            {
+                ParameterInfo[] ps = m.GetParameters();
+                if (m.Name == "NumberToString" && ps.Length == 2 &&
+                    ps[0].ParameterType == typeof(string) &&
+                    typeof(System.Globalization.NumberFormatInfo).IsAssignableFrom(ps[1].ParameterType))
+                {
+                    format = m;
+                    break;
+                }
+            }
+            if (format != null)
+            {
+                object output = format.Invoke(instance, new object[] { "F2", System.Globalization.NumberFormatInfo.InvariantInfo });
+                p.AppendLine("NF_DIRECT_OUTPUT=" + output);
+            }
+            else
+            {
+                p.AppendLine("NF_FORMAT_METHOD=NOT_FOUND");
+            }
+        }
+        catch (Exception ex)
+        {
+            p.AppendLine("NF_PROBE_EX=" + ex.GetType().FullName + ": " + ex.Message);
+            for (Exception cur = ex.InnerException; cur != null; cur = cur.InnerException)
+                p.AppendLine("NF_INNER=" + cur.GetType().FullName + ": " + cur.Message);
+        }
+        return p.ToString().TrimEnd();
+    }
+
+    static IntPtr PointerToIntPtr(object boxed)
+    {
+        if (boxed == null) return IntPtr.Zero;
+        if (boxed is IntPtr p) return p;
+        FieldInfo fi = boxed.GetType().GetField("_ptr", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
+        if (fi != null)
+        {
+            object v = fi.GetValue(boxed);
+            if (v is IntPtr ip) return ip;
+        }
+        return IntPtr.Zero;
     }
 
     static string FloatBitsHex(float value)
