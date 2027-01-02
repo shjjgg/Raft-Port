@@ -1,71 +1,12 @@
-updated_utc: 2027-01-02T02:45:41Z
-runner_host_utc_epoch: 1798857941
-container_id: 1730d609cb90
+updated_utc: 2027-01-02T03:16:13Z
+runner_host_utc_epoch: 1798859773
+container_id: 
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
 last_compiling_shader: 
-library_size: 9.3G
+library_size: 326M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-[Performance] Application.Shutdown.CleanupCacheServer                                                                    :        1 samples, Peak.   351 ns (1.0x), Avg.   351 ns, Total. 351.0 ns (0.0%)
-[Performance] Application.Shutdown.Virtualization_Shutdown                                                               :        1 samples, Peak.   550 ns (1.0x), Avg.   550 ns, Total. 550.0 ns (0.0%)
-[Performance] Application.Shutdown.DevConnections                                                                        :        1 samples, Peak.   291 us (1.0x), Avg.   291 us, Total. 291.0 us (0.0%)
-Exiting batchmode successfully now!
-Build succeeded
 
-###########################
-#       Build output      #
-###########################
-
-total 598M
-drwxr-xr-x 2 root root 4.0K Jan  2 02:44 .
-drwxr-xr-x 3 root root 4.0K Jan  2 02:19 ..
--rw-r--r-- 1 root root 598M Jan  2 02:44 RaftMainMenu.apk
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "enableEntitlementLicensing": true,
-    "disableUserLogin": false,
-    "disableCollabWindow": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": ""
-
-Unity Editor version:    2021.3.45f2 (88f88f591b2e)
-Branch:                  2021.3/respin/2021.3.45f2-0da89fac8e
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-User 2167720021@qq.com logged in successfully
-[Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
-[Licensing::Module] Successfully launched the LicensingClient (PId: 7308)
-[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2027-01-02T02:45:37.366959Z"
-[SignatureVerifier] Application signature verification not supported on this platform.
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.15.4+eee609c
-  Session Id:              518a6e710af14ca6966a191f74a6d2ac
-  Correlation Id:          243088f14a4738afb9eaa262fcf61acf
-  External correlation Id: 8570424100929342625
-  Machine Id:              OfqmwpQYnIvX5pDSpgesxVEh92Q=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.47s, validation: 0.06s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2027-01-02T02:45:37.429227Z"
-[Licensing::Module] Connected to LicensingClient (PId: 7308, launch time: 0.00, total connection time: 0.54s)
-Entitlement-based licensing initiated
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token 6udODW-JSO...
-[Licensing::Client] Successfully processed license management request
-[Licensing::Module] Successfully returned the entitlement license
-[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
