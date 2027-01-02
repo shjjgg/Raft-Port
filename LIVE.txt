@@ -1,6 +1,6 @@
-updated_utc: 2027-01-02T02:18:33Z
-runner_host_utc_epoch: 1798856313
-container_id: 
+updated_utc: 2027-01-02T02:19:35Z
+runner_host_utc_epoch: 1798856375
+container_id: 1730d609cb90
 ReadObjectThreaded_warnings_total: 0 (livelock_streak=0)
 shader_errors_total: 0
 oom_killed_total: 0
@@ -9,4 +9,63 @@ library_size: 184M
 ===== unity Editor.log tail =====
 
 ===== docker logs tail =====
-
+Start importing Assets/Scripts/Game/RendererMaterialConnection.cs using Guid(1fb9fac95d178ccbaa6046265a86b318) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '965dd2f96463ff1276ba39c032d2120a') in 0.001447 seconds 
+Start importing Assets/Scripts/Game/Knife/DeferredDecals/Spawn/IOnePrefabPool.cs using Guid(1f1b8dd9380e500dbaf565b44f73fb3b) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '299c8504c62a7cd9e118cba0fec60d78') in 0.002792 seconds 
+Start importing Assets/Scripts/Game/PartyCSharpSDK/Interop/PARTY_VOICE_CHAT_TRANSCRIPTION_RECEIVED_STATE_CHANGE.cs using Guid(2f5621ecfc9e0bb3da5561ba158733f5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd889ed7c4427d39840edca17ec40d978') 
+Start importing Assets/Scripts/Game/UltimateWater/WaterVolumetricLightingQuality.cs using Guid(2fd6a020ec856b5f895bb3703d5cb399) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '261483fbf823d1d375b4298a37e8baf7') in 0.002535 seconds 
+Start importing Assets/Scripts/Game/Message_HarvestPlant.cs using Guid(2fcb7874aa53ebe26ac7e5210ee2f8f5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a40e87147a41c0f372cccb444915fcf3') in 0.001956 seconds 
+Start importing Assets/Scripts/Game/Object_Chicken.cs using Guid(3f818aec571d463ddb366cdd24854c34) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'b8046356b11419dddf9b5f5009707a52') in 0.001463 seconds 
+Start importing Assets/Scripts/Game/WellBeing.cs using Guid(3fb404699e4ca4305b5a1ee7ef7e1518) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '8cfd22f86852b7b64e91f14a7c0cf9aa') in 0.001915 seconds 
+Start importing Assets/Scripts/Game/NourishmentVariables.cs using Guid(3f45b1172519b51c0a40d866b746fb56) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd739b6a32dcda76f49cefa3617353bd0') in 0.001882 seconds 
+Start importing Assets/Scripts/Game/Message_RareMaterial.cs using Guid(3f5ea5bd152dfd6eba093216fee17332) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'adff6ac1b5b6a00d1ec96aeba919863b') in 0.002761 seconds 
+Start importing Assets/Scripts/Game/WorldIndex.cs using Guid(4fb3ad51a28d2e04e871b533cc86b3d3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1fe9c299af7756c3d9063c443bba9a41') in 0.002285 seconds 
+Start importing Assets/Scripts/Game/ComponentManager.cs using Guid(4ff5ff938efc4c0f1afae8d0b9fed5be) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e37f5a1ff66c54d80a321f088454dcfc') in 0.002294 seconds 
+Start importing Assets/Scripts/Game/PartyXBLCSharpSDK/PARTY_XBL_REQUIRED_CHAT_PERMISSION_INFO_CHANGED_STATE_CHANGE.cs using Guid(4f3f7cf665178f088a29240122d829dc) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3906f670702d699abb72c8ed76e1c35b
+Start importing Assets/Scripts/Game/I2/Loc/TranslationFlag.cs using Guid(5f02e5e714eae24d5a5ade5e85bccc10) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0a9685a2a16c06bc3d2f73007c47804c') in 0.001603 seconds 
+Start importing Assets/Scripts/Game/QuestInteractable_ComponentData_ScriptOnOff.cs using Guid(6f50bbc1de046e63b999a96c81431349) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '31abb81d431d6cce42802b3e1517c35a') in 0.002775 seconds 
+Start importing Assets/Scripts/Game/PartyCSharpSDK/PARTY_CONNECT_TO_NETWORK_COMPLETED_STATE_CHANGE.cs using Guid(6f83cb87aaa98209eb65f3601033015f) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '68481e8adb58556ae56f46a0efeb16a6') in 0.003411 s
+Start importing Assets/Scripts/Game/PartyCSharpSDK/Interop/PARTY_LEAVE_NETWORK_COMPLETED_STATE_CHANGE.cs using Guid(6f26c3612b221662b8b2e1a8188e1321) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '292e0b64223d131dc74847e48530eaf0') in 0.00347
+Start importing Assets/Scripts/Game/PartyCSharpSDK/PARTY_CHAT_CONTROL_JOINED_NETWORK_STATE_CHANGE.cs using Guid(6f5a0c6281132cd959cd4c94cd68ec6e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '97d6e38e13c45f6eccd143f92b6daf8a') in 0.003305 se
+Start importing Assets/Scripts/Game/PartyCSharpSDK/PARTY_REMOVE_LOCAL_USER_COMPLETED_STATE_CHANGE.cs using Guid(7f38e050b6ee494b0ad3a4bfe4b3e01d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6be7b9554f94aaba33a80b6f1c8fbe5d') in 0.003311 se
+Start importing Assets/Scripts/Game/SplatTexture.cs using Guid(8fd0f95aa30710a89994b3cdd2ba8bf4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'f295fddeeab3b6d9d93bf9332197d749') in 0.001459 seconds 
+Start importing Assets/Scripts/Game/PipeSocketTypeConnection.cs using Guid(8fb3a3ba278420d2fb7ab1fbdd026db3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'a5ff6848df20cbb5b920885113837482') in 0.001425 seconds 
+Start importing Assets/Scripts/Game/ButlerBotVariables.cs using Guid(9f10d2cdde27c9524b4492beda6d4aab) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '98b9378db091b1f572972bc5ea6e86d5') in 0.001909 seconds 
+Start importing Assets/Scripts/PortRuntime/FmodAndroidInit.cs using Guid(9f2881108928d91e19dfd231ea295661) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1b15f696e987610480c41ae5d073ead6') in 0.001055 seconds 
+Start importing Assets/Scripts/Game/TileBitmaskConnection.cs using Guid(9fe8fa11fb752cc32af1546ca5075423) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '82b2c2b26c7b342c041a731b106fc033') in 0.002688 seconds 
+Start importing Assets/Scripts/Game/PlayFab/Party/DeliveryOption.cs using Guid(9f1a6387cf8a7792e946b3e90b8bdfc8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '573eecdaf9f746bfe27042453d98c0af') in 0.002404 seconds 
+Start importing Assets/Scripts/Game/RGD_CookingSlot.cs using Guid(af00f55c4fa990e15ba99e97ec401dc7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'e251b12dfb253866f7e3dd38c7ccdc6a') in 0.002412 seconds 
+Start importing Assets/Scripts/Game/ColorCollection.cs using Guid(affc1cfc2eddda8e18cff4173a363ec4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '00377fcbd444701e547906226e081132') in 0.001896 seconds 
+Start importing Assets/Scripts/Game/ControllerType.cs using Guid(bfd0e982f8c33fef7937c7684b579528) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'dad9a2b75b05d7597e8f264f5641f26d') in 0.003143 seconds 
+Start importing Assets/Scripts/Game/UltimateWater/Internal/ComputeShaderList.cs using Guid(bf826405b45637658bdd403b0c417bc4) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6b783dfcf3261260dd7e25ed49a220ed') in 0.002590 seconds 
+Start importing Assets/Scripts/Game/UltimateWater/WaterWave.cs using Guid(bfe4f08cc1f083f869cf575563eb7221) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1342f4c8897e929ec5107b325232f541') in 0.002549 seconds 
+Start importing Assets/Scripts/Game/Message_Player_Create.cs using Guid(bf678425d61fe514abd0761dc39273f5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'fff430c788a7318a65f87cc33a843876') in 0.001476 seconds 
+Start importing Assets/Scripts/Game/QuestItemType.cs using Guid(bfacda980f17df171ab9646592bc2659) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '64fa00446a2c1c9899790e3ed76105ef') in 0.001875 seconds 
+Start importing Assets/Scripts/Game/Message_TreasurePointManager_Spawn.cs using Guid(bf1d2a3625cee56b4adc1e1aa86f4d6d) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c29f2b1f86ebae20e1d972fdebc76e11') in 0.001511 seconds 
+Start importing Assets/Scripts/Game/Message_Equipment_Create.cs using Guid(cf14da1a18955e0cd82a8509c431f18c) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '9a1f6b6d3f5bafd209c6f67859c0c3fb') in 0.002674 seconds 
+Start importing Assets/Scripts/Game/Message_InteractableButtonPress_Integer.cs using Guid(cfe447e59046285c0a287884686aa1a7) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '57f6dd4fb06c1a47ae233767c52c26ad') in 0.003158 seconds 
+Start importing Assets/Scripts/Game/Message_BlockCreator_RemoveBlock.cs using Guid(cff81117aaf06b89bb72052a3affce63) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6eddcfa1f2d5c2066733c5569a5ecf8a') in 0.002714 seconds 
+Start importing Assets/Scripts/Game/Message_WorldInfo_Update.cs using Guid(cf9f20ac38defe15d8dec33257b0ca33) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '1ef416acbb5d9a7d79f64f1a7808f70a') in 0.003171 seconds 
+Start importing Assets/Scripts/Game/PartyCSharpSDK/PARTY_KICK_USER_COMPLETED_STATE_CHANGE.cs using Guid(cfbfa497503fe9ef2a661267b594f4cf) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '3d5e545ec9b047145309814cc336e6b3') in 0.003348 seconds 
+Start importing Assets/Scripts/Game/Message_Sprinkler_Create.cs using Guid(df540f2af7ca2001db6bb6380dc82639) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'da6ee21595214280d1e289d45144e4b0') in 0.001458 seconds 
+Start importing Assets/Scripts/Game/Message_NetworkBehaviour_Int.cs using Guid(df4825a4a8bf9ce1abd8cda6c0629281) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '2064c272eef7a7a6ad976fccf8b53cb9') in 0.001884 seconds 
+Start importing Assets/Scripts/Game/Message_BatteryCharger_Create.cs using Guid(dfcd755016137348290ec469af2e9c36) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '18fc1e3d93b12f5c8506a315a157e253') in 0.001902 seconds 
+Start importing Assets/Scripts/Game/SimpleMonoBehaviourSingleton.cs using Guid(ef9282da0d6d1702bab5f64082cefc33) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6cfda526503dee5360e36892d405c44c') in 0.002669 seconds 
+Start importing Assets/Scripts/Game/RGD_Yield.cs using Guid(ef48826369e7c27389d03bbf694b1a98) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '91e09b849db2e96636c192254f50206c') in 0.002702 seconds 
+Start importing Assets/Scripts/Game/Message_PufferFish_Update.cs using Guid(efeb2d3fa9326895d8aac18320770467) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '0896cb51e60e05eb790c19b12539f89b') in 0.001969 seconds 
+Start importing Assets/Scripts/Game/I2/Loc/ArabicMapping.cs using Guid(fff24db36cc8ca1c7840b3a893df48e8) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'ea97191a1007d0c218b0ee326467cb4f') in 0.001743 seconds 
+Start importing Assets/Scripts/PortRuntime/PortLog.cs using Guid(ff85719d1d1090baba1ef2b47c6dbda3) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c457c828dd67901b6a2396239e9d6784') in 0.001276 seconds 
+Start importing Assets/Scripts/Game/Packet.cs using Guid(ffe81e61b5b7fb89e8c29a65774828d5) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'd5b5563e9850f7fd39fa2835c01955e9') in 0.002358 seconds 
+Start importing Assets/Scripts/Game/Message_FillYield.cs using Guid(ff9b09f30b79aed76944bc68fc18dc2e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '6c9479e09ff2b2843fb81f3fa6abcc42') in 0.001517 seconds 
+Start importing Assets/Scripts/Game/Knife/Tools/GPURaycastInfo.cs using Guid(ff4dbf8af60d2d0b6a1e74ce22a7e90e) Importer(-1,00000000000000000000000000000000)  -> (artifact id: '452b5887dd95945ebcbc800879dc9d50') in 0.002782 seconds 
+Start importing Assets/Scripts/Game/AnalyticsEvent.cs using Guid(ffaf404b09640c897a7a2b033d9ad350) Importer(-1,00000000000000000000000000000000)  -> (artifact id: 'c859f3b2efcb0b2aa7d5f7a61a864baf') in 0.002265 seconds 
+[ScriptCompilation] Requested script compilation because: InitialRefresh: Force Refresh Recompile flag enabled
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler0.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure ScriptAssemblies
+WorkingDir: /github/workspace
+ExitCode: 4 Duration: 0s26ms
+[             ] Require frontend run.  Library/Bee/1300b0aE.dag couldn't be loaded
+Starting: /opt/unity/Editor/Data/Tools/netcorerun/netcorerun "/opt/unity/Editor/Data/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/1300b0aE.dag.json" "Library/Bee/1300b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+WorkingDir: /github/workspace
+ExitCode: 0 Duration: 0s241ms
+Starting: /opt/unity/Editor/Data/bee_backend --profile="Library/Bee/backend_profiler1.traceevents" --stdin-canary --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/1300b0aE.dag.json" ScriptAssemblies
+WorkingDir: /github/workspace
